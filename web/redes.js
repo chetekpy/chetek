@@ -53,13 +53,13 @@
       texto(ctx, "ESTA SEMANA", 235, y + 14, { size: 34, peso: 800, color: TINTA, centro: true });
       y = texto(ctx, "Las 10 mejores ofertas", 70, y + 110, { size: 104, peso: 800, color: "#fff", ancho: W - 140 });
       y = texto(ctx, "en tiendas de Paraguay", 70, y + 10, { size: 56, peso: 600, color: AMARILLO, ancho: W - 140 });
-      texto(ctx, "Comparamos 12 tiendas, al contado y en cuotas. Mismo producto, hasta millones de guaraníes de diferencia.", 70, y + 50,
+      texto(ctx, "Mismo producto, hasta millones de guaraníes de diferencia entre tiendas. ¿Dónde está más barato? Descubrilo en Chetek.", 70, y + 50,
         { size: 40, color: "#fff", ancho: W - 160 });
       texto(ctx, "Deslizá →", W - 290, H - 260 - extra * 0.4, { size: 44, peso: 800, color: AMARILLO, ancho: 400 });
     } else if (s.tipo === "cierre") {
       let y = 330 + extra;
       y = texto(ctx, "¿Buscás otro producto?", 70, y, { size: 92, peso: 800, color: "#fff", ancho: W - 140 });
-      y = texto(ctx, "Buscalo gratis en Chetek y mirá en qué tienda está más barato, al contado y en cuotas.", 70, y + 30, { size: 46, color: "#fff", ancho: W - 140 });
+      y = texto(ctx, "Descubrí gratis en Chetek en qué tienda está más barato, al contado y en cuotas.", 70, y + 30, { size: 46, color: "#fff", ancho: W - 140 });
       caja(ctx, 70, y + 60, W - 140, 120, 60, AMARILLO);
       texto(ctx, sitio, W / 2, y + 96, { size: 50, peso: 800, color: TINTA, centro: true, ancho: W - 180 });
       texto(ctx, "Link en la bio · Se actualiza cada lunes", W / 2, y + 220, { size: 34, color: "rgba(255,255,255,.85)", centro: true, ancho: W - 140 });
@@ -73,19 +73,16 @@
       let y = texto(ctx, (D.CATEGORIAS[p.categoria] || p.categoria).toUpperCase() + ` · EN ${p.ofertas.length} TIENDAS`, cx + 50, cy + 50,
         { size: 28, peso: 700, color: VERDE });
       y = texto(ctx, p.nombre, cx + 50, y + 14, { size: 62, peso: 800, ancho: cw - 100, max: 3 });
-      y += 30;
-      texto(ctx, "Más barato al contado", cx + 50, y, { size: 32, color: GRIS });
-      y = texto(ctx, D.gs(c.contado), cx + 50, y + 44, { size: 96, peso: 800, color: VERDE_OSC, ancho: cw - 100 });
-      y = texto(ctx, `en ${p.dondeContado}`, cx + 50, y + 4, { size: 44, peso: 700, ancho: cw - 100 });
-      y += 30;
-      if (q) {
-        caja(ctx, cx + 40, y, cw - 80, 150, 20, CLARO);
-        texto(ctx, "Más barato en cuotas", cx + 70, y + 22, { size: 30, color: GRIS });
-        texto(ctx, `${q.cuota.replace(" x ", " × ")} en ${q.tiendaNombre}`, cx + 70, y + 66, { size: 40, peso: 700, ancho: cw - 140, max: 2 });
-        y += 180;
-      }
+      // Nunca se muestra la tienda más barata ni su precio: eso se ve en Chetek dejando nombre y celular.
+      y += 40;
+      texto(ctx, "Mismo producto, hasta", cx + 50, y, { size: 36, color: GRIS });
+      y = texto(ctx, D.gs(p.ahorro), cx + 50, y + 50, { size: 96, peso: 800, color: VERDE_OSC, ancho: cw - 100 });
+      y = texto(ctx, "de diferencia entre tiendas", cx + 50, y + 4, { size: 44, peso: 700, ancho: cw - 100 });
+      y += 40;
+      caja(ctx, cx + 40, y, cw - 80, 150, 20, CLARO);
+      texto(ctx, "¿En cuál está más barato, al contado y en cuotas?", cx + 70, y + 30, { size: 40, peso: 700, ancho: cw - 140, max: 2 });
       caja(ctx, cx + 40, cy + ch - 150, cw - 80, 110, 20, AMARILLO);
-      texto(ctx, `Hasta ${D.gs(p.ahorro)} de diferencia entre tiendas`, W / 2, cy + ch - 128, { size: 38, peso: 800, centro: true, ancho: cw - 120, max: 2, alto: 1.1 });
+      texto(ctx, "Descubrilo gratis en Chetek →", W / 2, cy + ch - 122, { size: 46, peso: 800, centro: true, ancho: cw - 120, max: 1 });
     }
     pie(ctx, W, H);
   }
@@ -104,10 +101,10 @@
   let FECHA_ISO = "";
 
   function textoPost(ofertas) {
-    const l = ofertas.map((p, i) => `${i + 1}. ${p.nombre}: ${D.gs(p.mejorContado.contado)} en ${p.dondeContado} (hasta ${D.gs(p.ahorro)} menos que en otras tiendas)`);
+    const l = ofertas.map((p, i) => `${i + 1}. ${p.nombre}: hasta ${D.gs(p.ahorro)} de diferencia entre tiendas`);
     return `🔥 Las 10 mejores ofertas de la semana en tiendas de Paraguay${FECHA ? " (" + FECHA + ")" : ""}\n\n` +
       `Mismo producto, distinto precio. Comparamos 12 tiendas al contado y en cuotas:\n\n${l.join("\n")}\n\n` +
-      `👉 Buscá cualquier producto gratis en ${sitio} (link en la bio)\n\n` +
+      `¿Dónde está más barato cada uno? 👉 Descubrilo gratis en ${sitio} (link en la bio)\n\n` +
       `Precios tomados de las webs de cada tienda; pueden cambiar, confirmá antes de comprar.\n\n` +
       `#Paraguay #ofertas #ahorro #cuotas #electrodomesticos #celulares #Asuncion #Chetek`;
   }
