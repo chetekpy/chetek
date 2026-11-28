@@ -1,0 +1,4 @@
+/reporte/*
+  Cache-Control: public, max-age=600
+/historial/*
+  X-Robots-Tag: noindex

@@ -55,7 +55,18 @@ def comparar(args) -> None:
     os.makedirs(args.salida, exist_ok=True)
     escribir_csv(comp, os.path.join(args.salida, "comparacion.csv"))
     escribir_html(comp, os.path.join(args.salida, "comparacion.html"), resumen)
+    escribir_info(os.path.join(args.salida, "info.json"), ofertas, comp)
     print(f"{len(ofertas)} ofertas, {len(grupos)} productos, {len(comp)} en 2+ tiendas -> {args.salida}/")
+
+
+def escribir_info(ruta: str, ofertas, comp) -> None:
+    """Fecha y totales de la corrida, para la página web (muestra "precios del dd/mm/aaaa")."""
+    import json
+    from datetime import date
+    info = {"fecha": date.today().isoformat(), "ofertas": len(ofertas), "productos_comparables": len(comp),
+            "tiendas": sorted({o.tienda for o in ofertas})}
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump(info, f, ensure_ascii=False)
 
 
 def _cargar_todas(ruta: str):
