@@ -14,23 +14,23 @@ from urllib.parse import urlsplit
 from ..models import Oferta, PlanCuotas
 from .base import a_entero, filtrar_por_categoria, locs
 
-_JSON_RE = re.compile(r'(\{"sku":\{"fen":.*?"carac":\{[^{}]*\}\})')
-_PLAN_RE = re.compile(r'data-cuotas="(\d+)"\s+data-precio="([\d.]+)"')
+_PLAN_RE = re.compile(r'data-(?:cuotas|numero)="(\d+)"\s+data-precio="([\d.]+)"')
 _VENTA_RE = re.compile(r'class="precio venta">\s*<span class="sim">PYG</span>\s*<span class="monto">([\d.]+)')
 _LISTA_RE = re.compile(r'class="precio lista">\s*<span class="sim">PYG</span>\s*<span class="monto">([\d.]+)')
 
 
 def parsear_articulo(html: str, tienda: str, url: str) -> Oferta | None:
-    m = _JSON_RE.search(html)
-    if not m:
+    i = html.find('{"sku":{"fen"')
+    if i < 0:
         return None
-    d = json.loads(m.group(1))
+    d, _ = json.JSONDecoder().raw_decode(html, i)
     prod, var = d.get("producto", {}), d.get("variante", {})
     contado = a_entero(d.get("precioMonto"))
     # Solo el bloque de compra del artículo principal (excluye "relacionados")
     i = html.find('id="frmComprarArticulo"')
     bloque = html[i:] if i >= 0 else html
-    bloque = bloque[: bloque.find("</form>")] if "</form>" in bloque else bloque
+    fin = bloque.find("</select>", bloque.find("selectorPlazos")) if "selectorPlazos" in bloque else bloque.find("</form>")
+    bloque = bloque[: fin if fin > 0 else len(bloque)]
     v = _VENTA_RE.search(bloque)
     if v:  # el precio visible manda (puede incluir promos)
         contado = a_entero(v.group(1))

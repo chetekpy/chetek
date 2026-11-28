@@ -6,9 +6,14 @@ from typing import Iterable
 
 # Patrones de URL (slug) para no descargar todo el catálogo en el prototipo.
 SLUG_CATEGORIAS = {
-    "celulares": re.compile(r"(^|[/-])(celular|smartphone|iphone)", re.I),
-    "televisores": re.compile(r"(^|[/-])(tv|televisor|smart-tv)(-|$)", re.I),
+    "celulares": re.compile(r"^(celular|smartphone|iphone)", re.I),
+    "televisores": re.compile(r"^(tv|televisor|smart-tv)(-|$)", re.I),
+    "heladeras": re.compile(r"^(heladera|refrigerador)", re.I),
+    "lavarropas": re.compile(r"^(lavarropa|lavasecarropa|lava-y-seca|lavadora)", re.I),
+    "motos": re.compile(r"^(moto|motocicleta|scooter)(-|$)", re.I),
+    "sommiers": re.compile(r"^(sommier|somier|colchon|juego-de-sommier)", re.I),
 }
+TODAS = list(SLUG_CATEGORIAS)
 
 
 def locs(sitemap_xml: str) -> list[str]:

@@ -81,6 +81,31 @@ def _mismo_tv(a: Atributos, b: Atributos) -> bool:
     return bool(a.modelo_tokens) and set(a.modelo_tokens) == set(b.modelo_tokens)
 
 
+def _mismos_tokens(a: Atributos, b: Atributos) -> bool:
+    if a.variantes != b.variantes or not a.modelo_tokens or not b.modelo_tokens:
+        return False
+    return set(a.modelo_tokens) == set(b.modelo_tokens)
+
+
+def _mismo_electro(a: Atributos, b: Atributos) -> bool:
+    """Heladeras y lavarropas: el código de modelo manda; si falta, capacidad + tokens iguales."""
+    ka, kb = a.codigo_modelo, b.codigo_modelo
+    if ka and kb:
+        return ka == kb or (min(len(ka), len(kb)) >= 5 and (ka.startswith(kb) or kb.startswith(ka)))
+    return a.capacidad is not None and a.capacidad == b.capacidad and _mismos_tokens(a, b)
+
+
+def _mismo_por_tokens(a: Atributos, b: Atributos) -> bool:
+    """Motos (marca + cc ya en el bloque) y sommiers (marca + medida ya en el bloque)."""
+    if not _mismos_tokens(a, b):
+        ca, cb = " ".join(sorted(a.modelo_tokens)), " ".join(sorted(b.modelo_tokens))
+        return bool(ca and cb) and a.variantes == b.variantes and fuzz.ratio(ca, cb) >= 92
+    return True
+
+
+COMPARADORES = {"cel": _mismo_celular, "tv": _mismo_tv, "electro": _mismo_electro, "tokens": _mismo_por_tokens}
+
+
 def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
     attrs = [atributos(o.titulo, o.marca, o.categoria_tienda) for o in ofertas]
     uf = _UF(len(ofertas))
@@ -99,9 +124,15 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
             bloques[("cel", a.marca, a.almacenamiento_gb)].append(i)
         elif a.categoria == "televisores" and a.marca:
             bloques[("tv", a.marca, a.pulgadas)].append(i)
+        elif a.categoria in ("heladeras", "lavarropas") and a.marca:
+            bloques[("electro", a.categoria, a.marca)].append(i)
+        elif a.categoria == "motos" and a.marca and a.capacidad:
+            bloques[("tokens", "motos", a.marca, a.capacidad)].append(i)
+        elif a.categoria == "sommiers" and a.marca and a.medida:
+            bloques[("tokens", "sommiers", a.marca, a.medida)].append(i)
 
     for (tipo, *_), idx in bloques.items():
-        cmp = _mismo_celular if tipo == "cel" else _mismo_tv
+        cmp = COMPARADORES[tipo]
         for x in range(len(idx)):
             for y in range(x + 1, len(idx)):
                 i, j = idx[x], idx[y]
@@ -120,6 +151,15 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
         elif a.categoria == "televisores":
             cod = _codigo_base(a.codigo_modelo)
             nombre = f"TV {(a.marca or '').title()} {a.pulgadas or ''}\" {cod or ' '.join(a.modelo_tokens)}".strip()
+        elif a.categoria in ("heladeras", "lavarropas"):
+            unidad = "L" if a.categoria == "heladeras" else "kg"
+            cap = f" {a.capacidad}{unidad}" if a.capacidad else ""
+            nombre = f"{a.categoria[:-1].title()} {(a.marca or '').title()} {a.codigo_modelo or ' '.join(a.modelo_tokens).upper()}{cap}"
+        elif a.categoria == "motos":
+            nombre = f"Moto {(a.marca or '').title()} {' '.join(a.modelo_tokens).upper()} {a.capacidad or ''}cc"
+        elif a.categoria == "sommiers":
+            tipo = "Colchón" if (a.medida or "").endswith("-solo-colchon") else "Sommier"
+            nombre = f"{tipo} {(a.marca or '').title()} {' '.join(a.modelo_tokens).title()} {(a.medida or '').replace('-solo-colchon', '')}"
         else:
             nombre = Counter(ofertas[i].titulo for i in idx).most_common(1)[0][0]
         g = Grupo(clave=f"g{raiz}", categoria=a.categoria, nombre=" ".join(nombre.split()),

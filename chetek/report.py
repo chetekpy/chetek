@@ -21,9 +21,12 @@ def _resumen_cuotas(o: Oferta) -> tuple[str, int | None, float | None]:
     return (f"{p.n_cuotas} x {gs(p.monto_cuota)}", p.total, o.recargo(p))
 
 
+CATEGORIAS = ("celulares", "televisores", "heladeras", "lavarropas", "motos", "sommiers")
+
+
 def comparables(grupos: list[Grupo]) -> list[Grupo]:
-    gs_ = [g for g in grupos if len(g.tiendas) >= 2 and g.categoria in ("celulares", "televisores")]
-    return sorted(gs_, key=lambda g: (g.categoria, -len(g.tiendas), g.nombre))
+    gs_ = [g for g in grupos if len(g.tiendas) >= 2 and g.categoria in CATEGORIAS]
+    return sorted(gs_, key=lambda g: (CATEGORIAS.index(g.categoria), -len(g.tiendas), g.nombre))
 
 
 def escribir_csv(grupos: list[Grupo], ruta: str) -> None:

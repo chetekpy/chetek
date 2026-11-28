@@ -13,7 +13,7 @@ from . import db
 from .http import BloqueadoError, Cliente
 from .match import agrupar
 from .report import comparables, escribir_csv, escribir_html
-from .tiendas import PROTOTIPO, TIENDAS
+from .tiendas import EXTRA, PROTOTIPO, TIENDAS
 
 
 def recolectar(args) -> None:
@@ -22,11 +22,11 @@ def recolectar(args) -> None:
     cliente = Cliente(pausa=args.pausa)
     cats = args.categorias.split(",")
     for clave in args.tiendas.split(","):
-        t = TIENDAS[clave]
+        t = {**TIENDAS, **EXTRA}[clave]
         print(f"== {t['nombre']} ==")
         inicio, lote, n = time.time(), [], 0
         try:
-            for o in t["recolector"].recolectar(cliente, clave, t["base"], cats, args.limite):
+            for o in t["recolector"](cliente, clave, t["base"], cats, args.limite):
                 lote.append(o)
                 n += 1
                 if len(lote) >= 25:
@@ -42,8 +42,9 @@ def recolectar(args) -> None:
 
 
 def comparar(args) -> None:
-    con = db.conectar(args.db)
-    ofertas = db.cargar(con)
+    import glob
+    rutas = sorted(glob.glob(args.db)) if "*" in args.db else [args.db]
+    ofertas = [o for r in rutas for o in db.cargar(db.conectar(r))]
     grupos = agrupar(ofertas)
     comp = comparables(grupos)
     resumen = {}
@@ -62,7 +63,7 @@ def main() -> None:
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("recolectar")
     r.add_argument("--tiendas", default=",".join(PROTOTIPO))
-    r.add_argument("--categorias", default="celulares,televisores")
+    r.add_argument("--categorias", default="celulares,televisores,heladeras,lavarropas,motos,sommiers")
     r.add_argument("--limite", type=int, default=None)
     r.add_argument("--pausa", type=float, default=1.5, help="segundos entre pedidos a la misma tienda")
     r.set_defaults(fn=recolectar)

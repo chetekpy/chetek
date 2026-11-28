@@ -70,3 +70,52 @@ def test_matching_no_mezcla_variantes_ni_capacidades():
 def test_recargo():
     o = _o("x", "y", 1_000_000, [(10, 120_000)])
     assert round(o.recargo(o.plan(10)), 2) == 0.20
+
+
+def test_gonzalez_gimenez_cuota_promocional():
+    o = porta.parsear_producto((FX / "gg_producto.html").read_text(encoding="utf-8"), "gonzalezgimenez", "u")
+    assert o.precio_contado == 2_834_000 and o.precio_lista == 3_324_000
+    assert o.marca == "Electrolux"
+    assert o.plan(18).monto_cuota == 249_000  # usa monto_oferta, no el monto regular
+
+
+def test_chacomer():
+    from chetek.collectors import chacomer
+    o = chacomer.parsear_producto((FX / "chacomer_producto.html").read_text(encoding="utf-8"), "chacomer", "u")
+    assert o.precio_contado == 3_154_900 and o.precio_lista == 5_130_900
+    assert "DC44" in o.titulo and o.marca == "ELECTROLUX"
+    assert o.plan(15).monto_cuota == 419_000
+
+
+def test_electrojet():
+    from chetek.collectors import electrojet
+    o = electrojet.parsear_producto((FX / "electrojet_producto.html").read_text(encoding="utf-8"), "electrojet", "u")
+    assert o.precio_contado == 1_168_000 and o.precio_lista == 1_285_000
+    assert o.plan(18).monto_cuota == 110_000
+
+
+def test_matching_heladera_por_codigo():
+    gs = agrupar([
+        _o("gonzalezgimenez", "Heladera Electrolux DC-44 362 L 2P", 2_834_000),
+        _o("chacomer", "HELADERA ELECTROLUX DC44 362 LITROS BLANCO", 3_154_900),
+        _o("olier", "Heladera Electrolux DF-44 362 L", 3_000_000),
+    ])
+    assert sorted(len(g.ofertas) for g in gs) == [1, 2]
+
+
+def test_matching_sommier_por_medida():
+    gs = agrupar([
+        _o("koala", "Sommier Koala Top Plus 140x190 cm", 2_836_000),
+        _o("alex", "JUEGO DE SOMMIER KOALA TOP PLUS 1,40 X 1,90", 3_100_000),
+        _o("electroban", "Sommier Koala Top Plus 160x200 cm", 3_500_000),
+    ])
+    assert sorted(len(g.ofertas) for g in gs) == [1, 2]
+
+
+def test_matching_moto():
+    gs = agrupar([
+        _o("inverfin", "MOTO KENTON GTR 150 NEGRO", 9_000_000),
+        _o("bristol", "Motocicleta Kenton GTR 150cc - Rojo", 8_800_000),
+        _o("alex", "MOTO KENTON GTR 200", 11_000_000),
+    ])
+    assert sorted(len(g.ofertas) for g in gs) == [1, 2]

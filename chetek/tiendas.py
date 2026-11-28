@@ -1,15 +1,24 @@
 """Configuración de tiendas: qué recolector usa cada una y su URL base."""
-from .collectors import fenicio, magento_graphql, porta, shopify
+from .collectors import chacomer, electrojet, fenicio, magento_graphql, porta, shopify
 
 TIENDAS = {
-    # Prototipo (habilitadas)
-    "bristol": {"nombre": "Bristol", "base": "https://www.bristol.com.py", "recolector": fenicio},
-    "alex": {"nombre": "Alex", "base": "https://www.alex.com.py", "recolector": porta},
-    "nissei": {"nombre": "Nissei", "base": "https://nissei.com/py", "recolector": magento_graphql},
-    "inverfin": {"nombre": "Inverfin", "base": "https://inverfin.com.py", "recolector": shopify},
-    # Mismas plataformas, listas para sumar (requieren habilitar su dominio en la red)
-    "gonzalito": {"nombre": "Tienda Gonzalito", "base": "https://www.tiendagonzalito.com.py", "recolector": fenicio},
-    "electroban": {"nombre": "Electroban", "base": "https://www.electroban.com.py", "recolector": porta},
+    "bristol": {"nombre": "Bristol", "base": "https://www.bristol.com.py", "recolector": fenicio.recolectar},
+    "gonzalito": {"nombre": "Tienda Gonzalito", "base": "https://www.tiendagonzalito.com.py", "recolector": fenicio.recolectar},
+    "alex": {"nombre": "Alex", "base": "https://www.alex.com.py", "recolector": porta.recolectar},
+    "electroban": {"nombre": "Electroban", "base": "https://www.electroban.com.py", "recolector": porta.recolectar},
+    "gonzalezgimenez": {"nombre": "González Giménez", "base": "https://www.gonzalezgimenez.com.py", "recolector": porta.recolectar},
+    "olier": {"nombre": "Olier", "base": "https://www.olier.com.py", "recolector": porta.recolectar_api},
+    "suenolar": {"nombre": "Sueñolar", "base": "https://www.suenolar.com.py", "recolector": porta.recolectar_api},
+    "koala": {"nombre": "Koala", "base": "https://www.koala.com.py", "recolector": porta.recolectar_api},
+    "nissei": {"nombre": "Nissei", "base": "https://nissei.com/py", "recolector": magento_graphql.recolectar},
+    "inverfin": {"nombre": "Inverfin", "base": "https://inverfin.com.py", "recolector": shopify.recolectar},
+    "electrojet": {"nombre": "Electrojet", "base": "https://electrojet.com.py", "recolector": electrojet.recolectar},
+    # Electrofácil (electrofacil.com.py): el sitio no responde al 28/11/2026.
 }
 
-PROTOTIPO = ["bristol", "alex", "nissei", "inverfin"]
+PROTOTIPO = list(TIENDAS)
+
+# Chacomer: el recolector funciona por página de producto, pero su robots.txt bloquea /media/
+# (donde están sus sitemaps) y las URLs con "?" (paginación de categorías). Queda fuera de la
+# corrida por defecto hasta acordar un acceso (feed o permiso) con la tienda.
+EXTRA = {"chacomer": {"nombre": "Chacomer", "base": "https://www.chacomer.com.py", "recolector": chacomer.recolectar}}

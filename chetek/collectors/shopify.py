@@ -15,7 +15,8 @@ from typing import Iterator
 from ..models import Oferta, PlanCuotas
 from .base import a_entero
 
-COLECCIONES = {"celulares": ["smartphones-1"], "televisores": ["televisores"]}
+COLECCIONES = {"celulares": ["smartphones-1"], "televisores": ["televisores"], "heladeras": ["heladeras"],
+               "lavarropas": ["lavarropas"], "motos": ["motos"], "sommiers": ["sommier"]}
 
 _SELECT_RE = re.compile(r'id="card__installments-(\d+)"[^>]*>(.*?)</select>', re.S)
 _OPT_RE = re.compile(r'value="(\d+)x(\d+)"')
