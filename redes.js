@@ -100,13 +100,23 @@
   const nombreArchivo = (i) => `chetek-${FECHA_ISO}-${String(i + 1).padStart(2, "0")}.png`;
   let FECHA_ISO = "";
 
-  function textoPost(ofertas) {
+  // Un texto por red: en Instagram los enlaces no se pueden tocar ("link en la bio");
+  // en Facebook y TikTok va el enlace completo con ?ref= para saber de dónde llegó cada registro.
+  const enlace = (red) => `${(CFG.SITIO_URL || "").replace(/\/$/, "")}/?ref=${red}`;
+  const ETIQUETAS = "#Paraguay #ofertas #ahorro #cuotas #electrodomesticos #celulares #Asuncion #Chetek";
+  function textoPost(ofertas, red) {
     const l = ofertas.map((p, i) => `${i + 1}. ${p.nombre}: hasta ${D.gs(p.ahorro)} de diferencia entre tiendas`);
+    const llamado = red === "instagram"
+      ? `¿Dónde está más barato cada uno? 👉 Descubrilo gratis en ${sitio} (link en la bio)`
+      : `¿Dónde está más barato cada uno? 👉 Descubrilo gratis: ${enlace(red)}`;
+    if (red === "tiktok") {
+      return `🔥 Mismo producto, hasta ${D.gs(ofertas[0].ahorro)} de diferencia entre tiendas de Paraguay.\n\n` +
+        `${llamado}\n\n${ETIQUETAS} #fyp`;
+    }
     return `🔥 Las 10 mejores ofertas de la semana en tiendas de Paraguay${FECHA ? " (" + FECHA + ")" : ""}\n\n` +
       `Mismo producto, distinto precio. Comparamos 12 tiendas al contado y en cuotas:\n\n${l.join("\n")}\n\n` +
-      `¿Dónde está más barato cada uno? 👉 Descubrilo gratis en ${sitio} (link en la bio)\n\n` +
-      `Precios tomados de las webs de cada tienda; pueden cambiar, confirmá antes de comprar.\n\n` +
-      `#Paraguay #ofertas #ahorro #cuotas #electrodomesticos #celulares #Asuncion #Chetek`;
+      `${llamado}\n\n` +
+      `Precios tomados de las webs de cada tienda; pueden cambiar, confirmá antes de comprar.\n\n` + ETIQUETAS;
   }
 
   async function video() {
@@ -155,8 +165,10 @@
     const imgs = SLIDES.map((s) => png(1080, 1350, s));
     $("grilla").innerHTML = imgs.map((u, i) => `<figure><img src="${u}" alt="Imagen ${i + 1}"><a href="${u}" download="${nombreArchivo(i)}">Descargar ${i + 1}</a></figure>`).join("");
     $("bajarImgs").onclick = async () => { for (let i = 0; i < imgs.length; i++) { bajar(imgs[i], nombreArchivo(i)); await new Promise((r) => setTimeout(r, 350)); } };
-    $("texto").value = textoPost(ofertas);
-    $("copiar").onclick = () => { $("texto").select(); navigator.clipboard?.writeText($("texto").value); $("copiar").textContent = "¡Copiado!"; };
+    for (const red of ["instagram", "facebook", "tiktok"]) $("texto-" + red).value = textoPost(ofertas, red);
+    document.querySelectorAll("[data-copiar]").forEach((b) => {
+      b.onclick = () => { const t = $(b.dataset.copiar); t.select(); navigator.clipboard?.writeText(t.value); b.textContent = "¡Copiado!"; };
+    });
     $("hacerVideo").onclick = video;
     window.__CHETEK_LISTO = true;
   }).catch(() => { $("grilla").textContent = "No pudimos cargar los precios."; });
