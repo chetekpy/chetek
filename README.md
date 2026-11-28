@@ -5,24 +5,47 @@ Esta es la parte técnica (recolección, normalización y matching). La app para
 
 ## Estado del prototipo
 
-| Tienda | Plataforma | Fuente | Contado | Cuotas |
-|---|---|---|---|---|
-| Bristol | Fenicio | sitemap + JSON en la página | sí | sí (financiación propia) |
-| Alex | Porta Agencia Web | sitemap + JSON `<ficha-producto :skus>` | sí | sí (2 a N cuotas) |
-| Nissei | Magento 2 | GraphQL público | sí | no propia (tarjetas bancarias) |
-| Inverfin | Shopify | `products.json` + HTML de colecciones | sí | sí |
+Categorías: celulares, televisores, heladeras, lavarropas, motos y sommiers.
 
-Listas para sumar con el mismo código: Tienda Gonzalito (Fenicio), Electroban, Olier, Sueñolar, Koala (Porta).
+| Tienda | Plataforma | Fuente | Cuotas |
+|---|---|---|---|
+| Bristol | Fenicio | sitemap + JSON en la página | propias |
+| Tienda Gonzalito | Fenicio | sitemap + JSON en la página | propias |
+| Alex | Porta Agencia Web | sitemap + `<ficha-producto :skus>` | propias |
+| Electroban | Porta Agencia Web | sitemap + `<add-to-cart-with-input>` | propias |
+| González Giménez | Porta Agencia Web | sitemap + `<ficha-producto>` | propias (usa la cuota promocional) |
+| Olier, Sueñolar, Koala | Porta Agencia Web | API de listado `/get-productos` (no tienen sitemap) | propias |
+| Nissei | Magento 2 | GraphQL público | con tarjetas bancarias (no propias) |
+| Inverfin | Shopify | `products.json` + HTML de colecciones | propias |
+| Electrojet | Next.js propio | sitemap + HTML | propias |
+| Chacomer | Magento | solo la primera página de motos y electrodomésticos (robots.txt bloquea `/media/` y la paginación; ~80 productos) | propias |
+| ~~Electrofácil~~ | | descartada (el sitio no responde) | |
 
 ## Uso
 
 ```bash
 pip install -r requirements.txt
-python -m chetek recolectar                       # 4 tiendas, celulares y televisores
+python -m chetek recolectar                       # todas las tiendas y categorías (una base)
+# o en paralelo, una base por tienda:
+for t in bristol alex nissei inverfin; do python -m chetek --db data/$t.db recolectar --tiendas $t & done; wait
+python -m chetek --db "data/*.db" comparar
 python -m chetek recolectar --tiendas alex --limite 20
 python -m chetek comparar                         # genera reporte/comparacion.html y .csv
+python -m chetek --db "data/*.db" exportar         # foto de precios: historial/AAAA-MM-DD.csv
 python -m pytest -q
 ```
+
+## Recolección semanal automática
+
+`.github/workflows/recoleccion-semanal.yml` corre **cada lunes a las 03:00 (hora de Paraguay)**, una tienda por job
+en paralelo. Al terminar guarda en la rama `datos`:
+
+- `historial/AAAA-MM-DD.csv`: foto de todos los precios de esa semana (contado, lista y planes de cuotas).
+  Las fotos se acumulan y forman el historial de precios.
+- `reporte/comparacion.html` y `.csv`: la comparación de esa semana.
+
+Se puede lanzar a mano desde *Actions → Recolección semanal → Run workflow*. Para pasar a diario,
+cambiar el `cron` a `"0 6 * * *"`.
 
 ## Cómo funciona
 

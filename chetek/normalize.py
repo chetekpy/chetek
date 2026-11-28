@@ -12,6 +12,16 @@ MARCAS = [
     "philips", "aiwa", "jvc", "hisense", "midas", "zeven", "electrostar", "win", "tokyo", "sansei",
     "panasonic", "jam", "haustec", "blu", "ulefone", "doogee", "umidigi", "cubot", "itel", "google",
     "james", "microsonic", "kalley", "smartlife", "mondial", "toshiba", "roku",
+    # línea blanca
+    "electrolux", "whirlpool", "consul", "brastemp", "midea", "mueller", "continental", "bgh", "tokyo",
+    "electra", "enxuta", "mabe", "frigidaire", "gplus", "goldstar", "prae", "kenwood", "atlas", "colormaq",
+    "suggar", "britania", "esmaltec", "beko", "hitachi", "speed", "comfee", "daewoo", "haier", "ge",
+    # motos
+    "kenton", "yamaha", "honda", "suzuki", "leopard", "star", "taiga", "motomel", "kawasaki", "bajaj",
+    "tvs", "zanella", "mondial", "keller", "buler", "kymco", "royal", "benelli", "cfmoto", "hero", "vince",
+    # sommiers
+    "koala", "suenolar", "parana", "inducol", "simmons", "king koil", "piero", "gani", "nogal", "probel",
+    "ortobom", "castor", "cannon", "dormilona", "dreams",
 ]
 ALIAS_MARCA = {"iphone": "apple", "redmi": "xiaomi", "poco": "xiaomi"}
 
@@ -22,6 +32,7 @@ COLORES = {
     "starlight", "lavanda", "lavender", "mint", "cream", "graphite", "navy", "ocean", "icyblue",
     "cloud", "sky", "light", "dark", "oscuro", "claro", "morado", "cyan", "coral", "aqua", "jade",
     "obsidian", "glacier", "aurora", "ice", "sand", "beige", "marron", "cobre",
+    "blanca", "negra", "roja", "amarilla", "plateada", "dorada", "rojo/negro", "gris/verde",
 }
 RUIDO = {
     "celular", "smartphone", "telefono", "movil", "dual", "sim", "chip", "ds", "duos", "4g", "lte",
@@ -41,6 +52,7 @@ def limpiar(t: str) -> str:
     t = sin_acentos(t.lower())
     t = t.replace('"', " pulg ").replace("”", " pulg ").replace("''", " pulg ")
     t = re.sub(r"\b(pro|max|ultra|note)\+", r"\1 plus", t)  # "Pro+" es otra versión
+    t = re.sub(r"(?<=\d),(?=\d)", ".", t)  # 1,40 -> 1.40
     t = re.sub(r"[()\[\],;:+|]", " ", t)
     return re.sub(r"\s+", " ", t).strip()
 
@@ -54,6 +66,8 @@ class Atributos:
     pulgadas: Optional[int]
     modelo_tokens: tuple[str, ...]
     codigo_modelo: Optional[str]
+    capacidad: Optional[int] = None  # litros (heladeras), kg (lavarropas), cc (motos)
+    medida: Optional[str] = None     # sommiers: "140x190" en cm
 
     @property
     def variantes(self) -> frozenset[str]:
@@ -88,14 +102,67 @@ def _pulgadas(t: str) -> Optional[int]:
     return None
 
 
+_MEDIDAS_NOMBRE = {"1 plaza": "080x190", "plaza y media": "100x190", "1 1/2 plaza": "100x190",
+                   "2 plazas": "140x190", "queen": "160x200", "king": "200x200", "super king": "200x200"}
+
+
+def _medida(t: str) -> Optional[str]:
+    """'140x190', '1,40 x 1,90', '160cm x 200cm', '1.58x1.98' -> '140x190' (cm, redondeado a 10)."""
+    m = re.search(r"\b(\d(?:[.,]\d{1,2})|\d{2,3})\s*(?:cm|mts?|m)?\s*x\s*(\d(?:[.,]\d{1,2})|\d{2,3})\b", t)
+    if m:
+        def cm(x):
+            v = float(x.replace(",", "."))
+            return v * 100 if v < 10 else v
+        a, b = sorted((cm(m.group(1)), cm(m.group(2))))
+        if 70 <= a <= 210 and 170 <= b <= 210:
+            return f"{int(round(a / 10) * 10):03d}x{int(round(b / 10) * 10)}"
+    for k, v in _MEDIDAS_NOMBRE.items():
+        if re.search(rf"\b{k}\b", t):
+            return v
+    return None
+
+
+def _capacidad(t: str, cat: str) -> Optional[int]:
+    pats = {"heladeras": r"\b(\d{2,3})\s*(?:l|lt|lts|litros?)\b",
+            "lavarropas": r"\b(\d{1,2}(?:[.,]\d)?)\s*(?:kg|kilos?|kgs)\b",
+            "motos": r"\b(\d{2,4})\s*(?:cc)?\b"}
+    if cat not in pats:
+        return None
+    if cat == "motos":
+        for x in re.findall(r"\b(\d{2,4})\s*cc\b", t) or re.findall(r"\b(50|100|110|125|135|150|160|180|200|250|300|400|500|650|700|900)\b", t):
+            return int(x)
+        return None
+    m = re.search(pats[cat], t)
+    return int(float(m.group(1).replace(",", "."))) if m else None
+
+
 def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
     t = limpiar(f"{titulo} {categoria_tienda or ''}")
-    if re.search(r"\b(funda|cargador|cable|protector|vidrio|soporte para|auricular|reloj|smartwatch|tablet|case)\b", limpiar(titulo)):
+    tt = limpiar(titulo)
+    if re.search(r"\b(funda|cargador|cable|protector|vidrio|soporte|auricular|reloj|smartwatch|tablet|case|rack|"
+                 r"cubre|almohada|respaldo|cabecera|repuesto|casco|cubierta|filtro|manguera|bateria|control remoto)\b", tt):
         return "accesorios"
+    if re.search(r"\b(motosierra|motobomba|motoguadana)", tt):
+        return "otros"
+    if re.search(r"\b(heladera|refrigerador|heladeras)\b", tt):
+        return "heladeras"
+    if re.search(r"\b(lavarropas?|lavasecarropas?|lavadora|lava y seca)\b", tt):
+        return "lavarropas"
+    if re.search(r"\b(sommier|somier|colchon|colchones|sommiers)\b", tt):
+        return "sommiers"
+    if re.search(r"\b(celular|smartphone|iphone)\b", tt) or re.search(r"\bmotorola\b", tt):
+        return "celulares"
+    if re.search(r"\b(moto|motocicleta|scooter|cuatriciclo|motoneta)\b", tt):
+        return "motos"
     if re.search(r"\b(celular|smartphone|iphone|galaxy [asz]\d+|redmi|celulares)\b", t):
         return "celulares"
     if re.search(r"\b(tv|televisor|televisores|smart tv)\b", t):
         return "televisores"
+    # Sin palabra clave en el título: usar la categoría de la tienda
+    for cat, pat in (("heladeras", r"heladera"), ("lavarropas", r"lavarropa|lavado"), ("sommiers", r"sommier|colchon"),
+                     ("motos", r"\bmotos?\b|motocicleta")):
+        if re.search(pat, t):
+            return cat
     return "otros"
 
 
@@ -104,6 +171,10 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
     cat = detectar_categoria(titulo, categoria_tienda)
     alm, ram = _memoria(t)
     pulg = _pulgadas(t) if cat == "televisores" else None
+    cap = _capacidad(t, cat)
+    med = _medida(t) if cat == "sommiers" else None
+    if med and re.search(r"\bcolch", t) and not re.search(r"\b(sommier|somier|juego|base)\b", t):
+        med += "-solo-colchon"  # un colchón solo no es lo mismo que el juego base + colchón
 
     m = limpiar(marca) if marca else None
     tokens = t.split()
@@ -113,15 +184,31 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
 
     # Tokens de modelo: sin marca, ruido, colores, memoria ni pulgadas
     quitar = (set(RUIDO) | COLORES | set(MARCAS) | {"galaxy"}) - {"redmi", "poco", "note"}
+    quitar |= {"juego", "base", "lts", "lt", "litros", "kg", "cc", "puertas", "puerta", "p", "frio", "humedo", "seco",
+               "no", "frost", "inox", "inoxidable", "carga", "frontal", "superior", "automatico", "automatica",
+               "x", "cm", "mts", "y", "medio", "plaza", "plazas", "queen", "king", "unica", "motocicleta", "inverter",
+               "heladera", "refrigerador", "lavarropas", "lavarropa", "lavasecarropas", "moto", "sommier",
+               "somier", "colchon", "colhon", "sommiers", "combo", "para", "motoneta", "electrica", "colchones", "cub", "abs"}
+    quitar |= {str(y) for y in range(2018, 2031)}
     t2 = re.sub(r"\b\d+\s*(gb|tb)\b|\b\d+\s*/\s*\d+\s*gb\b|\b\d{2,3}\s*pulg\b|/", " ", t)
+    t2 = re.sub(r"\b\d+(?:[.,]\d+)?\s*(?:l|lt|lts|litros?|kg|kgs|kilos?|cc|cm|mts?|m)\b", " ", t2)
+    t2 = re.sub(r"\b\d(?:[.,]\d{1,2})?\s*x\s*\d(?:[.,]\d{1,2})?\b|\b\d{2,3}\s*x\s*\d{2,3}\b", " ", t2)
+    t2 = re.sub(r"(?<=[a-z])-(?=\d)|(?<=\d)-(?=[a-z])", "", t2)  # DC-44 -> dc44
     modelo = tuple(tok for tok in t2.replace("-", " ").split() if tok not in quitar)
+    if cat == "motos":
+        # sin cilindrada ni códigos internos largos (ej. 5901383an)
+        modelo = tuple(tok for tok in modelo if tok != str(cap) and not re.fullmatch(r"\d{6,}[a-z]*", tok))
 
     # Código de modelo (ej. UN55DU7000, 43S5400A, L32M6-6ARG): letras+números, 5+ caracteres
     codigo = None
     for tok in re.findall(r"\b[a-z0-9]+(?:-[a-z0-9]+)*\b", t):
         compacto = tok.replace("-", "")
-        if len(compacto) >= 6 and re.search(r"[a-z]", compacto) and re.search(r"\d{2}", compacto) \
-                and not re.fullmatch(r"\d+(gb|tb|mah|mp|hz|w)", compacto):
+        minimo = 6 if cat in ("televisores", "celulares") else 4
+        if len(compacto) >= minimo and re.search(r"[a-z]", compacto) and re.search(r"\d{2}", compacto) \
+                and not re.fullmatch(r"\d+(gb|tb|mah|mp|hz|w|l|lt|lts|kg|cc|cm|btu|v|rpm)", compacto) \
+                and compacto not in ("4k", "5g"):
             codigo = compacto.upper()
             break
-    return Atributos(cat, m, alm, ram, pulg, modelo, codigo)
+    if cat in ("sommiers", "motos"):
+        codigo = None
+    return Atributos(cat, m, alm, ram, pulg, modelo, codigo, cap, med)

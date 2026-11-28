@@ -1,0 +1,79 @@
+# Recolección semanal de precios (lunes 03:00 hora de Paraguay = 06:00 UTC).
+# Cada tienda corre en paralelo; al final se arma el reporte y se guarda la foto semanal
+# en la rama `datos` (historial/AAAA-MM-DD.csv + reporte/).
+name: Recolección semanal
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recoleccion
+  cancel-in-progress: false
+
+jobs:
+  recolectar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        tienda: [bristol, gonzalito, alex, electroban, gonzalezgimenez, olier, suenolar, koala, nissei, inverfin, chacomer, electrojet]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m chetek --db data/${{ matrix.tienda }}.db recolectar --tiendas ${{ matrix.tienda }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db-${{ matrix.tienda }}
+          path: data/${{ matrix.tienda }}.db
+          retention-days: 7
+
+  publicar:
+    needs: recolectar
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: db-*
+          path: data
+          merge-multiple: true
+      - name: Comparar y exportar foto semanal
+        run: |
+          ls -la data
+          python -m chetek --db "data/*.db" comparar --salida salida/reporte
+          python -m chetek --db "data/*.db" exportar --salida salida/historial
+      - name: Guardar en la rama datos
+        run: |
+          git config user.name "chetek-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin datos >/dev/null; then
+            git fetch origin datos
+            git worktree add ../datos origin/datos
+            git -C ../datos switch -c datos
+          else
+            git worktree add --detach ../datos
+            git -C ../datos switch --orphan datos
+          fi
+          mkdir -p ../datos/historial ../datos/reporte
+          cp salida/historial/*.csv ../datos/historial/
+          cp salida/reporte/* ../datos/reporte/
+          cd ../datos
+          git add historial reporte
+          git commit -m "Recolección semanal $(date -u +%F)" || exit 0
+          git push origin datos

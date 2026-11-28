@@ -24,7 +24,7 @@ query($cat: String!, $page: Int!) {
 }"""
 
 # category_id de Nissei por categoría de Chetek
-CATEGORIAS_NISSEI = {"celulares": "287", "televisores": "258"}
+CATEGORIAS_NISSEI = {"celulares": "287", "televisores": "258", "heladeras": "1064", "lavarropas": "1173"}
 
 
 def item_a_oferta(it: dict, tienda: str, base: str, cat: str) -> Oferta | None:
@@ -49,6 +49,8 @@ def item_a_oferta(it: dict, tienda: str, base: str, cat: str) -> Oferta | None:
 def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
     n = 0
     for cat in categorias:
+        if cat not in CATEGORIAS_NISSEI:
+            continue
         cid, page, total = CATEGORIAS_NISSEI[cat], 1, 1
         while page <= total:
             d = cliente.post_json(base + "/graphql", {"query": QUERY, "variables": {"cat": cid, "page": page}})

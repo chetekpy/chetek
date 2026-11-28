@@ -2,6 +2,7 @@
 
   python -m chetek recolectar [--tiendas bristol,alex] [--categorias celulares,televisores] [--limite N]
   python -m chetek comparar   [--salida reporte]
+  python -m chetek exportar   [--salida historial]   # foto semanal de precios en CSV
 """
 from __future__ import annotations
 
@@ -13,7 +14,7 @@ from . import db
 from .http import BloqueadoError, Cliente
 from .match import agrupar
 from .report import comparables, escribir_csv, escribir_html
-from .tiendas import PROTOTIPO, TIENDAS
+from .tiendas import EXTRA, PROTOTIPO, TIENDAS
 
 
 def recolectar(args) -> None:
@@ -22,11 +23,11 @@ def recolectar(args) -> None:
     cliente = Cliente(pausa=args.pausa)
     cats = args.categorias.split(",")
     for clave in args.tiendas.split(","):
-        t = TIENDAS[clave]
+        t = {**TIENDAS, **EXTRA}[clave]
         print(f"== {t['nombre']} ==")
         inicio, lote, n = time.time(), [], 0
         try:
-            for o in t["recolector"].recolectar(cliente, clave, t["base"], cats, args.limite):
+            for o in t["recolector"](cliente, clave, t["base"], cats, args.limite):
                 lote.append(o)
                 n += 1
                 if len(lote) >= 25:
@@ -42,8 +43,7 @@ def recolectar(args) -> None:
 
 
 def comparar(args) -> None:
-    con = db.conectar(args.db)
-    ofertas = db.cargar(con)
+    ofertas = _cargar_todas(args.db)
     grupos = agrupar(ofertas)
     comp = comparables(grupos)
     resumen = {}
@@ -56,19 +56,46 @@ def comparar(args) -> None:
     print(f"{len(ofertas)} ofertas, {len(grupos)} productos, {len(comp)} en 2+ tiendas -> {args.salida}/")
 
 
+def _cargar_todas(ruta: str):
+    import glob
+    rutas = sorted(glob.glob(ruta)) if "*" in ruta else [ruta]
+    return [o for r in rutas for o in db.cargar(db.conectar(r))]
+
+
+def exportar(args) -> None:
+    """Foto de precios del día: un CSV por semana que se acumula como historial."""
+    import csv
+    from datetime import date
+    ofertas = _cargar_todas(args.db)
+    os.makedirs(args.salida, exist_ok=True)
+    ruta = os.path.join(args.salida, f"{args.fecha or date.today().isoformat()}.csv")
+    with open(ruta, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["tienda", "sku_tienda", "titulo", "marca", "contado", "precio_lista", "en_stock", "planes", "url"])
+        for o in sorted(ofertas, key=lambda o: (o.tienda, o.sku_tienda)):
+            planes = " ".join(f"{p.n_cuotas}x{p.monto_cuota}" for p in sorted(o.planes, key=lambda p: p.n_cuotas))
+            w.writerow([o.tienda, o.sku_tienda, o.titulo, o.marca or "", o.precio_contado, o.precio_lista or "",
+                        "" if o.en_stock is None else int(o.en_stock), planes, o.url])
+    print(f"{len(ofertas)} ofertas -> {ruta}")
+
+
 def main() -> None:
     p = argparse.ArgumentParser(prog="chetek")
     p.add_argument("--db", default="data/chetek.db")
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("recolectar")
     r.add_argument("--tiendas", default=",".join(PROTOTIPO))
-    r.add_argument("--categorias", default="celulares,televisores")
+    r.add_argument("--categorias", default="celulares,televisores,heladeras,lavarropas,motos,sommiers")
     r.add_argument("--limite", type=int, default=None)
     r.add_argument("--pausa", type=float, default=1.5, help="segundos entre pedidos a la misma tienda")
     r.set_defaults(fn=recolectar)
     c = sub.add_parser("comparar")
     c.add_argument("--salida", default="reporte")
     c.set_defaults(fn=comparar)
+    e = sub.add_parser("exportar")
+    e.add_argument("--salida", default="historial")
+    e.add_argument("--fecha", default=None, help="AAAA-MM-DD (por defecto, hoy)")
+    e.set_defaults(fn=exportar)
     args = p.parse_args()
     args.fn(args)
 
