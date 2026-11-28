@@ -11,7 +11,7 @@ import os
 import time
 
 from . import db
-from .http import BloqueadoError, Cliente
+from .http import BloqueadoError, Cliente, TopePedidosError
 from .match import agrupar
 from .report import comparables, escribir_csv, escribir_html
 from .tiendas import EXTRA, PROTOTIPO, TIENDAS
@@ -20,7 +20,7 @@ from .tiendas import EXTRA, PROTOTIPO, TIENDAS
 def recolectar(args) -> None:
     os.makedirs(os.path.dirname(args.db) or ".", exist_ok=True)
     con = db.conectar(args.db)
-    cliente = Cliente(pausa=args.pausa)
+    cliente = Cliente(pausa=args.pausa, max_pedidos=args.max_pedidos or None)
     cats = args.categorias.split(",")
     for clave in args.tiendas.split(","):
         t = {**TIENDAS, **EXTRA}[clave]
@@ -36,6 +36,8 @@ def recolectar(args) -> None:
                     print(f"  {n} ofertas...")
         except BloqueadoError as e:
             print(f"  BLOQUEADO: {e}")
+        except TopePedidosError as e:
+            print(f"  TOPE: {e}")
         except Exception as e:
             print(f"  ERROR: {e}")
         db.guardar(con, lote)
@@ -87,7 +89,8 @@ def main() -> None:
     r.add_argument("--tiendas", default=",".join(PROTOTIPO))
     r.add_argument("--categorias", default="celulares,televisores,heladeras,lavarropas,motos,sommiers")
     r.add_argument("--limite", type=int, default=None)
-    r.add_argument("--pausa", type=float, default=1.5, help="segundos entre pedidos a la misma tienda")
+    r.add_argument("--pausa", type=float, default=3.0, help="segundos entre pedidos a la misma tienda (±30 %%)")
+    r.add_argument("--max-pedidos", type=int, default=2500, help="tope de pedidos por tienda (0 = sin tope)")
     r.set_defaults(fn=recolectar)
     c = sub.add_parser("comparar")
     c.add_argument("--salida", default="reporte")
