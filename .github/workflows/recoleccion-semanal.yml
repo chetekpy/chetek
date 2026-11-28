@@ -1,5 +1,6 @@
-# Recolección semanal de precios (lunes 03:00 hora de Paraguay = 06:00 UTC).
-# Cada tienda corre en paralelo; al final se arma el reporte y se guarda la foto semanal
+# Recolección semanal de precios: los lunes, arranca a una hora al azar entre las 03:00 y las 06:00
+# (hora de Paraguay), para no pegarle a las tiendas siempre en el mismo momento.
+# Cada tienda corre en paralelo, despacio (~3 s entre páginas); al final se arma el reporte y se guarda la foto semanal
 # en la rama `datos` (historial/AAAA-MM-DD.csv + reporte/).
 name: Recolección semanal
 
@@ -16,9 +17,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  recolectar:
+  esperar:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 200
+    steps:
+      - name: Espera al azar (0 a 3 horas)
+        if: github.event_name == 'schedule'
+        run: |
+          s=$((RANDOM % 10800))
+          echo "Esperando $((s / 60)) minutos"
+          sleep $s
+
+  recolectar:
+    needs: esperar
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
