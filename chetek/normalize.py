@@ -188,15 +188,16 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
                "no", "frost", "inox", "inoxidable", "carga", "frontal", "superior", "automatico", "automatica",
                "x", "cm", "mts", "y", "medio", "plaza", "plazas", "queen", "king", "unica", "motocicleta", "inverter",
                "heladera", "refrigerador", "lavarropas", "lavarropa", "lavasecarropas", "moto", "sommier",
-               "somier", "colchon", "colhon", "sommiers", "combo", "para", "motoneta", "electrica", "colchones"}
+               "somier", "colchon", "colhon", "sommiers", "combo", "para", "motoneta", "electrica", "colchones", "cub", "abs"}
     quitar |= {str(y) for y in range(2018, 2031)}
     t2 = re.sub(r"\b\d+\s*(gb|tb)\b|\b\d+\s*/\s*\d+\s*gb\b|\b\d{2,3}\s*pulg\b|/", " ", t)
     t2 = re.sub(r"\b\d+(?:[.,]\d+)?\s*(?:l|lt|lts|litros?|kg|kgs|kilos?|cc|cm|mts?|m)\b", " ", t2)
     t2 = re.sub(r"\b\d(?:[.,]\d{1,2})?\s*x\s*\d(?:[.,]\d{1,2})?\b|\b\d{2,3}\s*x\s*\d{2,3}\b", " ", t2)
     t2 = re.sub(r"(?<=[a-z])-(?=\d)|(?<=\d)-(?=[a-z])", "", t2)  # DC-44 -> dc44
     modelo = tuple(tok for tok in t2.replace("-", " ").split() if tok not in quitar)
-    if cat == "motos" and cap:
-        modelo = tuple(tok for tok in modelo if tok != str(cap))
+    if cat == "motos":
+        # sin cilindrada ni códigos internos largos (ej. 5901383an)
+        modelo = tuple(tok for tok in modelo if tok != str(cap) and not re.fullmatch(r"\d{6,}[a-z]*", tok))
 
     # Código de modelo (ej. UN55DU7000, 43S5400A, L32M6-6ARG): letras+números, 5+ caracteres
     codigo = None

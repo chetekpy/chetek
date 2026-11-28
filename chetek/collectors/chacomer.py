@@ -1,6 +1,10 @@
 """Recolector para Chacomer (Magento con GraphQL cerrado).
 
-Fuente: 5 sitemaps en /media/sitemap-chacomer/ -> página .html del producto, con:
+Su robots.txt bloquea /media/ (donde están los sitemaps) y toda URL con "?" (paginación),
+así que se usan solo las páginas de categoría permitidas (primera página, hasta 36 productos)
+y las páginas de producto enlazadas. Cubre las motos Kenton/Yamaha y parte de electrodomésticos.
+
+Página .html del producto:
 - precio final y "precio habitual" en data-price-amount,
 - código de modelo en data-product-sku (ej. DC44) y marca en meta product:brand,
 - planes de cuotas propios en <select class="installments">.
@@ -13,7 +17,7 @@ from typing import Iterator
 from urllib.parse import urlsplit
 
 from ..models import Oferta, PlanCuotas
-from .base import a_entero, filtrar_por_categoria, locs
+from .base import a_entero, filtrar_por_categoria
 
 _FINAL_RE = re.compile(r'data-price-amount="(\d+)"\s+data-price-type="finalPrice"')
 _OLD_RE = re.compile(r'data-price-amount="(\d+)"\s+data-price-type="oldPrice"')
@@ -26,7 +30,6 @@ _STOCK_RE = re.compile(r'"item_stock_status":"([^"]*)"')
 _IMG_RE = re.compile(r'<meta property="og:image" content="([^"]*)"')
 _INST_RE = re.compile(r'<select class="installments">(.*?)</select>', re.S)
 _OPT_RE = re.compile(r'>\s*(\d+)\s*x\s*PYG\s*([\d.]+)\s*<')
-SITEMAPS = [f"/media/sitemap-chacomer/sitemap-1-{i}.xml" for i in range(1, 6)]
 
 
 def parsear_producto(html: str, tienda: str, url: str) -> Oferta | None:
@@ -49,8 +52,10 @@ def parsear_producto(html: str, tienda: str, url: str) -> Oferta | None:
         titulo = titulo.encode("latin-1").decode("utf-8")
     except UnicodeError:
         pass
+    titulo = titulo.replace("\\/", "/")
     modelo = htmlmod.unescape(sku.group(1)) if sku else None
-    if modelo and modelo.lower() not in titulo.lower():
+    # El SKU suele ser el código de modelo (ej. DC44); los códigos internos numéricos (5901383AN) no se agregan.
+    if modelo and modelo.lower() not in titulo.lower() and not re.match(r"\d{5}", modelo):
         titulo = f"{titulo} {modelo}"  # el código de modelo ayuda al matching
     stock = _STOCK_RE.search(html)
     img = _IMG_RE.search(html)
@@ -75,14 +80,27 @@ def _slug(u: str) -> str:
     return path[:-5] if path.endswith(".html") and "/" not in path else ""
 
 
+# Páginas de categoría permitidas por robots.txt (sin "?"). Muestran hasta 36 productos cada una;
+# la paginación (?p=2) está bloqueada, así que se cubre lo que aparece en la primera página.
+PAGINAS_CATEGORIA = {
+    "motos": ["/moto.html", "/moto/kenton.html", "/moto/yamaha.html", "/moto/electricas.html"],
+    "heladeras": ["/hogar/electrodomesticos.html", "/"],
+    "lavarropas": ["/hogar/electrodomesticos.html", "/"],
+    "televisores": ["/hogar/electrodomesticos.html"],
+}
+_LINK_RE = re.compile(r'href="(https://www\.chacomer\.com\.py/[a-z0-9-]+\.html)"')
+
+
 def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
-    urls: list[str] = []
-    for sm in SITEMAPS:
+    """Lee las páginas de categoría (permitidas) y luego cada producto enlazado."""
+    paginas = sorted({p for c in categorias for p in PAGINAS_CATEGORIA.get(c, [])})
+    urls: set[str] = set()
+    for p in paginas:
         try:
-            urls += locs(cliente.get(base + sm))
+            urls |= set(filtrar_por_categoria(_LINK_RE.findall(cliente.get(base + p)), categorias, _slug))
         except Exception as e:
-            print(f"  [{tienda}] sitemap {sm}: {e}")
-    for u in filtrar_por_categoria(urls, categorias, _slug)[:limite]:
+            print(f"  [{tienda}] categoría {p}: {e}")
+    for u in sorted(urls)[:limite]:
         try:
             o = parsear_producto(cliente.get(u), tienda, u)
         except Exception as e:

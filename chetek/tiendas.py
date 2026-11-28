@@ -12,13 +12,12 @@ TIENDAS = {
     "koala": {"nombre": "Koala", "base": "https://www.koala.com.py", "recolector": porta.recolectar_api},
     "nissei": {"nombre": "Nissei", "base": "https://nissei.com/py", "recolector": magento_graphql.recolectar},
     "inverfin": {"nombre": "Inverfin", "base": "https://inverfin.com.py", "recolector": shopify.recolectar},
+    "chacomer": {"nombre": "Chacomer", "base": "https://www.chacomer.com.py", "recolector": chacomer.recolectar},
     "electrojet": {"nombre": "Electrojet", "base": "https://electrojet.com.py", "recolector": electrojet.recolectar},
-    # Electrofácil (electrofacil.com.py): el sitio no responde al 28/11/2026.
+    # Electrofácil: descartada (el sitio no responde, 28/11/2026).
 }
 
 PROTOTIPO = list(TIENDAS)
 
-# Chacomer: el recolector funciona por página de producto, pero su robots.txt bloquea /media/
-# (donde están sus sitemaps) y las URLs con "?" (paginación de categorías). Queda fuera de la
-# corrida por defecto hasta acordar un acceso (feed o permiso) con la tienda.
-EXTRA = {"chacomer": {"nombre": "Chacomer", "base": "https://www.chacomer.com.py", "recolector": chacomer.recolectar}}
+# Chacomer: solo primera página de cada categoría (robots.txt bloquea la paginación y los sitemaps).
+EXTRA: dict = {}

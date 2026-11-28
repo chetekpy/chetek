@@ -2,6 +2,7 @@
 
   python -m chetek recolectar [--tiendas bristol,alex] [--categorias celulares,televisores] [--limite N]
   python -m chetek comparar   [--salida reporte]
+  python -m chetek exportar   [--salida historial]   # foto semanal de precios en CSV
 """
 from __future__ import annotations
 
@@ -42,9 +43,7 @@ def recolectar(args) -> None:
 
 
 def comparar(args) -> None:
-    import glob
-    rutas = sorted(glob.glob(args.db)) if "*" in args.db else [args.db]
-    ofertas = [o for r in rutas for o in db.cargar(db.conectar(r))]
+    ofertas = _cargar_todas(args.db)
     grupos = agrupar(ofertas)
     comp = comparables(grupos)
     resumen = {}
@@ -55,6 +54,29 @@ def comparar(args) -> None:
     escribir_csv(comp, os.path.join(args.salida, "comparacion.csv"))
     escribir_html(comp, os.path.join(args.salida, "comparacion.html"), resumen)
     print(f"{len(ofertas)} ofertas, {len(grupos)} productos, {len(comp)} en 2+ tiendas -> {args.salida}/")
+
+
+def _cargar_todas(ruta: str):
+    import glob
+    rutas = sorted(glob.glob(ruta)) if "*" in ruta else [ruta]
+    return [o for r in rutas for o in db.cargar(db.conectar(r))]
+
+
+def exportar(args) -> None:
+    """Foto de precios del día: un CSV por semana que se acumula como historial."""
+    import csv
+    from datetime import date
+    ofertas = _cargar_todas(args.db)
+    os.makedirs(args.salida, exist_ok=True)
+    ruta = os.path.join(args.salida, f"{args.fecha or date.today().isoformat()}.csv")
+    with open(ruta, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["tienda", "sku_tienda", "titulo", "marca", "contado", "precio_lista", "en_stock", "planes", "url"])
+        for o in sorted(ofertas, key=lambda o: (o.tienda, o.sku_tienda)):
+            planes = " ".join(f"{p.n_cuotas}x{p.monto_cuota}" for p in sorted(o.planes, key=lambda p: p.n_cuotas))
+            w.writerow([o.tienda, o.sku_tienda, o.titulo, o.marca or "", o.precio_contado, o.precio_lista or "",
+                        "" if o.en_stock is None else int(o.en_stock), planes, o.url])
+    print(f"{len(ofertas)} ofertas -> {ruta}")
 
 
 def main() -> None:
@@ -70,6 +92,10 @@ def main() -> None:
     c = sub.add_parser("comparar")
     c.add_argument("--salida", default="reporte")
     c.set_defaults(fn=comparar)
+    e = sub.add_parser("exportar")
+    e.add_argument("--salida", default="historial")
+    e.add_argument("--fecha", default=None, help="AAAA-MM-DD (por defecto, hoy)")
+    e.set_defaults(fn=exportar)
     args = p.parse_args()
     args.fn(args)
 

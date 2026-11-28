@@ -126,7 +126,7 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
             bloques[("tv", a.marca, a.pulgadas)].append(i)
         elif a.categoria in ("heladeras", "lavarropas") and a.marca:
             bloques[("electro", a.categoria, a.marca)].append(i)
-        elif a.categoria == "motos" and a.marca and a.capacidad:
+        elif a.categoria == "motos" and a.marca:
             bloques[("tokens", "motos", a.marca, a.capacidad)].append(i)
         elif a.categoria == "sommiers" and a.marca and a.medida:
             bloques[("tokens", "sommiers", a.marca, a.medida)].append(i)

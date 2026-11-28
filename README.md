@@ -18,8 +18,8 @@ Categorías: celulares, televisores, heladeras, lavarropas, motos y sommiers.
 | Nissei | Magento 2 | GraphQL público | con tarjetas bancarias (no propias) |
 | Inverfin | Shopify | `products.json` + HTML de colecciones | propias |
 | Electrojet | Next.js propio | sitemap + HTML | propias |
-| Chacomer | Magento | recolector listo, **desactivado**: su robots.txt bloquea `/media/` (sitemaps) y la paginación | propias |
-| Electrofácil | ? | el sitio no responde (28/11/2026) | ? |
+| Chacomer | Magento | solo la primera página de motos y electrodomésticos (robots.txt bloquea `/media/` y la paginación; ~80 productos) | propias |
+| ~~Electrofácil~~ | | descartada (el sitio no responde) | |
 
 ## Uso
 
@@ -31,8 +31,21 @@ for t in bristol alex nissei inverfin; do python -m chetek --db data/$t.db recol
 python -m chetek --db "data/*.db" comparar
 python -m chetek recolectar --tiendas alex --limite 20
 python -m chetek comparar                         # genera reporte/comparacion.html y .csv
+python -m chetek --db "data/*.db" exportar         # foto de precios: historial/AAAA-MM-DD.csv
 python -m pytest -q
 ```
+
+## Recolección semanal automática
+
+`.github/workflows/recoleccion-semanal.yml` corre **cada lunes a las 03:00 (hora de Paraguay)**, una tienda por job
+en paralelo. Al terminar guarda en la rama `datos`:
+
+- `historial/AAAA-MM-DD.csv`: foto de todos los precios de esa semana (contado, lista y planes de cuotas).
+  Las fotos se acumulan y forman el historial de precios.
+- `reporte/comparacion.html` y `.csv`: la comparación de esa semana.
+
+Se puede lanzar a mano desde *Actions → Recolección semanal → Run workflow*. Para pasar a diario,
+cambiar el `cron` a `"0 6 * * *"`.
 
 ## Cómo funciona
 

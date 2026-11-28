@@ -119,3 +119,11 @@ def test_matching_moto():
         _o("alex", "MOTO KENTON GTR 200", 11_000_000),
     ])
     assert sorted(len(g.ofertas) for g in gs) == [1, 2]
+
+
+def test_matching_moto_chacomer_con_codigo_interno():
+    gs = agrupar([
+        _o("chacomer", "MOTOCICLETA CUB/MOTONETA KENTON BLITZ 110 DLX + 59012249", 6_669_000),
+        _o("gonzalezgimenez", "Moto Kenton Blitz 110 DLX Blanco", 6_744_000),
+    ])
+    assert len(gs) == 1
