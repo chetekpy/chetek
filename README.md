@@ -65,9 +65,10 @@ cambiar el `cron` a `"0 6 * * *"`.
 Página estática, sin servidor: lee `reporte/comparacion.csv` y `reporte/info.json` de la rama `datos`
 y se publica gratis en **Cloudflare Pages** (rama de producción: `datos`, sin comando de build, carpeta `/`).
 
-- `index.html` + `app.js`: buscador, "las mejores ofertas de la semana", contado y cuotas. La tabla con todas las
-  tiendas se abre después de dejar nombre y celular (con consentimiento; la CI no se pide).
-- `redes.html`: arma solo, con los precios del último lunes, 12 imágenes 1080×1350 para Instagram/Facebook,
+- `index.html` + `app.js`: buscador y "las mejores ofertas de la semana". Sin registro se ve el producto, en cuántas
+  tiendas está y la diferencia de precio; la tienda más barata, los precios y la tabla con todas las
+  tiendas se ven recién después de dejar nombre y celular (con consentimiento; la CI no se pide).
+- `redes.html` (nunca muestra la tienda más barata ni su precio): arma solo, con los precios del último lunes, 12 imágenes 1080×1350 para Instagram/Facebook,
   un video vertical para TikTok/Reels y el texto de la publicación.
 - `privacidad.html`: política de privacidad. `config.js`: dirección del registro, contacto y dirección pública.
 - Registros: `registro/apps-script.gs` guarda cada registro en una planilla privada de Google

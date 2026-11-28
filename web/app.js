@@ -9,20 +9,32 @@
 
   let PRODS = [], OFERTAS = [], cat = "", pendiente = null;
 
-  function tarjeta(p) {
+  // Sin registro no se muestra dónde está más barato ni el precio: eso se "compra" con nombre y celular.
+  function cajas(p) {
     const c = p.mejorContado, q = p.mejorCuotas;
-    return `<article class="prod" data-id="${esc(p.id)}">
-      <div class="cat">${esc(D.CATEGORIAS[p.categoria] || p.categoria)} · en ${p.ofertas.length} tiendas</div>
-      <h3>${esc(p.nombre)}</h3>
-      <div class="mejores">
+    if (!registrado()) {
+      return `<div class="mejores bloq">
+        <div class="caja"><div class="et">Más barato al contado</div><div class="pr">Gs. ●.●●●.●●●</div><div class="ti">en 🔒 ●●●●●●</div></div>
+        <div class="caja"><div class="et">Más barato en cuotas</div><div class="pr">●● × Gs. ●●●.●●●</div><div class="ti">en 🔒 ●●●●●●</div></div>
+      </div>`;
+    }
+    return `<div class="mejores">
         <div class="caja"><div class="et">Más barato al contado</div><div class="pr">${D.gs(c.contado)}</div><div class="ti">en <b>${esc(p.dondeContado)}</b></div></div>
         <div class="caja"><div class="et">Más barato en cuotas</div>${q
           ? `<div class="pr">${esc(q.cuota.replace(" x ", " × "))}</div><div class="ti">total ${D.gs(q.total)} en <b>${esc(q.tiendaNombre)}</b></div>`
           : `<div class="ti">Ninguna tienda publica cuotas</div>`}</div>
-      </div>
+      </div>`;
+  }
+
+  function tarjeta(p) {
+    const reg = registrado();
+    return `<article class="prod" data-id="${esc(p.id)}">
+      <div class="cat">${esc(D.CATEGORIAS[p.categoria] || p.categoria)} · en ${p.ofertas.length} tiendas</div>
+      <h3>${esc(p.nombre)}</h3>
+      ${cajas(p)}
       ${p.ahorro > 0 ? `<div class="ahorro">Entre tiendas hay hasta <b>${D.gs(p.ahorro)}</b> de diferencia al contado.</div>` : ""}
       <div class="detalle"></div>
-      <button class="btn ver" type="button">Ver las ${p.ofertas.length} tiendas</button>
+      <button class="btn ver" type="button">${reg ? `Ver las ${p.ofertas.length} tiendas` : "¿Dónde está más barato? Ver gratis"}</button>
     </article>`;
   }
 
@@ -99,12 +111,15 @@
       await fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", body: datos });
       try { localStorage.setItem(CLAVE, JSON.stringify({ t: Date.now() })); } catch {}
       $("modal").classList.remove("on");
-      if (pendiente) abrir(pendiente);
+      const id = pendiente && pendiente.dataset.id;
       pendiente = null;
+      mostrar();
+      const art = id && document.querySelector(`.prod[data-id="${CSS.escape(id)}"]`);
+      if (art) { abrir(art); art.scrollIntoView({ block: "start" }); }
     } catch {
       err.textContent = "No pudimos enviar. Revisá tu conexión e intentá de nuevo.";
     } finally {
-      btn.disabled = false; btn.textContent = "Ver la comparación";
+      btn.disabled = false; btn.textContent = "Mostrarme dónde está más barato";
     }
   }
 

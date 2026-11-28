@@ -48,3 +48,4 @@ h2{font-size:19px;margin:26px 0 10px}
 .oculto{position:absolute;left:-9999px}
 .pie{text-align:center;color:var(--gris);font-size:13px;margin-top:30px}
 .vacio{background:#fff;border-radius:12px;padding:20px;text-align:center;color:var(--gris)}
+.bloq .pr,.bloq .ti{filter:blur(1.5px);color:#7a8580;user-select:none}
