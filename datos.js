@@ -1,0 +1,104 @@
+// Lectura de la comparación semanal (reporte/comparacion.csv) y armado de productos y ofertas.
+(function () {
+  const TIENDAS = {
+    bristol: "Bristol", gonzalito: "Tienda Gonzalito", alex: "Alex", electroban: "Electroban",
+    gonzalezgimenez: "González Giménez", olier: "Olier", suenolar: "Sueñolar", koala: "Koala",
+    nissei: "Nissei", inverfin: "Inverfin", chacomer: "Chacomer", electrojet: "Electrojet",
+  };
+  const CATEGORIAS = {
+    celulares: "Celulares", televisores: "Televisores", heladeras: "Heladeras",
+    lavarropas: "Lavarropas", motos: "Motos", sommiers: "Sommiers",
+  };
+
+  function parseCSV(txt) {
+    const filas = [];
+    let fila = [], campo = "", q = false;
+    for (let i = 0; i < txt.length; i++) {
+      const c = txt[i];
+      if (q) {
+        if (c === '"') { if (txt[i + 1] === '"') { campo += '"'; i++; } else q = false; }
+        else campo += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { fila.push(campo); campo = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && txt[i + 1] === "\n") i++;
+        fila.push(campo); campo = "";
+        if (fila.length > 1 || fila[0] !== "") filas.push(fila);
+        fila = [];
+      } else campo += c;
+    }
+    if (campo !== "" || fila.length) { fila.push(campo); filas.push(fila); }
+    const cab = filas.shift();
+    return filas.map((f) => Object.fromEntries(cab.map((k, j) => [k, f[j] ?? ""])));
+  }
+
+  const num = (s) => (s === "" || s == null ? null : Number(s));
+  const gs = (n) => (n == null ? "" : "Gs. " + Math.round(n).toLocaleString("es-PY").replace(/,/g, "."));
+  const sinAcentos = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+  function armarProductos(filas) {
+    const grupos = new Map();
+    for (const r of filas) {
+      if (!grupos.has(r.grupo)) grupos.set(r.grupo, { id: r.grupo, nombre: r.producto, categoria: r.categoria, ofertas: [] });
+      grupos.get(r.grupo).ofertas.push({
+        tienda: r.tienda, tiendaNombre: TIENDAS[r.tienda] || r.tienda, titulo: r.titulo_tienda,
+        contado: num(r.contado), lista: num(r.precio_lista), cuota: r.plan_cuota_mas_baja,
+        total: num(r.total_financiado), recargo: num(r.recargo_pct), url: r.url,
+        tieneCuotas: num(r.total_financiado) != null,
+      });
+    }
+    const prods = [];
+    for (const g of grupos.values()) {
+      g.ofertas.sort((a, b) => a.contado - b.contado);
+      const conCuotas = g.ofertas.filter((o) => o.tieneCuotas).sort((a, b) => a.total - b.total);
+      g.mejorContado = g.ofertas[0];
+      g.peorContado = g.ofertas[g.ofertas.length - 1];
+      g.mejorCuotas = conCuotas[0] || null;
+      const empatadas = g.ofertas.filter((o) => o.contado === g.mejorContado.contado).map((o) => o.tiendaNombre);
+      g.dondeContado = empatadas.length > 1 ? empatadas.slice(0, -1).join(", ") + " y " + empatadas[empatadas.length - 1] : empatadas[0];
+      g.ahorro = g.peorContado.contado - g.mejorContado.contado;
+      g.ahorroPct = g.peorContado.contado ? g.ahorro / g.peorContado.contado : 0;
+      g.texto = sinAcentos([g.nombre, CATEGORIAS[g.categoria] || g.categoria, ...g.ofertas.map((o) => o.titulo + " " + o.tiendaNombre)].join(" "));
+      prods.push(g);
+    }
+    return prods;
+  }
+
+  // Las mejores ofertas de la semana: mayor diferencia en guaraníes entre la tienda más barata y la más cara,
+  // sin repetir producto y con un máximo por categoría para que haya variedad.
+  // Primero los que están en 3 o más tiendas (la diferencia es más confiable que entre solo 2).
+  function mejoresOfertas(prods, n = 10, maxPorCategoria = 3) {
+    const orden = [...prods].filter((p) => p.ofertas.length >= 2 && p.ahorro > 0 && p.ahorroPct < 0.6)
+      .sort((a, b) => (b.ofertas.length >= 3) - (a.ofertas.length >= 3) || b.ahorro - a.ahorro);
+    const out = [], porCat = {}, vistos = new Set();
+    for (const p of orden) {
+      const clave = sinAcentos(p.nombre).replace(/[^a-z0-9]/g, "");
+      if (vistos.has(clave) || (porCat[p.categoria] || 0) >= maxPorCategoria) continue;
+      vistos.add(clave); porCat[p.categoria] = (porCat[p.categoria] || 0) + 1;
+      out.push(p);
+      if (out.length >= n) break;
+    }
+    return out;
+  }
+
+  async function cargar() {
+    const [csv, info] = await Promise.all([
+      fetch("reporte/comparacion.csv", { cache: "no-cache" }).then((r) => {
+        // Si el archivo no existe, algunos hostings devuelven la página principal (HTML) en su lugar.
+        if (!r.ok || (r.headers.get("content-type") || "").includes("text/html")) throw new Error("sin datos");
+        return r.text();
+      }),
+      fetch("reporte/info.json", { cache: "no-cache" }).then((r) => (r.ok && (r.headers.get("content-type") || "").includes("json") ? r.json() : {})).catch(() => ({})),
+    ]);
+    const prods = armarProductos(parseCSV(csv));
+    return { prods, fecha: info.fecha || null };
+  }
+
+  function fechaLinda(iso) {
+    if (!iso) return "";
+    const [a, m, d] = iso.slice(0, 10).split("-");
+    return `${d}/${m}/${a}`;
+  }
+
+  window.ChetekDatos = { cargar, mejoresOfertas, gs, sinAcentos, fechaLinda, TIENDAS, CATEGORIAS };
+})();
