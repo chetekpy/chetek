@@ -37,7 +37,7 @@ python -m pytest -q
 
 ## Recolección semanal automática
 
-`.github/workflows/recoleccion-semanal.yml` corre **cada lunes a las 03:00 (hora de Paraguay)**, una tienda por job
+`.github/workflows/recoleccion-semanal.yml` corre **cada lunes, a una hora al azar entre las 03:00 y las 06:00 (hora de Paraguay)**, una tienda por job
 en paralelo. Al terminar guarda en la rama `datos`:
 
 - `historial/AAAA-MM-DD.csv`: foto de todos los precios de esa semana (contado, lista y planes de cuotas).
@@ -50,7 +50,9 @@ cambiar el `cron` a `"0 6 * * *"`.
 ## Cómo funciona
 
 1. **Recolectores** (`chetek/collectors/`): uno por plataforma. Se identifican como `ChetekBot`,
-   respetan `robots.txt`, esperan 1,5 s entre pedidos a la misma tienda y **no evaden** protecciones anti-bot.
+   respetan `robots.txt`, esperan ~3 s (±30 %) entre pedidos a la misma tienda, o el `Crawl-delay` del robots.txt si es mayor;
+   si una tienda responde 429/503 esperan y bajan el ritmo, y si insiste se detienen. Tope de 2.500 pedidos
+   por tienda y corrida. **No evaden** protecciones anti-bot ni se disfrazan.
 2. **Base de datos** (`chetek/db.py`): SQLite en el prototipo (`ofertas` + `historial_precios`), mismo esquema para PostgreSQL.
 3. **Normalización** (`chetek/normalize.py`): marca, modelo, almacenamiento, RAM, pulgadas, código de modelo.
 4. **Matching** (`chetek/match.py`): EAN si existe; si no, marca + capacidad + modelo (celulares) o

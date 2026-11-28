@@ -1,7 +1,15 @@
-"""Cliente HTTP respetuoso: identificado, con pausa entre pedidos y robots.txt."""
+"""Cliente HTTP respetuoso: identificado, con pausa entre pedidos y robots.txt.
+
+- Se identifica siempre como ChetekBot (no se disfraza ni rota IPs).
+- Pausa entre pedidos a la misma tienda (por defecto 3 s, con una variación de ±30 %),
+  o el Crawl-delay del robots.txt si es mayor.
+- Si la tienda pide frenar (429/503) espera lo que indique Retry-After; si insiste, se detiene.
+- Tope de pedidos por tienda en cada corrida.
+"""
 from __future__ import annotations
 
 import json
+import random
 import time
 import urllib.error
 import urllib.request
@@ -15,12 +23,21 @@ class BloqueadoError(RuntimeError):
     """El sitio respondió con un desafío anti-bot o 403. No se intenta evadirlo."""
 
 
+class TopePedidosError(RuntimeError):
+    """Se alcanzó el máximo de pedidos a una tienda en esta corrida."""
+
+
 class Cliente:
-    def __init__(self, pausa: float = 1.5, timeout: float = 30, reintentos: int = 2):
+    def __init__(self, pausa: float = 3.0, timeout: float = 30, reintentos: int = 2,
+                 max_pedidos: int | None = 2500, variacion: float = 0.3):
         self.pausa = pausa
+        self.variacion = variacion
         self.timeout = timeout
         self.reintentos = reintentos
+        self.max_pedidos = max_pedidos
+        self.pedidos: dict[str, int] = {}
         self._ultimo: dict[str, float] = {}
+        self._crawl_delay: dict[str, float] = {}
         self._robots: dict[str, urllib.robotparser.RobotFileParser] = {}
 
     def _permitido(self, url: str) -> bool:
@@ -34,10 +51,20 @@ class Cliente:
             except Exception:
                 rp.parse([])  # sin robots.txt: todo permitido
             self._robots[base] = rp
+            demora = rp.crawl_delay(USER_AGENT) or rp.crawl_delay("*")
+            if demora:
+                self._crawl_delay[p.netloc] = float(demora)
         return self._robots[base].can_fetch(USER_AGENT, url)
 
+    def _pausa(self, host: str) -> float:
+        base = max(self.pausa, self._crawl_delay.get(host, 0))
+        return base * random.uniform(1 - self.variacion, 1 + self.variacion)
+
     def _esperar(self, host: str) -> None:
-        espera = self._ultimo.get(host, 0) + self.pausa - time.monotonic()
+        if self.max_pedidos is not None and self.pedidos.get(host, 0) >= self.max_pedidos:
+            raise TopePedidosError(f"tope de {self.max_pedidos} pedidos a {host} en esta corrida")
+        self.pedidos[host] = self.pedidos.get(host, 0) + 1
+        espera = self._ultimo.get(host, 0) + self._pausa(host) - time.monotonic()
         if espera > 0:
             time.sleep(espera)
         self._ultimo[host] = time.monotonic()
@@ -60,6 +87,17 @@ class Cliente:
                     raise BloqueadoError(f"{url} respondió {e.code} (protección anti-bot)") from e
                 if e.code in (404, 410):
                     raise
+                if e.code in (429, 503):
+                    # la tienda pide ir más despacio: esperar lo que indique y bajar el ritmo
+                    if intento == self.reintentos:
+                        raise BloqueadoError(f"{url} sigue respondiendo {e.code}; se detiene la recolección") from e
+                    try:
+                        retry = float(e.headers.get("Retry-After") or 0)
+                    except ValueError:
+                        retry = 0
+                    self.pausa = min(self.pausa * 2, 30)
+                    time.sleep(min(max(retry, 30 * (intento + 1)), 300))
+                    continue
                 ultimo_error = e
             except (urllib.error.URLError, TimeoutError) as e:
                 ultimo_error = e
