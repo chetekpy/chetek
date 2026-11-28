@@ -83,8 +83,12 @@
 
   async function cargar() {
     const [csv, info] = await Promise.all([
-      fetch("reporte/comparacion.csv", { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error("sin datos"); return r.text(); }),
-      fetch("reporte/info.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+      fetch("reporte/comparacion.csv", { cache: "no-cache" }).then((r) => {
+        // Si el archivo no existe, algunos hostings devuelven la página principal (HTML) en su lugar.
+        if (!r.ok || (r.headers.get("content-type") || "").includes("text/html")) throw new Error("sin datos");
+        return r.text();
+      }),
+      fetch("reporte/info.json", { cache: "no-cache" }).then((r) => (r.ok && (r.headers.get("content-type") || "").includes("json") ? r.json() : {})).catch(() => ({})),
     ]);
     const prods = armarProductos(parseCSV(csv));
     return { prods, fecha: info.fecha || null };
