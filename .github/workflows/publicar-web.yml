@@ -1,0 +1,38 @@
+# Publica la página web: copia la carpeta web/ a la rama `datos`, que es la que sirve Cloudflare Pages
+# junto con los precios de cada lunes (reporte/ e historial/).
+name: Publicar página web
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/publicar-web.yml"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: web
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copiar la página a la rama datos
+        run: |
+          git config user.name "chetek-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin datos
+          git worktree add ../datos origin/datos
+          git -C ../datos switch -c datos
+          cp -r web/. ../datos/
+          cd ../datos
+          git add -A .
+          git commit -m "Página web $(date -u +%F)" || exit 0
+          for i in 1 2 3; do
+            git push origin datos && exit 0
+            git pull --rebase origin datos
+          done
+          exit 1
