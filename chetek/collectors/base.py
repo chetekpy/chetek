@@ -1,0 +1,35 @@
+"""Utilidades compartidas por los recolectores."""
+from __future__ import annotations
+
+import re
+from typing import Iterable
+
+# Patrones de URL (slug) para no descargar todo el catálogo en el prototipo.
+SLUG_CATEGORIAS = {
+    "celulares": re.compile(r"(^|[/-])(celular|smartphone|iphone)", re.I),
+    "televisores": re.compile(r"(^|[/-])(tv|televisor|smart-tv)(-|$)", re.I),
+}
+
+
+def locs(sitemap_xml: str) -> list[str]:
+    return [u.strip() for u in re.findall(r"<loc>\s*([^<]+?)\s*</loc>", sitemap_xml)]
+
+
+def filtrar_por_categoria(urls: Iterable[str], categorias: Iterable[str], parte_slug) -> list[str]:
+    pats = [SLUG_CATEGORIAS[c] for c in categorias]
+    out = []
+    for u in urls:
+        slug = parte_slug(u)
+        if slug and any(p.search(slug) for p in pats):
+            out.append(u)
+    return out
+
+
+def a_entero(texto) -> int | None:
+    """'1.219.000' -> 1219000; 1037000.01 -> 1037000."""
+    if texto is None:
+        return None
+    if isinstance(texto, (int, float)):
+        return int(round(texto))
+    digitos = re.sub(r"[^\d]", "", str(texto))
+    return int(digitos) if digitos else None

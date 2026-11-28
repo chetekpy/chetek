@@ -1,0 +1,128 @@
+"""Matching: agrupa ofertas de distintas tiendas que son el mismo producto.
+
+Reglas (conservadoras, para no mezclar productos distintos):
+1. Mismo EAN -> mismo producto.
+2. Televisores: misma marca + mismo código de modelo (ignorando sufijos regionales),
+   o misma marca + pulgadas + mismos tokens de modelo.
+3. Celulares: misma marca + misma capacidad + mismas palabras de variante (pro, max, 5g...)
+   + tokens de modelo iguales o muy parecidos (rapidfuzz >= 95). El color se ignora.
+"""
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
+
+from rapidfuzz import fuzz
+
+from .models import Oferta
+from .normalize import Atributos, atributos
+
+
+@dataclass
+class Grupo:
+    clave: str
+    categoria: str
+    nombre: str
+    ofertas: list[Oferta] = field(default_factory=list)
+
+    @property
+    def tiendas(self) -> set[str]:
+        return {o.tienda for o in self.ofertas}
+
+    def mejor_por_tienda(self) -> dict[str, Oferta]:
+        """Si una tienda tiene varios colores, se queda con el más barato."""
+        out: dict[str, Oferta] = {}
+        for o in self.ofertas:
+            if o.tienda not in out or o.precio_contado < out[o.tienda].precio_contado:
+                out[o.tienda] = o
+        return out
+
+
+class _UF:
+    def __init__(self, n):
+        self.p = list(range(n))
+
+    def find(self, x):
+        while self.p[x] != x:
+            self.p[x] = self.p[self.p[x]]
+            x = self.p[x]
+        return x
+
+    def union(self, a, b):
+        self.p[self.find(a)] = self.find(b)
+
+
+def _codigo_base(c: str | None) -> str | None:
+    if not c:
+        return None
+    # UN55DU7000GXPR -> UN55DU7000 ; L32M66ARG se mantiene
+    for suf in ("GXPR", "GXZS", "GXPE", "PSA", "AWF", "ARG", "LA", "BR"):
+        if c.endswith(suf) and len(c) - len(suf) >= 6:
+            return c[: -len(suf)]
+    return c
+
+
+def _mismo_celular(a: Atributos, b: Atributos) -> bool:
+    if a.variantes != b.variantes:
+        return False
+    ca = " ".join(t for t in a.modelo_tokens if t not in a.variantes)
+    cb = " ".join(t for t in b.modelo_tokens if t not in b.variantes)
+    if not ca or not cb:
+        return False
+    return ca == cb or fuzz.token_sort_ratio(ca, cb) >= 95
+
+
+def _mismo_tv(a: Atributos, b: Atributos) -> bool:
+    ka, kb = _codigo_base(a.codigo_modelo), _codigo_base(b.codigo_modelo)
+    if ka and kb:
+        return ka == kb or (len(ka) >= 8 and len(kb) >= 8 and (ka.startswith(kb) or kb.startswith(ka)))
+    if a.pulgadas != b.pulgadas or a.variantes != b.variantes:
+        return False
+    return bool(a.modelo_tokens) and set(a.modelo_tokens) == set(b.modelo_tokens)
+
+
+def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
+    attrs = [atributos(o.titulo, o.marca, o.categoria_tienda) for o in ofertas]
+    uf = _UF(len(ofertas))
+
+    por_ean = defaultdict(list)
+    for i, o in enumerate(ofertas):
+        if o.ean:
+            por_ean[o.ean].append(i)
+    for idx in por_ean.values():
+        for j in idx[1:]:
+            uf.union(idx[0], j)
+
+    bloques = defaultdict(list)
+    for i, a in enumerate(attrs):
+        if a.categoria == "celulares" and a.marca and a.almacenamiento_gb:
+            bloques[("cel", a.marca, a.almacenamiento_gb)].append(i)
+        elif a.categoria == "televisores" and a.marca:
+            bloques[("tv", a.marca, a.pulgadas)].append(i)
+
+    for (tipo, *_), idx in bloques.items():
+        cmp = _mismo_celular if tipo == "cel" else _mismo_tv
+        for x in range(len(idx)):
+            for y in range(x + 1, len(idx)):
+                i, j = idx[x], idx[y]
+                if uf.find(i) != uf.find(j) and cmp(attrs[i], attrs[j]):
+                    uf.union(i, j)
+
+    miembros = defaultdict(list)
+    for i in range(len(ofertas)):
+        miembros[uf.find(i)].append(i)
+
+    grupos = []
+    for raiz, idx in miembros.items():
+        a = attrs[idx[0]]
+        if a.categoria == "celulares":
+            nombre = f"{(a.marca or '').title()} {' '.join(a.modelo_tokens).upper()} {a.almacenamiento_gb}GB".strip()
+        elif a.categoria == "televisores":
+            cod = _codigo_base(a.codigo_modelo)
+            nombre = f"TV {(a.marca or '').title()} {a.pulgadas or ''}\" {cod or ' '.join(a.modelo_tokens)}".strip()
+        else:
+            nombre = Counter(ofertas[i].titulo for i in idx).most_common(1)[0][0]
+        g = Grupo(clave=f"g{raiz}", categoria=a.categoria, nombre=" ".join(nombre.split()),
+                  ofertas=[ofertas[i] for i in idx])
+        grupos.append(g)
+    return grupos
