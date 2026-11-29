@@ -118,8 +118,8 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
 
 
 # --- Planilla "Chetek - precios Tupi" (la llena Stefan con el botón de web/tupi-boton.html) ---
-# ID de la planilla (está en su dirección: docs.google.com/spreadsheets/d/<ID>/edit). Vacío hasta que Stefan la cree.
-PLANILLA_ID = ""
+# ID de la planilla (está en su dirección: docs.google.com/spreadsheets/d/<ID>/edit).
+PLANILLA_ID = "12mFZkQs_wDByqBVLF-FK1M2Pipfapa8QCBmI1tIYq5M"
 COLUMNAS = ["fecha", "codigo", "titulo", "enlace", "contado", "antes", "cuotas", "stock", "categoria"]
 DIAS_VIGENCIA = 10  # una fila sirve hasta 10 días (cubre la recolección del lunes y la del jueves)
 _PLAN_RE = re.compile(r"(\d+)\s*x\s*([\d.]+)")
