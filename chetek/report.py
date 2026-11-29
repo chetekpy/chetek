@@ -46,15 +46,13 @@ PRECIO_MINIMO_UNICA = {"celulares": 300_000, "televisores": 500_000, "heladeras"
 
 
 def exclusivas(grupos: list[Grupo]) -> list[Grupo]:
-    """Productos que vende una sola tienda (con marca, en stock y con precio del producto, no de un repuesto)."""
-    from .normalize import atributos
+    """Productos que vende una sola tienda (en stock y con precio del producto, no de un repuesto)."""
     out = []
     for g in grupos:
         if len(g.tiendas) != 1 or g.categoria not in CATEGORIAS:
             continue
         o = min(g.ofertas, key=lambda o: o.precio_contado)
-        if o.en_stock is False or o.precio_contado < PRECIO_MINIMO_UNICA[g.categoria] or len(o.titulo) > 80 \
-                or not atributos(o.titulo, o.marca).marca:
+        if o.en_stock is False or o.precio_contado < PRECIO_MINIMO_UNICA[g.categoria] or len(o.titulo) > 80:
             continue
         out.append(g)
     return sorted(out, key=lambda g: (CATEGORIAS.index(g.categoria), g.nombre))

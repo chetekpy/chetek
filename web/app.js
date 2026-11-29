@@ -8,7 +8,8 @@
   const origen = params.get("ref") || (document.referrer ? new URL(document.referrer).hostname : "directo");
 
   let PRODS = [], UNICAS = [], OFERTAS = [], cat = "", pendiente = null;
-  const MAX = 100;
+  const PASO = 100;
+  let limite = PASO;
   const buscar = (id) => PRODS.find((x) => x.id === id) || UNICAS.find((x) => x.id === id);
 
   // Sin registro no se muestra dónde está más barato ni el precio: eso se "compra" con nombre y celular.
@@ -99,11 +100,14 @@
       lista = PRODS.concat(UNICAS).filter((p) => (!cat || p.categoria === cat) && pal.every((w) => p.texto.includes(w)))
         .sort((a, b) => b.ofertas.length - a.ofertas.length || a.mejorContado.contado - b.mejorContado.contado);
       $("titulo").textContent = cat && !q ? D.CATEGORIAS[cat] : "Resultados";
-      $("nota").textContent = lista.length ? `${lista.length} producto${lista.length > 1 ? "s" : ""}.`
-        + (lista.length > MAX ? ` Mostramos ${MAX}: escribí la marca o el modelo para encontrar el tuyo.` : "") : "";
+      $("nota").textContent = lista.length ? `${lista.length} producto${lista.length > 1 ? "s" : ""}.` : "";
     }
-    const html = lista.length ? lista.slice(0, MAX).map(tarjeta).join("")
+    // Todos los productos, de a 100 con un botón "Ver más" para que la página no se ponga lenta.
+    let html = lista.length ? lista.slice(0, limite).map(tarjeta).join("")
       : `<div class="vacio">No encontramos ese producto todavía. Probá con otra palabra (por ejemplo, solo la marca).</div>`;
+    if (lista.length > limite) {
+      html += `<button class="btn sec mas" type="button" id="mas">Ver más (${lista.length - limite} productos más)</button>`;
+    }
     $("lista").innerHTML = html;
   }
 
@@ -155,6 +159,7 @@
   }
 
   $("lista").addEventListener("click", (e) => {
+    if (e.target.id === "mas") { limite += PASO; return mostrar(); }
     const b = e.target.closest(".ver");
     if (!b) return;
     const art = b.closest(".prod");
@@ -166,10 +171,10 @@
   $("chips").addEventListener("click", (e) => {
     const b = e.target.closest(".chip");
     if (!b) return;
-    cat = b.dataset.c; chips(); mostrar();
+    cat = b.dataset.c; limite = PASO; chips(); mostrar();
   });
   let t;
-  $("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(mostrar, 150); });
+  $("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { limite = PASO; mostrar(); }, 150); });
   $("form").addEventListener("submit", registrar);
   $("cerrar").addEventListener("click", () => { $("modal").classList.remove("on"); pendiente = null; });
 
