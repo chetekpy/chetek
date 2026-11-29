@@ -1,13 +1,18 @@
 """Recolector para tiendas Magento 2 con GraphQL público (Nissei).
 
-Nissei no tiene financiación propia: las cuotas son con tarjetas de bancos
-(hasta 12 o 18 cuotas según el banco), así que se guarda solo el contado y una nota.
+Nissei no tiene financiación propia: las cuotas son con tarjetas de bancos y sin
+intereses ("Hasta 18 cuotas sin intereses" con unos bancos, "Hasta 12" con otros).
+Ese bloque es igual en todas las fichas y la cuota la calcula la página con
+precio / cantidad de cuotas, redondeado (solo si hay stock). Por eso se lee el bloque
+una sola vez por corrida (una ficha) y se aplica a todos los productos en stock.
 """
 from __future__ import annotations
 
+import html
+import re
 from typing import Iterator
 
-from ..models import Oferta
+from ..models import Oferta, PlanCuotas
 from .base import a_entero
 
 QUERY = """
@@ -27,11 +32,53 @@ query($cat: String!, $page: Int!) {
 CATEGORIAS_NISSEI = {"celulares": "287", "televisores": "258", "heladeras": "1064", "lavarropas": "1173"}
 
 
-def item_a_oferta(it: dict, tienda: str, base: str, cat: str) -> Oferta | None:
+def promo_bancaria(pagina: str) -> list[tuple[int, list[str]]]:
+    """Lee de una ficha de Nissei las promos de cuotas con tarjeta: [(18, ["Basa", ...]), (12, [...])]."""
+    i = pagina.find('class="info-bancos"')
+    if i < 0:
+        return []
+    fin = pagina.find('class="envios"', i)
+    bloque = pagina[i:fin if fin > 0 else i + 20000]
+    promos: dict[int, list[str]] = {}
+    # Cada grupo: <h3>Hasta <span>N</span> cuotas</h3> (o data-installments="N") y los logos de los bancos.
+    partes = re.split(r'(?=<div[^>]*class="bancos-adheridos)', bloque)
+    for parte in partes:
+        m = re.search(r'data-installments="(\d+)"', parte) or re.search(r"Hasta\s*<span[^>]*>\s*(\d+)\s*</span>\s*cuotas", parte)
+        if not m:
+            continue
+        n = int(m.group(1))
+        if not 2 <= n <= 60:
+            continue
+        bancos = []
+        for alt in re.findall(r'<img[^>]*\balt="([^"]*)"', parte):
+            b = re.sub(r"^\s*banco\s+|\s*\d+\s*cuotas\s*$", "", html.unescape(alt), flags=re.I).strip()
+            if b and b not in bancos:
+                bancos.append(b)
+        promos.setdefault(n, [])
+        promos[n] += [b for b in bancos if b not in promos[n]]
+    return sorted(promos.items(), reverse=True)
+
+
+def planes_tarjeta(precio: int, promos: list[tuple[int, list[str]]]) -> list[PlanCuotas]:
+    # Igual que la página de Nissei: Math.round(precio / cuotas).
+    return [PlanCuotas(n, int(precio / n + 0.5), "tarjeta") for n, _ in promos]
+
+
+def nota_promos(promos: list[tuple[int, list[str]]]) -> str:
+    if not promos:
+        return "Cuotas con tarjeta bancaria (no financiación propia)"
+    return "Sin intereses con tarjeta: " + "; ".join(
+        f"{n} cuotas" + (f" ({', '.join(b)})" if b else "") for n, b in promos)
+
+
+def item_a_oferta(it: dict, tienda: str, base: str, cat: str,
+                  promos: list[tuple[int, list[str]]] | None = None) -> Oferta | None:
     pr = it["price_range"]["minimum_price"]
     final, regular = a_entero(pr["final_price"]["value"]), a_entero(pr["regular_price"]["value"])
     if not final:
         return None
+    en_stock = it.get("stock_status") == "IN_STOCK"
+    promos = promos or []
     return Oferta(
         tienda=tienda,
         sku_tienda=str(it["sku"]),
@@ -40,14 +87,28 @@ def item_a_oferta(it: dict, tienda: str, base: str, cat: str) -> Oferta | None:
         precio_contado=final,
         precio_lista=regular if regular and regular > final else None,
         categoria_tienda=cat,
-        en_stock=it.get("stock_status") == "IN_STOCK",
+        en_stock=en_stock,
         imagen=(it.get("small_image") or {}).get("url"),
-        nota_cuotas="Cuotas con tarjeta bancaria (no financiación propia)",
+        # Sin stock la página de Nissei oculta las cuotas.
+        planes=planes_tarjeta(final, promos) if en_stock else [],
+        nota_cuotas=nota_promos(promos),
     )
+
+
+def _leer_promos(cliente, base: str, it: dict) -> list[tuple[int, list[str]]]:
+    try:
+        promos = promo_bancaria(cliente.get(f"{base}/{it['url_key']}"))
+    except Exception as e:  # sin la ficha seguimos solo con el contado
+        print(f"  nissei: no se pudo leer la promo de cuotas ({e})")
+        return []
+    if not promos:
+        print("  nissei: la ficha no tiene el bloque de cuotas con tarjeta; se guarda solo el contado")
+    return promos
 
 
 def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
     n = 0
+    promos: list[tuple[int, list[str]]] | None = None
     for cat in categorias:
         if cat not in CATEGORIAS_NISSEI:
             continue
@@ -57,7 +118,9 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
             prods = d["data"]["products"]
             total = prods["page_info"]["total_pages"]
             for it in prods["items"]:
-                o = item_a_oferta(it, tienda, base, cat)
+                if promos is None and it.get("stock_status") == "IN_STOCK" and it.get("url_key"):
+                    promos = _leer_promos(cliente, base, it)
+                o = item_a_oferta(it, tienda, base, cat, promos)
                 if o:
                     yield o
                     n += 1

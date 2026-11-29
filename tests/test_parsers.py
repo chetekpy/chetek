@@ -127,3 +127,25 @@ def test_matching_moto_chacomer_con_codigo_interno():
         _o("gonzalezgimenez", "Moto Kenton Blitz 110 DLX Blanco", 6_744_000),
     ])
     assert len(gs) == 1
+
+
+def test_nissei_cuotas_con_tarjeta():
+    from chetek.collectors import magento_graphql as mg
+    from chetek.report import bancos_cuota_minima
+
+    promos = mg.promo_bancaria((FX / "nissei_producto.html").read_text(encoding="utf-8"))
+    assert [n for n, _ in promos] == [18, 12]
+    assert promos[0][1] == ["Basa", "Interfisa", "Bancop"]
+    it = {"sku": "CHA-IB55S", "name": "Heladera Electrolux Inverse IB55S", "url_key": "x", "stock_status": "IN_STOCK",
+          "price_range": {"minimum_price": {"regular_price": {"value": 13790999.73}, "final_price": {"value": 13790999.73}}}}
+    o = mg.item_a_oferta(it, "nissei", "https://nissei.com/py", "heladeras", promos)
+    # Lo mismo que muestra la página: 18 x Gs. 766.167 y 12 x Gs. 1.149.250, sin intereses.
+    assert o.cuota_minima == PlanCuotas(18, 766_167, "tarjeta")
+    assert o.plan(12).monto_cuota == 1_149_250
+    assert abs(o.recargo(o.cuota_minima)) < 0.001
+    assert bancos_cuota_minima(o) == "Basa, Interfisa, Bancop"
+    # Sin stock, Nissei no muestra cuotas.
+    sin_stock = mg.item_a_oferta({**it, "stock_status": "OUT_OF_STOCK"}, "nissei", "https://nissei.com/py", "heladeras", promos)
+    assert sin_stock.planes == []
+    # Si no se pudo leer la promo, queda solo el contado.
+    assert mg.item_a_oferta(it, "nissei", "https://nissei.com/py", "heladeras", []).planes == []

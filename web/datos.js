@@ -45,6 +45,7 @@
         contado: num(r.contado), lista: num(r.precio_lista), cuota: r.plan_cuota_mas_baja,
         total: num(r.total_financiado), recargo: num(r.recargo_pct), url: r.url,
         tieneCuotas: num(r.total_financiado) != null,
+        conTarjeta: r.tipo_cuotas === "tarjeta", bancos: r.bancos_cuotas || "",
       });
     }
     const prods = [];
@@ -100,5 +101,11 @@
     return `${d}/${m}/${a}`;
   }
 
-  window.ChetekDatos = { cargar, mejoresOfertas, gs, sinAcentos, fechaLinda, TIENDAS, CATEGORIAS };
+  // "Basa, Interfisa, Bancop" -> "Basa, Interfisa o Bancop"
+  function listaO(txt) {
+    const b = String(txt || "").split(",").map((x) => x.trim()).filter(Boolean);
+    return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
+  }
+
+  window.ChetekDatos = { cargar, mejoresOfertas, gs, listaO, sinAcentos, fechaLinda, TIENDAS, CATEGORIAS };
 })();

@@ -21,7 +21,7 @@
     return `<div class="mejores">
         <div class="caja"><div class="et">Más barato al contado</div><div class="pr">${D.gs(c.contado)}</div><div class="ti">en <b>${esc(p.dondeContado)}</b></div></div>
         <div class="caja"><div class="et">Más barato en cuotas</div>${q
-          ? `<div class="pr">${esc(q.cuota.replace(" x ", " × "))}</div><div class="ti">total ${D.gs(q.total)} en <b>${esc(q.tiendaNombre)}</b></div>`
+          ? `<div class="pr">${esc(q.cuota.replace(" x ", " × "))}</div><div class="ti">total ${D.gs(q.total)} en <b>${esc(q.tiendaNombre)}</b>${q.conTarjeta ? ", sin intereses con tarjeta de banco" : ""}</div>`
           : `<div class="ti">Ninguna tienda publica cuotas</div>`}</div>
       </div>`;
   }
@@ -43,11 +43,12 @@
     const filas = p.ofertas.map((o) => `<tr>
       <td><a href="${esc(o.url)}" target="_blank" rel="noopener nofollow">${esc(o.tiendaNombre)}</a><div class="t">${esc(o.titulo)}</div></td>
       <td class="${o.contado === p.mejorContado.contado ? "best" : ""}">${o.lista && o.lista > o.contado ? `<s>${D.gs(o.lista)}</s><br>` : ""}${D.gs(o.contado)}</td>
-      <td>${o.tieneCuotas ? esc(o.cuota.replace(" x ", " × ")) : '<span class="t">Sin cuotas</span>'}</td>
+      <td>${o.tieneCuotas ? esc(o.cuota.replace(" x ", " × ")) : '<span class="t">Sin cuotas</span>'}${o.conTarjeta
+        ? `<div class="t">sin intereses, con tarjeta${o.bancos ? " " + esc(D.listaO(o.bancos)) : " de banco"}</div>` : ""}</td>
       <td class="${o.total && o.total === minT ? "best" : ""}">${o.total ? D.gs(o.total) : ""}${o.recargo != null ? `<div class="t">${o.recargo >= 0 ? "+" : ""}${Math.round(o.recargo)}% vs. contado</div>` : ""}</td>
     </tr>`).join("");
     return `<table class="tabla"><tr><th>Tienda</th><th>Contado</th><th>Cuota más baja</th><th>Total en cuotas</th></tr>${filas}</table>
-      <div class="nota">Nissei: cuotas con tarjetas de banco. El resto: crédito propio de la tienda.</div>`;
+      <div class="nota">Nissei: cuotas sin intereses con tarjeta de banco. El resto: crédito propio de la tienda.</div>`;
   }
 
   function abrir(art) {
