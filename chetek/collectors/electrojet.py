@@ -1,6 +1,8 @@
 """Recolector para Electrojet (sitio Next.js propio).
 
-Fuente: sitemap.xml -> /producto/<slug>. El HTML renderizado trae "Precio contado",
+Fuente: los listados /categorias/<slug> (traen todos los productos de la categoría en una sola
+página) -> /producto/<slug>. Hasta el 29/11/2026 el sitemap.xml listaba los productos; desde
+entonces solo tiene páginas institucionales, así que se usa como fuente extra por si vuelve. El HTML renderizado trae "Precio contado",
 el precio tachado (lista) y un <select aria-label="Cantidad de cuotas"> con "N× Gs. X".
 """
 from __future__ import annotations
@@ -51,8 +53,45 @@ def _slug(u: str) -> str:
     return path.split("/producto/", 1)[1] if "/producto/" in path else ""
 
 
+# Listados por categoría de Chetek (slugs de /categorias/<slug>), revisados el 29/11/2026.
+# Celulares, motos y sommiers se listan por subcategoría (marca, cilindrada o medida).
+LISTADOS = {
+    "celulares": ["apple", "samsung", "xiaomi", "honor", "huawei", "tecno", "nokia", "unnecto",
+                  "marca-de-celulares-de-grandes-prestaciones-a-precios-muy-competitivos"],
+    "televisores": ["televisores"],
+    "heladeras": ["heladeras"],
+    "lavarropas": ["lavarropas", "lavasecarropas"],
+    "motos": ["motonetas", "motos-de-125-cc-a-250-cc", "motos-cargo", "motos-trail"],
+    "sommiers": ["sommier-100-x-190", "sommier-120-x-190", "sommier-140-x-190", "sommier-160-x-200",
+                 "sommier-180-x-200", "sommier-200-x-200", "colchones-con-resortes", "colchones-de-espuma"],
+}
+_PROD_HREF_RE = re.compile(r'href="(/producto/[^"?#]+)"')
+
+
+def urls_listado(html: str, base: str) -> list[str]:
+    vistos, out = set(), []
+    for ruta in _PROD_HREF_RE.findall(html):
+        if ruta not in vistos:
+            vistos.add(ruta)
+            out.append(base + ruta)
+    return out
+
+
 def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
-    urls = filtrar_por_categoria(locs(cliente.get(base + "/sitemap.xml")), categorias, _slug)
+    urls: list[str] = []
+    for cat in categorias:
+        for slug in LISTADOS.get(cat, []):
+            try:
+                urls += [u for u in urls_listado(cliente.get(f"{base}/categorias/{slug}"), base) if u not in urls]
+            except Exception as e:
+                print(f"  [{tienda}] error en la categoría {slug}: {e}")
+    try:  # el sitemap ya no trae productos, pero si vuelve a traerlos se suman
+        urls += [u for u in filtrar_por_categoria(locs(cliente.get(base + "/sitemap.xml")), categorias, _slug)
+                 if u not in urls]
+    except Exception as e:
+        print(f"  [{tienda}] error en el sitemap: {e}")
+    if not urls:
+        print(f"  [{tienda}] AVISO: no se encontró ningún producto (¿cambió la web?)")
     for u in urls[:limite]:
         try:
             o = parsear_producto(cliente.get(u), tienda, u)
