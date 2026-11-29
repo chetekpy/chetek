@@ -21,6 +21,9 @@ Categorías: celulares, televisores, heladeras, lavarropas, motos y sommiers.
 | Chacomer | Magento | solo la primera página de motos y electrodomésticos (robots.txt bloquea `/media/` y la paginación; ~80 productos) | propias |
 | Tupi | sitio propio (PHP) | listado JSON `/buscar_paginacion_v4.php` por categoría (trae contado y cuotas en cada tarjeta) | propias (2 a 15 cuotas) |
 | Electromax | sitio propio (Laravel) | primera página de cada familia + búsquedas (robots.txt prohíbe `page=`), luego cada ficha | propias (7 a 18 cuotas) |
+| Wilmar Center | WordPress + WooCommerce | API pública de la tienda `/wp-json/wc/store/v1/products` por categoría (no vende motos ni sommiers; celulares ocultos) | no publica cuotas (pedido por WhatsApp) |
+| Rubén Darío Comercial | Porta (como Olier) | listado JSON `/get-productos?categorias=ID` (no vende motos) | propias (2 a 18 cuotas) |
+| ~~Casa Arce~~ | | sitio "en construcción" (29/11/2026), sin precios | |
 | ~~Electrofácil~~ | | descartada (el sitio no responde) | |
 
 ## Uso
