@@ -1,4 +1,4 @@
-# Recolección semanal de precios: los lunes, arranca a una hora al azar entre las 03:00 y las 06:00
+# Recolección de precios dos veces por semana: los lunes y los jueves, arranca a una hora al azar entre las 03:00 y las 06:00
 # (hora de Paraguay), para no pegarle a las tiendas siempre en el mismo momento.
 # Cada tienda corre en paralelo, despacio (~3 s entre páginas); al final se arma el reporte y se guarda la foto semanal
 # en la rama `datos` (historial/AAAA-MM-DD.csv + reporte/).
@@ -6,7 +6,8 @@ name: Recolección semanal
 
 on:
   schedule:
-    - cron: "0 6 * * 1"
+    - cron: "0 6 * * 1"  # lunes
+    - cron: "0 6 * * 4"  # jueves
   workflow_dispatch: {}
 
 permissions:
@@ -88,5 +89,5 @@ jobs:
           cp salida/reporte/* ../datos/reporte/
           cd ../datos
           git add historial reporte
-          git commit -m "Recolección semanal $(date -u +%F)" || exit 0
+          git commit -m "Recolección $(date -u +%F)" || exit 0
           git push origin datos

@@ -62,7 +62,7 @@
       y = texto(ctx, "Descubrí gratis en Chetek en qué tienda está más barato, al contado y en cuotas.", 70, y + 30, { size: 46, color: "#fff", ancho: W - 140 });
       caja(ctx, 70, y + 60, W - 140, 120, 60, AMARILLO);
       texto(ctx, sitio, W / 2, y + 96, { size: 50, peso: 800, color: TINTA, centro: true, ancho: W - 180 });
-      texto(ctx, "Link en la bio · Se actualiza cada lunes", W / 2, y + 220, { size: 34, color: "rgba(255,255,255,.85)", centro: true, ancho: W - 140 });
+      texto(ctx, "Link en la bio · Se actualiza lunes y jueves", W / 2, y + 220, { size: 34, color: "rgba(255,255,255,.85)", centro: true, ancho: W - 140 });
     } else {
       const p = s.p, c = p.mejorContado, q = p.mejorCuotas;
       const ax = W - 70 - 300;
