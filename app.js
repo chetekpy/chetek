@@ -4,6 +4,17 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const CLAVE = "chetek_registro_v1";
   const registrado = () => { try { return !!localStorage.getItem(CLAVE); } catch { return false; } };
+  // Celular guardado al registrarse (solo quienes aceptaron la política v3 o posterior).
+  const celGuardado = () => { try { return (JSON.parse(localStorage.getItem(CLAVE)) || {}).cel || ""; } catch { return ""; } };
+  const vistos = new Set();
+  // Anota en la planilla qué producto abrió la persona registrada (una vez por producto en cada visita).
+  function anotarVista(p) {
+    const cel = celGuardado();
+    if (!cel || !CFG.REGISTRO_URL || vistos.has(p.id)) return;
+    vistos.add(p.id);
+    const datos = new URLSearchParams({ tipo: "vista", celular: cel, producto: p.nombre || "", categoria: p.categoria || "", origen });
+    fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", body: datos }).catch(() => {});
+  }
   const params = new URLSearchParams(location.search);
   const origen = params.get("ref") || (document.referrer ? new URL(document.referrer).hostname : "directo");
 
@@ -85,6 +96,7 @@
     if (det.innerHTML) { det.innerHTML = ""; btn.textContent = p.unica ? "Ver detalle" : `Ver las ${p.ofertas.length} tiendas`; return; }
     det.innerHTML = tabla(p);
     btn.textContent = "Ocultar";
+    anotarVista(p);
   }
 
   function mostrar() {
@@ -140,11 +152,11 @@
     const datos = new URLSearchParams({
       nombre, celular: cel, alertas: f.alertas.checked ? "si" : "no", acepto: "si",
       producto: pendiente ? (buscar(pendiente.dataset.id) || {}).nombre || "" : "",
-      origen, politica: "v2-2026-11",
+      origen, politica: "v3-2026-11",
     });
     try {
       await fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", body: datos });
-      try { localStorage.setItem(CLAVE, JSON.stringify({ t: Date.now() })); } catch {}
+      try { localStorage.setItem(CLAVE, JSON.stringify({ t: Date.now(), cel })); } catch {}
       $("modal").classList.remove("on");
       const id = pendiente && pendiente.dataset.id;
       pendiente = null;
