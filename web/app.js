@@ -140,7 +140,7 @@
     const datos = new URLSearchParams({
       nombre, celular: cel, alertas: f.alertas.checked ? "si" : "no", acepto: "si",
       producto: pendiente ? (buscar(pendiente.dataset.id) || {}).nombre || "" : "",
-      origen, politica: "v1-2026-11",
+      origen, politica: "v2-2026-11",
     });
     try {
       await fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", body: datos });
