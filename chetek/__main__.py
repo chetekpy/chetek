@@ -56,6 +56,8 @@ def comparar(args) -> None:
     escribir_csv(comp, os.path.join(args.salida, "comparacion.csv"))
     escribir_html(comp, os.path.join(args.salida, "comparacion.html"), resumen)
     escribir_info(os.path.join(args.salida, "info.json"), ofertas, comp)
+    from .collectors import chacomer
+    chacomer.escribir_estado_enlaces(os.path.join(args.salida, "chacomer-enlaces.csv"), ofertas)
     print(f"{len(ofertas)} ofertas, {len(grupos)} productos, {len(comp)} en 2+ tiendas -> {args.salida}/")
 
 
