@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 import html
+import re
 from datetime import datetime
 
 from .match import Grupo
@@ -21,6 +22,15 @@ def _resumen_cuotas(o: Oferta) -> tuple[str, int | None, float | None]:
     return (f"{p.n_cuotas} x {gs(p.monto_cuota)}", p.total, o.recargo(p))
 
 
+def bancos_cuota_minima(o: Oferta) -> str:
+    """Si la cuota más baja es con tarjeta, los bancos que la ofrecen (según la nota de la tienda)."""
+    p = o.cuota_minima
+    if not p or p.tipo != "tarjeta":
+        return ""
+    m = re.search(rf"\b{p.n_cuotas} cuotas \(([^)]*)\)", o.nota_cuotas or "")
+    return m.group(1) if m else ""
+
+
 CATEGORIAS = ("celulares", "televisores", "heladeras", "lavarropas", "motos", "sommiers")
 
 
@@ -33,13 +43,15 @@ def escribir_csv(grupos: list[Grupo], ruta: str) -> None:
     with open(ruta, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["grupo", "categoria", "producto", "tienda", "titulo_tienda", "contado", "precio_lista",
-                    "plan_cuota_mas_baja", "total_financiado", "recargo_pct", "planes", "url"])
+                    "plan_cuota_mas_baja", "total_financiado", "recargo_pct", "planes", "url",
+                    "tipo_cuotas", "bancos_cuotas"])
         for g in grupos:
             for o in sorted(g.mejor_por_tienda().values(), key=lambda o: o.precio_contado):
                 txt, total, rec = _resumen_cuotas(o)
                 w.writerow([g.clave, g.categoria, g.nombre, o.tienda, o.titulo, o.precio_contado, o.precio_lista or "",
                             txt, total or "", f"{rec * 100:.1f}" if rec is not None else "",
-                            " | ".join(f"{p.n_cuotas}x{p.monto_cuota}" for p in o.planes), o.url])
+                            " | ".join(f"{p.n_cuotas}x{p.monto_cuota}" for p in o.planes), o.url,
+                            o.cuota_minima.tipo if o.cuota_minima else "", bancos_cuota_minima(o)])
 
 
 def escribir_html(grupos: list[Grupo], ruta: str, resumen: dict) -> None:
@@ -60,6 +72,8 @@ def escribir_html(grupos: list[Grupo], ruta: str, resumen: dict) -> None:
             c2 = ' class="mejor"' if total and total == min_total else ""
             lista = f'<s>{gs(o.precio_lista)}</s> ' if o.precio_lista else ""
             rec_txt = f"{rec * 100:+.0f}%" if rec is not None else ""
+            if o.cuota_minima and o.cuota_minima.tipo == "tarjeta":
+                txt += " con tarjeta" + (f" ({bancos_cuota_minima(o)})" if bancos_cuota_minima(o) else "")
             filas.append(
                 f'<tr><td><a href="{html.escape(o.url)}">{html.escape(TIENDAS[o.tienda]["nombre"])}</a>'
                 f'<div class="t">{html.escape(o.titulo)}</div></td>'

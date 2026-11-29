@@ -15,7 +15,7 @@ Categorías: celulares, televisores, heladeras, lavarropas, motos y sommiers.
 | Electroban | Porta Agencia Web | sitemap + `<add-to-cart-with-input>` | propias |
 | González Giménez | Porta Agencia Web | sitemap + `<ficha-producto>` | propias (usa la cuota promocional) |
 | Olier, Sueñolar, Koala | Porta Agencia Web | API de listado `/get-productos` (no tienen sitemap) | propias |
-| Nissei | Magento 2 | GraphQL público | con tarjetas bancarias (no propias) |
+| Nissei | Magento 2 | GraphQL público + una ficha por corrida (promo de cuotas) | sin intereses con tarjetas bancarias (18 o 12 según el banco; no propias) |
 | Inverfin | Shopify | `products.json` + HTML de colecciones | propias |
 | Electrojet | Next.js propio | sitemap + HTML | propias |
 | Chacomer | Magento | solo la primera página de motos y electrodomésticos (robots.txt bloquea `/media/` y la paginación; ~80 productos) | propias |
