@@ -10,7 +10,7 @@ SLUG_CATEGORIAS = {
     "televisores": re.compile(r"^(tv|televisor|smart-tv)(-|$)", re.I),
     "heladeras": re.compile(r"^(heladera|refrigerador)", re.I),
     "lavarropas": re.compile(r"^(lavarropa|lavasecarropa|lava-y-seca|lavadora)", re.I),
-    "motos": re.compile(r"^(moto|motocicleta|scooter)(-|$)", re.I),
+    "motos": re.compile(r"^(moto|motocicleta|motoneta|scooter|cuatriciclo)(-|$)", re.I),
     "sommiers": re.compile(r"^(sommier|somier|colchon|juego-de-sommier)", re.I),
 }
 TODAS = list(SLUG_CATEGORIAS)

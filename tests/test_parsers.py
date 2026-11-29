@@ -430,3 +430,20 @@ def test_pagina_boton_tupi_al_dia():
     spec.loader.exec_module(m)
     assert (ruta.parent.parent / "web" / "tupi-boton.html").read_text(encoding="utf-8") == m.pagina(), \
         "correr: python herramientas/armar_tupi_boton.py"
+
+
+def test_motos_tipo_y_codigo():
+    a = atributos("MOTOCICLETA UTILITARIA KENTON FORZA 150")
+    b = atributos("Moto Kenton FORZA 150CC")
+    assert (a.marca, a.capacidad, a.modelo_tokens) == (b.marca, b.capacidad, b.modelo_tokens) == ("kenton", 150, ("forza",))
+    t = atributos("MOTO TAIGA TL200-XPERT")
+    assert (t.capacidad, t.modelo_tokens) == (200, ("tl", "xpert"))
+    # "Free Full" no es lo mismo que "Free"
+    assert atributos("MOTO TAIGA TL 110-2G FREE FULL").modelo_tokens != atributos("MOTO TAIGA TL 110-2G FREE").modelo_tokens
+    assert atributos("Moto a batería Biemme Super Trike").categoria != "motos"
+
+
+def test_motos_slug_motoneta():
+    from chetek.collectors.base import SLUG_CATEGORIAS
+    assert SLUG_CATEGORIAS["motos"].search("motoneta-taiga-tl-110-2g-full-2023")
+    assert not SLUG_CATEGORIAS["motos"].search("motosierra-stihl-ms-180")

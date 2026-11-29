@@ -19,6 +19,7 @@ MARCAS = [
     # motos
     "kenton", "yamaha", "honda", "suzuki", "leopard", "star", "taiga", "motomel", "kawasaki", "bajaj",
     "tvs", "zanella", "mondial", "keller", "buler", "kymco", "royal", "benelli", "cfmoto", "hero", "vince",
+    "voge", "morbidelli", "smartfy", "biemme",
     # sommiers
     "koala", "suenolar", "parana", "inducol", "simmons", "king koil", "piero", "gani", "nogal", "probel",
     "ortobom", "castor", "cannon", "dormilona", "dreams",
@@ -39,6 +40,8 @@ RUIDO = {
     "tv", "televisor", "smart", "led", "con", "de", "y", "el", "la", "pulgadas", "pulg", "hd",
     "nfc", "ram", "pantalla", "android", "soporte", "full", "uhd", "fhd", "4k", "ultra hd", "google", "vidaa", "webos", "tizen", "roku", "unica", "compra", "nuevo",
 }
+TIPOS_MOTO = {"rutera", "utilitaria", "trail", "cub", "motoneta", "scooter", "street", "naked", "deportiva",
+              "enduro", "cross", "motard", "custom", "chopper", "cargo", "moto", "motocicleta"}
 # Palabras que diferencian versiones: deben coincidir para considerar el mismo producto.
 VARIANTES = {"pro", "max", "plus", "ultra", "lite", "fe", "mini", "5g", "neo", "prime", "edge", "power",
              "play", "note", "air", "e", "s", "x", "t", "c"}
@@ -143,7 +146,7 @@ def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
     if re.search(r"\b(funda|cargador|cable|protector|vidrio|soporte|auricular|reloj|smartwatch|tablet|case|rack|"
                  r"cubre|almohada|respaldo|cabecera|repuesto|casco|cubierta|filtro|manguera|bateria|control remoto)\b", re.sub(r"\bsin soporte\b", "", tt)):
         return "accesorios"
-    if re.search(r"\b(motosierra|motobomba|motoguadana)", tt):
+    if re.search(r"\b(motosierra|motobomba|motoguadana)", tt) or re.search(r"\bmoto\b.*\b(a bateria|infantil|juguete)\b", tt):
         return "otros"
     if re.search(r"\b(heladera|refrigerador|heladeras)\b", tt):
         return "heladeras"
@@ -170,6 +173,10 @@ def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
 def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Optional[str] = None) -> Atributos:
     t = limpiar(titulo)
     cat = detectar_categoria(titulo, categoria_tienda)
+    if cat == "motos":
+        # "TL150-13S" -> "TL 150-13S" (así se lee la cilindrada); sin la velocidad máxima ("115 km/h")
+        t = re.sub(r"\b([a-z]{1,4})(\d{3})(?=-|\b)", r"\1 \2", t)
+        t = re.sub(r"\b\d{2,3}\s*km\s*/?\s*h\b", " ", t)
     alm, ram = _memoria(t)
     pulg = _pulgadas(t) if cat == "televisores" else None
     cap = _capacidad(t, cat)
@@ -194,9 +201,13 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
     t2 = re.sub(r"\b\d+\s*(gb|tb)\b|\b\d+\s*/\s*\d+\s*gb\b|\b\d{2,3}\s*pulg\b|/", " ", t)
     t2 = re.sub(r"\b\d+(?:[.,]\d+)?\s*(?:l|lt|lts|litros?|kg|kgs|kilos?|cc|cm|mts?|m)\b", " ", t2)
     t2 = re.sub(r"\b\d(?:[.,]\d{1,2})?\s*x\s*\d(?:[.,]\d{1,2})?\b|\b\d{2,3}\s*x\s*\d{2,3}\b", " ", t2)
-    t2 = re.sub(r"(?<=[a-z])-(?=\d)|(?<=\d)-(?=[a-z])", "", t2)  # DC-44 -> dc44
+    if cat != "motos":  # en motos "TL200-XPERT" son dos palabras
+        t2 = re.sub(r"(?<=[a-z])-(?=\d)|(?<=\d)-(?=[a-z])", "", t2)  # DC-44 -> dc44
     modelo = tuple(tok for tok in t2.replace("-", " ").split() if tok not in quitar)
     if cat == "motos":
+        # "Full" es otra versión (Free vs Free Full); el tipo de moto (rutera, trail...) cada tienda lo escribe distinto
+        modelo = tuple(tok for tok in t2.replace("-", " ").split()
+                       if tok not in quitar - {"full"} and tok not in TIPOS_MOTO)
         # sin cilindrada ni códigos internos largos (ej. 5901383an)
         modelo = tuple(tok for tok in modelo if tok != str(cap) and not re.fullmatch(r"\d{6,}[a-z]*", tok))
 
