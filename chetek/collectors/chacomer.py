@@ -4,6 +4,11 @@ Su robots.txt bloquea /media/ (donde están los sitemaps) y toda URL con "?" (pa
 así que se usan solo las páginas de categoría permitidas (primera página, hasta 36 productos)
 y las páginas de producto enlazadas. Cubre las motos Kenton/Yamaha y parte de electrodomésticos.
 
+Para ir sumando productos sin salirse de lo permitido, cada semana también se vuelven a visitar
+las fichas de Chacomer que aparecieron en las fotos semanales anteriores (rama `datos`,
+historial/*.csv). Así, un producto que alguna vez salió en la primera página sigue en la comparación
+aunque Chacomer lo haya movido a la página 2. Las fichas de producto (.html) sí están permitidas.
+
 Página .html del producto:
 - precio final y "precio habitual" en data-price-amount,
 - código de modelo en data-product-sku (ej. DC44) y marca en meta product:brand,
@@ -11,7 +16,10 @@ Página .html del producto:
 """
 from __future__ import annotations
 
+import csv
 import html as htmlmod
+import io
+import subprocess
 import re
 from typing import Iterator
 from urllib.parse import urlsplit
@@ -91,8 +99,37 @@ PAGINAS_CATEGORIA = {
 _LINK_RE = re.compile(r'href="(https://www\.chacomer\.com\.py/[a-z0-9-]+\.html)"')
 
 
-def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
-    """Lee las páginas de categoría (permitidas) y luego cada producto enlazado."""
+SEMANAS_HISTORIAL = 8  # un producto que no aparece en 8 fotos seguidas (ej. dado de baja) deja de visitarse
+
+
+def urls_de_historial(csvs: list[str], tienda: str) -> set[str]:
+    """URLs de producto de la tienda en las fotos semanales (texto de cada historial/*.csv)."""
+    urls = set()
+    for texto in csvs:
+        for fila in csv.DictReader(io.StringIO(texto)):
+            u = (fila.get("url") or "").strip()
+            if fila.get("tienda") == tienda and _LINK_RE.fullmatch(f'href="{u}"'):
+                urls.add(u)
+    return urls
+
+
+def _leer_historial(semanas: int = SEMANAS_HISTORIAL) -> list[str]:
+    """Trae las últimas fotos semanales de la rama `datos` del propio repo (vía git). Si no se puede, nada."""
+    def git(*a):
+        return subprocess.run(["git", *a], capture_output=True, text=True, timeout=120, check=True).stdout
+    try:
+        git("fetch", "--quiet", "--depth=1", "origin", "datos")
+        nombres = sorted(n for n in git("ls-tree", "--name-only", "FETCH_HEAD", "historial/").split()
+                         if n.endswith(".csv"))
+        return [git("show", f"FETCH_HEAD:{n}") for n in nombres[-semanas:]]
+    except Exception as e:
+        print(f"  [chacomer] sin historial anterior ({type(e).__name__}); solo primeras páginas")
+        return []
+
+
+def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None = None,
+               historial: list[str] | None = None) -> Iterator[Oferta]:
+    """Lee las páginas de categoría (permitidas), suma las fichas ya vistas otras semanas y visita cada una."""
     paginas = sorted({p for c in categorias for p in PAGINAS_CATEGORIA.get(c, [])})
     urls: set[str] = set()
     for p in paginas:
@@ -100,6 +137,10 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
             urls |= set(filtrar_por_categoria(_LINK_RE.findall(cliente.get(base + p)), categorias, _slug))
         except Exception as e:
             print(f"  [{tienda}] categoría {p}: {e}")
+    nuevas = len(urls)
+    previas = urls_de_historial(_leer_historial() if historial is None else historial, tienda)
+    urls |= set(filtrar_por_categoria(previas, categorias, _slug))
+    print(f"  [{tienda}] {nuevas} productos en primeras páginas + {len(urls) - nuevas} de semanas anteriores")
     for u in sorted(urls)[:limite]:
         try:
             o = parsear_producto(cliente.get(u), tienda, u)
