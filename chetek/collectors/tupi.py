@@ -11,11 +11,22 @@ Cada tarjeta trae todo lo que hace falta, sin abrir la ficha:
 Los artículos con código MKP... son del marketplace de Tupi (los vende otra empresa a través de Tupi).
 
 robots.txt (29/11/2026) solo tiene reglas para los robots de Google y no prohíbe nada.
+
+PERO (29/11/2026): Cloudflare le muestra el desafío "Just a moment..." (403, cf-mitigated: challenge) a todo pedido
+que llega desde servidores como GitHub Actions, incluso a robots.txt. No se intenta pasarlo.
+Mientras tanto, Stefan guarda los precios a mano con un botón del navegador (web/tupi-boton.html): abre cada
+categoría como cualquier visitante, toca el botón y pega lo copiado en su planilla de Google "Chetek - precios Tupi".
+Si el sitio no responde, el recolector lee esa planilla (solo filas de los últimos días).
 """
 from __future__ import annotations
 
+import csv
 import html as htmlmod
+import io
+import os
 import re
+import urllib.request
+from datetime import date, timedelta
 from typing import Iterator
 from urllib.parse import urlsplit
 
@@ -95,6 +106,90 @@ def parsear_listado(html: str, tienda: str, categoria: str | None = None) -> lis
 
 
 def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
+    """Primero el sitio; si no entrega nada (bloqueo de Cloudflare), la planilla que llena Stefan."""
+    n = 0
+    for o in recolectar_sitio(cliente, tienda, base, categorias, limite):
+        n += 1
+        yield o
+    if n == 0:
+        filas = desde_planilla(leer_planilla(), tienda, categorias)
+        print(f"  [{tienda}] el sitio no respondió; {len(filas)} productos de la planilla de Stefan")
+        yield from filas[:limite]
+
+
+# --- Planilla "Chetek - precios Tupi" (la llena Stefan con el botón de web/tupi-boton.html) ---
+# ID de la planilla (está en su dirección: docs.google.com/spreadsheets/d/<ID>/edit). Vacío hasta que Stefan la cree.
+PLANILLA_ID = ""
+COLUMNAS = ["fecha", "codigo", "titulo", "enlace", "contado", "antes", "cuotas", "stock", "categoria"]
+DIAS_VIGENCIA = 10  # una fila sirve hasta 10 días (cubre la recolección del lunes y la del jueves)
+_PLAN_RE = re.compile(r"(\d+)\s*x\s*([\d.]+)")
+
+
+def planilla_url() -> str | None:
+    pid = os.environ.get("CHETEK_PLANILLA_TUPI") or PLANILLA_ID
+    return f"https://docs.google.com/spreadsheets/d/{pid}/export?format=csv" if pid else None
+
+
+def leer_planilla() -> str:
+    url = planilla_url()
+    if not url:
+        print("  [tupi] todavía no hay planilla de precios de Tupi")
+        return ""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "ChetekBot/0.1"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.read().decode("utf-8", "replace")
+    except Exception as e:
+        print(f"  [tupi] no se pudo leer la planilla de precios ({type(e).__name__})")
+        return ""
+
+
+def _fecha(t: str) -> date | None:
+    """'2026-11-29' o, si Google Sheets la convirtió a fecha local, '29/11/2026'."""
+    m = re.fullmatch(r"(\d{4})-(\d{1,2})-(\d{1,2})", t) or re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", t)
+    if not m:
+        return None
+    a, b, c = (int(x) for x in m.groups())
+    try:
+        return date(a, b, c) if a > 31 else date(c, b, a)
+    except ValueError:
+        return None
+
+
+def desde_planilla(texto_csv: str, tienda: str, categorias, hoy: date | None = None) -> list[Oferta]:
+    """Filas pegadas por Stefan -> Ofertas. Ignora encabezados repetidos, filas viejas o rotas;
+    si un producto aparece varias veces, gana la fila más nueva."""
+    hoy = hoy or date.today()
+    limite = hoy - timedelta(days=DIAS_VIGENCIA)
+    mejores: dict[str, tuple[date, Oferta]] = {}
+    for f in csv.reader(io.StringIO(texto_csv or "")):
+        if len(f) < 7 or f[0].strip().lower() == "fecha":
+            continue
+        d = dict(zip(COLUMNAS, (c.strip() for c in f)))
+        fecha = _fecha(d["fecha"])
+        if not fecha:
+            continue
+        cat = d.get("categoria") or None
+        if fecha < limite or fecha > hoy + timedelta(days=1) or (cat and cat not in categorias):
+            continue
+        url = d["enlace"]
+        if not url.startswith("https://www.tupi.com.py/producto/"):
+            continue
+        precio, antes = a_entero(d["contado"]), a_entero(d["antes"])
+        if not (d["codigo"] and d["titulo"] and precio):
+            continue
+        planes = {int(n): PlanCuotas(int(n), a_entero(m), "propia") for n, m in _PLAN_RE.findall(d["cuotas"])}
+        o = Oferta(tienda=tienda, sku_tienda=d["codigo"], titulo=d["titulo"], url=url, precio_contado=precio,
+                   precio_lista=antes if antes and antes > precio else None, categoria_tienda=cat,
+                   en_stock=True if d.get("stock", "").lower() in ("si", "sí") else None,
+                   planes=sorted(planes.values(), key=lambda p: p.n_cuotas))
+        previo = mejores.get(o.sku_tienda)
+        if not previo or fecha >= previo[0]:
+            mejores[o.sku_tienda] = (fecha, o)
+    return [o for _, o in mejores.values()]
+
+
+def recolectar_sitio(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
     host = urlsplit(base).netloc
     vistos, n = set(), 0
     for cat in categorias:

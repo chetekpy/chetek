@@ -371,3 +371,50 @@ def test_rubendario_recorre_paginas_y_categorias():
         "page=1&categorias=52", "page=2&categorias=52", "page=1&categorias=40", "page=2&categorias=40",
         "page=1&categorias=162", "page=2&categorias=162"]
     assert [o.sku_tienda for o in os_] == ["LE95F"]
+
+
+def test_tupi_planilla():
+    from datetime import date
+    from chetek.collectors import tupi
+    csv_ = (
+        "fecha,codigo,titulo,enlace,contado,antes,cuotas,stock,categoria\n"
+        "2026-11-20,232041,CELULAR VIEJO,https://www.tupi.com.py/producto/232041/X,4000000,,15x300000,si,celulares\n"
+        "29/11/2026,232041,CELULAR APPLE IPHONE 13 PRO 128GB,https://www.tupi.com.py/producto/232041/X,4.097.000,4528000,"
+        "2x2067000 15x360000,si,celulares\n"
+        "fecha,codigo,titulo,enlace,contado,antes,cuotas,stock,categoria\n"   # encabezado pegado otra vez
+        "2026-11-29,MKP1,MOTO KENTON,https://www.tupi.com.py/producto/MKP1/M,7708000,7999000,12x1002000,,motos\n"
+        "2026-11-01,999,MUY VIEJO,https://www.tupi.com.py/producto/999/V,100000,,,si,celulares\n"
+        "2026-11-29,888,OTRO SITIO,https://otro.com/producto/888,100000,,,si,celulares\n"
+    )
+    os_ = {o.sku_tienda: o for o in tupi.desde_planilla(csv_, "tupi", ["celulares", "motos"], hoy=date(2026, 11, 30))}
+    assert set(os_) == {"232041", "MKP1"}
+    a = os_["232041"]
+    assert (a.titulo, a.precio_contado, a.precio_lista, a.en_stock) == ("CELULAR APPLE IPHONE 13 PRO 128GB", 4_097_000, 4_528_000, True)
+    assert [(p.n_cuotas, p.monto_cuota) for p in a.planes] == [(2, 2_067_000), (15, 360_000)]
+    assert os_["MKP1"].en_stock is None and os_["MKP1"].plan(12).monto_cuota == 1_002_000
+    # solo las categorías pedidas
+    assert set(o.sku_tienda for o in tupi.desde_planilla(csv_, "tupi", ["celulares"], hoy=date(2026, 11, 30))) == {"232041"}
+
+
+def test_tupi_sin_sitio_usa_planilla(monkeypatch):
+    from chetek.collectors import tupi
+
+    class Bloqueado:
+        def get_json(self, url):
+            raise RuntimeError("403")
+
+    hoy = __import__("datetime").date.today().isoformat()
+    monkeypatch.setattr(tupi, "leer_planilla", lambda: f"{hoy},1,TV JAM 43,https://www.tupi.com.py/producto/1/TV,1427000,,,si,televisores\n")
+    os_ = list(tupi.recolectar(Bloqueado(), "tupi", "https://www.tupi.com.py", ["televisores"]))
+    assert [o.sku_tienda for o in os_] == ["1"]
+
+
+def test_pagina_boton_tupi_al_dia():
+    import importlib.util
+    from pathlib import Path
+    ruta = Path(__file__).parent.parent / "herramientas" / "armar_tupi_boton.py"
+    spec = importlib.util.spec_from_file_location("armar", ruta)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    assert (ruta.parent.parent / "web" / "tupi-boton.html").read_text(encoding="utf-8") == m.pagina(), \
+        "correr: python herramientas/armar_tupi_boton.py"
