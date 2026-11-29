@@ -149,3 +149,29 @@ def test_nissei_cuotas_con_tarjeta():
     assert sin_stock.planes == []
     # Si no se pudo leer la promo, queda solo el contado.
     assert mg.item_a_oferta(it, "nissei", "https://nissei.com/py", "heladeras", []).planes == []
+
+
+def test_chacomer_suma_productos_de_semanas_anteriores():
+    from chetek.collectors import chacomer
+    cab = "tienda,sku_tienda,titulo,marca,contado,precio_lista,en_stock,planes,url\n"
+    h1 = cab + "chacomer,A1,Heladera X,,1,,1,,https://www.chacomer.com.py/heladera-hisense-x.html\n"
+    h2 = (cab + "chacomer,B2,Moto Y,,1,,1,,https://www.chacomer.com.py/motocicleta-kenton-y.html\n"
+          "chacomer,C3,Raro,,1,,1,,https://www.chacomer.com.py/heladera-z.html?p=2\n"
+          "alex,D4,Heladera Alex,,1,,1,,https://www.alex.com.py/producto/1/heladera\n")
+    assert chacomer.urls_de_historial([h1, h2], "chacomer") == {
+        "https://www.chacomer.com.py/heladera-hisense-x.html",
+        "https://www.chacomer.com.py/motocicleta-kenton-y.html",
+    }
+
+    class Falso:
+        def __init__(self):
+            self.pedidas = []
+
+        def get(self, u):
+            self.pedidas.append(u)
+            return ""
+
+    c = Falso()
+    list(chacomer.recolectar(c, "chacomer", "https://www.chacomer.com.py", ["heladeras"], historial=[h1, h2]))
+    assert "https://www.chacomer.com.py/heladera-hisense-x.html" in c.pedidas
+    assert not any("motocicleta" in u or "?" in u for u in c.pedidas)  # solo categorías pedidas, nada bloqueado
