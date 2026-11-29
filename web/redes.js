@@ -100,15 +100,15 @@
   const nombreArchivo = (i) => `chetek-${FECHA_ISO}-${String(i + 1).padStart(2, "0")}.png`;
   let FECHA_ISO = "";
 
-  // Un texto por red: en Instagram los enlaces no se pueden tocar ("link en la bio");
-  // en Facebook y TikTok va el enlace completo con ?ref= para saber de dónde llegó cada registro.
+  // Un texto por red: en Instagram y TikTok los enlaces del texto no se pueden tocar ("link en la bio/perfil");
+  // en Facebook va el enlace completo con ?ref= para saber de dónde llegó cada registro.
   const enlace = (red) => `${(CFG.SITIO_URL || "").replace(/\/$/, "")}/?ref=${red}`;
   const ETIQUETAS = "#Paraguay #ofertas #ahorro #cuotas #electrodomesticos #celulares #Asuncion #Chetek";
   function textoPost(ofertas, red) {
     const l = ofertas.map((p, i) => `${i + 1}. ${p.nombre}: hasta ${D.gs(p.ahorro)} de diferencia entre tiendas`);
-    const llamado = red === "instagram"
-      ? `¿Dónde está más barato cada uno? 👉 Descubrilo gratis en ${sitio} (link en la bio)`
-      : `¿Dónde está más barato cada uno? 👉 Descubrilo gratis: ${enlace(red)}`;
+    const llamado = red === "facebook"
+      ? `¿Dónde está más barato cada uno? 👉 Descubrilo gratis: ${enlace(red)}`
+      : `¿Dónde está más barato cada uno? 👉 Descubrilo gratis en ${sitio} (link en ${red === "tiktok" ? "el perfil" : "la bio"})`;
     if (red === "tiktok") {
       return `🔥 Mismo producto, hasta ${D.gs(ofertas[0].ahorro)} de diferencia entre tiendas de Paraguay.\n\n` +
         `${llamado}\n\n${ETIQUETAS} #fyp`;
