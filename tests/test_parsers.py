@@ -175,3 +175,41 @@ def test_chacomer_suma_productos_de_semanas_anteriores():
     list(chacomer.recolectar(c, "chacomer", "https://www.chacomer.com.py", ["heladeras"], historial=[h1, h2]))
     assert "https://www.chacomer.com.py/heladera-hisense-x.html" in c.pedidas
     assert not any("motocicleta" in u or "?" in u for u in c.pedidas)  # solo categorías pedidas, nada bloqueado
+
+def test_tupi_listado():
+    from chetek.collectors import tupi
+    os_ = tupi.parsear_listado((FX / "tupi_listado.html").read_text(encoding="utf-8"), "tupi", "celulares")
+    assert [o.sku_tienda for o in os_] == ["232041", "MKP184553"]
+    a, b = os_
+    assert a.titulo == "CELULAR APPLE IPHONE 13 PRO 128GB 5G GRAFITO CPO REACONDICIONADO LL/A2483"
+    assert a.url.endswith("/producto/232041/CELULAR-APPLE-IPHONE-13-PRO-128GB-5G-GRAFITO-CPO-REACONDICIONADO-LL-A2483-")
+    assert (a.precio_contado, a.precio_lista, a.en_stock) == (4_097_000, 4_528_000, True)
+    # la cuota vigente, no la tachada
+    assert [(p.n_cuotas, p.monto_cuota) for p in a.planes] == [(2, 2_067_000), (3, 1_447_000), (12, 423_000), (15, 360_000)]
+    assert (b.precio_contado, b.precio_lista, b.en_stock) == (4_340_000, 4_515_000, None)
+    assert b.plan(15).monto_cuota == 495_000 and len(b.planes) == 3
+
+
+def test_tv_sin_soporte_no_es_accesorio():
+    a = atributos('TV JAM 43" SMART LED FHD GOOGLE TV GTM5ULTRA-43NSA SIN SOPORTE')
+    assert (a.categoria, a.pulgadas) == ("televisores", 43)
+    assert atributos("SOPORTE DE PARED PARA TV 32 A 55").categoria == "accesorios"
+
+
+def test_tupi_recorre_paginas():
+    from chetek.collectors import tupi
+    html = (FX / "tupi_listado.html").read_text(encoding="utf-8")
+
+    class Falso:
+        pedidos = []
+
+        def get_json(self, url):
+            self.pedidos.append(url)
+            if "page=2" in url:
+                return {"hay_mas": False, "next_data_url": "", "response": html}  # repetidos: se descartan
+            return {"hay_mas": True, "response": html,
+                    "next_data_url": "https://www.tupi.com.py/buscar_paginacion_v4.php?tipo=categoria&categorias=443&page=2"}
+
+    c = Falso()
+    os_ = list(tupi.recolectar(c, "tupi", "https://www.tupi.com.py", ["celulares"]))
+    assert len(c.pedidos) == 2 and len(os_) == 2
