@@ -8,6 +8,7 @@
   const origen = params.get("ref") || (document.referrer ? new URL(document.referrer).hostname : "directo");
 
   let PRODS = [], UNICAS = [], OFERTAS = [], cat = "", pendiente = null;
+  const MAX = 100;
   const buscar = (id) => PRODS.find((x) => x.id === id) || UNICAS.find((x) => x.id === id);
 
   // Sin registro no se muestra dónde está más barato ni el precio: eso se "compra" con nombre y celular.
@@ -46,10 +47,10 @@
     const reg = registrado();
     if (p.unica) {
       return `<article class="prod" data-id="${esc(p.id)}">
-      <div class="cat">${esc(D.CATEGORIAS[p.categoria] || p.categoria)} · solo en 1 tienda</div>
+      <div class="cat">${esc(D.CATEGORIAS[p.categoria] || p.categoria)} · en 1 tienda</div>
       <h3>${esc(p.nombre)}</h3>
       ${cajas(p)}
-      <div class="ahorro">Ninguna otra tienda que comparamos vende este modelo.</div>
+      <div class="ahorro">Por ahora lo encontramos en una sola de las tiendas que comparamos.</div>
       <div class="detalle"></div>
       <button class="btn ver" type="button">${reg ? "Ver detalle" : "¿En qué tienda y a qué precio? Ver gratis"}</button>
     </article>`;
@@ -87,27 +88,22 @@
 
   function mostrar() {
     const q = D.sinAcentos($("q").value.trim());
-    let lista, unicas = [];
+    let lista;
     if (!q && !cat) {
       lista = OFERTAS;
       $("titulo").textContent = "Las mejores ofertas de la semana";
       $("nota").textContent = "Los productos con más diferencia de precio entre tiendas. Buscá cualquier otro arriba.";
     } else {
       const pal = q.split(/\s+/).filter(Boolean);
-      lista = PRODS.filter((p) => (!cat || p.categoria === cat) && pal.every((w) => p.texto.includes(w)))
+      // Todos los productos de la categoría, también los que vende una sola tienda (primero los que están en más tiendas).
+      lista = PRODS.concat(UNICAS).filter((p) => (!cat || p.categoria === cat) && pal.every((w) => p.texto.includes(w)))
         .sort((a, b) => b.ofertas.length - a.ofertas.length || a.mejorContado.contado - b.mejorContado.contado);
-      unicas = UNICAS.filter((p) => (!cat || p.categoria === cat) && pal.every((w) => p.texto.includes(w)))
-        .sort((a, b) => a.nombre.localeCompare(b.nombre));
       $("titulo").textContent = cat && !q ? D.CATEGORIAS[cat] : "Resultados";
-      $("nota").textContent = lista.length ? `${lista.length} producto${lista.length > 1 ? "s" : ""} en 2 o más tiendas.` : "";
+      $("nota").textContent = lista.length ? `${lista.length} producto${lista.length > 1 ? "s" : ""}.`
+        + (lista.length > MAX ? ` Mostramos ${MAX}: escribí la marca o el modelo para encontrar el tuyo.` : "") : "";
     }
-    let html = lista.length ? lista.slice(0, 60).map(tarjeta).join("")
-      : unicas.length ? "" : `<div class="vacio">No encontramos ese producto todavía. Probá con otra palabra (por ejemplo, solo la marca).</div>`;
-    if (unicas.length) {
-      html += `<h2 class="sub-unica">Solo en 1 tienda</h2>
-        <div class="nota">${unicas.length} producto${unicas.length > 1 ? "s" : ""} que vende una sola de las tiendas que comparamos.${unicas.length > 60 ? " Mostramos 60: escribí la marca o el modelo para encontrar el tuyo." : ""}</div>`
-        + unicas.slice(0, 60).map(tarjeta).join("");
-    }
+    const html = lista.length ? lista.slice(0, MAX).map(tarjeta).join("")
+      : `<div class="vacio">No encontramos ese producto todavía. Probá con otra palabra (por ejemplo, solo la marca).</div>`;
     $("lista").innerHTML = html;
   }
 
