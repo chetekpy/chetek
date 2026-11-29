@@ -28,7 +28,7 @@ CAT_SLUGS = {
     "televisores": re.compile(r"^(televisores?|tv|smart-tv|tvs)$"),
     "heladeras": re.compile(r"^(heladeras?|refrigeracion)$"),
     "lavarropas": re.compile(r"^(lavarropas|lavado|lavado-y-secado)$"),
-    "motos": re.compile(r"^(motos|motocicletas)$"),
+    "motos": re.compile(r"^(motos|motocicletas|motonetas)$"),
     "sommiers": re.compile(r"^(sommiers?|juegos?-de-sommier|sommier-juego-completo|colchones|camas-y-colchones)$"),
 }
 
