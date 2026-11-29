@@ -303,7 +303,6 @@ def test_electrojet_recorre_listados():
 
     class Falso:
         pedidos = []
-
         def get(self, url):
             self.pedidos.append(url)
             if url.endswith("/sitemap.xml"):  # el sitemap ya no trae productos
@@ -314,3 +313,61 @@ def test_electrojet_recorre_listados():
     os_ = list(electrojet.recolectar(c, "electrojet", base, ["heladeras"]))
     assert len(os_) == 3
     assert f"{base}/categorias/heladeras" in c.pedidos
+
+
+def test_wilmar_woocommerce():
+    import json
+    from chetek.collectors import woocommerce
+    datos = json.loads((FX / "wilmar_productos.json").read_text(encoding="utf-8"))
+
+    class Falso:
+        pedidos = []
+        def get_json(self, url):
+            self.pedidos.append(url)
+            return datos if "category=57" in url else []
+
+    c = Falso()
+    os_ = list(woocommerce.recolectar(c, "wilmar", "https://wilmarcenter.com.py", ["heladeras"]))
+    assert len(c.pedidos) == 1  # página incompleta: no pide la siguiente
+    # el congelador no entra como heladera
+    assert [o.sku_tienda for o in os_] == ["25744", "1"]
+    a, b = os_
+    assert a.titulo == "HELADERA TCL 360L. – P286TM – BLANCO"
+    # la ficha muestra 3.343.000: no tomar sale_price
+    assert (a.precio_contado, a.precio_lista, a.marca, a.en_stock, a.planes) == (3_343_000, None, "TCL", True, [])
+    # ejemplo armado a mano: oferta real (precio menor que el regular)
+    assert (b.precio_contado, b.precio_lista, b.en_stock) == (1_900_000, 2_000_000, False)
+
+
+def test_rubendario_listado():
+    import json
+    from chetek.collectors import rubendario
+    d = json.loads((FX / "rubendario_listado.json").read_text(encoding="utf-8"))
+    os_ = rubendario.parsear_pagina(d, "rubendario", ["celulares", "lavarropas"])
+    # secarropas y centrífuga no son lavarropas; "TELEFONO ..." sí es celular
+    assert [o.sku_tienda for o in os_] == ["LE95F", "CSA17"]
+    a, b = os_
+    assert (a.precio_contado, a.en_stock, a.categoria_tienda) == (1_725_000, True, "lavarropas")
+    assert [(p.n_cuotas, p.monto_cuota) for p in a.planes] == [(2, 1_010_000), (3, 675_000), (12, 225_000), (18, 160_000)]
+    assert (b.categoria_tienda, b.en_stock, b.planes) == ("celulares", False, [])
+
+
+def test_rubendario_recorre_paginas_y_categorias():
+    import json
+    from chetek.collectors import rubendario
+    d = json.loads((FX / "rubendario_listado.json").read_text(encoding="utf-8"))
+
+    class Falso:
+        pedidos = []
+
+        def get_json(self, url):
+            self.pedidos.append(url)
+            return {"paginacion": {"last_page": 2, "data": d["paginacion"]["data"]}}
+
+    c = Falso()
+    os_ = list(rubendario.recolectar(c, "rubendario", "https://www.rubendariocomercial.com.py", ["lavarropas", "motos"]))
+    # lavarropas (52) y Hogar (40) y Outlet (162), 2 páginas cada una; motos no existe; sin repetidos
+    assert [u.split("?")[1] for u in c.pedidos] == [
+        "page=1&categorias=52", "page=2&categorias=52", "page=1&categorias=40", "page=2&categorias=40",
+        "page=1&categorias=162", "page=2&categorias=162"]
+    assert [o.sku_tienda for o in os_] == ["LE95F"]
