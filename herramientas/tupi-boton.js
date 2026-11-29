@@ -4,12 +4,14 @@
 (function () {
   var CATS = { 443: "celulares", 461: "televisores", 209: "heladeras", 191: "lavarropas", 192: "lavarropas",
                193: "lavarropas", 434: "motos", 393: "sommiers" };
-  var m = location.href.match(/tupi\.com\.py\/categoria\/(\d+)\//);
-  if (!m || !CATS[m[1]]) {
-    alert("Chetek: abrí primero una de las categorías de Tupi de la lista (por ejemplo Celulares) y volvé a tocar el botón.");
+  // Sirve en cualquier página de Tupi con productos (categorías, búsquedas, filtros). Si la categoría es una de las
+  // de Chetek se anota; si no, queda vacía y el recolector la deduce del nombre del producto (y descarta lo que no sirve).
+  if (!/tupi\.com\.py/.test(location.hostname)) {
+    alert("Chetek: este botón funciona en la página de Tupi (tupi.com.py). Abrí Tupi y volvé a tocarlo.");
     return;
   }
-  var cat = CATS[m[1]];
+  var m = location.href.match(/\/categoria\/(\d+)\//);
+  var cat = (m && CATS[m[1]]) || "";
   var num = function (t) { return (t || "").replace(/\D/g, ""); };
   var limpio = function (t) { return (t || "").replace(/\s+/g, " ").replace(/\s*ver detalles\s*$/i, "").trim(); };
   var d = new Date();
@@ -38,7 +40,7 @@
   if (!n) { alert("Chetek: no encontré productos en esta página. Esperá a que cargue y probá de nuevo."); return; }
   var texto = filas.map(function (f) { return f.map(function (c) { return String(c).replace(/[\t\n]/g, " "); }).join("\t"); }).join("\n");
   var listo = function () {
-    alert("Chetek: copié " + n + " productos de " + cat.toUpperCase() + ".\n\nAhora andá a la planilla \"Chetek - precios Tupi\", " +
+    alert("Chetek: copié " + n + " productos" + (cat ? " de " + cat.toUpperCase() : "") + ".\n\nAhora andá a la planilla \"Chetek - precios Tupi\", " +
           "hacé clic en la primera celda vacía de la columna A y pegá (Ctrl+V).\n\n" +
           "Si la categoría tiene más productos, bajá hasta el final de la página para que carguen todos y tocá el botón otra vez.");
   };

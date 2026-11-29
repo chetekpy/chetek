@@ -396,6 +396,18 @@ def test_tupi_planilla():
     assert set(o.sku_tienda for o in tupi.desde_planilla(csv_, "tupi", ["celulares"], hoy=date(2026, 11, 30))) == {"232041"}
 
 
+def test_tupi_planilla_sin_categoria():
+    """Copiado desde una búsqueda o un filtro: la categoría se deduce del nombre y lo demás se descarta."""
+    from datetime import date
+    from chetek.collectors import tupi
+    csv_ = (
+        "2026-11-29,1,HELADERA TOKYO 300L,https://www.tupi.com.py/producto/1/H,2500000,,12x250000,si,\n"
+        "2026-11-29,MKP2,BANCO DE JARDIN DE MADERA,https://www.tupi.com.py/producto/MKP2/B,900000,,,si,\n"
+    )
+    os_ = tupi.desde_planilla(csv_, "tupi", ["heladeras", "celulares"], hoy=date(2026, 11, 29))
+    assert [(o.sku_tienda, o.categoria_tienda) for o in os_] == [("1", "heladeras")]
+
+
 def test_tupi_sin_sitio_usa_planilla(monkeypatch):
     from chetek.collectors import tupi
 

@@ -44,9 +44,10 @@ li{{margin:6px 0}}
     <h2 style="margin-top:0">2. Cada semana (antes del lunes o del jueves)</h2>
     <ol>
       <li>Abrí la planilla <b>Chetek - precios Tupi</b> en otra pestaña.</li>
-      <li>Abrí una categoría de Tupi (lista abajo).</li>
+      <li>Abrí una página de Tupi con productos (mejor las de la lista de abajo).</li>
       <li>Bajá hasta el final de la página, despacio, hasta que dejen de aparecer productos.</li>
-      <li>Tocá <b>Guardar precios Tupi</b> en la barra de favoritos. Te avisa cuántos productos copió.</li>
+      <li>Tocá <b>Guardar precios Tupi</b> en la barra de favoritos. Tiene que salir un aviso que empieza con <b>"Chetek: copié"</b>. Si no sale ese aviso, no se copió nada: no pegues.</li>
+      <li>No copies la dirección de la página: el botón ya copia los productos por vos.</li>
       <li>En la planilla, hacé clic en la primera celda vacía de la columna A y apretá <b>Ctrl + V</b>.</li>
       <li>Repetí con la siguiente categoría.</li>
     </ol>

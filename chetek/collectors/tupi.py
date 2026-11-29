@@ -31,6 +31,7 @@ from typing import Iterator
 from urllib.parse import urlsplit
 
 from ..models import Oferta, PlanCuotas
+from ..normalize import detectar_categoria
 from .base import a_entero
 
 # Categorías del sitio (ID de /categoria/ID/slug) por categoría de Chetek. Revisadas el 29/11/2026.
@@ -169,8 +170,9 @@ def desde_planilla(texto_csv: str, tienda: str, categorias, hoy: date | None = N
         fecha = _fecha(d["fecha"])
         if not fecha:
             continue
-        cat = d.get("categoria") or None
-        if fecha < limite or fecha > hoy + timedelta(days=1) or (cat and cat not in categorias):
+        # sin categoría (Stefan copió desde una búsqueda o un filtro): se deduce del nombre del producto
+        cat = d.get("categoria") or detectar_categoria(d.get("titulo", ""), None)
+        if fecha < limite or fecha > hoy + timedelta(days=1) or cat not in categorias:
             continue
         url = d["enlace"]
         if not url.startswith("https://www.tupi.com.py/producto/"):
