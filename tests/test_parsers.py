@@ -292,3 +292,25 @@ def test_electromax_sin_cuotas():
     o = electromax.parsear_producto(html, "electromax", "https://electromax.com.py/producto/9786/x")
     # sin planes en la ficha: queda solo el contado (no se toman las cuotas de relacionados)
     assert o.precio_contado == 4_310_000 and o.planes == []
+
+
+def test_electrojet_recorre_listados():
+    from chetek.collectors import electrojet
+    lst = (FX / "electrojet_listado.html").read_text(encoding="utf-8")
+    ficha = (FX / "electrojet_producto.html").read_text(encoding="utf-8")
+    base = "https://electrojet.com.py"
+    assert len(electrojet.urls_listado(lst, base)) == 3  # sin repetidos ni enlaces a categorías
+
+    class Falso:
+        pedidos = []
+
+        def get(self, url):
+            self.pedidos.append(url)
+            if url.endswith("/sitemap.xml"):  # el sitemap ya no trae productos
+                return "<urlset><url><loc>https://electrojet.com.py/nosotros</loc></url></urlset>"
+            return lst if "/categorias/" in url else ficha
+
+    c = Falso()
+    os_ = list(electrojet.recolectar(c, "electrojet", base, ["heladeras"]))
+    assert len(os_) == 3
+    assert f"{base}/categorias/heladeras" in c.pedidos
