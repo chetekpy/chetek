@@ -252,6 +252,48 @@ def test_chacomer_planilla_de_enlaces():
     assert "https://www.chacomer.com.py/heladera-b.html" in c.pedidas  # de la planilla, sin filtrar categoría
 
 
+def test_electromax_producto():
+    from chetek.collectors import electromax
+    html = (FX / "electromax_producto.html").read_text(encoding="utf-8")
+    url = "https://electromax.com.py/producto/9786/celular-iphone-15-128gb"
+    o = electromax.parsear_producto(html, "electromax", url, "celulares")
+    assert (o.sku_tienda, o.titulo, o.precio_contado, o.marca) == ("9786", "CELULAR IPHONE 15 128GB", 4_310_000, "IPHONE")
+    # solo las cuotas de la ficha, no las de los productos relacionados
+    assert [(p.n_cuotas, p.monto_cuota, p.tipo) for p in o.planes] == [(12, 484_000, "propia"), (18, 369_000, "propia")]
+    assert o.imagen.endswith(".webp")
+
+
+def test_electromax_listado_y_recorrido():
+    from chetek.collectors import electromax
+    lst = (FX / "electromax_listado.html").read_text(encoding="utf-8")
+    ficha = (FX / "electromax_producto.html").read_text(encoding="utf-8")
+    urls = electromax.urls_listado(lst)
+    assert [u.split("/")[4] for u in urls] == ["111000515", "111000509"]
+
+    class Falso:
+        pedidos = []
+
+        def get(self, url):
+            self.pedidos.append(url)
+            return lst if "/familia/" in url or "/rubro/" in url or "/buscar" in url else ficha
+
+    c = Falso()
+    os_ = list(electromax.recolectar(c, "electromax", "https://electromax.com.py", ["heladeras", "motos"]))
+    # dos listados de heladeras con los mismos productos: cada ficha se abre una sola vez
+    assert len(os_) == 2
+    assert not any("page=" in u for u in c.pedidos)
+    assert sum("/producto/" in u for u in c.pedidos) == 2
+
+
+def test_electromax_sin_cuotas():
+    import re
+    from chetek.collectors import electromax
+    html = re.sub(r'<select.*?</select>', "", (FX / "electromax_producto.html").read_text(encoding="utf-8"), flags=re.S)
+    o = electromax.parsear_producto(html, "electromax", "https://electromax.com.py/producto/9786/x")
+    # sin planes en la ficha: queda solo el contado (no se toman las cuotas de relacionados)
+    assert o.precio_contado == 4_310_000 and o.planes == []
+
+
 def test_wilmar_woocommerce():
     import json
     from chetek.collectors import woocommerce
