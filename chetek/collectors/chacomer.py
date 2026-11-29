@@ -135,7 +135,7 @@ def _leer_historial(semanas: int = SEMANAS_HISTORIAL) -> list[str]:
 
 
 # ID de la planilla de Stefan (está en su dirección: docs.google.com/spreadsheets/d/<ID>/edit).
-PLANILLA_ID = ""
+PLANILLA_ID = "1dEDQ8bGvxXUczBZv_Qa7iUhi6TGGa91rsZjKOIEEj8M"
 
 
 def planilla_url() -> str | None:
