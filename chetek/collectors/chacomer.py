@@ -9,6 +9,11 @@ las fichas de Chacomer que aparecieron en las fotos semanales anteriores (rama `
 historial/*.csv). Así, un producto que alguna vez salió en la primera página sigue en la comparación
 aunque Chacomer lo haya movido a la página 2. Las fichas de producto (.html) sí están permitidas.
 
+Además, Stefan pega a mano enlaces de productos en una planilla de Google ("Chetek - enlaces de
+Chacomer", compartida como "cualquier persona con el enlace puede ver"). Cada lunes se leen esas
+fichas y se publica reporte/chacomer-enlaces.csv con el estado de cada enlace, que la planilla
+muestra en su columna B (para avisar si un enlace dejó de funcionar).
+
 Página .html del producto:
 - precio final y "precio habitual" en data-price-amount,
 - código de modelo en data-product-sku (ej. DC44) y marca en meta product:brand,
@@ -19,10 +24,12 @@ from __future__ import annotations
 import csv
 import html as htmlmod
 import io
+import os
 import subprocess
+import urllib.request
 import re
 from typing import Iterator
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlunsplit
 
 from ..models import Oferta, PlanCuotas
 from .base import a_entero, filtrar_por_categoria
@@ -127,8 +134,80 @@ def _leer_historial(semanas: int = SEMANAS_HISTORIAL) -> list[str]:
         return []
 
 
+# ID de la planilla de Stefan (está en su dirección: docs.google.com/spreadsheets/d/<ID>/edit).
+PLANILLA_ID = "1dEDQ8bGvxXUczBZv_Qa7iUhi6TGGa91rsZjKOIEEj8M"
+
+
+def planilla_url() -> str | None:
+    pid = os.environ.get("CHETEK_PLANILLA_CHACOMER") or PLANILLA_ID
+    return f"https://docs.google.com/spreadsheets/d/{pid}/export?format=csv" if pid else None
+
+
+def normalizar_enlace(texto: str) -> str | None:
+    """Enlace pegado a mano -> ficha de producto de Chacomer (sin '?…' ni '#…'), o None si no es una."""
+    t = (texto or "").strip()
+    if not t:
+        return None
+    if not t.startswith("http"):
+        t = "https://" + t
+    p = urlsplit(t)
+    if p.netloc.lower() not in ("chacomer.com.py", "www.chacomer.com.py"):
+        return None
+    u = urlunsplit(("https", "www.chacomer.com.py", p.path, "", ""))
+    return u if _LINK_RE.fullmatch(f'href="{u}"') else None
+
+
+def enlaces_de_planilla(texto_csv: str) -> list[str]:
+    """Columna A de la planilla (desde la fila 2), tal como la pegó Stefan."""
+    filas = list(csv.reader(io.StringIO(texto_csv)))
+    return [f[0].strip() for f in filas[1:] if f and f[0].strip()]
+
+
+def leer_planilla() -> list[str]:
+    url = planilla_url()
+    if not url:
+        return []
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "ChetekBot/0.1"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return enlaces_de_planilla(r.read().decode("utf-8", "replace"))
+    except Exception as e:
+        print(f"  [chacomer] no se pudo leer la planilla de enlaces ({type(e).__name__})")
+        return []
+
+
+def estado_enlaces(enlaces: list[str], ofertas) -> list[tuple[str, str]]:
+    """(enlace como lo pegó Stefan, estado) para mostrar en la planilla."""
+    vistas = {o.url: o for o in ofertas if o.tienda == "chacomer"}
+    out = []
+    for e in enlaces:
+        u = normalizar_enlace(e)
+        if not u:
+            estado = "No es un enlace de producto de Chacomer"
+        elif not vistas:
+            estado = "Sin revisar esta semana (Chacomer no respondió)"
+        elif u in vistas:
+            o = vistas[u]
+            estado = f"OK: {o.titulo}" + ("" if o.en_stock is not False else " (sin stock)")
+        else:
+            estado = "No funciona: el producto ya no está o el enlace está mal"
+        out.append((e, estado))
+    return out
+
+
+def escribir_estado_enlaces(ruta: str, ofertas, enlaces: list[str] | None = None) -> None:
+    enlaces = leer_planilla() if enlaces is None else enlaces
+    if not enlaces:
+        return
+    with open(ruta, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["enlace", "estado"])
+        w.writerows(estado_enlaces(enlaces, ofertas))
+    print(f"{len(enlaces)} enlaces de la planilla de Chacomer -> {ruta}")
+
+
 def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None = None,
-               historial: list[str] | None = None) -> Iterator[Oferta]:
+               historial: list[str] | None = None, planilla: list[str] | None = None) -> Iterator[Oferta]:
     """Lee las páginas de categoría (permitidas), suma las fichas ya vistas otras semanas y visita cada una."""
     paginas = sorted({p for c in categorias for p in PAGINAS_CATEGORIA.get(c, [])})
     urls: set[str] = set()
@@ -140,7 +219,11 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
     nuevas = len(urls)
     previas = urls_de_historial(_leer_historial() if historial is None else historial, tienda)
     urls |= set(filtrar_por_categoria(previas, categorias, _slug))
-    print(f"  [{tienda}] {nuevas} productos en primeras páginas + {len(urls) - nuevas} de semanas anteriores")
+    antes = len(urls)
+    # Los enlaces que Stefan eligió a mano entran sin filtrar por categoría.
+    urls |= {u for u in map(normalizar_enlace, leer_planilla() if planilla is None else planilla) if u}
+    print(f"  [{tienda}] {nuevas} productos en primeras páginas + {antes - nuevas} de semanas anteriores"
+          f" + {len(urls) - antes} de la planilla")
     for u in sorted(urls)[:limite]:
         try:
             o = parsear_producto(cliente.get(u), tienda, u)

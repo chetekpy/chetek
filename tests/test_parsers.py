@@ -213,3 +213,40 @@ def test_tupi_recorre_paginas():
     c = Falso()
     os_ = list(tupi.recolectar(c, "tupi", "https://www.tupi.com.py", ["celulares"]))
     assert len(c.pedidos) == 2 and len(os_) == 2
+
+
+def test_chacomer_planilla_de_enlaces():
+    from chetek.collectors import chacomer
+    from chetek.models import Oferta
+    n = chacomer.normalizar_enlace
+    assert n(" chacomer.com.py/motocicleta-kenton-go-125.html?utm=x#arriba ") == \
+        "https://www.chacomer.com.py/motocicleta-kenton-go-125.html"
+    assert n("https://www.chacomer.com.py/moto/kenton.html") is None  # categoría, no producto
+    assert n("https://www.alex.com.py/producto/1/x") is None
+    csv_planilla = ("Enlace del producto,Estado\n"
+                    "https://www.chacomer.com.py/heladera-a.html,OK\n"
+                    ",\n"
+                    "https://www.chacomer.com.py/heladera-b.html,\n"
+                    "hola,\n")
+    enlaces = chacomer.enlaces_de_planilla(csv_planilla)
+    assert enlaces == ["https://www.chacomer.com.py/heladera-a.html",
+                       "https://www.chacomer.com.py/heladera-b.html", "hola"]
+    o = Oferta(tienda="chacomer", sku_tienda="A", titulo="HELADERA A", url=enlaces[0], precio_contado=1)
+    estados = dict(chacomer.estado_enlaces(enlaces, [o]))
+    assert estados[enlaces[0]] == "OK: HELADERA A"
+    assert estados[enlaces[1]].startswith("No funciona")
+    assert estados["hola"].startswith("No es un enlace")
+    assert dict(chacomer.estado_enlaces(enlaces[:1], []))[enlaces[0]].startswith("Sin revisar")
+
+    class Falso:
+        def __init__(self):
+            self.pedidas = []
+
+        def get(self, u):
+            self.pedidas.append(u)
+            return ""
+
+    c = Falso()
+    list(chacomer.recolectar(c, "chacomer", "https://www.chacomer.com.py", ["motos"], historial=[],
+                             planilla=enlaces))
+    assert "https://www.chacomer.com.py/heladera-b.html" in c.pedidas  # de la planilla, sin filtrar categoría
