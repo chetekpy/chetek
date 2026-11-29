@@ -4,6 +4,7 @@
     bristol: "Bristol", gonzalito: "Tienda Gonzalito", alex: "Alex", electroban: "Electroban",
     gonzalezgimenez: "González Giménez", olier: "Olier", suenolar: "Sueñolar", koala: "Koala",
     nissei: "Nissei", inverfin: "Inverfin", chacomer: "Chacomer", electrojet: "Electrojet",
+    tupi: "Tupi",
   };
   const CATEGORIAS = {
     celulares: "Celulares", televisores: "Televisores", heladeras: "Heladeras",

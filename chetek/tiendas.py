@@ -1,5 +1,5 @@
 """Configuración de tiendas: qué recolector usa cada una y su URL base."""
-from .collectors import chacomer, electrojet, fenicio, magento_graphql, porta, shopify
+from .collectors import chacomer, electrojet, fenicio, magento_graphql, porta, shopify, tupi
 
 TIENDAS = {
     "bristol": {"nombre": "Bristol", "base": "https://www.bristol.com.py", "recolector": fenicio.recolectar},
@@ -14,6 +14,7 @@ TIENDAS = {
     "inverfin": {"nombre": "Inverfin", "base": "https://inverfin.com.py", "recolector": shopify.recolectar},
     "chacomer": {"nombre": "Chacomer", "base": "https://www.chacomer.com.py", "recolector": chacomer.recolectar},
     "electrojet": {"nombre": "Electrojet", "base": "https://electrojet.com.py", "recolector": electrojet.recolectar},
+    "tupi": {"nombre": "Tupi", "base": "https://www.tupi.com.py", "recolector": tupi.recolectar},
     # Electrofácil: descartada (el sitio no responde, 28/11/2026).
 }
 

@@ -139,8 +139,9 @@ def _capacidad(t: str, cat: str) -> Optional[int]:
 def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
     t = limpiar(f"{titulo} {categoria_tienda or ''}")
     tt = limpiar(titulo)
+    # "TV ... SIN SOPORTE" (Tupi) es un televisor sin soporte de pared, no un accesorio
     if re.search(r"\b(funda|cargador|cable|protector|vidrio|soporte|auricular|reloj|smartwatch|tablet|case|rack|"
-                 r"cubre|almohada|respaldo|cabecera|repuesto|casco|cubierta|filtro|manguera|bateria|control remoto)\b", tt):
+                 r"cubre|almohada|respaldo|cabecera|repuesto|casco|cubierta|filtro|manguera|bateria|control remoto)\b", re.sub(r"\bsin soporte\b", "", tt)):
         return "accesorios"
     if re.search(r"\b(motosierra|motobomba|motoguadana)", tt):
         return "otros"

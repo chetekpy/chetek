@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tienda: [bristol, gonzalito, alex, electroban, gonzalezgimenez, olier, suenolar, koala, nissei, inverfin, chacomer, electrojet]
+        tienda: [bristol, gonzalito, alex, electroban, gonzalezgimenez, olier, suenolar, koala, nissei, inverfin, chacomer, electrojet, tupi]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
