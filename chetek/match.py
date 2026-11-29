@@ -156,7 +156,9 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
             cap = f" {a.capacidad}{unidad}" if a.capacidad else ""
             nombre = f"{a.categoria[:-1].title()} {(a.marca or '').title()} {a.codigo_modelo or ' '.join(a.modelo_tokens).upper()}{cap}"
         elif a.categoria == "motos":
-            nombre = f"Moto {(a.marca or '').title()} {' '.join(a.modelo_tokens).upper()} {a.capacidad or ''}cc"
+            cc = f" {a.capacidad}cc" if a.capacidad else ""
+            modelo = " ".join(t for t in a.modelo_tokens if t != a.marca).upper()
+            nombre = f"Moto {(a.marca or '').title()} {modelo}{cc}"
         elif a.categoria == "sommiers":
             tipo = "Colchón" if (a.medida or "").endswith("-solo-colchon") else "Sommier"
             nombre = f"{tipo} {(a.marca or '').title()} {' '.join(a.modelo_tokens).title()} {(a.medida or '').replace('-solo-colchon', '')}"

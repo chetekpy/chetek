@@ -13,7 +13,7 @@ import time
 from . import db
 from .http import BloqueadoError, Cliente, TopePedidosError
 from .match import agrupar
-from .report import comparables, escribir_csv, escribir_html
+from .report import comparables, escribir_csv, escribir_html, exclusivas
 from .tiendas import EXTRA, PROTOTIPO, TIENDAS
 
 
@@ -54,11 +54,14 @@ def comparar(args) -> None:
     resumen = {k: f"{v} productos recolectados" for k, v in resumen.items()}
     os.makedirs(args.salida, exist_ok=True)
     escribir_csv(comp, os.path.join(args.salida, "comparacion.csv"))
+    excl = exclusivas(grupos)
+    escribir_csv(excl, os.path.join(args.salida, "exclusivas.csv"))  # sección "Solo en 1 tienda" de la web
     escribir_html(comp, os.path.join(args.salida, "comparacion.html"), resumen)
     escribir_info(os.path.join(args.salida, "info.json"), ofertas, comp)
     from .collectors import chacomer
     chacomer.escribir_estado_enlaces(os.path.join(args.salida, "chacomer-enlaces.csv"), ofertas)
-    print(f"{len(ofertas)} ofertas, {len(grupos)} productos, {len(comp)} en 2+ tiendas -> {args.salida}/")
+    print(f"{len(ofertas)} ofertas, {len(grupos)} productos, {len(comp)} en 2+ tiendas, "
+          f"{len(excl)} solo en 1 tienda -> {args.salida}/")
 
 
 def escribir_info(ruta: str, ofertas, comp) -> None:

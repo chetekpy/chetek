@@ -7,11 +7,27 @@
   const params = new URLSearchParams(location.search);
   const origen = params.get("ref") || (document.referrer ? new URL(document.referrer).hostname : "directo");
 
-  let PRODS = [], OFERTAS = [], cat = "", pendiente = null;
+  let PRODS = [], UNICAS = [], OFERTAS = [], cat = "", pendiente = null;
+  const buscar = (id) => PRODS.find((x) => x.id === id) || UNICAS.find((x) => x.id === id);
 
   // Sin registro no se muestra dónde está más barato ni el precio: eso se "compra" con nombre y celular.
   function cajas(p) {
     const c = p.mejorContado, q = p.mejorCuotas;
+    if (p.unica) {
+      // Una sola tienda: la tienda y el precio también se ven solo con registro (regla de Chetek).
+      if (!registrado()) {
+        return `<div class="mejores bloq">
+        <div class="caja"><div class="et">Precio al contado</div><div class="pr">Gs. ●.●●●.●●●</div><div class="ti">en 🔒 ●●●●●●</div></div>
+        <div class="caja"><div class="et">Cuota más baja</div><div class="pr">●● × Gs. ●●●.●●●</div><div class="ti">en 🔒 ●●●●●●</div></div>
+      </div>`;
+      }
+      return `<div class="mejores">
+        <div class="caja"><div class="et">Precio al contado</div><div class="pr">${D.gs(c.contado)}</div><div class="ti">en <b>${esc(c.tiendaNombre)}</b></div></div>
+        <div class="caja"><div class="et">Cuota más baja</div>${c.tieneCuotas
+          ? `<div class="pr">${esc(c.cuota.replace(" x ", " × "))}</div><div class="ti">total ${D.gs(c.total)}${c.conTarjeta ? ", sin intereses con tarjeta de banco" : ""}</div>`
+          : `<div class="ti">La tienda no publica cuotas</div>`}</div>
+      </div>`;
+    }
     if (!registrado()) {
       return `<div class="mejores bloq">
         <div class="caja"><div class="et">Más barato al contado</div><div class="pr">Gs. ●.●●●.●●●</div><div class="ti">en 🔒 ●●●●●●</div></div>
@@ -28,6 +44,16 @@
 
   function tarjeta(p) {
     const reg = registrado();
+    if (p.unica) {
+      return `<article class="prod" data-id="${esc(p.id)}">
+      <div class="cat">${esc(D.CATEGORIAS[p.categoria] || p.categoria)} · solo en 1 tienda</div>
+      <h3>${esc(p.nombre)}</h3>
+      ${cajas(p)}
+      <div class="ahorro">Ninguna otra tienda que comparamos vende este modelo.</div>
+      <div class="detalle"></div>
+      <button class="btn ver" type="button">${reg ? "Ver detalle" : "¿En qué tienda y a qué precio? Ver gratis"}</button>
+    </article>`;
+    }
     return `<article class="prod" data-id="${esc(p.id)}">
       <div class="cat">${esc(D.CATEGORIAS[p.categoria] || p.categoria)} · en ${p.ofertas.length} tiendas</div>
       <h3>${esc(p.nombre)}</h3>
@@ -52,16 +78,16 @@
   }
 
   function abrir(art) {
-    const p = PRODS.find((x) => x.id === art.dataset.id);
+    const p = buscar(art.dataset.id);
     const det = art.querySelector(".detalle"), btn = art.querySelector(".ver");
-    if (det.innerHTML) { det.innerHTML = ""; btn.textContent = `Ver las ${p.ofertas.length} tiendas`; return; }
+    if (det.innerHTML) { det.innerHTML = ""; btn.textContent = p.unica ? "Ver detalle" : `Ver las ${p.ofertas.length} tiendas`; return; }
     det.innerHTML = tabla(p);
     btn.textContent = "Ocultar";
   }
 
   function mostrar() {
     const q = D.sinAcentos($("q").value.trim());
-    let lista;
+    let lista, unicas = [];
     if (!q && !cat) {
       lista = OFERTAS;
       $("titulo").textContent = "Las mejores ofertas de la semana";
@@ -70,15 +96,23 @@
       const pal = q.split(/\s+/).filter(Boolean);
       lista = PRODS.filter((p) => (!cat || p.categoria === cat) && pal.every((w) => p.texto.includes(w)))
         .sort((a, b) => b.ofertas.length - a.ofertas.length || a.mejorContado.contado - b.mejorContado.contado);
+      unicas = UNICAS.filter((p) => (!cat || p.categoria === cat) && pal.every((w) => p.texto.includes(w)))
+        .sort((a, b) => a.nombre.localeCompare(b.nombre));
       $("titulo").textContent = cat && !q ? D.CATEGORIAS[cat] : "Resultados";
       $("nota").textContent = lista.length ? `${lista.length} producto${lista.length > 1 ? "s" : ""} en 2 o más tiendas.` : "";
     }
-    $("lista").innerHTML = lista.length ? lista.slice(0, 60).map(tarjeta).join("")
-      : `<div class="vacio">No encontramos ese producto en 2 o más tiendas todavía. Probá con otra palabra (por ejemplo, solo la marca).</div>`;
+    let html = lista.length ? lista.slice(0, 60).map(tarjeta).join("")
+      : unicas.length ? "" : `<div class="vacio">No encontramos ese producto todavía. Probá con otra palabra (por ejemplo, solo la marca).</div>`;
+    if (unicas.length) {
+      html += `<h2 class="sub-unica">Solo en 1 tienda</h2>
+        <div class="nota">${unicas.length} producto${unicas.length > 1 ? "s" : ""} que vende una sola de las tiendas que comparamos.${unicas.length > 60 ? " Mostramos 60: escribí la marca o el modelo para encontrar el tuyo." : ""}</div>`
+        + unicas.slice(0, 60).map(tarjeta).join("");
+    }
+    $("lista").innerHTML = html;
   }
 
   function chips() {
-    const cats = ["", ...Object.keys(D.CATEGORIAS).filter((c) => PRODS.some((p) => p.categoria === c))];
+    const cats = ["", ...Object.keys(D.CATEGORIAS).filter((c) => PRODS.some((p) => p.categoria === c) || UNICAS.some((p) => p.categoria === c))];
     $("chips").innerHTML = cats.map((c) => `<button type="button" class="chip${c === cat ? " on" : ""}" data-c="${c}">${c ? D.CATEGORIAS[c] : "Todo"}</button>`).join("");
   }
 
@@ -105,7 +139,7 @@
     btn.disabled = true; btn.textContent = "Enviando...";
     const datos = new URLSearchParams({
       nombre, celular: cel, alertas: f.alertas.checked ? "si" : "no", acepto: "si",
-      producto: pendiente ? (PRODS.find((p) => p.id === pendiente.dataset.id) || {}).nombre || "" : "",
+      producto: pendiente ? (buscar(pendiente.dataset.id) || {}).nombre || "" : "",
       origen, politica: "v1-2026-11",
     });
     try {
@@ -143,8 +177,8 @@
   $("form").addEventListener("submit", registrar);
   $("cerrar").addEventListener("click", () => { $("modal").classList.remove("on"); pendiente = null; });
 
-  D.cargar().then(({ prods, fecha }) => {
-    PRODS = prods; OFERTAS = D.mejoresOfertas(prods);
+  D.cargar().then(({ prods, unicas, fecha }) => {
+    PRODS = prods; UNICAS = unicas || []; OFERTAS = D.mejoresOfertas(prods);
     if (fecha) $("fecha").textContent = ` el ${D.fechaLinda(fecha)}`;
     if (params.get("q")) $("q").value = params.get("q");
     chips(); mostrar();

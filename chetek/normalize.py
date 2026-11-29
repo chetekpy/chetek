@@ -134,6 +134,10 @@ def _capacidad(t: str, cat: str) -> Optional[int]:
     if cat == "motos":
         for x in re.findall(r"\b(\d{2,4})\s*cc\b", t) or re.findall(r"\b(50|100|110|125|135|150|160|180|200|250|300|400|500|650|700|900)\b", t):
             return int(x)
+        # otra cilindrada suelta (ej. "Hunter 230"), sin confundir con años
+        for x in re.findall(r"\b(\d{2,4})\b", t):
+            if 50 <= int(x) <= 1300:
+                return int(x)
         return None
     m = re.search(pats[cat], t)
     return int(float(m.group(1).replace(",", "."))) if m else None
@@ -206,7 +210,7 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
     modelo = tuple(tok for tok in t2.replace("-", " ").split() if tok not in quitar)
     if cat == "motos":
         # "Full" es otra versión (Free vs Free Full); el tipo de moto (rutera, trail...) cada tienda lo escribe distinto
-        modelo = tuple(tok for tok in t2.replace("-", " ").split()
+        modelo = tuple(tok for tok in re.sub(r"[.*]", " ", t2).replace("-", " ").split()
                        if tok not in quitar - {"full"} and tok not in TIPOS_MOTO)
         # sin cilindrada ni códigos internos largos (ej. 5901383an)
         modelo = tuple(tok for tok in modelo if tok != str(cap) and not re.fullmatch(r"\d{6,}[a-z]*", tok))
