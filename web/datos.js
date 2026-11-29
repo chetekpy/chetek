@@ -37,10 +37,10 @@
   const gs = (n) => (n == null ? "" : "Gs. " + Math.round(n).toLocaleString("es-PY").replace(/,/g, "."));
   const sinAcentos = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-  function armarProductos(filas) {
+  function armarProductos(filas, unica = false) {
     const grupos = new Map();
     for (const r of filas) {
-      if (!grupos.has(r.grupo)) grupos.set(r.grupo, { id: r.grupo, nombre: r.producto, categoria: r.categoria, ofertas: [] });
+      if (!grupos.has(r.grupo)) grupos.set(r.grupo, { id: (unica ? "u" : "") + r.grupo, nombre: r.producto, categoria: r.categoria, unica, ofertas: [] });
       grupos.get(r.grupo).ofertas.push({
         tienda: r.tienda, tiendaNombre: TIENDAS[r.tienda] || r.tienda, titulo: r.titulo_tienda,
         contado: num(r.contado), lista: num(r.precio_lista), cuota: r.plan_cuota_mas_baja,
@@ -92,8 +92,12 @@
       }),
       fetch("reporte/info.json", { cache: "no-cache" }).then((r) => (r.ok && (r.headers.get("content-type") || "").includes("json") ? r.json() : {})).catch(() => ({})),
     ]);
+    // Productos que vende una sola tienda (ej. motos Buler de Bristol): sección aparte, sin comparación.
+    const unicas = await fetch("reporte/exclusivas.csv", { cache: "no-cache" })
+      .then((r) => (r.ok && !(r.headers.get("content-type") || "").includes("text/html") ? r.text() : ""))
+      .then((t) => (t.trim() ? armarProductos(parseCSV(t), true) : [])).catch(() => []);
     const prods = armarProductos(parseCSV(csv));
-    return { prods, fecha: info.fecha || null };
+    return { prods, unicas, fecha: info.fecha || null };
   }
 
   function fechaLinda(iso) {
