@@ -19,6 +19,7 @@ Categorías: celulares, televisores, heladeras, lavarropas, motos y sommiers.
 | Inverfin | Shopify | `products.json` + HTML de colecciones | propias |
 | Electrojet | Next.js propio | sitemap + HTML | propias |
 | Chacomer | Magento | solo la primera página de motos y electrodomésticos (robots.txt bloquea `/media/` y la paginación; ~80 productos) | propias |
+| Tupi | sitio propio (PHP) | listado JSON `/buscar_paginacion_v4.php` por categoría (trae contado y cuotas en cada tarjeta) | propias (2 a 15 cuotas) |
 | ~~Electrofácil~~ | | descartada (el sitio no responde) | |
 
 ## Uso
