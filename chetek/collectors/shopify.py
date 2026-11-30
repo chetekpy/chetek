@@ -1,8 +1,12 @@
-"""Recolector para tiendas Shopify (Inverfin).
+"""Recolector para tiendas Shopify (Inverfin, Go Home).
 
 - Productos y contado: /collections/<handle>/products.json (JSON público).
 - Cuotas: el HTML de la colección trae, por variante, un <select id="card__installments-<product_id>">
   con opciones value="18x19900000" (18 cuotas de Gs. 199.000,00).
+
+Go Home (gohome.com.py, mueblería, 177 productos el 30/11/2026): se lee el catálogo entero de /products.json y se
+clasifica por el nombre (sofás, sillones, camas, colchones, sommiers...). No publica cuotas en la web (paga con tarjeta
+por Pagopar o al recibir): solo contado. Marca propia "Go Home".
 
 Nota: a veces Cloudflare responde con un desafío anti-bot. No se intenta evadirlo:
 se reporta como bloqueado y se reintenta en la próxima corrida (o desde otra conexión).
@@ -54,6 +58,9 @@ def producto_a_oferta(p: dict, tienda: str, base: str, categoria: str | None = N
 
 
 def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
+    if tienda in CATALOGO_COMPLETO:
+        yield from recolectar_catalogo(cliente, tienda, base, categorias, limite)
+        return
     n = 0
     for cat in categorias:
         for handle in COLECCIONES.get(cat, []):
@@ -85,3 +92,33 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
                     if limite and n >= limite:
                         return
                 page += 1
+
+
+# Tiendas chicas con catálogo entero en /products.json: {tienda: marca propia}
+CATALOGO_COMPLETO = {"gohome": "Go Home"}
+
+
+def recolectar_catalogo(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
+    from ..normalize import detectar_categoria
+    n, page, vistos = 0, 1, set()
+    while page <= 40:
+        prods = cliente.get_json(f"{base}/products.json?limit=250&page={page}").get("products") or []
+        if not prods:
+            break
+        for p in prods:
+            if p.get("id") in vistos:
+                continue
+            vistos.add(p.get("id"))
+            cat = detectar_categoria(p.get("title", ""), p.get("product_type"))
+            if cat not in categorias:
+                continue
+            o = producto_a_oferta(p, tienda, base, cat)
+            if not o:
+                continue
+            # el "vendor" de Go Home es el nombre de la tienda escrito de varias formas: usar la marca propia
+            o.marca = CATALOGO_COMPLETO[tienda]
+            yield o
+            n += 1
+            if limite and n >= limite:
+                return
+        page += 1

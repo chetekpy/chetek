@@ -24,6 +24,9 @@ Categorías: celulares, televisores, heladeras, lavarropas, motos, sommiers y mu
 | Electromax | sitio propio (Laravel) | primera página de cada familia + búsquedas (robots.txt prohíbe `page=`), luego cada ficha | propias (7 a 18 cuotas) |
 | Wilmar Center | WordPress + WooCommerce | API pública de la tienda `/wp-json/wc/store/v1/products` por categoría (no vende motos ni sommiers; celulares ocultos) | no publica cuotas (pedido por WhatsApp) |
 | Rubén Darío Comercial | Porta (como Olier) | listado JSON `/get-productos?categorias=ID` (no vende motos) | propias (2 a 18 cuotas) |
+| Go Home | Shopify | catálogo entero de `/products.json` (mueblería, ~180 productos), se clasifica por el nombre | no publica cuotas (paga con tarjeta o al recibir) |
+| Big Center | WordPress + WooCommerce | páginas de categoría `/categoria-producto/.../page/N/` (la API de WooCommerce da 403; robots.txt prohíbe `perpage=` y `/tienda/page/`) | propias (3 a 12 cuotas) |
+| Mecal | Porta Agencia Web | catálogo entero de `/get-productos` (~590 productos); marca desde el menú `/marca/ID/slug` | propias (2 a 12 cuotas) |
 | ~~Casa Arce~~ | | sitio "en construcción" (29/11/2026), sin precios | |
 | ~~Electrofácil~~ | | descartada (el sitio no responde) | |
 
