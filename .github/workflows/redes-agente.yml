@@ -1,0 +1,59 @@
+# Agente de redes de Chetek (herramientas/redes_auto.py).
+# - Cada mañana (08:30 de Paraguay) arma la pieza del día y la manda a Telegram con Aprobar / Rechazar:
+#   el día que hay precios nuevos (lunes y jueves) un carrusel + video; los otros días, una oferta.
+# - 4 veces por día (09:00, 12:00, 17:00 y 20:00) lee los botones y publica en Facebook e Instagram lo aprobado.
+# Secretos: TELEGRAM_TOKEN, META_TOKEN y, opcional, TELEGRAM_CHAT_ID.
+name: Agente de redes
+
+on:
+  schedule:
+    - cron: "30 11 * * *"        # generar
+    - cron: "0 12,15,20,23 * * *" # aprobar y publicar
+  workflow_dispatch:
+    inputs:
+      accion:
+        description: "generar o aprobar"
+        default: generar
+        type: choice
+        options: [generar, aprobar]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: redes
+  cancel-in-progress: false
+
+jobs:
+  agente:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      META_TOKEN: ${{ secrets.META_TOKEN }}
+      ACCION: ${{ github.event_name == 'workflow_dispatch' && inputs.accion || (github.event.schedule == '30 11 * * *' && 'generar' || 'aprobar') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: datos
+          path: datos
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: env.ACCION == 'generar'
+        run: pip install playwright   # usa el Google Chrome que ya trae ubuntu-latest
+      - run: python herramientas/redes_auto.py "$ACCION" datos
+      - name: Guardar en la rama datos
+        working-directory: datos
+        run: |
+          git config user.name "chetek-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A redes
+          git commit -m "Redes: $ACCION $(date -u +%F)" || exit 0
+          for i in 1 2 3; do
+            git push origin HEAD:datos && exit 0
+            git pull --rebase origin datos
+          done
+          exit 1

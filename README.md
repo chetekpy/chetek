@@ -85,3 +85,19 @@ y se publica gratis en **Cloudflare Pages** (rama de producción: `datos`, sin c
 - El workflow `publicar-web.yml` copia `web/` a la rama `datos` cada vez que cambia en `main`.
 
 Probar en la compu: copiar `web/*` y un `reporte/comparacion.csv` a una carpeta y correr `python -m http.server`.
+
+## Agente de redes (`herramientas/redes_auto.py`)
+
+`.github/workflows/redes-agente.yml` publica solo en Facebook e Instagram, con aprobación por Telegram:
+
+- **08:30 (hora de Paraguay)**: arma la pieza del día con los últimos precios y la manda al bot de Telegram con
+  los botones *Aprobar* / *Rechazar*. Si hay precios nuevos (lunes y jueves): carrusel de 10 imágenes + video
+  vertical (Reel). Los otros días: una de las 10 mejores ofertas. El video llega también para subirlo a mano a
+  TikTok y YouTube Shorts.
+- **09:00, 12:00, 17:00 y 20:00**: lee los botones y publica lo aprobado (Facebook: fotos y video; Instagram:
+  carrusel o foto y Reel). El resultado llega por Telegram.
+- Las piezas quedan en `redes/<fecha>/` de la rama `datos` (las sirve chetek.pages.dev para que Meta baje las
+  imágenes) y se borran a los 10 días.
+- Secretos del repositorio: `TELEGRAM_TOKEN` (bot), `META_TOKEN` (usuario del sistema chetek-n8n) y, opcional,
+  `TELEGRAM_CHAT_ID`. Sin este último, el primer chat que le manda `/start` al bot queda como el de aprobaciones.
+- Se puede lanzar a mano: *Actions → Agente de redes → Run workflow* (generar o aprobar).
