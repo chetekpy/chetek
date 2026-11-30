@@ -31,7 +31,7 @@ def bancos_cuota_minima(o: Oferta) -> str:
     return m.group(1) if m else ""
 
 
-CATEGORIAS = ("celulares", "televisores", "heladeras", "lavarropas", "motos", "sommiers")
+CATEGORIAS = ("celulares", "televisores", "heladeras", "lavarropas", "motos", "sommiers", "muebles")
 
 
 def comparables(grupos: list[Grupo]) -> list[Grupo]:
@@ -42,7 +42,7 @@ def comparables(grupos: list[Grupo]) -> list[Grupo]:
 # Precio mínimo para no mostrar repuestos o accesorios como si fueran el producto (Stefan, 29/11: mostrar todo,
 # aunque lo venda una sola tienda, en todas las categorías).
 PRECIO_MINIMO_UNICA = {"celulares": 300_000, "televisores": 500_000, "heladeras": 800_000, "lavarropas": 800_000,
-                       "motos": 2_000_000, "sommiers": 400_000}
+                       "motos": 2_000_000, "sommiers": 400_000, "muebles": 150_000}
 
 
 def exclusivas(grupos: list[Grupo]) -> list[Grupo]:

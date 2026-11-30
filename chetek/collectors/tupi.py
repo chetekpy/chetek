@@ -43,6 +43,7 @@ CATEGORIAS_TUPI = {
     "lavarropas": [191, 192, 193],  # automáticos, semiautomáticos, lavasecarropas
     "motos": [434],  # motos a combustión
     "sommiers": [393],
+    "muebles": [9, 464],  # Muebles (living, comedor, dormitorio, oficina, jardín) y muebles gamer, 30/11/2026
 }
 
 _UNIDAD_RE = re.compile(r'<div class="product_unit\b[^>]*data-articulo="([^"]+)"')

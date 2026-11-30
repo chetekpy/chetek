@@ -27,6 +27,7 @@ CATEGORIAS_WOO = {
         "televisores": [24, 572],
         "heladeras": [57],
         "lavarropas": [54],
+        "muebles": [22],  # Muebles (living, comedor, dormitorio, cocina), 30/11/2026
     },
 }
 

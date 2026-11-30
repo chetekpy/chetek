@@ -71,6 +71,7 @@ CATEGORIAS = [
     ("Lavasecarropas", "https://www.tupi.com.py/categoria/193/lavasecarropas/"),
     ("Motos", "https://www.tupi.com.py/categoria/434/motos-a-combustion/"),
     ("Sommiers", "https://www.tupi.com.py/categoria/393/sommier/"),
+    ("Muebles", "https://www.tupi.com.py/categoria/9/muebles/"),
 ]
 
 

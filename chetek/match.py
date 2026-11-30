@@ -130,6 +130,8 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
             bloques[("tokens", "motos", a.marca, a.capacidad)].append(i)
         elif a.categoria == "sommiers" and a.marca and a.medida:
             bloques[("tokens", "sommiers", a.marca, a.medida)].append(i)
+        elif a.categoria == "muebles" and a.marca:
+            bloques[("tokens", "muebles", a.marca)].append(i)
 
     for (tipo, *_), idx in bloques.items():
         cmp = COMPARADORES[tipo]
@@ -160,8 +162,10 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
             modelo = " ".join(t for t in a.modelo_tokens if t != a.marca).upper()
             nombre = f"Moto {(a.marca or '').title()} {modelo}{cc}"
         elif a.categoria == "sommiers":
-            tipo = "Colchón" if (a.medida or "").endswith("-solo-colchon") else "Sommier"
-            nombre = f"{tipo} {(a.marca or '').title()} {' '.join(a.modelo_tokens).title()} {(a.medida or '').replace('-solo-colchon', '')}"
+            med = a.medida or ""
+            tipo = "Colchón" if med.endswith("-solo-colchon") else "Base" if med.endswith("-solo-base") else "Sommier"
+            med = med.replace("-solo-colchon", "").replace("-solo-base", "")
+            nombre = f"{tipo} {(a.marca or '').title()} {' '.join(a.modelo_tokens).title()} {med}"
         else:
             nombre = Counter(ofertas[i].titulo for i in idx).most_common(1)[0][0]
         g = Grupo(clave=f"g{raiz}", categoria=a.categoria, nombre=" ".join(nombre.split()),

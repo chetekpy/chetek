@@ -64,6 +64,9 @@ LISTADOS = {
     "motos": ["motonetas", "motos-de-125-cc-a-250-cc", "motos-cargo", "motos-trail"],
     "sommiers": ["sommier-100-x-190", "sommier-120-x-190", "sommier-140-x-190", "sommier-160-x-200",
                  "sommier-180-x-200", "sommier-200-x-200", "colchones-con-resortes", "colchones-de-espuma"],
+    "muebles": ["muebles-de-sala-racks-paneles-cristaleros", "racks-de-tv", "cabeceras", "muebles-de-dormitorios",
+                "muebles-de-cocina", "muebles-de-oficina", "muebles-usos-varios", "sillas-decorativas",
+                "sillas-de-oficina", "juegos-de-sillas-y-mesa", "muebles-para-bebs-y-cunas"],  # 30/11/2026
 }
 _PROD_HREF_RE = re.compile(r'href="(/producto/[^"?#]+)"')
 

@@ -31,6 +31,7 @@ CATEGORIAS_RD = {
     "heladeras": [53],      # Heladera
     "lavarropas": [52],     # Lavarropas y Secarropas
     "sommiers": [114],      # Somier
+    "muebles": [106, 107],  # Muebles, Juego de livings (30/11/2026)
 }
 # Categorías madre u "Outlet", donde a veces quedan productos sueltos.
 MADRES = {
