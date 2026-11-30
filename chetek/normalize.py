@@ -32,7 +32,8 @@ ALIAS_MARCA = {"iphone": "apple", "redmi": "xiaomi", "poco": "xiaomi", "motostar
 # Palabras de mueble (living, dormitorio, comedor, oficina). Stefan, 30/11/2026.
 MUEBLE_RE = (r"living|sofas?|sofa cama|sillon(es)?|poltronas?|puff|mesas?|mesitas?|sillas?|comedor|aparador|racks?|"
              r"roperos?|placard|guardarropas?|escritorios?|comodas?|cama|camas|cabeceras?|biblioteca|estantes?|estanteria|"
-             r"bahiut|modular|banqueta|taburetes?|baul|chaise|esquinero|cristalero|cristalera|botinero|zapatero|vajillero|"
+             r"bahiut|modular|banqueta|taburetes?|baul|chaise|esquinero|cristalero|cristalera|botinero|zapateros?|zapateras?|vajillero|"
+             r"armarios?|gaveteros?|cajoneros?|archivador(?:es)?|"
              r"muebles?|cajonera|cuna|futon|recibidor|butacas?|mecedora|divan|camarote|cucheta|repisa|alacena|"
              r"panel|bajo mesada|tocador|chiffonier|chifonier|jgo|juego de (?:comedor|living|dormitorio)")
 # Lo que lleva esas palabras pero no es un mueble
@@ -40,7 +41,8 @@ NO_MUEBLE_RE = (r"\b(de|para) (planchar|pesas)\b|\bsilla (de|para) (auto|comer|b
                 r"\b(anafe|horno|hornito|cocina|ventilador|lampara|velador|parrilla|reloj) de mesa\b|"
                 r"\bjuego de mesa\b(?!.*(silla|\dsil|\bsil\b))|"
                 r"\bmesa (de )?(ping|pool|billar)|\bkit de cocina\b|\bpara (living|comedor|mesa)\b|"
-                r"\b(mantel|camino|individual|almohadon|funda|cubre|sabana|acolchado|cobertor|colcha|manta)\b")
+                r"\b(mantel|camino|individual|almohadon|funda|cubre|sabana|acolchado|cobertor|colcha|manta)\b|"
+                r"\b(para|p/) mascotas?\b")
 
 COLORES = {
     "negro", "blanco", "gris", "azul", "rojo", "verde", "violeta", "lila", "rosa", "dorado", "plateado",
@@ -167,13 +169,13 @@ def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
     if es_mueble and re.match(rf"({MUEBLE_RE})\b", tt):
         return "muebles"
     # "Sommier ... Base+Colchón+Cabecera": la cabecera viene en el juego, no es un accesorio
-    if re.match(r"(juego (de )?)?(sommier|somier)\b", tt):
+    if re.match(r"(juego (de )?)?(sommier|somier)\b", tt) or re.search(r"\b(combo|conjunto)\b.*\b(sommier|somier)\b", tt):
         return "sommiers"
     # "TV ... SIN SOPORTE" (Tupi) es un televisor sin soporte de pared, no un accesorio
     if re.search(r"\b(funda|cargador|cable|protector|vidrio|soporte|auricular|reloj|smartwatch|tablet|case|rack|"
                  r"cubre|almohada|respaldo|cabecera|repuesto|casco|cubierta|filtro|manguera|bateria|control remoto)\b", re.sub(r"\bsin soporte\b", "", tt)):
         return "accesorios"
-    if re.search(r"\b(motosierra|motobomba|motoguadana)", tt) or re.search(r"\bmoto\b.*\b(a bateria|infantil|juguete)\b", tt):
+    if re.search(r"\b(motosierra|motobomba|motoguadana|bicicleta)", tt) or re.search(r"\bmoto\b.*\b(a bateria|infantil|juguete)\b", tt):
         return "otros"
     if re.search(r"\b(heladera|refrigerador|heladeras)\b", tt):
         return "heladeras"

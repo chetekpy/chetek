@@ -500,3 +500,65 @@ def test_koala_catalogo_completo():
     assert [(o.titulo, o.categoria_tienda, o.marca, o.en_stock) for o in of] == [
         ("Colchon Koala Premium 140x190 PT", "sommiers", "Koala", None),  # sin dato de stock: no se da por agotado
         ("Living Malaga 2 cuerpos Grafito", "muebles", "Koala", None)]
+
+
+def test_bigcenter_listado():
+    from chetek.collectors import bigcenter
+    html = (FX / "bigcenter_listado.html").read_text(encoding="utf-8")
+
+    class Falso:
+        pedidos = []
+        def get(self, url):
+            self.pedidos.append(url)
+            if url.endswith("/page/2/"):
+                raise RuntimeError("404")
+            return html
+
+    c = Falso()
+    os_ = list(bigcenter.recolectar(c, "bigcenter", "https://bigcenter.com.py", ["heladeras"]))
+    # sigue a la página 2 (da 404 y corta); el congelador no entra como heladera
+    assert c.pedidos == ["https://bigcenter.com.py/categoria-producto/electrodomestico-de-cocina/heladera-congelador/",
+                         "https://bigcenter.com.py/categoria-producto/electrodomestico-de-cocina/heladera-congelador/page/2/"]
+    assert len(os_) == 1
+    o = os_[0]
+    assert o.titulo == "HELADERA GOODWEATHER GW-365 FRÍO HÚMESO 2 PUERTAS BLANCO"
+    assert (o.precio_contado, o.precio_lista, o.en_stock, o.sku_tienda) == (2_100_000, 2_300_000, True, "91670")
+    assert [(p.n_cuotas, p.monto_cuota) for p in o.planes] == [(3, 784_000), (6, 434_000), (9, 317_333), (12, 259_000)]
+    sin_oferta = bigcenter.parsear_tarjeta(bigcenter.tarjetas(html)[0])
+    assert (sin_oferta.precio_contado, sin_oferta.precio_lista) == (1_091_000, None)
+
+
+def test_gohome_catalogo_shopify():
+    import json
+    datos = json.loads((FX / "gohome_productos.json").read_text(encoding="utf-8"))
+
+    class Falso:
+        def get_json(self, url):
+            return datos if "page=1" in url else {"products": []}
+
+    os_ = list(shopify.recolectar(Falso(), "gohome", "https://gohome.com.py", ["sommiers", "muebles"]))
+    assert [(o.titulo, o.categoria_tienda) for o in os_] == [
+        ("Colchón Vital 1,40 x 2,00 m", "sommiers"), ("Sofá cama Paris Beige", "muebles"),
+        ("Combo Equal Somier 1,60x2,00m + Cabecera + Mesitas", "sommiers")]  # la funda de almohada no entra
+    assert all(o.marca == "Go Home" and o.planes == [] for o in os_)
+    assert (os_[1].precio_contado, os_[1].precio_lista, os_[2].en_stock) == (2_500_000, 2_550_000, False)
+
+
+def test_mecal_catalogo_porta():
+    import json
+    datos = json.loads((FX / "mecal_listado.json").read_text(encoding="utf-8"))
+    portada = '<a href="https://www.mecalmuebles.com.py/marca/20/anji-daming">x</a><a href="/marca/8/santos-andira">y</a>'
+
+    class Falso:
+        def get(self, url):
+            return portada
+        def get_json(self, url):
+            return datos
+
+    os_ = list(porta.recolectar_api(Falso(), "mecal", "https://www.mecalmuebles.com.py", ["muebles"]))
+    assert [o.sku_tienda for o in os_] == ["51666", "STHE3206FN"]  # el regatón (repuesto) no entra
+    zap, silla = os_
+    # la web solo muestra el contado: el precio_lista (842.000) no es un "antes"
+    assert (zap.precio_contado, zap.precio_lista, zap.marca) == (590_000, None, None)
+    assert (silla.marca, silla.plan(12).monto_cuota, silla.en_stock) == ("Anji Daming", 79_000, True)
+    assert len(zap.planes) == 7

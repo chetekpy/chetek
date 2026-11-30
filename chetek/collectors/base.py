@@ -18,7 +18,7 @@ SLUG_CATEGORIAS = {
         r"^(?!mesa-(de|para)-planchar|banco-de-pesas|silla-(de|para)-auto|silla-(de|para)-comer|cama-elastica)"
         r"(living|sofa|sillon|poltrona|puff|mesa|mesita|silla|comedor|juego-de-comedor|juego-de-living|jgo-de-comedor|"
         r"aparador|rack|ropero|placard|guardarropa|escritorio|comoda|cama|cabecera|biblioteca|estante|estanteria|bahiut|"
-        r"modular|banqueta|taburete|baul|chaise|esquinero|cristalero|cristalera|botinero|zapatero|vajillero|"
+        r"modular|banqueta|taburete|baul|chaise|esquinero|cristalero|cristalera|botinero|zapatero|zapatera|vajillero|armario|gavetero|cajonero|archivador|"
         r"panel-(?:de-|para-)?tv|mueble|cajonera|cuna|futon|recibidor|butaca|mecedora|divan|camarote|cucheta|repisa|"
         r"alacena|bajo-mesada|tocador|chiffonier|chifonier|banco)(-|$)", re.I),
 }

@@ -1,5 +1,5 @@
 """Recolector para tiendas hechas por Porta Agencia Web
-(Alex, Electroban, González Giménez por página de producto; Olier, Sueñolar y Koala por su API de listado).
+(Alex, Electroban, González Giménez por página de producto; Olier, Sueñolar, Koala y Mecal por su API de listado).
 
 Dos fuentes posibles, con los mismos datos (precio, lista, stock, código de barras, cuotas):
 - Página /producto/ID/slug -> componente <ficha-producto :skus="[...]"> (Alex, Electroban, González Giménez).
@@ -165,14 +165,30 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
             yield o
 
 
-# Fábricas con tienda propia: su catálogo entero entra en /get-productos sin categoría (las categorías del menú
-# vienen vacías en el listado). Se lee todo y se clasifica por el nombre. La marca es la de la fábrica si el
-# nombre no dice otra. Sueñolar: 250 productos, Koala: 110 (30/11/2026).
-CATALOGO_COMPLETO = {"suenolar": "Sueñolar", "koala": "Koala"}
+# Tiendas chicas: su catálogo entero entra en /get-productos sin categoría (las categorías del menú vienen vacías
+# en el listado). Se lee todo y se clasifica por el nombre. Sueñolar y Koala son fábricas: la marca es la de la
+# fábrica si el nombre no dice otra. Sueñolar: 250 productos, Koala: 110 (30/11/2026).
+# Mecal (mueblería, 586 productos, 30/11/2026): vende muchas marcas; la marca sale del menú /marca/ID/slug de la
+# portada (marca_id del producto). Su "precio_lista" no se muestra en la web (la web solo muestra el contado y las
+# cuotas), así que no se usa como precio "antes".
+CATALOGO_COMPLETO = {"suenolar": "Sueñolar", "koala": "Koala", "mecal": None}
+SIN_PRECIO_LISTA = {"mecal"}
+_MARCA_LINK_RE = re.compile(r'/marca/(\d+)/([a-z0-9-]+)')
+
+
+def marcas_de_portada(html: str) -> dict[int, str]:
+    """{marca_id: "Santos Andira"} desde los enlaces /marca/8/santos-andira del menú."""
+    return {int(i): slug.replace("-", " ").title() for i, slug in _MARCA_LINK_RE.findall(html)}
 
 
 def recolectar_catalogo(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
     from ..normalize import detectar_categoria
+    marcas: dict[int, str] = {}
+    if CATALOGO_COMPLETO[tienda] is None:
+        try:
+            marcas = marcas_de_portada(cliente.get(base + "/"))
+        except Exception as e:
+            print(f"  [{tienda}] no se pudieron leer las marcas: {e}")
     page, ultima, n, vistos = 1, 1, 0, set()
     while page <= ultima:
         pag = cliente.get_json(f"{base}/get-productos?page={page}")["paginacion"]
@@ -186,7 +202,11 @@ def recolectar_catalogo(cliente, tienda: str, base: str, categorias, limite: int
                 continue
             o = sku_a_oferta(s, tienda, s.get("url_ver") or s.get("enlace") or "", None, cat)
             if o:
-                o.marca = o.marca or CATALOGO_COMPLETO[tienda]
+                mid = (s.get("producto") or {}).get("marca_id")
+                o.marca = o.marca or marcas.get(int(mid) if mid else -1) or CATALOGO_COMPLETO[tienda]
+                if tienda in SIN_PRECIO_LISTA:
+                    anterior = a_entero(s.get("getPrecioAnterior")) or 0
+                    o.precio_lista = anterior if anterior > o.precio_contado else None
                 yield o
                 n += 1
                 if limite and n >= limite:

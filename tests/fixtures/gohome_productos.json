@@ -1,0 +1,6 @@
+{"products":[
+{"id":1,"title":"Colchón Vital 1,40 x 2,00 m","handle":"colchon-vital-1-40-x-2-00-m","vendor":"Go Home PY","product_type":"","tags":[],"images":[{"src":"https://gohome.com.py/cdn/a.jpg"}],"variants":[{"id":11,"sku":"","price":"1980000","compare_at_price":null,"available":true}]},
+{"id":2,"title":"Sofá cama Paris Beige","handle":"sofa-cama-paris-beige","vendor":"GO HOME","product_type":"Sofá","tags":[],"images":[],"variants":[{"id":21,"sku":"SCP-B","price":"2500000","compare_at_price":"2550000","available":true}]},
+{"id":3,"title":"Combo Equal Somier 1,60x2,00m + Cabecera + Mesitas","handle":"combo-equal-somier-1-60x2-00m-cabecera-mesitas","vendor":"Go Home - Tienda de muebles en Paraguay","product_type":"Cama","tags":[],"images":[],"variants":[{"id":31,"sku":"","price":"5900000","compare_at_price":null,"available":false}]},
+{"id":4,"title":"Funda de almohada","handle":"funda-de-almohada","vendor":"GO HOME","product_type":"","tags":[],"images":[],"variants":[{"id":41,"sku":"","price":"90000","compare_at_price":null,"available":true}]}
+]}
