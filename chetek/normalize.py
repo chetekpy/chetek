@@ -19,12 +19,12 @@ MARCAS = [
     # motos
     "kenton", "yamaha", "honda", "suzuki", "leopard", "star", "taiga", "motomel", "kawasaki", "bajaj",
     "tvs", "zanella", "mondial", "keller", "buler", "kymco", "royal", "benelli", "cfmoto", "hero", "vince",
-    "voge", "morbidelli", "smartfy", "biemme",
+    "voge", "morbidelli", "smartfy", "biemme", "motostar",
     # sommiers
     "koala", "suenolar", "parana", "inducol", "simmons", "king koil", "piero", "gani", "nogal", "probel",
     "ortobom", "castor", "cannon", "dormilona", "dreams",
 ]
-ALIAS_MARCA = {"iphone": "apple", "redmi": "xiaomi", "poco": "xiaomi"}
+ALIAS_MARCA = {"iphone": "apple", "redmi": "xiaomi", "poco": "xiaomi", "motostar": "star"}
 
 COLORES = {
     "negro", "blanco", "gris", "azul", "rojo", "verde", "violeta", "lila", "rosa", "dorado", "plateado",
@@ -179,7 +179,7 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
     cat = detectar_categoria(titulo, categoria_tienda)
     if cat == "motos":
         # "TL150-13S" -> "TL 150-13S" (así se lee la cilindrada); sin la velocidad máxima ("115 km/h")
-        t = re.sub(r"\b([a-z]{1,4})(\d{3})(?=-|\b)", r"\1 \2", t)
+        t = re.sub(r"\b([a-z]{1,10})(\d{3})(?=-|\b)", r"\1 \2", t)
         t = re.sub(r"\b\d{2,3}\s*km\s*/?\s*h\b", " ", t)
     alm, ram = _memoria(t)
     pulg = _pulgadas(t) if cat == "televisores" else None
@@ -211,7 +211,7 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
     if cat == "motos":
         # "Full" es otra versión (Free vs Free Full); el tipo de moto (rutera, trail...) cada tienda lo escribe distinto
         modelo = tuple(tok for tok in re.sub(r"[.*]", " ", t2).replace("-", " ").split()
-                       if tok not in quitar - {"full"} and tok not in TIPOS_MOTO)
+                       if tok not in quitar - {"full", "x"} and tok not in TIPOS_MOTO)
         # sin cilindrada ni códigos internos largos (ej. 5901383an)
         modelo = tuple(tok for tok in modelo if tok != str(cap) and not re.fullmatch(r"\d{6,}[a-z]*", tok))
 

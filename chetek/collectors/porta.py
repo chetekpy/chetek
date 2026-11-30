@@ -108,9 +108,48 @@ def _slug(u: str) -> str:
     return m.group(1) if m else ""
 
 
+# Alex vende motos Star en una sección propia (/motos/ID). Las fichas se llaman solo "XRM 150" (sin "moto" ni marca),
+# así que el filtro por nombre del sitemap no las encuentra: se leen del listado que usa esa sección. (30/11/2026)
+MOTOS_CATEGORIA = {"alex": 97}
+
+
+def oferta_moto(s: dict, tienda: str) -> Oferta | None:
+    """Una moto del listado de motos: el nombre corto ("XRM 150") se completa con "Moto" + marca + cilindrada."""
+    p = s.get("producto") or {}
+    marca = re.sub(r"^moto\s*", "", ((p.get("marca") or {}).get("nombre") or ""), flags=re.I).strip().title() or None
+    nombre = re.sub(r"\s+", " ", s.get("nombre", "")).strip()
+    titulo = f"Moto {marca + ' ' if marca and marca.lower() not in nombre.lower() else ''}{nombre}"
+    cc = re.search(r"(\d{2,4})\s*cc", p.get("titulo_pagina") or "", re.I)
+    if cc and cc.group(1) not in nombre:
+        titulo += f" {cc.group(1)}cc"
+    return sku_a_oferta({**s, "nombre": titulo}, tienda, s.get("url_ver") or "", marca, "motos")
+
+
+def recolectar_motos(cliente, tienda: str, base: str) -> Iterator[Oferta]:
+    page, ultima = 1, 1
+    while page <= ultima:
+        d = cliente.get_json(f"{base}/catalogo/get-productos?page={page}&categoria={MOTOS_CATEGORIA[tienda]}",
+                             headers={"X-Requested-With": "XMLHttpRequest"})
+        pag = d["paginacion"]
+        ultima = pag.get("last_page") or 1
+        for s in pag.get("data") or []:
+            o = oferta_moto(s, tienda)
+            if o:
+                yield o
+        page += 1
+
+
 def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
     """Modo sitemap + página de producto."""
-    urls = filtrar_por_categoria(locs(cliente.get(base + "/sitemap.xml")), categorias, _slug)
+    vistas: set[str] = set()
+    if "motos" in categorias and tienda in MOTOS_CATEGORIA:
+        try:
+            for o in recolectar_motos(cliente, tienda, base):
+                vistas.add(o.url)
+                yield o
+        except Exception as e:
+            print(f"  [{tienda}] error en el listado de motos: {e}")
+    urls = [u for u in filtrar_por_categoria(locs(cliente.get(base + "/sitemap.xml")), categorias, _slug) if u not in vistas]
     for u in urls[:limite]:
         try:
             o = parsear_producto(cliente.get(u), tienda, u)

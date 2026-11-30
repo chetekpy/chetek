@@ -447,3 +447,15 @@ def test_motos_slug_motoneta():
     from chetek.collectors.base import SLUG_CATEGORIAS
     assert SLUG_CATEGORIAS["motos"].search("motoneta-taiga-tl-110-2g-full-2023")
     assert not SLUG_CATEGORIAS["motos"].search("motosierra-stihl-ms-180")
+
+
+def test_alex_moto_star_listado():
+    from chetek.collectors.porta import oferta_moto
+    s = {"nombre": "XRM 150", "codigo_articulo": "XRM150-CKD", "getPrecio": 8650000, "precio_lista": 9422000,
+         "existencia": 1, "url_ver": "https://www.alex.com.py/producto/2329/xrm-150",
+         "cuotas": [{"cuota": 12, "monto_cuota": 900000}],
+         "producto": {"titulo_pagina": "Moto Star XRM 150cc", "marca": {"nombre": "MOTOSTAR"}}}
+    o = oferta_moto(s, "alex")
+    a = atributos(o.titulo, o.marca, o.categoria_tienda)
+    assert o.titulo == "Moto Star XRM 150" and o.precio_contado == 8650000 and o.en_stock
+    assert (a.categoria, a.marca, a.capacidad, a.modelo_tokens) == ("motos", "star", 150, ("xrm",))
