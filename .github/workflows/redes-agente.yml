@@ -43,7 +43,9 @@ jobs:
         with:
           python-version: "3.12"
       - if: env.ACCION == 'generar'
-        run: pip install playwright   # usa el Google Chrome que ya trae ubuntu-latest
+        run: |
+          pip install playwright   # usa el Google Chrome que ya trae ubuntu-latest
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: python herramientas/redes_auto.py "$ACCION" datos
       - name: Guardar en la rama datos
         if: always()
