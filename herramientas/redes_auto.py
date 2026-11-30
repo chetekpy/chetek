@@ -160,8 +160,10 @@ def generar(base):
     updates = tg("getUpdates", {"timeout": 0})
     chat = chat_aprobaciones(base, updates)
     if not chat:
-        print("Todavía no hay chat de aprobaciones: mandale /start al bot de Telegram.")
-        return
+        hook = tg("getWebhookInfo").get("url")
+        print(f"Mensajes recibidos por el bot: {len(updates)}. Webhook: {hook or 'ninguno'}.")
+        sys.exit("Todavía no hay chat de aprobaciones: mandale /start al bot de Telegram y volvé a correrlo."
+                 + (" El bot tiene un webhook (otro programa lee sus mensajes): hay que quitarlo." if hook else ""))
     a = piezas_de_la_pagina(base)
     estado = leer_estado(base)
     nueva_semana = estado.get("fecha_reporte") != a["fecha"]

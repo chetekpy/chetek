@@ -50,7 +50,7 @@ jobs:
         run: |
           git config user.name "chetek-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A redes
+          mkdir -p redes && git add -A redes
           git commit -m "Redes: $ACCION $(date -u +%F)" || exit 0
           for i in 1 2 3; do
             git push origin HEAD:datos && exit 0
