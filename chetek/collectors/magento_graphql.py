@@ -29,7 +29,8 @@ query($cat: String!, $page: Int!) {
 }"""
 
 # category_id de Nissei por categoría de Chetek
-CATEGORIAS_NISSEI = {"celulares": "287", "televisores": "258", "heladeras": "1064", "lavarropas": "1173"}
+CATEGORIAS_NISSEI = {"celulares": "287", "televisores": "258", "heladeras": "1064", "lavarropas": "1173",
+                    "muebles": "182"}  # muebles: sillas gamer (Nissei no vende otros muebles)
 
 
 def promo_bancaria(pagina: str) -> list[tuple[int, list[str]]]:

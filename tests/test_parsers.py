@@ -459,3 +459,44 @@ def test_alex_moto_star_listado():
     a = atributos(o.titulo, o.marca, o.categoria_tienda)
     assert o.titulo == "Moto Star XRM 150" and o.precio_contado == 8650000 and o.en_stock
     assert (a.categoria, a.marca, a.capacidad, a.modelo_tokens) == ("motos", "star", 150, ("xrm",))
+
+
+def test_muebles_categoria():
+    from chetek.normalize import detectar_categoria as d
+    assert d("LIVING OPORTO 2 CUERPOS PLATA TOSCANA", None) == "muebles"
+    assert d("Rack TV Clásico Lustre Miel", None) == "muebles"
+    assert d("Ropero Henn Caju 6 Puertas", None) == "muebles"
+    assert d("JUEGO DE MESA METALPLAST ISABELLA 001 C/4SIL", None) == "muebles"
+    assert d("Mesa de planchar Tramontina", None) != "muebles"
+    assert d("Anafe de mesa 2 hornallas", None) != "muebles"
+    assert d("Juego de mesa Monopoly", None) != "muebles"
+    assert d("Smart TV Samsung 55 UN55DU7000", None) == "televisores"
+
+
+def test_sommier_con_cabecera_no_es_accesorio():
+    a = atributos("Sommier Koala Premium Gris Pillowtop 1.40 x 1.90 Base+Colchon+Cabecera")
+    b = atributos("SOMIER KOALA PREMIUN PT 140X190 B+C+C NG")
+    assert a.categoria == b.categoria == "sommiers" and a.medida == b.medida == "140x190"
+    assert set(a.modelo_tokens) == set(b.modelo_tokens) == {"premium"}
+    c = atributos("COLCHON DORMILAR NEO VITALIS 160 X 200CM")
+    assert c.medida == "160x200-solo-colchon" and "160" not in c.modelo_tokens
+    assert atributos("BASE KOALA PLUS 140X190 NEGRO").medida == "140x190-solo-base"
+
+
+class _ClienteCatalogo:
+    def __init__(self, paginas):
+        self.paginas = paginas
+
+    def get_json(self, url, **kw):
+        n = int(url.split("page=")[1].split("&")[0])
+        return {"paginacion": {"last_page": len(self.paginas), "data": self.paginas[n - 1]}}
+
+
+def test_koala_catalogo_completo():
+    paginas = [[{"id": 1, "nombre": "Colchon Koala Premium 140x190 PT", "getPrecio": 1912000, "url_ver": "u1"},
+                {"id": 2, "nombre": "Living Malaga 2 cuerpos Grafito", "getPrecio": 3000000, "url_ver": "u2"}],
+               [{"id": 3, "nombre": "Almohada Ultra Soft", "getPrecio": 200000, "url_ver": "u3"}]]
+    of = list(porta.recolectar_api(_ClienteCatalogo(paginas), "koala", "b", ["sommiers", "muebles"]))
+    assert [(o.titulo, o.categoria_tienda, o.marca, o.en_stock) for o in of] == [
+        ("Colchon Koala Premium 140x190 PT", "sommiers", "Koala", None),  # sin dato de stock: no se da por agotado
+        ("Living Malaga 2 cuerpos Grafito", "muebles", "Koala", None)]

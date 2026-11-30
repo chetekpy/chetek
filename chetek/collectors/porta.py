@@ -30,6 +30,10 @@ CAT_SLUGS = {
     "lavarropas": re.compile(r"^(lavarropas|lavado|lavado-y-secado)$"),
     "motos": re.compile(r"^(motos|motocicletas|motonetas)$"),
     "sommiers": re.compile(r"^(sommiers?|juegos?-de-sommier|sommier-juego-completo|colchones|camas-y-colchones)$"),
+    # Olier: "muebles" viene vacío en el listado; los productos están en las subcategorías (30/11/2026)
+    "muebles": re.compile(r"^(muebles|muebles-de-cocina|escritorios|mesas-(de-comedor|de-luz|de-centro|laterales|bistro)|"
+                          r"sillas-(de-comedor|decorativas|de-escritorio)|roperos|sofas|sofa-cama|"
+                          r"dormitorio-(infantil|juvenil)|living|comedor)$"),
 }
 
 
@@ -65,7 +69,8 @@ def sku_a_oferta(s: dict, tienda: str, url: str, marca=None, categoria=None) -> 
         marca=marca or ((prod.get("marca") or {}).get("nombre") if isinstance(prod.get("marca"), dict) else None),
         categoria_tienda=categoria or cat.get("nombre"),
         ean=s.get("codigo_barras") or s.get("ean") or None,
-        en_stock=(a_entero(s.get("existencia")) or 0) > 0,
+        # Koala no publica el stock en el listado: sin el dato, no se lo da por agotado
+        en_stock=None if "existencia" not in s else (a_entero(s.get("existencia")) or 0) > 0,
         imagen=img if isinstance(img, str) else None,
         planes=_planes(s.get("cuotas")),
     )
@@ -160,8 +165,40 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
             yield o
 
 
+# Fábricas con tienda propia: su catálogo entero entra en /get-productos sin categoría (las categorías del menú
+# vienen vacías en el listado). Se lee todo y se clasifica por el nombre. La marca es la de la fábrica si el
+# nombre no dice otra. Sueñolar: 250 productos, Koala: 110 (30/11/2026).
+CATALOGO_COMPLETO = {"suenolar": "Sueñolar", "koala": "Koala"}
+
+
+def recolectar_catalogo(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
+    from ..normalize import detectar_categoria
+    page, ultima, n, vistos = 1, 1, 0, set()
+    while page <= ultima:
+        pag = cliente.get_json(f"{base}/get-productos?page={page}")["paginacion"]
+        ultima = pag.get("last_page") or 1
+        for s in pag.get("data") or []:
+            if s.get("id") in vistos:
+                continue
+            vistos.add(s.get("id"))
+            cat = detectar_categoria(s.get("nombre", ""), None)
+            if cat not in categorias:
+                continue
+            o = sku_a_oferta(s, tienda, s.get("url_ver") or s.get("enlace") or "", None, cat)
+            if o:
+                o.marca = o.marca or CATALOGO_COMPLETO[tienda]
+                yield o
+                n += 1
+                if limite and n >= limite:
+                    return
+        page += 1
+
+
 def recolectar_api(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
     """Modo API de listado (sitios sin sitemap)."""
+    if tienda in CATALOGO_COMPLETO:
+        yield from recolectar_catalogo(cliente, tienda, base, categorias, limite)
+        return
     portada = cliente.get(base + "/")
     cats = {}
     for cid, slug in _CAT_LINK_RE.findall(portada):

@@ -12,6 +12,15 @@ SLUG_CATEGORIAS = {
     "lavarropas": re.compile(r"^(lavarropa|lavasecarropa|lava-y-seca|lavadora)", re.I),
     "motos": re.compile(r"^(moto|motocicleta|motoneta|scooter|cuatriciclo)(-|$)", re.I),
     "sommiers": re.compile(r"^(sommier|somier|colchon|juego-de-sommier)", re.I),
+    # Muebles (Stefan, 30/11/2026): living, dormitorio, comedor, oficina. Sin "mesa de planchar", "banco de pesas",
+    # "silla de auto" ni utensilios ("kit de cocina").
+    "muebles": re.compile(
+        r"^(?!mesa-(de|para)-planchar|banco-de-pesas|silla-(de|para)-auto|silla-(de|para)-comer|cama-elastica)"
+        r"(living|sofa|sillon|poltrona|puff|mesa|mesita|silla|comedor|juego-de-comedor|juego-de-living|jgo-de-comedor|"
+        r"aparador|rack|ropero|placard|guardarropa|escritorio|comoda|cama|cabecera|biblioteca|estante|estanteria|bahiut|"
+        r"modular|banqueta|taburete|baul|chaise|esquinero|cristalero|cristalera|botinero|zapatero|vajillero|"
+        r"panel-(?:de-|para-)?tv|mueble|cajonera|cuna|futon|recibidor|butaca|mecedora|divan|camarote|cucheta|repisa|"
+        r"alacena|bajo-mesada|tocador|chiffonier|chifonier|banco)(-|$)", re.I),
 }
 TODAS = list(SLUG_CATEGORIAS)
 

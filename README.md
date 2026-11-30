@@ -5,7 +5,7 @@ Esta es la parte técnica (recolección, normalización y matching). La app para
 
 ## Estado del prototipo
 
-Categorías: celulares, televisores, heladeras, lavarropas, motos y sommiers.
+Categorías: celulares, televisores, heladeras, lavarropas, motos, sommiers y muebles (desde el 30/11/2026).
 
 | Tienda | Plataforma | Fuente | Cuotas |
 |---|---|---|---|
@@ -14,7 +14,8 @@ Categorías: celulares, televisores, heladeras, lavarropas, motos y sommiers.
 | Alex | Porta Agencia Web | sitemap + `<ficha-producto :skus>` | propias |
 | Electroban | Porta Agencia Web | sitemap + `<add-to-cart-with-input>` | propias |
 | González Giménez | Porta Agencia Web | sitemap + `<ficha-producto>` | propias (usa la cuota promocional) |
-| Olier, Sueñolar, Koala | Porta Agencia Web | API de listado `/get-productos` (no tienen sitemap) | propias |
+| Olier | Porta Agencia Web | API de listado `/get-productos` por categoría (no tiene sitemap) | propias |
+| Sueñolar, Koala | Porta Agencia Web | catálogo entero de `/get-productos` sin categoría (las categorías del menú vienen vacías); se clasifica por el nombre y la marca es la de la fábrica. Koala no publica el stock | propias |
 | Nissei | Magento 2 | GraphQL público + una ficha por corrida (promo de cuotas) | sin intereses con tarjetas bancarias (18 o 12 según el banco; no propias) |
 | Inverfin | Shopify | `products.json` + HTML de colecciones | propias |
 | Electrojet | Next.js propio | sitemap + HTML | propias |

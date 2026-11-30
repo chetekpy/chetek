@@ -23,8 +23,24 @@ MARCAS = [
     # sommiers
     "koala", "suenolar", "parana", "inducol", "simmons", "king koil", "piero", "gani", "nogal", "probel",
     "ortobom", "castor", "cannon", "dormilona", "dreams",
+    # muebles
+    "guararapes", "henn", "politorno", "bechara", "kappesberg", "madesa", "artely", "movelmax", "nobile", "colibri",
+    "tecnomobili", "poliman", "notavel", "lukaliam", "mobilarte", "deymar",
 ]
 ALIAS_MARCA = {"iphone": "apple", "redmi": "xiaomi", "poco": "xiaomi", "motostar": "star"}
+
+# Palabras de mueble (living, dormitorio, comedor, oficina). Stefan, 30/11/2026.
+MUEBLE_RE = (r"living|sofas?|sofa cama|sillon(es)?|poltronas?|puff|mesas?|mesitas?|sillas?|comedor|aparador|racks?|"
+             r"roperos?|placard|guardarropas?|escritorios?|comodas?|cama|camas|cabeceras?|biblioteca|estantes?|estanteria|"
+             r"bahiut|modular|banqueta|taburetes?|baul|chaise|esquinero|cristalero|cristalera|botinero|zapatero|vajillero|"
+             r"muebles?|cajonera|cuna|futon|recibidor|butacas?|mecedora|divan|camarote|cucheta|repisa|alacena|"
+             r"panel|bajo mesada|tocador|chiffonier|chifonier|jgo|juego de (?:comedor|living|dormitorio)")
+# Lo que lleva esas palabras pero no es un mueble
+NO_MUEBLE_RE = (r"\b(de|para) (planchar|pesas)\b|\bsilla (de|para) (auto|comer|bebe)\b|\bcama elastica\b|"
+                r"\b(anafe|horno|hornito|cocina|ventilador|lampara|velador|parrilla|reloj) de mesa\b|"
+                r"\bjuego de mesa\b(?!.*(silla|\dsil|\bsil\b))|"
+                r"\bmesa (de )?(ping|pool|billar)|\bkit de cocina\b|\bpara (living|comedor|mesa)\b|"
+                r"\b(mantel|camino|individual|almohadon|funda|cubre|sabana|acolchado|cobertor|colcha|manta)\b")
 
 COLORES = {
     "negro", "blanco", "gris", "azul", "rojo", "verde", "violeta", "lila", "rosa", "dorado", "plateado",
@@ -111,7 +127,7 @@ _MEDIDAS_NOMBRE = {"1 plaza": "080x190", "plaza y media": "100x190", "1 1/2 plaz
 
 def _medida(t: str) -> Optional[str]:
     """'140x190', '1,40 x 1,90', '160cm x 200cm', '1.58x1.98' -> '140x190' (cm, redondeado a 10)."""
-    m = re.search(r"\b(\d(?:[.,]\d{1,2})|\d{2,3})\s*(?:cm|mts?|m)?\s*x\s*(\d(?:[.,]\d{1,2})|\d{2,3})\b", t)
+    m = re.search(r"\b(\d(?:[.,]\d{1,2})|\d{2,3})\s*(?:cm|mts?|m)?\s*x\s*(\d(?:[.,]\d{1,2})|\d{2,3})(?:\s*(?:cm|mts?|m))?\b", t)
     if m:
         def cm(x):
             v = float(x.replace(",", "."))
@@ -146,6 +162,13 @@ def _capacidad(t: str, cat: str) -> Optional[int]:
 def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
     t = limpiar(f"{titulo} {categoria_tienda or ''}")
     tt = limpiar(titulo)
+    # Muebles que empiezan con la palabra del mueble (ej. "Rack TV Clásico", "Cabecera tapizada"): antes que accesorios
+    es_mueble = re.search(rf"\b({MUEBLE_RE})\b", tt) and not re.search(NO_MUEBLE_RE, tt)
+    if es_mueble and re.match(rf"({MUEBLE_RE})\b", tt):
+        return "muebles"
+    # "Sommier ... Base+Colchón+Cabecera": la cabecera viene en el juego, no es un accesorio
+    if re.match(r"(juego (de )?)?(sommier|somier)\b", tt):
+        return "sommiers"
     # "TV ... SIN SOPORTE" (Tupi) es un televisor sin soporte de pared, no un accesorio
     if re.search(r"\b(funda|cargador|cable|protector|vidrio|soporte|auricular|reloj|smartwatch|tablet|case|rack|"
                  r"cubre|almohada|respaldo|cabecera|repuesto|casco|cubierta|filtro|manguera|bateria|control remoto)\b", re.sub(r"\bsin soporte\b", "", tt)):
@@ -156,7 +179,7 @@ def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
         return "heladeras"
     if re.search(r"\b(lavarropas?|lavasecarropas?|lavadora|lava y seca)\b", tt):
         return "lavarropas"
-    if re.search(r"\b(sommier|somier|colchon|colchones|sommiers)\b", tt):
+    if re.search(r"\b(sommier|somier|colchon|colchones|sommiers)\b", tt) or re.match(r"base\b(?! (de|para) )", tt):
         return "sommiers"
     if re.search(r"\b(celular|smartphone|iphone)\b", tt) or re.search(r"\bmotorola\b", tt):
         return "celulares"
@@ -164,6 +187,10 @@ def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
         return "motos"
     if re.search(r"\b(celular|smartphone|iphone|galaxy [asz]\d+|redmi|celulares)\b", t):
         return "celulares"
+    if re.search(r"\b(tv|televisor|televisores|smart tv)\b", tt):
+        return "televisores"
+    if es_mueble:
+        return "muebles"
     if re.search(r"\b(tv|televisor|televisores|smart tv)\b", t):
         return "televisores"
     # Sin palabra clave en el título: usar la categoría de la tienda
@@ -187,6 +214,8 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
     med = _medida(t) if cat == "sommiers" else None
     if med and re.search(r"\bcolch", t) and not re.search(r"\b(sommier|somier|juego|base)\b", t):
         med += "-solo-colchon"  # un colchón solo no es lo mismo que el juego base + colchón
+    elif med and re.match(r"base\b", t):
+        med += "-solo-base"  # la base sola tampoco
 
     m = limpiar(marca) if marca else None
     tokens = t.split()
@@ -201,10 +230,21 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
                "x", "cm", "mts", "y", "medio", "plaza", "plazas", "queen", "king", "unica", "motocicleta", "inverter",
                "heladera", "refrigerador", "lavarropas", "lavarropa", "lavasecarropas", "moto", "sommier",
                "somier", "colchon", "colhon", "sommiers", "combo", "para", "motoneta", "electrica", "colchones", "cub", "abs"}
+    if cat == "sommiers":
+        # "B+C+C" (base + colchón + cabecera), abreviaturas de color y "completo" no cambian el modelo
+        quitar |= {"floreado", "bordo", "cm", "completo", "b", "c", "cab", "cabecera", "bei", "cel", "rs", "ng", "az",
+                   "brd", "gr", "mr"}
+        t = re.sub(r"\bpillow ?top\b", "pt", t)
+        t = re.sub(r"\bpremiun\b", "premium", t)
+        t = re.sub(r"\bs\s*/\s*pt\b|\bsin pt\b", " ", t)  # "S/PT" = sin pillow top (el modelo común)
+        if re.search(r"\b(premium|top plus)\b", t):
+            t = re.sub(r"\bpt\b", " ", t)  # Koala Premium y Top Plus siempre son pillow top
     quitar |= {str(y) for y in range(2018, 2031)}
     t2 = re.sub(r"\b\d+\s*(gb|tb)\b|\b\d+\s*/\s*\d+\s*gb\b|\b\d{2,3}\s*pulg\b|/", " ", t)
+    # medidas primero ("160 x 200cm", "1,40 x 1,90"), después las unidades sueltas
+    t2 = re.sub(r"\b\d(?:[.,]\d{1,2})?\s*(?:cm|mts?|m)?\s*x\s*\d(?:[.,]\d{1,2})?(?:\s*(?:cm|mts?|m))?\b|"
+                r"\b\d{2,3}\s*(?:cm)?\s*x\s*\d{2,3}(?:\s*x\s*\d{1,2})?(?:\s*cm)?\b", " ", t2)
     t2 = re.sub(r"\b\d+(?:[.,]\d+)?\s*(?:l|lt|lts|litros?|kg|kgs|kilos?|cc|cm|mts?|m)\b", " ", t2)
-    t2 = re.sub(r"\b\d(?:[.,]\d{1,2})?\s*x\s*\d(?:[.,]\d{1,2})?\b|\b\d{2,3}\s*x\s*\d{2,3}\b", " ", t2)
     if cat != "motos":  # en motos "TL200-XPERT" son dos palabras
         t2 = re.sub(r"(?<=[a-z])-(?=\d)|(?<=\d)-(?=[a-z])", "", t2)  # DC-44 -> dc44
     modelo = tuple(tok for tok in t2.replace("-", " ").split() if tok not in quitar)
