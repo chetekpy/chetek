@@ -104,6 +104,7 @@
   // en Facebook va el enlace completo con ?ref= para saber de dónde llegó cada registro.
   const enlace = (red) => `${(CFG.SITIO_URL || "").replace(/\/$/, "")}/?ref=${red}`;
   const ETIQUETAS = "#Paraguay #ofertas #ahorro #cuotas #electrodomesticos #celulares #Asuncion #Chetek";
+  let N_TIENDAS = 12;
   function textoPost(ofertas, red) {
     const l = ofertas.map((p, i) => `${i + 1}. ${p.nombre}: hasta ${D.gs(p.ahorro)} de diferencia entre tiendas`);
     const llamado = red === "facebook"
@@ -114,7 +115,7 @@
         `${llamado}\n\n${ETIQUETAS} #fyp`;
     }
     return `🔥 Las 10 mejores ofertas de la semana en tiendas de Paraguay${FECHA ? " (" + FECHA + ")" : ""}\n\n` +
-      `Mismo producto, distinto precio. Comparamos 12 tiendas al contado y en cuotas:\n\n${l.join("\n")}\n\n` +
+      `Mismo producto, distinto precio. Comparamos ${N_TIENDAS} tiendas al contado y en cuotas:\n\n${l.join("\n")}\n\n` +
       `${llamado}\n\n` +
       `Precios tomados de las webs de cada tienda; pueden cambiar, confirmá antes de comprar.\n\n` + ETIQUETAS;
   }
@@ -161,6 +162,7 @@
     FECHA_ISO = (fecha || new Date().toISOString()).slice(0, 10);
     FECHA = D.fechaLinda(FECHA_ISO);
     const ofertas = D.mejoresOfertas(prods);
+    N_TIENDAS = new Set(prods.flatMap((p) => p.ofertas.map((o) => o.tienda))).size || N_TIENDAS;
     SLIDES = [{ tipo: "portada" }, ...ofertas.map((p, i) => ({ tipo: "oferta", p, n: i + 1 })), { tipo: "cierre" }];
     const imgs = SLIDES.map((s) => png(1080, 1350, s));
     $("grilla").innerHTML = imgs.map((u, i) => `<figure><img src="${u}" alt="Imagen ${i + 1}"><a href="${u}" download="${nombreArchivo(i)}">Descargar ${i + 1}</a></figure>`).join("");
@@ -170,6 +172,14 @@
       b.onclick = () => { const t = $(b.dataset.copiar); t.select(); navigator.clipboard?.writeText(t.value); b.textContent = "¡Copiado!"; };
     });
     $("hacerVideo").onclick = video;
+    // Para el agente de redes (herramientas/redes_auto.py): entrega todo sin descargar nada.
+    window.__CHETEK_AUTO = () => ({
+      fecha: FECHA_ISO, fechaLinda: FECHA, sitio, tiendas: N_TIENDAS,
+      carrusel: imgs, vertical: SLIDES.map((s) => png(1080, 1920, s)),
+      textos: Object.fromEntries(["instagram", "facebook", "tiktok"].map((r) => [r, textoPost(ofertas, r)])),
+      ofertas: ofertas.map((p) => ({ nombre: p.nombre, ahorro: D.gs(p.ahorro), tiendas: p.ofertas.length,
+        categoria: D.CATEGORIAS[p.categoria] || p.categoria })),
+    });
     window.__CHETEK_LISTO = true;
   }).catch(() => { $("grilla").textContent = "No pudimos cargar los precios."; });
 })();
