@@ -41,7 +41,9 @@ NO_MUEBLE_RE = (r"\b(de|para) (planchar|pesas)\b|\bsilla (de|para) (auto|comer|b
                 r"\b(anafe|horno|hornito|cocina|ventilador|lampara|velador|parrilla|reloj) de mesa\b|"
                 r"\bjuego de mesa\b(?!.*(silla|\dsil|\bsil\b))|"
                 r"\bmesa (de )?(ping|pool|billar)|\bkit de cocina\b|\bpara (living|comedor|mesa)\b|"
-                r"\b(mantel|camino|individual|almohadon|funda|cubre|sabana|acolchado|cobertor|colcha|manta)\b|"
+                r"\b(manteles|mantel|camino|individual|fundas?|cubre|sabanas?|acolchados?|cobertor(es)?|colchas?|mantas?)\b|"
+                r"\b(mascotas?|perros?|gatos?|sanitaria|panel (led|digital|tactil))\b|"
+                r"^(bebedero|freidora|ventilador|cafetera|licuadora|horno|microondas|estufa|anafe|lampara)\b|"
                 r"\b(para|p/) mascotas?\b")
 
 COLORES = {
@@ -164,6 +166,9 @@ def _capacidad(t: str, cat: str) -> Optional[int]:
 def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
     t = limpiar(f"{titulo} {categoria_tienda or ''}")
     tt = limpiar(titulo)
+    # "Cama sommier ..." (Tupi) es un sommier, no un mueble
+    if re.match(r"(cama |juego (de )?)?(sommier|somier)\b", tt):
+        return "sommiers"
     # Muebles que empiezan con la palabra del mueble (ej. "Rack TV Clásico", "Cabecera tapizada"): antes que accesorios
     es_mueble = re.search(rf"\b({MUEBLE_RE})\b", tt) and not re.search(NO_MUEBLE_RE, tt)
     if es_mueble and re.match(rf"({MUEBLE_RE})\b", tt):

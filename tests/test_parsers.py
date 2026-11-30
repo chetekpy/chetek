@@ -562,3 +562,14 @@ def test_mecal_catalogo_porta():
     assert (zap.precio_contado, zap.precio_lista, zap.marca) == (590_000, None, None)
     assert (silla.marca, silla.plan(12).monto_cuota, silla.en_stock) == ("Anji Daming", 79_000, True)
     assert len(zap.planes) == 7
+
+
+def test_muebles_tupi_sin_electro_ni_mascotas():
+    from chetek.normalize import detectar_categoria as d
+    assert d("CAMA SOMMIER SUPERSPUMA 140X190 HARMONY BEIGE", None) == "sommiers"
+    for t in ("PANEL LED BACKLITE EMBUTIDO CUADRADO 6060", "CAMA PARA MASCOTA CHIQUI AZUL",
+              "JUEGO DE SABANAS TEKA ORGANIC PARA CAMA", "SILLA SANITARIA PLEGABLE DE ALUMINIO",
+              "BEBEDERO DE MESA CULLIGAN", "VENTILADOR DE PIE MESA Y PARED"):
+        assert d(t, None) != "muebles", t
+    assert d("PANEL MOVELMAX FLASH NEGRO P/TV 42", None) == "muebles"
+    assert d("MUEBLE P/HORNO Y MICROONDAS YIREH", None) == "muebles"
