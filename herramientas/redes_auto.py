@@ -354,6 +354,27 @@ def aprobar(base):
         tg("getUpdates", {"offset": updates[-1]["update_id"] + 1, "timeout": 0})
 
 
+def diagnostico(carpeta, error):
+    """Deja el motivo del fallo en redes/diagnostico.txt de la rama datos (los registros de Actions son privados)."""
+    import traceback
+    lineas = [dt.datetime.now(PY).isoformat(timespec="minutes"), traceback.format_exc()]
+    for metodo in ("getMe", "getWebhookInfo"):
+        try:
+            r = tg(metodo)
+            lineas.append(f"{metodo}: " + json.dumps({k: r.get(k) for k in ("username", "url", "pending_update_count",
+                                                                                 "last_error_message")}))
+        except Exception as e:
+            lineas.append(f"{metodo}: {e}")
+    lineas.append("TELEGRAM_CHAT_ID cargado: " + ("sí" if os.environ.get("TELEGRAM_CHAT_ID") else "no"))
+    lineas.append("META_TOKEN cargado: " + ("sí" if os.environ.get("META_TOKEN") else "no"))
+    (carpeta / "redes").mkdir(exist_ok=True)
+    (carpeta / "redes" / "diagnostico.txt").write_text("\n".join(lineas))
+
+
 if __name__ == "__main__":
     accion, carpeta = sys.argv[1], Path(sys.argv[2]).resolve()
-    {"generar": generar, "aprobar": aprobar}[accion](carpeta)
+    try:
+        {"generar": generar, "aprobar": aprobar}[accion](carpeta)
+    except BaseException as e:
+        diagnostico(carpeta, e)
+        raise

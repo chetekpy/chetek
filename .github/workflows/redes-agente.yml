@@ -46,6 +46,7 @@ jobs:
         run: pip install playwright   # usa el Google Chrome que ya trae ubuntu-latest
       - run: python herramientas/redes_auto.py "$ACCION" datos
       - name: Guardar en la rama datos
+        if: always()
         working-directory: datos
         run: |
           git config user.name "chetek-bot"
