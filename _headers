@@ -2,3 +2,5 @@
   Cache-Control: public, max-age=600
 /historial/*
   X-Robots-Tag: noindex
+/redes/*
+  X-Robots-Tag: noindex
