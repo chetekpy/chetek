@@ -107,8 +107,8 @@ class Cliente:
     def get(self, url: str) -> str:
         return self._get_raw(url).decode("utf-8", "replace")
 
-    def get_json(self, url: str):
-        return json.loads(self._get_raw(url, headers={"Accept": "application/json"}))
+    def get_json(self, url: str, headers: dict | None = None):
+        return json.loads(self._get_raw(url, headers={"Accept": "application/json", **(headers or {})}))
 
     def post_json(self, url: str, payload: dict):
         body = json.dumps(payload).encode()
