@@ -1,21 +1,18 @@
-2026-11-30T09:37-03:00
+2026-12-01T10:32-03:00
 Traceback (most recent call last):
-  File "/home/runner/work/chetek/chetek/herramientas/redes_auto.py", line 377, in <module>
-    {"generar": generar, "aprobar": aprobar}[accion](carpeta)
-  File "/home/runner/work/chetek/chetek/herramientas/redes_auto.py", line 187, in generar
-    _jpg(tmp / f"{n}.png", carpeta / f"{n:02d}.jpg")
-  File "/home/runner/work/chetek/chetek/herramientas/redes_auto.py", line 126, in _jpg
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(png), "-q:v", "2", str(jpg)], check=True)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 548, in run
-    with Popen(*popenargs, **kwargs) as process:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1026, in __init__
-    self._execute_child(args, executable, preexec_fn, close_fds,
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py", line 1955, in _execute_child
-    raise child_exception_type(errno_num, err_msg, err_filename)
-FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'
+  File "/home/runner/work/chetek/chetek/herramientas/redes_auto.py", line 562, in <module>
+    {"generar": generar, "aprobar": aprobar, "resumen": resumen}[accion](carpeta)
+  File "/home/runner/work/chetek/chetek/herramientas/redes_auto.py", line 163, in generar
+    updates = tg("getUpdates", {"timeout": 0})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/chetek/chetek/herramientas/redes_auto.py", line 65, in tg
+    r = _pedir(f"https://api.telegram.org/bot{os.environ['TELEGRAM_TOKEN']}/{metodo}", datos, archivos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/chetek/chetek/herramientas/redes_auto.py", line 60, in _pedir
+    raise RuntimeError(f"{e.code}: {e.read().decode(errors='replace')[:500]}") from None
+RuntimeError: 409: {"ok":false,"error_code":409,"description":"Conflict: can't use getUpdates method while webhook is active; use deleteWebhook to delete the webhook first"}
 
 getMe: {"username": "Chetek_aprobaciones_bot", "url": null, "pending_update_count": null, "last_error_message": null}
-getWebhookInfo: {"username": null, "url": "", "pending_update_count": 3, "last_error_message": null}
+getWebhookInfo: {"username": null, "url": "https://n8n.workinpy.cloud/webhook/5d0c3f8e-7a41-4c1b-9e64-2c7d1a8b3f01/webhook", "pending_update_count": 0, "last_error_message": null}
 TELEGRAM_CHAT_ID cargado: no
 META_TOKEN cargado: sí
