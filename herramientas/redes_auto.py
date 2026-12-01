@@ -274,18 +274,20 @@ def _esperar_ig(cid, tok, max_seg=300):
     raise RuntimeError("Instagram tardó demasiado en procesar el archivo")
 
 
-def socios_de_turno(pieza, tanda=0):
+def socios_de_turno(base):
     """Páginas socias (herramientas/socios.json) invitadas como colaboradoras. Instagram admite 3 por publicación:
-    con una lista larga se van turnando (la publicación y el Reel del mismo día invitan a tandas distintas),
-    así todas las socias del país van recibiendo publicaciones."""
+    con una lista larga se van turnando en orden (cada publicación y cada Reel invitan a las 3 siguientes),
+    así todas las socias del país reciben la misma cantidad de publicaciones."""
     try:
         todos = [u.strip().lstrip("@") for u in json.loads((AQUI / "socios.json").read_text()).get("instagram", []) if u.strip()]
     except (OSError, ValueError):
         return []
     if len(todos) <= 3:
         return todos
-    dia = dt.date.fromisoformat(pieza["id"][:10]).toordinal()
-    k = ((dia * 2 + tanda) * 3) % len(todos)
+    estado = leer_estado(base)
+    k = estado.get("socio_siguiente", 0) % len(todos)
+    estado["socio_siguiente"] = k + 3
+    guardar_estado(base, estado)
     return (todos[k:] + todos[:k])[:3]
 
 
@@ -300,9 +302,9 @@ def _crear_ig(ig, datos, socios):
     return graph(f"{ig}/media", datos)["id"], ""
 
 
-def publicar(pieza):
+def publicar(pieza, base):
     pagina, tok_pag, ig, tok = cuentas_meta()
-    socios = socios_de_turno(pieza)
+    socios = socios_de_turno(base)
     hechos, errores = [], []
     t = pieza["textos"]
     # Facebook
@@ -349,7 +351,7 @@ def publicar(pieza):
     if pieza.get("video"):
         try:
             cid, _ = _crear_ig(ig, {"media_type": "REELS", "video_url": pieza["video"], "caption": t["instagram"],
-                                    "share_to_feed": "true", "access_token": tok}, socios_de_turno(pieza, 1))
+                                    "share_to_feed": "true", "access_token": tok}, socios_de_turno(base))
             _esperar_ig(cid, tok, 600)
             graph(f"{ig}/media_publish", {"creation_id": cid, "access_token": tok})
             hechos.append("Reel de Instagram")
@@ -385,7 +387,7 @@ def aprobar(base):
             pieza["estado"] = "rechazada"
             tg("sendMessage", {"chat_id": chat, "text": f"❌ Pieza {pid} descartada."})
         elif accion == "ok":
-            hechos, errores = publicar(pieza)
+            hechos, errores = publicar(pieza, base)
             pieza.update(estado="publicada" if hechos else "error", publicado=hechos, errores=errores,
                          cuando=dt.datetime.now(PY).isoformat(timespec="minutes"))
             msg = f"✅ Publicado en: {', '.join(hechos)}." if hechos else "⚠️ No se pudo publicar."
