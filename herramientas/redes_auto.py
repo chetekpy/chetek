@@ -200,8 +200,8 @@ def generar(base):
         _png(a["carrusel"][k + 1], tmp / "1.png")
         _jpg(tmp / "1.png", carpeta / "01.jpg")
         pieza = {"id": pid, "tipo": "una", "imagenes": [f"{url}/01.jpg"], "video": None,
-                 "textos": textos_una(a["ofertas"][k], a["sitio"], a["fechaLinda"],
-                                      f"https://{a['sitio']}/?ref=facebook")}
+                 "textos": (a["textosUna"][k] if a.get("textosUna") else
+                            textos_una(a["ofertas"][k], a["sitio"], a["fechaLinda"], f"https://{a['sitio']}/?ref=facebook"))}
         titulo = f"🔥 Oferta del día ({k + 1} de {len(a['ofertas'])}): {a['ofertas'][k]['nombre']}"
 
     pieza["estado"] = "pendiente"
@@ -224,7 +224,8 @@ def generar(base):
     tg("sendMessage", {
         "chat_id": chat,
         "text": f"{titulo}\n\nTexto de Instagram:\n\n{pieza['textos']['instagram']}\n\n"
-                "¿La publico en Facebook e Instagram?",
+                "¿La publico en Facebook e Instagram? Si la aprobás, sale en el próximo horario fuerte "
+                "(12:00 o 19:30, cuando más gente mira las redes en Paraguay).",
         "reply_markup": json.dumps({"inline_keyboard": [[
             {"text": "✅ Aprobar", "callback_data": f"ok:{pid}"},
             {"text": "❌ Rechazar", "callback_data": f"no:{pid}"}]]}),

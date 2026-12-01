@@ -4,7 +4,7 @@
   const VERDE = "#0b7a4b", VERDE_OSC = "#075c38", AMARILLO = "#ffd23f", TINTA = "#14201a", GRIS = "#5b6660", CLARO = "#e4f5ec";
   const FUENTE = 'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
   const sitio = (CFG.SITIO_URL || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
-  let SLIDES = [], FECHA = "";
+  let SLIDES = [], FECHA = "", TOP = "";
 
   function lineas(ctx, txt, ancho) {
     const pal = String(txt).split(/\s+/), out = [];
@@ -51,18 +51,19 @@
       let y = 300 + extra;
       caja(ctx, 70, y, 330, 64, 32, AMARILLO);
       texto(ctx, "ESTA SEMANA", 235, y + 14, { size: 34, peso: 800, color: TINTA, centro: true });
-      y = texto(ctx, "Las 10 mejores ofertas", 70, y + 110, { size: 104, peso: 800, color: "#fff", ancho: W - 140 });
-      y = texto(ctx, "en tiendas de Paraguay", 70, y + 10, { size: 56, peso: 600, color: AMARILLO, ancho: W - 140 });
-      texto(ctx, "Mismo producto, hasta millones de guaraníes de diferencia entre tiendas. ¿Dónde está más barato? Descubrilo en Chetek.", 70, y + 50,
-        { size: 40, color: "#fff", ancho: W - 160 });
+      y = texto(ctx, "¿Estás pagando de más?", 70, y + 110, { size: 104, peso: 800, color: "#fff", ancho: W - 140 });
+      y = texto(ctx, "Las 10 diferencias de precio más grandes en tiendas de Paraguay", 70, y + 10, { size: 52, peso: 600, color: AMARILLO, ancho: W - 140 });
+      texto(ctx, TOP ? `Mismo producto, hasta ${TOP} de diferencia según la tienda. ¿Vos dónde lo comprarías?`
+        : "Mismo producto, hasta millones de guaraníes de diferencia según la tienda. ¿Vos dónde lo comprarías?", 70, y + 50,
+        { size: 44, peso: 600, color: "#fff", ancho: W - 160 });
       texto(ctx, "Deslizá →", W - 290, H - 260 - extra * 0.4, { size: 44, peso: 800, color: AMARILLO, ancho: 400 });
     } else if (s.tipo === "cierre") {
       let y = 330 + extra;
       y = texto(ctx, "¿Buscás otro producto?", 70, y, { size: 92, peso: 800, color: "#fff", ancho: W - 140 });
-      y = texto(ctx, "Descubrí gratis en Chetek en qué tienda está más barato, al contado y en cuotas.", 70, y + 30, { size: 46, color: "#fff", ancho: W - 140 });
+      y = texto(ctx, "Dejá tu nombre y celular y te mostramos gratis en qué tienda está más barato, al contado y en cuotas.", 70, y + 30, { size: 46, color: "#fff", ancho: W - 140 });
       caja(ctx, 70, y + 60, W - 140, 120, 60, AMARILLO);
       texto(ctx, sitio, W / 2, y + 96, { size: 50, peso: 800, color: TINTA, centro: true, ancho: W - 180 });
-      texto(ctx, "Link en la bio · Se actualiza lunes y jueves", W / 2, y + 220, { size: 34, color: "rgba(255,255,255,.85)", centro: true, ancho: W - 140 });
+      texto(ctx, "Link en la bio · Guardá este post · Precios nuevos lunes y jueves", W / 2, y + 220, { size: 34, color: "rgba(255,255,255,.85)", centro: true, ancho: W - 140 });
     } else {
       const p = s.p, c = p.mejorContado, q = p.mejorCuotas;
       const ax = W - 70 - 300;
@@ -82,7 +83,7 @@
       caja(ctx, cx + 40, y, cw - 80, 150, 20, CLARO);
       texto(ctx, "¿En cuál está más barato, al contado y en cuotas?", cx + 70, y + 30, { size: 40, peso: 700, ancho: cw - 140, max: 2 });
       caja(ctx, cx + 40, cy + ch - 150, cw - 80, 110, 20, AMARILLO);
-      texto(ctx, "Descubrilo gratis en Chetek →", W / 2, cy + ch - 122, { size: 46, peso: 800, centro: true, ancho: cw - 120, max: 1 });
+      texto(ctx, "Mirá dónde, gratis, en Chetek →", W / 2, cy + ch - 122, { size: 46, peso: 800, centro: true, ancho: cw - 120, max: 1 });
     }
     pie(ctx, W, H);
   }
@@ -100,24 +101,74 @@
   const nombreArchivo = (i) => `chetek-${FECHA_ISO}-${String(i + 1).padStart(2, "0")}.png`;
   let FECHA_ISO = "";
 
-  // Un texto por red: en Instagram y TikTok los enlaces del texto no se pueden tocar ("link en la bio/perfil");
+  // ---------- Textos con criterio de marketing ----------
+  // Gancho en la primera línea (lo único que se ve antes de "más"), beneficio claro, llamado a dejar
+  // nombre y celular (regla de Chetek: la tienda más barata y su precio solo se ven con registro),
+  // una invitación a guardar/etiquetar (el algoritmo premia guardados y compartidos) y pocas etiquetas
+  // (Instagram admite hasta 5). Nunca se pone % de diferencia: junto con el monto dejaría calcular el precio más bajo.
+  // En Instagram y TikTok los enlaces del texto no se pueden tocar ("link en la bio/perfil");
   // en Facebook va el enlace completo con ?ref= para saber de dónde llegó cada registro.
   const enlace = (red) => `${(CFG.SITIO_URL || "").replace(/\/$/, "")}/?ref=${red}`;
-  const ETIQUETAS = "#Paraguay #ofertas #ahorro #cuotas #electrodomesticos #celulares #Asuncion #Chetek";
+  const EMOJI = { heladeras: "🧊", lavarropas: "🫧", televisores: "📺", celulares: "📱", motos: "🏍️", sommiers: "🛏️", muebles: "🛋️" };
+  const ETIQ_CAT = { heladeras: "#heladeras", lavarropas: "#lavarropas", televisores: "#smarttv", celulares: "#celulares",
+    motos: "#motos", sommiers: "#sommier", muebles: "#muebles" };
   let N_TIENDAS = 12;
+  const semilla = (iso) => Math.floor(Date.parse(iso || "2026-01-01") / 864e5);
+  const elegir = (lista, n) => lista[((n % lista.length) + lista.length) % lista.length];
+
+  function etiquetas(cats, red) {
+    const t = ["#Paraguay", "#ahorro"];
+    for (const c of cats) if (ETIQ_CAT[c] && !t.includes(ETIQ_CAT[c]) && t.length < 4) t.push(ETIQ_CAT[c]);
+    t.push(red === "tiktok" ? "#fyp" : "#Chetek");
+    return t.join(" ");
+  }
+  function llamado(red) {
+    const donde = red === "facebook" ? enlace(red) : `${sitio} (link en ${red === "tiktok" ? "el perfil" : "la bio"})`;
+    return `👉 ¿En qué tienda está más barato, al contado y en cuotas? Dejá tu nombre y celular en ${donde} y te lo mostramos gratis.`;
+  }
+  const aviso = () => `Precios de las webs de cada tienda${FECHA ? " al " + FECHA : ""}; pueden cambiar, confirmá antes de comprar.`;
+  const SINGULAR = { heladeras: "heladera", lavarropas: "lavarropas", televisores: "tele", celulares: "celular",
+    motos: "moto", sommiers: "sommier", muebles: "muebles" };
+
+  const GANCHOS_SEMANA = [
+    (top) => `¿Pagaste de más? 😱 El MISMO producto cambia hasta ${top} de una tienda a otra en Paraguay.`,
+    (top) => `Antes de comprar en cuotas, mirá esto 👇 Mismo modelo, misma marca: hasta ${top} de diferencia.`,
+    (top) => `Esto no te lo cuentan las tiendas 🤫 Mismo producto, hasta ${top} más caro según dónde lo compres.`,
+    (top) => `${top}. Esa es la diferencia más grande que encontramos esta semana por el MISMO producto 💸`,
+  ];
+  const CIERRES = [
+    "📌 Guardalo para cuando vayas a comprar.",
+    "💬 Etiquetá a alguien que está por comprar algo de esta lista.",
+    "🔁 Compartilo con quien siempre compra en cuotas.",
+    "💬 ¿Cuál de estos estás por comprar? Contanos en los comentarios.",
+  ];
+  const CIERRES_UNA = [
+    "📌 Guardalo para cuando vayas a comprar.",
+    "💬 Etiquetá a alguien que está buscando uno.",
+    "🔁 Compartilo con quien siempre compra en cuotas.",
+    "💬 ¿Lo sabías? Contanos en los comentarios.",
+  ];
+
   function textoPost(ofertas, red) {
-    const l = ofertas.map((p, i) => `${i + 1}. ${p.nombre}: hasta ${D.gs(p.ahorro)} de diferencia entre tiendas`);
-    const llamado = red === "facebook"
-      ? `¿Dónde está más barato cada uno? 👉 Descubrilo gratis: ${enlace(red)}`
-      : `¿Dónde está más barato cada uno? 👉 Descubrilo gratis en ${sitio} (link en ${red === "tiktok" ? "el perfil" : "la bio"})`;
-    if (red === "tiktok") {
-      return `🔥 Mismo producto, hasta ${D.gs(ofertas[0].ahorro)} de diferencia entre tiendas de Paraguay.\n\n` +
-        `${llamado}\n\n${ETIQUETAS} #fyp`;
-    }
-    return `🔥 Las 10 mejores ofertas de la semana en tiendas de Paraguay${FECHA ? " (" + FECHA + ")" : ""}\n\n` +
-      `Mismo producto, distinto precio. Comparamos ${N_TIENDAS} tiendas al contado y en cuotas:\n\n${l.join("\n")}\n\n` +
-      `${llamado}\n\n` +
-      `Precios tomados de las webs de cada tienda; pueden cambiar, confirmá antes de comprar.\n\n` + ETIQUETAS;
+    const n = Math.floor(semilla(FECHA_ISO) / 7), top = D.gs(ofertas[0].ahorro);
+    const gancho = elegir(GANCHOS_SEMANA, n)(top);
+    const tags = etiquetas(ofertas.map((p) => p.categoria), red);
+    if (red === "tiktok") return `${gancho}\n\n${llamado(red)}\n\n${tags}`;
+    const l = ofertas.map((p, i) => `${EMOJI[p.categoria] || "🔥"} ${i + 1}. ${p.nombre}: hasta ${D.gs(p.ahorro)} de diferencia`);
+    return `${gancho}\n\nLas 10 diferencias más grandes de la semana${FECHA ? " (" + FECHA + ")" : ""}, comparando ${N_TIENDAS} tiendas:\n\n` +
+      `${l.join("\n")}\n\n${llamado(red)}\n\n${elegir(CIERRES, n)}\n\n${aviso()}\n\n${tags}`;
+  }
+
+  // Pieza diaria de una sola oferta: cada día cambia el ángulo (pregunta, dato, comparación, urgencia).
+  const ANGULOS = [
+    (p, a) => `🤔 ¿Cuánto creés que cambia el precio de ${p.nombre} entre tiendas de Paraguay?\n\nHasta ${a}. Mismo producto.`,
+    (p, a) => `💸 Dato que duele: ${p.nombre} está en ${p.ofertas.length} tiendas y entre la más cara y la más barata hay ${a}.`,
+    (p, a) => `${EMOJI[p.categoria] || "🔥"} ¿Buscás ${SINGULAR[p.categoria] || "comprar"}? Ojo: ${p.nombre} puede costarte hasta ${a} más según la tienda.`,
+    (p, a) => `⏰ Precios de esta semana: ${p.nombre}, hasta ${a} de diferencia entre ${p.ofertas.length} tiendas. Los precios cambian, aprovechá a comparar ahora.`,
+  ];
+  function textoUna(p, k, red) {
+    const cuerpo = elegir(ANGULOS, k)(p, D.gs(p.ahorro));
+    return `${cuerpo}\n\n${llamado(red)}\n\n${elegir(CIERRES_UNA, k + 1)}\n\n${aviso()}\n\n${etiquetas([p.categoria], red)}`;
   }
 
   async function video() {
@@ -162,6 +213,7 @@
     FECHA_ISO = (fecha || new Date().toISOString()).slice(0, 10);
     FECHA = D.fechaLinda(FECHA_ISO);
     const ofertas = D.mejoresOfertas(prods);
+    TOP = ofertas.length ? D.gs(ofertas[0].ahorro) : "";
     N_TIENDAS = new Set(prods.flatMap((p) => p.ofertas.map((o) => o.tienda))).size || N_TIENDAS;
     SLIDES = [{ tipo: "portada" }, ...ofertas.map((p, i) => ({ tipo: "oferta", p, n: i + 1 })), { tipo: "cierre" }];
     const imgs = SLIDES.map((s) => png(1080, 1350, s));
@@ -179,6 +231,7 @@
       textos: Object.fromEntries(["instagram", "facebook", "tiktok"].map((r) => [r, textoPost(ofertas, r)])),
       ofertas: ofertas.map((p) => ({ nombre: p.nombre, ahorro: D.gs(p.ahorro), tiendas: p.ofertas.length,
         categoria: D.CATEGORIAS[p.categoria] || p.categoria })),
+      textosUna: ofertas.map((p, k) => Object.fromEntries(["instagram", "facebook"].map((r) => [r, textoUna(p, k, r)]))),
     });
     window.__CHETEK_LISTO = true;
   }).catch(() => { $("grilla").textContent = "No pudimos cargar los precios."; });
