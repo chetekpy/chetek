@@ -172,6 +172,14 @@
     return `${cuerpo}\n\n${llamado(red)}\n\n${elegir(CIERRES_UNA, k + 1)}\n\n${aviso()}\n\n${etiquetas([p.categoria], red)}`;
   }
 
+  // Texto corto para compartir a mano en grupos de Facebook, estado de WhatsApp y chats (?ref=grupos mide cuántos registros trae).
+  function textoCompartir(ofertas) {
+    return `¿Alguien está por comprar heladera, tele, celular, moto o muebles? 🙌 Chetek compara gratis los precios de ${N_TIENDAS} tiendas de Paraguay, al contado y en cuotas. Esta semana hay ahorros de hasta ${D.gs(ofertas[0].ahorro)} en el mismo producto, solo eligiendo bien la tienda 👉 ${enlace("grupos")}`;
+  }
+  function textoCompartirUna(p) {
+    return `¿Alguien busca ${p.nombre}? 🙌 Está en ${p.ofertas.length} tiendas de Paraguay y eligiendo bien la tienda se ahorra hasta ${D.gs(p.ahorro)}. En Chetek comparás gratis, al contado y en cuotas 👉 ${enlace("grupos")}`;
+  }
+
   async function video() {
     const est = $("estadoVideo"), btn = $("hacerVideo");
     const W = 1080, H = 1920, POR = 3200, FUNDIDO = 400;
@@ -229,10 +237,12 @@
     window.__CHETEK_AUTO = () => ({
       fecha: FECHA_ISO, fechaLinda: FECHA, sitio, tiendas: N_TIENDAS,
       carrusel: imgs, vertical: SLIDES.map((s) => png(1080, 1920, s)),
-      textos: Object.fromEntries(["instagram", "facebook", "tiktok"].map((r) => [r, textoPost(ofertas, r)])),
+      textos: { ...Object.fromEntries(["instagram", "facebook", "tiktok"].map((r) => [r, textoPost(ofertas, r)])),
+        compartir: textoCompartir(ofertas) },
       ofertas: ofertas.map((p) => ({ nombre: p.nombre, ahorro: D.gs(p.ahorro), tiendas: p.ofertas.length,
         categoria: D.CATEGORIAS[p.categoria] || p.categoria })),
-      textosUna: ofertas.map((p, k) => Object.fromEntries(["instagram", "facebook"].map((r) => [r, textoUna(p, k, r)]))),
+      textosUna: ofertas.map((p, k) => ({ ...Object.fromEntries(["instagram", "facebook"].map((r) => [r, textoUna(p, k, r)])),
+        compartir: textoCompartirUna(p) })),
     });
     window.__CHETEK_LISTO = true;
   }).catch(() => { $("grilla").textContent = "No pudimos cargar los precios."; });
