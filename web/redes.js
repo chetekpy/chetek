@@ -48,27 +48,27 @@
     const extra = (H - 1350) / 2; // en vertical se centra el contenido
     logo(ctx, 70, 60 + extra * 0.35);
     if (s.tipo === "portada") {
-      let y = 300 + extra;
-      caja(ctx, 70, y, 330, 64, 32, AMARILLO);
-      texto(ctx, "ESTA SEMANA", 235, y + 14, { size: 34, peso: 800, color: TINTA, centro: true });
-      y = texto(ctx, "¿Estás pagando de más?", 70, y + 110, { size: 104, peso: 800, color: "#fff", ancho: W - 140 });
-      y = texto(ctx, "Las 10 diferencias de precio más grandes en tiendas de Paraguay", 70, y + 10, { size: 52, peso: 600, color: AMARILLO, ancho: W - 140 });
-      texto(ctx, TOP ? `Mismo producto, hasta ${TOP} de diferencia según la tienda. ¿Vos dónde lo comprarías?`
-        : "Mismo producto, hasta millones de guaraníes de diferencia según la tienda. ¿Vos dónde lo comprarías?", 70, y + 50,
-        { size: 44, peso: 600, color: "#fff", ancho: W - 160 });
-      texto(ctx, "Deslizá →", W - 290, H - 260 - extra * 0.4, { size: 44, peso: 800, color: AMARILLO, ancho: 400 });
+      // Estilo C elegido por Stefan (01/12/2026): tono positivo, "Tu próxima compra, al mejor precio".
+      let y = 260 + extra;
+      y = texto(ctx, "Tu próxima compra, al mejor precio", 70, y, { size: 96, peso: 800, color: "#fff", ancho: W - 140 });
+      y = texto(ctx, `Chetek compara por vos los precios de ${N_TIENDAS} tiendas de Paraguay. Vos solo elegís.`, 70, y + 40,
+        { size: 48, color: "#fff", ancho: W - 140 });
+      caja(ctx, 70, y + 50, W - 140, 170, 24, "rgba(255,255,255,.12)");
+      texto(ctx, "✔ Electrodomésticos   ✔ Celulares   ✔ Teles   ✔ Motos   ✔ Muebles", 100, y + 80,
+        { size: 40, peso: 700, color: "#fff", ancho: W - 200 });
+      texto(ctx, "Mirá las 10 oportunidades de la semana →", 70, y + 270, { size: 44, peso: 800, color: AMARILLO, ancho: W - 140 });
     } else if (s.tipo === "cierre") {
-      let y = 330 + extra;
-      y = texto(ctx, "¿Buscás otro producto?", 70, y, { size: 92, peso: 800, color: "#fff", ancho: W - 140 });
-      y = texto(ctx, "Dejá tu nombre y celular y te mostramos gratis en qué tienda está más barato, al contado y en cuotas.", 70, y + 30, { size: 46, color: "#fff", ancho: W - 140 });
+      let y = 300 + extra;
+      y = texto(ctx, "Hacé una compra inteligente", 70, y, { size: 92, peso: 800, color: "#fff", ancho: W - 140 });
+      y = texto(ctx, "Registrate gratis con tu nombre y celular y mirá en qué tienda te conviene, al contado y en cuotas.", 70, y + 30, { size: 46, color: "#fff", ancho: W - 140 });
       caja(ctx, 70, y + 60, W - 140, 120, 60, AMARILLO);
-      texto(ctx, sitio, W / 2, y + 96, { size: 50, peso: 800, color: TINTA, centro: true, ancho: W - 180 });
-      texto(ctx, "Link en la bio · Guardá este post · Precios nuevos lunes y jueves", W / 2, y + 220, { size: 34, color: "rgba(255,255,255,.85)", centro: true, ancho: W - 140 });
+      texto(ctx, "Compará gratis en Chetek", W / 2, y + 96, { size: 50, peso: 800, color: TINTA, centro: true, ancho: W - 180 });
+      texto(ctx, "Link en la bio · Precios nuevos lunes y jueves", W / 2, y + 220, { size: 34, color: "rgba(255,255,255,.85)", centro: true, ancho: W - 140 });
     } else {
       const p = s.p, c = p.mejorContado, q = p.mejorCuotas;
       const ax = W - 70 - 300;
       caja(ctx, ax, 66 + extra * 0.35, 300, 56, 28, AMARILLO);
-      texto(ctx, `OFERTA ${s.n} DE 10`, ax + 150, 79 + extra * 0.35, { size: 28, peso: 800, color: TINTA, centro: true });
+      texto(ctx, `OPORTUNIDAD ${s.n}/10`, ax + 150, 79 + extra * 0.35, { size: 28, peso: 800, color: TINTA, centro: true });
       const cx = 60, cw = W - 120, cy = 190 + extra, ch = 960;
       caja(ctx, cx, cy, cw, ch, 36, "#fff");
       let y = texto(ctx, (D.CATEGORIAS[p.categoria] || p.categoria).toUpperCase() + ` · EN ${p.ofertas.length} TIENDAS`, cx + 50, cy + 50,
@@ -76,14 +76,14 @@
       y = texto(ctx, p.nombre, cx + 50, y + 14, { size: 62, peso: 800, ancho: cw - 100, max: 3 });
       // Nunca se muestra la tienda más barata ni su precio: eso se ve en Chetek dejando nombre y celular.
       y += 40;
-      texto(ctx, "Mismo producto, hasta", cx + 50, y, { size: 36, color: GRIS });
+      texto(ctx, "Eligiendo bien la tienda, ahorrás hasta", cx + 50, y, { size: 36, color: GRIS });
       y = texto(ctx, D.gs(p.ahorro), cx + 50, y + 50, { size: 96, peso: 800, color: VERDE_OSC, ancho: cw - 100 });
-      y = texto(ctx, "de diferencia entre tiendas", cx + 50, y + 4, { size: 44, peso: 700, ancho: cw - 100 });
+      y = texto(ctx, `comparando ${p.ofertas.length} tiendas`, cx + 50, y + 4, { size: 44, peso: 700, ancho: cw - 100 });
       y += 40;
       caja(ctx, cx + 40, y, cw - 80, 150, 20, CLARO);
-      texto(ctx, "¿En cuál está más barato, al contado y en cuotas?", cx + 70, y + 30, { size: 40, peso: 700, ancho: cw - 140, max: 2 });
+      texto(ctx, "¿Dónde te conviene, al contado y en cuotas?", cx + 70, y + 30, { size: 40, peso: 700, ancho: cw - 140, max: 2 });
       caja(ctx, cx + 40, cy + ch - 150, cw - 80, 110, 20, AMARILLO);
-      texto(ctx, "Mirá dónde, gratis, en Chetek →", W / 2, cy + ch - 122, { size: 46, peso: 800, centro: true, ancho: cw - 120, max: 1 });
+      texto(ctx, "Compará gratis en Chetek →", W / 2, cy + ch - 122, { size: 46, peso: 800, centro: true, ancho: cw - 120, max: 1 });
     }
     pie(ctx, W, H);
   }
@@ -124,47 +124,48 @@
   }
   function llamado(red) {
     const donde = red === "facebook" ? enlace(red) : `${sitio} (link en ${red === "tiktok" ? "el perfil" : "la bio"})`;
-    return `👉 ¿En qué tienda está más barato, al contado y en cuotas? Dejá tu nombre y celular en ${donde} y te lo mostramos gratis.`;
+    return `👉 Compará gratis en ${donde}. Registrate con tu nombre y celular y mirá en qué tienda te conviene, al contado y en cuotas.`;
   }
   const aviso = () => `Precios de las webs de cada tienda${FECHA ? " al " + FECHA : ""}; pueden cambiar, confirmá antes de comprar.`;
-  const SINGULAR = { heladeras: "heladera", lavarropas: "lavarropas", televisores: "tele", celulares: "celular",
-    motos: "moto", sommiers: "sommier", muebles: "muebles" };
+  const NUEVO = { heladeras: "una heladera nueva", lavarropas: "un lavarropas nuevo", televisores: "una tele nueva",
+    celulares: "un celular nuevo", motos: "una moto nueva", sommiers: "un sommier nuevo", muebles: "muebles nuevos" };
 
+  // Estilo C (elegido por Stefan): tono positivo, sin "te están cobrando de más".
   const GANCHOS_SEMANA = [
-    (top) => `¿Pagaste de más? 😱 El MISMO producto cambia hasta ${top} de una tienda a otra en Paraguay.`,
-    (top) => `Antes de comprar en cuotas, mirá esto 👇 Mismo modelo, misma marca: hasta ${top} de diferencia.`,
-    (top) => `Esto no te lo cuentan las tiendas 🤫 Mismo producto, hasta ${top} más caro según dónde lo compres.`,
-    (top) => `${top}. Esa es la diferencia más grande que encontramos esta semana por el MISMO producto 💸`,
+    () => "Tu próxima compra, al mejor precio ✅",
+    () => "¿Necesitás algo nuevo para tu casa? Hacé una compra inteligente con Chetek ✅",
+    () => "Comprá tranquilo: Chetek compara los precios por vos ✅",
+    (top) => `Esta semana, eligiendo bien la tienda, podés ahorrar hasta ${top} ✅`,
   ];
   const CIERRES = [
     "📌 Guardalo para cuando vayas a comprar.",
     "💬 Etiquetá a alguien que está por comprar algo de esta lista.",
-    "🔁 Compartilo con quien siempre compra en cuotas.",
+    "🔁 Compartilo con quien esté por comprar algo nuevo.",
     "💬 ¿Cuál de estos estás por comprar? Contanos en los comentarios.",
   ];
   const CIERRES_UNA = [
     "📌 Guardalo para cuando vayas a comprar.",
-    "💬 Etiquetá a alguien que está buscando uno.",
-    "🔁 Compartilo con quien siempre compra en cuotas.",
-    "💬 ¿Lo sabías? Contanos en los comentarios.",
+    "💬 Etiquetá a alguien que lo esté buscando.",
+    "🔁 Compartilo con quien lo esté buscando.",
+    "💬 ¿Qué estás pensando comprar? Contanos en los comentarios.",
   ];
 
   function textoPost(ofertas, red) {
     const n = Math.floor(semilla(FECHA_ISO) / 7), top = D.gs(ofertas[0].ahorro);
     const gancho = elegir(GANCHOS_SEMANA, n)(top);
     const tags = etiquetas(ofertas.map((p) => p.categoria), red);
-    if (red === "tiktok") return `${gancho}\n\n${llamado(red)}\n\n${tags}`;
-    const l = ofertas.map((p, i) => `${EMOJI[p.categoria] || "🔥"} ${i + 1}. ${p.nombre}: hasta ${D.gs(p.ahorro)} de diferencia`);
-    return `${gancho}\n\nLas 10 diferencias más grandes de la semana${FECHA ? " (" + FECHA + ")" : ""}, comparando ${N_TIENDAS} tiendas:\n\n` +
+    if (red === "tiktok") return `${gancho}\n\nChetek compara por vos los precios de ${N_TIENDAS} tiendas de Paraguay: electrodomésticos, celulares, teles, motos y muebles. Vos solo elegís.\n\n${llamado(red)}\n\n${tags}`;
+    const l = ofertas.map((p, i) => `${EMOJI[p.categoria] || "🔥"} ${i + 1}. ${p.nombre}: ahorrá hasta ${D.gs(p.ahorro)}`);
+    return `${gancho}\n\nChetek compara por vos los precios de ${N_TIENDAS} tiendas de Paraguay. Vos solo elegís. Estas son las 10 oportunidades de ahorro de la semana${FECHA ? " (" + FECHA + ")" : ""}:\n\n` +
       `${l.join("\n")}\n\n${llamado(red)}\n\n${elegir(CIERRES, n)}\n\n${aviso()}\n\n${tags}`;
   }
 
-  // Pieza diaria de una sola oferta: cada día cambia el ángulo (pregunta, dato, comparación, urgencia).
+  // Pieza diaria de una sola oferta: cada día cambia la forma de presentarla, siempre en tono positivo.
   const ANGULOS = [
-    (p, a) => `🤔 ¿Cuánto creés que cambia el precio de ${p.nombre} entre tiendas de Paraguay?\n\nHasta ${a}. Mismo producto.`,
-    (p, a) => `💸 Dato que duele: ${p.nombre} está en ${p.ofertas.length} tiendas y entre la más cara y la más barata hay ${a}.`,
-    (p, a) => `${EMOJI[p.categoria] || "🔥"} ¿Buscás ${SINGULAR[p.categoria] || "comprar"}? Ojo: ${p.nombre} puede costarte hasta ${a} más según la tienda.`,
-    (p, a) => `⏰ Precios de esta semana: ${p.nombre}, hasta ${a} de diferencia entre ${p.ofertas.length} tiendas. Los precios cambian, aprovechá a comparar ahora.`,
+    (p, a) => `${EMOJI[p.categoria] || "✅"} ¿Necesitás ${NUEVO[p.categoria] || "algo nuevo"}? Hacé una compra inteligente con Chetek.\n\n${p.nombre}: eligiendo bien la tienda, ahorrás hasta ${a}.`,
+    (p, a) => `✅ Tu próxima compra, al mejor precio.\n\n${p.nombre} está en ${p.ofertas.length} tiendas de Paraguay y podés ahorrar hasta ${a} comparando.`,
+    (p, a) => `💡 Comprá inteligente: ${p.nombre}, hasta ${a} de ahorro según dónde lo compres.`,
+    (p, a) => `🛒 ¿Pensando en ${p.nombre}? Chetek compara ${p.ofertas.length} tiendas por vos: podés ahorrar hasta ${a}.`,
   ];
   function textoUna(p, k, red) {
     const cuerpo = elegir(ANGULOS, k)(p, D.gs(p.ahorro));
