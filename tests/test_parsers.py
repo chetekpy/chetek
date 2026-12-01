@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from chetek.collectors import fenicio, porta, shopify
+from chetek.collectors import fenicio, porta, shopify, universo
 from chetek.match import agrupar
 from chetek.models import Oferta, PlanCuotas
 from chetek.normalize import atributos
@@ -573,3 +573,14 @@ def test_muebles_tupi_sin_electro_ni_mascotas():
         assert d(t, None) != "muebles", t
     assert d("PANEL MOVELMAX FLASH NEGRO P/TV 42", None) == "muebles"
     assert d("MUEBLE P/HORNO Y MICROONDAS YIREH", None) == "muebles"
+
+
+def test_universo():
+    o = universo.parsear_producto((FX / "universo_producto.html").read_text(encoding="utf-8"), "universo", "u")
+    assert (o.sku_tienda, o.marca, o.categoria_tienda) == ("300277", "SAMSUNG", "CELULARES")
+    assert o.precio_contado == 1_032_000
+    assert o.precio_lista == 1_334_000
+    assert [(p.n_cuotas, p.monto_cuota) for p in o.planes] == [(6, 231_000), (10, 146_000), (12, 129_000), (15, 108_000), (18, 99_000)]
+    assert o.en_stock is True
+    assert universo._slug("https://universo.com.py/tecnologia/celulares") == ""
+    assert universo._slug("https://universo.com.py/tecnologia/celulares/celular-samsung-a07-300277") == "celular-samsung-a07-300277"
