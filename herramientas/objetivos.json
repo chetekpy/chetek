@@ -1,0 +1,19 @@
+{
+ "_explicacion": "Metas de crecimiento GRATIS de Chetek (sin publicidad paga). El agente de redes las compara cada lunes en Telegram. 'registros' = personas nuevas que dejan nombre y celular en el mes. 'seguidores' = total Facebook + Instagram al terminar el mes. Para cambiarlas, editar los números.",
+ "meses": {
+  "2026-12": {
+   "registros": 300,
+   "seguidores": 800
+  },
+  "2027-01": {
+   "registros": 700,
+   "seguidores": 2000
+  },
+  "2027-02": {
+   "registros": 1500,
+   "seguidores": 4000
+  }
+ },
+ "piezas_a_tiempo": 0.9,
+ "socios_activos": 200
+}

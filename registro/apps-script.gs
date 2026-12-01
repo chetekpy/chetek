@@ -8,6 +8,8 @@ const PLANILLA_ID = "1HAkb_BosQvp-OCPOpgdyID3aGUQwX_G3ajhU0AzrS_c"; // planilla 
 const HOJA = "Registros";
 const HOJA_VISTAS = "Productos vistos";
 const COLUMNAS_VISTAS = ["Fecha", "Celular", "WhatsApp", "Producto", "Categoría", "Llegó desde"];
+// Clave para que el agente de redes lea el resumen semanal (solo fechas y origen, nunca nombres ni celulares).
+const CLAVE_RESUMEN = "duWAKitRUKq8rdIQY50QgEt9";
 const COLUMNAS = ["Fecha", "Nombre", "Celular", "WhatsApp", "Quiere alertas", "Aceptó política", "Producto que miraba", "Llegó desde", "Versión política"];
 
 function doPost(e) {
@@ -36,6 +38,18 @@ function doPost(e) {
     lock.releaseLock();
   }
   return respuesta("ok");
+}
+
+// Resumen para el agente de redes: fecha y "Llegó desde" de cada registro. Sin datos personales.
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.clave !== CLAVE_RESUMEN) return respuesta("ignorado");
+  const hoja = SpreadsheetApp.openById(PLANILLA_ID).getSheetByName(HOJA);
+  const n = hoja ? hoja.getLastRow() - 1 : 0;
+  const filas = n > 0 ? hoja.getRange(2, 1, n, 8).getValues() : [];
+  const registros = filas.filter((f) => f[0] instanceof Date)
+    .map((f) => ({ fecha: Utilities.formatDate(f[0], "America/Asuncion", "yyyy-MM-dd"), origen: String(f[7] || "directo") }));
+  return ContentService.createTextOutput(JSON.stringify({ estado: "ok", registros })).setMimeType(ContentService.MimeType.JSON);
 }
 
 // Cada producto que abre una persona ya registrada (pestaña "Productos vistos").

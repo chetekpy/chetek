@@ -2,6 +2,7 @@
 
   python herramientas/redes_auto.py generar CARPETA_DATOS   # arma la pieza del día y la manda a Telegram
   python herramientas/redes_auto.py aprobar CARPETA_DATOS   # lee los botones de Telegram y publica en Facebook e Instagram
+  python herramientas/redes_auto.py resumen CARPETA_DATOS   # resumen semanal con metas (sale solo los lunes con "generar")
 
 CARPETA_DATOS es la rama `datos` (la que sirve chetek.pages.dev). Las piezas se guardan en redes/<id>/
 para que Facebook e Instagram puedan bajar las imágenes desde la página pública.
@@ -31,6 +32,8 @@ GRAPH = "https://graph.facebook.com/v21.0"
 PY = dt.timezone(dt.timedelta(hours=-3))
 ETIQUETAS = "#Paraguay #ofertas #ahorro #cuotas #electrodomesticos #celulares #Asuncion #Chetek"
 DIAS_GUARDADO = 10
+AQUI = Path(__file__).resolve().parent
+CLAVE_RESUMEN = "duWAKitRUKq8rdIQY50QgEt9"  # la misma que registro/apps-script.gs
 
 
 # ---------- HTTP ----------
@@ -159,6 +162,11 @@ def limpiar_viejas(base):
 def generar(base):
     updates = tg("getUpdates", {"timeout": 0})
     chat = chat_aprobaciones(base, updates)
+    if chat and dt.datetime.now(PY).weekday() == 0:
+        try:
+            resumen(base, chat)
+        except Exception as e:  # el resumen nunca frena la pieza del día
+            print(f"No se pudo armar el resumen semanal: {e}")
     if not chat:
         hook = tg("getWebhookInfo").get("url")
         print(f"Mensajes recibidos por el bot: {len(updates)}. Webhook: {hook or 'ninguno'}.")
@@ -221,6 +229,11 @@ def generar(base):
         tg("sendVideo", {"chat_id": chat, "caption": "🎬 Para TikTok y YouTube Shorts (se suben a mano). Texto:\n\n"
                          + a["textos"]["tiktok"]},
            {"video": ("chetek.mp4", (carpeta / "video.mp4").read_bytes(), "video/mp4")})
+    if pieza["textos"].get("compartir"):
+        tg("sendMessage", {"chat_id": chat, "text":
+            "📤 Para compartir a mano (gratis y es lo que más registros trae): pegalo con la imagen en 3 a 5 "
+            "grupos grandes de compra y venta de Paraguay y en tu estado de WhatsApp. Respetá las reglas de "
+            "cada grupo y no repitas el mismo grupo más de una vez por semana.\n\n" + pieza["textos"]["compartir"]})
     tg("sendMessage", {
         "chat_id": chat,
         "text": f"{titulo}\n\nTexto de Instagram:\n\n{pieza['textos']['instagram']}\n\n"
@@ -261,8 +274,37 @@ def _esperar_ig(cid, tok, max_seg=300):
     raise RuntimeError("Instagram tardó demasiado en procesar el archivo")
 
 
-def publicar(pieza):
+def socios_de_turno(base):
+    """Páginas socias (herramientas/socios.json) invitadas como colaboradoras. Instagram admite 3 por publicación:
+    con una lista larga se van turnando en orden (cada publicación y cada Reel invitan a las 3 siguientes),
+    así todas las socias del país reciben la misma cantidad de publicaciones."""
+    try:
+        todos = [u.strip().lstrip("@") for u in json.loads((AQUI / "socios.json").read_text()).get("instagram", []) if u.strip()]
+    except (OSError, ValueError):
+        return []
+    if len(todos) <= 3:
+        return todos
+    estado = leer_estado(base)
+    k = estado.get("socio_siguiente", 0) % len(todos)
+    estado["socio_siguiente"] = k + 3
+    guardar_estado(base, estado)
+    return (todos[k:] + todos[:k])[:3]
+
+
+def _crear_ig(ig, datos, socios):
+    """Crea el contenedor de Instagram invitando a los socios; si Instagram rechaza la invitación, lo crea sin ellos."""
+    if socios:
+        try:
+            return graph(f"{ig}/media", {**datos, "collaborators": json.dumps(socios)})["id"], ""
+        except Exception as e:
+            aviso = f"Instagram no aceptó invitar a {', '.join(socios)} ({str(e)[:150]}); se publicó sin colaboradores"
+            return graph(f"{ig}/media", datos)["id"], aviso
+    return graph(f"{ig}/media", datos)["id"], ""
+
+
+def publicar(pieza, base):
     pagina, tok_pag, ig, tok = cuentas_meta()
+    socios = socios_de_turno(base)
     hechos, errores = [], []
     t = pieza["textos"]
     # Facebook
@@ -291,23 +333,25 @@ def publicar(pieza):
         return hechos, errores
     try:
         if len(pieza["imagenes"]) == 1:
-            cid = graph(f"{ig}/media", {"image_url": pieza["imagenes"][0], "caption": t["instagram"], "access_token": tok})["id"]
+            cid, aviso = _crear_ig(ig, {"image_url": pieza["imagenes"][0], "caption": t["instagram"], "access_token": tok}, socios)
         else:
             hijos = [graph(f"{ig}/media", {"image_url": u, "is_carousel_item": "true", "access_token": tok})["id"]
                      for u in pieza["imagenes"]]
             for h in hijos:
                 _esperar_ig(h, tok)
-            cid = graph(f"{ig}/media", {"media_type": "CAROUSEL", "children": ",".join(hijos),
-                                        "caption": t["instagram"], "access_token": tok})["id"]
+            cid, aviso = _crear_ig(ig, {"media_type": "CAROUSEL", "children": ",".join(hijos),
+                                        "caption": t["instagram"], "access_token": tok}, socios)
         _esperar_ig(cid, tok)
         graph(f"{ig}/media_publish", {"creation_id": cid, "access_token": tok})
-        hechos.append("Instagram")
+        hechos.append("Instagram" + (f" (con invitación a {', '.join(socios)})" if socios and not aviso else ""))
+        if aviso:
+            errores.append(aviso)
     except Exception as e:
         errores.append(f"Instagram: {e}")
     if pieza.get("video"):
         try:
-            cid = graph(f"{ig}/media", {"media_type": "REELS", "video_url": pieza["video"], "caption": t["instagram"],
-                                        "share_to_feed": "true", "access_token": tok})["id"]
+            cid, _ = _crear_ig(ig, {"media_type": "REELS", "video_url": pieza["video"], "caption": t["instagram"],
+                                    "share_to_feed": "true", "access_token": tok}, socios_de_turno(base))
             _esperar_ig(cid, tok, 600)
             graph(f"{ig}/media_publish", {"creation_id": cid, "access_token": tok})
             hechos.append("Reel de Instagram")
@@ -343,7 +387,7 @@ def aprobar(base):
             pieza["estado"] = "rechazada"
             tg("sendMessage", {"chat_id": chat, "text": f"❌ Pieza {pid} descartada."})
         elif accion == "ok":
-            hechos, errores = publicar(pieza)
+            hechos, errores = publicar(pieza, base)
             pieza.update(estado="publicada" if hechos else "error", publicado=hechos, errores=errores,
                          cuando=dt.datetime.now(PY).isoformat(timespec="minutes"))
             msg = f"✅ Publicado en: {', '.join(hechos)}." if hechos else "⚠️ No se pudo publicar."
@@ -353,6 +397,146 @@ def aprobar(base):
         f.write_text(json.dumps(pieza, ensure_ascii=False, indent=1))
     if updates:
         tg("getUpdates", {"offset": updates[-1]["update_id"] + 1, "timeout": 0})
+
+# ---------- Resumen semanal con metas ----------
+TAREAS = [  # una tarea gratis por semana para Stefan, que es lo que más hace crecer sin publicidad
+    "Mandá el mensaje de socios a 50 páginas de Instagram de Paraguay que todavía no le escribiste, unas 7 por día (de todas las ciudades "
+    "y rubros: ofertas, compra y venta, hogar, humor, noticias). Las que acepten, pasámelas y las invito solo.",
+    "Pegá el texto 📤 de las piezas en 5 grupos grandes de compra y venta de Facebook distintos a los de la semana pasada.",
+    "Subí el video de la semana a TikTok y a tu estado de WhatsApp, y pedí a 10 contactos que lo compartan.",
+    "Respondé todos los comentarios y mensajes de la semana: el algoritmo muestra más lo que tiene conversación.",
+]
+
+
+def _registros():
+    """Fechas y origen de cada registro, desde la planilla (Apps Script). None si todavía no está disponible."""
+    cfg = (AQUI.parent / "web" / "config.js").read_text()
+    url = cfg.split('REGISTRO_URL:', 1)[1].split('"')[1]
+    r = _pedir(url + "?" + urllib.parse.urlencode({"clave": CLAVE_RESUMEN}), timeout=60)
+    return r.get("registros") if r.get("estado") == "ok" else None
+
+
+def _seguidores():
+    pagina, tok_pag, ig, tok = cuentas_meta()
+    fb = graph(f"{pagina}?fields=followers_count,fan_count&access_token={tok_pag}")
+    n = {"facebook": fb.get("followers_count") or fb.get("fan_count") or 0}
+    if ig:
+        n["instagram"] = graph(f"{ig}?fields=followers_count&access_token={tok}").get("followers_count", 0)
+    return n, ig, tok
+
+
+def _mejor_pieza(ig, tok, desde):
+    r = graph(f"{ig}/media?" + urllib.parse.urlencode(
+        {"fields": "id,caption,like_count,comments_count,timestamp,permalink", "limit": 30, "access_token": tok}))
+    mejor = None
+    for m in r.get("data", []):
+        if m.get("timestamp", "")[:10] < desde:
+            continue
+        m["alcance"] = None
+        try:  # el alcance necesita el permiso instagram_manage_insights; si no está, se usan "me gusta" y comentarios
+            ins = graph(f"{m['id']}/insights?metric=reach,saved,shares&access_token={tok}")
+            v = {x["name"]: x["values"][0]["value"] for x in ins.get("data", [])}
+            m["alcance"], m["guardados"], m["compartidos"] = v.get("reach"), v.get("saved", 0), v.get("shares", 0)
+        except Exception:
+            pass
+        m["puntaje"] = (m["alcance"] or 0) + 10 * (m.get("guardados", 0) + m.get("compartidos", 0)) \
+            + m.get("like_count", 0) + 3 * m.get("comments_count", 0)
+        if not mejor or m["puntaje"] > mejor["puntaje"]:
+            mejor = m
+    return mejor
+
+
+def _semaforo(hecho, meta, avance):
+    """🟢 va en camino, 🟡 un poco atrás, 🔴 muy atrás, comparando con lo esperado a esta altura del mes."""
+    esperado = meta * avance
+    return "🟢" if hecho >= esperado * 0.9 else ("🟡" if hecho >= esperado * 0.6 else "🔴")
+
+
+def resumen(base, chat=None):
+    if chat is None:
+        chat = chat_aprobaciones(base, tg("getUpdates", {"timeout": 0}))
+    hoy = dt.datetime.now(PY).date()
+    desde, antes = (hoy - dt.timedelta(days=7)).isoformat(), (hoy - dt.timedelta(days=14)).isoformat()
+    mes = hoy.strftime("%Y-%m")
+    import calendar
+    dias_mes = calendar.monthrange(hoy.year, hoy.month)[1]
+    avance = (hoy.day - 1) / dias_mes or 1 / dias_mes
+    objetivos = json.loads((AQUI / "objetivos.json").read_text())
+    meta = objetivos["meses"].get(mes, {})
+    estado = leer_estado(base)
+    lineas = [f"📊 Resumen semanal de Chetek ({(hoy - dt.timedelta(days=7)).strftime('%d/%m')} al {(hoy - dt.timedelta(days=1)).strftime('%d/%m')})"]
+
+    # 1. Registros (la meta principal)
+    try:
+        regs = _registros()
+    except Exception:
+        regs = None
+    if regs is None:
+        lineas.append("\n👤 Registros: todavía no los puedo leer. Falta pegar el código nuevo en el Apps Script "
+                      "de la planilla \"Chetek registros\" y publicar una versión nueva.")
+    else:
+        sem = [r for r in regs if desde <= r["fecha"] < hoy.isoformat()]
+        prev = sum(antes <= r["fecha"] < desde for r in regs)
+        del_mes = sum(r["fecha"].startswith(mes) for r in regs)
+        origen = {}
+        for r in sem:
+            o = (r.get("origen") or "directo").lower()
+            origen[o] = origen.get(o, 0) + 1
+        tend = "⬆️" if len(sem) > prev else ("⬇️" if len(sem) < prev else "➡️")
+        lineas.append(f"\n👤 Registros nuevos: {len(sem)} esta semana {tend} (la anterior: {prev}). Total: {len(regs)}.")
+        if meta.get("registros"):
+            lineas.append(f"{_semaforo(del_mes, meta['registros'], avance)} Meta del mes: {del_mes} de {meta['registros']}.")
+        if origen:
+            lineas.append("De dónde llegaron: " + ", ".join(f"{k} {v}" for k, v in sorted(origen.items(), key=lambda x: -x[1])))
+
+    # 2. Seguidores y mejor pieza
+    try:
+        seg, ig, tok = _seguidores()
+        total = sum(seg.values())
+        hist = estado.setdefault("seguidores", {})
+        previo = hist.get(max(hist)) if hist else None
+        hist[hoy.isoformat()] = seg
+        for k in sorted(hist)[:-12]:
+            del hist[k]
+        crec = f" (+{total - sum(previo.values())} en la semana)" if previo else ""
+        lineas.append(f"\n👥 Seguidores: {total}{crec}. Facebook {seg.get('facebook', 0)}, Instagram {seg.get('instagram', 0)}.")
+        if meta.get("seguidores"):
+            falta = meta["seguidores"] - total
+            lineas.append(f"🎯 Meta a fin de mes: {meta['seguidores']}" + (f" (faltan {falta})." if falta > 0 else ". ¡Cumplida! 🎉"))
+        if ig:
+            m = _mejor_pieza(ig, tok, desde)
+            if m:
+                detalle = f"vista por {m['alcance']} personas" if m.get("alcance") else \
+                    f"{m.get('like_count', 0)} me gusta y {m.get('comments_count', 0)} comentarios"
+                lineas.append(f"\n🏆 La que mejor funcionó: \"{(m.get('caption') or '').splitlines()[0][:80]}\" "
+                              f"({detalle}). {m.get('permalink', '')}")
+    except Exception as e:
+        lineas.append(f"\n👥 Seguidores: no los pude leer esta vez ({str(e)[:120]}).")
+
+    # 3. Constancia
+    piezas = []
+    for f in (base / "redes").glob("20*/pieza.json"):
+        if desde <= f.parent.name[:10] < hoy.isoformat():
+            piezas.append(json.loads(f.read_text())["estado"])
+    if piezas:
+        ok = piezas.count("publicada")
+        lineas.append(f"\n📅 Piezas: {ok} de {len(piezas)} publicadas"
+                      + (f", {piezas.count('pendiente')} sin aprobar" if "pendiente" in piezas else "") + ". "
+                      + ("🟢" if ok / len(piezas) >= objetivos.get("piezas_a_tiempo", 0.9) else "🟡 Aprobá todas las del día para no perder alcance."))
+
+    # 4. Socios
+    try:
+        socios = json.loads((AQUI / "socios.json").read_text()).get("instagram", [])
+    except (OSError, ValueError):
+        socios = []
+    lineas.append(f"\n🤝 Páginas socias: {len(socios)} de {objetivos.get('socios_activos', 3)}."
+                  + ("" if len(socios) >= objetivos.get("socios_activos", 3) else " Cada socia que acepta pone a Chetek frente a sus seguidores."))
+
+    semana = int(hoy.strftime("%W"))
+    lineas.append(f"\n✅ Tarea de esta semana (gratis): {TAREAS[semana % len(TAREAS)]}")
+    tg("sendMessage", {"chat_id": chat, "text": "\n".join(lineas), "disable_web_page_preview": "true"})
+    guardar_estado(base, estado)
+    print("Resumen semanal enviado.")
 
 
 def diagnostico(carpeta, error):
@@ -375,7 +559,7 @@ def diagnostico(carpeta, error):
 if __name__ == "__main__":
     accion, carpeta = sys.argv[1], Path(sys.argv[2]).resolve()
     try:
-        {"generar": generar, "aprobar": aprobar}[accion](carpeta)
+        {"generar": generar, "aprobar": aprobar, "resumen": resumen}[accion](carpeta)
     except BaseException as e:
         diagnostico(carpeta, e)
         raise
