@@ -400,7 +400,7 @@ def aprobar(base):
 
 # ---------- Resumen semanal con metas ----------
 TAREAS = [  # una tarea gratis por semana para Stefan, que es lo que más hace crecer sin publicidad
-    "Mandá el mensaje de socios a 20 páginas de Instagram de Paraguay que todavía no le escribiste (de otras ciudades "
+    "Mandá el mensaje de socios a 50 páginas de Instagram de Paraguay que todavía no le escribiste, unas 7 por día (de todas las ciudades "
     "y rubros: ofertas, compra y venta, hogar, humor, noticias). Las que acepten, pasámelas y las invito solo.",
     "Pegá el texto 📤 de las piezas en 5 grupos grandes de compra y venta de Facebook distintos a los de la semana pasada.",
     "Subí el video de la semana a TikTok y a tu estado de WhatsApp, y pedí a 10 contactos que lo compartan.",
