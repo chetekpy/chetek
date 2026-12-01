@@ -14,10 +14,10 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "generar o aprobar"
+        description: "generar, aprobar o resumen (el resumen sale solo los lunes)"
         default: generar
         type: choice
-        options: [generar, aprobar]
+        options: [generar, aprobar, resumen]
 
 permissions:
   contents: write
