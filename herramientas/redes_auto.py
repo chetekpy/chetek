@@ -274,15 +274,18 @@ def _esperar_ig(cid, tok, max_seg=300):
     raise RuntimeError("Instagram tardó demasiado en procesar el archivo")
 
 
-def socios_de_turno(pieza):
-    """Hasta 3 páginas socias (herramientas/socios.json) invitadas como colaboradoras; si hay más, se turnan."""
+def socios_de_turno(pieza, tanda=0):
+    """Páginas socias (herramientas/socios.json) invitadas como colaboradoras. Instagram admite 3 por publicación:
+    con una lista larga se van turnando (la publicación y el Reel del mismo día invitan a tandas distintas),
+    así todas las socias del país van recibiendo publicaciones."""
     try:
         todos = [u.strip().lstrip("@") for u in json.loads((AQUI / "socios.json").read_text()).get("instagram", []) if u.strip()]
     except (OSError, ValueError):
         return []
     if len(todos) <= 3:
         return todos
-    k = sum(map(ord, pieza["id"])) % len(todos)
+    dia = dt.date.fromisoformat(pieza["id"][:10]).toordinal()
+    k = ((dia * 2 + tanda) * 3) % len(todos)
     return (todos[k:] + todos[:k])[:3]
 
 
@@ -346,7 +349,7 @@ def publicar(pieza):
     if pieza.get("video"):
         try:
             cid, _ = _crear_ig(ig, {"media_type": "REELS", "video_url": pieza["video"], "caption": t["instagram"],
-                                    "share_to_feed": "true", "access_token": tok}, socios)
+                                    "share_to_feed": "true", "access_token": tok}, socios_de_turno(pieza, 1))
             _esperar_ig(cid, tok, 600)
             graph(f"{ig}/media_publish", {"creation_id": cid, "access_token": tok})
             hechos.append("Reel de Instagram")
@@ -395,8 +398,8 @@ def aprobar(base):
 
 # ---------- Resumen semanal con metas ----------
 TAREAS = [  # una tarea gratis por semana para Stefan, que es lo que más hace crecer sin publicidad
-    "Escribí a 5 páginas grandes de Instagram de Paraguay (ofertas, compra y venta, humor, noticias) con el mensaje "
-    "de socios y ofreceles publicar juntos (colaboración). Las que acepten, pasámelas y las invito solo.",
+    "Mandá el mensaje de socios a 20 páginas de Instagram de Paraguay que todavía no le escribiste (de otras ciudades "
+    "y rubros: ofertas, compra y venta, hogar, humor, noticias). Las que acepten, pasámelas y las invito solo.",
     "Pegá el texto 📤 de las piezas en 5 grupos grandes de compra y venta de Facebook distintos a los de la semana pasada.",
     "Subí el video de la semana a TikTok y a tu estado de WhatsApp, y pedí a 10 contactos que lo compartan.",
     "Respondé todos los comentarios y mensajes de la semana: el algoritmo muestra más lo que tiene conversación.",
