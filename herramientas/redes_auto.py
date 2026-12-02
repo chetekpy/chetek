@@ -283,7 +283,7 @@ def _esperar_publicada(urls, max_seg=600):
     for u in urls:
         while True:
             try:
-                with urllib.request.urlopen(urllib.request.Request(u, method="HEAD"), timeout=30) as r:
+                with urllib.request.urlopen(urllib.request.Request(u, method="HEAD", headers={"User-Agent": "Mozilla/5.0 (compatible; ChetekBot/1.0)"}), timeout=30) as r:
                     if r.headers.get("Content-Type", "").startswith(("image/", "video/")):
                         break
             except Exception:
