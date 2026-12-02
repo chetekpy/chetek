@@ -32,6 +32,10 @@ GRAPH = "https://graph.facebook.com/v21.0"
 PY = dt.timezone(dt.timedelta(hours=-3))
 ETIQUETAS = "#Paraguay #ofertas #ahorro #cuotas #electrodomesticos #celulares #Asuncion #Chetek"
 DIAS_GUARDADO = 10
+# Publicaciones por día (mínimo 3; se sube con la variable PUBLICACIONES_DIA del repo, sin tocar código).
+POR_DIA = max(3, int(os.environ.get("PUBLICACIONES_DIA") or 3))
+# Horas de Paraguay en que corre "aprobar" (tienen que coincidir con los cron de redes-agente.yml).
+HORARIOS = [9, 11, 13, 16, 19, 21]
 AQUI = Path(__file__).resolve().parent
 CLAVE_RESUMEN = "duWAKitRUKq8rdIQY50QgEt9"  # la misma que registro/apps-script.gs
 
@@ -62,7 +66,16 @@ def _pedir(url, datos=None, archivos=None, metodo=None, timeout=120):
 
 # ---------- Telegram ----------
 def tg(metodo, datos=None, archivos=None):
-    r = _pedir(f"https://api.telegram.org/bot{os.environ['TELEGRAM_TOKEN']}/{metodo}", datos, archivos)
+    url = f"https://api.telegram.org/bot{os.environ['TELEGRAM_TOKEN']}/"
+    try:
+        r = _pedir(url + metodo, datos, archivos)
+    except RuntimeError as e:
+        if metodo != "getUpdates" or "webhook is active" not in str(e):
+            raise
+        # Otro programa (el n8n viejo) le puso un webhook al bot y se queda con los botones: se quita.
+        print("El bot tenía un webhook de otro programa; se quita para poder leer las aprobaciones.")
+        _pedir(url + "deleteWebhook", {"drop_pending_updates": "false"})
+        r = _pedir(url + metodo, datos, archivos)
     if not r.get("ok"):
         raise RuntimeError(f"Telegram {metodo}: {r}")
     return r["result"]
@@ -110,7 +123,8 @@ def piezas_de_la_pagina(base):
     srv = _servidor(base)
     try:
         with sync_playwright() as p:
-            nav = p.chromium.launch(channel=os.environ.get("CHETEK_NAVEGADOR", "chrome"))
+            nav = p.chromium.launch(channel=os.environ.get("CHETEK_NAVEGADOR", "chrome"),
+                                   args=["--disable-web-security"])
             pag = nav.new_page()
             pag.goto(f"http://127.0.0.1:{srv.server_address[1]}/redes.html")
             pag.wait_for_function("window.__CHETEK_LISTO === true", timeout=60000)
@@ -178,17 +192,26 @@ def generar(base):
     if nueva_semana:
         estado.update(fecha_reporte=a["fecha"], siguiente=0)
     hoy = dt.datetime.now(PY).date().isoformat()
-    pid = hoy
-    while (base / "redes" / pid).exists():
-        pid = f"{hoy}-{uuid.uuid4().hex[:4]}"
+    # Las piezas del día: si hay precios nuevos, el carrusel + video cuenta como una; el resto, ofertas sueltas.
+    tipos = (["carrusel"] if nueva_semana else []) + ["una"] * (POR_DIA - nueva_semana)
+    for orden, tipo in enumerate(tipos, 1):
+        pid = hoy
+        while (base / "redes" / pid).exists():
+            pid = f"{hoy}-{uuid.uuid4().hex[:4]}"
+        armar_pieza(base, a, estado, pid, tipo, chat, orden, len(tipos))
+    limpiar_viejas(base)
+    guardar_estado(base, estado)
+
+
+def armar_pieza(base, a, estado, pid, tipo, chat, orden, total):
     carpeta = base / "redes" / pid
     carpeta.mkdir(parents=True)
     url = f"https://{a['sitio']}/redes/{pid}"
     tmp = Path(tempfile.mkdtemp())
 
-    if nueva_semana:
+    if tipo == "carrusel":
         # Carrusel (Instagram admite hasta 10: portada, 8 ofertas y cierre) + video vertical.
-        elegidas = [0, *range(1, 9), len(a["carrusel"]) - 1]
+        elegidas = [0, *range(1, min(9, len(a["carrusel"]) - 1)), len(a["carrusel"]) - 1]
         imagenes = []
         for n, i in enumerate(elegidas, 1):
             _png(a["carrusel"][i], tmp / f"{n}.png")
@@ -210,12 +233,10 @@ def generar(base):
         pieza = {"id": pid, "tipo": "una", "imagenes": [f"{url}/01.jpg"], "video": None,
                  "textos": (a["textosUna"][k] if a.get("textosUna") else
                             textos_una(a["ofertas"][k], a["sitio"], a["fechaLinda"], f"https://{a['sitio']}/?ref=facebook"))}
-        titulo = f"🔥 Oferta del día ({k + 1} de {len(a['ofertas'])}): {a['ofertas'][k]['nombre']}"
+        titulo = f"🔥 Oferta ({k + 1} de {len(a['ofertas'])}): {a['ofertas'][k]['nombre']}"
 
     pieza["estado"] = "pendiente"
     (carpeta / "pieza.json").write_text(json.dumps(pieza, ensure_ascii=False, indent=1))
-    limpiar_viejas(base)
-    guardar_estado(base, estado)
 
     # Vista previa en Telegram
     fotos = sorted(carpeta.glob("*.jpg"))
@@ -229,16 +250,16 @@ def generar(base):
         tg("sendVideo", {"chat_id": chat, "caption": "🎬 Para TikTok y YouTube Shorts (se suben a mano). Texto:\n\n"
                          + a["textos"]["tiktok"]},
            {"video": ("chetek.mp4", (carpeta / "video.mp4").read_bytes(), "video/mp4")})
-    if pieza["textos"].get("compartir"):
+    if orden == 1 and pieza["textos"].get("compartir"):
         tg("sendMessage", {"chat_id": chat, "text":
             "📤 Para compartir a mano (gratis y es lo que más registros trae): pegalo con la imagen en 3 a 5 "
             "grupos grandes de compra y venta de Paraguay y en tu estado de WhatsApp. Respetá las reglas de "
             "cada grupo y no repitas el mismo grupo más de una vez por semana.\n\n" + pieza["textos"]["compartir"]})
     tg("sendMessage", {
         "chat_id": chat,
-        "text": f"{titulo}\n\nTexto de Instagram:\n\n{pieza['textos']['instagram']}\n\n"
-                "¿La publico en Facebook e Instagram? Si la aprobás, sale en el próximo horario fuerte "
-                "(12:00 o 19:30, cuando más gente mira las redes en Paraguay).",
+        "text": f"[{orden}/{total}] {titulo}\n\nTexto de Instagram:\n\n{pieza['textos']['instagram']}\n\n"
+                "¿La publico en Facebook e Instagram? Las aprobadas salen repartidas en el día, "
+                "en los horarios en que más gente mira las redes en Paraguay.",
         "reply_markup": json.dumps({"inline_keyboard": [[
             {"text": "✅ Aprobar", "callback_data": f"ok:{pid}"},
             {"text": "❌ Rechazar", "callback_data": f"no:{pid}"}]]}),
@@ -247,8 +268,29 @@ def generar(base):
 
 
 # ---------- Publicar ----------
-def graph(ruta, datos=None, metodo=None):
-    return _pedir(f"{GRAPH}/{ruta}", datos, metodo=metodo)
+def graph(ruta, datos=None, metodo=None, archivos=None):
+    return _pedir(f"{GRAPH}/{ruta}", datos, archivos, metodo=metodo)
+
+
+def _foto_local(base, pieza, url):
+    return (base / "redes" / pieza["id"] / url.rsplit("/", 1)[1]).read_bytes()
+
+
+def _esperar_publicada(urls, max_seg=600):
+    """Instagram baja la imagen del link: hay que esperar a que Cloudflare Pages la publique (si no, recibe la página
+    de inicio y responde "Bad request")."""
+    fin = time.time() + max_seg
+    for u in urls:
+        while True:
+            try:
+                with urllib.request.urlopen(urllib.request.Request(u, method="HEAD"), timeout=30) as r:
+                    if r.headers.get("Content-Type", "").startswith(("image/", "video/")):
+                        break
+            except Exception:
+                pass
+            if time.time() > fin:
+                raise RuntimeError(f"la imagen todavía no está publicada en la web ({u})")
+            time.sleep(20)
 
 
 def cuentas_meta():
@@ -310,9 +352,11 @@ def publicar(pieza, base):
     # Facebook
     try:
         if len(pieza["imagenes"]) == 1:
-            graph(f"{pagina}/photos", {"url": pieza["imagenes"][0], "message": t["facebook"], "access_token": tok_pag})
+            graph(f"{pagina}/photos", {"message": t["facebook"], "access_token": tok_pag},
+                  archivos={"source": ("01.jpg", _foto_local(base, pieza, pieza["imagenes"][0]), "image/jpeg")})
         else:
-            ids = [graph(f"{pagina}/photos", {"url": u, "published": "false", "access_token": tok_pag})["id"]
+            ids = [graph(f"{pagina}/photos", {"published": "false", "access_token": tok_pag},
+                         archivos={"source": (u.rsplit("/", 1)[1], _foto_local(base, pieza, u), "image/jpeg")})["id"]
                    for u in pieza["imagenes"]]
             datos = {"message": t["facebook"], "access_token": tok_pag}
             for i, x in enumerate(ids):
@@ -332,6 +376,7 @@ def publicar(pieza, base):
         errores.append("Instagram: la página no tiene cuenta de Instagram conectada")
         return hechos, errores
     try:
+        _esperar_publicada(pieza["imagenes"])
         if len(pieza["imagenes"]) == 1:
             cid, aviso = _crear_ig(ig, {"image_url": pieza["imagenes"][0], "caption": t["instagram"], "access_token": tok}, socios)
         else:
@@ -387,16 +432,36 @@ def aprobar(base):
             pieza["estado"] = "rechazada"
             tg("sendMessage", {"chat_id": chat, "text": f"❌ Pieza {pid} descartada."})
         elif accion == "ok":
-            hechos, errores = publicar(pieza, base)
-            pieza.update(estado="publicada" if hechos else "error", publicado=hechos, errores=errores,
-                         cuando=dt.datetime.now(PY).isoformat(timespec="minutes"))
-            msg = f"✅ Publicado en: {', '.join(hechos)}." if hechos else "⚠️ No se pudo publicar."
-            if errores:
-                msg += "\n\nProblemas:\n" + "\n".join(errores)
-            tg("sendMessage", {"chat_id": chat, "text": msg})
+            pieza["estado"] = "aprobada"  # queda en cola; sale repartida en los horarios del día
         f.write_text(json.dumps(pieza, ensure_ascii=False, indent=1))
     if updates:
         tg("getUpdates", {"offset": updates[-1]["update_id"] + 1, "timeout": 0})
+    if chat:
+        publicar_cola(base, chat)
+
+
+def publicar_cola(base, chat):
+    """Publica las aprobadas repartiéndolas entre los horarios que quedan hoy (como mínimo POR_DIA por día)."""
+    cola = []
+    for f in sorted((base / "redes").glob("20*/pieza.json")):
+        pieza = json.loads(f.read_text())
+        if pieza.get("estado") == "aprobada":
+            cola.append((f, pieza))
+    if not cola:
+        return
+    hora = dt.datetime.now(PY).hour
+    quedan = max(1, sum(1 for h in HORARIOS if h >= hora))
+    cuantas = -(-len(cola) // quedan)  # redondeo para arriba
+    for f, pieza in cola[:cuantas]:
+        hechos, errores = publicar(pieza, base)
+        pieza.update(estado="publicada" if hechos else "error", publicado=hechos, errores=errores,
+                     cuando=dt.datetime.now(PY).isoformat(timespec="minutes"))
+        f.write_text(json.dumps(pieza, ensure_ascii=False, indent=1))
+        nombre = pieza["textos"]["instagram"].split("\n", 1)[0][:80]
+        msg = (f"✅ {nombre}\nPublicado en: {', '.join(hechos)}." if hechos else f"⚠️ {nombre}\nNo se pudo publicar.")
+        if errores:
+            msg += "\n\nProblemas:\n" + "\n".join(errores)
+        tg("sendMessage", {"chat_id": chat, "text": msg})
 
 # ---------- Resumen semanal con metas ----------
 TAREAS = [  # una tarea gratis por semana para Stefan, que es lo que más hace crecer sin publicidad

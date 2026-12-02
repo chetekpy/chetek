@@ -47,7 +47,7 @@
         contado: num(r.contado), lista: num(r.precio_lista), cuota: r.plan_cuota_mas_baja,
         total: num(r.total_financiado), recargo: num(r.recargo_pct), url: r.url,
         tieneCuotas: num(r.total_financiado) != null,
-        conTarjeta: r.tipo_cuotas === "tarjeta", bancos: r.bancos_cuotas || "",
+        conTarjeta: r.tipo_cuotas === "tarjeta", bancos: r.bancos_cuotas || "", imagen: r.imagen || "",
       });
     }
     const prods = [];
@@ -59,6 +59,7 @@
       g.mejorCuotas = conCuotas[0] || null;
       const empatadas = g.ofertas.filter((o) => o.contado === g.mejorContado.contado).map((o) => o.tiendaNombre);
       g.dondeContado = empatadas.length > 1 ? empatadas.slice(0, -1).join(", ") + " y " + empatadas[empatadas.length - 1] : empatadas[0];
+      g.imagen = (g.ofertas.find((o) => o.imagen) || {}).imagen || "";
       g.ahorro = g.peorContado.contado - g.mejorContado.contado;
       g.ahorroPct = g.peorContado.contado ? g.ahorro / g.peorContado.contado : 0;
       g.texto = sinAcentos([g.nombre, CATEGORIAS[g.categoria] || g.categoria, ...g.ofertas.map((o) => o.titulo + " " + o.tiendaNombre)].join(" "));

@@ -1,16 +1,21 @@
 # Agente de redes de Chetek (herramientas/redes_auto.py).
-# - Cada mañana (08:30 de Paraguay) arma la pieza del día y la manda a Telegram con Aprobar / Rechazar:
-#   el día que hay precios nuevos (lunes y jueves) un carrusel + video; los otros días, una oferta.
-# - En los horarios fuertes de Paraguay (mediodía y noche) lee los botones y publica en Facebook e Instagram lo aprobado.
-#   Se programa un rato antes (11:30 y 19:00) porque GitHub suele arrancar con 10-30 minutos de demora.
+# - Cada mañana (07:30 de Paraguay) arma las piezas del día (mínimo 3; variable PUBLICACIONES_DIA para más) y las manda
+#   a Telegram con Aprobar / Rechazar. El día que hay precios nuevos (lunes y jueves) una de ellas es carrusel + video.
+# - Seis veces por día (09, 11, 13, 16, 19 y 21 de Paraguay) lee los botones y publica en Facebook e Instagram las
+#   aprobadas, repartidas entre los horarios que quedan. Se programa ~30 min antes porque GitHub suele arrancar tarde.
+#   Si cambiás estos horarios, actualizá HORARIOS en herramientas/redes_auto.py.
 # Secretos: TELEGRAM_TOKEN, META_TOKEN y, opcional, TELEGRAM_CHAT_ID.
 name: Agente de redes
 
 on:
   schedule:
-    - cron: "30 11 * * *"        # generar
-    - cron: "30 14 * * *"         # aprobar y publicar (mediodía)
-    - cron: "0 22 * * *"          # aprobar y publicar (noche)
+    - cron: "30 10 * * *"   # generar (07:30 PY)
+    - cron: "30 11 * * *"   # aprobar y publicar (09 PY)
+    - cron: "30 13 * * *"   # 11 PY
+    - cron: "30 15 * * *"   # 13 PY
+    - cron: "30 18 * * *"   # 16 PY
+    - cron: "30 21 * * *"   # 19 PY
+    - cron: "30 23 * * *"   # 21 PY
   workflow_dispatch:
     inputs:
       accion:
@@ -34,7 +39,8 @@ jobs:
       TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       META_TOKEN: ${{ secrets.META_TOKEN }}
-      ACCION: ${{ github.event_name == 'workflow_dispatch' && inputs.accion || (github.event.schedule == '30 11 * * *' && 'generar' || 'aprobar') }}
+      PUBLICACIONES_DIA: ${{ vars.PUBLICACIONES_DIA }}
+      ACCION: ${{ github.event_name == 'workflow_dispatch' && inputs.accion || (github.event.schedule == '30 10 * * *' && 'generar' || 'aprobar') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
