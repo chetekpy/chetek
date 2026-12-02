@@ -63,14 +63,14 @@ def escribir_csv(grupos: list[Grupo], ruta: str) -> None:
         w = csv.writer(f)
         w.writerow(["grupo", "categoria", "producto", "tienda", "titulo_tienda", "contado", "precio_lista",
                     "plan_cuota_mas_baja", "total_financiado", "recargo_pct", "planes", "url",
-                    "tipo_cuotas", "bancos_cuotas"])
+                    "tipo_cuotas", "bancos_cuotas", "imagen"])
         for g in grupos:
             for o in sorted(g.mejor_por_tienda().values(), key=lambda o: o.precio_contado):
                 txt, total, rec = _resumen_cuotas(o)
                 w.writerow([g.clave, g.categoria, g.nombre, o.tienda, o.titulo, o.precio_contado, o.precio_lista or "",
                             txt, total or "", f"{rec * 100:.1f}" if rec is not None else "",
                             " | ".join(f"{p.n_cuotas}x{p.monto_cuota}" for p in o.planes), o.url,
-                            o.cuota_minima.tipo if o.cuota_minima else "", bancos_cuota_minima(o)])
+                            o.cuota_minima.tipo if o.cuota_minima else "", bancos_cuota_minima(o), o.imagen or ""])
 
 
 def escribir_html(grupos: list[Grupo], ruta: str, resumen: dict) -> None:

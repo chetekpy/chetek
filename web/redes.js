@@ -5,6 +5,18 @@
   const FUENTE = 'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
   const sitio = (CFG.SITIO_URL || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
   let SLIDES = [], FECHA = "", TOP = "";
+  const FOTOS = new Map(); // url → imagen ya cargada (si la tienda no la deja usar, la pieza sale sin foto)
+  function cargarFotos(urls) {
+    return Promise.all([...new Set(urls.filter(Boolean))].map((u) => new Promise((listo) => {
+      const im = new Image(); im.crossOrigin = "anonymous";
+      const fin = () => listo(); setTimeout(fin, 15000);
+      im.onload = () => {
+        try { const c = document.createElement("canvas"); c.width = c.height = 1; const x = c.getContext("2d"); x.drawImage(im, 0, 0); c.toDataURL(); FOTOS.set(u, im); } catch (e) { /* bloqueada */ }
+        fin();
+      };
+      im.onerror = fin; im.src = u;
+    })));
+  }
 
   function lineas(ctx, txt, ancho) {
     const pal = String(txt).split(/\s+/), out = [];
@@ -73,7 +85,14 @@
       caja(ctx, cx, cy, cw, ch, 36, "#fff");
       let y = texto(ctx, (D.CATEGORIAS[p.categoria] || p.categoria).toUpperCase() + ` · EN ${p.ofertas.length} TIENDAS`, cx + 50, cy + 50,
         { size: 28, peso: 700, color: VERDE });
-      y = texto(ctx, p.nombre, cx + 50, y + 14, { size: 62, peso: 800, ancho: cw - 100, max: 3 });
+      // Foto real del producto (de la web de la tienda) arriba a la derecha de la tarjeta.
+      const foto = FOTOS.get(p.imagen), lado = 300, fx = cx + cw - 50 - lado, fy = cy + 40;
+      if (foto) {
+        const k = Math.min(lado / foto.width, lado / foto.height), fw = foto.width * k, fh = foto.height * k;
+        ctx.drawImage(foto, fx + (lado - fw) / 2, fy + (lado - fh) / 2, fw, fh);
+      }
+      y = texto(ctx, p.nombre, cx + 50, y + 14, { size: foto ? 54 : 62, peso: 800, ancho: foto ? cw - 100 - lado - 30 : cw - 100, max: foto ? 4 : 3 });
+      if (foto) y = Math.max(y, fy + lado);
       // Nunca se muestra la tienda más barata ni su precio: eso se ve en Chetek dejando nombre y celular.
       y += 40;
       texto(ctx, "Eligiendo bien la tienda, ahorrás hasta", cx + 50, y, { size: 36, color: GRIS });
@@ -218,12 +237,13 @@
     btn.disabled = false;
   }
 
-  D.cargar().then(({ prods, fecha }) => {
+  D.cargar().then(async ({ prods, fecha }) => {
     FECHA_ISO = (fecha || new Date().toISOString()).slice(0, 10);
     FECHA = D.fechaLinda(FECHA_ISO);
     const ofertas = D.mejoresOfertas(prods);
     TOP = ofertas.length ? D.gs(ofertas[0].ahorro) : "";
     N_TIENDAS = new Set(prods.flatMap((p) => p.ofertas.map((o) => o.tienda))).size || N_TIENDAS;
+    await cargarFotos(ofertas.map((p) => p.imagen));
     SLIDES = [{ tipo: "portada" }, ...ofertas.map((p, i) => ({ tipo: "oferta", p, n: i + 1 })), { tipo: "cierre" }];
     const imgs = SLIDES.map((s) => png(1080, 1350, s));
     $("grilla").innerHTML = imgs.map((u, i) => `<figure><img src="${u}" alt="Imagen ${i + 1}"><a href="${u}" download="${nombreArchivo(i)}">Descargar ${i + 1}</a></figure>`).join("");
