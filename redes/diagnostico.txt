@@ -1,10 +1,10 @@
-2026-12-01T20:35-03:00
+2026-12-02T10:29-03:00
 Traceback (most recent call last):
   File "/home/runner/work/chetek/chetek/herramientas/redes_auto.py", line 562, in <module>
     {"generar": generar, "aprobar": aprobar, "resumen": resumen}[accion](carpeta)
-  File "/home/runner/work/chetek/chetek/herramientas/redes_auto.py", line 364, in aprobar
-    updates = tg("getUpdates", {"timeout": 0, "allowed_updates": json.dumps(["message", "callback_query"])})
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/chetek/chetek/herramientas/redes_auto.py", line 163, in generar
+    updates = tg("getUpdates", {"timeout": 0})
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/chetek/chetek/herramientas/redes_auto.py", line 65, in tg
     r = _pedir(f"https://api.telegram.org/bot{os.environ['TELEGRAM_TOKEN']}/{metodo}", datos, archivos)
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
