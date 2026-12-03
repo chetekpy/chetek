@@ -9,7 +9,7 @@
   };
   const CATEGORIAS = {
     celulares: "Celulares", televisores: "Televisores", heladeras: "Heladeras",
-    lavarropas: "Lavarropas", motos: "Motos", sommiers: "Sommiers", muebles: "Muebles",
+    lavarropas: "Lavarropas", aires: "Aires", motos: "Motos", sommiers: "Sommiers", muebles: "Muebles",
   };
 
   function parseCSV(txt) {
