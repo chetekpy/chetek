@@ -22,7 +22,7 @@ MARCAS = [
     "voge", "morbidelli", "smartfy", "biemme", "motostar",
     # sommiers
     "koala", "suenolar", "parana", "inducol", "simmons", "king koil", "piero", "gani", "nogal", "probel",
-    "ortobom", "castor", "cannon", "dormilona", "dreams",
+    "ortobom", "castor", "cannon", "dormilona", "dreams", "superspuma",
     # muebles
     "guararapes", "henn", "politorno", "bechara", "kappesberg", "madesa", "artely", "movelmax", "nobile", "colibri",
     "tecnomobili", "poliman", "notavel", "lukaliam", "mobilarte", "deymar",
@@ -77,6 +77,7 @@ def limpiar(t: str) -> str:
     t = re.sub(r"\b(pro|max|ultra|note)\+", r"\1 plus", t)  # "Pro+" es otra versión
     t = re.sub(r"(?<=\d),(?=\d)", ".", t)  # 1,40 -> 1.40
     t = re.sub(r"[()\[\],;:+|]", " ", t)
+    t = re.sub(r"\bsuper\s*spuma\b", "superspuma", t)  # "Super Spuma" y "SUPERSPUMA" son la misma marca
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -221,7 +222,7 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
     med = _medida(t) if cat == "sommiers" else None
     if med and re.search(r"\bcolch", t) and not re.search(r"\b(sommier|somier|juego|base)\b", t):
         med += "-solo-colchon"  # un colchón solo no es lo mismo que el juego base + colchón
-    elif med and re.match(r"base\b", t):
+    elif med and re.match(r"base\b", t) and not re.search(r"\bcolch", t):  # "base más colchón" es el juego
         med += "-solo-base"  # la base sola tampoco
 
     m = limpiar(marca) if marca else None
@@ -240,7 +241,8 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
     if cat == "sommiers":
         # "B+C+C" (base + colchón + cabecera), abreviaturas de color y "completo" no cambian el modelo
         quitar |= {"floreado", "bordo", "cm", "completo", "b", "c", "cab", "cabecera", "bei", "cel", "rs", "ng", "az",
-                   "brd", "gr", "mr"}
+                   "brd", "gr", "mr", "beige", "cama", "mas", "resortes", "bonell", "alm", "2alm", "almohadas"}
+        t = re.sub(r"(?<=[a-z])\.", " ", t)  # "BEI." -> "bei"
         t = re.sub(r"\bpillow ?top\b", "pt", t)
         t = re.sub(r"\bpremiun\b", "premium", t)
         t = re.sub(r"\bs\s*/\s*pt\b|\bsin pt\b", " ", t)  # "S/PT" = sin pillow top (el modelo común)

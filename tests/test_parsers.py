@@ -584,3 +584,20 @@ def test_universo():
     assert o.en_stock is True
     assert universo._slug("https://universo.com.py/tecnologia/celulares") == ""
     assert universo._slug("https://universo.com.py/tecnologia/celulares/celular-samsung-a07-300277") == "celular-samsung-a07-300277"
+
+
+def test_matching_superspuma_entre_tiendas():
+    # Títulos reales del 03/12/2026: "Super Spuma" o "SUPERSPUMA", medidas con coma y colores abreviados
+    gs = agrupar([
+        _o("alex", "SOMIER SUPERSPUMA HARMONY 140X190 B+C+C BEI. + 2ALM.", 2_150_000),
+        _o("bigcenter", "SOMIER HARMONY 1,40 x 1,90 SUPERSPUMA BASE + COLCHON + CABECERA", 2_100_000),
+        _o("electrojet", "Sommier Super Spuma  Harmony 1,40 x 1,90 Completo Beige", 2_200_000),
+        _o("tupi", "CAMA SOMMIER SUPERSPUMA 140X190 HARMONY BEIGE RESORTES BONELL + CABECERA", 2_250_000),
+        _o("alex", "SOMIER SUPERSPUMA HARMONY 160X200 B+C+C GR + 2ALM.", 2_301_000),
+    ])
+    assert sorted(len(g.ofertas) for g in gs) == [1, 4]
+
+
+def test_base_mas_colchon_es_el_juego_no_la_base_sola():
+    a = atributos("BASE MAS COLCHON HARMONY 1,40 x 1.90 100KG SUPERSPUMA")
+    assert (a.marca, a.medida) == ("superspuma", "140x190")
