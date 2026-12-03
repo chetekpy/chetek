@@ -83,7 +83,7 @@ def item_a_oferta(it: dict, tienda: str, base: str, cat: str,
     return Oferta(
         tienda=tienda,
         sku_tienda=str(it["sku"]),
-        titulo=it["name"].strip(),
+        titulo=html.unescape(it["name"]).strip(),  # Nissei manda "32&quot;" en vez de 32"
         url=f"{base}/{it['url_key']}",
         precio_contado=final,
         precio_lista=regular if regular and regular > final else None,
