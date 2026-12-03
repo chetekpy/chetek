@@ -6,6 +6,7 @@ import html
 import re
 from datetime import datetime
 
+from .juegos import PREFIJO as PREFIJO_JUEGO
 from .match import Grupo
 from .models import Oferta
 from .tiendas import TIENDAS
@@ -51,6 +52,8 @@ def exclusivas(grupos: list[Grupo]) -> list[Grupo]:
     for g in grupos:
         if len(g.tiendas) != 1 or g.categoria not in CATEGORIAS:
             continue
+        if all(o.sku_tienda.startswith(PREFIJO_JUEGO) for o in g.ofertas):
+            continue  # un juego armado de piezas solo sirve para comparar con otra tienda
         o = min(g.ofertas, key=lambda o: o.precio_contado)
         if o.en_stock is False or o.precio_contado < PRECIO_MINIMO_UNICA[g.categoria] or len(o.titulo) > 80:
             continue

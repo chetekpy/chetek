@@ -12,6 +12,7 @@ import time
 
 from . import db
 from .http import BloqueadoError, Cliente, TopePedidosError
+from .juegos import armar_juegos
 from .match import agrupar
 from .report import comparables, escribir_csv, escribir_html, exclusivas
 from .tiendas import EXTRA, PROTOTIPO, TIENDAS
@@ -46,7 +47,7 @@ def recolectar(args) -> None:
 
 def comparar(args) -> None:
     ofertas = _cargar_todas(args.db)
-    grupos = agrupar(ofertas)
+    grupos = agrupar(ofertas + armar_juegos(ofertas))  # Koala: base + colchón (+ cabecera) contra el juego completo
     comp = comparables(grupos)
     resumen = {}
     for o in ofertas:
