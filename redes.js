@@ -30,6 +30,13 @@
   }
   function texto(ctx, txt, x, y, { size = 40, peso = 400, color = TINTA, ancho = 900, alto = 1.18, centro = false, max = 9 } = {}) {
     ctx.font = `${peso} ${size}px ${FUENTE}`;
+    // Una sola línea (precios, botones): se achica la letra hasta que entre entera, nunca se corta con "…".
+    if (max === 1) {
+      const w = ctx.measureText(String(txt)).width;
+      if (w > ancho) { size = Math.floor(size * ancho / w); ctx.font = `${peso} ${size}px ${FUENTE}`; }
+      max = 99;
+      ancho = Infinity;
+    }
     ctx.fillStyle = color;
     ctx.textAlign = centro ? "center" : "left";
     ctx.textBaseline = "top";
