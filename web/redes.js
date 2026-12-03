@@ -384,6 +384,9 @@
       return reelLienzo.toDataURL("image/jpeg", 0.85);
     };
     window.__CHETEK_REEL_SEG = REEL_SEG;
+    window.__CHETEK_INFO = { fecha: FECHA_ISO, fechaLinda: FECHA, sitio, tiendas: N_TIENDAS };
+    // La primera foto que se puede dibujar (si una tienda la bloquea o no existe, prueba la siguiente; si ninguna, null).
+    window.__CHETEK_PRIMERA_FOTO = async (urls) => { for (const u of urls || []) if (await fotoDe(u)) return u; return null; };
     window.__CHETEK_LISTO = true;
   }).catch(() => { $("grilla").textContent = "No pudimos cargar los precios."; });
 })();

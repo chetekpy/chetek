@@ -26,7 +26,9 @@ def _sin_seguidas(lista: list[dict]) -> bool:
 def _candidatos(productos: list[dict], usados: dict[str, str], hoy: dt.date) -> list[dict]:
     def libre(p):
         f = usados.get(p["nombre"])
-        return not f or (hoy - dt.date.fromisoformat(f[:10])).days >= DIAS_SIN_REPETIR
+        dias = (hoy - dt.date.fromisoformat(f[:10])).days if f else None
+        # Los anotados hoy mismo siguen libres: repetir la corrida del día da los mismos productos.
+        return dias is None or dias == 0 or dias >= DIAS_SIN_REPETIR
     return sorted((p for p in productos if p["tiendas"] >= 2 and p["conStock"] and libre(p)), key=_rango)
 
 

@@ -69,3 +69,57 @@ def test_franjas_un_lunes_suma_carrusel_de_8():
     assert len(car) == 1 and car[0]["franja"] == "12" and len(car[0]["productos"]) == 8
     cats = [p["categoria"] for p in car[0]["productos"]]
     assert all(a != b for a, b in zip(cats, cats[1:]))
+
+
+# ---------- Task 5: textos y plan del día ----------
+import redes_auto  # noqa: E402
+
+A17 = {**prod("Samsung A17 128GB", "celulares", tiendas=6, precios=(1394000, 1099000)), "slug": "samsung-a17-128gb",
+       "desdeTxt": "Gs. 1.099.000", "categoriaNombre": "Celulares"}
+ENLACE = "https://chetek.pages.dev/p/samsung-a17-128gb/?ref=facebook&v=x"
+
+
+def test_textos_instagram_empiezan_y_terminan_con_link_en_la_bio():
+    ig = redes_auto.textos_pieza(A17, "reel", ENLACE, "30/11/2026", 0)["instagram"]
+    assert ig.startswith("👆 Link en la bio") and ig.rstrip().endswith("👆 Link en la bio")
+    assert "Gs. 1.099.000" in ig
+
+
+def test_textos_facebook_llevan_el_enlace_al_principio_y_al_final():
+    fb = redes_auto.textos_pieza(A17, "enlace", ENLACE, "30/11/2026", 0)["facebook"].strip().splitlines()
+    assert ENLACE in fb[0] and ENLACE in fb[-1]
+
+
+def test_textos_sin_ahorras_hasta_y_con_aviso():
+    for k in range(4):
+        t = redes_auto.textos_pieza(A17, "enlace", ENLACE, "30/11/2026", k)
+        for red in ("facebook", "instagram", "tiktok"):
+            assert "ahorr" not in t[red].lower()
+            assert "Precios de las webs de cada tienda al 30/11/2026" in t[red]
+    assert "#" not in redes_auto.textos_pieza(A17, "enlace", ENLACE, "30/11/2026", 0)["facebook"]
+
+
+def test_plan_del_dia_con_enlaces_a_la_pagina_del_producto():
+    piezas, estado = redes_auto.planificar(catalogo(), {}, MIER, "chetek.pages.dev", "30/11/2026")
+    assert [p["franja"] for p in piezas] == ["12", "15", "19", "21"]
+    assert len({p["id"] for p in piezas}) == 4
+    p = piezas[0]
+    assert p["enlace"] == f"https://chetek.pages.dev/p/{p['producto']['slug']}/?ref=facebook&v={p['id']}"
+    assert all(p["estado"] == "pendiente" for p in piezas)
+    assert set(estado["usados"]) == {p["producto"]["nombre"] for p in piezas}
+    assert all(f == "2026-12-02" for f in estado["usados"].values())
+
+
+def test_plan_del_lunes_suma_carrusel_con_link_en_la_bio():
+    piezas, _ = redes_auto.planificar(catalogo(), {}, LUNES, "chetek.pages.dev", "30/11/2026")
+    car = [p for p in piezas if p["formato"] == "carrusel"][0]
+    assert car["textos"]["instagram"].startswith("👆 Link en la bio")
+    assert len(car["productos"]) == 8
+
+
+def test_repetir_el_mismo_dia_no_cambia_los_productos():
+    _, estado = redes_auto.planificar(catalogo(), {}, MIER, "chetek.pages.dev", "30/11/2026")
+    a, _ = redes_auto.planificar(catalogo(), {}, MIER, "chetek.pages.dev", "30/11/2026")
+    b, _ = redes_auto.planificar(catalogo(), estado, MIER, "chetek.pages.dev", "30/11/2026")
+    assert [p["id"] for p in a] == [p["id"] for p in b]
+    assert [p.get("producto", {}).get("nombre") for p in a] == [p.get("producto", {}).get("nombre") for p in b]

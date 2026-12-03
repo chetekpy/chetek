@@ -16,6 +16,8 @@ import functools
 import http.server
 import json
 import os
+import random
+import re
 import shutil
 import subprocess
 import sys
@@ -30,13 +32,17 @@ from pathlib import Path
 
 GRAPH = "https://graph.facebook.com/v21.0"
 PY = dt.timezone(dt.timedelta(hours=-3))
-ETIQUETAS = "#Paraguay #ofertas #ahorro #cuotas #electrodomesticos #celulares #Asuncion #Chetek"
 DIAS_GUARDADO = 10
+SEG_REEL, FPS_REEL = 15, 30
 # Publicaciones por día (mínimo 3; se sube con la variable PUBLICACIONES_DIA del repo, sin tocar código).
 POR_DIA = max(3, int(os.environ.get("PUBLICACIONES_DIA") or 3))
 # Horas de Paraguay en que corre "aprobar" (tienen que coincidir con los cron de redes-agente.yml).
 HORARIOS = [9, 11, 13, 16, 19, 21]
 AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI))
+from paginas_producto import generar_paginas, gs  # noqa: E402
+from redes_eleccion import elegir_carrusel, elegir_del_dia, franjas_del_dia  # noqa: E402
+
 CLAVE_RESUMEN = "duWAKitRUKq8rdIQY50QgEt9"  # la misma que registro/apps-script.gs
 
 
@@ -83,12 +89,12 @@ def tg(metodo, datos=None, archivos=None):
 
 def leer_estado(base):
     f = base / "redes" / "estado.json"
-    return json.loads(f.read_text()) if f.exists() else {}
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
 
 
 def guardar_estado(base, estado):
     (base / "redes").mkdir(exist_ok=True)
-    (base / "redes" / "estado.json").write_text(json.dumps(estado, ensure_ascii=False, indent=1))
+    (base / "redes" / "estado.json").write_text(json.dumps(estado, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def chat_aprobaciones(base, updates):
@@ -118,49 +124,85 @@ def _servidor(carpeta):
     return s
 
 
-def piezas_de_la_pagina(base):
-    from playwright.sync_api import sync_playwright
-    srv = _servidor(base)
-    try:
-        with sync_playwright() as p:
-            nav = p.chromium.launch(channel=os.environ.get("CHETEK_NAVEGADOR", "chrome"),
-                                   args=["--disable-web-security"])
-            pag = nav.new_page()
-            pag.goto(f"http://127.0.0.1:{srv.server_address[1]}/redes.html")
-            pag.wait_for_function("window.__CHETEK_LISTO === true", timeout=60000)
-            datos = pag.evaluate("window.__CHETEK_AUTO()")
-            nav.close()
-        return datos
-    finally:
-        srv.shutdown()
+# ---------- Textos (diseño del 03/12/2026): "Comprá inteligente", "Encontralo más barato", nunca "ahorrás hasta" ----------
+EMOJI = {"heladeras": "🧊", "lavarropas": "🫧", "televisores": "📺", "celulares": "📱", "motos": "🏍️",
+         "sommiers": "🛏️", "muebles": "🛋️"}
+HASHTAG = {"heladeras": "#heladeras", "lavarropas": "#lavarropas", "televisores": "#smarttv", "celulares": "#celulares",
+           "motos": "#motos", "sommiers": "#sommier", "muebles": "#muebles"}
+BIO = "👆 Link en la bio"
+GANCHOS_TXT = [
+    "Comprá inteligente",
+    "Encontralo más barato",
+    "Tu próxima compra, al mejor precio",
+    "Antes de comprar, compará",
+]
+CIERRES_TXT = [
+    "📌 Guardalo para cuando vayas a comprar.",
+    "🔁 Compartilo con quien lo esté buscando.",
+    "💬 ¿Qué estás por comprar? Contanos en los comentarios.",
+    "💬 Etiquetá a alguien que lo esté buscando.",
+]
 
 
-def _png(data_url, destino):
-    destino.write_bytes(base64.b64decode(data_url.split(",", 1)[1]))
+def _desde(p):
+    return p.get("desdeTxt") or gs(p["desde"])
 
 
-def _jpg(png, jpg):
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(png), "-q:v", "2", str(jpg)], check=True)
+def _aviso(fecha_linda):
+    return f"Precios de las webs de cada tienda al {fecha_linda}; pueden cambiar, confirmá antes de comprar."
 
 
-def _video(pngs, destino, por=3.2):
-    lista = destino.parent / "lista.txt"
-    lista.write_text("".join(f"file '{p}'\nduration {por}\n" for p in pngs) + f"file '{pngs[-1]}'\n")
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lista),
-                    "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-shortest",
-                    "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-                    "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(destino)], check=True)
-    lista.unlink()
-
-
-def textos_una(o, sitio, fecha_linda, link_fb):
-    cab = (f"🔥 {o['nombre']}: mismo producto, hasta {o['ahorro']} de diferencia entre "
-           f"{o['tiendas']} tiendas de Paraguay.\n\n")
-    pie = f"\n\nPrecios de las webs de cada tienda al {fecha_linda}; pueden cambiar, confirmá antes de comprar.\n\n{ETIQUETAS}"
+def textos_pieza(p: dict, formato: str, enlace: str, fecha_linda: str, k: int = 0) -> dict:
+    e = EMOJI.get(p["categoria"], "🛒")
+    gancho = GANCHOS_TXT[k % len(GANCHOS_TXT)]
+    cuerpo = (f"{e} {p['nombre']} desde {_desde(p)}. ¿En qué tienda?\n\n"
+              f"{gancho}: Chetek compara {p['tiendas']} tiendas de Paraguay por vos y te muestra dónde te conviene, "
+              f"al contado y en cuotas.")
+    cierre = CIERRES_TXT[k % len(CIERRES_TXT)]
+    tags = f"#Paraguay {HASHTAG.get(p['categoria'], '')} #Chetek".replace("  ", " ")
     return {
-        "instagram": cab + f"¿En cuál está más barato, al contado y en cuotas? 👉 Descubrilo gratis en {sitio} (link en la bio)" + pie,
-        "facebook": cab + f"¿En cuál está más barato, al contado y en cuotas? 👉 Descubrilo gratis: {link_fb}" + pie,
+        "facebook": f"{e} {p['nombre']} desde {_desde(p)} 👉 {enlace}\n\n{cuerpo.split(chr(10), 2)[2]}\n\n{cierre}\n\n"
+                    f"{_aviso(fecha_linda)}\n\nMiralo gratis 👇\n{enlace}",
+        "instagram": f"{BIO}: miralo gratis en chetek.pages.dev\n\n{cuerpo}\n\n{cierre}\n\n{_aviso(fecha_linda)}\n\n{tags}\n\n{BIO}",
+        "tiktok": f"{cuerpo}\n\n👆 Link en el perfil: miralo gratis en chetek.pages.dev\n\n{_aviso(fecha_linda)}\n\n"
+                  f"{tags} #fyp",
     }
+
+
+def textos_carrusel(productos: list[dict], fecha_linda: str) -> dict:
+    lista = "\n".join(f"{EMOJI.get(p['categoria'], '🛒')} {p['nombre']}: desde {_desde(p)}" for p in productos)
+    cuerpo = (f"Los precios de esta semana ✅ Comprá inteligente: Chetek compara las principales tiendas de Paraguay "
+              f"por vos.\n\n{lista}\n\n¿En qué tienda está cada uno, al contado y en cuotas? Miralo gratis.")
+    return {
+        "instagram": f"{BIO}: miralo gratis en chetek.pages.dev\n\n{cuerpo}\n\n📌 Guardalo para cuando vayas a comprar."
+                     f"\n\n{_aviso(fecha_linda)}\n\n#Paraguay #ofertas #Chetek\n\n{BIO}",
+        "facebook": f"Los precios de esta semana 👉 https://chetek.pages.dev/?ref=facebook\n\n{cuerpo}\n\n"
+                    f"{_aviso(fecha_linda)}\n\nhttps://chetek.pages.dev/?ref=facebook",
+    }
+
+
+def planificar(productos: list[dict], estado: dict, hoy: dt.date, sitio: str, fecha_linda: str):
+    """Las piezas del día (sin dibujar) y el estado con los productos usados anotados."""
+    estado = {**estado, "usados": dict(estado.get("usados", {}))}
+    elegidos = elegir_del_dia(productos, estado["usados"], hoy)
+    piezas = []
+    for k, x in enumerate(franjas_del_dia(elegidos, hoy, elegir_carrusel(productos))):
+        pid = f"{hoy.isoformat()}-{x['franja']}-{x['formato']}"
+        pieza = {**x, "id": pid, "estado": "pendiente"}
+        if x["formato"] == "carrusel":
+            pieza["enlace"] = f"https://{sitio}/?ref=instagram"
+            pieza["textos"] = textos_carrusel(x["productos"], fecha_linda)
+        else:
+            p = x["producto"]
+            pieza["enlace"] = f"https://{sitio}/p/{p['slug']}/?ref=facebook&v={pid}"
+            pieza["textos"] = textos_pieza(p, x["formato"], pieza["enlace"], fecha_linda,
+                                           hoy.toordinal() + k)
+            estado["usados"][p["nombre"]] = hoy.isoformat()
+        piezas.append(pieza)
+    # Se olvidan los usados de hace más de un mes (el archivo no crece para siempre).
+    estado["usados"] = {n: f for n, f in estado["usados"].items()
+                        if (hoy - dt.date.fromisoformat(f[:10])).days <= 31}
+    return piezas, estado
 
 
 def limpiar_viejas(base):
@@ -174,6 +216,8 @@ def limpiar_viejas(base):
 
 
 def generar(base):
+    if os.environ.get("CHETEK_SIN_TELEGRAM"):  # prueba local: arma todo sin mandar nada
+        return _generar(base, None)
     updates = tg("getUpdates", {"timeout": 0})
     chat = chat_aprobaciones(base, updates)
     if chat and dt.datetime.now(PY).weekday() == 0:
@@ -186,85 +230,167 @@ def generar(base):
         print(f"Mensajes recibidos por el bot: {len(updates)}. Webhook: {hook or 'ninguno'}.")
         sys.exit("Todavía no hay chat de aprobaciones: mandale /start al bot de Telegram y volvé a correrlo."
                  + (" El bot tiene un webhook (otro programa lee sus mensajes): hay que quitarlo." if hook else ""))
-    a = piezas_de_la_pagina(base)
-    estado = leer_estado(base)
-    nueva_semana = estado.get("fecha_reporte") != a["fecha"]
-    if nueva_semana:
-        estado.update(fecha_reporte=a["fecha"], siguiente=0)
-    hoy = dt.datetime.now(PY).date().isoformat()
-    # Las piezas del día: si hay precios nuevos, el carrusel + video cuenta como una; el resto, ofertas sueltas.
-    tipos = (["carrusel"] if nueva_semana else []) + ["una"] * (POR_DIA - nueva_semana)
-    for orden, tipo in enumerate(tipos, 1):
-        pid = hoy
-        while (base / "redes" / pid).exists():
-            pid = f"{hoy}-{uuid.uuid4().hex[:4]}"
-        armar_pieza(base, a, estado, pid, tipo, chat, orden, len(tipos))
+    _generar(base, chat)
+
+
+def _generar(base, chat):
+    hoy = dt.datetime.now(PY).date()
+    generar_paginas(base)  # páginas de producto al día (por si la recolección no las generó)
+    with Pagina(base) as pag:
+        info = pag.js("() => __CHETEK_INFO")
+        productos = pag.js("() => __CHETEK_PRODUCTOS()")
+        estado = leer_estado(base)
+        piezas, estado = planificar(productos, estado, hoy, info["sitio"], info["fechaLinda"])
+        if not piezas:
+            sys.exit("No hay productos para publicar hoy (¿el reporte está vacío?).")
+        dia = base / "redes" / hoy.isoformat()
+        if dia.exists():
+            shutil.rmtree(dia)  # se vuelve a armar el día (corrida manual repetida)
+        for pieza in piezas:
+            dibujar_pieza(base, pag, pieza, dia, f"https://{info['sitio']}/redes/{hoy.isoformat()}")
+    for pieza in piezas:  # en dia.json alcanza con lo necesario para publicar
+        if "producto" in pieza:
+            pieza["producto"] = {k: pieza["producto"][k] for k in ("nombre", "slug", "categoria")}
+        pieza.pop("productos", None)
+    (dia / "dia.json").write_text(json.dumps({"fecha": hoy.isoformat(), "piezas": piezas}, ensure_ascii=False, indent=1), encoding="utf-8")
     limpiar_viejas(base)
     guardar_estado(base, estado)
+    if chat:
+        mandar_a_telegram(chat, dia, piezas)
+    print(f"{len(piezas)} piezas del {hoy.isoformat()} listas.")
 
 
-def armar_pieza(base, a, estado, pid, tipo, chat, orden, total):
-    carpeta = base / "redes" / pid
+class Pagina:
+    """redes.html abierta en Chrome sin bloqueo de origen, para poder dibujar las fotos de las tiendas."""
+
+    def __init__(self, base):
+        self.base = base
+
+    def __enter__(self):
+        from playwright.sync_api import sync_playwright
+        self.srv = _servidor(self.base)
+        self.pw = sync_playwright().start()
+        self.nav = self.pw.chromium.launch(channel=os.environ.get("CHETEK_NAVEGADOR", "chrome"),
+                                          args=["--disable-web-security"])
+        self.pag = self.nav.new_page()
+        self.pag.goto(f"http://127.0.0.1:{self.srv.server_address[1]}/redes.html")
+        self.pag.wait_for_function("window.__CHETEK_LISTO === true", timeout=120000)
+        return self
+
+    def __exit__(self, *a):
+        self.nav.close()
+        self.pw.stop()
+        self.srv.shutdown()
+
+    def js(self, expr, arg=None):
+        return self.pag.evaluate(expr, arg)
+
+
+def _guardar(data_url, destino):
+    destino.write_bytes(base64.b64decode(data_url.split(",", 1)[1]))
+
+
+def _og(base, slug, pid, jpg):
+    """La imagen de la pieza pasa a ser la de la página del producto (la que muestra Facebook en el enlace)."""
+    carpeta = base / "p" / slug
+    if not carpeta.exists():
+        return
+    (carpeta / f"og-{pid}.jpg").write_bytes(jpg)
+    (carpeta / "og.jpg").write_bytes(jpg)
+    pagina = carpeta / "index.html"
+    if pagina.exists():
+        html = pagina.read_text(encoding="utf-8")
+        html = re.sub(r'(<meta property="og:image" content="[^"]*/p/[^/"]+/)og[^"/]*\.jpg"', rf'\1og-{pid}.jpg"', html)
+        pagina.write_text(html, encoding="utf-8")
+
+
+def _reel(cuadros, destino):
+    musica = sorted((AQUI / "musica").glob("*.mp3"))
+    audio = (["-stream_loop", "-1", "-i", str(random.choice(musica))] if musica
+             else ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"])
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(FPS_REEL), "-i", str(cuadros / "%04d.jpg"),
+                    *audio, "-t", str(SEG_REEL), "-af", "volume=0.35,afade=t=out:st=13.5:d=1.5",
+                    "-vf", "format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                    "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "-shortest", str(destino)], check=True)
+
+
+def dibujar_pieza(base, pag, pieza, dia, url_dia):
+    sub = f"{pieza['franja']}-{pieza['formato']}"
+    carpeta = dia / sub
     carpeta.mkdir(parents=True)
-    url = f"https://{a['sitio']}/redes/{pid}"
-    tmp = Path(tempfile.mkdtemp())
+    url = f"{url_dia}/{sub}"
+    pieza["carpeta"] = f"{dia.name}/{sub}"
+    pieza["video"] = None
+    if pieza["formato"] == "carrusel":
+        pieza["imagenes"] = []
+        partes = [("portada", "", None)]
+        for p in pieza["productos"]:
+            partes.append(("tarjeta", p["nombre"], pag.js("u => __CHETEK_PRIMERA_FOTO(u)", p["imagenes"])))
+        partes.append(("cierre", "", None))
+        for n, (formato, nombre, foto) in enumerate(partes, 1):
+            _guardar(pag.js("([n, f, u]) => __CHETEK_PIEZA(n, f, u)", [nombre, formato, foto]), carpeta / f"{n:02d}.jpg")
+            pieza["imagenes"].append(f"{url}/{n:02d}.jpg")
+        return
+    p = pieza["producto"]
+    foto = pag.js("u => __CHETEK_PRIMERA_FOTO(u)", p["imagenes"])
+    _guardar(pag.js("([n, u]) => __CHETEK_PIEZA(n, 'enlace', u)", [p["nombre"], foto]), carpeta / "enlace.jpg")
+    _og(base, p["slug"], pieza["id"], (carpeta / "enlace.jpg").read_bytes())
+    pieza["imagenes"] = [f"{url}/enlace.jpg"]
+    if pieza["formato"] == "reel":
+        cuadros = Path(tempfile.mkdtemp())
+        for i in range(SEG_REEL * FPS_REEL):
+            _guardar(pag.js("([n, u, t]) => __CHETEK_REEL(n, u, t)", [p["nombre"], foto, i / FPS_REEL]),
+                     cuadros / f"{i:04d}.jpg")
+        _reel(cuadros, carpeta / "reel.mp4")
+        shutil.rmtree(cuadros, ignore_errors=True)
+        pieza["video"] = f"{url}/reel.mp4"
 
-    if tipo == "carrusel":
-        # Carrusel (Instagram admite hasta 10: portada, 8 ofertas y cierre) + video vertical.
-        elegidas = [0, *range(1, min(9, len(a["carrusel"]) - 1)), len(a["carrusel"]) - 1]
-        imagenes = []
-        for n, i in enumerate(elegidas, 1):
-            _png(a["carrusel"][i], tmp / f"{n}.png")
-            _jpg(tmp / f"{n}.png", carpeta / f"{n:02d}.jpg")
-            imagenes.append(f"{url}/{n:02d}.jpg")
-        verts = []
-        for i, d in enumerate(a["vertical"]):
-            _png(d, tmp / f"v{i:02d}.png")
-            verts.append(tmp / f"v{i:02d}.png")
-        _video(verts, carpeta / "video.mp4")
-        pieza = {"id": pid, "tipo": "carrusel", "imagenes": imagenes, "video": f"{url}/video.mp4",
-                 "textos": a["textos"]}
-        titulo = f"🗓 Pieza de la semana ({a['fechaLinda']}): carrusel + video"
-    else:
-        k = estado.get("siguiente", 0) % len(a["ofertas"])
-        estado["siguiente"] = k + 1
-        _png(a["carrusel"][k + 1], tmp / "1.png")
-        _jpg(tmp / "1.png", carpeta / "01.jpg")
-        pieza = {"id": pid, "tipo": "una", "imagenes": [f"{url}/01.jpg"], "video": None,
-                 "textos": (a["textosUna"][k] if a.get("textosUna") else
-                            textos_una(a["ofertas"][k], a["sitio"], a["fechaLinda"], f"https://{a['sitio']}/?ref=facebook"))}
-        titulo = f"🔥 Oferta ({k + 1} de {len(a['ofertas'])}): {a['ofertas'][k]['nombre']}"
 
-    pieza["estado"] = "pendiente"
-    (carpeta / "pieza.json").write_text(json.dumps(pieza, ensure_ascii=False, indent=1))
+HORA_TXT = {"12": "🕛 12:00", "15": "🕒 15:00", "19": "🕖 19:00", "21": "🕘 21:00"}
+DONDE_TXT = {"enlace": "Facebook (enlace tocable)", "reel": "Reel en Instagram y Facebook",
+             "carrusel": "Carrusel en Instagram"}
 
-    # Vista previa en Telegram
-    fotos = sorted(carpeta.glob("*.jpg"))
-    if len(fotos) == 1:
-        tg("sendPhoto", {"chat_id": chat}, {"photo": ("01.jpg", fotos[0].read_bytes(), "image/jpeg")})
-    else:
-        media = [{"type": "photo", "media": f"attach://f{i}"} for i in range(len(fotos))]
-        tg("sendMediaGroup", {"chat_id": chat, "media": json.dumps(media)},
-           {f"f{i}": (f.name, f.read_bytes(), "image/jpeg") for i, f in enumerate(fotos)})
-    if pieza["video"]:
-        tg("sendVideo", {"chat_id": chat, "caption": "🎬 Para TikTok y YouTube Shorts (se suben a mano). Texto:\n\n"
-                         + a["textos"]["tiktok"]},
-           {"video": ("chetek.mp4", (carpeta / "video.mp4").read_bytes(), "video/mp4")})
-    if orden == 1 and pieza["textos"].get("compartir"):
+
+def _botones(pid):
+    return json.dumps({"inline_keyboard": [[{"text": "✅ Aprobar", "callback_data": f"ok:{pid}"},
+                                            {"text": "❌ Rechazar", "callback_data": f"no:{pid}"}]]})
+
+
+def mandar_a_telegram(chat, dia, piezas):
+    tg("sendMessage", {"chat_id": chat, "text": f"☀️ Piezas de hoy ({len(piezas)}). Aprobá cada una o todas juntas "
+                                                "al final. Salen solas en su horario."})
+    for pz in sorted(piezas, key=lambda x: (x["franja"], x["formato"])):
+        carpeta = dia / f"{pz['franja']}-{pz['formato']}"
+        nombre = pz["producto"]["nombre"] if "producto" in pz else "Los precios de esta semana"
+        cab = f"{HORA_TXT[pz['franja']]} · {DONDE_TXT[pz['formato']]}\n{nombre}\n\n"
+        red = "facebook" if pz["formato"] == "enlace" else "instagram"
+        texto = (cab + pz["textos"][red])[:1024]
+        if pz["formato"] == "carrusel":
+            fotos = sorted(carpeta.glob("*.jpg"))
+            media = [{"type": "photo", "media": f"attach://f{i}"} for i in range(len(fotos))]
+            tg("sendMediaGroup", {"chat_id": chat, "media": json.dumps(media)},
+               {f"f{i}": (f.name, f.read_bytes(), "image/jpeg") for i, f in enumerate(fotos)})
+            tg("sendMessage", {"chat_id": chat, "text": texto, "reply_markup": _botones(pz["id"])})
+        elif pz["formato"] == "reel":
+            tg("sendVideo", {"chat_id": chat, "caption": texto, "reply_markup": _botones(pz["id"])},
+               {"video": ("reel.mp4", (carpeta / "reel.mp4").read_bytes(), "video/mp4")})
+            tg("sendMessage", {"chat_id": chat, "text": "🎬 Para TikTok y YouTube Shorts (se suben a mano), con este "
+                                                        "texto:\n\n" + pz["textos"]["tiktok"]})
+        else:
+            tg("sendPhoto", {"chat_id": chat, "caption": texto, "reply_markup": _botones(pz["id"])},
+               {"photo": ("enlace.jpg", (carpeta / "enlace.jpg").read_bytes(), "image/jpeg")})
+    reel = next((p for p in piezas if p["formato"] == "reel"), None)
+    if reel:
+        enlace = reel["enlace"].replace("ref=facebook", "ref=grupos")
         tg("sendMessage", {"chat_id": chat, "text":
-            "📤 Para compartir a mano (gratis y es lo que más registros trae): pegalo con la imagen en 3 a 5 "
-            "grupos grandes de compra y venta de Paraguay y en tu estado de WhatsApp. Respetá las reglas de "
-            "cada grupo y no repitas el mismo grupo más de una vez por semana.\n\n" + pieza["textos"]["compartir"]})
-    tg("sendMessage", {
-        "chat_id": chat,
-        "text": f"[{orden}/{total}] {titulo}\n\nTexto de Instagram:\n\n{pieza['textos']['instagram']}\n\n"
-                "¿La publico en Facebook e Instagram? Las aprobadas salen repartidas en el día, "
-                "en los horarios en que más gente mira las redes en Paraguay.",
-        "reply_markup": json.dumps({"inline_keyboard": [[
-            {"text": "✅ Aprobar", "callback_data": f"ok:{pid}"},
-            {"text": "❌ Rechazar", "callback_data": f"no:{pid}"}]]}),
-    })
-    print(f"Pieza {pid} ({pieza['tipo']}) enviada a Telegram.")
+            "📤 Para compartir a mano (gratis y es lo que más registros trae): pegalo con el video en 3 a 5 grupos "
+            "grandes de compra y venta de Paraguay y en tu estado de WhatsApp.\n\n"
+            f"¿Alguien busca {reel['producto']['nombre']}? 🙌 Lo encontré desde "
+            f"{reel['textos']['facebook'].split(' desde ', 1)[1].split(' 👉', 1)[0]} en Chetek, que compara las "
+            f"principales tiendas de Paraguay gratis, al contado y en cuotas 👉 {enlace}"})
+    tg("sendMessage", {"chat_id": chat, "text": "¿Apruebo todas las de hoy?",
+                       "reply_markup": json.dumps({"inline_keyboard": [[
+                           {"text": "✅ Aprobar todas", "callback_data": f"todas:{dia.name}"}]]})})
 
 
 # ---------- Publicar ----------
@@ -425,7 +551,7 @@ def aprobar(base):
             pass
         if not f.exists():
             continue
-        pieza = json.loads(f.read_text())
+        pieza = json.loads(f.read_text(encoding="utf-8"))
         if pieza["estado"] != "pendiente":
             continue
         if accion == "no":
@@ -433,7 +559,7 @@ def aprobar(base):
             tg("sendMessage", {"chat_id": chat, "text": f"❌ Pieza {pid} descartada."})
         elif accion == "ok":
             pieza["estado"] = "aprobada"  # queda en cola; sale repartida en los horarios del día
-        f.write_text(json.dumps(pieza, ensure_ascii=False, indent=1))
+        f.write_text(json.dumps(pieza, ensure_ascii=False, indent=1), encoding="utf-8")
     if updates:
         tg("getUpdates", {"offset": updates[-1]["update_id"] + 1, "timeout": 0})
     if chat:
@@ -444,7 +570,7 @@ def publicar_cola(base, chat):
     """Publica las aprobadas repartiéndolas entre los horarios que quedan hoy (como mínimo POR_DIA por día)."""
     cola = []
     for f in sorted((base / "redes").glob("20*/pieza.json")):
-        pieza = json.loads(f.read_text())
+        pieza = json.loads(f.read_text(encoding="utf-8"))
         if pieza.get("estado") == "aprobada":
             cola.append((f, pieza))
     if not cola:
@@ -456,7 +582,7 @@ def publicar_cola(base, chat):
         hechos, errores = publicar(pieza, base)
         pieza.update(estado="publicada" if hechos else "error", publicado=hechos, errores=errores,
                      cuando=dt.datetime.now(PY).isoformat(timespec="minutes"))
-        f.write_text(json.dumps(pieza, ensure_ascii=False, indent=1))
+        f.write_text(json.dumps(pieza, ensure_ascii=False, indent=1), encoding="utf-8")
         nombre = pieza["textos"]["instagram"].split("\n", 1)[0][:80]
         msg = (f"✅ {nombre}\nPublicado en: {', '.join(hechos)}." if hechos else f"⚠️ {nombre}\nNo se pudo publicar.")
         if errores:
@@ -582,7 +708,7 @@ def resumen(base, chat=None):
     piezas = []
     for f in (base / "redes").glob("20*/pieza.json"):
         if desde <= f.parent.name[:10] < hoy.isoformat():
-            piezas.append(json.loads(f.read_text())["estado"])
+            piezas.append(json.loads(f.read_text(encoding="utf-8"))["estado"])
     if piezas:
         ok = piezas.count("publicada")
         lineas.append(f"\n📅 Piezas: {ok} de {len(piezas)} publicadas"
