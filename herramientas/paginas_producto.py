@@ -1,0 +1,96 @@
+"""Página propia de cada producto: datos/p/<slug>/index.html.
+
+  python herramientas/paginas_producto.py CARPETA_DATOS
+
+CARPETA_DATOS es la rama `datos` (con reporte/comparacion.csv). Cada página tiene su og:image (p/<slug>/og.jpg, que
+escribe el agente de redes) para que la publicación de enlace de Facebook salga con imagen grande y tocable.
+Las direcciones no cambian entre semanas (p/indice.json recuerda cada slug) y las páginas de productos que ya no
+están en el reporte se dejan como estaban: la página avisa de qué fecha era el precio.
+"""
+import csv
+import html
+import json
+import re
+import sys
+import unicodedata
+from pathlib import Path
+from string import Template
+
+SITIO = "https://chetek.pages.dev"
+PLANTILLA = Path(__file__).resolve().parent / "plantilla_producto.html"
+
+
+def slug(nombre: str) -> str:
+    s = unicodedata.normalize("NFD", nombre)
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn").lower()
+    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+    return s[:80].strip("-") or "producto"
+
+
+def gs(n: int) -> str:
+    return "Gs. " + f"{n:,}".replace(",", ".")
+
+
+def _productos(reporte: Path) -> dict[str, dict]:
+    prods: dict[str, dict] = {}
+    with open(reporte, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            p = prods.setdefault(r["producto"], {"nombre": r["producto"], "categoria": r["categoria"],
+                                                 "tiendas": set(), "precios": [], "imagen": ""})
+            p["tiendas"].add(r["tienda"])
+            if r.get("en_stock") != "0":
+                p["precios"].append(int(float(r["contado"])))
+            if not p["imagen"] and r.get("imagen"):
+                p["imagen"] = r["imagen"]
+    return prods
+
+
+def _js(obj) -> str:
+    return json.dumps(obj, ensure_ascii=False).replace("<", "\\u003c")
+
+
+def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
+    datos = Path(datos)
+    try:
+        fecha = json.loads((datos / "reporte" / "info.json").read_text(encoding="utf-8")).get("fecha", "")[:10]
+    except (OSError, ValueError):
+        fecha = ""
+    ruta_indice = datos / "p" / "indice.json"
+    indice = json.loads(ruta_indice.read_text(encoding="utf-8")) if ruta_indice.exists() else {}
+    por_nombre = {v["nombre"]: k for k, v in indice.items()}
+    plantilla = Template(PLANTILLA.read_text(encoding="utf-8"))
+    hechos: dict[str, str] = {}
+    for nombre, p in _productos(datos / "reporte" / "comparacion.csv").items():
+        if not p["precios"]:
+            continue  # sin stock en ninguna tienda: no hay precio de gancho que mostrar
+        s = por_nombre.get(nombre)
+        if not s:
+            base, n = slug(nombre), 1
+            s = base
+            while s in indice:
+                n += 1
+                s = f"{base}-{n}"
+        indice[s] = {"nombre": nombre, "fecha": fecha}
+        por_nombre[nombre] = s
+        desde = gs(min(p["precios"]))
+        n_t = len(p["tiendas"])
+        titulo = f"{nombre} desde {desde}: ¿en qué tienda? Miralo gratis"
+        carpeta = datos / "p" / s
+        carpeta.mkdir(parents=True, exist_ok=True)
+        (carpeta / "index.html").write_text(plantilla.substitute(
+            titulo=html.escape(titulo),
+            nombre=html.escape(nombre),
+            desde=html.escape(desde),
+            tiendas=f"{n_t} tienda{'s' if n_t > 1 else ''}",
+            og_imagen=html.escape(f"{sitio}/p/{s}/og.jpg"),
+            og_url=html.escape(f"{sitio}/p/{s}/"),
+            producto_js=_js({"nombre": nombre, "slug": s, "fecha": fecha}),
+        ), encoding="utf-8")
+        hechos[nombre] = s
+    ruta_indice.parent.mkdir(parents=True, exist_ok=True)
+    ruta_indice.write_text(json.dumps(indice, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+    return hechos
+
+
+if __name__ == "__main__":
+    print(f"{len(generar_paginas(Path(sys.argv[1])))} páginas de producto generadas.")

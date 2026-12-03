@@ -1,0 +1,12 @@
+Música de fondo de los Reels de Chetek.
+
+Poné acá de 3 a 5 temas .mp3 LIBRES DE DERECHOS (por ejemplo de la Biblioteca de audio de YouTube o de
+Pixabay Music, con licencia que permita usarlos en redes sin atribución obligatoria). El agente elige uno
+al azar para cada Reel, lo baja de volumen y lo corta a 15 segundos.
+
+Anotá abajo de dónde salió cada tema y su licencia.
+
+Mientras esta carpeta no tenga ningún .mp3, los Reels salen sin música.
+
+Temas:
+(ninguno todavía)

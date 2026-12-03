@@ -60,51 +60,141 @@
     const extra = (H - 1350) / 2; // en vertical se centra el contenido
     logo(ctx, 70, 60 + extra * 0.35);
     if (s.tipo === "portada") {
-      // Estilo C elegido por Stefan (01/12/2026): tono positivo, "Tu próxima compra, al mejor precio".
-      let y = 260 + extra;
-      y = texto(ctx, "Tu próxima compra, al mejor precio", 70, y, { size: 96, peso: 800, color: "#fff", ancho: W - 140 });
-      y = texto(ctx, `Chetek compara por vos los precios de ${N_TIENDAS} tiendas de Paraguay. Vos solo elegís.`, 70, y + 40,
+      let y = 250 + extra;
+      y = texto(ctx, "Los precios de esta semana", 70, y, { size: 104, peso: 800, color: "#fff", ancho: W - 140 });
+      y = texto(ctx, `Comparamos ${N_TIENDAS} tiendas de Paraguay. Encontrá dónde está más barato, al contado y en cuotas.`, 70, y + 40,
         { size: 48, color: "#fff", ancho: W - 140 });
       caja(ctx, 70, y + 50, W - 140, 170, 24, "rgba(255,255,255,.12)");
-      texto(ctx, "✔ Electrodomésticos   ✔ Celulares   ✔ Teles   ✔ Motos   ✔ Muebles", 100, y + 80,
+      texto(ctx, "📱 Celulares   📺 Teles   🧊 Heladeras   🏍️ Motos   🛋️ Muebles", 100, y + 80,
         { size: 40, peso: 700, color: "#fff", ancho: W - 200 });
-      texto(ctx, "Mirá las 10 oportunidades de la semana →", 70, y + 270, { size: 44, peso: 800, color: AMARILLO, ancho: W - 140 });
+      texto(ctx, "Deslizá y comprá inteligente →", 70, y + 270, { size: 52, peso: 800, color: AMARILLO, ancho: W - 140 });
     } else if (s.tipo === "cierre") {
-      let y = 300 + extra;
-      y = texto(ctx, "Hacé una compra inteligente", 70, y, { size: 92, peso: 800, color: "#fff", ancho: W - 140 });
-      y = texto(ctx, "Registrate gratis con tu nombre y celular y mirá en qué tienda te conviene, al contado y en cuotas.", 70, y + 30, { size: 46, color: "#fff", ancho: W - 140 });
-      caja(ctx, 70, y + 60, W - 140, 120, 60, AMARILLO);
-      texto(ctx, "Compará gratis en Chetek", W / 2, y + 96, { size: 50, peso: 800, color: TINTA, centro: true, ancho: W - 180 });
-      texto(ctx, "Link en la bio · Precios nuevos lunes y jueves", W / 2, y + 220, { size: 34, color: "rgba(255,255,255,.85)", centro: true, ancho: W - 140 });
+      let y = 280 + extra;
+      y = texto(ctx, "Comprá inteligente", 70, y, { size: 104, peso: 800, color: "#fff", ancho: W - 140 });
+      y = texto(ctx, "¿En qué tienda está más barato? Registrate gratis y miralo, al contado y en cuotas.", 70, y + 30, { size: 48, color: "#fff", ancho: W - 140 });
+      caja(ctx, 70, y + 60, W - 140, 130, 65, AMARILLO);
+      texto(ctx, sitio, W / 2, y + 96, { size: 56, peso: 800, color: TINTA, centro: true, ancho: W - 180 });
+      texto(ctx, "👆 Link en la bio", W / 2, y + 240, { size: 64, peso: 800, color: "#fff", centro: true, ancho: W - 140 });
     } else {
-      const p = s.p, c = p.mejorContado, q = p.mejorCuotas;
-      const ax = W - 70 - 300;
-      caja(ctx, ax, 66 + extra * 0.35, 300, 56, 28, AMARILLO);
-      texto(ctx, `OPORTUNIDAD ${s.n}/10`, ax + 150, 79 + extra * 0.35, { size: 28, peso: 800, color: TINTA, centro: true });
-      const cx = 60, cw = W - 120, cy = 190 + extra, ch = 960;
-      caja(ctx, cx, cy, cw, ch, 36, "#fff");
-      let y = texto(ctx, (D.CATEGORIAS[p.categoria] || p.categoria).toUpperCase() + ` · EN ${p.ofertas.length} TIENDAS`, cx + 50, cy + 50,
-        { size: 28, peso: 700, color: VERDE });
-      // Foto real del producto (de la web de la tienda) arriba a la derecha de la tarjeta.
-      const foto = FOTOS.get(p.imagen), lado = 300, fx = cx + cw - 50 - lado, fy = cy + 40;
-      if (foto) {
-        const k = Math.min(lado / foto.width, lado / foto.height), fw = foto.width * k, fh = foto.height * k;
-        ctx.drawImage(foto, fx + (lado - fw) / 2, fy + (lado - fh) / 2, fw, fh);
-      }
-      y = texto(ctx, p.nombre, cx + 50, y + 14, { size: foto ? 54 : 62, peso: 800, ancho: foto ? cw - 100 - lado - 30 : cw - 100, max: foto ? 4 : 3 });
-      if (foto) y = Math.max(y, fy + lado);
-      // Nunca se muestra la tienda más barata ni su precio: eso se ve en Chetek dejando nombre y celular.
-      y += 40;
-      texto(ctx, "Eligiendo bien la tienda, ahorrás hasta", cx + 50, y, { size: 36, color: GRIS });
-      y = texto(ctx, D.gs(p.ahorro), cx + 50, y + 50, { size: 96, peso: 800, color: VERDE_OSC, ancho: cw - 100 });
-      y = texto(ctx, `comparando ${p.ofertas.length} tiendas`, cx + 50, y + 4, { size: 44, peso: 700, ancho: cw - 100 });
-      y += 40;
-      caja(ctx, cx + 40, y, cw - 80, 150, 20, CLARO);
-      texto(ctx, "¿Dónde te conviene, al contado y en cuotas?", cx + 70, y + 30, { size: 40, peso: 700, ancho: cw - 140, max: 2 });
-      caja(ctx, cx + 40, cy + ch - 150, cw - 80, 110, 20, AMARILLO);
-      texto(ctx, "Compará gratis en Chetek →", W / 2, cy + ch - 122, { size: 46, peso: 800, centro: true, ancho: cw - 120, max: 1 });
+      tarjeta(ctx, W, H, extra, s.p, FOTOS.get(s.p.imagen));
     }
     pie(ctx, W, H);
+  }
+
+  // ---------- Piezas con foto y precio de gancho (diseño del 03/12/2026) ----------
+  // Nunca se dice en qué tienda está el precio de gancho: eso se ve en Chetek, registrándose.
+  function foto(ctx, im, x, y, w, h, cat) {
+    if (im) {
+      const k = Math.min(w / im.width, h / im.height), fw = im.width * k, fh = im.height * k;
+      ctx.drawImage(im, x + (w - fw) / 2, y + (h - fh) / 2, fw, fh);
+    } else {
+      ctx.font = `${Math.round(Math.min(w, h) * 0.55)}px ${FUENTE}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = TINTA; ctx.fillText(EMOJI[cat] || "🛒", x + w / 2, y + h / 2);
+    }
+  }
+  const catNombre = (p) => (D.CATEGORIAS[p.categoria] || p.categoria).toUpperCase();
+
+  // Tarjeta del carrusel (1080×1350): foto grande, nombre y "desde".
+  function tarjeta(ctx, W, H, extra, p, im) {
+    const cx = 60, cw = W - 120, cy = 170 + extra, ch = 1000;
+    caja(ctx, cx, cy, cw, ch, 36, "#fff");
+    foto(ctx, im, cx + 60, cy + 40, cw - 120, 420, p.categoria);
+    let y = texto(ctx, `${catNombre(p)} · EN ${p.ofertas.length} TIENDAS`, cx + 50, cy + 490, { size: 28, peso: 700, color: VERDE });
+    y = texto(ctx, p.nombre, cx + 50, y + 10, { size: 56, peso: 800, ancho: cw - 100, max: 2 });
+    y = texto(ctx, "Desde", cx + 50, y + 24, { size: 36, color: GRIS });
+    texto(ctx, D.gs(p.desde), cx + 50, y + 2, { size: 104, peso: 800, color: VERDE_OSC, ancho: cw - 100, max: 1 });
+    caja(ctx, cx + 40, cy + ch - 150, cw - 80, 110, 20, AMARILLO);
+    texto(ctx, "¿En qué tienda? Miralo gratis 👆", W / 2, cy + ch - 122, { size: 44, peso: 800, centro: true, ancho: cw - 120, max: 1 });
+  }
+
+  // Imagen de la publicación de enlace de Facebook (1200×630): se toca y lleva a la página del producto.
+  function enlaceFb(ctx, p, im) {
+    const W = 1200, H = 630;
+    ctx.fillStyle = VERDE; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = VERDE_OSC; ctx.beginPath(); ctx.arc(W + 40, -60, 320, 0, 7); ctx.fill();
+    caja(ctx, 40, 40, 550, 550, 32, "#fff");
+    foto(ctx, im, 70, 70, 490, 490, p.categoria);
+    logo(ctx, 630, 44, 44);
+    let y = texto(ctx, catNombre(p), 630, 120, { size: 26, peso: 700, color: AMARILLO, ancho: 530 });
+    y = texto(ctx, p.nombre, 630, y + 8, { size: 46, peso: 800, color: "#fff", ancho: 530, max: 3 });
+    y = texto(ctx, "Desde", 630, y + 16, { size: 30, color: "rgba(255,255,255,.85)" });
+    texto(ctx, D.gs(p.desde), 630, y, { size: 76, peso: 800, color: AMARILLO, ancho: 540, max: 1 });
+    caja(ctx, 630, 500, 530, 90, 45, AMARILLO);
+    texto(ctx, "¿En qué tienda? Tocá y miralo", 895, 524, { size: 32, peso: 800, color: TINTA, centro: true, ancho: 500, max: 1 });
+  }
+
+  // Reel (1080×1920, 15 s): cuadro del segundo t. Pregunta → precios de varias tiendas → "desde" + link en la bio.
+  const REEL_SEG = 15;
+  const lim = (x) => Math.max(0, Math.min(1, x));
+  const suave = (x) => 1 - Math.pow(1 - lim(x), 3);
+  const mezcla = (a, b, k) => a + (b - a) * k;
+  function preciosReel(p) {
+    const ps = p.ofertas.filter((o) => !o.sinStock).map((o) => o.contado).sort((a, b) => b - a);
+    if (ps.length <= 5) return ps;
+    return [0, 1, 2, 3].map((i) => ps[Math.round((i * (ps.length - 1)) / 4)]).concat(ps[ps.length - 1]);
+  }
+  function cuadroReel(ctx, p, im, t) {
+    const W = 1080, H = 1920;
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = VERDE; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = VERDE_OSC; ctx.beginPath(); ctx.arc(W + 80, -60, 460, 0, 7); ctx.fill();
+    logo(ctx, 70, 90, 72);
+    // 1) Foto grande con zoom suave; desde los 2 s se achica hacia arriba.
+    const k = suave((t - 2) / 0.8), entra = suave(t / 0.6);
+    const lado = mezcla(900, 340, k), fx = mezcla(90, 90, k), fy = mezcla(300, 240, k);
+    const zoom = mezcla(1.08, 1, suave(t / 2));
+    ctx.globalAlpha = entra;
+    caja(ctx, fx, fy, lado, lado, 40, "#fff");
+    ctx.save(); ctx.translate(fx + lado / 2, fy + lado / 2); ctx.scale(zoom, zoom);
+    foto(ctx, im, -lado / 2 + lado * 0.07, -lado / 2 + lado * 0.07, lado * 0.86, lado * 0.86, p.categoria);
+    ctx.restore();
+    // Pregunta: debajo de la foto al principio, al lado de la foto después.
+    if (k < 1) {
+      ctx.globalAlpha = entra * (1 - k);
+      let y = texto(ctx, "¿Dónde está más barato el", 90, 1260, { size: 58, color: "#fff", ancho: 900 });
+      texto(ctx, p.nombre + "?", 90, y + 6, { size: 76, peso: 800, color: AMARILLO, ancho: 900, max: 3 });
+    }
+    if (k > 0) {
+      ctx.globalAlpha = k;
+      let y = texto(ctx, catNombre(p), 470, 250, { size: 30, peso: 700, color: AMARILLO, ancho: 540 });
+      texto(ctx, p.nombre, 470, y + 8, { size: 50, peso: 800, color: "#fff", ancho: 540, max: 4 });
+    }
+    // 2) Precios de las tiendas, de mayor a menor, sin decir cuál tienda es; el más bajo se destaca.
+    const ps = preciosReel(p);
+    if (t >= 2 && t < 9.6) {
+      const salida = 1 - suave((t - 9) / 0.6);
+      ps.forEach((precio, i) => {
+        const a = suave((t - 2.6 - i * 1.15) / 0.5);
+        if (a <= 0) return;
+        const ultimo = i === ps.length - 1, y = 720 + i * 215, dx = (1 - a) * 300;
+        ctx.globalAlpha = a * salida;
+        caja(ctx, 90 + dx, y, 900, 180, 28, ultimo ? AMARILLO : "#fff");
+        texto(ctx, `Tienda ${i + 1} 🔒`, 130 + dx, y + 62, { size: 44, peso: 700, color: ultimo ? TINTA : GRIS });
+        ctx.font = `800 ${ultimo ? 64 : 52}px ${FUENTE}`; ctx.textAlign = "right"; ctx.textBaseline = "middle";
+        ctx.fillStyle = ultimo ? VERDE_OSC : TINTA; ctx.fillText(D.gs(precio), 950 + dx, y + 92);
+        if (!ultimo && t > 2.6 + (ps.length - 1) * 1.15) { // tachado cuando aparece el más barato
+          ctx.strokeStyle = "rgba(200,40,40,.8)"; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.moveTo(620 + dx, y + 92); ctx.lineTo(955 + dx, y + 92); ctx.stroke();
+        }
+      });
+    }
+    // 3) Cierre: desde + link en la bio latiendo.
+    const c = suave((t - 9.4) / 0.7);
+    if (c > 0) {
+      ctx.globalAlpha = c;
+      let y = texto(ctx, "Desde", W / 2, 820, { size: 60, color: "#fff", centro: true });
+      y = texto(ctx, D.gs(p.desde), W / 2, y, { size: 150, peso: 800, color: AMARILLO, centro: true, ancho: 1000, max: 1 });
+      y = texto(ctx, "¿En qué tienda?", W / 2, y + 30, { size: 72, peso: 800, color: "#fff", centro: true });
+      y = texto(ctx, `Miralo gratis en ${sitio}`, W / 2, y + 14, { size: 46, color: "#fff", centro: true, ancho: 960 });
+      const late = 1 + 0.06 * Math.sin(t * 7);
+      ctx.save(); ctx.translate(W / 2, y + 150); ctx.scale(late, late);
+      caja(ctx, -380, -75, 760, 150, 75, AMARILLO);
+      texto(ctx, "👆 Link en la bio", 0, -38, { size: 64, peso: 800, color: TINTA, centro: true });
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+    texto(ctx, `Precios de las webs de cada tienda${FECHA ? " al " + FECHA : ""}. Pueden cambiar: confirmá en la tienda.`, W / 2, H - 110,
+      { size: 26, color: "rgba(255,255,255,.75)", centro: true, ancho: W - 140 });
   }
 
   function png(W, H, s) {
@@ -264,6 +354,39 @@
       textosUna: ofertas.map((p, k) => ({ ...Object.fromEntries(["instagram", "facebook"].map((r) => [r, textoUna(p, k, r)])),
         compartir: textoCompartirUna(p) })),
     });
+    // ---- Piezas nuevas para el agente: elige en Python (redes_eleccion.py) y dibuja acá. ----
+    const porNombre = new Map(prods.map((p) => [p.nombre, p]));
+    const slugs = await fetch("p/indice.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+    const slugDe = new Map(Object.entries(slugs).map(([s, v]) => [v.nombre, s]));
+    const slugJs = (n) => D.sinAcentos(n).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80).replace(/-+$/, "") || "producto";
+    async function fotoDe(url) { if (!url) return null; if (!FOTOS.has(url)) await cargarFotos([url]); return FOTOS.get(url) || null; }
+    function lienzo(W, H) { const c = document.createElement("canvas"); c.width = W; c.height = H; return c; }
+    window.__CHETEK_PRODUCTOS = () => prods.map((p) => ({
+      nombre: p.nombre, categoria: p.categoria, desde: p.desde, desdeTxt: D.gs(p.desde), tiendas: p.ofertas.length,
+      conStock: p.conStock, slug: slugDe.get(p.nombre) || slugJs(p.nombre),
+      imagenes: p.fotos,
+      precios: p.ofertas.filter((o) => !o.sinStock).map((o) => o.contado).sort((a, b) => b - a),
+      categoriaNombre: D.CATEGORIAS[p.categoria] || p.categoria,
+    }));
+    window.__CHETEK_PIEZA = async (nombre, formato, url) => {
+      const p = porNombre.get(nombre), im = await fotoDe(url);
+      if (formato === "enlace") { const c = lienzo(1200, 630); enlaceFb(c.getContext("2d"), p, im); return c.toDataURL("image/jpeg", 0.92); }
+      const c = lienzo(1080, 1350), ctx = c.getContext("2d");
+      if (formato === "tarjeta") dibujar(ctx, 1080, 1350, { tipo: "oferta", p: { ...p, imagen: url } });
+      else dibujar(ctx, 1080, 1350, { tipo: formato });
+      return c.toDataURL("image/jpeg", 0.92);
+    };
+    let reelLienzo = null;
+    window.__CHETEK_REEL = async (nombre, url, t) => {
+      const p = porNombre.get(nombre), im = await fotoDe(url);
+      reelLienzo = reelLienzo || lienzo(1080, 1920);
+      cuadroReel(reelLienzo.getContext("2d"), p, im, t);
+      return reelLienzo.toDataURL("image/jpeg", 0.85);
+    };
+    window.__CHETEK_REEL_SEG = REEL_SEG;
+    window.__CHETEK_INFO = { fecha: FECHA_ISO, fechaLinda: FECHA, sitio, tiendas: N_TIENDAS };
+    // La primera foto que se puede dibujar (si una tienda la bloquea o no existe, prueba la siguiente; si ninguna, null).
+    window.__CHETEK_PRIMERA_FOTO = async (urls) => { for (const u of urls || []) if (await fotoDe(u)) return u; return null; };
     window.__CHETEK_LISTO = true;
   }).catch(() => { $("grilla").textContent = "No pudimos cargar los precios."; });
 })();

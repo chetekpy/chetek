@@ -40,7 +40,7 @@ function doPost(e) {
   return respuesta("ok");
 }
 
-// Resumen para el agente de redes: fecha y "Llegó desde" de cada registro. Sin datos personales.
+// Resumen para el agente de redes: fecha, "Llegó desde" y producto que miraba, de cada registro. Sin datos personales.
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.clave !== CLAVE_RESUMEN) return respuesta("ignorado");
@@ -48,7 +48,7 @@ function doGet(e) {
   const n = hoja ? hoja.getLastRow() - 1 : 0;
   const filas = n > 0 ? hoja.getRange(2, 1, n, 8).getValues() : [];
   const registros = filas.filter((f) => f[0] instanceof Date)
-    .map((f) => ({ fecha: Utilities.formatDate(f[0], "America/Asuncion", "yyyy-MM-dd"), origen: String(f[7] || "directo") }));
+    .map((f) => ({ fecha: Utilities.formatDate(f[0], "America/Asuncion", "yyyy-MM-dd"), origen: String(f[7] || "directo"), producto: String(f[6] || "") }));
   return ContentService.createTextOutput(JSON.stringify({ estado: "ok", registros })).setMimeType(ContentService.MimeType.JSON);
 }
 

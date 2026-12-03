@@ -1,19 +1,18 @@
-# Agente de redes de Chetek (herramientas/redes_auto.py).
-# - Cada mañana (07:30 de Paraguay) arma las piezas del día (mínimo 3; variable PUBLICACIONES_DIA para más) y las manda
-#   a Telegram con Aprobar / Rechazar. El día que hay precios nuevos (lunes y jueves) una de ellas es carrusel + video.
-# - Seis veces por día (09, 11, 13, 16, 19 y 21 de Paraguay) lee los botones y publica en Facebook e Instagram las
-#   aprobadas, repartidas entre los horarios que quedan. Se programa ~30 min antes porque GitHub suele arrancar tarde.
-#   Si cambiás estos horarios, actualizá HORARIOS en herramientas/redes_auto.py.
+# Agente de redes de Chetek (herramientas/redes_auto.py). Diseño: docs/superpowers/specs/2026-12-03-redes-atractivas-design.md
+# - 10:00 de Paraguay: arma las piezas del día (4 productos con foto y precio de gancho; lunes y jueves, además un
+#   carrusel) y las manda a Telegram con Aprobar / Rechazar y "Aprobar todas".
+# - 12, 15, 19 y 21 de Paraguay: lee los botones y publica lo aprobado de esa franja (Facebook: enlace tocable a la
+#   página del producto, y a las 19 el Reel; Instagram: Reel a las 19 y carrusel a las 12 los lunes y jueves).
+#   Se programa 30 min antes porque GitHub suele arrancar tarde. Si cambiás estos horarios, actualizá FRANJA_HORA
+#   en herramientas/redes_auto.py y FRANJAS en herramientas/redes_eleccion.py.
 # Secretos: TELEGRAM_TOKEN, META_TOKEN y, opcional, TELEGRAM_CHAT_ID.
 name: Agente de redes
 
 on:
   schedule:
-    - cron: "30 10 * * *"   # generar (07:30 PY)
-    - cron: "30 11 * * *"   # aprobar y publicar (09 PY)
-    - cron: "30 13 * * *"   # 11 PY
-    - cron: "30 15 * * *"   # 13 PY
-    - cron: "30 18 * * *"   # 16 PY
+    - cron: "30 12 * * *"   # generar (10:00 PY)
+    - cron: "30 14 * * *"   # publicar franja de las 12 PY
+    - cron: "30 17 * * *"   # 15 PY
     - cron: "30 21 * * *"   # 19 PY
     - cron: "30 23 * * *"   # 21 PY
   workflow_dispatch:
@@ -34,13 +33,12 @@ concurrency:
 jobs:
   agente:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       META_TOKEN: ${{ secrets.META_TOKEN }}
-      PUBLICACIONES_DIA: ${{ vars.PUBLICACIONES_DIA }}
-      ACCION: ${{ github.event_name == 'workflow_dispatch' && inputs.accion || (github.event.schedule == '30 10 * * *' && 'generar' || 'aprobar') }}
+      ACCION: ${{ github.event_name == 'workflow_dispatch' && inputs.accion || (github.event.schedule == '30 12 * * *' && 'generar' || 'aprobar') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -61,10 +59,11 @@ jobs:
         run: |
           git config user.name "chetek-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p redes && git add -A redes
+          mkdir -p redes p && git add -A redes p
           git commit -m "Redes: $ACCION $(date -u +%F)" || exit 0
           for i in 1 2 3; do
             git push origin HEAD:datos && exit 0
-            git pull --rebase origin datos
+            # Si la recolección tocó las mismas páginas, gana la versión de este agente (la imagen del enlace).
+            git pull --rebase -X theirs origin datos || { git rebase --abort; exit 1; }
           done
           exit 1

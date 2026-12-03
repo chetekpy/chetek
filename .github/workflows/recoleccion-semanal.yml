@@ -87,7 +87,14 @@ jobs:
           mkdir -p ../datos/historial ../datos/reporte
           cp salida/historial/*.csv ../datos/historial/
           cp salida/reporte/* ../datos/reporte/
+          python herramientas/paginas_producto.py ../datos
           cd ../datos
-          git add historial reporte
+          git add historial reporte p
           git commit -m "Recolección $(date -u +%F)" || exit 0
-          git push origin datos
+          # El agente de redes puede haber empujado mientras tanto: se reintenta y, si tocaron la misma página,
+          # gana la versión con los precios nuevos.
+          for i in 1 2 3; do
+            git push origin datos && exit 0
+            git pull --rebase -X theirs origin datos || { git rebase --abort; exit 1; }
+          done
+          exit 1

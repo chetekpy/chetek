@@ -1,0 +1,279 @@
+import datetime as dt
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "herramientas"))
+from redes_eleccion import GANCHOS, elegir_carrusel, elegir_del_dia, franjas_del_dia  # noqa: E402
+
+MIER = dt.date(2026, 12, 2)
+LUNES = dt.date(2026, 12, 7)
+
+
+def prod(nombre, cat, tiendas=3, precios=(100, 200), stock=True):
+    return {"nombre": nombre, "categoria": cat, "tiendas": tiendas, "conStock": stock, "precios": list(precios),
+            "desde": min(precios), "imagenes": [], "slug": nombre.lower()}
+
+
+def catalogo():
+    out = []
+    for i in range(5):
+        out += [prod(f"Cel {i}", "celulares", precios=(100, 300 + i)), prod(f"TV {i}", "televisores", precios=(100, 250 + i)),
+                prod(f"Hel {i}", "heladeras", precios=(100, 900 + i)), prod(f"Moto {i}", "motos", precios=(100, 800 + i))]
+    return out
+
+
+def test_elige_4_con_al_menos_2_ganchos():
+    e = elegir_del_dia(catalogo(), {}, MIER)
+    assert len(e) == 4
+    assert sum(p["categoria"] in GANCHOS for p in e) >= 2
+
+
+def test_no_repite_categoria_seguida():
+    cats = [p["categoria"] for p in elegir_del_dia(catalogo(), {}, MIER)]
+    assert all(a != b for a, b in zip(cats, cats[1:]))
+
+
+def test_el_reel_lleva_el_mejor_gancho():
+    e = elegir_del_dia(catalogo(), {}, MIER)
+    assert e[2]["categoria"] in GANCHOS
+
+
+def test_no_repite_producto_en_14_dias():
+    usados = {"Cel 4": "2026-11-19", "Cel 3": "2026-11-18"}  # hace 13 y 14 días
+    nombres = [p["nombre"] for p in elegir_del_dia(catalogo(), usados, MIER)]
+    assert "Cel 4" not in nombres and "Cel 3" in nombres
+
+
+def test_solo_con_stock_y_2_tiendas():
+    ps = [prod("Sin stock", "celulares", stock=False), prod("Una tienda", "celulares", tiendas=1),
+          prod("Bueno", "celulares"), prod("Tele", "televisores")]
+    assert {p["nombre"] for p in elegir_del_dia(ps, {}, MIER)} == {"Bueno", "Tele"}
+
+
+def test_pocos_candidatos_devuelve_los_que_hay():
+    assert len(elegir_del_dia([prod("A", "celulares"), prod("B", "celulares")], {}, MIER)) == 2
+    assert elegir_del_dia([], {}, MIER) == []
+
+
+def test_franjas_un_miercoles():
+    e = elegir_del_dia(catalogo(), {}, MIER)
+    piezas = franjas_del_dia(e, MIER, elegir_carrusel(catalogo()))
+    assert [(x["franja"], x["formato"]) for x in piezas] == [("12", "enlace"), ("15", "enlace"), ("19", "reel"),
+                                                              ("21", "enlace")]
+
+
+def test_franjas_un_lunes_suma_carrusel_de_8():
+    e = elegir_del_dia(catalogo(), {}, LUNES)
+    piezas = franjas_del_dia(e, LUNES, elegir_carrusel(catalogo()))
+    car = [x for x in piezas if x["formato"] == "carrusel"]
+    assert len(car) == 1 and car[0]["franja"] == "12" and len(car[0]["productos"]) == 8
+    cats = [p["categoria"] for p in car[0]["productos"]]
+    assert all(a != b for a, b in zip(cats, cats[1:]))
+
+
+# ---------- Task 5: textos y plan del día ----------
+import redes_auto  # noqa: E402
+
+A17 = {**prod("Samsung A17 128GB", "celulares", tiendas=6, precios=(1394000, 1099000)), "slug": "samsung-a17-128gb",
+       "desdeTxt": "Gs. 1.099.000", "categoriaNombre": "Celulares"}
+ENLACE = "https://chetek.pages.dev/p/samsung-a17-128gb/?ref=facebook&v=x"
+
+
+def test_textos_instagram_empiezan_y_terminan_con_link_en_la_bio():
+    ig = redes_auto.textos_pieza(A17, "reel", ENLACE, "30/11/2026", 0)["instagram"]
+    assert ig.startswith("👆 Link en la bio") and ig.rstrip().endswith("👆 Link en la bio")
+    assert "Gs. 1.099.000" in ig
+
+
+def test_textos_facebook_llevan_el_enlace_al_principio_y_al_final():
+    fb = redes_auto.textos_pieza(A17, "enlace", ENLACE, "30/11/2026", 0)["facebook"].strip().splitlines()
+    assert ENLACE in fb[0] and ENLACE in fb[-1]
+
+
+def test_textos_sin_ahorras_hasta_y_con_aviso():
+    for k in range(4):
+        t = redes_auto.textos_pieza(A17, "enlace", ENLACE, "30/11/2026", k)
+        for red in ("facebook", "instagram", "tiktok"):
+            assert "ahorr" not in t[red].lower()
+            assert "Precios de las webs de cada tienda al 30/11/2026" in t[red]
+    assert "#" not in redes_auto.textos_pieza(A17, "enlace", ENLACE, "30/11/2026", 0)["facebook"]
+
+
+def test_plan_del_dia_con_enlaces_a_la_pagina_del_producto():
+    piezas, estado = redes_auto.planificar(catalogo(), {}, MIER, "chetek.pages.dev", "30/11/2026")
+    assert [p["franja"] for p in piezas] == ["12", "15", "19", "21"]
+    assert len({p["id"] for p in piezas}) == 4
+    p = piezas[0]
+    assert p["enlace"] == f"https://chetek.pages.dev/p/{p['producto']['slug']}/?ref=facebook&v={p['id']}"
+    assert all(p["estado"] == "pendiente" for p in piezas)
+    assert set(estado["usados"]) == {p["producto"]["nombre"] for p in piezas}
+    assert all(f == "2026-12-02" for f in estado["usados"].values())
+
+
+def test_plan_del_lunes_suma_carrusel_con_link_en_la_bio():
+    piezas, _ = redes_auto.planificar(catalogo(), {}, LUNES, "chetek.pages.dev", "30/11/2026")
+    car = [p for p in piezas if p["formato"] == "carrusel"][0]
+    assert car["textos"]["instagram"].startswith("👆 Link en la bio")
+    assert len(car["productos"]) == 8
+
+
+def test_repetir_el_mismo_dia_no_cambia_los_productos():
+    _, estado = redes_auto.planificar(catalogo(), {}, MIER, "chetek.pages.dev", "30/11/2026")
+    a, _ = redes_auto.planificar(catalogo(), {}, MIER, "chetek.pages.dev", "30/11/2026")
+    b, _ = redes_auto.planificar(catalogo(), estado, MIER, "chetek.pages.dev", "30/11/2026")
+    assert [p["id"] for p in a] == [p["id"] for p in b]
+    assert [p.get("producto", {}).get("nombre") for p in a] == [p.get("producto", {}).get("nombre") for p in b]
+
+
+# ---------- Task 6: publicar por franja ----------
+import json  # noqa: E402
+
+PY = redes_auto.PY
+
+
+def hora(h, m=0, dia=3):
+    return dt.datetime(2026, 12, dia, h, m, tzinfo=PY)
+
+
+def test_franja_actual():
+    assert redes_auto.franja_actual(hora(11, 0)) is None
+    assert redes_auto.franja_actual(hora(11, 20)) == "12"
+    assert redes_auto.franja_actual(hora(15, 10)) == "15"
+    assert redes_auto.franja_actual(hora(20, 0)) == "19"
+    assert redes_auto.franja_actual(hora(23, 59)) == "21"
+
+
+def _dia(tmp_path, estados):
+    d = tmp_path / "redes" / "2026-12-03"
+    d.mkdir(parents=True)
+    piezas = [{"id": f"2026-12-03-{f}-{fmt}", "franja": f, "formato": fmt, "estado": e, "textos": {}}
+              for (f, fmt), e in zip([("12", "enlace"), ("15", "enlace"), ("19", "reel"), ("21", "enlace")], estados)]
+    (d / "dia.json").write_text(json.dumps({"fecha": "2026-12-03", "piezas": piezas}), encoding="utf-8")
+    return d / "dia.json"
+
+
+def _leer(f):
+    return {p["franja"]: p["estado"] for p in json.loads(f.read_text(encoding="utf-8"))["piezas"]}
+
+
+class Publicador:
+    def __init__(self):
+        self.ids = []
+
+    def __call__(self, pieza, base):
+        self.ids.append(pieza["id"])
+        return ["Facebook"], []
+
+
+def test_publica_solo_aprobadas_de_franjas_vencidas(tmp_path, monkeypatch):
+    monkeypatch.setattr(redes_auto, "tg", lambda *a, **k: {})
+    f = _dia(tmp_path, ["aprobada", "aprobada", "aprobada", "pendiente"])
+    pub = Publicador()
+    redes_auto.publicar_franjas(tmp_path, 1, hora(15, 10), pub)
+    assert pub.ids == ["2026-12-03-12-enlace", "2026-12-03-15-enlace"]
+    assert _leer(f) == {"12": "publicada", "15": "publicada", "19": "aprobada", "21": "pendiente"}
+
+
+def test_no_publica_dos_veces(tmp_path, monkeypatch):
+    monkeypatch.setattr(redes_auto, "tg", lambda *a, **k: {})
+    _dia(tmp_path, ["aprobada", "pendiente", "pendiente", "pendiente"])
+    pub = Publicador()
+    redes_auto.publicar_franjas(tmp_path, 1, hora(12, 0), pub)
+    redes_auto.publicar_franjas(tmp_path, 1, hora(12, 5), pub)
+    assert pub.ids == ["2026-12-03-12-enlace"]
+
+
+def test_fin_del_dia_descarta_pendientes(tmp_path, monkeypatch):
+    monkeypatch.setattr(redes_auto, "tg", lambda *a, **k: {})
+    f = _dia(tmp_path, ["publicada", "pendiente", "rechazada", "aprobada"])
+    redes_auto.publicar_franjas(tmp_path, 1, hora(21, 0), Publicador())
+    assert _leer(f) == {"12": "publicada", "15": "vencida", "19": "rechazada", "21": "publicada"}
+
+
+def test_botones_aprobar_todas_y_rechazo_tardio(tmp_path):
+    f = _dia(tmp_path, ["publicada", "pendiente", "pendiente", "pendiente"])
+    redes_auto.marcar(tmp_path, "todas:2026-12-03")
+    redes_auto.marcar(tmp_path, "no:2026-12-03-12-enlace")   # ya publicada: no cambia
+    redes_auto.marcar(tmp_path, "no:2026-12-03-21-enlace")   # aprobada pero no publicada: se puede frenar
+    assert _leer(f) == {"12": "publicada", "15": "aprobada", "19": "aprobada", "21": "rechazada"}
+
+
+class Graph:
+    def __init__(self):
+        self.llamadas = []
+
+    def __call__(self, ruta, datos=None, metodo=None, archivos=None):
+        self.llamadas.append((ruta, dict(datos or {})))
+        return {"id": "123", "video_id": "v9", "success": True}
+
+
+def _cuentas():
+    return ("PAG", "TOKPAG", "IG", "TOK")
+
+
+def test_enlace_hace_scrape_y_feed(monkeypatch):
+    g = Graph()
+    monkeypatch.setattr(redes_auto, "graph", g)
+    pieza = {"formato": "enlace", "enlace": "https://chetek.pages.dev/p/x/?ref=facebook&v=1",
+             "textos": {"facebook": "hola"}, "imagenes": [], "video": None}
+    hechos, errores = redes_auto.publicar_pieza(pieza, None, _cuentas())
+    assert errores == [] and hechos == ["Facebook (enlace)"]
+    assert g.llamadas[0][1]["scrape"] == "true" and g.llamadas[0][1]["id"] == pieza["enlace"]
+    assert g.llamadas[1][0] == "PAG/feed" and g.llamadas[1][1]["link"] == pieza["enlace"]
+
+
+def test_reel_de_facebook_en_3_pasos(monkeypatch):
+    g, subidas = Graph(), []
+    monkeypatch.setattr(redes_auto, "graph", g)
+    monkeypatch.setattr(redes_auto, "_pedir", lambda url, datos=None, archivos=None, metodo=None, timeout=120,
+                        cabeceras=None: subidas.append((url, cabeceras)) or {"success": True})
+    monkeypatch.setattr(redes_auto, "_esperar_publicada", lambda urls, max_seg=600: None)
+    monkeypatch.setattr(redes_auto, "_publicar_ig", lambda *a, **k: ("Reel de Instagram", ""))
+    pieza = {"formato": "reel", "enlace": "https://e", "video": "https://v/reel.mp4", "imagenes": [],
+             "textos": {"facebook": "fb", "instagram": "ig"}}
+    hechos, errores = redes_auto.publicar_pieza(pieza, None, _cuentas())
+    assert errores == [] and hechos == ["Reel de Facebook", "Reel de Instagram"]
+    fases = [d.get("upload_phase") for r, d in g.llamadas if r == "PAG/video_reels"]
+    assert fases == ["start", "finish"]
+    assert subidas[0][0].endswith("/v9") and subidas[0][1]["file_url"] == "https://v/reel.mp4"
+
+
+# ---------- Task 7: resumen semanal ----------
+def test_resumen_cuenta_por_ref_y_categoria():
+    regs = [{"fecha": "2026-12-01", "origen": "facebook", "producto": "Samsung A17 128GB"},
+            {"fecha": "2026-12-02", "origen": "Facebook", "producto": "TV LG 50"},
+            {"fecha": "2026-12-02", "origen": "instagram", "producto": ""},
+            {"fecha": "2026-12-03", "origen": "grupos", "producto": "Producto que ya no está"},
+            {"fecha": "2026-11-20", "origen": "facebook", "producto": "Samsung A17 128GB"}]  # fuera de la semana
+    cats = {"Samsung A17 128GB": "celulares", "TV LG 50": "televisores"}
+    origen, categoria = redes_auto.contar_registros(regs, "2026-11-30", "2026-12-07", cats)
+    assert origen == {"facebook": 2, "instagram": 1, "grupos": 1}
+    assert categoria == {"celulares": 1, "televisores": 1, "sin producto": 2}
+
+
+# ---------- Revisión final ----------
+def test_no_se_rearma_un_dia_con_algo_publicado(tmp_path):
+    f = _dia(tmp_path, ["publicada", "pendiente", "pendiente", "pendiente"])
+    assert redes_auto.se_puede_rearmar(f) is False
+    f2 = _dia(tmp_path / "otro", ["aprobada", "pendiente", "pendiente", "rechazada"])
+    assert redes_auto.se_puede_rearmar(f2) is True
+    assert redes_auto.se_puede_rearmar(tmp_path / "no-existe.json") is True
+
+
+def test_si_el_trabajo_muere_publicando_no_se_reintenta(tmp_path, monkeypatch):
+    avisos = []
+    monkeypatch.setattr(redes_auto, "tg", lambda m, d=None, a=None: avisos.append(d.get("text", "")) or {})
+    f = _dia(tmp_path, ["aprobada", "pendiente", "pendiente", "pendiente"])
+
+    def muere(pieza, base):
+        assert _leer(f)["12"] == "publicando"  # quedó anotado antes de publicar
+        raise SystemExit("se cortó el trabajo")
+
+    try:
+        redes_auto.publicar_franjas(tmp_path, 1, hora(12, 0), muere)
+    except SystemExit:
+        pass
+    pub = Publicador()
+    redes_auto.publicar_franjas(tmp_path, 1, hora(15, 0), pub)
+    assert pub.ids == [] and _leer(f)["12"] == "revisar"
+    assert any("revisá" in a.lower() for a in avisos)
