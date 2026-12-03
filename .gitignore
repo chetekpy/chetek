@@ -4,3 +4,5 @@ data/*.db
 data/*.log
 .pytest_cache/
 reporte/
+.venv/
+.superpowers/
