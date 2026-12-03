@@ -20,7 +20,7 @@ from ..models import Oferta, PlanCuotas
 from .base import a_entero
 
 COLECCIONES = {"celulares": ["smartphones-1"], "televisores": ["televisores"], "heladeras": ["heladeras"],
-               "lavarropas": ["lavarropas"], "motos": ["motos"], "sommiers": ["sommier"],
+               "lavarropas": ["lavarropas"], "motos": ["motos"], "sommiers": ["sommier"], "aires": ["aires"],
                "muebles": ["muebles"]}
 
 _SELECT_RE = re.compile(r'id="card__installments-(\d+)"[^>]*>(.*?)</select>', re.S)

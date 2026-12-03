@@ -16,6 +16,10 @@ MARCAS = [
     "electrolux", "whirlpool", "consul", "brastemp", "midea", "mueller", "continental", "bgh", "tokyo",
     "electra", "enxuta", "mabe", "frigidaire", "gplus", "goldstar", "prae", "kenwood", "atlas", "colormaq",
     "suggar", "britania", "esmaltec", "beko", "hitachi", "speed", "comfee", "daewoo", "haier", "ge",
+    # aires
+    "carrier", "gree", "springer", "york", "trane", "fujitsu", "daikin", "hyundai", "sanyo", "philco", "elgin",
+    "westinghouse", "goodweather", "olimpo", "airwell", "surrey", "electra", "nakamura", "visivo", "jet", "vcp",
+    "vivion", "hdplay",
     # motos
     "kenton", "yamaha", "honda", "suzuki", "leopard", "star", "taiga", "motomel", "kawasaki", "bajaj",
     "tvs", "zanella", "mondial", "keller", "buler", "kymco", "royal", "benelli", "cfmoto", "hero", "vince",
@@ -78,6 +82,7 @@ def limpiar(t: str) -> str:
     t = re.sub(r"(?<=\d),(?=\d)", ".", t)  # 1,40 -> 1.40
     t = re.sub(r"[()\[\],;:+|]", " ", t)
     t = re.sub(r"\bsuper\s*spuma\b", "superspuma", t)  # "Super Spuma" y "SUPERSPUMA" son la misma marca
+    t = re.sub(r"\bhd\s*play\b", "hdplay", t)  # marca de aires "HD Play"
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -164,12 +169,44 @@ def _capacidad(t: str, cat: str) -> Optional[int]:
     return int(float(m.group(1).replace(",", "."))) if m else None
 
 
+# Aires acondicionados (Stefan, 03/12/2026). Sin freidoras "de aire", purificadores, cortinas de aire, climatizadores
+# evaporativos, colchones inflables ni kits de instalación.
+# "Acondicionador" solo puede ser de pelo: hace falta "de aire" o los BTU.
+AIRE_RE = (r"\b(aires? acondicionados?|acondicionador(es)? de aire|acond\.? (de )?aire|split)\b|"
+           r"\b(aire|aa|a\.a\.?|acondicionador|acond)(?!\w).*\d\s*btu")
+# Título que empieza como aire: ahí "sin kit de instalación", "gas ecológico" o "+ soporte" no lo descartan.
+EMPIEZA_AIRE_RE = r"(aires? acondicionados?|acondicionador(es)? de aire|acond\.? (de )?aire|split|aa|a\.a\.?)(?!\w)"
+NO_AIRE_RE = r"\b(freidora|purificador|cortina|compresor|colchon|inflable|climatizador|deshumidificador|ventilador)\b"
+NO_AIRE_SUELTO_RE = r"\b(kit|instalacion|canerias?|canos?|gas|limpiador|cobertor|funda|soporte)\b"
+TIPOS_AIRE = (("piso-techo", r"piso\s*/?\s*techo|\bp\s*/\s*t\b"), ("cassette", r"\bcas+et+e?\b"), ("ducto", r"\bductos?\b"),
+              ("portatil", r"\bportatil\b"), ("ventana", r"\bventana\b"), ("multi-split", r"\bmulti\s*-?\s*split\b"))
+
+
+def _btu(t: str) -> Optional[int]:
+    m = re.search(r"(?<![\d.])(\d{1,3})[.]?(\d{3})\s*btu", t)
+    if not m:  # "Haustec 60.000 Cassette": miles redondos sin decir BTU
+        m = re.search(r"(?<![\d.])(\d{1,3})[.]?(000)(?![\d.])", t)
+    n = int(m.group(1) + m.group(2)) if m else 0
+    return n if 5_000 <= n <= 200_000 else None
+
+
+def _clase_aire(t: str) -> str:
+    """'split-inverter', 'portatil-on-off', ... Sin decir inverter se toma como on/off (convencional)."""
+    tipo = next((nombre for nombre, pat in TIPOS_AIRE if re.search(pat, t)), "split")
+    inverter = re.search(r"\binverter\b", t)
+    return f"{tipo}-{'inverter' if inverter else 'on-off'}"
+
+
 def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
     t = limpiar(f"{titulo} {categoria_tienda or ''}")
     tt = limpiar(titulo)
     # "Cama sommier ..." (Tupi) es un sommier, no un mueble
     if re.match(r"(cama |juego (de )?)?(sommier|somier)\b", tt):
         return "sommiers"
+    # "Aire acondicionado ... sin kit", "Split TCL ... +soporte": es el aire, no un accesorio
+    if re.match(EMPIEZA_AIRE_RE, tt) and re.search(AIRE_RE, tt) and not re.search(NO_AIRE_RE, tt) \
+            and not re.match(r"split(er)?\s+(de|para|hdmi|usb)\b", tt):
+        return "aires"
     # Muebles que empiezan con la palabra del mueble (ej. "Rack TV Clásico", "Cabecera tapizada"): antes que accesorios
     es_mueble = re.search(rf"\b({MUEBLE_RE})\b", tt) and not re.search(NO_MUEBLE_RE, tt)
     if es_mueble and re.match(rf"({MUEBLE_RE})\b", tt):
@@ -183,6 +220,8 @@ def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
         return "accesorios"
     if re.search(r"\b(motosierra|motobomba|motoguadana|bicicleta)", tt) or re.search(r"\bmoto\b.*\b(a bateria|infantil|juguete)\b", tt):
         return "otros"
+    if re.search(AIRE_RE, tt) and not re.search(NO_AIRE_RE, tt) and not re.search(NO_AIRE_SUELTO_RE, tt):
+        return "aires"
     if re.search(r"\b(heladera|refrigerador|heladeras)\b", tt):
         return "heladeras"
     if re.search(r"\b(lavarropas?|lavasecarropas?|lavadora|lava y seca)\b", tt):
@@ -220,6 +259,8 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
     pulg = _pulgadas(t) if cat == "televisores" else None
     cap = _capacidad(t, cat)
     med = _medida(t) if cat == "sommiers" else None
+    if cat == "aires":
+        cap, med = _btu(t), _clase_aire(t)
     if med and re.search(r"\bcolch", t) and not re.search(r"\b(sommier|somier|juego|base)\b", t):
         med += "-solo-colchon"  # un colchón solo no es lo mismo que el juego base + colchón
     elif med and re.match(r"base\b", t) and not re.search(r"\bcolch", t):  # "base más colchón" es el juego
@@ -272,7 +313,8 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
         minimo = 6 if cat in ("televisores", "celulares") else 4
         if len(compacto) >= minimo and re.search(r"[a-z]", compacto) and re.search(r"\d{2}", compacto) \
                 and not re.fullmatch(r"\d+(gb|tb|mah|mp|hz|w|l|lt|lts|kg|cc|cm|btu|v|rpm)", compacto) \
-                and compacto not in ("4k", "5g"):
+                and compacto not in ("4k", "5g") \
+                and not re.fullmatch(r"r\d{2,3}a?|\d+btu\w*", compacto):  # gas refrigerante (R410A, R32)
             codigo = compacto.upper()
             break
     if cat in ("sommiers", "motos"):

@@ -104,7 +104,7 @@ def main() -> None:
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("recolectar")
     r.add_argument("--tiendas", default=",".join(PROTOTIPO))
-    r.add_argument("--categorias", default="celulares,televisores,heladeras,lavarropas,motos,sommiers,muebles")
+    r.add_argument("--categorias", default="celulares,televisores,heladeras,lavarropas,aires,motos,sommiers,muebles")
     r.add_argument("--limite", type=int, default=None)
     r.add_argument("--pausa", type=float, default=3.0, help="segundos entre pedidos a la misma tienda (±30 %%)")
     r.add_argument("--max-pedidos", type=int, default=2500, help="tope de pedidos por tienda (0 = sin tope)")

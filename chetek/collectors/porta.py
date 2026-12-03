@@ -28,6 +28,8 @@ CAT_SLUGS = {
     "televisores": re.compile(r"^(televisores?|tv|smart-tv|tvs)$"),
     "heladeras": re.compile(r"^(heladeras?|refrigeracion)$"),
     "lavarropas": re.compile(r"^(lavarropas|lavado|lavado-y-secado)$"),
+    # Alex 76, Electroban 303, González Giménez 127 y 248-250/493, Olier 87/90/91/198 (03/12/2026)
+    "aires": re.compile(r"^(aires?-acondicionados?|acondicionadores-(de-aire|split-[a-z]+|portatiles)|aire-(split|piso-techo|cassette|portatil))$"),
     "motos": re.compile(r"^(motos|motocicletas|motonetas)$"),
     "sommiers": re.compile(r"^(sommiers?|juegos?-de-sommier|sommier-juego-completo|colchones|camas-y-colchones)$"),
     # Olier: "muebles" viene vacío en el listado; los productos están en las subcategorías (30/11/2026)
