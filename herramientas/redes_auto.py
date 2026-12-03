@@ -579,9 +579,31 @@ def marcar(base, dato):
     f.write_text(json.dumps(dia, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def registrar_toques(base, updates, chat, webhook=None):
+    """Deja en redes/<fecha>/registro.txt qué recibió cada corrida (03/12: unos toques de Stefan nunca llegaron y no
+    quedó rastro). Si hay webhook, otro programa se está llevando los toques."""
+    if webhook is None:
+        try:
+            webhook = tg("getWebhookInfo").get("url") or ""
+        except Exception as e:
+            webhook = f"no se pudo ver ({e})"
+    ahora = dt.datetime.now(PY)
+    toques = [(u["callback_query"].get("data"), u["callback_query"].get("message", {}).get("chat", {}).get("id"))
+              for u in updates if u.get("callback_query")]
+    linea = (f"{ahora.isoformat(timespec='minutes')} aprobar: {len(updates)} mensajes, {len(toques)} toques "
+             f"{[d for d, _ in toques]}" + (f", de otro chat: {sum(c != chat for _, c in toques)}" if chat else ", sin chat")
+             + f", webhook: {webhook or 'ninguno'}")
+    print(linea)
+    f = base / "redes" / ahora.date().isoformat() / "registro.txt"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    with f.open("a", encoding="utf-8") as g:
+        g.write(linea + "\n")
+
+
 def aprobar(base):
     updates = tg("getUpdates", {"timeout": 0, "allowed_updates": json.dumps(["message", "callback_query"])})
     chat = chat_aprobaciones(base, updates)
+    registrar_toques(base, updates, chat)
     for u in updates:
         cb = u.get("callback_query")
         if not cb or not chat or cb.get("message", {}).get("chat", {}).get("id") != chat:
