@@ -14,9 +14,10 @@ robots.txt (29/11/2026) solo tiene reglas para los robots de Google y no prohíb
 
 PERO (29/11/2026): Cloudflare le muestra el desafío "Just a moment..." (403, cf-mitigated: challenge) a todo pedido
 que llega desde servidores como GitHub Actions, incluso a robots.txt. No se intenta pasarlo.
-Mientras tanto, Stefan guarda los precios a mano con un botón del navegador (web/tupi-boton.html): abre cada
-categoría como cualquier visitante, toca el botón y pega lo copiado en su planilla de Google "Chetek - precios Tupi".
-Si el sitio no responde, el recolector lee esa planilla (solo filas de los últimos días).
+Desde la PC de Stefan (03/12/2026) Tupi sí responde, así que una tarea de Windows corre herramientas/tupi_pc.py
+la noche antes de cada recolección: lee las categorías con este mismo recolector y sube los precios a la rama
+`datos` (tupi/precios.csv). De reserva queda el botón del navegador (web/tupi-boton.html), que pega en la planilla
+"Chetek - precios Tupi". Si el sitio no responde, el recolector lee las dos cosas (solo filas de los últimos días).
 """
 from __future__ import annotations
 
@@ -25,6 +26,7 @@ import html as htmlmod
 import io
 import os
 import re
+import subprocess
 import urllib.request
 from datetime import date, timedelta
 from typing import Iterator
@@ -114,8 +116,9 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
         n += 1
         yield o
     if n == 0:
-        filas = desde_planilla(leer_planilla(), tienda, categorias)
-        print(f"  [{tienda}] el sitio no respondió; {len(filas)} productos de la planilla de Stefan")
+        # lo que subió la PC primero y la planilla después: si un producto está en los dos el mismo día, gana la planilla
+        filas = desde_planilla(leer_archivo_datos() + "\n" + leer_planilla(), tienda, categorias)
+        print(f"  [{tienda}] el sitio no respondió; {len(filas)} productos de la PC y de la planilla de Stefan")
         yield from filas[:limite]
 
 
@@ -123,7 +126,9 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
 # ID de la planilla (está en su dirección: docs.google.com/spreadsheets/d/<ID>/edit).
 PLANILLA_ID = "12mFZkQs_wDByqBVLF-FK1M2Pipfapa8QCBmI1tIYq5M"
 COLUMNAS = ["fecha", "codigo", "titulo", "enlace", "contado", "antes", "cuotas", "stock", "categoria"]
-DIAS_VIGENCIA = 10  # una fila sirve hasta 10 días (cubre la recolección del lunes y la del jueves)
+# Una fila sirve hasta 4 días: alcanza si la PC corrió la noche anterior (o el fin de semana), y si no, Tupi queda
+# afuera de esa recolección en vez de mostrar un precio viejo como si fuera de hoy.
+DIAS_VIGENCIA = 4
 _PLAN_RE = re.compile(r"(\d+)\s*x\s*([\d.]+)")
 
 
@@ -143,6 +148,35 @@ def leer_planilla() -> str:
             return r.read().decode("utf-8", "replace")
     except Exception as e:
         print(f"  [tupi] no se pudo leer la planilla de precios ({type(e).__name__})")
+        return ""
+
+
+# --- Precios que sube la PC de Stefan (herramientas/tupi_pc.py) a la rama `datos` ---
+ARCHIVO_DATOS = "tupi/precios.csv"
+
+
+def a_texto(ofertas, fecha: date) -> str:
+    """Ofertas -> CSV con las mismas columnas de la planilla (así las lee desde_planilla)."""
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(COLUMNAS)
+    for o in ofertas:
+        w.writerow([fecha.isoformat(), o.sku_tienda, o.titulo, o.url, o.precio_contado, o.precio_lista or "",
+                    " ".join(f"{p.n_cuotas}x{p.monto_cuota}" for p in o.planes),
+                    "si" if o.en_stock else "", o.categoria_tienda or ""])
+    return buf.getvalue()
+
+
+def leer_archivo_datos() -> str:
+    """tupi/precios.csv de la rama `datos` del propio repo (vía git). Si no está o no se puede, nada."""
+    def git(*a):
+        return subprocess.run(["git", *a], capture_output=True, text=True, encoding="utf-8",
+                              timeout=120, check=True).stdout
+    try:
+        git("fetch", "--quiet", "--depth=1", "origin", "datos")
+        return git("show", f"FETCH_HEAD:{ARCHIVO_DATOS}")
+    except Exception as e:
+        print(f"  [tupi] sin precios subidos desde la PC ({type(e).__name__})")
         return ""
 
 

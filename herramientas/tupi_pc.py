@@ -1,0 +1,102 @@
+"""Lee los precios de Tupi desde la PC de Stefan y los sube a la rama `datos` (tupi/precios.csv).
+
+Tupi le muestra el desafío de Cloudflare a GitHub, pero no a una PC de casa. Este programa lo corre una tarea de
+Windows ("Chetek - precios Tupi", ver herramientas/instalar_tarea_tupi.ps1) el domingo y el miércoles a las 20:00,
+la noche antes de cada recolección. Si la PC estaba apagada, Windows lo corre apenas se prende.
+
+Lee igual que el recolector de GitHub: mismo robot (ChetekBot), respeta robots.txt y va despacio (~3 s por página).
+No se disfraza ni intenta pasar ningún desafío: si Tupi bloquea, termina con error y queda el botón del navegador.
+
+Uso:  .venv\\Scripts\\python herramientas\\tupi_pc.py            (lee y sube)
+      .venv\\Scripts\\python herramientas\\tupi_pc.py --sin-subir (solo lee y guarda data/tupi-precios.csv)
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import subprocess
+import sys
+import tempfile
+import time
+from datetime import date, datetime
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ))
+
+from chetek.collectors import tupi  # noqa: E402
+from chetek.http import Cliente  # noqa: E402
+
+CATEGORIAS = ["celulares", "televisores", "heladeras", "lavarropas", "motos", "sommiers", "muebles"]
+LOG = RAIZ / "data" / "tupi-pc.log"
+
+
+def log(msg: str) -> None:
+    linea = f"{datetime.now():%Y-%m-%d %H:%M} {msg}"
+    print(linea, flush=True)
+    LOG.parent.mkdir(exist_ok=True)
+    with LOG.open("a", encoding="utf-8") as f:
+        f.write(linea + "\n")
+
+
+def git(*a: str, env: dict | None = None) -> str:
+    return subprocess.run(["git", "-C", str(RAIZ), *a], capture_output=True, text=True, encoding="utf-8",
+                          timeout=300, check=True, env=env).stdout.strip()
+
+
+def subir(texto: str, n: int) -> None:
+    """Agrega un commit a la rama `datos` con solo tupi/precios.csv cambiado, sin tocar la carpeta de trabajo."""
+    with tempfile.TemporaryDirectory() as tmp:
+        archivo = Path(tmp) / "precios.csv"
+        archivo.write_bytes(texto.encode("utf-8"))
+        env = {**os.environ, "GIT_INDEX_FILE": str(Path(tmp) / "index")}
+        for intento in range(1, 4):
+            git("fetch", "--quiet", "origin", "datos")
+            padre = git("rev-parse", "FETCH_HEAD")
+            git("read-tree", padre, env=env)
+            blob = git("hash-object", "-w", str(archivo))
+            git("update-index", "--add", "--cacheinfo", f"100644,{blob},{tupi.ARCHIVO_DATOS}", env=env)
+            arbol = git("write-tree", env=env)
+            if arbol == git("rev-parse", f"{padre}^{{tree}}"):
+                log("los precios son iguales a los que ya estaban subidos; no hace falta subir nada")
+                return
+            commit = git("commit-tree", arbol, "-p", padre, "-m", f"Tupi desde la PC: {n} productos ({date.today()})")
+            try:
+                git("push", "--quiet", "origin", f"{commit}:refs/heads/datos")
+                log(f"subido a la rama datos ({commit[:7]})")
+                return
+            except subprocess.CalledProcessError as e:
+                log(f"no se pudo subir (intento {intento}): {e.stderr.strip()[:200]}")
+                time.sleep(20)
+        raise RuntimeError("no se pudo subir a la rama datos después de 3 intentos")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--sin-subir", action="store_true", help="solo leer y guardar data/tupi-precios.csv")
+    ap.add_argument("--pausa", type=float, default=3.0)
+    args = ap.parse_args()
+
+    log("leyendo Tupi...")
+    inicio = time.time()
+    ofertas = list(tupi.recolectar_sitio(Cliente(pausa=args.pausa), "tupi", "https://www.tupi.com.py", CATEGORIAS))
+    log(f"{len(ofertas)} productos en {(time.time() - inicio) / 60:.0f} min")
+    if not ofertas:
+        log("ERROR: Tupi no entregó productos (¿bloqueo?). No se sube nada; usá el botón del navegador.")
+        return 1
+
+    texto = tupi.a_texto(ofertas, date.today())
+    (RAIZ / "data" / "tupi-precios.csv").write_bytes(texto.encode("utf-8"))
+    if args.sin_subir:
+        log("guardado en data/tupi-precios.csv (sin subir)")
+        return 0
+    try:
+        subir(texto, len(ofertas))
+    except Exception as e:
+        log(f"ERROR al subir: {type(e).__name__}: {e}")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

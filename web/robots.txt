@@ -2,3 +2,4 @@ User-agent: *
 Disallow: /redes.html
 Disallow: /historial/
 Disallow: /tupi-boton.html
+Disallow: /tupi/
