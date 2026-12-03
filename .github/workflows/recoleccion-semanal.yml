@@ -87,7 +87,8 @@ jobs:
           mkdir -p ../datos/historial ../datos/reporte
           cp salida/historial/*.csv ../datos/historial/
           cp salida/reporte/* ../datos/reporte/
+          python herramientas/paginas_producto.py ../datos
           cd ../datos
-          git add historial reporte
+          git add historial reporte p
           git commit -m "Recolección $(date -u +%F)" || exit 0
           git push origin datos

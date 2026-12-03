@@ -18,7 +18,8 @@
   const params = new URLSearchParams(location.search);
   const origen = params.get("ref") || (document.referrer ? new URL(document.referrer).hostname : "directo");
 
-  let PRODS = [], UNICAS = [], OFERTAS = [], cat = "", pendiente = null;
+  let PRODS = [], UNICAS = [], OFERTAS = [], cat = "", pendiente = null, FIJO = null;
+  const PRODUCTO = window.CHETEK_PRODUCTO || null; // lo pone la página p/<slug>/index.html
   const PASO = 100;
   let limite = PASO;
   const buscar = (id) => PRODS.find((x) => x.id === id) || UNICAS.find((x) => x.id === id);
@@ -42,8 +43,9 @@
       </div>`;
     }
     if (!registrado()) {
+      // Precio de gancho a la vista (el mismo que muestran las redes); la tienda y las cuotas, con registro.
       return `<div class="mejores bloq">
-        <div class="caja"><div class="et">Más barato al contado</div><div class="pr">Gs. ●.●●●.●●●</div><div class="ti">en 🔒 ●●●●●●</div></div>
+        <div class="caja"><div class="et">Desde, al contado</div><div class="pr gancho">${D.gs(p.desde)}</div><div class="ti">en 🔒 ●●●●●●</div></div>
         <div class="caja"><div class="et">Más barato en cuotas</div><div class="pr">●● × Gs. ●●●.●●●</div><div class="ti">en 🔒 ●●●●●●</div></div>
       </div>`;
     }
@@ -67,8 +69,10 @@
       <button class="btn ver" type="button">${reg ? "Ver detalle" : "¿En qué tienda y a qué precio? Ver gratis"}</button>
     </article>`;
     }
-    return `<article class="prod" data-id="${esc(p.id)}">
+    const fijo = p === FIJO;
+    return `<article class="prod${fijo ? " destacado" : ""}" data-id="${esc(p.id)}">
       <div class="cat">${esc(D.CATEGORIAS[p.categoria] || p.categoria)} · en ${p.ofertas.length} tiendas</div>
+      ${fijo && p.imagen ? `<img class="foto" src="${esc(p.imagen)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
       <h3>${esc(p.nombre)}</h3>
       ${cajas(p)}
       ${p.ahorro > 0 ? `<div class="ahorro">Entre tiendas hay hasta <b>${D.gs(p.ahorro)}</b> de diferencia al contado.</div>` : ""}
@@ -102,7 +106,13 @@
   function mostrar() {
     const q = D.sinAcentos($("q").value.trim());
     let lista;
-    if (!q && !cat) {
+    if (!q && !cat && FIJO) {
+      // Página propia de un producto (p/<slug>/): ese producto primero y abajo otras ofertas de la semana.
+      lista = [FIJO, ...OFERTAS.filter((p) => p !== FIJO).slice(0, 6)];
+      $("titulo").textContent = FIJO.nombre;
+      $("nota").textContent = `Desde ${D.gs(FIJO.desde)} al contado, en ${FIJO.ofertas.length} tiendas. ` +
+        (registrado() ? "Mirá en cuál te conviene, al contado y en cuotas 👇" : "¿En cuál? Miralo gratis 👇");
+    } else if (!q && !cat) {
       lista = OFERTAS;
       $("titulo").textContent = "Las mejores ofertas de la semana";
       $("nota").textContent = "Los productos con más diferencia de precio entre tiendas. Buscá cualquier otro arriba.";
@@ -194,6 +204,18 @@
     PRODS = prods; UNICAS = unicas || []; OFERTAS = D.mejoresOfertas(prods);
     if (fecha) $("fecha").textContent = ` el ${D.fechaLinda(fecha)}`;
     if (params.get("q")) $("q").value = params.get("q");
+    if (PRODUCTO) {
+      FIJO = PRODS.concat(UNICAS).find((p) => p.nombre === PRODUCTO.nombre) || null;
+      if (!FIJO) {
+        // Publicación vieja: el producto ya no está en la comparación de esta semana.
+        // Busca con las primeras palabras del nombre (marca y modelo), achicando hasta que aparezca algo.
+        const pal = PRODUCTO.nombre.split(/\s+/).slice(0, 3);
+        while (pal.length > 1 && !PRODS.concat(UNICAS).some((p) => pal.every((w) => p.texto.includes(D.sinAcentos(w))))) pal.pop();
+        $("q").value = pal.join(" ");
+        $("lista").insertAdjacentHTML("beforebegin", `<div class="aviso-viejo">El precio que viste era del ${esc(D.fechaLinda(PRODUCTO.fecha))}. Mirá los precios de hoy de productos parecidos:</div>`);
+      }
+    }
     chips(); mostrar();
+    if (FIJO && registrado()) { const art = document.querySelector(`.prod[data-id="${CSS.escape(FIJO.id)}"]`); if (art) abrir(art); }
   }).catch(() => { $("nota").textContent = "No pudimos cargar los precios. Probá recargar la página en un rato."; });
 })();
