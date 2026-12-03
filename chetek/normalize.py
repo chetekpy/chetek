@@ -241,7 +241,8 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
     if cat == "sommiers":
         # "B+C+C" (base + colchón + cabecera), abreviaturas de color y "completo" no cambian el modelo
         quitar |= {"floreado", "bordo", "cm", "completo", "b", "c", "cab", "cabecera", "bei", "cel", "rs", "ng", "az",
-                   "brd", "gr", "mr", "beige", "cama", "mas", "resortes", "bonell", "alm", "2alm", "almohadas"}
+                   "brd", "gr", "mr", "beige", "cama", "mas", "resortes", "bonell", "alm", "2alm", "almohadas",
+                   "por", "separado"}  # juegos armados de Koala: "(base + colchón, por separado)"
         t = re.sub(r"(?<=[a-z])\.", " ", t)  # "BEI." -> "bei"
         t = re.sub(r"\bpillow ?top\b", "pt", t)
         t = re.sub(r"\bpremiun\b", "premium", t)
