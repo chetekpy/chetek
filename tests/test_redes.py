@@ -236,3 +236,16 @@ def test_reel_de_facebook_en_3_pasos(monkeypatch):
     fases = [d.get("upload_phase") for r, d in g.llamadas if r == "PAG/video_reels"]
     assert fases == ["start", "finish"]
     assert subidas[0][0].endswith("/v9") and subidas[0][1]["file_url"] == "https://v/reel.mp4"
+
+
+# ---------- Task 7: resumen semanal ----------
+def test_resumen_cuenta_por_ref_y_categoria():
+    regs = [{"fecha": "2026-12-01", "origen": "facebook", "producto": "Samsung A17 128GB"},
+            {"fecha": "2026-12-02", "origen": "Facebook", "producto": "TV LG 50"},
+            {"fecha": "2026-12-02", "origen": "instagram", "producto": ""},
+            {"fecha": "2026-12-03", "origen": "grupos", "producto": "Producto que ya no está"},
+            {"fecha": "2026-11-20", "origen": "facebook", "producto": "Samsung A17 128GB"}]  # fuera de la semana
+    cats = {"Samsung A17 128GB": "celulares", "TV LG 50": "televisores"}
+    origen, categoria = redes_auto.contar_registros(regs, "2026-11-30", "2026-12-07", cats)
+    assert origen == {"facebook": 2, "instagram": 1, "grupos": 1}
+    assert categoria == {"celulares": 1, "televisores": 1, "sin producto": 2}

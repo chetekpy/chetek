@@ -11,6 +11,7 @@ Variables de entorno: TELEGRAM_TOKEN, META_TOKEN y (opcional) TELEGRAM_CHAT_ID.
 Si falta TELEGRAM_CHAT_ID, el primer chat que le escriba /start al bot queda como el de aprobaciones.
 """
 import base64
+import csv
 import datetime as dt
 import functools
 import http.server
@@ -623,6 +624,28 @@ TAREAS = [  # una tarea gratis por semana para Stefan, que es lo que más hace c
 ]
 
 
+def contar_registros(regs, desde, hasta, categorias):
+    """Registros de la semana por "Llegó desde" (ref) y por categoría del producto que miraba al registrarse."""
+    origen, categoria = {}, {}
+    for r in regs:
+        if not desde <= r["fecha"] < hasta:
+            continue
+        o = (r.get("origen") or "directo").lower()
+        origen[o] = origen.get(o, 0) + 1
+        c = categorias.get(r.get("producto") or "", "sin producto")
+        categoria[c] = categoria.get(c, 0) + 1
+    return origen, categoria
+
+
+def _categorias(base):
+    """Nombre de producto → categoría, del reporte más reciente."""
+    try:
+        with open(base / "reporte" / "comparacion.csv", encoding="utf-8") as f:
+            return {r["producto"]: r["categoria"] for r in csv.DictReader(f)}
+    except OSError:
+        return {}
+
+
 def _registros():
     """Fechas y origen de cada registro, desde la planilla (Apps Script). None si todavía no está disponible."""
     cfg = (AQUI.parent / "web" / "config.js").read_text()
@@ -693,16 +716,16 @@ def resumen(base, chat=None):
         sem = [r for r in regs if desde <= r["fecha"] < hoy.isoformat()]
         prev = sum(antes <= r["fecha"] < desde for r in regs)
         del_mes = sum(r["fecha"].startswith(mes) for r in regs)
-        origen = {}
-        for r in sem:
-            o = (r.get("origen") or "directo").lower()
-            origen[o] = origen.get(o, 0) + 1
+        origen, por_cat = contar_registros(regs, desde, hoy.isoformat(), _categorias(base))
         tend = "⬆️" if len(sem) > prev else ("⬇️" if len(sem) < prev else "➡️")
         lineas.append(f"\n👤 Registros nuevos: {len(sem)} esta semana {tend} (la anterior: {prev}). Total: {len(regs)}.")
         if meta.get("registros"):
             lineas.append(f"{_semaforo(del_mes, meta['registros'], avance)} Meta del mes: {del_mes} de {meta['registros']}.")
         if origen:
             lineas.append("De dónde llegaron: " + ", ".join(f"{k} {v}" for k, v in sorted(origen.items(), key=lambda x: -x[1])))
+        if any(c != "sin producto" for c in por_cat):
+            lineas.append("Qué miraban al registrarse: " + ", ".join(
+                f"{k} {v}" for k, v in sorted(por_cat.items(), key=lambda x: -x[1])))
 
     # 2. Seguidores y mejor pieza
     try:
@@ -730,9 +753,9 @@ def resumen(base, chat=None):
 
     # 3. Constancia
     piezas = []
-    for f in (base / "redes").glob("20*/pieza.json"):
+    for f in (base / "redes").glob("20*/dia.json"):
         if desde <= f.parent.name[:10] < hoy.isoformat():
-            piezas.append(json.loads(f.read_text(encoding="utf-8"))["estado"])
+            piezas += [p["estado"] for p in json.loads(f.read_text(encoding="utf-8"))["piezas"]]
     if piezas:
         ok = piezas.count("publicada")
         lineas.append(f"\n📅 Piezas: {ok} de {len(piezas)} publicadas"
