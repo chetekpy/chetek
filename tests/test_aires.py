@@ -64,6 +64,13 @@ def test_agrupa_aires_iguales_y_separa_distintos():
     assert g.categoria == "aires" and g.nombre == "Aire Electrolux Split 12000 BTU Inverter"
 
 
+def test_aire_sin_marca_o_sin_btu_no_rompe_el_nombre():
+    """Recolección #13 (03/12): un aire sin marca reconocida cortó todo el reporte."""
+    gs = agrupar([_o("electrojet", "Split XYZW 12.000 BTU F/C", 2_000_000),
+                  _o("wilmar", "AIRE SPLIT HAUSTEC TSWEES-18R", 3_000_000)])
+    assert sorted(g.nombre for g in gs) == ["AIRE SPLIT HAUSTEC TSWEES-18R", "Split XYZW 12.000 BTU F/C"]
+
+
 def test_codigos_distintos_no_se_juntan():
     gs = agrupar([
         _o("tupi", "Aire Split Samsung 12000 BTU Inverter AR12TVHZDWK", 3_000_000),
