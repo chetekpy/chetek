@@ -47,7 +47,7 @@ python -m pytest -q
 
 ## Recolección semanal automática
 
-`.github/workflows/recoleccion-semanal.yml` corre **cada lunes, a una hora al azar entre las 03:00 y las 06:00 (hora de Paraguay)**, una tienda por job
+`.github/workflows/recoleccion-semanal.yml` corre **martes y jueves a las 00:01 (hora de Paraguay)**, una tienda por job
 en paralelo. Al terminar guarda en la rama `datos`:
 
 - `historial/AAAA-MM-DD.csv`: foto de todos los precios de esa semana (contado, lista y planes de cuotas).
@@ -78,7 +78,7 @@ y se publica gratis en **Cloudflare Pages** (rama de producción: `datos`, sin c
 - `index.html` + `app.js`: buscador y "las mejores ofertas de la semana". Sin registro se ve el producto, en cuántas
   tiendas está y la diferencia de precio; la tienda más barata, los precios y la tabla con todas las
   tiendas se ven recién después de dejar nombre y celular (con consentimiento; la CI no se pide).
-- `redes.html` (nunca muestra la tienda más barata ni su precio): arma solo, con los precios del último lunes, 12 imágenes 1080×1350 para Instagram/Facebook,
+- `redes.html` (nunca muestra la tienda más barata ni su precio): arma solo, con los últimos precios, 12 imágenes 1080×1350 para Instagram/Facebook,
   un video vertical para TikTok/Reels y el texto de la publicación.
 - `privacidad.html`: política de privacidad. `config.js`: dirección del registro, contacto y dirección pública.
 - Registros: `registro/apps-script.gs` guarda cada registro en una planilla privada de Google
@@ -92,7 +92,7 @@ Probar en la compu: copiar `web/*` y un `reporte/comparacion.csv` a una carpeta 
 `.github/workflows/redes-agente.yml` publica solo en Facebook e Instagram, con aprobación por Telegram:
 
 - **08:30 (hora de Paraguay)**: arma la pieza del día con los últimos precios y la manda al bot de Telegram con
-  los botones *Aprobar* / *Rechazar*. Si hay precios nuevos (lunes y jueves): carrusel de 10 imágenes + video
+  los botones *Aprobar* / *Rechazar*. Si hay precios nuevos (martes y jueves): carrusel de 10 imágenes + video
   vertical (Reel). Los otros días: una de las 10 mejores ofertas. El video llega también para subirlo a mano a
   TikTok y YouTube Shorts.
 - **09:00, 12:00, 17:00 y 20:00**: lee los botones y publica lo aprobado (Facebook: fotos y video; Instagram:
