@@ -4,6 +4,7 @@ Reglas (conservadoras, para no mezclar productos distintos):
 1. Mismo EAN -> mismo producto.
 2. Televisores: misma marca + mismo código de modelo (ignorando sufijos regionales),
    o misma marca + pulgadas + mismos tokens de modelo.
+   Tokyo: además, el modelo del catálogo oficial (ver referencias.py), aunque cada tienda lo escriba distinto.
 3. Celulares: misma marca + misma capacidad + mismas palabras de variante (pro, max, 5g...)
    + tokens de modelo iguales o muy parecidos (rapidfuzz >= 95). El color se ignora.
 """
@@ -16,6 +17,7 @@ from rapidfuzz import fuzz
 
 from .models import Oferta
 from .normalize import Atributos, atributos
+from .referencias import modelo_oficial, nombre as nombre_oficial
 
 
 @dataclass
@@ -130,6 +132,16 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
         for j in idx[1:]:
             uf.union(idx[0], j)
 
+    # Mismo modelo del catálogo oficial de la marca (Tokyo): se unen aunque cada tienda lo escriba distinto
+    oficial = [modelo_oficial(o.titulo, a.marca, a.categoria) for o, a in zip(ofertas, attrs)]
+    por_oficial = defaultdict(list)
+    for i, k in enumerate(oficial):
+        if k:
+            por_oficial[k].append(i)
+    for idx in por_oficial.values():
+        for j in idx[1:]:
+            uf.union(idx[0], j)
+
     bloques = defaultdict(list)
     for i, a in enumerate(attrs):
         if a.categoria == "celulares" and a.marca and a.almacenamiento_gb:
@@ -152,6 +164,8 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
         for x in range(len(idx)):
             for y in range(x + 1, len(idx)):
                 i, j = idx[x], idx[y]
+                if oficial[i] and oficial[j] and oficial[i] != oficial[j]:
+                    continue  # dos modelos oficiales distintos
                 if uf.find(i) != uf.find(j) and cmp(attrs[i], attrs[j]):
                     uf.union(i, j)
 
@@ -162,7 +176,11 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
     grupos = []
     for raiz, idx in miembros.items():
         a = attrs[idx[0]]
-        if a.categoria == "celulares":
+        claves = Counter(oficial[i] for i in idx if oficial[i])
+        nombre = nombre_oficial(claves.most_common(1)[0][0]) if claves else None  # del catálogo de la marca
+        if nombre:
+            pass
+        elif a.categoria == "celulares":
             nombre = f"{(a.marca or '').title()} {' '.join(a.modelo_tokens).upper()} {a.almacenamiento_gb}GB".strip()
         elif a.categoria == "televisores":
             cod = _codigo_base(a.codigo_modelo)

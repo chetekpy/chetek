@@ -1,6 +1,7 @@
 """Normalización de títulos: marca, modelo, capacidad, RAM, pulgadas, categoría."""
 from __future__ import annotations
 
+import html
 import re
 import unicodedata
 from dataclasses import dataclass
@@ -76,8 +77,8 @@ def sin_acentos(t: str) -> str:
 
 
 def limpiar(t: str) -> str:
-    t = sin_acentos(t.lower())
-    t = t.replace('"', " pulg ").replace("”", " pulg ").replace("''", " pulg ")
+    t = sin_acentos(html.unescape(t).lower())  # Nissei: "Tokyo 32&quot;"
+    t = t.replace('"', " pulg ").replace("”", " pulg ").replace("″", " pulg ").replace("''", " pulg ")
     t = re.sub(r"\b(pro|max|ultra|note)\+", r"\1 plus", t)  # "Pro+" es otra versión
     t = re.sub(r"(?<=\d),(?=\d)", ".", t)  # 1,40 -> 1.40
     t = re.sub(r"[()\[\],;:+|]", " ", t)
@@ -153,7 +154,7 @@ def _medida(t: str) -> Optional[str]:
 
 def _capacidad(t: str, cat: str) -> Optional[int]:
     pats = {"heladeras": r"\b(\d{2,3})\s*(?:l|lt|lts|litros?)\b",
-            "lavarropas": r"\b(\d{1,2}(?:[.,]\d)?)\s*(?:kg|kilos?|kgs)\b",
+            "lavarropas": r"\b(\d{1,2}(?:[.,]\d)?)\s*(?:kg|kilos?|kgs|kls|k)\b",  # "6K.1000RPM", "7 KLS"
             "motos": r"\b(\d{2,4})\s*(?:cc)?\b"}
     if cat not in pats:
         return None
@@ -299,6 +300,10 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
         t = re.sub(r"\bs\s*/\s*pt\b|\bsin pt\b", " ", t)  # "S/PT" = sin pillow top (el modelo común)
         if re.search(r"\b(premium|top plus)\b", t):
             t = re.sub(r"\bpt\b", " ", t)  # Koala Premium y Top Plus siempre son pillow top
+    if cat == "televisores":
+        # Lo que unas tiendas dicen y otras no ("Frameless", "C/Chromecast incluido"): no es el modelo
+        quitar |= {"frameless", "chromecast", "cromecast", "incluido", "integrado", "wifi", "bluetooth", "hdmi", "usb",
+                   "c", "in", "mod", "5.0", str(pulg)}
     quitar |= {str(y) for y in range(2018, 2031)}
     t2 = re.sub(r"\b\d+\s*(gb|tb)\b|\b\d+\s*/\s*\d+\s*gb\b|\b\d{2,3}\s*pulg\b|/", " ", t)
     # medidas primero ("160 x 200cm", "1,40 x 1,90"), después las unidades sueltas
