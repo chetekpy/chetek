@@ -1,5 +1,5 @@
 # Publica la página web: copia la carpeta web/ a la rama `datos`, que es la que sirve Cloudflare Pages
-# junto con los precios de cada lunes y jueves (reporte/ e historial/).
+# junto con los precios de cada martes y jueves (reporte/ e historial/).
 name: Publicar página web
 
 on:

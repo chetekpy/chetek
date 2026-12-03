@@ -58,18 +58,18 @@ def comparar(args) -> None:
     excl = exclusivas(grupos)
     escribir_csv(excl, os.path.join(args.salida, "exclusivas.csv"))  # sección "Solo en 1 tienda" de la web
     escribir_html(comp, os.path.join(args.salida, "comparacion.html"), resumen)
-    escribir_info(os.path.join(args.salida, "info.json"), ofertas, comp)
+    escribir_info(os.path.join(args.salida, "info.json"), ofertas, comp, args.fecha)
     from .collectors import chacomer
     chacomer.escribir_estado_enlaces(os.path.join(args.salida, "chacomer-enlaces.csv"), ofertas)
     print(f"{len(ofertas)} ofertas, {len(grupos)} productos, {len(comp)} en 2+ tiendas, "
           f"{len(excl)} solo en 1 tienda -> {args.salida}/")
 
 
-def escribir_info(ruta: str, ofertas, comp) -> None:
+def escribir_info(ruta: str, ofertas, comp, fecha: str | None = None) -> None:
     """Fecha y totales de la corrida, para la página web (muestra "precios del dd/mm/aaaa")."""
     import json
     from datetime import date
-    info = {"fecha": date.today().isoformat(), "ofertas": len(ofertas), "productos_comparables": len(comp),
+    info = {"fecha": fecha or date.today().isoformat(), "ofertas": len(ofertas), "productos_comparables": len(comp),
             "tiendas": sorted({o.tienda for o in ofertas})}
     with open(ruta, "w", encoding="utf-8") as f:
         json.dump(info, f, ensure_ascii=False)
@@ -111,6 +111,7 @@ def main() -> None:
     r.set_defaults(fn=recolectar)
     c = sub.add_parser("comparar")
     c.add_argument("--salida", default="reporte")
+    c.add_argument("--fecha", default=None, help="fecha de los precios, AAAA-MM-DD (por defecto, hoy)")
     c.set_defaults(fn=comparar)
     e = sub.add_parser("exportar")
     e.add_argument("--salida", default="historial")

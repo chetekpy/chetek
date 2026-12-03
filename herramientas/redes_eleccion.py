@@ -11,7 +11,7 @@ GANCHOS = ("celulares", "televisores")  # sumar "tecnologia" cuando el recolecto
 DIAS_SIN_REPETIR = 14
 FRANJAS = ["12", "15", "19", "21"]
 FRANJA_REEL = "19"
-DIAS_CARRUSEL = (0, 3)  # lunes y jueves, cuando hay precios nuevos
+DIAS_CARRUSEL = (1, 3)  # martes y jueves, cuando hay precios nuevos
 
 
 def _rango(p: dict) -> tuple:

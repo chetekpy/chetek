@@ -44,7 +44,7 @@ li{{margin:6px 0}}
     <ul>
 {categorias}
     </ul>
-    <p class="nota">Alcanza con pegar cada producto una vez: Chetek vuelve a mirar su precio en cada recolección (lunes y jueves).
+    <p class="nota">Alcanza con pegar cada producto una vez: Chetek vuelve a mirar su precio en cada recolección (martes y jueves).
     Si un enlace deja de funcionar, la columna B de la planilla lo avisa. El botón solo copia lo que ya estás viendo en
     la pantalla: no entra a otras páginas ni cambia nada en Chacomer.</p>
   </div>
