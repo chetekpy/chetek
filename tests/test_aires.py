@@ -12,7 +12,6 @@ def test_reconoce_aires():
               "AIRE ACONDICIONADO PORTATIL TOKYO 12000BTU",
               "Aire Portátil Tokyo 12000 BTU c/control",                     # Gonzalito
               "AIRE HAUSTEC 18.000 BTU F/C SPLIT",                           # Big Center
-              "AA COMPACTO TOKYO TRCT150CWN1 150000BTU 380-415V",            # Universo
               "AIRE ACOND. GOODWEATHER 18000BTU R410",                      # Electromax
               "AIRE ACONDICIONADO JAM PISO TECHO 60000 BTU CONVENCIONAL FRIO/CALOR SIN KIT DE INSTALACION",  # Tupi
               "Acondicionador de Aire Midas 18.000 btu gas ecológico",       # González Giménez
@@ -26,7 +25,11 @@ def test_no_son_aires():
               "Soporte para aire acondicionado split", "Control remoto universal para aire acondicionado",
               "Compresor de aire 50L", "Colchón de aire inflable 2 plazas", "Climatizador evaporativo Tokyo",
               "Kit de instalación para aire acondicionado 3 metros",
-              "ACONDICIONADOR PANTENE 400ML", "Shampoo y acondicionador Sedal"]:  # Tupi categoría 100
+              "ACONDICIONADOR PANTENE 400ML", "Shampoo y acondicionador Sedal",  # Tupi categoría 100
+              # comerciales: no son para casa (portada del 03/12)
+              "Aire Acondicionado Compacto Tokyo TRCT-150CWN1 150.000 BTU",
+              "AA COMPACTO TOKYO MOD TRCT-120CWN1 120.000BTU 380V 3N 50HZ",
+              "Aire Acondicionado Split Midea 90000 BTU"]:
         assert detectar_categoria(t, None) != "aires", t
 
 

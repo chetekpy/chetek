@@ -118,7 +118,10 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
         yield o
     if n == 0:
         # lo que subió la PC primero y la planilla después: si un producto está en los dos el mismo día, gana la planilla
-        filas = desde_planilla(leer_archivo_datos() + "\n" + leer_planilla(), tienda, categorias)
+        pc = leer_archivo_datos()
+        # filas de la planilla más viejas que lo de la PC sobran: productos que Tupi ya no tiene o precios viejos
+        fechas = [f for f in (_fecha(l.split(",", 1)[0].strip()) for l in pc.splitlines()) if f]
+        filas = desde_planilla(pc + "\n" + leer_planilla(), tienda, categorias, desde=max(fechas, default=None))
         print(f"  [{tienda}] el sitio no respondió; {len(filas)} productos de la PC y de la planilla de Stefan")
         yield from filas[:limite]
 
@@ -193,11 +196,12 @@ def _fecha(t: str) -> date | None:
         return None
 
 
-def desde_planilla(texto_csv: str, tienda: str, categorias, hoy: date | None = None) -> list[Oferta]:
-    """Filas pegadas por Stefan -> Ofertas. Ignora encabezados repetidos, filas viejas o rotas;
-    si un producto aparece varias veces, gana la fila más nueva."""
+def desde_planilla(texto_csv: str, tienda: str, categorias, hoy: date | None = None,
+                   desde: date | None = None) -> list[Oferta]:
+    """Filas pegadas por Stefan -> Ofertas. Ignora encabezados repetidos, filas viejas (o anteriores a `desde`)
+    o rotas; si un producto aparece varias veces, gana la fila más nueva."""
     hoy = hoy or date.today()
-    limite = hoy - timedelta(days=DIAS_VIGENCIA)
+    limite = max(hoy - timedelta(days=DIAS_VIGENCIA), desde or date.min)
     mejores: dict[str, tuple[date, Oferta]] = {}
     for f in csv.reader(io.StringIO(texto_csv or "")):
         if len(f) < 7 or f[0].strip().lower() == "fecha":
