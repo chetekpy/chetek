@@ -233,12 +233,15 @@ def generar(base):
     _generar(base, chat)
 
 
-def se_puede_rearmar(archivo_dia):
-    """Un día se puede volver a armar solo si todavía no se publicó (ni se intentó publicar) ninguna pieza."""
+def se_puede_rearmar(archivo_dia, programada=False):
+    """Un día ya armado se vuelve a armar solo a mano (Run workflow) y solo si nada se aprobó ni se publicó.
+    La corrida programada nunca lo rehace: GitHub a veces la larga horas tarde, cuando Stefan ya aprobó (03/12)."""
     if not archivo_dia.exists():
         return True
+    if programada:
+        return False
     dia = json.loads(archivo_dia.read_text(encoding="utf-8"))
-    return all(p["estado"] in ("pendiente", "aprobada", "rechazada", "vencida") for p in dia["piezas"])
+    return all(p["estado"] in ("pendiente", "rechazada", "vencida") for p in dia["piezas"])
 
 
 def _generar(base, chat):
@@ -252,8 +255,9 @@ def _generar(base, chat):
         if not piezas:
             sys.exit("No hay productos para publicar hoy (¿el reporte está vacío?).")
         dia = base / "redes" / hoy.isoformat()
-        if not se_puede_rearmar(dia / "dia.json"):
-            print("Las piezas de hoy ya empezaron a publicarse: no se vuelven a armar (sería publicar dos veces).")
+        if not se_puede_rearmar(dia / "dia.json", programada=os.environ.get("GITHUB_EVENT_NAME") == "schedule"):
+            print("Las piezas de hoy ya están armadas (y aprobadas o publicadas, o es la corrida programada): "
+                  "no se vuelven a armar ni a mandar a Telegram.")
             return
         if dia.exists():
             shutil.rmtree(dia)  # se vuelve a armar el día (corrida manual repetida, nada publicado todavía)

@@ -255,9 +255,26 @@ def test_resumen_cuenta_por_ref_y_categoria():
 def test_no_se_rearma_un_dia_con_algo_publicado(tmp_path):
     f = _dia(tmp_path, ["publicada", "pendiente", "pendiente", "pendiente"])
     assert redes_auto.se_puede_rearmar(f) is False
-    f2 = _dia(tmp_path / "otro", ["aprobada", "pendiente", "pendiente", "rechazada"])
+    f2 = _dia(tmp_path / "otro", ["pendiente", "pendiente", "pendiente", "rechazada"])
     assert redes_auto.se_puede_rearmar(f2) is True
     assert redes_auto.se_puede_rearmar(tmp_path / "no-existe.json") is True
+
+
+def test_no_se_rearma_un_dia_aprobado(tmp_path):
+    """03/12: Stefan aprobó todo a las 8:44 y la corrida programada (que GitHub largó tarde) volvió a armar el día,
+    borró la aprobación y mandó todo de nuevo a Telegram."""
+    f = _dia(tmp_path, ["aprobada", "aprobada", "aprobada", "aprobada"])
+    assert redes_auto.se_puede_rearmar(f) is False
+    f2 = _dia(tmp_path / "otro", ["aprobada", "pendiente", "pendiente", "rechazada"])
+    assert redes_auto.se_puede_rearmar(f2) is False
+
+
+def test_la_corrida_programada_no_rearma_un_dia_ya_armado(tmp_path):
+    """Aunque nada esté aprobado todavía: si el día ya está armado, la corrida programada no lo vuelve a mandar."""
+    f = _dia(tmp_path, ["pendiente", "pendiente", "pendiente", "pendiente"])
+    assert redes_auto.se_puede_rearmar(f, programada=True) is False
+    assert redes_auto.se_puede_rearmar(f) is True  # a mano (Run workflow) sí se puede rehacer
+    assert redes_auto.se_puede_rearmar(tmp_path / "no-existe.json", programada=True) is True
 
 
 def test_si_el_trabajo_muere_publicando_no_se_reintenta(tmp_path, monkeypatch):
