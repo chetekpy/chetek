@@ -180,10 +180,10 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
             tipo = "Colchón" if med.endswith("-solo-colchon") else "Base" if med.endswith("-solo-base") else "Sommier"
             med = med.replace("-solo-colchon", "").replace("-solo-base", "")
             nombre = f"{tipo} {(a.marca or '').title()} {' '.join(a.modelo_tokens).title()} {med}"
-        elif a.categoria == "aires" and a.capacidad:
-            inverter = a.medida.endswith("-inverter")
-            tipo = a.medida.removesuffix("-inverter").removesuffix("-on-off")
-            clase = "Inverter" if inverter else "On/Off"
+        elif a.categoria == "aires" and a.marca and a.capacidad:  # sin marca o sin BTU: queda el título de la tienda
+            medida = a.medida or "split-on-off"
+            tipo = medida.removesuffix("-inverter").removesuffix("-on-off")
+            clase = "Inverter" if medida.endswith("-inverter") else "On/Off"
             marca = {"hdplay": "HD Play", "jet": "JET", "vcp": "VCP", "lg": "LG", "tcl": "TCL"}.get(a.marca, a.marca.title())
             nombre = f"Aire {marca} {NOMBRE_TIPO_AIRE.get(tipo, tipo.title())} {a.capacidad} BTU {clase}"
         else:
