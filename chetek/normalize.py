@@ -190,6 +190,15 @@ def _btu(t: str) -> Optional[int]:
     return n if 5_000 <= n <= 200_000 else None
 
 
+def _aire_de_casa(tt: str) -> str:
+    """Solo aires de casa (Stefan, 03/12): los compactos comerciales de 120.000 BTU y 380 V quedaban primeros en la
+    portada (40 a 55 millones, "15 millones de diferencia") y no le sirven a quien busca un aire."""
+    btu = _btu(tt)
+    if re.search(r"\b(compacto|rooftop|chiller|trifasico|380\s*v?|380-415\s*v?)\b", tt) or (btu and btu > 60_000):
+        return "otros"
+    return "aires"
+
+
 def _clase_aire(t: str) -> str:
     """'split-inverter', 'portatil-on-off', ... Sin decir inverter se toma como on/off (convencional)."""
     tipo = next((nombre for nombre, pat in TIPOS_AIRE if re.search(pat, t)), "split")
@@ -206,7 +215,7 @@ def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
     # "Aire acondicionado ... sin kit", "Split TCL ... +soporte": es el aire, no un accesorio
     if re.match(EMPIEZA_AIRE_RE, tt) and re.search(AIRE_RE, tt) and not re.search(NO_AIRE_RE, tt) \
             and not re.match(r"split(er)?\s+(de|para|hdmi|usb)\b", tt):
-        return "aires"
+        return _aire_de_casa(tt)
     # Muebles que empiezan con la palabra del mueble (ej. "Rack TV Clásico", "Cabecera tapizada"): antes que accesorios
     es_mueble = re.search(rf"\b({MUEBLE_RE})\b", tt) and not re.search(NO_MUEBLE_RE, tt)
     if es_mueble and re.match(rf"({MUEBLE_RE})\b", tt):
@@ -221,7 +230,7 @@ def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
     if re.search(r"\b(motosierra|motobomba|motoguadana|bicicleta)", tt) or re.search(r"\bmoto\b.*\b(a bateria|infantil|juguete)\b", tt):
         return "otros"
     if re.search(AIRE_RE, tt) and not re.search(NO_AIRE_RE, tt) and not re.search(NO_AIRE_SUELTO_RE, tt):
-        return "aires"
+        return _aire_de_casa(tt)
     if re.search(r"\b(heladera|refrigerador|heladeras)\b", tt):
         return "heladeras"
     if re.search(r"\b(lavarropas?|lavasecarropas?|lavadora|lava y seca)\b", tt):

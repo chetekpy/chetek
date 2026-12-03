@@ -465,6 +465,25 @@ def test_tupi_sin_sitio_usa_lo_de_la_pc_y_la_planilla(monkeypatch):
     assert sorted(o.sku_tienda for o in os_) == ["1", "2"]
 
 
+def test_tupi_planilla_mas_vieja_que_la_pc_no_cuenta(monkeypatch):
+    """03/12: 1.370 filas de la planilla del 29/11 se sumaban a las 2.161 que subió la PC."""
+    from datetime import date, timedelta
+    from chetek.collectors import tupi
+
+    class Bloqueado:
+        def get_json(self, url):
+            raise RuntimeError("403")
+
+    hoy, ayer = date.today(), date.today() - timedelta(days=1)
+    pc = (",".join(tupi.COLUMNAS) + "\n"
+          f"{hoy},1,TV JAM 43,https://www.tupi.com.py/producto/1/TV,1427000,,,si,televisores\n")
+    monkeypatch.setattr(tupi, "leer_archivo_datos", lambda: pc)
+    monkeypatch.setattr(tupi, "leer_planilla",
+                        lambda: f"{ayer},2,TV TOKYO 32,https://www.tupi.com.py/producto/2/TV,900000,,,si,televisores\n")
+    os_ = list(tupi.recolectar(Bloqueado(), "tupi", "https://www.tupi.com.py", ["televisores"]))
+    assert [o.sku_tienda for o in os_] == ["1"]
+
+
 def test_pagina_boton_tupi_al_dia():
     import importlib.util
     from pathlib import Path
