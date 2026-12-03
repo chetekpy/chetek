@@ -1,5 +1,11 @@
 {
  "chat_id": 1543527310,
  "fecha_reporte": "2026-11-30",
- "siguiente": 3
+ "siguiente": 3,
+ "usados": {
+  "Samsung A17 128GB": "2026-12-03",
+  "Lavarropa Whirlpool WWI10AS9LS 10kg": "2026-12-03",
+  "Honor X7D 256GB": "2026-12-03",
+  "TV Lg 43\" 43UR7800PSB": "2026-12-03"
+ }
 }
