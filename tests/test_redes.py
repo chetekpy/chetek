@@ -123,3 +123,116 @@ def test_repetir_el_mismo_dia_no_cambia_los_productos():
     b, _ = redes_auto.planificar(catalogo(), estado, MIER, "chetek.pages.dev", "30/11/2026")
     assert [p["id"] for p in a] == [p["id"] for p in b]
     assert [p.get("producto", {}).get("nombre") for p in a] == [p.get("producto", {}).get("nombre") for p in b]
+
+
+# ---------- Task 6: publicar por franja ----------
+import json  # noqa: E402
+
+PY = redes_auto.PY
+
+
+def hora(h, m=0, dia=3):
+    return dt.datetime(2026, 12, dia, h, m, tzinfo=PY)
+
+
+def test_franja_actual():
+    assert redes_auto.franja_actual(hora(11, 0)) is None
+    assert redes_auto.franja_actual(hora(11, 20)) == "12"
+    assert redes_auto.franja_actual(hora(15, 10)) == "15"
+    assert redes_auto.franja_actual(hora(20, 0)) == "19"
+    assert redes_auto.franja_actual(hora(23, 59)) == "21"
+
+
+def _dia(tmp_path, estados):
+    d = tmp_path / "redes" / "2026-12-03"
+    d.mkdir(parents=True)
+    piezas = [{"id": f"2026-12-03-{f}-{fmt}", "franja": f, "formato": fmt, "estado": e, "textos": {}}
+              for (f, fmt), e in zip([("12", "enlace"), ("15", "enlace"), ("19", "reel"), ("21", "enlace")], estados)]
+    (d / "dia.json").write_text(json.dumps({"fecha": "2026-12-03", "piezas": piezas}), encoding="utf-8")
+    return d / "dia.json"
+
+
+def _leer(f):
+    return {p["franja"]: p["estado"] for p in json.loads(f.read_text(encoding="utf-8"))["piezas"]}
+
+
+class Publicador:
+    def __init__(self):
+        self.ids = []
+
+    def __call__(self, pieza, base):
+        self.ids.append(pieza["id"])
+        return ["Facebook"], []
+
+
+def test_publica_solo_aprobadas_de_franjas_vencidas(tmp_path, monkeypatch):
+    monkeypatch.setattr(redes_auto, "tg", lambda *a, **k: {})
+    f = _dia(tmp_path, ["aprobada", "aprobada", "aprobada", "pendiente"])
+    pub = Publicador()
+    redes_auto.publicar_franjas(tmp_path, 1, hora(15, 10), pub)
+    assert pub.ids == ["2026-12-03-12-enlace", "2026-12-03-15-enlace"]
+    assert _leer(f) == {"12": "publicada", "15": "publicada", "19": "aprobada", "21": "pendiente"}
+
+
+def test_no_publica_dos_veces(tmp_path, monkeypatch):
+    monkeypatch.setattr(redes_auto, "tg", lambda *a, **k: {})
+    _dia(tmp_path, ["aprobada", "pendiente", "pendiente", "pendiente"])
+    pub = Publicador()
+    redes_auto.publicar_franjas(tmp_path, 1, hora(12, 0), pub)
+    redes_auto.publicar_franjas(tmp_path, 1, hora(12, 5), pub)
+    assert pub.ids == ["2026-12-03-12-enlace"]
+
+
+def test_fin_del_dia_descarta_pendientes(tmp_path, monkeypatch):
+    monkeypatch.setattr(redes_auto, "tg", lambda *a, **k: {})
+    f = _dia(tmp_path, ["publicada", "pendiente", "rechazada", "aprobada"])
+    redes_auto.publicar_franjas(tmp_path, 1, hora(21, 0), Publicador())
+    assert _leer(f) == {"12": "publicada", "15": "vencida", "19": "rechazada", "21": "publicada"}
+
+
+def test_botones_aprobar_todas_y_rechazo_tardio(tmp_path):
+    f = _dia(tmp_path, ["publicada", "pendiente", "pendiente", "pendiente"])
+    redes_auto.marcar(tmp_path, "todas:2026-12-03")
+    redes_auto.marcar(tmp_path, "no:2026-12-03-12-enlace")   # ya publicada: no cambia
+    redes_auto.marcar(tmp_path, "no:2026-12-03-21-enlace")   # aprobada pero no publicada: se puede frenar
+    assert _leer(f) == {"12": "publicada", "15": "aprobada", "19": "aprobada", "21": "rechazada"}
+
+
+class Graph:
+    def __init__(self):
+        self.llamadas = []
+
+    def __call__(self, ruta, datos=None, metodo=None, archivos=None):
+        self.llamadas.append((ruta, dict(datos or {})))
+        return {"id": "123", "video_id": "v9", "success": True}
+
+
+def _cuentas():
+    return ("PAG", "TOKPAG", "IG", "TOK")
+
+
+def test_enlace_hace_scrape_y_feed(monkeypatch):
+    g = Graph()
+    monkeypatch.setattr(redes_auto, "graph", g)
+    pieza = {"formato": "enlace", "enlace": "https://chetek.pages.dev/p/x/?ref=facebook&v=1",
+             "textos": {"facebook": "hola"}, "imagenes": [], "video": None}
+    hechos, errores = redes_auto.publicar_pieza(pieza, None, _cuentas())
+    assert errores == [] and hechos == ["Facebook (enlace)"]
+    assert g.llamadas[0][1]["scrape"] == "true" and g.llamadas[0][1]["id"] == pieza["enlace"]
+    assert g.llamadas[1][0] == "PAG/feed" and g.llamadas[1][1]["link"] == pieza["enlace"]
+
+
+def test_reel_de_facebook_en_3_pasos(monkeypatch):
+    g, subidas = Graph(), []
+    monkeypatch.setattr(redes_auto, "graph", g)
+    monkeypatch.setattr(redes_auto, "_pedir", lambda url, datos=None, archivos=None, metodo=None, timeout=120,
+                        cabeceras=None: subidas.append((url, cabeceras)) or {"success": True})
+    monkeypatch.setattr(redes_auto, "_esperar_publicada", lambda urls, max_seg=600: None)
+    monkeypatch.setattr(redes_auto, "_publicar_ig", lambda *a, **k: ("Reel de Instagram", ""))
+    pieza = {"formato": "reel", "enlace": "https://e", "video": "https://v/reel.mp4", "imagenes": [],
+             "textos": {"facebook": "fb", "instagram": "ig"}}
+    hechos, errores = redes_auto.publicar_pieza(pieza, None, _cuentas())
+    assert errores == [] and hechos == ["Reel de Facebook", "Reel de Instagram"]
+    fases = [d.get("upload_phase") for r, d in g.llamadas if r == "PAG/video_reels"]
+    assert fases == ["start", "finish"]
+    assert subidas[0][0].endswith("/v9") and subidas[0][1]["file_url"] == "https://v/reel.mp4"

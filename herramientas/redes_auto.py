@@ -34,10 +34,6 @@ GRAPH = "https://graph.facebook.com/v21.0"
 PY = dt.timezone(dt.timedelta(hours=-3))
 DIAS_GUARDADO = 10
 SEG_REEL, FPS_REEL = 15, 30
-# Publicaciones por día (mínimo 3; se sube con la variable PUBLICACIONES_DIA del repo, sin tocar código).
-POR_DIA = max(3, int(os.environ.get("PUBLICACIONES_DIA") or 3))
-# Horas de Paraguay en que corre "aprobar" (tienen que coincidir con los cron de redes-agente.yml).
-HORARIOS = [9, 11, 13, 16, 19, 21]
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 from paginas_producto import generar_paginas, gs  # noqa: E402
@@ -47,7 +43,7 @@ CLAVE_RESUMEN = "duWAKitRUKq8rdIQY50QgEt9"  # la misma que registro/apps-script.
 
 
 # ---------- HTTP ----------
-def _pedir(url, datos=None, archivos=None, metodo=None, timeout=120):
+def _pedir(url, datos=None, archivos=None, metodo=None, timeout=120, cabeceras=None):
     if archivos:
         borde = uuid.uuid4().hex
         cuerpo = b""
@@ -63,6 +59,8 @@ def _pedir(url, datos=None, archivos=None, metodo=None, timeout=120):
         req = urllib.request.Request(url, data=urllib.parse.urlencode(datos).encode(), method=metodo or "POST")
     else:
         req = urllib.request.Request(url, method=metodo or "GET")
+    for k, v in (cabeceras or {}).items():
+        req.add_header(k, v)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return json.loads(r.read().decode() or "{}")
@@ -398,10 +396,6 @@ def graph(ruta, datos=None, metodo=None, archivos=None):
     return _pedir(f"{GRAPH}/{ruta}", datos, archivos, metodo=metodo)
 
 
-def _foto_local(base, pieza, url):
-    return (base / "redes" / pieza["id"] / url.rsplit("/", 1)[1]).read_bytes()
-
-
 def _esperar_publicada(urls, max_seg=600):
     """Instagram baja la imagen del link: hay que esperar a que Cloudflare Pages la publique (si no, recibe la página
     de inicio y responde "Bad request")."""
@@ -470,65 +464,102 @@ def _crear_ig(ig, datos, socios):
     return graph(f"{ig}/media", datos)["id"], ""
 
 
-def publicar(pieza, base):
-    pagina, tok_pag, ig, tok = cuentas_meta()
+def _publicar_ig(ig, tok, pieza, base):
+    """Reel o carrusel en Instagram, invitando a las páginas socias de turno."""
     socios = socios_de_turno(base)
-    hechos, errores = [], []
-    t = pieza["textos"]
-    # Facebook
-    try:
-        if len(pieza["imagenes"]) == 1:
-            graph(f"{pagina}/photos", {"message": t["facebook"], "access_token": tok_pag},
-                  archivos={"source": ("01.jpg", _foto_local(base, pieza, pieza["imagenes"][0]), "image/jpeg")})
-        else:
-            ids = [graph(f"{pagina}/photos", {"published": "false", "access_token": tok_pag},
-                         archivos={"source": (u.rsplit("/", 1)[1], _foto_local(base, pieza, u), "image/jpeg")})["id"]
-                   for u in pieza["imagenes"]]
-            datos = {"message": t["facebook"], "access_token": tok_pag}
-            for i, x in enumerate(ids):
-                datos[f"attached_media[{i}]"] = json.dumps({"media_fbid": x})
-            graph(f"{pagina}/feed", datos)
-        hechos.append("Facebook")
-    except Exception as e:
-        errores.append(f"Facebook: {e}")
-    if pieza.get("video"):
-        try:
-            graph(f"{pagina}/videos", {"file_url": pieza["video"], "description": t["facebook"], "access_token": tok_pag})
-            hechos.append("video en Facebook")
-        except Exception as e:
-            errores.append(f"Video de Facebook: {e}")
-    # Instagram
-    if not ig:
-        errores.append("Instagram: la página no tiene cuenta de Instagram conectada")
-        return hechos, errores
-    try:
+    t = pieza["textos"]["instagram"]
+    if pieza["formato"] == "reel":
+        _esperar_publicada([pieza["video"]])
+        cid, aviso = _crear_ig(ig, {"media_type": "REELS", "video_url": pieza["video"], "caption": t,
+                                    "share_to_feed": "true", "access_token": tok}, socios)
+        _esperar_ig(cid, tok, 600)
+        nombre = "Reel de Instagram"
+    else:
         _esperar_publicada(pieza["imagenes"])
-        if len(pieza["imagenes"]) == 1:
-            cid, aviso = _crear_ig(ig, {"image_url": pieza["imagenes"][0], "caption": t["instagram"], "access_token": tok}, socios)
-        else:
-            hijos = [graph(f"{ig}/media", {"image_url": u, "is_carousel_item": "true", "access_token": tok})["id"]
-                     for u in pieza["imagenes"]]
-            for h in hijos:
-                _esperar_ig(h, tok)
-            cid, aviso = _crear_ig(ig, {"media_type": "CAROUSEL", "children": ",".join(hijos),
-                                        "caption": t["instagram"], "access_token": tok}, socios)
+        hijos = [graph(f"{ig}/media", {"image_url": u, "is_carousel_item": "true", "access_token": tok})["id"]
+                 for u in pieza["imagenes"]]
+        for h in hijos:
+            _esperar_ig(h, tok)
+        cid, aviso = _crear_ig(ig, {"media_type": "CAROUSEL", "children": ",".join(hijos), "caption": t,
+                                    "access_token": tok}, socios)
         _esperar_ig(cid, tok)
-        graph(f"{ig}/media_publish", {"creation_id": cid, "access_token": tok})
-        hechos.append("Instagram" + (f" (con invitación a {', '.join(socios)})" if socios and not aviso else ""))
-        if aviso:
-            errores.append(aviso)
-    except Exception as e:
-        errores.append(f"Instagram: {e}")
-    if pieza.get("video"):
+        nombre = "Carrusel de Instagram"
+    graph(f"{ig}/media_publish", {"creation_id": cid, "access_token": tok})
+    return nombre + (f" (con invitación a {', '.join(socios)})" if socios and not aviso else ""), aviso
+
+
+def _reel_facebook(pagina, tok_pag, pieza):
+    """Reel de Facebook en 3 pasos: abrir la subida, que Facebook baje el video de la web, publicarlo."""
+    _esperar_publicada([pieza["video"]])
+    vid = graph(f"{pagina}/video_reels", {"upload_phase": "start", "access_token": tok_pag})["video_id"]
+    _pedir(f"https://rupload.facebook.com/video-upload/{GRAPH.rsplit('/', 1)[1]}/{vid}", {},
+           cabeceras={"Authorization": f"OAuth {tok_pag}", "file_url": pieza["video"]})
+    graph(f"{pagina}/video_reels", {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED",
+                                     "description": pieza["textos"]["facebook"], "access_token": tok_pag})
+
+
+def publicar_pieza(pieza, base, cuentas=None):
+    """Publica una pieza según su formato. Devuelve (dónde salió, problemas)."""
+    pagina, tok_pag, ig, tok = cuentas or cuentas_meta()
+    hechos, errores = [], []
+    formato = pieza["formato"]
+    if formato == "enlace":
         try:
-            cid, _ = _crear_ig(ig, {"media_type": "REELS", "video_url": pieza["video"], "caption": t["instagram"],
-                                    "share_to_feed": "true", "access_token": tok}, socios_de_turno(base))
-            _esperar_ig(cid, tok, 600)
-            graph(f"{ig}/media_publish", {"creation_id": cid, "access_token": tok})
-            hechos.append("Reel de Instagram")
+            # Que Facebook vuelva a leer la página del producto (imagen y título nuevos) antes de publicar.
+            graph("", {"id": pieza["enlace"], "scrape": "true", "access_token": tok_pag})
+            graph(f"{pagina}/feed", {"message": pieza["textos"]["facebook"], "link": pieza["enlace"],
+                                     "access_token": tok_pag})
+            hechos.append("Facebook (enlace)")
         except Exception as e:
-            errores.append(f"Reel de Instagram: {e}")
+            errores.append(f"Facebook: {e}")
+    if formato == "reel":
+        try:
+            _reel_facebook(pagina, tok_pag, pieza)
+            hechos.append("Reel de Facebook")
+        except Exception as e:
+            errores.append(f"Reel de Facebook: {e}")
+    if formato in ("reel", "carrusel"):
+        if not ig:
+            errores.append("Instagram: la página no tiene cuenta de Instagram conectada")
+        else:
+            try:
+                hecho, aviso = _publicar_ig(ig, tok, pieza, base)
+                hechos.append(hecho)
+                if aviso:
+                    errores.append(aviso)
+            except Exception as e:
+                errores.append(f"Instagram: {e}")
     return hechos, errores
+
+
+# ---------- Aprobar y publicar por franja horaria ----------
+FRANJA_HORA = {"12": 12, "15": 15, "19": 19, "21": 21}
+MARGEN_MIN = 45  # GitHub arranca tarde: una corrida desde 45 min antes ya cuenta para su franja
+
+
+def franja_actual(ahora):
+    m = ahora.hour * 60 + ahora.minute
+    vencidas = [f for f, h in FRANJA_HORA.items() if m >= h * 60 - MARGEN_MIN]
+    return vencidas[-1] if vencidas else None
+
+
+def _archivo_dia(base, fecha):
+    return base / "redes" / fecha / "dia.json"
+
+
+def marcar(base, dato):
+    """Aplica un botón de Telegram: ok:<id>, no:<id> o todas:<fecha>. Lo ya publicado no se toca."""
+    accion, _, cual = dato.partition(":")
+    f = _archivo_dia(base, cual[:10])
+    if not f.exists():
+        return
+    dia = json.loads(f.read_text(encoding="utf-8"))
+    for p in dia["piezas"]:
+        if accion == "todas" and p["estado"] == "pendiente":
+            p["estado"] = "aprobada"
+        elif p["id"] == cual and p["estado"] in ("pendiente", "aprobada"):
+            p["estado"] = {"ok": "aprobada", "no": "rechazada"}.get(accion, p["estado"])
+    f.write_text(json.dumps(dia, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def aprobar(base):
@@ -538,8 +569,6 @@ def aprobar(base):
         cb = u.get("callback_query")
         if not cb or not chat or cb.get("message", {}).get("chat", {}).get("id") != chat:
             continue
-        accion, _, pid = (cb.get("data") or "").partition(":")
-        f = base / "redes" / pid / "pieza.json"
         try:
             tg("answerCallbackQuery", {"callback_query_id": cb["id"], "text": "Recibido"})
         except Exception:
@@ -549,45 +578,40 @@ def aprobar(base):
                                           "reply_markup": json.dumps({"inline_keyboard": []})})
         except Exception:
             pass
-        if not f.exists():
-            continue
-        pieza = json.loads(f.read_text(encoding="utf-8"))
-        if pieza["estado"] != "pendiente":
-            continue
-        if accion == "no":
-            pieza["estado"] = "rechazada"
-            tg("sendMessage", {"chat_id": chat, "text": f"❌ Pieza {pid} descartada."})
-        elif accion == "ok":
-            pieza["estado"] = "aprobada"  # queda en cola; sale repartida en los horarios del día
-        f.write_text(json.dumps(pieza, ensure_ascii=False, indent=1), encoding="utf-8")
+        marcar(base, cb.get("data") or "")
     if updates:
         tg("getUpdates", {"offset": updates[-1]["update_id"] + 1, "timeout": 0})
     if chat:
-        publicar_cola(base, chat)
+        publicar_franjas(base, chat, dt.datetime.now(PY))
 
 
-def publicar_cola(base, chat):
-    """Publica las aprobadas repartiéndolas entre los horarios que quedan hoy (como mínimo POR_DIA por día)."""
-    cola = []
-    for f in sorted((base / "redes").glob("20*/pieza.json")):
-        pieza = json.loads(f.read_text(encoding="utf-8"))
-        if pieza.get("estado") == "aprobada":
-            cola.append((f, pieza))
-    if not cola:
+def publicar_franjas(base, chat, ahora, publicar_fn=None):
+    """Publica, una sola vez, lo aprobado de las franjas que ya llegaron. En la última del día, lo que quedó sin
+    aprobar se descarta."""
+    publicar_fn = publicar_fn or publicar_pieza
+    f = _archivo_dia(base, ahora.date().isoformat())
+    franja = franja_actual(ahora)
+    if not f.exists() or not franja:
         return
-    hora = dt.datetime.now(PY).hour
-    quedan = max(1, sum(1 for h in HORARIOS if h >= hora))
-    cuantas = -(-len(cola) // quedan)  # redondeo para arriba
-    for f, pieza in cola[:cuantas]:
-        hechos, errores = publicar(pieza, base)
-        pieza.update(estado="publicada" if hechos else "error", publicado=hechos, errores=errores,
-                     cuando=dt.datetime.now(PY).isoformat(timespec="minutes"))
-        f.write_text(json.dumps(pieza, ensure_ascii=False, indent=1), encoding="utf-8")
-        nombre = pieza["textos"]["instagram"].split("\n", 1)[0][:80]
+    dia = json.loads(f.read_text(encoding="utf-8"))
+    for p in dia["piezas"]:
+        if p["estado"] != "aprobada" or p["franja"] > franja:
+            continue
+        hechos, errores = publicar_fn(p, base)
+        p.update(estado="publicada" if hechos else "error", publicado=hechos, errores=errores,
+                 cuando=ahora.isoformat(timespec="minutes"))
+        f.write_text(json.dumps(dia, ensure_ascii=False, indent=1), encoding="utf-8")  # nunca dos veces
+        nombre = (p.get("producto") or {}).get("nombre", "Carrusel de la semana")
         msg = (f"✅ {nombre}\nPublicado en: {', '.join(hechos)}." if hechos else f"⚠️ {nombre}\nNo se pudo publicar.")
         if errores:
             msg += "\n\nProblemas:\n" + "\n".join(errores)
         tg("sendMessage", {"chat_id": chat, "text": msg})
+    if franja == max(FRANJA_HORA):
+        vencidas = [p for p in dia["piezas"] if p["estado"] == "pendiente"]
+        for p in vencidas:
+            p["estado"] = "vencida"
+        f.write_text(json.dumps(dia, ensure_ascii=False, indent=1), encoding="utf-8")
+
 
 # ---------- Resumen semanal con metas ----------
 TAREAS = [  # una tarea gratis por semana para Stefan, que es lo que más hace crecer sin publicidad
