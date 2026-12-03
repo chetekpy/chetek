@@ -103,7 +103,19 @@ def _mismo_por_tokens(a: Atributos, b: Atributos) -> bool:
     return True
 
 
-COMPARADORES = {"cel": _mismo_celular, "tv": _mismo_tv, "electro": _mismo_electro, "tokens": _mismo_por_tokens}
+def _mismo_aire(a: Atributos, b: Atributos) -> bool:
+    """Aires: marca + BTU + tipo + inverter/on-off ya en el bloque. Si las dos tiendas dan el código de modelo,
+    tiene que coincidir; si alguna no lo da (lo más común), se comparan como la misma clase de aire."""
+    ka, kb = a.codigo_modelo, b.codigo_modelo
+    if ka and kb:
+        return ka == kb or (min(len(ka), len(kb)) >= 6 and (ka.startswith(kb) or kb.startswith(ka)))
+    return True
+
+
+COMPARADORES = {"cel": _mismo_celular, "tv": _mismo_tv, "electro": _mismo_electro, "tokens": _mismo_por_tokens,
+                "aire": _mismo_aire}
+NOMBRE_TIPO_AIRE = {"split": "Split", "piso-techo": "Piso Techo", "cassette": "Cassette", "ducto": "Ducto",
+                    "portatil": "Portátil", "ventana": "Ventana", "multi-split": "Multi Split"}
 
 
 def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
@@ -130,6 +142,8 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
             bloques[("tokens", "motos", a.marca, a.capacidad)].append(i)
         elif a.categoria == "sommiers" and a.marca and a.medida:
             bloques[("tokens", "sommiers", a.marca, a.medida)].append(i)
+        elif a.categoria == "aires" and a.marca and a.capacidad:
+            bloques[("aire", a.marca, a.capacidad, a.medida)].append(i)
         elif a.categoria == "muebles" and a.marca:
             bloques[("tokens", "muebles", a.marca)].append(i)
 
@@ -166,6 +180,12 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
             tipo = "Colchón" if med.endswith("-solo-colchon") else "Base" if med.endswith("-solo-base") else "Sommier"
             med = med.replace("-solo-colchon", "").replace("-solo-base", "")
             nombre = f"{tipo} {(a.marca or '').title()} {' '.join(a.modelo_tokens).title()} {med}"
+        elif a.categoria == "aires" and a.capacidad:
+            inverter = a.medida.endswith("-inverter")
+            tipo = a.medida.removesuffix("-inverter").removesuffix("-on-off")
+            clase = "Inverter" if inverter else "On/Off"
+            marca = {"hdplay": "HD Play", "jet": "JET", "vcp": "VCP", "lg": "LG", "tcl": "TCL"}.get(a.marca, a.marca.title())
+            nombre = f"Aire {marca} {NOMBRE_TIPO_AIRE.get(tipo, tipo.title())} {a.capacidad} BTU {clase}"
         else:
             nombre = Counter(ofertas[i].titulo for i in idx).most_common(1)[0][0]
         g = Grupo(clave=f"g{raiz}", categoria=a.categoria, nombre=" ".join(nombre.split()),

@@ -124,10 +124,11 @@ def _servidor(carpeta):
 
 
 # ---------- Textos (diseño del 03/12/2026): "Comprá inteligente", "Encontralo más barato", nunca "ahorrás hasta" ----------
-EMOJI = {"heladeras": "🧊", "lavarropas": "🫧", "televisores": "📺", "celulares": "📱", "motos": "🏍️",
+EMOJI = {"heladeras": "🧊", "lavarropas": "🫧", "televisores": "📺", "celulares": "📱", "motos": "🏍️", "aires": "❄️",
          "sommiers": "🛏️", "muebles": "🛋️"}
 HASHTAG = {"heladeras": "#heladeras", "lavarropas": "#lavarropas", "televisores": "#smarttv", "celulares": "#celulares",
-           "motos": "#motos", "sommiers": "#sommier", "muebles": "#muebles"}
+           "motos": "#motos", "sommiers": "#sommier", "muebles": "#muebles",
+           "aires": "#aireacondicionado"}
 BIO = "👆 Link en la bio"
 GANCHOS_TXT = [
     "Comprá inteligente",

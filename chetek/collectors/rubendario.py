@@ -30,6 +30,7 @@ CATEGORIAS_RD = {
     "televisores": [61],    # Televisor
     "heladeras": [53],      # Heladera
     "lavarropas": [52],     # Lavarropas y Secarropas
+    "aires": [124],         # Aire acondicionado
     "sommiers": [114],      # Somier
     "muebles": [106, 107],  # Muebles, Juego de livings (30/11/2026)
 }

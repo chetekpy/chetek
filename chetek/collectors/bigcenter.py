@@ -24,6 +24,7 @@ RUTAS = {
     "heladeras": ["electrodomestico-de-cocina/heladera-congelador"],
     "lavarropas": ["electrodomesticos-del-hogar/lavarropa-secarropa"],
     "sommiers": ["dormitorio/somieres"],
+    "aires": ["electrodomesticos-del-hogar/aire-acondicionado"],
     "muebles": ["oficina", "dormitorio", "sala-star", "cocina-comedor", "jardin", "infantil"],
 }
 

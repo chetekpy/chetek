@@ -26,6 +26,7 @@ LISTADOS = {
     "celulares": ["/familia/466/celulares"],
     "televisores": ["/familia/443/tv-led"],
     "heladeras": ["/familia/474/heladeras", "/familia/744/refrigeracion"],
+    "aires": ["/familia/449/aire-acondicionado"],
     "lavarropas": ["/familia/417/lavarropa", "/familia/753/lavado-secado"],
     "motos": [],
     "sommiers": ["/rubro/48/sommier", "/rubro/107/sommiers", "/familia/723/colchones",

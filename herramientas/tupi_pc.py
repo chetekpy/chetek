@@ -27,7 +27,7 @@ sys.path.insert(0, str(RAIZ))
 from chetek.collectors import tupi  # noqa: E402
 from chetek.http import Cliente  # noqa: E402
 
-CATEGORIAS = ["celulares", "televisores", "heladeras", "lavarropas", "motos", "sommiers", "muebles"]
+CATEGORIAS = ["celulares", "televisores", "heladeras", "lavarropas", "aires", "motos", "sommiers", "muebles"]
 LOG = RAIZ / "data" / "tupi-pc.log"
 
 

@@ -55,7 +55,7 @@ li{{margin:6px 0}}
 
 CATEGORIAS = [
     ("Motos", "https://www.chacomer.com.py/moto.html"),
-    ("Electrodomésticos", "https://www.chacomer.com.py/hogar/electrodomesticos.html"),
+    ("Electrodomésticos (incluye aires)", "https://www.chacomer.com.py/hogar/electrodomesticos.html"),
 ]
 
 

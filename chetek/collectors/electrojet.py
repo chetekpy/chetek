@@ -60,6 +60,7 @@ LISTADOS = {
                   "marca-de-celulares-de-grandes-prestaciones-a-precios-muy-competitivos"],
     "televisores": ["televisores"],
     "heladeras": ["heladeras"],
+    "aires": ["acond-de-aire-tipo-pared"],
     "lavarropas": ["lavarropas", "lavasecarropas"],
     "motos": ["motonetas", "motos-de-125-cc-a-250-cc", "motos-cargo", "motos-trail"],
     "sommiers": ["sommier-100-x-190", "sommier-120-x-190", "sommier-140-x-190", "sommier-160-x-200",

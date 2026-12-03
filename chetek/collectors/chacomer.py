@@ -102,6 +102,7 @@ PAGINAS_CATEGORIA = {
     "heladeras": ["/hogar/electrodomesticos.html", "/"],
     "lavarropas": ["/hogar/electrodomesticos.html", "/"],
     "televisores": ["/hogar/electrodomesticos.html"],
+    "aires": ["/hogar/electrodomesticos.html"],  # y los enlaces de la planilla
 }
 _LINK_RE = re.compile(r'href="(https://www\.chacomer\.com\.py/[a-z0-9-]+\.html)"')
 

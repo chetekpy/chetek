@@ -70,6 +70,7 @@ CATEGORIAS = [
     ("Lavarropas automáticos", "https://www.tupi.com.py/categoria/191/lavarropas-automaticos/"),
     ("Lavarropas semiautomáticos", "https://www.tupi.com.py/categoria/192/lavarropas-semiautomaticos/"),
     ("Lavasecarropas", "https://www.tupi.com.py/categoria/193/lavasecarropas/"),
+    ("Aires acondicionados", "https://www.tupi.com.py/categoria/178/aires-acondicionados/"),
     ("Motos", "https://www.tupi.com.py/categoria/434/motos-a-combustion/"),
     ("Sommiers", "https://www.tupi.com.py/categoria/393/sommier/"),
     ("Muebles", "https://www.tupi.com.py/categoria/9/muebles/"),
