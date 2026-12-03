@@ -160,9 +160,9 @@
     const btn = $("enviar");
     btn.disabled = true; btn.textContent = "Enviando...";
     const datos = new URLSearchParams({
-      nombre, celular: cel, alertas: f.alertas.checked ? "si" : "no", acepto: "si",
+      nombre, celular: cel, alertas: "si", acepto: "si",
       producto: pendiente ? (buscar(pendiente.dataset.id) || {}).nombre || "" : "",
-      origen, politica: "v3-2026-11",
+      origen, politica: "v4-2026-12",
     });
     try {
       await fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", body: datos });

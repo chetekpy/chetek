@@ -41,7 +41,8 @@ h2{font-size:19px;margin:26px 0 10px}
 @media(min-width:600px){.modal{align-items:center}.hoja{border-radius:16px}}
 .hoja h3{margin:0 0 6px}
 .hoja label{display:block;font-size:14px;margin-top:12px}
-.hoja input[type=text],.hoja input[type=tel]{width:100%;font-size:17px;padding:10px 12px;border:2px solid var(--borde);border-radius:10px;margin-top:4px}
+.hoja input[type=text],.hoja input[type=tel]{width:100%;font-size:17px;padding:10px 12px;border:2px solid var(--borde);border-radius:10px;margin-top:4px;display:block;max-width:300px}
+.hoja input[type=tel]{max-width:200px}
 .hoja .check{display:flex;gap:8px;align-items:flex-start;font-size:14px}
 .hoja .check input{margin-top:3px;width:18px;height:18px;flex:none}
 .err{color:#b42318;font-size:14px;margin-top:8px}
