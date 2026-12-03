@@ -1,4 +1,480 @@
 {
+"aire-britania-cassette-36000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Britania Cassette 36000 BTU On/Off"
+},
+"aire-britania-cassette-48000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Britania Cassette 48000 BTU On/Off"
+},
+"aire-britania-cassette-60000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Britania Cassette 60000 BTU On/Off"
+},
+"aire-britania-split-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Britania Split 12000 BTU On/Off"
+},
+"aire-britania-split-18000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Britania Split 18000 BTU On/Off"
+},
+"aire-britania-split-24000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Britania Split 24000 BTU On/Off"
+},
+"aire-carrier-split-12000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Carrier Split 12000 BTU Inverter"
+},
+"aire-carrier-split-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Carrier Split 12000 BTU On/Off"
+},
+"aire-carrier-split-18000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Carrier Split 18000 BTU Inverter"
+},
+"aire-carrier-split-36000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Carrier Split 36000 BTU Inverter"
+},
+"aire-carrier-split-36000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Carrier Split 36000 BTU On/Off"
+},
+"aire-comfee-split-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Comfee Split 12000 BTU On/Off"
+},
+"aire-comfee-split-18000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Comfee Split 18000 BTU On/Off"
+},
+"aire-electrolux-split-12000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Electrolux Split 12000 BTU Inverter"
+},
+"aire-electrolux-split-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Electrolux Split 12000 BTU On/Off"
+},
+"aire-electrolux-split-18000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Electrolux Split 18000 BTU Inverter"
+},
+"aire-electrolux-split-18000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Electrolux Split 18000 BTU On/Off"
+},
+"aire-electrolux-split-24000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Electrolux Split 24000 BTU Inverter"
+},
+"aire-electrolux-split-24000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Electrolux Split 24000 BTU On/Off"
+},
+"aire-electrolux-split-30000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Electrolux Split 30000 BTU On/Off"
+},
+"aire-electrolux-split-36000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Electrolux Split 36000 BTU On/Off"
+},
+"aire-goodweather-cassette-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Goodweather Cassette 12000 BTU On/Off"
+},
+"aire-goodweather-cassette-18000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Goodweather Cassette 18000 BTU On/Off"
+},
+"aire-goodweather-cassette-24000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Goodweather Cassette 24000 BTU On/Off"
+},
+"aire-goodweather-cassette-36000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Goodweather Cassette 36000 BTU On/Off"
+},
+"aire-goodweather-cassette-48000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Goodweather Cassette 48000 BTU On/Off"
+},
+"aire-goodweather-cassette-60000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Goodweather Cassette 60000 BTU On/Off"
+},
+"aire-goodweather-piso-techo-36000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Goodweather Piso Techo 36000 BTU On/Off"
+},
+"aire-goodweather-piso-techo-48000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Goodweather Piso Techo 48000 BTU On/Off"
+},
+"aire-goodweather-piso-techo-60000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Goodweather Piso Techo 60000 BTU On/Off"
+},
+"aire-goodweather-portatil-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Goodweather Portátil 12000 BTU On/Off"
+},
+"aire-goodweather-split-12000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Goodweather Split 12000 BTU Inverter"
+},
+"aire-goodweather-split-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Goodweather Split 12000 BTU On/Off"
+},
+"aire-goodweather-split-18000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Goodweather Split 18000 BTU Inverter"
+},
+"aire-goodweather-split-18000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Goodweather Split 18000 BTU On/Off"
+},
+"aire-goodweather-split-24000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Goodweather Split 24000 BTU Inverter"
+},
+"aire-goodweather-split-24000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Goodweather Split 24000 BTU On/Off"
+},
+"aire-goodweather-split-28000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Goodweather Split 28000 BTU Inverter"
+},
+"aire-goodweather-split-30000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Goodweather Split 30000 BTU On/Off"
+},
+"aire-goodweather-ventana-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Goodweather Ventana 12000 BTU On/Off"
+},
+"aire-goodweather-ventana-18000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Goodweather Ventana 18000 BTU On/Off"
+},
+"aire-haier-split-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Haier Split 12000 BTU On/Off"
+},
+"aire-haustec-cassette-36000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Haustec Cassette 36000 BTU On/Off"
+},
+"aire-haustec-cassette-48000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Haustec Cassette 48000 BTU On/Off"
+},
+"aire-haustec-ducto-18000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Haustec Ducto 18000 BTU On/Off"
+},
+"aire-haustec-ducto-36000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Haustec Ducto 36000 BTU On/Off"
+},
+"aire-haustec-ducto-48000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Haustec Ducto 48000 BTU On/Off"
+},
+"aire-haustec-ducto-60000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Haustec Ducto 60000 BTU On/Off"
+},
+"aire-haustec-piso-techo-36000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Haustec Piso Techo 36000 BTU On/Off"
+},
+"aire-haustec-piso-techo-48000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Haustec Piso Techo 48000 BTU On/Off"
+},
+"aire-haustec-piso-techo-60000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Haustec Piso Techo 60000 BTU Inverter"
+},
+"aire-haustec-piso-techo-60000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Haustec Piso Techo 60000 BTU On/Off"
+},
+"aire-haustec-split-12000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Haustec Split 12000 BTU Inverter"
+},
+"aire-haustec-split-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Haustec Split 12000 BTU On/Off"
+},
+"aire-haustec-split-18000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Haustec Split 18000 BTU Inverter"
+},
+"aire-haustec-split-18000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Haustec Split 18000 BTU On/Off"
+},
+"aire-haustec-split-24000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Haustec Split 24000 BTU Inverter"
+},
+"aire-haustec-split-24000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Haustec Split 24000 BTU On/Off"
+},
+"aire-haustec-split-36000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Haustec Split 36000 BTU On/Off"
+},
+"aire-haustec-ventana-18000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Haustec Ventana 18000 BTU On/Off"
+},
+"aire-hd-play-split-18000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire HD Play Split 18000 BTU On/Off"
+},
+"aire-hisense-split-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Hisense Split 12000 BTU On/Off"
+},
+"aire-hitachi-piso-techo-18000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Hitachi Piso Techo 18000 BTU On/Off"
+},
+"aire-jam-split-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Jam Split 12000 BTU On/Off"
+},
+"aire-jam-split-18000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Jam Split 18000 BTU Inverter"
+},
+"aire-jam-split-18000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Jam Split 18000 BTU On/Off"
+},
+"aire-jam-split-24000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Jam Split 24000 BTU On/Off"
+},
+"aire-james-split-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire James Split 12000 BTU On/Off"
+},
+"aire-lg-split-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire LG Split 12000 BTU On/Off"
+},
+"aire-lg-split-18000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire LG Split 18000 BTU Inverter"
+},
+"aire-lg-split-18000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire LG Split 18000 BTU On/Off"
+},
+"aire-mabe-split-18000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Mabe Split 18000 BTU On/Off"
+},
+"aire-mabe-split-24000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Mabe Split 24000 BTU On/Off"
+},
+"aire-midas-split-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Midas Split 12000 BTU On/Off"
+},
+"aire-midas-split-18000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Midas Split 18000 BTU On/Off"
+},
+"aire-midas-split-24000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Midas Split 24000 BTU On/Off"
+},
+"aire-midea-split-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Midea Split 12000 BTU On/Off"
+},
+"aire-midea-split-18000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Midea Split 18000 BTU Inverter"
+},
+"aire-midea-split-18000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Midea Split 18000 BTU On/Off"
+},
+"aire-samsung-split-12000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Samsung Split 12000 BTU Inverter"
+},
+"aire-samsung-split-18000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Samsung Split 18000 BTU Inverter"
+},
+"aire-samsung-split-24000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Samsung Split 24000 BTU Inverter"
+},
+"aire-speed-split-12000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Speed Split 12000 BTU Inverter"
+},
+"aire-speed-split-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Speed Split 12000 BTU On/Off"
+},
+"aire-speed-split-18000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Speed Split 18000 BTU Inverter"
+},
+"aire-speed-split-18000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Speed Split 18000 BTU On/Off"
+},
+"aire-speed-split-24000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Speed Split 24000 BTU Inverter"
+},
+"aire-speed-split-24000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Speed Split 24000 BTU On/Off"
+},
+"aire-speed-split-36000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Speed Split 36000 BTU On/Off"
+},
+"aire-tcl-split-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire TCL Split 12000 BTU On/Off"
+},
+"aire-tcl-split-18000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire TCL Split 18000 BTU Inverter"
+},
+"aire-tcl-split-24000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire TCL Split 24000 BTU Inverter"
+},
+"aire-tcl-split-24000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire TCL Split 24000 BTU On/Off"
+},
+"aire-tokyo-cassette-12000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Cassette 12000 BTU Inverter"
+},
+"aire-tokyo-cassette-60000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Cassette 60000 BTU On/Off"
+},
+"aire-tokyo-ducto-12000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Ducto 12000 BTU Inverter"
+},
+"aire-tokyo-ducto-36000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Ducto 36000 BTU On/Off"
+},
+"aire-tokyo-ducto-48000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Ducto 48000 BTU On/Off"
+},
+"aire-tokyo-ducto-60000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Ducto 60000 BTU On/Off"
+},
+"aire-tokyo-piso-techo-36000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Piso Techo 36000 BTU On/Off"
+},
+"aire-tokyo-piso-techo-48000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Piso Techo 48000 BTU On/Off"
+},
+"aire-tokyo-portatil-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Portátil 12000 BTU On/Off"
+},
+"aire-tokyo-portatil-9000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Portátil 9000 BTU On/Off"
+},
+"aire-tokyo-split-12000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Split 12000 BTU Inverter"
+},
+"aire-tokyo-split-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Split 12000 BTU On/Off"
+},
+"aire-tokyo-split-120000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Split 120000 BTU On/Off"
+},
+"aire-tokyo-split-150000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Split 150000 BTU On/Off"
+},
+"aire-tokyo-split-18000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Split 18000 BTU Inverter"
+},
+"aire-tokyo-split-18000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Split 18000 BTU On/Off"
+},
+"aire-tokyo-split-180000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Split 180000 BTU On/Off"
+},
+"aire-tokyo-split-24000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Split 24000 BTU Inverter"
+},
+"aire-tokyo-split-24000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Split 24000 BTU On/Off"
+},
+"aire-tokyo-split-30000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Split 30000 BTU Inverter"
+},
+"aire-tokyo-split-30000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Split 30000 BTU On/Off"
+},
+"aire-tokyo-split-36000-btu-inverter": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Split 36000 BTU Inverter"
+},
+"aire-tokyo-ventana-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Ventana 12000 BTU On/Off"
+},
+"aire-tokyo-ventana-9000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire Tokyo Ventana 9000 BTU On/Off"
+},
+"aire-vcp-split-12000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire VCP Split 12000 BTU On/Off"
+},
+"aire-york-split-24000-btu-on-off": {
+"fecha": "2026-12-03",
+"nombre": "Aire York Split 24000 BTU On/Off"
+},
 "apple-13-128gb": {
 "fecha": "2026-12-03",
 "nombre": "Apple 13 128GB"
@@ -54,6 +530,14 @@
 "apple-17-pro-max-512gb": {
 "fecha": "2026-12-03",
 "nombre": "Apple 17 PRO MAX 512GB"
+},
+"apple-18-pro-max-a3473-5g-esim-256gb": {
+"fecha": "2026-12-03",
+"nombre": "Apple 18 PRO MAX A3473 5G ESIM 256GB"
+},
+"apple-18-pro-max-a3473-5g-esim-512gb": {
+"fecha": "2026-12-03",
+"nombre": "Apple 18 PRO MAX A3473 5G ESIM 512GB"
 },
 "armario-archivo-4-cajones-15mm-movelmax-gris": {
 "fecha": "2026-12-03",
@@ -159,6 +643,10 @@
 "fecha": "2026-12-03",
 "nombre": "Heladera Consul CRM50 438L"
 },
+"heladera-consul-crm53-479l": {
+"fecha": "2026-12-03",
+"nombre": "Heladera Consul CRM53 479L"
+},
 "heladera-consul-crm56-479l": {
 "fecha": "2026-12-03",
 "nombre": "Heladera Consul CRM56 479L"
@@ -219,6 +707,10 @@
 "fecha": "2026-12-03",
 "nombre": "Heladera Electrolux IF43B 408L"
 },
+"heladera-electrolux-iq8s-621l": {
+"fecha": "2026-12-03",
+"nombre": "Heladera Electrolux IQ8S 621L"
+},
 "heladera-electrolux-it70b-580l": {
 "fecha": "2026-12-03",
 "nombre": "Heladera Electrolux IT70B 580L"
@@ -226,6 +718,14 @@
 "heladera-electrolux-it70s-480l": {
 "fecha": "2026-12-03",
 "nombre": "Heladera Electrolux IT70S 480L"
+},
+"heladera-electrolux-it70s-580l": {
+"fecha": "2026-12-03",
+"nombre": "Heladera Electrolux IT70S 580L"
+},
+"heladera-electrolux-iw43s-408l": {
+"fecha": "2026-12-03",
+"nombre": "Heladera Electrolux IW43S 408L"
 },
 "heladera-electrolux-iw46s-390l": {
 "fecha": "2026-12-03",
@@ -246,6 +746,50 @@
 "heladera-electrolux-re32g-240l": {
 "fecha": "2026-12-03",
 "nombre": "Heladera Electrolux RE32G 240L"
+},
+"heladera-goodweather-cool305-225l": {
+"fecha": "2026-12-03",
+"nombre": "Heladera Goodweather COOL305 225L"
+},
+"heladera-goodweather-gw17drn-120l": {
+"fecha": "2026-12-03",
+"nombre": "Heladera Goodweather GW17DRN 120L"
+},
+"heladera-goodweather-gw305-230l": {
+"fecha": "2026-12-03",
+"nombre": "Heladera Goodweather GW305 230L"
+},
+"heladera-goodweather-gw31drw-240l": {
+"fecha": "2026-12-03",
+"nombre": "Heladera Goodweather GW31DRW 240L"
+},
+"heladera-goodweather-gw34wfs-270l": {
+"fecha": "2026-12-03",
+"nombre": "Heladera Goodweather GW34WFS 270L"
+},
+"heladera-goodweather-gw365": {
+"fecha": "2026-12-03",
+"nombre": "Heladera Goodweather GW365"
+},
+"heladera-goodweather-gw44inoxfs-368l": {
+"fecha": "2026-12-03",
+"nombre": "Heladera Goodweather GW44INOXFS 368L"
+},
+"heladera-goodweather-gw67ms-548l": {
+"fecha": "2026-12-03",
+"nombre": "Heladera Goodweather GW67MS 548L"
+},
+"heladera-haustec-hahela210shb-210l": {
+"fecha": "2026-12-03",
+"nombre": "Heladera Haustec HAHELA210SHB 210L"
+},
+"heladera-haustec-hahela210shi-210l": {
+"fecha": "2026-12-03",
+"nombre": "Heladera Haustec HAHELA210SHI 210L"
+},
+"heladera-haustec-hahela251shb-261l": {
+"fecha": "2026-12-03",
+"nombre": "Heladera Haustec HAHELA251SHB 261L"
 },
 "heladera-hisense-rd42wrd-319l": {
 "fecha": "2026-12-03",
@@ -559,6 +1103,10 @@
 "fecha": "2026-12-03",
 "nombre": "Lavarropa Electrolux BLELAF210B 10kg"
 },
+"lavarropa-electrolux-elaf210b-10kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropa Electrolux ELAF210B 10kg"
+},
 "lavarropa-electrolux-ewfb06e5vssw-6kg": {
 "fecha": "2026-12-03",
 "nombre": "Lavarropa Electrolux EWFB06E5VSSW 6kg"
@@ -566,6 +1114,10 @@
 "lavarropa-electrolux-ewfb08e5vssw-8kg": {
 "fecha": "2026-12-03",
 "nombre": "Lavarropa Electrolux EWFB08E5VSSW 8kg"
+},
+"lavarropa-electrolux-ewfh10h5ew-10kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropa Electrolux EWFH10H5EW 10kg"
 },
 "lavarropa-electrolux-ewiw12f5usvg-12kg": {
 "fecha": "2026-12-03",
@@ -582,6 +1134,14 @@
 "lavarropa-electrolux-ewiw95f5usvw-9kg": {
 "fecha": "2026-12-03",
 "nombre": "Lavarropa Electrolux EWIW95F5USVW 9kg"
+},
+"lavarropa-electrolux-ews1850p": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropa Electrolux EWS1850P"
+},
+"lavarropa-electrolux-l16py-16kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropa Electrolux L16PY 16kg"
 },
 "lavarropa-electrolux-lb14q": {
 "fecha": "2026-12-03",
@@ -607,9 +1167,49 @@
 "fecha": "2026-12-03",
 "nombre": "Lavarropa Electrolux LS17Y 17kg"
 },
+"lavarropa-goodweather-gw60fw-6kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropa Goodweather GW60FW 6kg"
+},
 "lavarropa-haustec-halavase10ncb-10kg": {
 "fecha": "2026-12-03",
 "nombre": "Lavarropa Haustec HALAVASE10NCB 10kg"
+},
+"lavarropa-haustec-halavase10ncn-10kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropa Haustec HALAVASE10NCN 10kg"
+},
+"lavarropa-haustec-halavase20ncb-20kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropa Haustec HALAVASE20NCB 20kg"
+},
+"lavarropa-haustec-halavase20ncn-20kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropa Haustec HALAVASE20NCN 20kg"
+},
+"lavarropa-haustec-halavasu12sci-12kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropa Haustec HALAVASU12SCI 12kg"
+},
+"lavarropa-haustec-lavadora-halavafo6scb-12-programas-6kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropa Haustec LAVADORA HALAVAFO6SCB 12 PROGRAMAS 6kg"
+},
+"lavarropa-haustec-lavadora-halavafo8scb-12-programas-8kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropa Haustec LAVADORA HALAVAFO8SCB 12 PROGRAMAS 8kg"
+},
+"lavarropa-haustec-lavadora-halavase7ncb-9-programas-7kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropa Haustec LAVADORA HALAVASE7NCB 9 PROGRAMAS 7kg"
+},
+"lavarropa-haustec-lavadora-halavase7ncn-9-programas-7kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropa Haustec LAVADORA HALAVASE7NCN 9 PROGRAMAS 7kg"
+},
+"lavarropa-haustec-lavadora-halavasu8scb-8-programas-8kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropa Haustec LAVADORA HALAVASU8SCB 8 PROGRAMAS 8kg"
 },
 "lavarropa-hisense-wt3k1023ut-10kg": {
 "fecha": "2026-12-03",
@@ -799,6 +1399,10 @@
 "fecha": "2026-12-03",
 "nombre": "Lavarropa Samsung WW60J3287LW 6kg"
 },
+"lavarropa-samsung-ww70fg3m05awey-7kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropa Samsung WW70FG3M05AWEY 7kg"
+},
 "lavarropa-tcl-f708tlw-8kg": {
 "fecha": "2026-12-03",
 "nombre": "Lavarropa Tcl F708TLW 8kg"
@@ -935,6 +1539,14 @@
 "fecha": "2026-12-03",
 "nombre": "Moto Kenton BLITZ SE 110cc"
 },
+"moto-kenton-blitz-sport-125cc": {
+"fecha": "2026-12-03",
+"nombre": "Moto Kenton BLITZ SPORT 125cc"
+},
+"moto-kenton-bravo-150cc": {
+"fecha": "2026-12-03",
+"nombre": "Moto Kenton BRAVO 150cc"
+},
 "moto-kenton-bull-200cc": {
 "fecha": "2026-12-03",
 "nombre": "Moto Kenton BULL 200cc"
@@ -942,6 +1554,26 @@
 "moto-kenton-bull-250cc": {
 "fecha": "2026-12-03",
 "nombre": "Moto Kenton BULL 250cc"
+},
+"moto-kenton-canyon-300cc": {
+"fecha": "2026-12-03",
+"nombre": "Moto Kenton CANYON 300cc"
+},
+"moto-kenton-cuaciclon-atv-volkano-off-road-200cc": {
+"fecha": "2026-12-03",
+"nombre": "Moto Kenton CUACICLON ATV VOLKANO OFF ROAD 200cc"
+},
+"moto-kenton-dakar-150cc": {
+"fecha": "2026-12-03",
+"nombre": "Moto Kenton DAKAR 150cc"
+},
+"moto-kenton-dakar-200cc": {
+"fecha": "2026-12-03",
+"nombre": "Moto Kenton DAKAR 200cc"
+},
+"moto-kenton-dakar-storm-edition-200cc": {
+"fecha": "2026-12-03",
+"nombre": "Moto Kenton DAKAR STORM EDITION 200cc"
 },
 "moto-kenton-dkr-150cc": {
 "fecha": "2026-12-03",
@@ -951,6 +1583,10 @@
 "fecha": "2026-12-03",
 "nombre": "Moto Kenton DKR 200cc"
 },
+"moto-kenton-dkr-storm-200cc": {
+"fecha": "2026-12-03",
+"nombre": "Moto Kenton DKR STORM 200cc"
+},
 "moto-kenton-forza-150cc": {
 "fecha": "2026-12-03",
 "nombre": "Moto Kenton FORZA 150cc"
@@ -959,9 +1595,17 @@
 "fecha": "2026-12-03",
 "nombre": "Moto Kenton FUSION 125cc"
 },
+"moto-kenton-gl-125cc": {
+"fecha": "2026-12-03",
+"nombre": "Moto Kenton GL 125cc"
+},
 "moto-kenton-gl-150cc": {
 "fecha": "2026-12-03",
 "nombre": "Moto Kenton GL 150cc"
+},
+"moto-kenton-gl-pro-150cc": {
+"fecha": "2026-12-03",
+"nombre": "Moto Kenton GL PRO 150cc"
 },
 "moto-kenton-gtr-150cc": {
 "fecha": "2026-12-03",
@@ -991,6 +1635,18 @@
 "fecha": "2026-12-03",
 "nombre": "Moto Kenton SHARK 200cc"
 },
+"moto-kenton-skua-150cc": {
+"fecha": "2026-12-03",
+"nombre": "Moto Kenton SKUA 150cc"
+},
+"moto-kenton-stratta-200cc": {
+"fecha": "2026-12-03",
+"nombre": "Moto Kenton STRATTA 200cc"
+},
+"moto-kenton-symphony-s-150cc": {
+"fecha": "2026-12-03",
+"nombre": "Moto Kenton SYMPHONY S 150cc"
+},
 "moto-kenton-viva-110cc": {
 "fecha": "2026-12-03",
 "nombre": "Moto Kenton VIVA 110cc"
@@ -1002,6 +1658,18 @@
 "moto-taiga-tl-2g-free-110cc": {
 "fecha": "2026-12-03",
 "nombre": "Moto Taiga TL 2G FREE 110cc"
+},
+"moto-tvs-apache-rtr-2v-160cc": {
+"fecha": "2026-12-03",
+"nombre": "Moto Tvs APACHE RTR 2V 160cc"
+},
+"moto-yamaha-fz-fi-core": {
+"fecha": "2026-12-03",
+"nombre": "Moto Yamaha FZ FI CORE"
+},
+"moto-yamaha-yc-z-110cc": {
+"fecha": "2026-12-03",
+"nombre": "Moto Yamaha YC Z 110cc"
 },
 "oppo-a20-128gb": {
 "fecha": "2026-12-03",
@@ -1027,6 +1695,14 @@
 "fecha": "2026-12-03",
 "nombre": "Oukitel C26 128GB"
 },
+"oukitel-c67-128gb": {
+"fecha": "2026-12-03",
+"nombre": "Oukitel C67 128GB"
+},
+"oukitel-c67-256gb": {
+"fecha": "2026-12-03",
+"nombre": "Oukitel C67 256GB"
+},
 "oukitel-c68-256gb": {
 "fecha": "2026-12-03",
 "nombre": "Oukitel C68 256GB"
@@ -1038,6 +1714,18 @@
 "oukitel-c68-plus-128gb": {
 "fecha": "2026-12-03",
 "nombre": "Oukitel C68 PLUS 128GB"
+},
+"oukitel-c68-plus-256gb": {
+"fecha": "2026-12-03",
+"nombre": "Oukitel C68 PLUS 256GB"
+},
+"oukitel-c69-512gb": {
+"fecha": "2026-12-03",
+"nombre": "Oukitel C69 512GB"
+},
+"oukitel-c69-purpura-512gb": {
+"fecha": "2026-12-03",
+"nombre": "Oukitel C69 PURPURA 512GB"
 },
 "oukitel-c72-128gb": {
 "fecha": "2026-12-03",
@@ -1062,6 +1750,10 @@
 "realme-note-60x-rmx3938-128gb": {
 "fecha": "2026-12-03",
 "nombre": "Realme NOTE 60X RMX3938 128GB"
+},
+"realme-note-70-rmx5313-128gb": {
+"fecha": "2026-12-03",
+"nombre": "Realme NOTE 70 RMX5313 128GB"
 },
 "ropero-3-puertas-2-cajones-nt5000-notavel-freijo-trend-off-white": {
 "fecha": "2026-12-03",
@@ -1102,6 +1794,10 @@
 "samsung-a17-256gb": {
 "fecha": "2026-12-03",
 "nombre": "Samsung A17 256GB"
+},
+"samsung-a17-a175f-128gb": {
+"fecha": "2026-12-03",
+"nombre": "Samsung A17 A175F 128GB"
 },
 "samsung-a26-5g-256gb": {
 "fecha": "2026-12-03",
@@ -1147,6 +1843,14 @@
 "fecha": "2026-12-03",
 "nombre": "Samsung A57 256GB"
 },
+"samsung-s26-fe-5g-s741b-256gb": {
+"fecha": "2026-12-03",
+"nombre": "Samsung S26 FE 5G S741B 256GB"
+},
+"samsung-s26-fe-5g-s741b-pistacho-256gb": {
+"fecha": "2026-12-03",
+"nombre": "Samsung S26 FE 5G S741B PISTACHO 256GB"
+},
 "samsung-s26-plus-256gb": {
 "fecha": "2026-12-03",
 "nombre": "Samsung S26 PLUS 256GB"
@@ -1191,6 +1895,18 @@
 "fecha": "2026-12-03",
 "nombre": "Sofa Abba New Uruguay Esquinero Marrón"
 },
+"sommier-koala-dormilon-140x190": {
+"fecha": "2026-12-03",
+"nombre": "Sommier Koala Dormilon 140x190"
+},
+"sommier-koala-dormilon-160x200": {
+"fecha": "2026-12-03",
+"nombre": "Sommier Koala Dormilon 160x200"
+},
+"sommier-koala-dormilon-pt-140x190": {
+"fecha": "2026-12-03",
+"nombre": "Sommier Koala Dormilon Pt 140x190"
+},
 "sommier-koala-dormilon-pt-160x200": {
 "fecha": "2026-12-03",
 "nombre": "Sommier Koala Dormilon Pt 160x200"
@@ -1215,9 +1931,17 @@
 "fecha": "2026-12-03",
 "nombre": "Sommier Koala Premium 180x200"
 },
+"sommier-koala-top-plus-140x190": {
+"fecha": "2026-12-03",
+"nombre": "Sommier Koala Top Plus 140x190"
+},
 "sommier-koala-top-plus-160x200": {
 "fecha": "2026-12-03",
 "nombre": "Sommier Koala Top Plus 160x200"
+},
+"sommier-koala-top-visco-140x190": {
+"fecha": "2026-12-03",
+"nombre": "Sommier Koala Top Visco 140x190"
 },
 "sommier-nogal-pacific-140x190": {
 "fecha": "2026-12-03",
@@ -1238,6 +1962,10 @@
 "sommier-parana-elegante-160x200": {
 "fecha": "2026-12-03",
 "nombre": "Sommier Parana Elegante 160x200"
+},
+"sommier-parana-elegante-180x200": {
+"fecha": "2026-12-03",
+"nombre": "Sommier Parana Elegante 180x200"
 },
 "sommier-parana-emotion-140x190": {
 "fecha": "2026-12-03",
@@ -1267,6 +1995,10 @@
 "fecha": "2026-12-03",
 "nombre": "Sommier Parana Executive 160x200"
 },
+"sommier-parana-inspire-160x200": {
+"fecha": "2026-12-03",
+"nombre": "Sommier Parana Inspire 160x200"
+},
 "sommier-parana-neo-convencional-pt-140x190": {
 "fecha": "2026-12-03",
 "nombre": "Sommier Parana Neo Convencional Pt 140x190"
@@ -1287,9 +2019,61 @@
 "fecha": "2026-12-03",
 "nombre": "Sommier Parana Play Unicornio 100x190"
 },
+"sommier-parana-smile-160x200": {
+"fecha": "2026-12-03",
+"nombre": "Sommier Parana Smile 160x200"
+},
+"sommier-parana-smile-pt-140x190": {
+"fecha": "2026-12-03",
+"nombre": "Sommier Parana Smile Pt 140x190"
+},
 "sommier-parana-spring-140x190": {
 "fecha": "2026-12-03",
 "nombre": "Sommier Parana Spring 140x190"
+},
+"sommier-superspuma-esencial-top-140x190": {
+"fecha": "2026-12-03",
+"nombre": "Sommier Superspuma Esencial Top 140x190"
+},
+"sommier-superspuma-harmony-140x190": {
+"fecha": "2026-12-03",
+"nombre": "Sommier Superspuma Harmony 140x190"
+},
+"sommier-superspuma-harmony-160x200": {
+"fecha": "2026-12-03",
+"nombre": "Sommier Superspuma Harmony 160x200"
+},
+"sommier-superspuma-harmony-180x200": {
+"fecha": "2026-12-03",
+"nombre": "Sommier Superspuma Harmony 180x200"
+},
+"sommier-superspuma-imperial-160x200": {
+"fecha": "2026-12-03",
+"nombre": "Sommier Superspuma Imperial 160x200"
+},
+"sommier-superspuma-imperial-200x200": {
+"fecha": "2026-12-03",
+"nombre": "Sommier Superspuma Imperial 200x200"
+},
+"sommier-superspuma-impulse-120x190": {
+"fecha": "2026-12-03",
+"nombre": "Sommier Superspuma Impulse 120x190"
+},
+"sommier-superspuma-pop-kids-100x190": {
+"fecha": "2026-12-03",
+"nombre": "Sommier Superspuma Pop Kids 100x190"
+},
+"sommier-superspuma-pop-plus-pillow-140x190": {
+"fecha": "2026-12-03",
+"nombre": "Sommier Superspuma Pop Plus Pillow 140x190"
+},
+"sommier-superspuma-pop-teen-120x190": {
+"fecha": "2026-12-03",
+"nombre": "Sommier Superspuma Pop Teen 120x190"
+},
+"sommier-superspuma-renovate-180x200": {
+"fecha": "2026-12-03",
+"nombre": "Sommier Superspuma Renovate 180x200"
 },
 "tecno-spark-30c-256gb": {
 "fecha": "2026-12-03",
@@ -1302,6 +2086,10 @@
 "tv-aiwa-32-aw32b4": {
 "fecha": "2026-12-03",
 "nombre": "TV Aiwa 32\" AW32B4"
+},
+"tv-hisense-32-32a4k": {
+"fecha": "2026-12-03",
+"nombre": "TV Hisense 32\" 32a4k"
 },
 "tv-hisense-32-32a4nv": {
 "fecha": "2026-12-03",
@@ -1351,6 +2139,10 @@
 "fecha": "2026-12-03",
 "nombre": "TV Jvc 60\" LT60N7165U"
 },
+"tv-jvc-65-lt65n775u": {
+"fecha": "2026-12-03",
+"nombre": "TV Jvc 65\" LT65N775U"
+},
 "tv-jvc-70-lt70nq7165u": {
 "fecha": "2026-12-03",
 "nombre": "TV Jvc 70\" LT70NQ7165U"
@@ -1391,6 +2183,10 @@
 "fecha": "2026-12-03",
 "nombre": "TV Lg 50\" 50UT7300"
 },
+"tv-lg-55-55nano77sra": {
+"fecha": "2026-12-03",
+"nombre": "TV Lg 55\" 55NANO77SRA"
+},
 "tv-lg-55-55nano80asa": {
 "fecha": "2026-12-03",
 "nombre": "TV Lg 55\" 55NANO80ASA"
@@ -1415,6 +2211,14 @@
 "fecha": "2026-12-03",
 "nombre": "TV Lg 65\" 65UA8050"
 },
+"tv-lg-75-75nano80tsa": {
+"fecha": "2026-12-03",
+"nombre": "TV Lg 75\" 75NANO80TSA"
+},
+"tv-lg-86-86nano80asa": {
+"fecha": "2026-12-03",
+"nombre": "TV Lg 86\" 86NANO80ASA"
+},
 "tv-midas-32-mdsmtv32a": {
 "fecha": "2026-12-03",
 "nombre": "TV Midas 32\" MDSMTV32A"
@@ -1423,6 +2227,10 @@
 "fecha": "2026-12-03",
 "nombre": "TV Midas 43\" MDSMTV43A"
 },
+"tv-midas-43-mdxp43gtv": {
+"fecha": "2026-12-03",
+"nombre": "TV Midas 43\" MDXP43GTV"
+},
 "tv-midas-50-mdsmtv50a": {
 "fecha": "2026-12-03",
 "nombre": "TV Midas 50\" MDSMTV50A"
@@ -1430,6 +2238,10 @@
 "tv-midas-55-mdsmtv55a": {
 "fecha": "2026-12-03",
 "nombre": "TV Midas 55\" MDSMTV55A"
+},
+"tv-samsung-100-qn100qn80f": {
+"fecha": "2026-12-03",
+"nombre": "TV Samsung 100\" QN100QN80F"
 },
 "tv-samsung-32-lh32befbvgpxzp": {
 "fecha": "2026-12-03",
@@ -1442,6 +2254,14 @@
 "tv-samsung-32-un32t4202a": {
 "fecha": "2026-12-03",
 "nombre": "TV Samsung 32\" UN32T4202A"
+},
+"tv-samsung-40-lh40befmvgpxzp": {
+"fecha": "2026-12-03",
+"nombre": "TV Samsung 40\" LH40BEFMVGPXZP"
+},
+"tv-samsung-43-qn43qn70ha": {
+"fecha": "2026-12-03",
+"nombre": "TV Samsung 43\" QN43QN70HA"
 },
 "tv-samsung-43-un43cu7090": {
 "fecha": "2026-12-03",
@@ -1459,6 +2279,10 @@
 "fecha": "2026-12-03",
 "nombre": "TV Samsung 43\" UN43U8000HGXP"
 },
+"tv-samsung-50-qn50qn70ha": {
+"fecha": "2026-12-03",
+"nombre": "TV Samsung 50\" QN50QN70HA"
+},
 "tv-samsung-50-un50au7090": {
 "fecha": "2026-12-03",
 "nombre": "TV Samsung 50\" UN50AU7090"
@@ -1475,9 +2299,17 @@
 "fecha": "2026-12-03",
 "nombre": "TV Samsung 55\" MRN55R85HA"
 },
+"tv-samsung-55-qn55ls03fagx": {
+"fecha": "2026-12-03",
+"nombre": "TV Samsung 55\" QN55LS03FAGX"
+},
 "tv-samsung-55-qn55qn70fa": {
 "fecha": "2026-12-03",
 "nombre": "TV Samsung 55\" QN55QN70FA"
+},
+"tv-samsung-55-qn55s85fa": {
+"fecha": "2026-12-03",
+"nombre": "TV Samsung 55\" QN55S85FA"
 },
 "tv-samsung-55-un55cu7090": {
 "fecha": "2026-12-03",
@@ -1499,6 +2331,10 @@
 "fecha": "2026-12-03",
 "nombre": "TV Samsung 65\" QN65Q7F5A"
 },
+"tv-samsung-65-qn65qn70ha": {
+"fecha": "2026-12-03",
+"nombre": "TV Samsung 65\" QN65QN70HA"
+},
 "tv-samsung-65-un65m70ha": {
 "fecha": "2026-12-03",
 "nombre": "TV Samsung 65\" UN65M70HA"
@@ -1515,6 +2351,10 @@
 "fecha": "2026-12-03",
 "nombre": "TV Samsung 75\" MRN75R85HA"
 },
+"tv-samsung-75-qn75qn70ha": {
+"fecha": "2026-12-03",
+"nombre": "TV Samsung 75\" QN75QN70HA"
+},
 "tv-samsung-75-un75m70ha": {
 "fecha": "2026-12-03",
 "nombre": "TV Samsung 75\" UN75M70HA"
@@ -1522,6 +2362,14 @@
 "tv-samsung-75-un75u8000h": {
 "fecha": "2026-12-03",
 "nombre": "TV Samsung 75\" UN75U8000H"
+},
+"tv-samsung-85-mrn85r85ha": {
+"fecha": "2026-12-03",
+"nombre": "TV Samsung 85\" MRN85R85HA"
+},
+"tv-samsung-85-qn85qn70ha": {
+"fecha": "2026-12-03",
+"nombre": "TV Samsung 85\" QN85QN70HA"
 },
 "tv-samsung-85-un85m70ha": {
 "fecha": "2026-12-03",
@@ -1666,6 +2514,10 @@
 "xiaomi-redmi-note-15-pro-plus-5g-512gb": {
 "fecha": "2026-12-03",
 "nombre": "Xiaomi REDMI NOTE 15 PRO PLUS 5G 512GB"
+},
+"xiaomi-redmi-note-17-128gb": {
+"fecha": "2026-12-03",
+"nombre": "Xiaomi REDMI NOTE 17 128GB"
 },
 "xiaomi-redmi-note-17-256gb": {
 "fecha": "2026-12-03",
