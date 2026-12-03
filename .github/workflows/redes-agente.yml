@@ -1,5 +1,5 @@
 # Agente de redes de Chetek (herramientas/redes_auto.py). Diseño: docs/superpowers/specs/2026-12-03-redes-atractivas-design.md
-# - 10:00 de Paraguay: arma las piezas del día (4 productos con foto y precio de gancho; lunes y jueves, además un
+# - 07:45 de Paraguay: arma las piezas del día (listas para aprobar a las 8; antes era 09:30 y GitHub la demoraba) (4 productos con foto y precio de gancho; lunes y jueves, además un
 #   carrusel) y las manda a Telegram con Aprobar / Rechazar y "Aprobar todas".
 # - 12, 15, 19 y 21 de Paraguay: lee los botones y publica lo aprobado de esa franja (Facebook: enlace tocable a la
 #   página del producto, y a las 19 el Reel; Instagram: Reel a las 19 y carrusel a las 12 los lunes y jueves).
@@ -10,7 +10,7 @@ name: Agente de redes
 
 on:
   schedule:
-    - cron: "30 12 * * *"   # generar (10:00 PY)
+    - cron: "45 10 * * *"   # generar (07:45 PY, para tenerlas a las 8)
     - cron: "30 14 * * *"   # publicar franja de las 12 PY
     - cron: "30 17 * * *"   # 15 PY
     - cron: "30 21 * * *"   # 19 PY
@@ -38,7 +38,7 @@ jobs:
       TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       META_TOKEN: ${{ secrets.META_TOKEN }}
-      ACCION: ${{ github.event_name == 'workflow_dispatch' && inputs.accion || (github.event.schedule == '30 12 * * *' && 'generar' || 'aprobar') }}
+      ACCION: ${{ github.event_name == 'workflow_dispatch' && inputs.accion || (github.event.schedule == '45 10 * * *' && 'generar' || 'aprobar') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
