@@ -60,11 +60,14 @@
       g.mejorCuotas = conCuotas[0] || null;
       const empatadas = g.ofertas.filter((o) => o.contado === g.mejorContado.contado).map((o) => o.tiendaNombre);
       g.dondeContado = empatadas.length > 1 ? empatadas.slice(0, -1).join(", ") + " y " + empatadas[empatadas.length - 1] : empatadas[0];
-      g.imagen = (g.ofertas.find((o) => o.imagen) || {}).imagen || "";
       // Precio de gancho: el contado más bajo de una tienda que no informa "sin stock" (se muestra sin decir dónde).
       const conStock = g.ofertas.filter((o) => !o.sinStock);
       g.conStock = conStock.length > 0;
       g.desde = (conStock[0] || g.mejorContado).contado;
+      // Fotos solo de tiendas más caras que el "desde": la foto de la más barata la delataría sin registrarse.
+      const delatan = new Set(g.ofertas.filter((o) => o.contado <= g.desde).map((o) => o.imagen));
+      g.fotos = [...new Set(g.ofertas.filter((o) => o.contado > g.desde && o.imagen && !delatan.has(o.imagen)).map((o) => o.imagen))];
+      g.imagen = g.fotos[0] || "";
       g.ahorro = g.peorContado.contado - g.mejorContado.contado;
       g.ahorroPct = g.peorContado.contado ? g.ahorro / g.peorContado.contado : 0;
       g.texto = sinAcentos([g.nombre, CATEGORIAS[g.categoria] || g.categoria, ...g.ofertas.map((o) => o.titulo + " " + o.tiendaNombre)].join(" "));

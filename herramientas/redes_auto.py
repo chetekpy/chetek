@@ -232,6 +232,14 @@ def generar(base):
     _generar(base, chat)
 
 
+def se_puede_rearmar(archivo_dia):
+    """Un día se puede volver a armar solo si todavía no se publicó (ni se intentó publicar) ninguna pieza."""
+    if not archivo_dia.exists():
+        return True
+    dia = json.loads(archivo_dia.read_text(encoding="utf-8"))
+    return all(p["estado"] in ("pendiente", "aprobada", "rechazada", "vencida") for p in dia["piezas"])
+
+
 def _generar(base, chat):
     hoy = dt.datetime.now(PY).date()
     generar_paginas(base)  # páginas de producto al día (por si la recolección no las generó)
@@ -243,8 +251,11 @@ def _generar(base, chat):
         if not piezas:
             sys.exit("No hay productos para publicar hoy (¿el reporte está vacío?).")
         dia = base / "redes" / hoy.isoformat()
+        if not se_puede_rearmar(dia / "dia.json"):
+            print("Las piezas de hoy ya empezaron a publicarse: no se vuelven a armar (sería publicar dos veces).")
+            return
         if dia.exists():
-            shutil.rmtree(dia)  # se vuelve a armar el día (corrida manual repetida)
+            shutil.rmtree(dia)  # se vuelve a armar el día (corrida manual repetida, nada publicado todavía)
         for pieza in piezas:
             dibujar_pieza(base, pag, pieza, dia, f"https://{info['sitio']}/redes/{hoy.isoformat()}")
     for pieza in piezas:  # en dia.json alcanza con lo necesario para publicar
@@ -596,8 +607,17 @@ def publicar_franjas(base, chat, ahora, publicar_fn=None):
         return
     dia = json.loads(f.read_text(encoding="utf-8"))
     for p in dia["piezas"]:
+        if p["estado"] == "publicando":  # una corrida anterior se cortó a mitad: puede haber salido en alguna red
+            p["estado"] = "revisar"
+            f.write_text(json.dumps(dia, ensure_ascii=False, indent=1), encoding="utf-8")
+            nombre = (p.get("producto") or {}).get("nombre", "Carrusel de la semana")
+            tg("sendMessage", {"chat_id": chat, "text": f"⚠️ {nombre}\nLa publicación se cortó a mitad de camino. "
+                                                        "Revisá Facebook e Instagram: no la vuelvo a publicar para no repetirla."})
+    for p in dia["piezas"]:
         if p["estado"] != "aprobada" or p["franja"] > franja:
             continue
+        p["estado"] = "publicando"
+        f.write_text(json.dumps(dia, ensure_ascii=False, indent=1), encoding="utf-8")
         hechos, errores = publicar_fn(p, base)
         p.update(estado="publicada" if hechos else "error", publicado=hechos, errores=errores,
                  cuando=ahora.isoformat(timespec="minutes"))

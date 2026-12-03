@@ -364,7 +364,7 @@
     window.__CHETEK_PRODUCTOS = () => prods.map((p) => ({
       nombre: p.nombre, categoria: p.categoria, desde: p.desde, desdeTxt: D.gs(p.desde), tiendas: p.ofertas.length,
       conStock: p.conStock, slug: slugDe.get(p.nombre) || slugJs(p.nombre),
-      imagenes: [...new Set(p.ofertas.map((o) => o.imagen).filter(Boolean))],
+      imagenes: p.fotos,
       precios: p.ofertas.filter((o) => !o.sinStock).map((o) => o.contado).sort((a, b) => b - a),
       categoriaNombre: D.CATEGORIAS[p.categoria] || p.categoria,
     }));

@@ -249,3 +249,31 @@ def test_resumen_cuenta_por_ref_y_categoria():
     origen, categoria = redes_auto.contar_registros(regs, "2026-11-30", "2026-12-07", cats)
     assert origen == {"facebook": 2, "instagram": 1, "grupos": 1}
     assert categoria == {"celulares": 1, "televisores": 1, "sin producto": 2}
+
+
+# ---------- Revisión final ----------
+def test_no_se_rearma_un_dia_con_algo_publicado(tmp_path):
+    f = _dia(tmp_path, ["publicada", "pendiente", "pendiente", "pendiente"])
+    assert redes_auto.se_puede_rearmar(f) is False
+    f2 = _dia(tmp_path / "otro", ["aprobada", "pendiente", "pendiente", "rechazada"])
+    assert redes_auto.se_puede_rearmar(f2) is True
+    assert redes_auto.se_puede_rearmar(tmp_path / "no-existe.json") is True
+
+
+def test_si_el_trabajo_muere_publicando_no_se_reintenta(tmp_path, monkeypatch):
+    avisos = []
+    monkeypatch.setattr(redes_auto, "tg", lambda m, d=None, a=None: avisos.append(d.get("text", "")) or {})
+    f = _dia(tmp_path, ["aprobada", "pendiente", "pendiente", "pendiente"])
+
+    def muere(pieza, base):
+        assert _leer(f)["12"] == "publicando"  # quedó anotado antes de publicar
+        raise SystemExit("se cortó el trabajo")
+
+    try:
+        redes_auto.publicar_franjas(tmp_path, 1, hora(12, 0), muere)
+    except SystemExit:
+        pass
+    pub = Publicador()
+    redes_auto.publicar_franjas(tmp_path, 1, hora(15, 0), pub)
+    assert pub.ids == [] and _leer(f)["12"] == "revisar"
+    assert any("revisá" in a.lower() for a in avisos)

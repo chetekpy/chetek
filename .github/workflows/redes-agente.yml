@@ -59,10 +59,11 @@ jobs:
         run: |
           git config user.name "chetek-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p redes && git add -A redes p
+          mkdir -p redes p && git add -A redes p
           git commit -m "Redes: $ACCION $(date -u +%F)" || exit 0
           for i in 1 2 3; do
             git push origin HEAD:datos && exit 0
-            git pull --rebase origin datos
+            # Si la recolección tocó las mismas páginas, gana la versión de este agente (la imagen del enlace).
+            git pull --rebase -X theirs origin datos || { git rebase --abort; exit 1; }
           done
           exit 1
