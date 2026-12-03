@@ -8,10 +8,16 @@ on:
   schedule:
     - cron: "0 6 * * 1"  # lunes
     - cron: "0 6 * * 4"  # jueves
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      rehacer:
+        description: "Solo rehacer la página con los precios ya recolectados (no recorre las tiendas; Tupi sí, que es rápido)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: recoleccion
@@ -31,6 +37,7 @@ jobs:
 
   recolectar:
     needs: esperar
+    if: ${{ !inputs.rehacer }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
@@ -63,15 +70,31 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - uses: actions/download-artifact@v4
+        if: ${{ !inputs.rehacer }}
         with:
           pattern: db-*
           path: data
           merge-multiple: true
+      # "rehacer": un arreglo en cómo se compara o se muestra no necesita recorrer las 20 tiendas otra vez.
+      # Se usan las bases de la última recolección (GitHub las guarda 7 días) con la fecha de esa recolección.
+      - name: Traer las bases de la última recolección
+        if: ${{ inputs.rehacer }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=db-nissei&per_page=1" -q '.artifacts[0].workflow_run.id')
+          echo "Bases de la recolección $run"
+          gh run download "$run" -R "${{ github.repository }}" -p 'db-*' -D bajado
+          mkdir -p data && cp bajado/*/*.db data/
+          echo "FECHA=$(gh api "repos/${{ github.repository }}/actions/runs/$run" -q .run_started_at | cut -c1-10)" >> "$GITHUB_ENV"
+          # Tupi sale de lo que subió la PC: se vuelve a leer (segundos), por si cambió cómo se lee
+          rm -f data/tupi.db
+          python -m chetek --db data/tupi.db recolectar --tiendas tupi
       - name: Comparar y exportar foto semanal
         run: |
           ls -la data
-          python -m chetek --db "data/*.db" comparar --salida salida/reporte
-          python -m chetek --db "data/*.db" exportar --salida salida/historial
+          python -m chetek --db "data/*.db" comparar --salida salida/reporte ${FECHA:+--fecha $FECHA}
+          python -m chetek --db "data/*.db" exportar --salida salida/historial ${FECHA:+--fecha $FECHA}
       - name: Guardar en la rama datos
         run: |
           git config user.name "chetek-bot"
