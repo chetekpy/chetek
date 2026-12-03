@@ -959,6 +959,10 @@
 "fecha": "2026-12-03",
 "nombre": "Heladera Tcl P520SB"
 },
+"heladera-tokyo-hetokmagna300-205l": {
+"fecha": "2026-12-03",
+"nombre": "Heladera Tokyo HETOKMAGNA300 205L"
+},
 "heladera-whirlpool-wra12bkdwx-120l": {
 "fecha": "2026-12-03",
 "nombre": "Heladera Whirlpool WRA12BKDWX 120L"
@@ -1099,6 +1103,10 @@
 "fecha": "2026-12-03",
 "nombre": "Lavarropa Electrolux 12F5USVG"
 },
+"lavarropa-electrolux-12f5usvg-12kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropa Electrolux 12F5USVG 12kg"
+},
 "lavarropa-electrolux-blelaf210b-10kg": {
 "fecha": "2026-12-03",
 "nombre": "Lavarropa Electrolux BLELAF210B 10kg"
@@ -1146,6 +1154,10 @@
 "lavarropa-electrolux-lb14q": {
 "fecha": "2026-12-03",
 "nombre": "Lavarropa Electrolux LB14Q"
+},
+"lavarropa-electrolux-lb14q-14kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropa Electrolux LB14Q 14kg"
 },
 "lavarropa-electrolux-lb17y-17kg": {
 "fecha": "2026-12-03",
@@ -1387,6 +1399,10 @@
 "fecha": "2026-12-03",
 "nombre": "Lavarropa Samsung WD25DB8995BZZS"
 },
+"lavarropa-samsung-wd25db8995bzzs-15kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropa Samsung WD25DB8995BZZS 15kg"
+},
 "lavarropa-samsung-wf90f25adszs-25kg": {
 "fecha": "2026-12-03",
 "nombre": "Lavarropa Samsung WF90F25ADSZS 25kg"
@@ -1511,6 +1527,10 @@
 "fecha": "2026-12-03",
 "nombre": "Lavarropa Whirlpool WWI11AI"
 },
+"lavarropa-whirlpool-wwi11ai-11kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropa Whirlpool WWI11AI 11kg"
+},
 "lavarropa-whirlpool-wwi12aw9ls-12kg": {
 "fecha": "2026-12-03",
 "nombre": "Lavarropa Whirlpool WWI12AW9LS 12kg"
@@ -1522,6 +1542,42 @@
 "lavarropa-whirlpool-wwn16ab-16kg": {
 "fecha": "2026-12-03",
 "nombre": "Lavarropa Whirlpool WWN16AB 16kg"
+},
+"lavarropas-semiautomatico-tokyo-doble-tanque-facilita-duo-10-5-kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropas Semiautomático Tokyo Doble Tanque Facilita Duo 10,5 kg"
+},
+"lavarropas-semiautomatico-tokyo-iris-10-kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropas Semiautomático Tokyo Iris 10 kg"
+},
+"lavarropas-semiautomatico-tokyo-iris-15-kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropas Semiautomático Tokyo Iris 15 kg"
+},
+"lavarropas-semiautomatico-tokyo-iris-7-kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropas Semiautomático Tokyo Iris 7 kg"
+},
+"lavarropas-tokyo-cecilia-clean-mas-slim-1000rpm-6-kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropas Tokyo Cecilia Clean Mas Slim 1000RPM 6 kg"
+},
+"lavarropas-tokyo-cecilia-inverter-1400rpm-10-5-kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropas Tokyo Cecilia Inverter 1400RPM 10,5 kg"
+},
+"lavarropas-tokyo-cecilia-inverter-1400rpm-8-kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropas Tokyo Cecilia Inverter 1400RPM 8 kg"
+},
+"lavarropas-tokyo-cecilia-inverter-6-kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropas Tokyo Cecilia Inverter 6 kg"
+},
+"lavarropas-tokyo-cecilia-inverter-8-kg": {
+"fecha": "2026-12-03",
+"nombre": "Lavarropas Tokyo Cecilia Inverter 8 kg"
 },
 "mesa-gamer-notavel-negro-rojo-nt2065r": {
 "fecha": "2026-12-03",
@@ -2087,6 +2143,14 @@
 "fecha": "2026-12-03",
 "nombre": "TV Aiwa 32\" AW32B4"
 },
+"tv-fama-50-tvf50e": {
+"fecha": "2026-12-03",
+"nombre": "TV Fama 50\" TVF50E"
+},
+"tv-hisense-32-32a4h": {
+"fecha": "2026-12-03",
+"nombre": "TV Hisense 32\" 32a4h"
+},
 "tv-hisense-32-32a4k": {
 "fecha": "2026-12-03",
 "nombre": "TV Hisense 32\" 32a4k"
@@ -2103,9 +2167,21 @@
 "fecha": "2026-12-03",
 "nombre": "TV Hisense 50\" 50A4NV"
 },
+"tv-hisense-65-qled-65q6n": {
+"fecha": "2026-12-03",
+"nombre": "TV Hisense 65\" qled 65q6n"
+},
+"tv-jam-32-gtm5ultra32nsa": {
+"fecha": "2026-12-03",
+"nombre": "TV Jam 32\" GTM5ULTRA32NSA"
+},
 "tv-jam-32-sk32e10": {
 "fecha": "2026-12-03",
 "nombre": "TV Jam 32\" SK32E10"
+},
+"tv-jam-50-gtm5ultra50nsa": {
+"fecha": "2026-12-03",
+"nombre": "TV Jam 50\" GTM5ULTRA50NSA"
 },
 "tv-jvc-32-lt32km148": {
 "fecha": "2026-12-03",
@@ -2147,6 +2223,10 @@
 "fecha": "2026-12-03",
 "nombre": "TV Jvc 70\" LT70NQ7165U"
 },
+"tv-lg-100-100qned85bs": {
+"fecha": "2026-12-03",
+"nombre": "TV Lg 100\" 100QNED85BS"
+},
 "tv-lg-32-32lq600b": {
 "fecha": "2026-12-03",
 "nombre": "TV Lg 32\" 32LQ600B"
@@ -2158,6 +2238,10 @@
 "tv-lg-43-43lm6370psb": {
 "fecha": "2026-12-03",
 "nombre": "TV Lg 43\" 43LM6370PSB"
+},
+"tv-lg-43-43nu800b": {
+"fecha": "2026-12-03",
+"nombre": "TV Lg 43\" 43NU800B"
 },
 "tv-lg-43-43ur7800psb": {
 "fecha": "2026-12-03",
@@ -2174,6 +2258,10 @@
 "tv-lg-50-50nano80tsa": {
 "fecha": "2026-12-03",
 "nombre": "TV Lg 50\" 50NANO80TSA"
+},
+"tv-lg-50-50nu800b": {
+"fecha": "2026-12-03",
+"nombre": "TV Lg 50\" 50NU800B"
 },
 "tv-lg-50-50ua7300psb": {
 "fecha": "2026-12-03",
@@ -2199,6 +2287,14 @@
 "fecha": "2026-12-03",
 "nombre": "TV Lg 65\" 65NANO80"
 },
+"tv-lg-65-65nu800bpsb": {
+"fecha": "2026-12-03",
+"nombre": "TV Lg 65\" 65NU800BPSB"
+},
+"tv-lg-65-65qned73asa": {
+"fecha": "2026-12-03",
+"nombre": "TV Lg 65\" 65QNED73ASA"
+},
 "tv-lg-65-65qned80tsa": {
 "fecha": "2026-12-03",
 "nombre": "TV Lg 65\" 65QNED80TSA"
@@ -2218,6 +2314,10 @@
 "tv-lg-86-86nano80asa": {
 "fecha": "2026-12-03",
 "nombre": "TV Lg 86\" 86NANO80ASA"
+},
+"tv-lg-86-86ut8050psb": {
+"fecha": "2026-12-03",
+"nombre": "TV Lg 86\" 86UT8050PSB"
 },
 "tv-midas-32-mdsmtv32a": {
 "fecha": "2026-12-03",
@@ -2267,6 +2367,10 @@
 "fecha": "2026-12-03",
 "nombre": "TV Samsung 43\" UN43CU7090"
 },
+"tv-samsung-43-un43m70ha": {
+"fecha": "2026-12-03",
+"nombre": "TV Samsung 43\" UN43M70HA"
+},
 "tv-samsung-43-un43t5203a": {
 "fecha": "2026-12-03",
 "nombre": "TV Samsung 43\" UN43T5203A"
@@ -2278,6 +2382,14 @@
 "tv-samsung-43-un43u8000hgxp": {
 "fecha": "2026-12-03",
 "nombre": "TV Samsung 43\" UN43U8000HGXP"
+},
+"tv-samsung-50-qn50q60da": {
+"fecha": "2026-12-03",
+"nombre": "TV Samsung 50\" QN50Q60DA"
+},
+"tv-samsung-50-qn50q7faa": {
+"fecha": "2026-12-03",
+"nombre": "TV Samsung 50\" QN50Q7FAA"
 },
 "tv-samsung-50-qn50qn70ha": {
 "fecha": "2026-12-03",
@@ -2326,6 +2438,10 @@
 "tv-samsung-55-un55u8000h": {
 "fecha": "2026-12-03",
 "nombre": "TV Samsung 55\" UN55U8000H"
+},
+"tv-samsung-65-mrn65r85ha": {
+"fecha": "2026-12-03",
+"nombre": "TV Samsung 65\" MRN65R85HA"
 },
 "tv-samsung-65-qn65q7f5a": {
 "fecha": "2026-12-03",
@@ -2395,6 +2511,30 @@
 "fecha": "2026-12-03",
 "nombre": "TV Samsung \" UN65U8000F"
 },
+"tv-sony-55-k55s20m2": {
+"fecha": "2026-12-03",
+"nombre": "TV Sony 55\" K55S20M2"
+},
+"tv-sony-55-k55xr80": {
+"fecha": "2026-12-03",
+"nombre": "TV Sony 55\" K55XR80"
+},
+"tv-sony-65-k65xr50": {
+"fecha": "2026-12-03",
+"nombre": "TV Sony 65\" K65XR50"
+},
+"tv-sony-65-k65xr80": {
+"fecha": "2026-12-03",
+"nombre": "TV Sony 65\" K65XR80"
+},
+"tv-sony-75-k75xr50": {
+"fecha": "2026-12-03",
+"nombre": "TV Sony 75\" K75XR50"
+},
+"tv-tokyo-32-hd-google": {
+"fecha": "2026-12-03",
+"nombre": "TV Tokyo 32\" HD Google"
+},
 "tv-tokyo-32-tokhf32gtv": {
 "fecha": "2026-12-03",
 "nombre": "TV Tokyo 32\" TOKHF32GTV"
@@ -2403,9 +2543,45 @@
 "fecha": "2026-12-03",
 "nombre": "TV Tokyo 32\" TVTOKHF32G5"
 },
+"tv-tokyo-43-fhd-google": {
+"fecha": "2026-12-03",
+"nombre": "TV Tokyo 43\" FHD Google"
+},
+"tv-tokyo-43-qled-fhd-google": {
+"fecha": "2026-12-03",
+"nombre": "TV Tokyo 43\" QLED FHD Google"
+},
+"tv-tokyo-50-4k-google": {
+"fecha": "2026-12-03",
+"nombre": "TV Tokyo 50\" 4K Google"
+},
+"tv-tokyo-65-4k-google": {
+"fecha": "2026-12-03",
+"nombre": "TV Tokyo 65\" 4K Google"
+},
+"tv-tokyo-65-qled-4k-google": {
+"fecha": "2026-12-03",
+"nombre": "TV Tokyo 65\" QLED 4K Google"
+},
+"tv-tokyo-75-qled": {
+"fecha": "2026-12-03",
+"nombre": "TV Tokyo 75\" qled"
+},
+"tv-tokyo-85-4k-google": {
+"fecha": "2026-12-03",
+"nombre": "TV Tokyo 85\" 4K Google"
+},
+"tv-tokyo-85-qled-4k-google": {
+"fecha": "2026-12-03",
+"nombre": "TV Tokyo 85\" QLED 4K Google"
+},
 "tv-tokyo-85-qled-frameless": {
 "fecha": "2026-12-03",
 "nombre": "TV Tokyo 85\" qled frameless"
+},
+"tv-win-32-32fs": {
+"fecha": "2026-12-03",
+"nombre": "TV Win 32\" 32fs"
 },
 "tv-xiaomi-43-l43m7esa": {
 "fecha": "2026-12-03",
