@@ -19,8 +19,8 @@ Categorías: celulares, televisores, heladeras, lavarropas, motos, sommiers y mu
 | Nissei | Magento 2 | GraphQL público + una ficha por corrida (promo de cuotas) | sin intereses con tarjetas bancarias (18 o 12 según el banco; no propias) |
 | Inverfin | Shopify | `products.json` + HTML de colecciones | propias |
 | Electrojet | Next.js propio | sitemap + HTML | propias |
-| Chacomer | Magento | solo la primera página de motos y electrodomésticos (robots.txt bloquea `/media/` y la paginación; ~80 productos) | propias |
-| Tupi | sitio propio (PHP) | listado JSON `/buscar_paginacion_v4.php` por categoría (trae contado y cuotas en cada tarjeta) | propias (2 a 15 cuotas). Desde GitHub, Cloudflare bloquea al robot: mientras tanto, Stefan guarda los precios con el botón de `web/tupi-boton.html` en la planilla "Chetek - precios Tupi" |
+| Chacomer | Magento | primera página de motos y electrodomésticos (robots.txt bloquea `/media/` y la paginación) + fichas de fotos anteriores + enlaces que Stefan pega en la planilla "Chetek - enlaces de Chacomer" con el botón de `web/chacomer-boton.html` | propias |
+| Tupi | sitio propio (PHP) | listado JSON `/buscar_paginacion_v4.php` por categoría (trae contado y cuotas en cada tarjeta) | propias (2 a 15 cuotas). Desde GitHub, Cloudflare bloquea al robot. Una tarea de Windows en la PC de Stefan (`herramientas/instalar_tarea_tupi.ps1`) corre `herramientas/tupi_pc.py` domingo y miércoles 20:00 y sube `tupi/precios.csv` a la rama `datos`; de reserva, el botón de `web/tupi-boton.html` y la planilla "Chetek - precios Tupi". Los precios valen 4 días |
 | Electromax | sitio propio (Laravel) | primera página de cada familia + búsquedas (robots.txt prohíbe `page=`), luego cada ficha | propias (7 a 18 cuotas) |
 | Wilmar Center | WordPress + WooCommerce | API pública de la tienda `/wp-json/wc/store/v1/products` por categoría (no vende motos ni sommiers; celulares ocultos) | no publica cuotas (pedido por WhatsApp) |
 | Rubén Darío Comercial | Porta (como Olier) | listado JSON `/get-productos?categorias=ID` (no vende motos) | propias (2 a 18 cuotas) |

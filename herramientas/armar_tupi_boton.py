@@ -7,8 +7,8 @@ from urllib.parse import quote
 RAIZ = Path(__file__).resolve().parent.parent
 
 
-def marcador() -> str:
-    js = (RAIZ / "herramientas" / "tupi-boton.js").read_text(encoding="utf-8")
+def marcador(archivo: str = "tupi-boton.js") -> str:
+    js = (RAIZ / "herramientas" / archivo).read_text(encoding="utf-8")
     js = "\n".join(l for l in js.splitlines() if not l.strip().startswith("//"))
     js = re.sub(r"\s*\n\s*", " ", js).strip()
     return "javascript:" + quote(js, safe="(){}[];,.:=!&|'\"+-*/<>?^$\\@~ ")
@@ -41,7 +41,8 @@ li{{margin:6px 0}}
     <p class="nota">Si tocás el botón acá no pasa nada: funciona solo en las páginas de Tupi.</p>
   </div>
   <div class="paso">
-    <h2 style="margin-top:0">2. Cada semana (antes del lunes o del jueves)</h2>
+    <h2 style="margin-top:0">2. Solo si la PC no pudo leer Tupi (antes del lunes o del jueves)</h2>
+    <p class="nota">Normalmente tu PC lee Tupi sola el domingo y el miércoles a la noche. Usá el botón solo si eso falló.</p>
     <ol>
       <li>Abrí la planilla <b>Chetek - precios Tupi</b> en otra pestaña.</li>
       <li>Abrí una página de Tupi con productos (mejor las de la lista de abajo).</li>
@@ -55,7 +56,7 @@ li{{margin:6px 0}}
 {categorias}
     </ul>
     <p class="nota">El botón solo copia lo que ya estás viendo en la pantalla. No entra a otras páginas ni cambia nada en Tupi.
-    Los precios de la planilla valen 10 días; después el comparador los deja de usar.</p>
+    Los precios de la planilla valen 4 días; después el comparador los deja de usar.</p>
   </div>
 </main>
 </body>

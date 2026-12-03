@@ -172,7 +172,7 @@ def test_chacomer_suma_productos_de_semanas_anteriores():
             return ""
 
     c = Falso()
-    list(chacomer.recolectar(c, "chacomer", "https://www.chacomer.com.py", ["heladeras"], historial=[h1, h2]))
+    list(chacomer.recolectar(c, "chacomer", "https://www.chacomer.com.py", ["heladeras"], historial=[h1, h2], planilla=[]))
     assert "https://www.chacomer.com.py/heladera-hisense-x.html" in c.pedidas
     assert not any("motocicleta" in u or "?" in u for u in c.pedidas)  # solo categorías pedidas, nada bloqueado
 
@@ -416,9 +416,53 @@ def test_tupi_sin_sitio_usa_planilla(monkeypatch):
             raise RuntimeError("403")
 
     hoy = __import__("datetime").date.today().isoformat()
+    monkeypatch.setattr(tupi, "leer_archivo_datos", lambda: "")
     monkeypatch.setattr(tupi, "leer_planilla", lambda: f"{hoy},1,TV JAM 43,https://www.tupi.com.py/producto/1/TV,1427000,,,si,televisores\n")
     os_ = list(tupi.recolectar(Bloqueado(), "tupi", "https://www.tupi.com.py", ["televisores"]))
     assert [o.sku_tienda for o in os_] == ["1"]
+
+
+def test_tupi_filas_de_la_pc_vuelven_iguales():
+    """Lo que sube la PC (tupi/precios.csv en la rama datos) se lee con el mismo lector que la planilla."""
+    from datetime import date
+    from chetek.collectors import tupi
+    from chetek.models import Oferta, PlanCuotas
+    o = Oferta(tienda="tupi", sku_tienda="92267", titulo="HELADERA ELECTROLUX 488L, IB55S",
+               url="https://www.tupi.com.py/producto/92267/H", precio_contado=8_102_000, precio_lista=8_500_000,
+               categoria_tienda="heladeras", en_stock=True,
+               planes=[PlanCuotas(2, 4_102_000, "propia"), PlanCuotas(15, 866_000, "propia")])
+    texto = tupi.a_texto([o], date(2026, 12, 6))
+    assert texto.splitlines()[0] == ",".join(tupi.COLUMNAS)
+    (b,) = tupi.desde_planilla(texto, "tupi", ["heladeras"], hoy=date(2026, 12, 7))
+    assert (b.titulo, b.precio_contado, b.precio_lista, b.en_stock, b.categoria_tienda) == (
+        o.titulo, 8_102_000, 8_500_000, True, "heladeras")
+    assert [(p.n_cuotas, p.monto_cuota) for p in b.planes] == [(2, 4_102_000), (15, 866_000)]
+
+
+def test_tupi_vigencia_corta():
+    """Un precio de hace 5 días ya no se usa: mejor sin Tupi que con un precio viejo como si fuera de hoy."""
+    from datetime import date
+    from chetek.collectors import tupi
+    fila = "{},1,TV JAM 43,https://www.tupi.com.py/producto/1/TV,1427000,,,si,televisores\n"
+    assert len(tupi.desde_planilla(fila.format("2026-12-03"), "tupi", ["televisores"], hoy=date(2026, 12, 7))) == 1
+    assert tupi.desde_planilla(fila.format("2026-12-02"), "tupi", ["televisores"], hoy=date(2026, 12, 7)) == []
+
+
+def test_tupi_sin_sitio_usa_lo_de_la_pc_y_la_planilla(monkeypatch):
+    from chetek.collectors import tupi
+
+    class Bloqueado:
+        def get_json(self, url):
+            raise RuntimeError("403")
+
+    hoy = __import__("datetime").date.today().isoformat()
+    pc = (",".join(tupi.COLUMNAS) + "\n"
+          f"{hoy},1,TV JAM 43,https://www.tupi.com.py/producto/1/TV,1427000,,,si,televisores\n")
+    monkeypatch.setattr(tupi, "leer_archivo_datos", lambda: pc)
+    monkeypatch.setattr(tupi, "leer_planilla",
+                        lambda: f"{hoy},2,TV TOKYO 32,https://www.tupi.com.py/producto/2/TV,900000,,,si,televisores\n")
+    os_ = list(tupi.recolectar(Bloqueado(), "tupi", "https://www.tupi.com.py", ["televisores"]))
+    assert sorted(o.sku_tienda for o in os_) == ["1", "2"]
 
 
 def test_pagina_boton_tupi_al_dia():
@@ -430,6 +474,20 @@ def test_pagina_boton_tupi_al_dia():
     spec.loader.exec_module(m)
     assert (ruta.parent.parent / "web" / "tupi-boton.html").read_text(encoding="utf-8") == m.pagina(), \
         "correr: python herramientas/armar_tupi_boton.py"
+
+
+def test_pagina_boton_chacomer_al_dia():
+    import importlib.util
+    import sys
+    from pathlib import Path
+    ruta = Path(__file__).parent.parent / "herramientas" / "armar_chacomer_boton.py"
+    sys.path.insert(0, str(ruta.parent))
+    spec = importlib.util.spec_from_file_location("armar_chacomer", ruta)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    pagina = (ruta.parent.parent / "web" / "chacomer-boton.html").read_text(encoding="utf-8")
+    assert pagina == m.pagina(), "correr: python herramientas/armar_chacomer_boton.py"
+    assert "javascript:" in pagina and "chacomer" in pagina
 
 
 def test_motos_tipo_y_codigo():

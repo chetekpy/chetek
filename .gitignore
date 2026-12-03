@@ -6,3 +6,4 @@ data/*.log
 reporte/
 .venv/
 .superpowers/
+data/tupi-precios.csv

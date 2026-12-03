@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chetek · botón para copiar enlaces de Chacomer</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+.paso{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:16px;margin-top:14px}
+.boton-marcador{display:inline-block;padding:12px 18px;border-radius:10px;background:#1c7ed6;color:#fff;font-weight:700;text-decoration:none;cursor:grab}
+li{margin:6px 0}
+</style>
+</head>
+<body>
+<header class="cab"><div class="in"><div class="marca">Chetek<span>.</span></div><p>Botón para copiar enlaces de productos de Chacomer.</p></div></header>
+<main class="cont">
+  <div class="paso" style="margin-top:-34px">
+    <h2 style="margin-top:0">1. Poné el botón en tu barra de favoritos (una sola vez)</h2>
+    <ol>
+      <li>Si no ves la barra de favoritos arriba, apretá <b>Ctrl + Shift + B</b>.</li>
+      <li>Arrastrá este botón azul con el mouse hasta esa barra y soltalo:</li>
+    </ol>
+    <p><a class="boton-marcador" href="javascript:(function () { if (!/(^|\.)chacomer\.com\.py$/.test(location.hostname)) { alert(&quot;Chetek: este bot%C3%B3n funciona en la p%C3%A1gina de Chacomer (chacomer.com.py). Abr%C3%AD Chacomer y volv%C3%A9 a tocarlo.&quot;); return; } var limpio = function (h) { return (h || &quot;&quot;).split(&quot;%23&quot;)[0].split(&quot;?&quot;)[0].replace(/^http:/, &quot;https:&quot;); }; var esFicha = function (u) { return /^https:\/\/(www\.)?chacomer\.com\.py\/[a-z0-9-]+\.html$/.test(u); }; var enlaces = [], vistos = {}, salteados = 0; var sumar = function (u) { u = limpio(u); if (esFicha(u) &amp;&amp; !vistos[u]) { vistos[u] = 1; enlaces.push(u); } }; document.querySelectorAll(&quot;.product-item&quot;).forEach(function (p) { var a = p.querySelector(&quot;a.product-item-link&quot;) || p.querySelector(&quot;a.product-item-photo&quot;); if (!a) return; if (esFicha(limpio(a.href))) sumar(a.href); else salteados++; }); if (!enlaces.length &amp;&amp; document.querySelector(&quot;.catalog-product-view, [data-product-sku]&quot;)) sumar(location.href); var n = enlaces.length; if (!n) { alert(&quot;Chetek: no encontr%C3%A9 productos en esta p%C3%A1gina. Esper%C3%A1 a que cargue y prob%C3%A1 de nuevo.&quot;); return; } var texto = enlaces.join(&quot;\n&quot;); var listo = function () { alert(&quot;Chetek: copi%C3%A9 &quot; + n + (n === 1 ? &quot; enlace&quot; : &quot; enlaces&quot;) + &quot; de Chacomer.&quot; + (salteados ? &quot;\n(&quot; + salteados + &quot; no se pueden usar: Chacomer no deja leer ese tipo de enlace.)&quot; : &quot;&quot;) + &quot;\n\n&quot; + &quot;Ahora and%C3%A1 a la planilla \&quot;Chetek - enlaces de Chacomer\&quot;, hac%C3%A9 clic en la primera celda vac%C3%ADa &quot; + &quot;de la columna A y peg%C3%A1 (Ctrl+V).\n\nSi hay m%C3%A1s p%C3%A1ginas, pas%C3%A1 a la siguiente y toc%C3%A1 el bot%C3%B3n otra vez. &quot; + &quot;Si un enlace queda repetido en la planilla no pasa nada.&quot;); }; var respaldo = function () { var t = document.createElement(&quot;textarea&quot;); t.value = texto; document.body.appendChild(t); t.select(); var ok = document.execCommand(&quot;copy&quot;); t.remove(); ok ? listo() : alert(&quot;Chetek: no pude copiar. Prob%C3%A1 de nuevo.&quot;); }; if (navigator.clipboard &amp;&amp; navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(listo, respaldo); else respaldo(); })();">Copiar enlaces Chacomer</a></p>
+    <p class="nota">Si tocás el botón acá no pasa nada: funciona solo en las páginas de Chacomer.</p>
+  </div>
+  <div class="paso">
+    <h2 style="margin-top:0">2. Cuando quieras sumar productos de Chacomer</h2>
+    <ol>
+      <li>Abrí la planilla <b>Chetek - enlaces de Chacomer</b> en otra pestaña.</li>
+      <li>Abrí una página de Chacomer con productos (mejor las de la lista de abajo). Esperá a que carguen las fotos.</li>
+      <li>Tocá <b>Copiar enlaces Chacomer</b> en la barra de favoritos. Tiene que salir un aviso que empieza con <b>"Chetek: copié"</b>. Si no sale ese aviso, no se copió nada: no pegues.</li>
+      <li>En la planilla, hacé clic en la primera celda vacía de la columna A y apretá <b>Ctrl + V</b>.</li>
+      <li>Si la categoría tiene más páginas (abajo de todo: 2, 3, …), pasá a la siguiente y repetí.</li>
+    </ol>
+    <ul>
+      <li><a href="https://www.chacomer.com.py/moto.html" target="_blank" rel="noopener">Motos</a></li>
+      <li><a href="https://www.chacomer.com.py/hogar/electrodomesticos.html" target="_blank" rel="noopener">Electrodomésticos</a></li>
+    </ul>
+    <p class="nota">Alcanza con pegar cada producto una vez: Chetek vuelve a mirar su precio en cada recolección (lunes y jueves).
+    Si un enlace deja de funcionar, la columna B de la planilla lo avisa. El botón solo copia lo que ya estás viendo en
+    la pantalla: no entra a otras páginas ni cambia nada en Chacomer.</p>
+  </div>
+</main>
+</body>
+</html>
