@@ -294,3 +294,13 @@ def test_si_el_trabajo_muere_publicando_no_se_reintenta(tmp_path, monkeypatch):
     redes_auto.publicar_franjas(tmp_path, 1, hora(15, 0), pub)
     assert pub.ids == [] and _leer(f)["12"] == "revisar"
     assert any("revisá" in a.lower() for a in avisos)
+
+
+def test_registro_de_toques(tmp_path):
+    """03/12: unos toques no llegaron y no quedó rastro. Cada corrida anota lo que recibió."""
+    ups = [{"update_id": 1, "callback_query": {"data": "todas:2026-12-03", "message": {"chat": {"id": 5}}}},
+           {"update_id": 2, "message": {"text": "hola"}}]
+    redes_auto.registrar_toques(tmp_path, ups, 5, webhook="")
+    (f,) = (tmp_path / "redes").glob("*/registro.txt")
+    linea = f.read_text(encoding="utf-8")
+    assert "2 mensajes, 1 toques ['todas:2026-12-03'], de otro chat: 0, webhook: ninguno" in linea
