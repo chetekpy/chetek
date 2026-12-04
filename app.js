@@ -213,6 +213,7 @@
     PRODS = prods; UNICAS = unicas || []; OFERTAS = D.mejoresOfertas(prods);
     if (fecha) $("fecha").textContent = ` el ${D.fechaLinda(fecha)}`;
     if (params.get("q")) $("q").value = params.get("q");
+    if (D.CATEGORIAS[params.get("cat")]) cat = params.get("cat");  // viene de una página /cuotas/<categoría>/
     if (PRODUCTO) {
       FIJO = PRODS.concat(UNICAS).find((p) => p.nombre === PRODUCTO.nombre) || null;
       if (!FIJO) {
