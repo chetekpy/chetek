@@ -165,13 +165,14 @@ class Publicador:
         return ["Facebook"], []
 
 
-def test_publica_solo_aprobadas_de_franjas_vencidas(tmp_path, monkeypatch):
+def test_publica_sin_aprobar_las_franjas_vencidas(tmp_path, monkeypatch):
+    """04/12: sin botón de aprobación. Sale todo lo que no esté rechazado, en su franja."""
     monkeypatch.setattr(redes_auto, "tg", lambda *a, **k: {})
-    f = _dia(tmp_path, ["aprobada", "aprobada", "aprobada", "pendiente"])
+    f = _dia(tmp_path, ["pendiente", "aprobada", "pendiente", "pendiente"])
     pub = Publicador()
     redes_auto.publicar_franjas(tmp_path, 1, hora(15, 10), pub)
     assert pub.ids == ["2026-12-03-12-enlace", "2026-12-03-15-enlace"]
-    assert _leer(f) == {"12": "publicada", "15": "publicada", "19": "aprobada", "21": "pendiente"}
+    assert _leer(f) == {"12": "publicada", "15": "publicada", "19": "pendiente", "21": "pendiente"}
 
 
 def test_no_publica_dos_veces(tmp_path, monkeypatch):
@@ -183,11 +184,11 @@ def test_no_publica_dos_veces(tmp_path, monkeypatch):
     assert pub.ids == ["2026-12-03-12-enlace"]
 
 
-def test_fin_del_dia_descarta_pendientes(tmp_path, monkeypatch):
+def test_rechazada_no_sale(tmp_path, monkeypatch):
     monkeypatch.setattr(redes_auto, "tg", lambda *a, **k: {})
     f = _dia(tmp_path, ["publicada", "pendiente", "rechazada", "aprobada"])
     redes_auto.publicar_franjas(tmp_path, 1, hora(21, 0), Publicador())
-    assert _leer(f) == {"12": "publicada", "15": "vencida", "19": "rechazada", "21": "publicada"}
+    assert _leer(f) == {"12": "publicada", "15": "publicada", "19": "rechazada", "21": "publicada"}
 
 
 def test_botones_aprobar_todas_y_rechazo_tardio(tmp_path):
@@ -292,7 +293,7 @@ def test_si_el_trabajo_muere_publicando_no_se_reintenta(tmp_path, monkeypatch):
         pass
     pub = Publicador()
     redes_auto.publicar_franjas(tmp_path, 1, hora(15, 0), pub)
-    assert pub.ids == [] and _leer(f)["12"] == "revisar"
+    assert "2026-12-03-12-enlace" not in pub.ids and _leer(f)["12"] == "revisar"
     assert any("revisá" in a.lower() for a in avisos)
 
 

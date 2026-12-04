@@ -1,7 +1,7 @@
 # Agente de redes de Chetek (herramientas/redes_auto.py). Diseño: docs/superpowers/specs/2026-12-03-redes-atractivas-design.md
-# - 07:45 de Paraguay: arma las piezas del día (listas para aprobar a las 8; antes era 09:30 y GitHub la demoraba) (4 productos con foto y precio de gancho; martes y jueves, además un
-#   carrusel) y las manda a Telegram con Aprobar / Rechazar y "Aprobar todas".
-# - 12, 15, 19 y 21 de Paraguay: lee los botones y publica lo aprobado de esa franja (Facebook: enlace tocable a la
+# - 07:45 de Paraguay: arma las piezas del día (4 productos con foto y precio de gancho; martes y jueves, además un
+#   carrusel) y las manda a Telegram como aviso (sin botones desde el 04/12: no hace falta aprobar).
+# - 12, 15, 19 y 21 de Paraguay: publica las piezas de esa franja que no estén rechazadas (Facebook: enlace tocable a la
 #   página del producto, y a las 19 el Reel; Instagram: Reel a las 19 y carrusel a las 12 los martes y jueves).
 #   Se programa 30 min antes porque GitHub suele arrancar tarde. Si cambiás estos horarios, actualizá FRANJA_HORA
 #   en herramientas/redes_auto.py y FRANJAS en herramientas/redes_eleccion.py.
