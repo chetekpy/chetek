@@ -103,8 +103,13 @@ def test_textos_sin_ahorras_hasta_y_con_aviso():
 
 def test_plan_del_dia_con_enlaces_a_la_pagina_del_producto():
     piezas, estado = redes_auto.planificar(catalogo(), {}, MIER, "chetek.pages.dev", "30/11/2026")
+    marca = [p for p in piezas if p["formato"] == "marca"]
+    piezas = [p for p in piezas if p["formato"] != "marca"]
     assert [p["franja"] for p in piezas] == ["10", "11", "12", "13", "14", "17", "18", "19", "20", "21"]
     assert len({p["id"] for p in piezas}) == 10
+    # 2 piezas de marca (15 y 16), con frases distintas y enlace a su página m/<id>/
+    assert [p["franja"] for p in marca] == ["15", "16"]
+    assert marca[0]["enlace"] == f"https://chetek.pages.dev/m/{marca[0]['id']}/"
     assert piezas[0]["textos"]["facebook"] != piezas[5]["textos"]["facebook"]  # la repetición cambia el texto
     p = piezas[0]
     assert p["enlace"] == f"https://chetek.pages.dev/p/{p['producto']['slug']}/?ref=facebook&v={p['id']}"
@@ -138,10 +143,20 @@ def hora(h, m=0, dia=3):
     return dt.datetime(2026, 12, dia, h, m, tzinfo=PY)
 
 
+def test_pagina_marca_lleva_a_la_portada(tmp_path):
+    pieza = {"id": "2026-12-05-15-marca", "enlace": "https://chetek.pages.dev/m/2026-12-05-15-marca/",
+             "marca": {"titulo": "Comprá inteligente", "sub": "Compará precios <gratis>"}}
+    redes_auto._pagina_marca(tmp_path, pieza, "https://chetek.pages.dev/redes/x/enlace.jpg")
+    html = (tmp_path / "m" / "2026-12-05-15-marca" / "index.html").read_text(encoding="utf-8")
+    assert 'og:image" content="https://chetek.pages.dev/redes/x/enlace.jpg"' in html
+    assert 'location.replace("/?ref=facebook&v=2026-12-05-15-marca")' in html
+    assert "&lt;gratis&gt;" in html
+
+
 def test_franja_actual():
     assert redes_auto.franja_actual(hora(9, 0)) is None
     assert redes_auto.franja_actual(hora(9, 30)) == "10"
-    assert redes_auto.franja_actual(hora(15, 10)) == "14"
+    assert redes_auto.franja_actual(hora(14, 30)) == "15"
     assert redes_auto.franja_actual(hora(16, 30)) == "17"
     assert redes_auto.franja_actual(hora(23, 59)) == "21"
 
@@ -308,3 +323,13 @@ def test_registro_de_toques(tmp_path):
     (f,) = (tmp_path / "redes").glob("*/registro.txt")
     linea = f.read_text(encoding="utf-8")
     assert "2 mensajes, 1 toques ['todas:2026-12-03'], de otro chat: 0, webhook: ninguno" in linea
+
+
+def test_gancho_es_la_cuota():
+    """04/12: en Paraguay importa la cuota. Sin cuotas, queda el contado."""
+    from paginas_producto import cuota
+    assert cuota({"plan_cuota_mas_baja": "16 x Gs. 145.000", "tipo_cuotas": "propia"}) == (16, 145000)
+    assert cuota({"plan_cuota_mas_baja": "12 x Gs. 100.000", "tipo_cuotas": "tarjeta"}) is None
+    assert cuota({"plan_cuota_mas_baja": ""}) is None
+    assert redes_auto._desde({"cuota": {"n": 16, "monto": 145000}, "desde": 1}) == "16 cuotas de Gs. 145.000"
+    assert redes_auto._desde({"desde": 1360000}) == "Gs. 1.360.000"

@@ -145,6 +145,10 @@ CIERRES_TXT = [
 
 
 def _desde(p):
+    """El gancho del texto: la cuota más baja (04/12: en Paraguay importa la cuota); si no hay cuotas, el contado."""
+    q = p.get("cuota")
+    if q:
+        return f"{q['n']} cuotas de {gs(q['monto'])}"
     return p.get("desdeTxt") or gs(p["desde"])
 
 
@@ -199,6 +203,13 @@ def planificar(productos: list[dict], estado: dict, hoy: dt.date, sitio: str, fe
                                            hoy.toordinal() + k)
             estado["usados"][p["nombre"]] = hoy.isoformat()
         piezas.append(pieza)
+    for i, f in enumerate(FRANJAS_MARCA):
+        titulo, sub = FRASES_MARCA[(hoy.toordinal() * len(FRANJAS_MARCA) + i) % len(FRASES_MARCA)]
+        pid = f"{hoy.isoformat()}-{f}-marca"
+        enlace = f"https://{sitio}/m/{pid}/"
+        piezas.append({"franja": f, "formato": "marca", "id": pid, "estado": "pendiente", "enlace": enlace,
+                       "marca": {"titulo": titulo, "sub": sub},
+                       "textos": {"facebook": f"{titulo} 👉 {enlace}"}})
     # Se olvidan los usados de hace más de un mes (el archivo no crece para siempre).
     estado["usados"] = {n: f for n, f in estado["usados"].items()
                         if (hoy - dt.date.fromisoformat(f[:10])).days <= 31}
@@ -207,7 +218,7 @@ def planificar(productos: list[dict], estado: dict, hoy: dt.date, sitio: str, fe
 
 def limpiar_viejas(base):
     hoy = dt.datetime.now(PY).date()
-    for d in (base / "redes").glob("20*"):
+    for d in [*(base / "redes").glob("20*"), *(base / "m").glob("20*")]:
         try:
             if (hoy - dt.date.fromisoformat(d.name[:10])).days > DIAS_GUARDADO:
                 shutil.rmtree(d)
@@ -319,6 +330,29 @@ def _og(base, slug, pid, jpg):
         pagina.write_text(html, encoding="utf-8")
 
 
+def _pagina_marca(base, pieza, imagen):
+    """Página mínima en m/<id>/ con la imagen de la pieza para Facebook, que lleva a la portada de la web."""
+    import html as h
+    m, pid = pieza["marca"], pieza["id"]
+    destino = f"/?ref=facebook&v={pid}"
+    carpeta = base / "m" / pid
+    carpeta.mkdir(parents=True, exist_ok=True)
+    (carpeta / "index.html").write_text(f"""<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>{h.escape(m["titulo"])} | Chetek</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chetek">
+<meta property="og:title" content="{h.escape(m["titulo"])}">
+<meta property="og:description" content="{h.escape(m["sub"])}">
+<meta property="og:image" content="{imagen}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="{pieza["enlace"]}">
+<script>location.replace("{destino}");</script>
+</head><body><a href="{destino}">Entrar a Chetek</a></body></html>
+""", encoding="utf-8")
+
+
 def _reel(cuadros, destino):
     musica = sorted((AQUI / "musica").glob("*.mp3"))
     audio = (["-stream_loop", "-1", "-i", str(random.choice(musica))] if musica
@@ -346,6 +380,13 @@ def dibujar_pieza(base, pag, pieza, dia, url_dia):
             _guardar(pag.js("([n, f, u]) => __CHETEK_PIEZA(n, f, u)", [nombre, formato, foto]), carpeta / f"{n:02d}.jpg")
             pieza["imagenes"].append(f"{url}/{n:02d}.jpg")
         return
+    if pieza["formato"] == "marca":
+        m = pieza["marca"]
+        m["sub"] = m["sub"].format(n=pag.js("() => __CHETEK_INFO.tiendas"))
+        _guardar(pag.js("([t, s]) => __CHETEK_MARCA(t, s)", [m["titulo"], m["sub"]]), carpeta / "enlace.jpg")
+        _pagina_marca(base, pieza, f"{url}/enlace.jpg")
+        pieza["imagenes"] = [f"{url}/enlace.jpg"]
+        return
     p = pieza["producto"]
     foto = pag.js("u => __CHETEK_PRIMERA_FOTO(u)", p["imagenes"])
     _guardar(pag.js("([n, u]) => __CHETEK_PIEZA(n, 'enlace', u)", [p["nombre"], foto]), carpeta / "enlace.jpg")
@@ -361,8 +402,13 @@ def dibujar_pieza(base, pag, pieza, dia, url_dia):
         pieza["video"] = f"{url}/reel.mp4"
 
 
-HORA_TXT = {f: f"🕐 {f}:00" for f in FRANJAS}
-DONDE_TXT = {"enlace": "Facebook (enlace tocable)", "reel": "Reel en Instagram y Facebook",
+FRANJAS_MARCA = ["15", "16"]  # 04/12: 2 piezas de marca por día, en las horas libres
+# Frase grande + frase chica. Se van rotando: que se entienda de una qué hace Chetek y den ganas de tocar.
+FRASES_MARCA = [
+    ("¿Dónde está la cuota más baja?", "Comparamos {n} tiendas por vos, gratis"),  # la elegida por Stefan (04/12)
+]
+HORA_TXT = {f: f"🕐 {f}:00" for f in FRANJAS + FRANJAS_MARCA}
+DONDE_TXT = {"enlace": "Facebook (enlace tocable)", "marca": "Facebook (enlace a la web)", "reel": "Reel en Instagram y Facebook",
              "carrusel": "Carrusel en Instagram"}
 
 
@@ -372,7 +418,8 @@ def mandar_a_telegram(chat, dia, piezas):
     avisados = set()
     for pz in sorted(piezas, key=lambda x: (x["franja"], x["formato"])):
         carpeta = dia / f"{pz['franja']}-{pz['formato']}"
-        nombre = pz["producto"]["nombre"] if "producto" in pz else "Los precios de esta semana"
+        nombre = (pz["producto"]["nombre"] if "producto" in pz else
+                  f"Marca: {pz['marca']['titulo']}" if "marca" in pz else "Los precios de esta semana")
         horas = HORA_TXT[pz["franja"]]
         if pz["formato"] == "enlace":  # cada producto sale 2 veces: una sola foto con sus dos horarios
             if nombre in avisados:
@@ -381,7 +428,7 @@ def mandar_a_telegram(chat, dia, piezas):
             horas = " y ".join(HORA_TXT[x["franja"]] for x in piezas
                                if x["formato"] == "enlace" and x["producto"]["nombre"] == nombre)
         cab = f"{horas} · {DONDE_TXT[pz['formato']]}\n{nombre}\n\n"
-        red = "facebook" if pz["formato"] == "enlace" else "instagram"
+        red = "facebook" if pz["formato"] in ("enlace", "marca") else "instagram"
         texto = (cab + pz["textos"][red])[:1024]
         if pz["formato"] == "carrusel":
             fotos = sorted(carpeta.glob("*.jpg"))
@@ -521,7 +568,7 @@ def publicar_pieza(pieza, base, cuentas=None):
     pagina, tok_pag, ig, tok = cuentas or cuentas_meta()
     hechos, errores = [], []
     formato = pieza["formato"]
-    if formato == "enlace":
+    if formato in ("enlace", "marca"):
         try:
             # Que Facebook vuelva a leer la página del producto (imagen y título nuevos) antes de publicar.
             graph("", {"id": pieza["enlace"], "scrape": "true", "access_token": tok_pag})
@@ -551,7 +598,7 @@ def publicar_pieza(pieza, base, cuentas=None):
 
 
 # ---------- Aprobar y publicar por franja horaria ----------
-FRANJA_HORA = {f: int(f) for f in FRANJAS}
+FRANJA_HORA = {f: int(f) for f in sorted(FRANJAS + FRANJAS_MARCA)}
 MARGEN_MIN = 45  # GitHub arranca tarde: una corrida desde 45 min antes ya cuenta para su franja
 
 
@@ -638,7 +685,7 @@ def publicar_franjas(base, chat, ahora, publicar_fn=None):
         if p["estado"] == "publicando":  # una corrida anterior se cortó a mitad: puede haber salido en alguna red
             p["estado"] = "revisar"
             f.write_text(json.dumps(dia, ensure_ascii=False, indent=1), encoding="utf-8")
-            nombre = (p.get("producto") or {}).get("nombre", "Carrusel de la semana")
+            nombre = (p.get("producto") or {}).get("nombre") or (f"Marca: {p['marca']['titulo']}" if "marca" in p else "Carrusel de la semana")
             tg("sendMessage", {"chat_id": chat, "text": f"⚠️ {nombre}\nLa publicación se cortó a mitad de camino. "
                                                         "Revisá Facebook e Instagram: no la vuelvo a publicar para no repetirla."})
     for p in dia["piezas"]:
@@ -650,7 +697,7 @@ def publicar_franjas(base, chat, ahora, publicar_fn=None):
         p.update(estado="publicada" if hechos else "error", publicado=hechos, errores=errores,
                  cuando=ahora.isoformat(timespec="minutes"))
         f.write_text(json.dumps(dia, ensure_ascii=False, indent=1), encoding="utf-8")  # nunca dos veces
-        nombre = (p.get("producto") or {}).get("nombre", "Carrusel de la semana")
+        nombre = (p.get("producto") or {}).get("nombre") or (f"Marca: {p['marca']['titulo']}" if "marca" in p else "Carrusel de la semana")
         msg = (f"✅ {nombre}\nPublicado en: {', '.join(hechos)}." if hechos else f"⚠️ {nombre}\nNo se pudo publicar.")
         if errores:
             msg += "\n\nProblemas:\n" + "\n".join(errores)
