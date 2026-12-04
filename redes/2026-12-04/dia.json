@@ -64,7 +64,7 @@
    "franja": "19",
    "formato": "enlace",
    "id": "2026-12-04-19-reel",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/tv-tokyo-32-hd-google/?ref=facebook&v=2026-12-04-19-reel",
    "textos": {
     "facebook": "📺 TV Tokyo 32\" HD Google desde Gs. 799.000 👉 https://chetek.pages.dev/p/tv-tokyo-32-hd-google/?ref=facebook&v=2026-12-04-19-reel\n\nComprá inteligente: Chetek compara 10 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n📌 Guardalo para cuando vayas a comprar.\n\nPrecios de las webs de cada tienda al 03/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/tv-tokyo-32-hd-google/?ref=facebook&v=2026-12-04-19-reel",
@@ -75,7 +75,12 @@
    "video": null,
    "imagenes": [
     "https://chetek.pages.dev/redes/2026-12-04/19-reel/enlace.jpg"
-   ]
+   ],
+   "publicado": [
+    "Facebook (enlace)"
+   ],
+   "errores": [],
+   "cuando": "2026-12-04T18:16-03:00"
   },
   {
    "producto": {
