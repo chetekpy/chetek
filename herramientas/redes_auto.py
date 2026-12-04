@@ -668,6 +668,7 @@ def aprobar(base):
 
 # ---------- Pieza de marca: una por hora, las 24 horas (04/12) ----------
 MARCA_ID = "cuota"
+MARCA_DESDE, MARCA_HASTA = 4, 23  # horas de Paraguay en que sale (Stefan, 04/12)
 
 
 def armar_marca(base, pag, info):
@@ -685,7 +686,7 @@ def publicar_marca(base, chat, ahora, publicar_fn=None):
     """Publica la pieza de marca una vez por hora. Telegram solo avisa si falla (si no, serían 24 mensajes)."""
     publicar_fn = publicar_fn or publicar_pieza
     pagina = base / "m" / MARCA_ID / "index.html"
-    if not pagina.exists():
+    if not pagina.exists() or not MARCA_DESDE <= ahora.hour <= MARCA_HASTA:
         return
     f = base / "redes" / "marca.json"
     hora = ahora.strftime("%Y-%m-%dT%H")
