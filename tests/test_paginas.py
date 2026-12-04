@@ -87,3 +87,19 @@ def test_sitemap_y_descripcion_para_google(tmp_path):
     html = (tmp_path / "p" / "samsung-a17" / "index.html").read_text(encoding="utf-8")
     assert '<meta name="description" content="Samsung A17: desde Gs. 1.290.000 al contado en 2 tiendas de Paraguay.' in html
     assert '<link rel="canonical" href="https://chetek.pages.dev/p/samsung-a17/">' in html
+
+
+def test_paginas_por_categoria(tmp_path):
+    """04/12: /cuotas/<categoría>/ en HTML estático para Google, con enlaces a cada producto y en el mapa del sitio."""
+    _reporte(tmp_path, [("g1", "heladeras", "Heladera A", "olier", 3000000, "", "1"),
+                        ("g1", "heladeras", "Heladera A", "alex", 3100000, "", "1"),
+                        ("g2", "celulares", "Cel B", "olier", 1000000, "", "1")], fecha="2026-12-03")
+    generar_paginas(tmp_path)
+    html = (tmp_path / "cuotas" / "heladeras" / "index.html").read_text(encoding="utf-8")
+    assert "<title>Heladeras en cuotas en Paraguay: compará 2 tiendas gratis | Chetek</title>" in html
+    assert 'href="/p/heladera-a/"' in html and "Alex, Olier" in html
+    assert 'href="/cuotas/celulares/"' in html  # enlaza a las otras categorías
+    mapa = (tmp_path / "p" / "sitemap.xml").read_text(encoding="utf-8")
+    assert "<loc>https://chetek.pages.dev/cuotas/heladeras/</loc>" in mapa
+    prod = (tmp_path / "p" / "heladera-a" / "index.html").read_text(encoding="utf-8")
+    assert '<a href="/cuotas/heladeras/">Ver todas las heladeras en cuotas →</a>' in prod

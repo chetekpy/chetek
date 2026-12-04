@@ -16,6 +16,9 @@ import unicodedata
 from pathlib import Path
 from string import Template
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paginas_categoria import CATEGORIAS, escribir_categorias  # noqa: E402
+
 SITIO = "https://chetek.pages.dev"
 PLANTILLA = Path(__file__).resolve().parent / "plantilla_producto.html"
 
@@ -71,6 +74,7 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
     por_nombre = {v["nombre"]: k for k, v in indice.items()}
     plantilla = Template(PLANTILLA.read_text(encoding="utf-8"))
     hechos: dict[str, str] = {}
+    items: list[dict] = []  # para las páginas por categoría
     for nombre, p in _productos(datos / "reporte" / "comparacion.csv").items():
         if not p["precios"]:
             continue  # sin stock en ninguna tienda: no hay precio de gancho que mostrar
@@ -102,19 +106,24 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
             og_imagen=html.escape(f"{sitio}/p/{s}/og.jpg"),
             og_url=html.escape(f"{sitio}/p/{s}/"),
             producto_js=_js({"nombre": nombre, "slug": s, "fecha": fecha}),
+            categoria_url=f"/cuotas/{p['categoria']}/",
+            categoria_txt=html.escape("Ver {2} {1} en cuotas".format(*CATEGORIAS.get(p["categoria"], ("", p["categoria"], "todos los")))),
         ), encoding="utf-8")
         hechos[nombre] = s
+        items.append({"nombre": nombre, "slug": s, "categoria": p["categoria"], "cuota": p["cuota"],
+                      "precios": p["precios"], "tiendas": sorted(p["tiendas"]), "n_tiendas": n_t})
     ruta_indice.parent.mkdir(parents=True, exist_ok=True)
-    escribir_sitemap(datos, hechos, fecha, sitio)
+    escribir_sitemap(datos, hechos, fecha, sitio, escribir_categorias(datos, items, sitio))
     ruta_indice.write_text(json.dumps(indice, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     return hechos
 
 
-def escribir_sitemap(datos: Path, hechos: dict[str, str], fecha: str, sitio: str = SITIO) -> None:
+def escribir_sitemap(datos: Path, hechos: dict[str, str], fecha: str, sitio: str = SITIO,
+                     categorias: list[str] = ()) -> None:
     """p/sitemap.xml (04/12): la portada y las páginas de los productos que hoy tienen precio, para que Google las
     encuentre. Va dentro de p/ para que la guarden la recolección y el agente de redes; robots.txt lo anuncia."""
     mod = f"<lastmod>{fecha}</lastmod>" if fecha else ""
-    urls = [f"<url><loc>{sitio}/</loc>{mod}</url>"]
+    urls = [f"<url><loc>{sitio}/</loc>{mod}</url>"] + [f"<url><loc>{u}</loc>{mod}</url>" for u in categorias]
     urls += [f"<url><loc>{html.escape(f'{sitio}/p/{s}/')}</loc>{mod}</url>" for s in sorted(hechos.values())]
     (datos / "p").mkdir(parents=True, exist_ok=True)
     lineas = ['<?xml version="1.0" encoding="UTF-8"?>',

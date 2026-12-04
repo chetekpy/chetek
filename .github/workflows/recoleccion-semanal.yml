@@ -100,7 +100,7 @@ jobs:
           cp salida/reporte/* ../datos/reporte/
           python herramientas/paginas_producto.py ../datos
           cd ../datos
-          git add historial reporte p
+          git add historial reporte p cuotas
           git commit -m "Recolección $(date -u +%F)" || exit 0
           # El agente de redes puede haber empujado mientras tanto: se reintenta y, si tocaron la misma página,
           # gana la versión con los precios nuevos.
