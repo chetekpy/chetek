@@ -42,18 +42,26 @@
           : `<div class="ti">La tienda no publica cuotas</div>`}</div>
       </div>`;
     }
+    if (!registrado() && p.cuotaGancho) {
+      // 04/12: la cuota más baja a la vista (es lo que prometen las redes); la tienda y el contado, con registro.
+      return `<div class="mejores bloq">
+        <div class="caja"><div class="et">Cuotas desde</div><div class="pr gancho">${D.gs(p.cuotaGancho.monto)} <small>por mes, ${p.cuotaGancho.n} cuotas</small></div><div class="ti">en 🔒 ●●●●●●</div></div>
+        <div class="caja"><div class="et">Más barato al contado</div><div class="pr">Gs. ●.●●●.●●●</div><div class="ti">en 🔒 ●●●●●●</div></div>
+      </div>`;
+    }
     if (!registrado()) {
-      // Precio de gancho a la vista (el mismo que muestran las redes); la tienda y las cuotas, con registro.
+      // Sin cuotas publicadas: el contado de gancho a la vista; la tienda, con registro.
       return `<div class="mejores bloq">
         <div class="caja"><div class="et">Desde, al contado</div><div class="pr gancho">${D.gs(p.desde)}</div><div class="ti">en 🔒 ●●●●●●</div></div>
         <div class="caja"><div class="et">Más barato en cuotas</div><div class="pr">●● × Gs. ●●●.●●●</div><div class="ti">en 🔒 ●●●●●●</div></div>
       </div>`;
     }
+    // Registrado: primero las cuotas (04/12).
     return `<div class="mejores">
-        <div class="caja"><div class="et">Más barato al contado</div><div class="pr">${D.gs(c.contado)}</div><div class="ti">en <b>${esc(p.dondeContado)}</b></div></div>
         <div class="caja"><div class="et">Más barato en cuotas</div>${q
           ? `<div class="pr">${esc(q.cuota.replace(" x ", " × "))}</div><div class="ti">total ${D.gs(q.total)} en <b>${esc(q.tiendaNombre)}</b>${q.conTarjeta ? ", sin intereses con tarjeta de banco" : ""}</div>`
           : `<div class="ti">Ninguna tienda publica cuotas</div>`}</div>
+        <div class="caja"><div class="et">Más barato al contado</div><div class="pr">${D.gs(c.contado)}</div><div class="ti">en <b>${esc(p.dondeContado)}</b></div></div>
       </div>`;
   }
 
@@ -77,7 +85,7 @@
       ${cajas(p)}
       ${p.ahorro > 0 ? `<div class="ahorro">Entre tiendas hay hasta <b>${D.gs(p.ahorro)}</b> de diferencia al contado.</div>` : ""}
       <div class="detalle"></div>
-      <button class="btn ver" type="button">${reg ? `Ver las ${p.ofertas.length} tiendas` : "¿Dónde está más barato? Ver gratis"}</button>
+      <button class="btn ver" type="button">${reg ? `Ver las ${p.ofertas.length} tiendas` : p.cuotaGancho ? "¿En qué tienda está esa cuota? Ver gratis" : "¿Dónde está más barato? Ver gratis"}</button>
     </article>`;
   }
 
@@ -110,7 +118,8 @@
       // Página propia de un producto (p/<slug>/): ese producto primero y abajo otras ofertas de la semana.
       lista = [FIJO, ...OFERTAS.filter((p) => p !== FIJO).slice(0, 6)];
       $("titulo").textContent = FIJO.nombre;
-      $("nota").textContent = `Desde ${D.gs(FIJO.desde)} al contado, en ${FIJO.ofertas.length} tiendas. ` +
+      $("nota").textContent = (FIJO.cuotaGancho ? `Cuotas desde ${D.gs(FIJO.cuotaGancho.monto)} por mes` : `Desde ${D.gs(FIJO.desde)} al contado`)
+        + `, en ${FIJO.ofertas.length} tiendas. ` +
         (registrado() ? "Mirá en cuál te conviene, al contado y en cuotas 👇" : "¿En cuál? Miralo gratis 👇");
     } else if (!q && !cat) {
       lista = OFERTAS;

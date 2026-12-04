@@ -94,6 +94,7 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
             titulo=html.escape(titulo),
             nombre=html.escape(nombre),
             desde=html.escape(desde),
+            gancho=html.escape(f"Cuotas desde {gs(p['cuota'][1])} por mes" if p["cuota"] else f"Desde {desde} al contado"),
             tiendas=f"{n_t} tienda{'s' if n_t > 1 else ''}",
             og_imagen=html.escape(f"{sitio}/p/{s}/og.jpg"),
             og_url=html.escape(f"{sitio}/p/{s}/"),
