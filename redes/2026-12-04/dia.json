@@ -91,7 +91,7 @@
    "franja": "21",
    "formato": "enlace",
    "id": "2026-12-04-21-enlace",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/xiaomi-redmi-note-15-pro-256gb/?ref=facebook&v=2026-12-04-21-enlace",
    "textos": {
     "facebook": "📱 Xiaomi REDMI NOTE 15 PRO 256GB desde Gs. 1.929.000 👉 https://chetek.pages.dev/p/xiaomi-redmi-note-15-pro-256gb/?ref=facebook&v=2026-12-04-21-enlace\n\nEncontralo más barato: Chetek compara 6 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n🔁 Compartilo con quien lo esté buscando.\n\nPrecios de las webs de cada tienda al 03/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/xiaomi-redmi-note-15-pro-256gb/?ref=facebook&v=2026-12-04-21-enlace",
@@ -102,7 +102,12 @@
    "video": null,
    "imagenes": [
     "https://chetek.pages.dev/redes/2026-12-04/21-enlace/enlace.jpg"
-   ]
+   ],
+   "publicado": [
+    "Facebook (enlace)"
+   ],
+   "errores": [],
+   "cuando": "2026-12-04T20:22-03:00"
   }
  ]
 }
