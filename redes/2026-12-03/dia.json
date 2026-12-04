@@ -87,7 +87,7 @@
    "franja": "21",
    "formato": "enlace",
    "id": "2026-12-03-21-enlace",
-   "estado": "aprobada",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/tv-lg-43-43ur7800psb/?ref=facebook&v=2026-12-03-21-enlace",
    "textos": {
     "facebook": "📺 TV Lg 43\" 43UR7800PSB desde Gs. 1.699.000 👉 https://chetek.pages.dev/p/tv-lg-43-43ur7800psb/?ref=facebook&v=2026-12-03-21-enlace\n\nComprá inteligente: Chetek compara 5 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n📌 Guardalo para cuando vayas a comprar.\n\nPrecios de las webs de cada tienda al 03/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/tv-lg-43-43ur7800psb/?ref=facebook&v=2026-12-03-21-enlace",
@@ -98,7 +98,12 @@
    "video": null,
    "imagenes": [
     "https://chetek.pages.dev/redes/2026-12-03/21-enlace/enlace.jpg"
-   ]
+   ],
+   "publicado": [
+    "Facebook (enlace)"
+   ],
+   "errores": [],
+   "cuando": "2026-12-03T22:34-03:00"
   },
   {
    "franja": "12",
