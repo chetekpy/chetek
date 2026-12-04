@@ -64,8 +64,20 @@
       const conStock = g.ofertas.filter((o) => !o.sinStock);
       g.conStock = conStock.length > 0;
       g.desde = (conStock[0] || g.mejorContado).contado;
-      // Fotos solo de tiendas más caras que el "desde": la foto de la más barata la delataría sin registrarse.
-      const delatan = new Set(g.ofertas.filter((o) => o.contado <= g.desde).map((o) => o.imagen));
+      // Gancho en cuotas (04/12: en Paraguay importa la cuota): la cuota mensual más baja con crédito de la tienda
+      // (sin tarjeta de banco), en stock. Se muestra sin decir en qué tienda; es la misma que muestran las redes.
+      g.cuotaGancho = null;
+      for (const o of conStock) {
+        if (o.conTarjeta || !o.cuota) continue;
+        const m = /(\d+)\s*x\s*Gs\.?\s*([\d.]+)/i.exec(o.cuota);
+        if (!m) continue;
+        const n = +m[1], monto = +m[2].replace(/\./g, "");
+        if (!g.cuotaGancho || monto < g.cuotaGancho.monto || (monto === g.cuotaGancho.monto && n < g.cuotaGancho.n)) g.cuotaGancho = { n, monto };
+      }
+      const delataCuota = (o) => g.cuotaGancho && o.cuota && o.cuota.replace(/\./g, "").includes(String(g.cuotaGancho.monto));
+      // Fotos solo de tiendas más caras que el "desde" (y que no sean la de la cuota más baja): la foto de la más
+      // barata la delataría sin registrarse.
+      const delatan = new Set(g.ofertas.filter((o) => o.contado <= g.desde || delataCuota(o)).map((o) => o.imagen));
       g.fotos = [...new Set(g.ofertas.filter((o) => o.contado > g.desde && o.imagen && !delatan.has(o.imagen)).map((o) => o.imagen))];
       g.imagen = g.fotos[0] || "";
       g.ahorro = g.peorContado.contado - g.mejorContado.contado;
