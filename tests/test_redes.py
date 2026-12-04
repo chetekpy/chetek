@@ -343,5 +343,6 @@ def test_marca_una_vez_por_hora(tmp_path, monkeypatch):
     redes_auto.publicar_marca(tmp_path, 1, hora(10, 30), pub2)
     redes_auto.publicar_marca(tmp_path, 1, hora(10, 50), pub2)  # misma hora: no repite
     redes_auto.publicar_marca(tmp_path, 1, hora(11, 30), pub2)
+    redes_auto.publicar_marca(tmp_path, 1, hora(2, 30), pub2)  # de madrugada (0 a 3) no sale
     assert len(llamadas) == 2 and llamadas[0] != llamadas[1]
     assert avisos == []  # si sale bien, no molesta en Telegram
