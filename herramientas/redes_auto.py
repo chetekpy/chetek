@@ -38,7 +38,7 @@ SEG_REEL, FPS_REEL = 15, 30
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 from paginas_producto import generar_paginas, gs  # noqa: E402
-from redes_eleccion import elegir_carrusel, elegir_del_dia, franjas_del_dia  # noqa: E402
+from redes_eleccion import FRANJAS, elegir_carrusel, elegir_del_dia, franjas_del_dia  # noqa: E402
 
 CLAVE_RESUMEN = "duWAKitRUKq8rdIQY50QgEt9"  # la misma que registro/apps-script.gs
 
@@ -361,7 +361,7 @@ def dibujar_pieza(base, pag, pieza, dia, url_dia):
         pieza["video"] = f"{url}/reel.mp4"
 
 
-HORA_TXT = {"12": "🕛 12:00", "15": "🕒 15:00", "19": "🕖 19:00", "21": "🕘 21:00"}
+HORA_TXT = {f: f"🕐 {f}:00" for f in FRANJAS}
 DONDE_TXT = {"enlace": "Facebook (enlace tocable)", "reel": "Reel en Instagram y Facebook",
              "carrusel": "Carrusel en Instagram"}
 
@@ -369,10 +369,18 @@ DONDE_TXT = {"enlace": "Facebook (enlace tocable)", "reel": "Reel en Instagram y
 def mandar_a_telegram(chat, dia, piezas):
     tg("sendMessage", {"chat_id": chat, "text": f"☀️ Piezas de hoy ({len(piezas)}). Se publican solas en su horario, "
                                                 "sin aprobar nada. Si alguna no querés, avisale a Claude."})
+    avisados = set()
     for pz in sorted(piezas, key=lambda x: (x["franja"], x["formato"])):
         carpeta = dia / f"{pz['franja']}-{pz['formato']}"
         nombre = pz["producto"]["nombre"] if "producto" in pz else "Los precios de esta semana"
-        cab = f"{HORA_TXT[pz['franja']]} · {DONDE_TXT[pz['formato']]}\n{nombre}\n\n"
+        horas = HORA_TXT[pz["franja"]]
+        if pz["formato"] == "enlace":  # cada producto sale 2 veces: una sola foto con sus dos horarios
+            if nombre in avisados:
+                continue
+            avisados.add(nombre)
+            horas = " y ".join(HORA_TXT[x["franja"]] for x in piezas
+                               if x["formato"] == "enlace" and x["producto"]["nombre"] == nombre)
+        cab = f"{horas} · {DONDE_TXT[pz['formato']]}\n{nombre}\n\n"
         red = "facebook" if pz["formato"] == "enlace" else "instagram"
         texto = (cab + pz["textos"][red])[:1024]
         if pz["formato"] == "carrusel":
@@ -543,7 +551,7 @@ def publicar_pieza(pieza, base, cuentas=None):
 
 
 # ---------- Aprobar y publicar por franja horaria ----------
-FRANJA_HORA = {"12": 12, "15": 15, "19": 19, "21": 21}
+FRANJA_HORA = {f: int(f) for f in FRANJAS}
 MARGEN_MIN = 45  # GitHub arranca tarde: una corrida desde 45 min antes ya cuenta para su franja
 
 
