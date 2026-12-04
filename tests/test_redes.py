@@ -58,7 +58,7 @@ def test_pocos_candidatos_devuelve_los_que_hay():
 def test_franjas_un_miercoles():
     e = elegir_del_dia(catalogo(), {}, MIER)
     piezas = franjas_del_dia(e, MIER, elegir_carrusel(catalogo()))
-    assert [(x["franja"], x["formato"]) for x in piezas] == [("12", "enlace"), ("15", "enlace"), ("19", "reel"),
+    assert [(x["franja"], x["formato"]) for x in piezas] == [("12", "enlace"), ("15", "enlace"), ("19", "enlace"),
                                                               ("21", "enlace")]
 
 
