@@ -22,9 +22,9 @@ def catalogo():
     return out
 
 
-def test_elige_4_con_al_menos_2_ganchos():
+def test_elige_5_con_al_menos_2_ganchos():
     e = elegir_del_dia(catalogo(), {}, MIER)
-    assert len(e) == 4
+    assert len(e) == 5
     assert sum(p["categoria"] in GANCHOS for p in e) >= 2
 
 
@@ -33,9 +33,9 @@ def test_no_repite_categoria_seguida():
     assert all(a != b for a, b in zip(cats, cats[1:]))
 
 
-def test_el_reel_lleva_el_mejor_gancho():
+def test_el_primero_es_el_mejor_gancho():
     e = elegir_del_dia(catalogo(), {}, MIER)
-    assert e[2]["categoria"] in GANCHOS
+    assert e[0]["categoria"] in GANCHOS
 
 
 def test_no_repite_producto_en_14_dias():
@@ -58,8 +58,10 @@ def test_pocos_candidatos_devuelve_los_que_hay():
 def test_franjas_un_miercoles():
     e = elegir_del_dia(catalogo(), {}, MIER)
     piezas = franjas_del_dia(e, MIER, elegir_carrusel(catalogo()))
-    assert [(x["franja"], x["formato"]) for x in piezas] == [("12", "enlace"), ("15", "enlace"), ("19", "enlace"),
-                                                              ("21", "enlace")]
+    assert [x["franja"] for x in piezas] == ["10", "11", "12", "13", "14", "17", "18", "19", "20", "21"]
+    assert {x["formato"] for x in piezas} == {"enlace"}
+    # cada producto sale 2 veces, en el mismo orden a la mañana y a la tarde
+    assert [x["producto"]["nombre"] for x in piezas[:5]] == [x["producto"]["nombre"] for x in piezas[5:]]
 
 
 def test_franjas_un_martes_suma_carrusel_de_8():
@@ -101,8 +103,9 @@ def test_textos_sin_ahorras_hasta_y_con_aviso():
 
 def test_plan_del_dia_con_enlaces_a_la_pagina_del_producto():
     piezas, estado = redes_auto.planificar(catalogo(), {}, MIER, "chetek.pages.dev", "30/11/2026")
-    assert [p["franja"] for p in piezas] == ["12", "15", "19", "21"]
-    assert len({p["id"] for p in piezas}) == 4
+    assert [p["franja"] for p in piezas] == ["10", "11", "12", "13", "14", "17", "18", "19", "20", "21"]
+    assert len({p["id"] for p in piezas}) == 10
+    assert piezas[0]["textos"]["facebook"] != piezas[5]["textos"]["facebook"]  # la repetición cambia el texto
     p = piezas[0]
     assert p["enlace"] == f"https://chetek.pages.dev/p/{p['producto']['slug']}/?ref=facebook&v={p['id']}"
     assert all(p["estado"] == "pendiente" for p in piezas)
@@ -136,10 +139,10 @@ def hora(h, m=0, dia=3):
 
 
 def test_franja_actual():
-    assert redes_auto.franja_actual(hora(11, 0)) is None
-    assert redes_auto.franja_actual(hora(11, 20)) == "12"
-    assert redes_auto.franja_actual(hora(15, 10)) == "15"
-    assert redes_auto.franja_actual(hora(20, 0)) == "19"
+    assert redes_auto.franja_actual(hora(9, 0)) is None
+    assert redes_auto.franja_actual(hora(9, 30)) == "10"
+    assert redes_auto.franja_actual(hora(15, 10)) == "14"
+    assert redes_auto.franja_actual(hora(16, 30)) == "17"
     assert redes_auto.franja_actual(hora(23, 59)) == "21"
 
 
@@ -170,7 +173,7 @@ def test_publica_sin_aprobar_las_franjas_vencidas(tmp_path, monkeypatch):
     monkeypatch.setattr(redes_auto, "tg", lambda *a, **k: {})
     f = _dia(tmp_path, ["pendiente", "aprobada", "pendiente", "pendiente"])
     pub = Publicador()
-    redes_auto.publicar_franjas(tmp_path, 1, hora(15, 10), pub)
+    redes_auto.publicar_franjas(tmp_path, 1, hora(16, 30), pub)
     assert pub.ids == ["2026-12-03-12-enlace", "2026-12-03-15-enlace"]
     assert _leer(f) == {"12": "publicada", "15": "publicada", "19": "pendiente", "21": "pendiente"}
 

@@ -9,8 +9,10 @@ from itertools import permutations
 
 GANCHOS = ("celulares", "televisores")  # sumar "tecnologia" cuando el recolector tenga esa categoría
 DIAS_SIN_REPETIR = 14
-FRANJAS = ["12", "15", "19", "21"]
-FRANJA_REEL = "19"
+# 04/12: 5 productos, cada uno 2 veces (a la mañana y repetido a la tarde, en el mismo orden) = 10 publicaciones.
+FRANJAS_MANANA = ["10", "11", "12", "13", "14"]
+FRANJAS_TARDE = ["17", "18", "19", "20", "21"]
+FRANJAS = FRANJAS_MANANA + FRANJAS_TARDE
 DIAS_CARRUSEL = (1, 3)  # martes y jueves, cuando hay precios nuevos
 
 
@@ -42,8 +44,8 @@ def _variado(ordenados: list[dict], n: int) -> list[dict]:
     return out
 
 
-def elegir_del_dia(productos: list[dict], usados: dict[str, str], hoy: dt.date, n: int = 4) -> list[dict]:
-    """Los productos del día, ya ordenados por horario (12, 15, 19, 21): el tercero (19:00, Reel) es el mejor gancho."""
+def elegir_del_dia(productos: list[dict], usados: dict[str, str], hoy: dt.date, n: int = 5) -> list[dict]:
+    """Los 5 productos del día, ya ordenados por horario: el primero (10 y 17) es el mejor gancho."""
     cand = _candidatos(productos, usados, hoy)
     ganchos = [p for p in cand if p["categoria"] in GANCHOS]
     otros = [p for p in cand if p["categoria"] not in GANCHOS]
@@ -55,7 +57,7 @@ def elegir_del_dia(productos: list[dict], usados: dict[str, str], hoy: dt.date, 
     if not elegidos:
         return []
     mejor = ganchos[0] if ganchos else elegidos[0]
-    pos = FRANJAS.index(FRANJA_REEL)
+    pos = 0
     validas = [list(x) for x in permutations(elegidos)
                if (len(x) <= pos or x[pos] is mejor) and _sin_seguidas(x)]
     if validas:
@@ -71,7 +73,7 @@ def elegir_carrusel(productos: list[dict], n: int = 8) -> list[dict]:
 
 def franjas_del_dia(elegidos: list[dict], hoy: dt.date, carrusel: list[dict] | None = None) -> list[dict]:
     piezas = [{"producto": p, "franja": f, "formato": "enlace"}  # 04/12: solo enlaces, son los que traen clics
-              for p, f in zip(elegidos, FRANJAS)]
+              for p, f in list(zip(elegidos, FRANJAS_MANANA)) + list(zip(elegidos, FRANJAS_TARDE))]
     if hoy.weekday() in DIAS_CARRUSEL and carrusel:
         piezas.append({"productos": carrusel, "franja": "12", "formato": "carrusel"})
     return piezas
