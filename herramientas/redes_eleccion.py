@@ -70,7 +70,7 @@ def elegir_carrusel(productos: list[dict], n: int = 8) -> list[dict]:
 
 
 def franjas_del_dia(elegidos: list[dict], hoy: dt.date, carrusel: list[dict] | None = None) -> list[dict]:
-    piezas = [{"producto": p, "franja": f, "formato": "reel" if f == FRANJA_REEL else "enlace"}
+    piezas = [{"producto": p, "franja": f, "formato": "enlace"}  # 04/12: solo enlaces, son los que traen clics
               for p, f in zip(elegidos, FRANJAS)]
     if hoy.weekday() in DIAS_CARRUSEL and carrusel:
         piezas.append({"productos": carrusel, "franja": "12", "formato": "carrusel"})
