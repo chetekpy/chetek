@@ -36,13 +36,24 @@ def _productos(reporte: Path) -> dict[str, dict]:
     with open(reporte, encoding="utf-8") as f:
         for r in csv.DictReader(f):
             p = prods.setdefault(r["producto"], {"nombre": r["producto"], "categoria": r["categoria"],
-                                                 "tiendas": set(), "precios": [], "imagen": ""})
+                                                 "tiendas": set(), "precios": [], "imagen": "", "cuota": None})
             p["tiendas"].add(r["tienda"])
             if r.get("en_stock") != "0":
                 p["precios"].append(int(float(r["contado"])))
+                q = cuota(r)
+                if q and (not p["cuota"] or q[::-1] < p["cuota"][::-1]):
+                    p["cuota"] = q
             if not p["imagen"] and r.get("imagen"):
                 p["imagen"] = r["imagen"]
     return prods
+
+
+def cuota(r: dict) -> tuple[int, int] | None:
+    """(cuotas, monto) del plan más bajo de la fila, solo con crédito de la tienda (no tarjeta de banco)."""
+    if r.get("tipo_cuotas") == "tarjeta":
+        return None
+    m = re.search(r"(\d+)\s*x\s*Gs\.?\s*([\d.]+)", r.get("plan_cuota_mas_baja") or "", re.I)
+    return (int(m.group(1)), int(m.group(2).replace(".", ""))) if m else None
 
 
 def _js(obj) -> str:
@@ -74,7 +85,9 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
         por_nombre[nombre] = s
         desde = gs(min(p["precios"]))
         n_t = len(p["tiendas"])
-        titulo = f"{nombre} desde {desde}: ¿en qué tienda? Miralo gratis"
+        # 04/12: en Paraguay importa la cuota; es lo que Facebook muestra debajo de la imagen del enlace.
+        titulo = (f"{nombre} en cuotas desde {gs(p['cuota'][1])} por mes: ¿en qué tienda? Miralo gratis"
+                  if p["cuota"] else f"{nombre} desde {desde}: ¿en qué tienda? Miralo gratis")
         carpeta = datos / "p" / s
         carpeta.mkdir(parents=True, exist_ok=True)
         (carpeta / "index.html").write_text(plantilla.substitute(

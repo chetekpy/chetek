@@ -11,8 +11,7 @@ name: Agente de redes
 on:
   schedule:
     - cron: "45 10 * * *"   # generar (07:45 PY, para tenerlas a las 8)
-    - cron: "30 12-16 * * *"  # publicar franjas de las 10, 11, 12, 13 y 14 PY (media hora antes)
-    - cron: "30 19-23 * * *"  # 17, 18, 19, 20 y 21 PY
+    - cron: "30 12-23 * * *"  # publicar, media hora antes de cada franja: 10 a 14 y 17 a 21 (productos), 15 y 16 (marca)
   workflow_dispatch:
     inputs:
       accion:
@@ -57,7 +56,7 @@ jobs:
         run: |
           git config user.name "chetek-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p redes p && git add -A redes p
+          mkdir -p redes p m && git add -A redes p m
           git commit -m "Redes: $ACCION $(date -u +%F)" || exit 0
           for i in 1 2 3; do
             git push origin HEAD:datos && exit 0

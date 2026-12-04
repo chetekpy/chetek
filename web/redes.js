@@ -100,18 +100,37 @@
     }
   }
   const catNombre = (p) => (D.CATEGORIAS[p.categoria] || p.categoria).toUpperCase();
+  // 04/12: en Paraguay lo que importa es la cuota. Gancho = la cuota mensual más baja con crédito de la tienda
+  // (sin las de tarjeta de banco), en stock. Si ninguna tienda publica cuotas, null (se usa el contado).
+  function cuotaGancho(p) {
+    let mejor = null;
+    for (const o of p.ofertas) {
+      if (o.sinStock || o.conTarjeta || !o.cuota) continue;
+      const m = /(\d+)\s*x\s*Gs\.?\s*([\d.]+)/i.exec(o.cuota);
+      if (!m) continue;
+      const n = +m[1], monto = +m[2].replace(/\./g, "");
+      if (!mejor || monto < mejor.monto || (monto === mejor.monto && n < mejor.n)) mejor = { n, monto };
+    }
+    return mejor;
+  }
+  // "Cuotas desde" + monto grande + "por mes (16 cuotas)"; o "Desde" + contado. Devuelve la y final.
+  function gancho(ctx, p, x, y, { etiqueta, grande, chico, color, colorEt, ancho }) {
+    const q = cuotaGancho(p);
+    y = texto(ctx, q ? "Cuotas desde" : "Desde", x, y, { size: etiqueta, color: colorEt });
+    y = texto(ctx, D.gs(q ? q.monto : p.desde), x, y, { size: grande, peso: 800, color, ancho, max: 1 });
+    if (q) y = texto(ctx, `por mes (${q.n} cuotas)`, x, y, { size: chico, peso: 700, color: colorEt, ancho, max: 1 });
+    return y;
+  }
 
   // Tarjeta del carrusel (1080×1350): foto grande, nombre y "desde".
   function tarjeta(ctx, W, H, extra, p, im) {
     const cx = 60, cw = W - 120, cy = 170 + extra, ch = 1000;
     caja(ctx, cx, cy, cw, ch, 36, "#fff");
     foto(ctx, im, cx + 60, cy + 40, cw - 120, 420, p.categoria);
-    let y = texto(ctx, `${catNombre(p)} · EN ${p.ofertas.length} TIENDAS`, cx + 50, cy + 490, { size: 28, peso: 700, color: VERDE });
+    let y = texto(ctx, catNombre(p), cx + 50, cy + 490, { size: 28, peso: 700, color: VERDE });
     y = texto(ctx, p.nombre, cx + 50, y + 10, { size: 56, peso: 800, ancho: cw - 100, max: 2 });
-    y = texto(ctx, "Desde", cx + 50, y + 24, { size: 36, color: GRIS });
-    texto(ctx, D.gs(p.desde), cx + 50, y + 2, { size: 104, peso: 800, color: VERDE_OSC, ancho: cw - 100, max: 1 });
-    caja(ctx, cx + 40, cy + ch - 150, cw - 80, 110, 20, AMARILLO);
-    texto(ctx, "¿En qué tienda? Miralo gratis 👆", W / 2, cy + ch - 122, { size: 44, peso: 800, centro: true, ancho: cw - 120, max: 1 });
+    gancho(ctx, p, cx + 50, y + 24, { etiqueta: 36, grande: 100, chico: 36, color: VERDE_OSC, colorEt: GRIS, ancho: cw - 100 });
+    boton(ctx, cx + 40, cy + ch - 160, cw - 80, 124, 50, "Tocá y compará gratis 👆");
   }
 
   // Imagen de la publicación de enlace de Facebook (1200×630): se toca y lleva a la página del producto.
@@ -123,11 +142,41 @@
     foto(ctx, im, 70, 70, 490, 490, p.categoria);
     logo(ctx, 630, 44, 44);
     let y = texto(ctx, catNombre(p), 630, 120, { size: 26, peso: 700, color: AMARILLO, ancho: 530 });
-    y = texto(ctx, p.nombre, 630, y + 8, { size: 46, peso: 800, color: "#fff", ancho: 530, max: 3 });
-    y = texto(ctx, "Desde", 630, y + 16, { size: 30, color: "rgba(255,255,255,.85)" });
-    texto(ctx, D.gs(p.desde), 630, y, { size: 76, peso: 800, color: AMARILLO, ancho: 540, max: 1 });
-    caja(ctx, 630, 500, 530, 90, 45, AMARILLO);
-    texto(ctx, "¿En qué tienda? Tocá y miralo", 895, 524, { size: 32, peso: 800, color: TINTA, centro: true, ancho: 500, max: 1 });
+    y = texto(ctx, p.nombre, 630, y + 8, { size: 44, peso: 800, color: "#fff", ancho: 530, max: cuotaGancho(p) ? 2 : 3 });
+    gancho(ctx, p, 630, y + 14, { etiqueta: 30, grande: 76, chico: 28, color: AMARILLO, colorEt: "rgba(255,255,255,.85)", ancho: 540 });
+    boton(ctx, 615, 478, 560, 112, 42);
+  }
+
+  // Pieza de marca (1200×630, enlace a la web): frase corta y grande + tiendas con candado, una destacada.
+  // Para que se entienda de una qué es Chetek y den ganas de tocar por curiosidad.
+  // Botón naranja grande con sombra (el que eligió Stefan el 04/12), igual en todas las piezas.
+  function boton(ctx, x, y, w, h, size, txt = "Tocá y compará gratis 👉") {
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+    caja(ctx, x, y, w, h, h / 2, "#ff6a13");
+    ctx.restore();
+    texto(ctx, txt, x + w / 2, y + (h - size * 1.18) / 2 + 2, { size, peso: 800, color: "#fff", centro: true, ancho: w - 50, max: 1 });
+  }
+  function marcaFb(ctx, titulo, sub) {
+    const W = 1200, H = 630;
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = VERDE; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = VERDE_OSC; ctx.beginPath(); ctx.arc(W + 40, H + 40, 360, 0, 7); ctx.fill();
+    logo(ctx, 60, 48, 46);
+    const largo = titulo.length > 22;  // frases largas, letra más chica para que no choque con el botón
+    let y = texto(ctx, titulo, 60, largo ? 135 : 150, { size: largo ? 68 : 84, peso: 800, color: AMARILLO, ancho: 660, alto: 1.05, max: 3 });
+    texto(ctx, sub, 60, y + 18, { size: 38, peso: 600, color: "#fff", ancho: 620, max: 2 });
+    boton(ctx, 50, 470, 640, 120, 46);
+    [0, 1, 2].forEach((i) => {
+      const ultimo = i === 2, x = 760, yy = 110 + i * 150;
+      caja(ctx, x, yy, 380, 120, 26, ultimo ? AMARILLO : "#fff");
+      texto(ctx, `Tienda ${i + 1}`, x + 30, yy + 24, { size: 30, peso: 700, color: ultimo ? TINTA : GRIS });
+      texto(ctx, ultimo ? "¿La cuota más baja? ✔" : "Cuota 🔒", x + 30, yy + 64, { size: 34, peso: 800,
+        color: ultimo ? VERDE_OSC : TINTA, ancho: 330, max: 1 });
+      if (!ultimo) {
+        ctx.strokeStyle = "rgba(200,40,40,.85)"; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(x + 26, yy + 84); ctx.lineTo(x + 200, yy + 84); ctx.stroke();
+      }
+    });
   }
 
   // Reel (1080×1920, 15 s): cuadro del segundo t. Pregunta → precios de varias tiendas → "desde" + link en la bio.
@@ -371,6 +420,7 @@
     function lienzo(W, H) { const c = document.createElement("canvas"); c.width = W; c.height = H; return c; }
     window.__CHETEK_PRODUCTOS = () => prods.map((p) => ({
       nombre: p.nombre, categoria: p.categoria, desde: p.desde, desdeTxt: D.gs(p.desde), tiendas: p.ofertas.length,
+      cuota: cuotaGancho(p),
       conStock: p.conStock, slug: slugDe.get(p.nombre) || slugJs(p.nombre),
       imagenes: p.fotos,
       precios: p.ofertas.filter((o) => !o.sinStock).map((o) => o.contado).sort((a, b) => b - a),
@@ -390,6 +440,9 @@
       reelLienzo = reelLienzo || lienzo(1080, 1920);
       cuadroReel(reelLienzo.getContext("2d"), p, im, t);
       return reelLienzo.toDataURL("image/jpeg", 0.85);
+    };
+    window.__CHETEK_MARCA = (titulo, sub) => {
+      const c = lienzo(1200, 630); marcaFb(c.getContext("2d"), titulo, sub); return c.toDataURL("image/jpeg", 0.92);
     };
     window.__CHETEK_REEL_SEG = REEL_SEG;
     window.__CHETEK_INFO = { fecha: FECHA_ISO, fechaLinda: FECHA, sitio, tiendas: N_TIENDAS };
