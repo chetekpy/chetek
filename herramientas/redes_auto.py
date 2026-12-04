@@ -386,6 +386,9 @@ def dibujar_pieza(base, pag, pieza, dia, url_dia):
     _guardar(pag.js("([n, u]) => __CHETEK_PIEZA(n, 'enlace', u)", [p["nombre"], foto]), carpeta / "enlace.jpg")
     _og(base, p["slug"], pieza["id"], (carpeta / "enlace.jpg").read_bytes())
     pieza["imagenes"] = [f"{url}/enlace.jpg"]
+    if pieza["formato"] == "enlace":  # 04/12: la misma pieza, en vertical, para Instagram
+        _guardar(pag.js("([n, u]) => __CHETEK_PIEZA(n, 'ig', u)", [p["nombre"], foto]), carpeta / "ig.jpg")
+        pieza["imagen_ig"] = f"{url}/ig.jpg"
     if pieza["formato"] == "reel":
         cuadros = Path(tempfile.mkdtemp())
         for i in range(SEG_REEL * FPS_REEL):
@@ -401,7 +404,7 @@ FRASES_MARCA = [
     ("¿Dónde está la cuota más baja?", "Comparamos {n} tiendas por vos, gratis"),  # la elegida por Stefan (04/12)
 ]
 HORA_TXT = {f: f"🕐 {f}:00" for f in FRANJAS}
-DONDE_TXT = {"enlace": "Facebook (enlace tocable)", "marca": "Facebook (enlace a la web)", "reel": "Reel en Instagram y Facebook",
+DONDE_TXT = {"enlace": "Facebook (enlace) e Instagram (foto)", "marca": "Facebook (enlace a la web)", "reel": "Reel en Instagram y Facebook",
              "carrusel": "Carrusel en Instagram"}
 
 
@@ -532,6 +535,12 @@ def _publicar_ig(ig, tok, pieza, base):
                                     "access_token": tok}, socios)
         _esperar_ig(cid, tok, 600)
         nombre = "Reel de Instagram"
+    elif pieza["formato"] == "enlace":  # foto suelta, sin invitar socios (serían 10 invitaciones por día)
+        socios = []
+        _esperar_publicada([pieza["imagen_ig"]])
+        cid, aviso = _crear_ig(ig, {"image_url": pieza["imagen_ig"], "caption": t, "access_token": tok}, socios)
+        _esperar_ig(cid, tok)
+        nombre = "Instagram (foto)"
     else:
         _esperar_publicada(pieza["imagenes"])
         hijos = [graph(f"{ig}/media", {"image_url": u, "is_carousel_item": "true", "access_token": tok})["id"]
@@ -576,7 +585,7 @@ def publicar_pieza(pieza, base, cuentas=None):
             hechos.append("Reel de Facebook")
         except Exception as e:
             errores.append(f"Reel de Facebook: {e}")
-    if formato in ("reel", "carrusel"):
+    if formato in ("reel", "carrusel") or (formato == "enlace" and pieza.get("imagen_ig")):
         if not ig:
             errores.append("Instagram: la página no tiene cuenta de Instagram conectada")
         else:

@@ -236,6 +236,22 @@ def test_enlace_hace_scrape_y_feed(monkeypatch):
     assert g.llamadas[1][0] == "PAG/feed" and g.llamadas[1][1]["link"] == pieza["enlace"]
 
 
+def test_enlace_tambien_sale_como_foto_en_instagram(monkeypatch):
+    """04/12: cada pieza de producto sale en Facebook (enlace) y en Instagram (foto vertical, link en la bio)."""
+    g = Graph()
+    monkeypatch.setattr(redes_auto, "graph", g)
+    monkeypatch.setattr(redes_auto, "_esperar_publicada", lambda urls, max_seg=600: None)
+    monkeypatch.setattr(redes_auto, "_esperar_ig", lambda cid, tok, max_seg=300: None)
+    monkeypatch.setattr(redes_auto, "socios_de_turno", lambda base: ["socio"])
+    pieza = {"formato": "enlace", "enlace": "https://e", "imagenes": [], "video": None,
+             "imagen_ig": "https://c/ig.jpg", "textos": {"facebook": "fb", "instagram": "ig"}}
+    hechos, errores = redes_auto.publicar_pieza(pieza, None, _cuentas())
+    assert errores == [] and hechos == ["Facebook (enlace)", "Instagram (foto)"]
+    media = [d for r, d in g.llamadas if r == "IG/media"]
+    assert media == [{"image_url": "https://c/ig.jpg", "caption": "ig", "access_token": "TOK"}]  # sin socios
+    assert any(r == "IG/media_publish" for r, _ in g.llamadas)
+
+
 def test_reel_de_facebook_en_3_pasos(monkeypatch):
     g, subidas = Graph(), []
     monkeypatch.setattr(redes_auto, "graph", g)

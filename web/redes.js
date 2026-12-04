@@ -123,6 +123,7 @@
   }
 
   // Tarjeta del carrusel (1080×1350): foto grande, nombre y "desde".
+  let BOTON_TARJETA = "Tocá y compará gratis 👆";  // en la foto suelta de Instagram: "link en la bio"
   function tarjeta(ctx, W, H, extra, p, im) {
     const cx = 60, cw = W - 120, cy = 170 + extra, ch = 1000;
     caja(ctx, cx, cy, cw, ch, 36, "#fff");
@@ -130,7 +131,7 @@
     let y = texto(ctx, catNombre(p), cx + 50, cy + 490, { size: 28, peso: 700, color: VERDE });
     y = texto(ctx, p.nombre, cx + 50, y + 10, { size: 56, peso: 800, ancho: cw - 100, max: 2 });
     gancho(ctx, p, cx + 50, y + 24, { etiqueta: 36, grande: 100, chico: 36, color: VERDE_OSC, colorEt: GRIS, ancho: cw - 100 });
-    boton(ctx, cx + 40, cy + ch - 160, cw - 80, 124, 50, "Tocá y compará gratis 👆");
+    boton(ctx, cx + 40, cy + ch - 160, cw - 80, 124, 50, BOTON_TARJETA);
   }
 
   // Imagen de la publicación de enlace de Facebook (1200×630): se toca y lleva a la página del producto.
@@ -430,7 +431,11 @@
       const p = porNombre.get(nombre), im = await fotoDe(url);
       if (formato === "enlace") { const c = lienzo(1200, 630); enlaceFb(c.getContext("2d"), p, im); return c.toDataURL("image/jpeg", 0.92); }
       const c = lienzo(1080, 1350), ctx = c.getContext("2d");
-      if (formato === "tarjeta") dibujar(ctx, 1080, 1350, { tipo: "oferta", p: { ...p, imagen: url } });
+      if (formato === "ig") {  // foto suelta de Instagram (04/12): el enlace no se toca, va en la bio
+        BOTON_TARJETA = "Link en la bio 👆";
+        dibujar(ctx, 1080, 1350, { tipo: "oferta", p: { ...p, imagen: url } });
+        BOTON_TARJETA = "Tocá y compará gratis 👆";
+      } else if (formato === "tarjeta") dibujar(ctx, 1080, 1350, { tipo: "oferta", p: { ...p, imagen: url } });
       else dibujar(ctx, 1080, 1350, { tipo: formato });
       return c.toDataURL("image/jpeg", 0.92);
     };
