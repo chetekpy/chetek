@@ -51,6 +51,7 @@ h2{font-size:19px;margin:26px 0 10px}
 .vacio{background:#fff;border-radius:12px;padding:20px;text-align:center;color:var(--gris)}
 .bloq .pr:not(.gancho),.bloq .ti{filter:blur(1.5px);color:#7a8580;user-select:none}
 .bloq .pr.gancho{color:var(--verde-osc)}
+.pr small{display:block;font-size:.5em;font-weight:700;margin-top:2px}
 .prod.destacado{border:2px solid var(--verde);box-shadow:0 4px 18px rgba(11,122,75,.15)}
 .prod .foto{display:block;max-width:180px;max-height:180px;margin:6px auto 10px;object-fit:contain}
 .aviso-viejo{background:#fff7d6;border:1px solid #f0d77a;border-radius:10px;padding:10px 12px;margin:8px 0}
