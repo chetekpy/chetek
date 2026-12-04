@@ -480,7 +480,8 @@ def _publicar_ig(ig, tok, pieza, base):
     if pieza["formato"] == "reel":
         _esperar_publicada([pieza["video"]])
         cid, aviso = _crear_ig(ig, {"media_type": "REELS", "video_url": pieza["video"], "caption": t,
-                                    "share_to_feed": "true", "access_token": tok}, socios)
+                                    "share_to_feed": "true", "thumb_offset": "1500",  # portada: foto y pregunta, no el verde
+                                    "access_token": tok}, socios)
         _esperar_ig(cid, tok, 600)
         nombre = "Reel de Instagram"
     else:

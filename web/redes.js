@@ -147,7 +147,8 @@
     ctx.fillStyle = VERDE_OSC; ctx.beginPath(); ctx.arc(W + 80, -60, 460, 0, 7); ctx.fill();
     logo(ctx, 70, 90, 72);
     // 1) Foto grande con zoom suave; desde los 2 s se achica hacia arriba.
-    const k = suave((t - 2) / 0.8), entra = suave(t / 0.6);
+    // Sin fundido de entrada: el primer cuadro es la miniatura del Reel (04/12 salía un fondo verde vacío).
+    const k = suave((t - 2) / 0.8), entra = 1;
     const lado = mezcla(900, 340, k), fx = mezcla(90, 90, k), fy = mezcla(300, 240, k);
     const zoom = mezcla(1.08, 1, suave(t / 2));
     ctx.globalAlpha = entra;
