@@ -366,14 +366,9 @@ DONDE_TXT = {"enlace": "Facebook (enlace tocable)", "reel": "Reel en Instagram y
              "carrusel": "Carrusel en Instagram"}
 
 
-def _botones(pid):
-    return json.dumps({"inline_keyboard": [[{"text": "✅ Aprobar", "callback_data": f"ok:{pid}"},
-                                            {"text": "❌ Rechazar", "callback_data": f"no:{pid}"}]]})
-
-
 def mandar_a_telegram(chat, dia, piezas):
-    tg("sendMessage", {"chat_id": chat, "text": f"☀️ Piezas de hoy ({len(piezas)}). Aprobá cada una o todas juntas "
-                                                "al final. Salen solas en su horario."})
+    tg("sendMessage", {"chat_id": chat, "text": f"☀️ Piezas de hoy ({len(piezas)}). Se publican solas en su horario, "
+                                                "sin aprobar nada. Si alguna no querés, avisale a Claude."})
     for pz in sorted(piezas, key=lambda x: (x["franja"], x["formato"])):
         carpeta = dia / f"{pz['franja']}-{pz['formato']}"
         nombre = pz["producto"]["nombre"] if "producto" in pz else "Los precios de esta semana"
@@ -385,14 +380,14 @@ def mandar_a_telegram(chat, dia, piezas):
             media = [{"type": "photo", "media": f"attach://f{i}"} for i in range(len(fotos))]
             tg("sendMediaGroup", {"chat_id": chat, "media": json.dumps(media)},
                {f"f{i}": (f.name, f.read_bytes(), "image/jpeg") for i, f in enumerate(fotos)})
-            tg("sendMessage", {"chat_id": chat, "text": texto, "reply_markup": _botones(pz["id"])})
+            tg("sendMessage", {"chat_id": chat, "text": texto})
         elif pz["formato"] == "reel":
-            tg("sendVideo", {"chat_id": chat, "caption": texto, "reply_markup": _botones(pz["id"])},
+            tg("sendVideo", {"chat_id": chat, "caption": texto},
                {"video": ("reel.mp4", (carpeta / "reel.mp4").read_bytes(), "video/mp4")})
             tg("sendMessage", {"chat_id": chat, "text": "🎬 Para TikTok y YouTube Shorts (se suben a mano), con este "
                                                         "texto:\n\n" + pz["textos"]["tiktok"]})
         else:
-            tg("sendPhoto", {"chat_id": chat, "caption": texto, "reply_markup": _botones(pz["id"])},
+            tg("sendPhoto", {"chat_id": chat, "caption": texto},
                {"photo": ("enlace.jpg", (carpeta / "enlace.jpg").read_bytes(), "image/jpeg")})
     reel = next((p for p in piezas if p["formato"] == "reel"), None)
     if reel:
@@ -403,9 +398,6 @@ def mandar_a_telegram(chat, dia, piezas):
             f"¿Alguien busca {reel['producto']['nombre']}? 🙌 Lo encontré desde "
             f"{reel['textos']['facebook'].split(' desde ', 1)[1].split(' 👉', 1)[0]} en Chetek, que compara las "
             f"principales tiendas de Paraguay gratis, al contado y en cuotas 👉 {enlace}"})
-    tg("sendMessage", {"chat_id": chat, "text": "¿Apruebo todas las de hoy?",
-                       "reply_markup": json.dumps({"inline_keyboard": [[
-                           {"text": "✅ Aprobar todas", "callback_data": f"todas:{dia.name}"}]]})})
 
 
 # ---------- Publicar ----------
@@ -625,8 +617,8 @@ def aprobar(base):
 
 
 def publicar_franjas(base, chat, ahora, publicar_fn=None):
-    """Publica, una sola vez, lo aprobado de las franjas que ya llegaron. En la última del día, lo que quedó sin
-    aprobar se descarta."""
+    """Publica, una sola vez, las piezas de las franjas que ya llegaron. Desde el 04/12 no hace falta aprobar:
+    sale todo lo que no esté rechazado (para frenar una pieza, Claude la marca "rechazada" en dia.json)."""
     publicar_fn = publicar_fn or publicar_pieza
     f = _archivo_dia(base, ahora.date().isoformat())
     franja = franja_actual(ahora)
@@ -641,7 +633,7 @@ def publicar_franjas(base, chat, ahora, publicar_fn=None):
             tg("sendMessage", {"chat_id": chat, "text": f"⚠️ {nombre}\nLa publicación se cortó a mitad de camino. "
                                                         "Revisá Facebook e Instagram: no la vuelvo a publicar para no repetirla."})
     for p in dia["piezas"]:
-        if p["estado"] != "aprobada" or p["franja"] > franja:
+        if p["estado"] not in ("pendiente", "aprobada") or p["franja"] > franja:
             continue
         p["estado"] = "publicando"
         f.write_text(json.dumps(dia, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -654,11 +646,6 @@ def publicar_franjas(base, chat, ahora, publicar_fn=None):
         if errores:
             msg += "\n\nProblemas:\n" + "\n".join(errores)
         tg("sendMessage", {"chat_id": chat, "text": msg})
-    if franja == max(FRANJA_HORA):
-        vencidas = [p for p in dia["piezas"] if p["estado"] == "pendiente"]
-        for p in vencidas:
-            p["estado"] = "vencida"
-        f.write_text(json.dumps(dia, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 # ---------- Resumen semanal con metas ----------

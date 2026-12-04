@@ -89,13 +89,15 @@ Probar en la compu: copiar `web/*` y un `reporte/comparacion.csv` a una carpeta 
 
 ## Agente de redes (`herramientas/redes_auto.py`)
 
-`.github/workflows/redes-agente.yml` publica solo en Facebook e Instagram, con aprobación por Telegram:
+`.github/workflows/redes-agente.yml` publica solo en Facebook e Instagram, **sin aprobación** (desde el 04/12/2026): Telegram solo avisa qué
+se va a publicar. Para frenar una pieza, se marca `"estado": "rechazada"` en `redes/<fecha>/dia.json` (rama `datos`)
+antes de su horario.
 
 - **08:30 (hora de Paraguay)**: arma la pieza del día con los últimos precios y la manda al bot de Telegram con
-  los botones *Aprobar* / *Rechazar*. Si hay precios nuevos (martes y jueves): carrusel de 10 imágenes + video
+  el aviso (sin botones). Si hay precios nuevos (martes y jueves): carrusel de 10 imágenes + video
   vertical (Reel). Los otros días: una de las 10 mejores ofertas. El video llega también para subirlo a mano a
   TikTok y YouTube Shorts.
-- **09:00, 12:00, 17:00 y 20:00**: lee los botones y publica lo aprobado (Facebook: fotos y video; Instagram:
+- **09:00, 12:00, 17:00 y 20:00**: publica lo que no esté rechazado (Facebook: fotos y video; Instagram:
   carrusel o foto y Reel). El resultado llega por Telegram.
 - Las piezas quedan en `redes/<fecha>/` de la rama `datos` (las sirve chetek.pages.dev para que Meta baje las
   imágenes) y se borran a los 10 días.
