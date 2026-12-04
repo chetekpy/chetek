@@ -103,13 +103,8 @@ def test_textos_sin_ahorras_hasta_y_con_aviso():
 
 def test_plan_del_dia_con_enlaces_a_la_pagina_del_producto():
     piezas, estado = redes_auto.planificar(catalogo(), {}, MIER, "chetek.pages.dev", "30/11/2026")
-    marca = [p for p in piezas if p["formato"] == "marca"]
-    piezas = [p for p in piezas if p["formato"] != "marca"]
     assert [p["franja"] for p in piezas] == ["10", "11", "12", "13", "14", "17", "18", "19", "20", "21"]
     assert len({p["id"] for p in piezas}) == 10
-    # 2 piezas de marca (15 y 16), con frases distintas y enlace a su página m/<id>/
-    assert [p["franja"] for p in marca] == ["15", "16"]
-    assert marca[0]["enlace"] == f"https://chetek.pages.dev/m/{marca[0]['id']}/"
     assert piezas[0]["textos"]["facebook"] != piezas[5]["textos"]["facebook"]  # la repetición cambia el texto
     p = piezas[0]
     assert p["enlace"] == f"https://chetek.pages.dev/p/{p['producto']['slug']}/?ref=facebook&v={p['id']}"
@@ -156,7 +151,7 @@ def test_pagina_marca_lleva_a_la_portada(tmp_path):
 def test_franja_actual():
     assert redes_auto.franja_actual(hora(9, 0)) is None
     assert redes_auto.franja_actual(hora(9, 30)) == "10"
-    assert redes_auto.franja_actual(hora(14, 30)) == "15"
+    assert redes_auto.franja_actual(hora(14, 30)) == "14"
     assert redes_auto.franja_actual(hora(16, 30)) == "17"
     assert redes_auto.franja_actual(hora(23, 59)) == "21"
 
@@ -333,3 +328,20 @@ def test_gancho_es_la_cuota():
     assert cuota({"plan_cuota_mas_baja": ""}) is None
     assert redes_auto._desde({"cuota": {"n": 16, "monto": 145000}, "desde": 1}) == "16 cuotas de Gs. 145.000"
     assert redes_auto._desde({"desde": 1360000}) == "Gs. 1.360.000"
+
+
+def test_marca_una_vez_por_hora(tmp_path, monkeypatch):
+    avisos = []
+    monkeypatch.setattr(redes_auto, "tg", lambda m, d=None, a=None: avisos.append(d) or {})
+    pub = Publicador()
+    redes_auto.publicar_marca(tmp_path, 1, hora(10, 30), pub)  # sin página armada: nada
+    assert pub.ids == []
+    (tmp_path / "m" / "cuota").mkdir(parents=True)
+    (tmp_path / "m" / "cuota" / "index.html").write_text("x", encoding="utf-8")
+    llamadas = []
+    pub2 = lambda pieza, base: llamadas.append(pieza["enlace"]) or (["Facebook (enlace)"], [])
+    redes_auto.publicar_marca(tmp_path, 1, hora(10, 30), pub2)
+    redes_auto.publicar_marca(tmp_path, 1, hora(10, 50), pub2)  # misma hora: no repite
+    redes_auto.publicar_marca(tmp_path, 1, hora(11, 30), pub2)
+    assert len(llamadas) == 2 and llamadas[0] != llamadas[1]
+    assert avisos == []  # si sale bien, no molesta en Telegram

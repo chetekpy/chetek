@@ -11,7 +11,7 @@ name: Agente de redes
 on:
   schedule:
     - cron: "45 10 * * *"   # generar (07:45 PY, para tenerlas a las 8)
-    - cron: "30 12-23 * * *"  # publicar, media hora antes de cada franja: 10 a 14 y 17 a 21 (productos), 15 y 16 (marca)
+    - cron: "30 * * * *"  # cada hora: pieza de marca; y las de producto, media hora antes de su franja (10-14 y 17-21)
   workflow_dispatch:
     inputs:
       accion:

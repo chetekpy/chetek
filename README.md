@@ -89,7 +89,7 @@ Probar en la compu: copiar `web/*` y un `reporte/comparacion.csv` a una carpeta 
 
 ## Agente de redes (`herramientas/redes_auto.py`)
 
-`.github/workflows/redes-agente.yml` publica **5 productos, cada uno 2 veces** (10 a 14 y 17 a 21 PY, enlace en Facebook), **sin aprobación** (desde el 04/12/2026): Telegram solo avisa qué
+`.github/workflows/redes-agente.yml` publica la **pieza de marca cada hora** (`m/cuota/`, las 24 h) y **5 productos, cada uno 2 veces** (10 a 14 y 17 a 21 PY, enlace en Facebook), **sin aprobación** (desde el 04/12/2026): Telegram solo avisa qué
 se va a publicar. Para frenar una pieza, se marca `"estado": "rechazada"` en `redes/<fecha>/dia.json` (rama `datos`)
 antes de su horario.
 
