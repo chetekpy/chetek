@@ -73,3 +73,17 @@ def test_producto_que_ya_no_esta_conserva_su_pagina(tmp_path):
     assert (tmp_path / "p" / "b" / "index.html").exists()
     indice = json.loads((tmp_path / "p" / "indice.json").read_text(encoding="utf-8"))
     assert indice["b"]["fecha"] == "2026-11-30" and indice["a"]["fecha"] == "2026-12-03"
+
+
+def test_sitemap_y_descripcion_para_google(tmp_path):
+    """04/12: mapa del sitio para Google y descripción con el gancho de cada página."""
+    _reporte(tmp_path, [("g1", "celulares", "Samsung A17", "olier", 1500000, "", "1"),
+                        ("g1", "celulares", "Samsung A17", "alex", 1290000, "", "1")], fecha="2026-12-03")
+    generar_paginas(tmp_path)
+    mapa = (tmp_path / "p" / "sitemap.xml").read_text(encoding="utf-8")
+    assert mapa.startswith('<?xml version="1.0" encoding="UTF-8"?>')
+    assert "<loc>https://chetek.pages.dev/</loc>" in mapa
+    assert "<loc>https://chetek.pages.dev/p/samsung-a17/</loc><lastmod>2026-12-03</lastmod>" in mapa
+    html = (tmp_path / "p" / "samsung-a17" / "index.html").read_text(encoding="utf-8")
+    assert '<meta name="description" content="Samsung A17: desde Gs. 1.290.000 al contado en 2 tiendas de Paraguay.' in html
+    assert '<link rel="canonical" href="https://chetek.pages.dev/p/samsung-a17/">' in html

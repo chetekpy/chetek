@@ -90,11 +90,14 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
                   if p["cuota"] else f"{nombre} desde {desde}: ¿en qué tienda? Miralo gratis")
         carpeta = datos / "p" / s
         carpeta.mkdir(parents=True, exist_ok=True)
+        gancho = f"Cuotas desde {gs(p['cuota'][1])} por mes" if p["cuota"] else f"Desde {desde} al contado"
         (carpeta / "index.html").write_text(plantilla.substitute(
             titulo=html.escape(titulo),
             nombre=html.escape(nombre),
             desde=html.escape(desde),
-            gancho=html.escape(f"Cuotas desde {gs(p['cuota'][1])} por mes" if p["cuota"] else f"Desde {desde} al contado"),
+            gancho=html.escape(gancho),
+            descripcion=html.escape(f"{nombre}: {gancho[0].lower() + gancho[1:]} en {n_t} tienda{'s' if n_t > 1 else ''} de Paraguay. "
+                                    "Mirá gratis en cuál te conviene, en cuotas y al contado."),
             tiendas=f"{n_t} tienda{'s' if n_t > 1 else ''}",
             og_imagen=html.escape(f"{sitio}/p/{s}/og.jpg"),
             og_url=html.escape(f"{sitio}/p/{s}/"),
@@ -102,8 +105,21 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
         ), encoding="utf-8")
         hechos[nombre] = s
     ruta_indice.parent.mkdir(parents=True, exist_ok=True)
+    escribir_sitemap(datos, hechos, fecha, sitio)
     ruta_indice.write_text(json.dumps(indice, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     return hechos
+
+
+def escribir_sitemap(datos: Path, hechos: dict[str, str], fecha: str, sitio: str = SITIO) -> None:
+    """p/sitemap.xml (04/12): la portada y las páginas de los productos que hoy tienen precio, para que Google las
+    encuentre. Va dentro de p/ para que la guarden la recolección y el agente de redes; robots.txt lo anuncia."""
+    mod = f"<lastmod>{fecha}</lastmod>" if fecha else ""
+    urls = [f"<url><loc>{sitio}/</loc>{mod}</url>"]
+    urls += [f"<url><loc>{html.escape(f'{sitio}/p/{s}/')}</loc>{mod}</url>" for s in sorted(hechos.values())]
+    (datos / "p").mkdir(parents=True, exist_ok=True)
+    lineas = ['<?xml version="1.0" encoding="UTF-8"?>',
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', *urls, "</urlset>", ""]
+    (datos / "p" / "sitemap.xml").write_text(chr(10).join(lineas), encoding="utf-8")
 
 
 if __name__ == "__main__":
