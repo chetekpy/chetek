@@ -38,7 +38,7 @@ SEG_REEL, FPS_REEL = 15, 30
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 from paginas_producto import SITIO, generar_paginas, gs  # noqa: E402
-from redes_eleccion import FRANJAS, elegir_carrusel, elegir_del_dia, franjas_del_dia  # noqa: E402
+from redes_eleccion import FRANJAS, FRANJAS_MANANA, elegir_carrusel, elegir_del_dia, franjas_del_dia  # noqa: E402
 
 CLAVE_RESUMEN = "duWAKitRUKq8rdIQY50QgEt9"  # la misma que registro/apps-script.gs
 
@@ -389,6 +389,10 @@ def dibujar_pieza(base, pag, pieza, dia, url_dia):
     if pieza["formato"] == "enlace":  # 04/12: la misma pieza, en vertical, para Instagram
         _guardar(pag.js("([n, u]) => __CHETEK_PIEZA(n, 'ig', u)", [p["nombre"], foto]), carpeta / "ig.jpg")
         pieza["imagen_ig"] = f"{url}/ig.jpg"
+        if pieza["franja"] in FRANJAS_MANANA:  # 04/12: 5 historias por día, una por producto (la de la mañana)
+            _guardar(pag.js("([n, u]) => __CHETEK_PIEZA(n, 'historia', u)", [p["nombre"], foto]),
+                     carpeta / "historia.jpg")
+            pieza["imagen_historia"] = f"{url}/historia.jpg"
     if pieza["formato"] == "reel":
         cuadros = Path(tempfile.mkdtemp())
         for i in range(SEG_REEL * FPS_REEL):
@@ -404,7 +408,7 @@ FRASES_MARCA = [
     ("¿Dónde está la cuota más baja?", "Comparamos {n} tiendas por vos, gratis"),  # la elegida por Stefan (04/12)
 ]
 HORA_TXT = {f: f"🕐 {f}:00" for f in FRANJAS}
-DONDE_TXT = {"enlace": "Facebook (enlace) e Instagram (foto)", "marca": "Facebook (enlace a la web)", "reel": "Reel en Instagram y Facebook",
+DONDE_TXT = {"enlace": "Facebook (enlace), Instagram (foto) e historias a la mañana", "marca": "Facebook (enlace a la web)", "reel": "Reel en Instagram y Facebook",
              "carrusel": "Carrusel en Instagram"}
 
 
@@ -596,7 +600,30 @@ def publicar_pieza(pieza, base, cuentas=None):
                     errores.append(aviso)
             except Exception as e:
                 errores.append(f"Instagram: {e}")
+    if pieza.get("imagen_historia"):
+        _publicar_historias(pagina, tok_pag, ig, tok, pieza["imagen_historia"], hechos, errores)
     return hechos, errores
+
+
+def _publicar_historias(pagina, tok_pag, ig, tok, imagen, hechos, errores):
+    """Historia en Facebook (foto sin publicar + photo_stories) y en Instagram (STORIES). Sin sticker de enlace:
+    la API no lo permite; la imagen dice "Link en el perfil"."""
+    try:
+        _esperar_publicada([imagen])
+        foto = graph(f"{pagina}/photos", {"url": imagen, "published": "false", "access_token": tok_pag})["id"]
+        graph(f"{pagina}/photo_stories", {"photo_id": foto, "access_token": tok_pag})
+        hechos.append("Historia de Facebook")
+    except Exception as e:
+        errores.append(f"Historia de Facebook: {e}")
+    if not ig:
+        return
+    try:
+        cid = graph(f"{ig}/media", {"image_url": imagen, "media_type": "STORIES", "access_token": tok})["id"]
+        _esperar_ig(cid, tok)
+        graph(f"{ig}/media_publish", {"creation_id": cid, "access_token": tok})
+        hechos.append("Historia de Instagram")
+    except Exception as e:
+        errores.append(f"Historia de Instagram: {e}")
 
 
 # ---------- Aprobar y publicar por franja horaria ----------

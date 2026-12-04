@@ -157,6 +157,24 @@
     ctx.restore();
     texto(ctx, txt, x + w / 2, y + (h - size * 1.18) / 2 + 2, { size, peso: 800, color: "#fff", centro: true, ancho: w - 50, max: 1 });
   }
+  // Historia (1080×1920) de Facebook e Instagram (04/12). Arriba y abajo quedan tapados por la app: lo importante
+  // (foto, cuota y botón) va en el medio, que es también lo que se ve en la miniatura de la barra de historias.
+  function historiaImg(ctx, p, im) {
+    const W = 1080, H = 1920;
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = VERDE; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = VERDE_OSC; ctx.beginPath(); ctx.arc(W + 60, -40, 520, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(-80, H + 60, 420, 0, 7); ctx.fill();
+    logo(ctx, 80, 190, 76);
+    caja(ctx, 60, 330, W - 120, 1210, 44, "#fff");
+    foto(ctx, im, 120, 380, W - 240, 560, p.categoria);
+    let y = texto(ctx, catNombre(p), 120, 975, { size: 34, peso: 700, color: VERDE });
+    y = texto(ctx, p.nombre, 120, y + 8, { size: 60, peso: 800, ancho: W - 240, max: 2 });
+    gancho(ctx, p, 120, y + 24, { etiqueta: 42, grande: 120, chico: 42, color: VERDE_OSC, colorEt: GRIS, ancho: W - 240 });
+    boton(ctx, 90, 1590, W - 180, 150, 60, "Link en el perfil 👆");
+    texto(ctx, `Precios de las webs de cada tienda${FECHA ? " al " + FECHA : ""}. Pueden cambiar.`, W / 2, 1490,
+      { size: 26, color: GRIS, centro: true, ancho: W - 200 });
+  }
   function marcaFb(ctx, titulo, sub) {
     const W = 1200, H = 630;
     ctx.globalAlpha = 1;
@@ -431,6 +449,7 @@
       const p = porNombre.get(nombre), im = await fotoDe(url);
       if (formato === "enlace") { const c = lienzo(1200, 630); enlaceFb(c.getContext("2d"), p, im); return c.toDataURL("image/jpeg", 0.92); }
       const c = lienzo(1080, 1350), ctx = c.getContext("2d");
+      if (formato === "historia") { const c = lienzo(1080, 1920); historiaImg(c.getContext("2d"), p, im); return c.toDataURL("image/jpeg", 0.9); }
       if (formato === "ig") {  // foto suelta de Instagram (04/12): el enlace no se toca, va en la bio
         BOTON_TARJETA = "Link en la bio 👆";
         dibujar(ctx, 1080, 1350, { tipo: "oferta", p: { ...p, imagen: url } });

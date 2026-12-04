@@ -362,3 +362,20 @@ def test_marca_una_vez_por_hora(tmp_path, monkeypatch):
     redes_auto.publicar_marca(tmp_path, 1, hora(2, 30), pub2)  # de madrugada (0 a 3) no sale
     assert len(llamadas) == 2 and llamadas[0] != llamadas[1]
     assert avisos == []  # si sale bien, no molesta en Telegram
+
+
+def test_historias_en_facebook_e_instagram(monkeypatch):
+    """04/12: la pieza de la mañana sale además como historia en Facebook e Instagram."""
+    g = Graph()
+    monkeypatch.setattr(redes_auto, "graph", g)
+    monkeypatch.setattr(redes_auto, "_esperar_publicada", lambda urls, max_seg=600: None)
+    monkeypatch.setattr(redes_auto, "_esperar_ig", lambda cid, tok, max_seg=300: None)
+    monkeypatch.setattr(redes_auto, "socios_de_turno", lambda base: [])
+    pieza = {"formato": "enlace", "enlace": "https://e", "imagenes": [], "video": None, "imagen_ig": "https://c/ig.jpg",
+             "imagen_historia": "https://c/historia.jpg", "textos": {"facebook": "fb", "instagram": "ig"}}
+    hechos, errores = redes_auto.publicar_pieza(pieza, None, _cuentas())
+    assert errores == []
+    assert hechos == ["Facebook (enlace)", "Instagram (foto)", "Historia de Facebook", "Historia de Instagram"]
+    assert ("PAG/photos", {"url": "https://c/historia.jpg", "published": "false", "access_token": "TOKPAG"}) in g.llamadas
+    assert ("PAG/photo_stories", {"photo_id": "123", "access_token": "TOKPAG"}) in g.llamadas
+    assert ("IG/media", {"image_url": "https://c/historia.jpg", "media_type": "STORIES", "access_token": "TOK"}) in g.llamadas
