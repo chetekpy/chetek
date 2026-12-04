@@ -37,7 +37,7 @@ DIAS_GUARDADO = 10
 SEG_REEL, FPS_REEL = 15, 30
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
-from paginas_producto import generar_paginas, gs  # noqa: E402
+from paginas_producto import SITIO, generar_paginas, gs  # noqa: E402
 from redes_eleccion import FRANJAS, elegir_carrusel, elegir_del_dia, franjas_del_dia  # noqa: E402
 
 CLAVE_RESUMEN = "duWAKitRUKq8rdIQY50QgEt9"  # la misma que registro/apps-script.gs
@@ -203,13 +203,6 @@ def planificar(productos: list[dict], estado: dict, hoy: dt.date, sitio: str, fe
                                            hoy.toordinal() + k)
             estado["usados"][p["nombre"]] = hoy.isoformat()
         piezas.append(pieza)
-    for i, f in enumerate(FRANJAS_MARCA):
-        titulo, sub = FRASES_MARCA[(hoy.toordinal() * len(FRANJAS_MARCA) + i) % len(FRASES_MARCA)]
-        pid = f"{hoy.isoformat()}-{f}-marca"
-        enlace = f"https://{sitio}/m/{pid}/"
-        piezas.append({"franja": f, "formato": "marca", "id": pid, "estado": "pendiente", "enlace": enlace,
-                       "marca": {"titulo": titulo, "sub": sub},
-                       "textos": {"facebook": f"{titulo} 👉 {enlace}"}})
     # Se olvidan los usados de hace más de un mes (el archivo no crece para siempre).
     estado["usados"] = {n: f for n, f in estado["usados"].items()
                         if (hoy - dt.date.fromisoformat(f[:10])).days <= 31}
@@ -260,6 +253,7 @@ def _generar(base, chat):
     generar_paginas(base)  # páginas de producto al día (por si la recolección no las generó)
     with Pagina(base) as pag:
         info = pag.js("() => __CHETEK_INFO")
+        armar_marca(base, pag, info)
         productos = pag.js("() => __CHETEK_PRODUCTOS()")
         estado = leer_estado(base)
         piezas, estado = planificar(productos, estado, hoy, info["sitio"], info["fechaLinda"])
@@ -402,12 +396,11 @@ def dibujar_pieza(base, pag, pieza, dia, url_dia):
         pieza["video"] = f"{url}/reel.mp4"
 
 
-FRANJAS_MARCA = ["15", "16"]  # 04/12: 2 piezas de marca por día, en las horas libres
 # Frase grande + frase chica. Se van rotando: que se entienda de una qué hace Chetek y den ganas de tocar.
 FRASES_MARCA = [
     ("¿Dónde está la cuota más baja?", "Comparamos {n} tiendas por vos, gratis"),  # la elegida por Stefan (04/12)
 ]
-HORA_TXT = {f: f"🕐 {f}:00" for f in FRANJAS + FRANJAS_MARCA}
+HORA_TXT = {f: f"🕐 {f}:00" for f in FRANJAS}
 DONDE_TXT = {"enlace": "Facebook (enlace tocable)", "marca": "Facebook (enlace a la web)", "reel": "Reel en Instagram y Facebook",
              "carrusel": "Carrusel en Instagram"}
 
@@ -598,7 +591,7 @@ def publicar_pieza(pieza, base, cuentas=None):
 
 
 # ---------- Aprobar y publicar por franja horaria ----------
-FRANJA_HORA = {f: int(f) for f in sorted(FRANJAS + FRANJAS_MARCA)}
+FRANJA_HORA = {f: int(f) for f in FRANJAS}
 MARGEN_MIN = 45  # GitHub arranca tarde: una corrida desde 45 min antes ya cuenta para su franja
 
 
@@ -670,6 +663,44 @@ def aprobar(base):
         tg("getUpdates", {"offset": updates[-1]["update_id"] + 1, "timeout": 0})
     if chat:
         publicar_franjas(base, chat, dt.datetime.now(PY))
+        publicar_marca(base, chat, dt.datetime.now(PY))
+
+
+# ---------- Pieza de marca: una por hora, las 24 horas (04/12) ----------
+MARCA_ID = "cuota"
+
+
+def armar_marca(base, pag, info):
+    """Dibuja la pieza de marca y su página m/cuota/ (se rehace con cada armado del día: cambia el n.º de tiendas)."""
+    titulo, sub = FRASES_MARCA[0]
+    pieza = {"id": MARCA_ID, "enlace": f"https://{info['sitio']}/m/{MARCA_ID}/",
+             "marca": {"titulo": titulo, "sub": sub.format(n=info["tiendas"])}}
+    carpeta = base / "m" / MARCA_ID
+    carpeta.mkdir(parents=True, exist_ok=True)
+    _guardar(pag.js("([t, s]) => __CHETEK_MARCA(t, s)", [titulo, pieza["marca"]["sub"]]), carpeta / "og.jpg")
+    _pagina_marca(base, pieza, f"https://{info['sitio']}/m/{MARCA_ID}/og.jpg")
+
+
+def publicar_marca(base, chat, ahora, publicar_fn=None):
+    """Publica la pieza de marca una vez por hora. Telegram solo avisa si falla (si no, serían 24 mensajes)."""
+    publicar_fn = publicar_fn or publicar_pieza
+    pagina = base / "m" / MARCA_ID / "index.html"
+    if not pagina.exists():
+        return
+    f = base / "redes" / "marca.json"
+    hora = ahora.strftime("%Y-%m-%dT%H")
+    if f.exists() and json.loads(f.read_text(encoding="utf-8")).get("ultima") == hora:
+        return
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps({"ultima": hora}), encoding="utf-8")  # antes de publicar: nunca dos en la misma hora
+    titulo = FRASES_MARCA[0][0]
+    enlace = f"{SITIO}/m/{MARCA_ID}/?h={ahora.strftime('%d%H')}"
+    hechos, errores = publicar_fn({"formato": "marca", "enlace": enlace,
+                                   "textos": {"facebook": f"{titulo} 👉 {enlace}"}}, base)
+    print(f"Marca {hora}: {hechos or errores}")
+    if errores:
+        aviso = f"⚠️ Pieza de marca de las {ahora:%H}:00: no se pudo publicar."
+        tg("sendMessage", {"chat_id": chat, "text": chr(10).join([aviso, *errores])})
 
 
 def publicar_franjas(base, chat, ahora, publicar_fn=None):
