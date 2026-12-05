@@ -65,3 +65,4 @@ a.marca{color:inherit;text-decoration:none}
 .vercat{text-align:center;margin:14px 0}
 .vercat a{color:var(--verde-osc);font-weight:600}
 .cab.corta{padding-bottom:22px}
+@media(max-width:480px){.cont{padding:0 8px 32px}.cab{padding-left:12px;padding-right:12px}.prod{padding:12px 10px}.mejores{gap:8px}.caja{padding:8px}.tabla{font-size:13px}.tabla td,.tabla th{padding:7px 4px}.tabla td:first-child,.tabla th:first-child{padding-left:0}.tabla td:last-child,.tabla th:last-child{padding-right:0}}
