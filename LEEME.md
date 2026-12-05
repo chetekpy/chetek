@@ -1,0 +1,105 @@
+# Chetek: comparador de precios de Paraguay
+
+Copia del código actualizada el 03/12/2026 (igual a GitHub ese día; los datos de `datos/` son del 01/12). Esta copia no se actualiza sola: para tener los datos nuevos hay que volver a bajarla de GitHub.
+
+## ¿Qué es Chetek?
+
+Es un programa que visita las páginas web de varias tiendas de Paraguay, anota los precios de sus productos y los compara. Así se puede ver en qué tienda un mismo producto sale más barato, tanto **al contado** como **en cuotas**.
+
+## ¿Qué hay en esta carpeta?
+
+| Carpeta | Qué contiene |
+| --- | --- |
+| `codigo` | El programa (el código). Es una copia de github.com/chetekpy/chetek, rama `main`. |
+| `datos` | Copia de la rama `datos`: el historial de precios de cada semana (`historial`, un archivo por fecha) y el último reporte (`reporte`). |
+| `reporte-comparativo` | El reporte de precios más reciente (30/11/2026). `comparacion.html` se abre con doble clic en el navegador. `comparacion.csv` se abre con Excel. |
+| `prensa` | Estrategia para salir en los medios (`estrategia-medios.md`: datos, gacetilla, mensajes) y la planilla con 622 medios de todo el país (`medios-paraguay.xlsx`). |
+| `reporte-factibilidad` | El estudio inicial: qué tiendas se pueden leer, cómo funciona el sistema y cuánto cuesta. Está en Word (`.docx`) y en texto (`.md`). El original está en https://claude.ai/artifact/XVCJS5Q4uhska5cLqawiXS |
+
+## Las tiendas
+
+**Chetek recolecta 20 tiendas**:
+
+Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez Gimenez, Electrojet, Sueñolar, Koala, Nissei, Tupi, Electromax, Wilmar Center, Rubén Darío Comercial, Go Home, Big Center, Mecal y **Universo** (agregada el 01/12/2026; entra desde la recolección del jueves 03/12).
+
+- **Universo**: no vende motos, y su sección de sommiers ya no existe. En la prueba del 01/12/2026 trajo 237 productos (celulares, televisores, heladeras y lavarropas), todos con cuotas propias.
+- **Casa Arce**: el sitio estaba "en construcción" (29/11/2026), sin precios. Revisar más adelante.
+
+- **Electrofácil quedó descartada**: su página no cargó y no se encontró su tienda online.
+- **Chacomer**: solo se lee la **primera página** de cada categoría, porque las reglas de su sitio web (el archivo llamado robots.txt) no permiten recorrer las páginas siguientes, y Chetek respeta esas reglas. Para sumar más productos, Stefan copia enlaces con el botón `chacomer-boton.html` y los pega en la planilla "Chetek - enlaces de Chacomer" (357 enlaces al 03/12/2026).
+- **Tupi**: bloquea a GitHub (Cloudflare), pero no a la computadora de Stefan. Una tarea de Windows ("Chetek - precios Tupi") lee Tupi el lunes y el miércoles a las 20:00 y sube los precios a GitHub. Si la computadora estaba apagada, lo hace apenas se prende. Los precios de Tupi valen 4 días: si no se actualizan, Tupi queda afuera en vez de mostrar precios viejos.
+
+## Qué productos compara
+
+Celulares, televisores, heladeras, lavarropas, **aires acondicionados** (desde el 03/12/2026), motos, sommiers y muebles.
+
+Los aires se comparan por marca, BTU, tipo (split, portátil, piso techo, cassette...) e inverter u on/off.
+
+## Cómo compara los precios
+
+Para cada producto guarda:
+
+- El **precio al contado**.
+- Los **planes en cuotas** (por ejemplo, 12 cuotas de Gs. 160.000).
+- El **total que se paga en cuotas** y el **recargo**: cuánto más caro sale en cuotas comparado con el contado.
+
+**Mismo producto, escrito distinto.** Cada tienda pone el nombre a su manera. Para la marca Tokyo, Chetek usa el
+catálogo oficial de `tokyo.com.py` (de NGO, el importador) como referencia: lleva cada título al modelo oficial por
+código o por línea + tamaño (por ejemplo, todos los "Cecilia Inverter 8 kg" quedan juntos). Ese catálogo se actualiza
+a mano con `herramientas/referencia_tokyo.py` cuando Tokyo saca modelos nuevos (PR #50, 03/12/2026).
+
+En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el reporte agrupa 355 productos que se venden en 2 o más tiendas.
+
+## Cuándo se recolectan los precios
+
+- Dos veces por semana, **los martes y los jueves a las 00:01** (hora de Paraguay), para que termine antes de que se armen las piezas de redes (07:45).
+- La recolección va **más despacio**, con pausas entre página y página, para no molestar a las tiendas.
+- Todo corre solo en GitHub. No hace falta tener la computadora prendida.
+- El historial de precios y los reportes se guardan en la rama `datos` del repositorio en GitHub.
+- Si solo hay que corregir cómo se compara o se muestra algo, **no hace falta recolectar de nuevo**: en GitHub,
+  Actions → "Recolección semanal" → "Run workflow" con la casilla **rehacer**. Usa los precios ya recolectados
+  (GitHub los guarda 7 días) y tarda un par de minutos.
+- Redes: cada corrida que revisa las aprobaciones de Telegram anota lo que recibió en `redes/<fecha>/registro.txt`
+  (rama `datos`).
+
+## Registro en la web
+
+- Para ver las tiendas, la persona deja nombre y celular y marca **una sola casilla**: "Acepto que Chetek guarde mis
+  datos y los productos que miro, y que Chetek y su grupo me ofrezcan sus servicios, según la política de privacidad".
+- Desde el 03/12/2026 (política **v4**) ya no hay casilla aparte para WhatsApp: los avisos por WhatsApp quedan dentro
+  de esa aceptación y se explican en `privacidad.html`. Quien se registró con la v3 y no marcó avisos ("Quiere
+  alertas: No" en la planilla) **no** recibe WhatsApp.
+- En esta computadora está instalado `gh` (GitHub CLI), conectado con la cuenta chetekpy, para abrir pull requests.
+
+## Google (Search Console)
+
+- `chetek.pages.dev` está en Google Search Console. El sitemap es `p/sitemap.xml` (624 páginas, enviado el
+  04/12/2026); `robots.txt` lo nombra.
+- El 05/12/2026 Search Console todavía decía "No se ha podido obtener" para el sitemap. El sitemap funciona (200,
+  XML válido): es la demora normal de la primera lectura. Si sigue así después del 12/12, borrarlo y volver a enviarlo.
+- La portada ya está indexada. El 05/12/2026 se pidió la indexación de cada categoría de `/cuotas/` en "Inspección
+  de URLs" (Google permite unas 10 solicitudes por día).
+
+## Relación con WorkIN
+
+Chetek y WorkIN son **proyectos separados**. WorkIN solo **lee** los precios de Chetek como referencia interna: el script `WorkIN\vps\precios-mercado.sh` baja la última semana de la rama `datos` y la guarda en la tabla `precios_mercado` (migración 043). WorkIN nunca muestra esos precios a los aliados ni nombra a Chetek. Si cambia el formato del historial (`historial/*.csv`), hay que avisar a WorkIN.
+
+## Prensa (medios)
+
+- 04/12: 24 correos a medios (ver `prensa/correo-medios.md`). Ese texto dice "en otra cuesta Gs. 1.805.000 sin descuento"; Olier lo muestra como precio anterior. No se manda corrección: si responden, se corrige respondiendo al mismo hilo.
+- 05/12: lote 1 de 18 correos enviados desde chetekpy@gmail.com (`prensa/lote-medios-2026-12-05.md`). Planilla `prensa/medios-paraguay.xlsx` marcada "Contactado" (copia previa: `medios-paraguay-antes-del-05-12.xlsx`).
+- Pendiente: lote 2. 5Días no se contacta por correo (su formulario de prensa hay que usarlo a mano).
+
+## Redes (Facebook e Instagram)
+
+El agente de redes corre solo en GitHub (`redes-agente.yml`). Desde el 05/12/2026 (PR #64):
+
+- **Productos:** 4 por día, una vez cada uno, a las 10, 13, 17 y 20 h. En Facebook es un enlace a la página del producto; en Instagram, foto y historia.
+- **Pieza de marca:** cada 3 horas, a las 4, 7, 10, 13, 16, 19 y 22 h.
+- **Carrusel:** martes y jueves a las 13 h (Instagram y Facebook).
+- Total: unas 11 publicaciones por día en Facebook (antes eran unas 30).
+- Para cambiar horarios: `herramientas/redes_eleccion.py` (`FRANJAS`, `FRANJA_CARRUSEL`), `herramientas/redes_auto.py` (`MARCA_CADA_H`, `FRANJA_HORA`) y el comentario del cron en `.github/workflows/redes-agente.yml`.
+
+## Siguiente paso
+
+Hacer la **app para el usuario final**: una aplicación donde cualquier persona busque un producto y vea en qué tienda le conviene comprarlo, al contado o en cuotas.
