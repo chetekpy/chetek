@@ -74,7 +74,7 @@
    "franja": "17",
    "formato": "enlace",
    "id": "2026-12-05-17-enlace",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/tv-tokyo-65-qled-4k-google/?ref=facebook&v=2026-12-05-17-enlace",
    "textos": {
     "facebook": "📺 TV Tokyo 65\" QLED 4K Google desde 24 cuotas de Gs. 217.000 👉 https://chetek.pages.dev/p/tv-tokyo-65-qled-4k-google/?ref=facebook&v=2026-12-05-17-enlace\n\nEncontralo más barato: Chetek compara 6 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n🔁 Compartilo con quien lo esté buscando.\n\nPrecios de las webs de cada tienda al 03/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/tv-tokyo-65-qled-4k-google/?ref=facebook&v=2026-12-05-17-enlace",
@@ -87,7 +87,15 @@
     "https://chetek.pages.dev/redes/2026-12-05/17-enlace/enlace.jpg"
    ],
    "imagen_ig": "https://chetek.pages.dev/redes/2026-12-05/17-enlace/ig.jpg",
-   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-05/17-enlace/historia.jpg"
+   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-05/17-enlace/historia.jpg",
+   "publicado": [
+    "Facebook (enlace)",
+    "Instagram (foto)",
+    "Historia de Facebook",
+    "Historia de Instagram"
+   ],
+   "errores": [],
+   "cuando": "2026-12-05T16:25-03:00"
   },
   {
    "producto": {
