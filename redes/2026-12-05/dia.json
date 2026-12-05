@@ -106,7 +106,7 @@
    "franja": "20",
    "formato": "enlace",
    "id": "2026-12-05-20-enlace",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/xiaomi-redmi-15c-128gb/?ref=facebook&v=2026-12-05-20-enlace",
    "textos": {
     "facebook": "📱 Xiaomi REDMI 15C 128GB desde 18 cuotas de Gs. 59.000 👉 https://chetek.pages.dev/p/xiaomi-redmi-15c-128gb/?ref=facebook&v=2026-12-05-20-enlace\n\nTu próxima compra, al mejor precio: Chetek compara 6 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n💬 ¿Qué estás por comprar? Contanos en los comentarios.\n\nPrecios de las webs de cada tienda al 03/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/xiaomi-redmi-15c-128gb/?ref=facebook&v=2026-12-05-20-enlace",
@@ -119,7 +119,15 @@
     "https://chetek.pages.dev/redes/2026-12-05/20-enlace/enlace.jpg"
    ],
    "imagen_ig": "https://chetek.pages.dev/redes/2026-12-05/20-enlace/ig.jpg",
-   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-05/20-enlace/historia.jpg"
+   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-05/20-enlace/historia.jpg",
+   "publicado": [
+    "Facebook (enlace)",
+    "Instagram (foto)",
+    "Historia de Facebook",
+    "Historia de Instagram"
+   ],
+   "errores": [],
+   "cuando": "2026-12-05T20:09-03:00"
   }
  ]
 }
