@@ -38,7 +38,7 @@ SEG_REEL, FPS_REEL = 15, 30
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 from paginas_producto import SITIO, generar_paginas, gs  # noqa: E402
-from redes_eleccion import FRANJAS, FRANJAS_MANANA, elegir_carrusel, elegir_del_dia, franjas_del_dia  # noqa: E402
+from redes_eleccion import FRANJAS, elegir_carrusel, elegir_del_dia, franjas_del_dia  # noqa: E402
 
 CLAVE_RESUMEN = "duWAKitRUKq8rdIQY50QgEt9"  # la misma que registro/apps-script.gs
 
@@ -389,10 +389,10 @@ def dibujar_pieza(base, pag, pieza, dia, url_dia):
     if pieza["formato"] == "enlace":  # 04/12: la misma pieza, en vertical, para Instagram
         _guardar(pag.js("([n, u]) => __CHETEK_PIEZA(n, 'ig', u)", [p["nombre"], foto]), carpeta / "ig.jpg")
         pieza["imagen_ig"] = f"{url}/ig.jpg"
-        if pieza["franja"] in FRANJAS_MANANA:  # 04/12: 5 historias por día, una por producto (la de la mañana)
-            _guardar(pag.js("([n, u]) => __CHETEK_PIEZA(n, 'historia', u)", [p["nombre"], foto]),
-                     carpeta / "historia.jpg")
-            pieza["imagen_historia"] = f"{url}/historia.jpg"
+        # 05/12: una historia por producto (4 por día, una por cada pieza de producto)
+        _guardar(pag.js("([n, u]) => __CHETEK_PIEZA(n, 'historia', u)", [p["nombre"], foto]),
+                 carpeta / "historia.jpg")
+        pieza["imagen_historia"] = f"{url}/historia.jpg"
     if pieza["formato"] == "reel":
         cuadros = Path(tempfile.mkdtemp())
         for i in range(SEG_REEL * FPS_REEL):
@@ -702,9 +702,10 @@ def aprobar(base):
         publicar_marca(base, chat, dt.datetime.now(PY))
 
 
-# ---------- Pieza de marca: una por hora, las 24 horas (04/12) ----------
+# ---------- Pieza de marca: cada 3 horas, de 4 a 22 (04/12; 05/12: antes era cada hora) ----------
 MARCA_ID = "cuota"
 MARCA_DESDE, MARCA_HASTA = 4, 23  # horas de Paraguay en que sale (Stefan, 04/12)
+MARCA_CADA_H = 3  # 05/12: 4, 7, 10, 13, 16, 19 y 22 h
 
 
 def armar_marca(base, pag, info):
@@ -719,10 +720,12 @@ def armar_marca(base, pag, info):
 
 
 def publicar_marca(base, chat, ahora, publicar_fn=None):
-    """Publica la pieza de marca una vez por hora. Telegram solo avisa si falla (si no, serían 24 mensajes)."""
+    """Publica la pieza de marca cada MARCA_CADA_H horas. Telegram solo avisa si falla."""
     publicar_fn = publicar_fn or publicar_pieza
     pagina = base / "m" / MARCA_ID / "index.html"
     if not pagina.exists() or not MARCA_DESDE <= ahora.hour <= MARCA_HASTA:
+        return
+    if (ahora.hour - MARCA_DESDE) % MARCA_CADA_H:
         return
     f = base / "redes" / "marca.json"
     hora = ahora.strftime("%Y-%m-%dT%H")
