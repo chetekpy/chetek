@@ -22,9 +22,9 @@ def catalogo():
     return out
 
 
-def test_elige_5_con_al_menos_2_ganchos():
+def test_elige_4_con_al_menos_2_ganchos():
     e = elegir_del_dia(catalogo(), {}, MIER)
-    assert len(e) == 5
+    assert len(e) == 4
     assert sum(p["categoria"] in GANCHOS for p in e) >= 2
 
 
@@ -58,17 +58,16 @@ def test_pocos_candidatos_devuelve_los_que_hay():
 def test_franjas_un_miercoles():
     e = elegir_del_dia(catalogo(), {}, MIER)
     piezas = franjas_del_dia(e, MIER, elegir_carrusel(catalogo()))
-    assert [x["franja"] for x in piezas] == ["10", "11", "12", "13", "14", "17", "18", "19", "20", "21"]
+    assert [x["franja"] for x in piezas] == ["10", "13", "17", "20"]
     assert {x["formato"] for x in piezas} == {"enlace"}
-    # cada producto sale 2 veces, en el mismo orden a la mañana y a la tarde
-    assert [x["producto"]["nombre"] for x in piezas[:5]] == [x["producto"]["nombre"] for x in piezas[5:]]
+    assert len({x["producto"]["nombre"] for x in piezas}) == 4  # cada producto sale una sola vez
 
 
 def test_franjas_un_martes_suma_carrusel_de_8():
     e = elegir_del_dia(catalogo(), {}, MARTES)
     piezas = franjas_del_dia(e, MARTES, elegir_carrusel(catalogo()))
     car = [x for x in piezas if x["formato"] == "carrusel"]
-    assert len(car) == 1 and car[0]["franja"] == "12" and len(car[0]["productos"]) == 8
+    assert len(car) == 1 and car[0]["franja"] == "13" and len(car[0]["productos"]) == 8
     cats = [p["categoria"] for p in car[0]["productos"]]
     assert all(a != b for a, b in zip(cats, cats[1:]))
 
@@ -103,9 +102,8 @@ def test_textos_sin_ahorras_hasta_y_con_aviso():
 
 def test_plan_del_dia_con_enlaces_a_la_pagina_del_producto():
     piezas, estado = redes_auto.planificar(catalogo(), {}, MIER, "chetek.pages.dev", "30/11/2026")
-    assert [p["franja"] for p in piezas] == ["10", "11", "12", "13", "14", "17", "18", "19", "20", "21"]
-    assert len({p["id"] for p in piezas}) == 10
-    assert piezas[0]["textos"]["facebook"] != piezas[5]["textos"]["facebook"]  # la repetición cambia el texto
+    assert [p["franja"] for p in piezas] == ["10", "13", "17", "20"]
+    assert len({p["id"] for p in piezas}) == 4
     p = piezas[0]
     assert p["enlace"] == f"https://chetek.pages.dev/p/{p['producto']['slug']}/?ref=facebook&v={p['id']}"
     assert all(p["estado"] == "pendiente" for p in piezas)
@@ -151,16 +149,16 @@ def test_pagina_marca_lleva_a_la_portada(tmp_path):
 def test_franja_actual():
     assert redes_auto.franja_actual(hora(9, 0)) is None
     assert redes_auto.franja_actual(hora(9, 30)) == "10"
-    assert redes_auto.franja_actual(hora(14, 30)) == "14"
+    assert redes_auto.franja_actual(hora(14, 30)) == "13"
     assert redes_auto.franja_actual(hora(16, 30)) == "17"
-    assert redes_auto.franja_actual(hora(23, 59)) == "21"
+    assert redes_auto.franja_actual(hora(23, 59)) == "20"
 
 
 def _dia(tmp_path, estados):
     d = tmp_path / "redes" / "2026-12-03"
     d.mkdir(parents=True)
     piezas = [{"id": f"2026-12-03-{f}-{fmt}", "franja": f, "formato": fmt, "estado": e, "textos": {}}
-              for (f, fmt), e in zip([("12", "enlace"), ("15", "enlace"), ("19", "reel"), ("21", "enlace")], estados)]
+              for (f, fmt), e in zip([("10", "enlace"), ("13", "enlace"), ("17", "reel"), ("20", "enlace")], estados)]
     (d / "dia.json").write_text(json.dumps({"fecha": "2026-12-03", "piezas": piezas}), encoding="utf-8")
     return d / "dia.json"
 
@@ -183,9 +181,9 @@ def test_publica_sin_aprobar_las_franjas_vencidas(tmp_path, monkeypatch):
     monkeypatch.setattr(redes_auto, "tg", lambda *a, **k: {})
     f = _dia(tmp_path, ["pendiente", "aprobada", "pendiente", "pendiente"])
     pub = Publicador()
-    redes_auto.publicar_franjas(tmp_path, 1, hora(16, 30), pub)
-    assert pub.ids == ["2026-12-03-12-enlace", "2026-12-03-15-enlace"]
-    assert _leer(f) == {"12": "publicada", "15": "publicada", "19": "pendiente", "21": "pendiente"}
+    redes_auto.publicar_franjas(tmp_path, 1, hora(13, 50), pub)
+    assert pub.ids == ["2026-12-03-10-enlace", "2026-12-03-13-enlace"]
+    assert _leer(f) == {"10": "publicada", "13": "publicada", "17": "pendiente", "20": "pendiente"}
 
 
 def test_no_publica_dos_veces(tmp_path, monkeypatch):
@@ -194,22 +192,22 @@ def test_no_publica_dos_veces(tmp_path, monkeypatch):
     pub = Publicador()
     redes_auto.publicar_franjas(tmp_path, 1, hora(12, 0), pub)
     redes_auto.publicar_franjas(tmp_path, 1, hora(12, 5), pub)
-    assert pub.ids == ["2026-12-03-12-enlace"]
+    assert pub.ids == ["2026-12-03-10-enlace"]
 
 
 def test_rechazada_no_sale(tmp_path, monkeypatch):
     monkeypatch.setattr(redes_auto, "tg", lambda *a, **k: {})
     f = _dia(tmp_path, ["publicada", "pendiente", "rechazada", "aprobada"])
     redes_auto.publicar_franjas(tmp_path, 1, hora(21, 0), Publicador())
-    assert _leer(f) == {"12": "publicada", "15": "publicada", "19": "rechazada", "21": "publicada"}
+    assert _leer(f) == {"10": "publicada", "13": "publicada", "17": "rechazada", "20": "publicada"}
 
 
 def test_botones_aprobar_todas_y_rechazo_tardio(tmp_path):
     f = _dia(tmp_path, ["publicada", "pendiente", "pendiente", "pendiente"])
     redes_auto.marcar(tmp_path, "todas:2026-12-03")
-    redes_auto.marcar(tmp_path, "no:2026-12-03-12-enlace")   # ya publicada: no cambia
-    redes_auto.marcar(tmp_path, "no:2026-12-03-21-enlace")   # aprobada pero no publicada: se puede frenar
-    assert _leer(f) == {"12": "publicada", "15": "aprobada", "19": "aprobada", "21": "rechazada"}
+    redes_auto.marcar(tmp_path, "no:2026-12-03-10-enlace")   # ya publicada: no cambia
+    redes_auto.marcar(tmp_path, "no:2026-12-03-20-enlace")   # aprobada pero no publicada: se puede frenar
+    assert _leer(f) == {"10": "publicada", "13": "aprobada", "17": "aprobada", "20": "rechazada"}
 
 
 class Graph:
@@ -313,16 +311,16 @@ def test_si_el_trabajo_muere_publicando_no_se_reintenta(tmp_path, monkeypatch):
     f = _dia(tmp_path, ["aprobada", "pendiente", "pendiente", "pendiente"])
 
     def muere(pieza, base):
-        assert _leer(f)["12"] == "publicando"  # quedó anotado antes de publicar
+        assert _leer(f)["10"] == "publicando"  # quedó anotado antes de publicar
         raise SystemExit("se cortó el trabajo")
 
     try:
-        redes_auto.publicar_franjas(tmp_path, 1, hora(12, 0), muere)
+        redes_auto.publicar_franjas(tmp_path, 1, hora(10, 30), muere)
     except SystemExit:
         pass
     pub = Publicador()
-    redes_auto.publicar_franjas(tmp_path, 1, hora(15, 0), pub)
-    assert "2026-12-03-12-enlace" not in pub.ids and _leer(f)["12"] == "revisar"
+    redes_auto.publicar_franjas(tmp_path, 1, hora(13, 30), pub)
+    assert "2026-12-03-10-enlace" not in pub.ids and _leer(f)["10"] == "revisar"
     assert any("revisá" in a.lower() for a in avisos)
 
 
@@ -358,7 +356,8 @@ def test_marca_una_vez_por_hora(tmp_path, monkeypatch):
     pub2 = lambda pieza, base: llamadas.append(pieza["enlace"]) or (["Facebook (enlace)"], [])
     redes_auto.publicar_marca(tmp_path, 1, hora(10, 30), pub2)
     redes_auto.publicar_marca(tmp_path, 1, hora(10, 50), pub2)  # misma hora: no repite
-    redes_auto.publicar_marca(tmp_path, 1, hora(11, 30), pub2)
+    redes_auto.publicar_marca(tmp_path, 1, hora(11, 30), pub2)  # 11 h: no toca (cada 3 horas)
+    redes_auto.publicar_marca(tmp_path, 1, hora(13, 30), pub2)
     redes_auto.publicar_marca(tmp_path, 1, hora(2, 30), pub2)  # de madrugada (0 a 3) no sale
     assert len(llamadas) == 2 and llamadas[0] != llamadas[1]
     assert avisos == []  # si sale bien, no molesta en Telegram
