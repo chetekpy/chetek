@@ -50,6 +50,14 @@ def test_solo_con_stock_y_2_tiendas():
     assert {p["nombre"] for p in elegir_del_dia(ps, {}, MIER)} == {"Bueno", "Tele"}
 
 
+def test_prefiere_el_mas_accesible_de_la_categoria():
+    ps = [prod("Tokyo 12000", "aires", tiendas=5, precios=(4500000, 5200000)),
+          prod("Goodweather 12000", "aires", tiendas=2, precios=(2900000, 3100000)),
+          prod("Cel", "celulares"), prod("TV", "televisores"), prod("Cel 2", "celulares")]
+    nombres = [p["nombre"] for p in elegir_del_dia(ps, {}, MIER)]
+    assert "Goodweather 12000" in nombres and "Tokyo 12000" not in nombres
+
+
 def test_pocos_candidatos_devuelve_los_que_hay():
     assert len(elegir_del_dia([prod("A", "celulares"), prod("B", "celulares")], {}, MIER)) == 2
     assert elegir_del_dia([], {}, MIER) == []
