@@ -23,6 +23,8 @@
   const PASO = 100;
   let limite = PASO;
   const buscar = (id) => PRODS.find((x) => x.id === id) || UNICAS.find((x) => x.id === id);
+  // Cantidad de cuotas de una oferta (sin el valor de la cuota): para las de tarjeta de banco.
+  const nCuotas = (o) => { const m = /(\d+)\s*x/i.exec(o.cuota || ""); return m ? m[1] : ""; };
 
   // Sin registro no se muestra dónde está más barato ni el precio: eso se "compra" con nombre y celular.
   function cajas(p) {
@@ -38,7 +40,9 @@
       return `<div class="mejores">
         <div class="caja"><div class="et">Precio al contado</div><div class="pr">${D.gs(c.contado)}</div><div class="ti">en <b>${esc(c.tiendaNombre)}</b></div></div>
         <div class="caja"><div class="et">Cuota más baja</div>${c.tieneCuotas
-          ? `<div class="pr">${esc(c.cuota.replace(" x ", " × "))}</div><div class="ti">total ${D.gs(c.total)}${c.conTarjeta ? ", sin intereses con tarjeta de banco" : ""}</div>`
+          ? (c.conTarjeta
+            ? `<div class="pr">${nCuotas(c)} cuotas</div><div class="ti">sin intereses con tarjeta de banco</div>`
+            : `<div class="pr">${esc(c.cuota.replace(" x ", " × "))}</div><div class="ti">total ${D.gs(c.total)}</div>`)
           : `<div class="ti">La tienda no publica cuotas</div>`}</div>
       </div>`;
     }
@@ -59,7 +63,9 @@
     // Registrado: primero las cuotas (04/12).
     return `<div class="mejores">
         <div class="caja"><div class="et">Más barato en cuotas</div>${q
-          ? `<div class="pr">${esc(q.cuota.replace(" x ", " × "))}</div><div class="ti">total ${D.gs(q.total)} en <b>${esc(q.tiendaNombre)}</b>${q.conTarjeta ? ", sin intereses con tarjeta de banco" : ""}</div>`
+          ? (q.conTarjeta
+            ? `<div class="pr">${nCuotas(q)} cuotas</div><div class="ti">sin intereses con tarjeta de banco en <b>${esc(q.tiendaNombre)}</b></div>`
+            : `<div class="pr">${esc(q.cuota.replace(" x ", " × "))}</div><div class="ti">total ${D.gs(q.total)} en <b>${esc(q.tiendaNombre)}</b></div>`)
           : `<div class="ti">Ninguna tienda publica cuotas</div>`}</div>
         <div class="caja"><div class="et">Más barato al contado</div><div class="pr">${D.gs(c.contado)}</div><div class="ti">en <b>${esc(p.dondeContado)}</b></div></div>
       </div>`;
@@ -90,18 +96,26 @@
   }
 
   function tabla(p) {
-    const minT = p.mejorCuotas ? p.mejorCuotas.total : null;
-    // Cuota mensual más baja de la tabla, sin mirar la cantidad de cuotas (se marca en verde en todas las tiendas que la tengan).
-    const montoCuota = (o) => { const m = /(\d+)\s*x\s*Gs\.?\s*([\d.]+)/i.exec(o.cuota || ""); return m ? +m[2].replace(/\./g, "") : null; };
+    // Solo el crédito propio de la tienda muestra valor de cuota y total, y es lo que se compara (verde).
+    // Las cuotas con tarjeta de banco (Nissei) dicen la cantidad de cuotas, sin valor ni total.
+    const credito = p.ofertas.filter((o) => !o.conTarjeta);
+    const totales = credito.map((o) => o.total).filter((x) => x);
+    const minT = totales.length ? Math.min(...totales) : null;
+    const montoCuota = (o) => { if (o.conTarjeta) return null; const m = /(\d+)\s*x\s*Gs\.?\s*([\d.]+)/i.exec(o.cuota || ""); return m ? +m[2].replace(/\./g, "") : null; };
     const montos = p.ofertas.map(montoCuota).filter((x) => x != null);
     const minC = montos.length ? Math.min(...montos) : null;
-    const filas = p.ofertas.map((o) => `<tr>
+    const filas = p.ofertas.map((o) => {
+      const cuota = o.conTarjeta
+        ? `${nCuotas(o)} cuotas<div class="t">sin intereses, con tarjeta${o.bancos ? " " + esc(D.listaO(o.bancos)) : " de banco"}</div>`
+        : (o.tieneCuotas ? esc(o.cuota.replace(" x ", " × ")) : '<span class="t">Sin cuotas</span>');
+      const total = o.conTarjeta ? "" : `${o.total ? D.gs(o.total) : ""}${o.recargo != null ? `<div class="t">${o.recargo >= 0 ? "+" : ""}${Math.round(o.recargo)}% vs. contado</div>` : ""}`;
+      return `<tr>
       <td><a href="${esc(o.url)}" target="_blank" rel="noopener nofollow">${esc(o.tiendaNombre)}</a><div class="t">${esc(o.titulo)}</div></td>
       <td class="${o.contado === p.mejorContado.contado ? "best" : ""}">${o.lista && o.lista > o.contado ? `<s>${D.gs(o.lista)}</s><br>` : ""}${D.gs(o.contado)}</td>
-      <td class="${minC != null && montoCuota(o) === minC ? "best" : ""}">${o.tieneCuotas ? esc(o.cuota.replace(" x ", " × ")) : '<span class="t">Sin cuotas</span>'}${o.conTarjeta
-        ? `<div class="t">sin intereses, con tarjeta${o.bancos ? " " + esc(D.listaO(o.bancos)) : " de banco"}</div>` : ""}</td>
-      <td class="${o.total && o.total === minT ? "best" : ""}">${o.total ? D.gs(o.total) : ""}${o.recargo != null ? `<div class="t">${o.recargo >= 0 ? "+" : ""}${Math.round(o.recargo)}% vs. contado</div>` : ""}</td>
-    </tr>`).join("");
+      <td class="${minC != null && montoCuota(o) === minC ? "best" : ""}">${cuota}</td>
+      <td class="${!o.conTarjeta && o.total && o.total === minT ? "best" : ""}">${total}</td>
+    </tr>`;
+    }).join("");
     return `<table class="tabla"><tr><th>Tienda</th><th>Contado</th><th>Cuota más baja</th><th>Total en cuotas</th></tr>${filas}</table>
       <div class="nota">Nissei: cuotas sin intereses con tarjeta de banco. El resto: crédito propio de la tienda.</div>`;
   }
