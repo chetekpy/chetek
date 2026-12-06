@@ -363,6 +363,18 @@ def test_marca_una_vez_por_hora(tmp_path, monkeypatch):
     assert avisos == []  # si sale bien, no molesta en Telegram
 
 
+def test_marca_se_turna_con_secreto(tmp_path):
+    for mid in ("cuota", "secreto"):
+        (tmp_path / "m" / mid).mkdir(parents=True)
+        (tmp_path / "m" / mid / "index.html").write_text("x", encoding="utf-8")
+    llamadas = []
+    pub = lambda pieza, base: llamadas.append(pieza) or (["Facebook (enlace)"], [])
+    for h in (4, 7, 10, 13):
+        redes_auto.publicar_marca(tmp_path, 1, hora(h, 5), pub)
+    assert ["/m/secreto/" in p["enlace"] for p in llamadas] == [False, True, False, True]
+    assert "cazadores" in llamadas[1]["textos"]["facebook"]
+
+
 def test_historias_en_facebook_e_instagram(monkeypatch):
     """04/12: la pieza de la mañana sale además como historia en Facebook e Instagram."""
     g = Graph()

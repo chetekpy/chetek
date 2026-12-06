@@ -704,6 +704,9 @@ def aprobar(base):
 
 # ---------- Pieza de marca: cada 3 horas, de 4 a 22 (04/12; 05/12: antes era cada hora) ----------
 MARCA_ID = "cuota"
+# 06/12: se intercala con una segunda pieza, "secreto" (imagen fija diseñada con Stefan), una vez cada una.
+MARCA_SECRETO = ("secreto", "Psst… solo para cazadores de ofertas", "Contado y cuotas de {n} tiendas, comparados")
+MARCAS = [MARCA_ID, MARCA_SECRETO[0]]
 MARCA_DESDE, MARCA_HASTA = 4, 23  # horas de Paraguay en que sale (Stefan, 04/12)
 MARCA_CADA_H = 3  # 05/12: 4, 7, 10, 13, 16, 19 y 22 h
 
@@ -717,12 +720,26 @@ def armar_marca(base, pag, info):
     carpeta.mkdir(parents=True, exist_ok=True)
     _guardar(pag.js("([t, s]) => __CHETEK_MARCA(t, s)", [titulo, pieza["marca"]["sub"]]), carpeta / "og.jpg")
     _pagina_marca(base, pieza, f"https://{info['sitio']}/m/{MARCA_ID}/og.jpg")
+    sid, stit, ssub = MARCA_SECRETO
+    carpeta = base / "m" / sid
+    carpeta.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(AQUI / "marca_secreto.jpg", carpeta / "og.jpg")
+    _pagina_marca(base, {"id": sid, "enlace": f"https://{info['sitio']}/m/{sid}/",
+                         "marca": {"titulo": stit, "sub": ssub.format(n=info["tiendas"])}},
+                  f"https://{info['sitio']}/m/{sid}/og.jpg")
+
+
+def marca_de_turno(base, hora):
+    """La pieza de marca que toca en esa hora: se van turnando; si la de turno no está armada, la de la cuota."""
+    mid = MARCAS[(hora - MARCA_DESDE) // MARCA_CADA_H % len(MARCAS)]
+    return mid if (base / "m" / mid / "index.html").exists() else MARCA_ID
 
 
 def publicar_marca(base, chat, ahora, publicar_fn=None):
     """Publica la pieza de marca cada MARCA_CADA_H horas. Telegram solo avisa si falla."""
     publicar_fn = publicar_fn or publicar_pieza
-    pagina = base / "m" / MARCA_ID / "index.html"
+    mid = marca_de_turno(base, ahora.hour)
+    pagina = base / "m" / mid / "index.html"
     if not pagina.exists() or not MARCA_DESDE <= ahora.hour <= MARCA_HASTA:
         return
     if (ahora.hour - MARCA_DESDE) % MARCA_CADA_H:
@@ -733,8 +750,8 @@ def publicar_marca(base, chat, ahora, publicar_fn=None):
         return
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps({"ultima": hora}), encoding="utf-8")  # antes de publicar: nunca dos en la misma hora
-    titulo = FRASES_MARCA[0][0]
-    enlace = f"{SITIO}/m/{MARCA_ID}/?h={ahora.strftime('%d%H')}"
+    titulo = FRASES_MARCA[0][0] if mid == MARCA_ID else MARCA_SECRETO[1]
+    enlace = f"{SITIO}/m/{mid}/?h={ahora.strftime('%d%H')}"
     hechos, errores = publicar_fn({"formato": "marca", "enlace": enlace,
                                    "textos": {"facebook": f"{titulo} 👉 {enlace}"}}, base)
     print(f"Marca {hora}: {hechos or errores}")
