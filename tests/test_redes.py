@@ -373,6 +373,9 @@ def test_marca_se_turna_con_secreto(tmp_path):
         redes_auto.publicar_marca(tmp_path, 1, hora(h, 5), pub)
     assert ["/m/secreto/" in p["enlace"] for p in llamadas] == [False, True, False, True]
     assert "cazadores" in llamadas[1]["textos"]["facebook"]
+    assert not any("imagen_ig" in p for p in llamadas)
+    redes_auto.publicar_marca(tmp_path, 1, hora(19, 5), pub)
+    assert llamadas[-1]["imagen_ig"].endswith("/m/secreto/ig.jpg") and "link en la bio" in llamadas[-1]["textos"]["instagram"]
 
 
 def test_historias_en_facebook_e_instagram(monkeypatch):

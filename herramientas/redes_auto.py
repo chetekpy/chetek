@@ -539,7 +539,7 @@ def _publicar_ig(ig, tok, pieza, base):
                                     "access_token": tok}, socios)
         _esperar_ig(cid, tok, 600)
         nombre = "Reel de Instagram"
-    elif pieza["formato"] == "enlace":  # foto suelta, sin invitar socios (serían 10 invitaciones por día)
+    elif pieza["formato"] in ("enlace", "marca"):  # foto suelta, sin invitar socios (serían 10 invitaciones por día)
         socios = []
         _esperar_publicada([pieza["imagen_ig"]])
         cid, aviso = _crear_ig(ig, {"image_url": pieza["imagen_ig"], "caption": t, "access_token": tok}, socios)
@@ -589,7 +589,7 @@ def publicar_pieza(pieza, base, cuentas=None):
             hechos.append("Reel de Facebook")
         except Exception as e:
             errores.append(f"Reel de Facebook: {e}")
-    if formato in ("reel", "carrusel") or (formato == "enlace" and pieza.get("imagen_ig")):
+    if formato in ("reel", "carrusel") or (formato in ("enlace", "marca") and pieza.get("imagen_ig")):
         if not ig:
             errores.append("Instagram: la página no tiene cuenta de Instagram conectada")
         else:
@@ -707,6 +707,7 @@ MARCA_ID = "cuota"
 # 06/12: se intercala con una segunda pieza, "secreto" (imagen fija diseñada con Stefan), una vez cada una.
 MARCA_SECRETO = ("secreto", "Psst… solo para cazadores de ofertas", "Contado y cuotas de {n} tiendas, comparados")
 MARCAS = [MARCA_ID, MARCA_SECRETO[0]]
+SECRETO_IG_HORA = 19  # la del secreto de las 19 h sale también como foto en Instagram
 MARCA_DESDE, MARCA_HASTA = 4, 23  # horas de Paraguay en que sale (Stefan, 04/12)
 MARCA_CADA_H = 3  # 05/12: 4, 7, 10, 13, 16, 19 y 22 h
 
@@ -724,6 +725,7 @@ def armar_marca(base, pag, info):
     carpeta = base / "m" / sid
     carpeta.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(AQUI / "marca_secreto.jpg", carpeta / "og.jpg")
+    shutil.copyfile(AQUI / "marca_secreto_ig.jpg", carpeta / "ig.jpg")
     _pagina_marca(base, {"id": sid, "enlace": f"https://{info['sitio']}/m/{sid}/",
                          "marca": {"titulo": stit, "sub": ssub.format(n=info["tiendas"])}},
                   f"https://{info['sitio']}/m/{sid}/og.jpg")
@@ -752,8 +754,13 @@ def publicar_marca(base, chat, ahora, publicar_fn=None):
     f.write_text(json.dumps({"ultima": hora}), encoding="utf-8")  # antes de publicar: nunca dos en la misma hora
     titulo = FRASES_MARCA[0][0] if mid == MARCA_ID else MARCA_SECRETO[1]
     enlace = f"{SITIO}/m/{mid}/?h={ahora.strftime('%d%H')}"
-    hechos, errores = publicar_fn({"formato": "marca", "enlace": enlace,
-                                   "textos": {"facebook": f"{titulo} 👉 {enlace}"}}, base)
+    pieza = {"formato": "marca", "enlace": enlace, "textos": {"facebook": f"{titulo} 👉 {enlace}"}}
+    if mid != MARCA_ID and ahora.hour == SECRETO_IG_HORA:  # 06/12: en Instagram, una vez por día
+        pieza["imagen_ig"] = f"{SITIO}/m/{mid}/ig.jpg"
+        pieza["textos"]["instagram"] = ("🤫 Psst… solo para cazadores de ofertas.\n\nComparamos contado y cuotas de "
+                                        "las principales tiendas de Paraguay, gratis.\n\n👉 Entrá a chetek.pages.dev "
+                                        "(link en la bio)\n\n#Paraguay #ofertas #cuotas #Asuncion")
+    hechos, errores = publicar_fn(pieza, base)
     print(f"Marca {hora}: {hechos or errores}")
     if errores:
         aviso = f"⚠️ Pieza de marca de las {ahora:%H}:00: no se pudo publicar."
