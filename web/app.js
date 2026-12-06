@@ -91,10 +91,14 @@
 
   function tabla(p) {
     const minT = p.mejorCuotas ? p.mejorCuotas.total : null;
+    // Cuota mensual más baja de la tabla, sin mirar la cantidad de cuotas (se marca en verde en todas las tiendas que la tengan).
+    const montoCuota = (o) => { const m = /(\d+)\s*x\s*Gs\.?\s*([\d.]+)/i.exec(o.cuota || ""); return m ? +m[2].replace(/\./g, "") : null; };
+    const montos = p.ofertas.map(montoCuota).filter((x) => x != null);
+    const minC = montos.length ? Math.min(...montos) : null;
     const filas = p.ofertas.map((o) => `<tr>
       <td><a href="${esc(o.url)}" target="_blank" rel="noopener nofollow">${esc(o.tiendaNombre)}</a><div class="t">${esc(o.titulo)}</div></td>
       <td class="${o.contado === p.mejorContado.contado ? "best" : ""}">${o.lista && o.lista > o.contado ? `<s>${D.gs(o.lista)}</s><br>` : ""}${D.gs(o.contado)}</td>
-      <td>${o.tieneCuotas ? esc(o.cuota.replace(" x ", " × ")) : '<span class="t">Sin cuotas</span>'}${o.conTarjeta
+      <td class="${minC != null && montoCuota(o) === minC ? "best" : ""}">${o.tieneCuotas ? esc(o.cuota.replace(" x ", " × ")) : '<span class="t">Sin cuotas</span>'}${o.conTarjeta
         ? `<div class="t">sin intereses, con tarjeta${o.bancos ? " " + esc(D.listaO(o.bancos)) : " de banco"}</div>` : ""}</td>
       <td class="${o.total && o.total === minT ? "best" : ""}">${o.total ? D.gs(o.total) : ""}${o.recargo != null ? `<div class="t">${o.recargo >= 0 ? "+" : ""}${Math.round(o.recargo)}% vs. contado</div>` : ""}</td>
     </tr>`).join("");
