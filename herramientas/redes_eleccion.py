@@ -3,6 +3,7 @@
 Reglas (diseño del 03/12/2026): 4 productos por día, al menos 2 "ganchos" (celulares y televisores atraen más que
 la mayor diferencia de precio), sin dos de la misma categoría seguidos, solo productos en 2 o más tiendas y con stock,
 y sin repetir un producto en 14 días. El Reel de las 19:00 lleva el mejor gancho.
+06/12/2026: dentro de cada categoría se prefieren las opciones más accesibles (precio "desde" más bajo).
 """
 import datetime as dt
 from itertools import permutations
@@ -22,6 +23,28 @@ def _rango(p: dict) -> tuple:
     return (-p["tiendas"], -(max(precios) - min(precios)), p["nombre"])
 
 
+def _precio(p: dict) -> float:
+    return p.get("desde") or min(p.get("precios") or [0])
+
+
+def _puesto_por_precio(productos: list[dict]) -> dict[int, int]:
+    """Puesto de cada producto dentro de su categoría, del más barato (0) al más caro."""
+    por_cat: dict[str, list] = {}
+    for p in productos:
+        por_cat.setdefault(p["categoria"], []).append(p)
+    puesto = {}
+    for lista in por_cat.values():
+        valores = sorted({_precio(p) for p in lista})
+        for p in lista:
+            puesto[id(p)] = valores.index(_precio(p))
+    return puesto
+
+
+def _por_accesible(lista: list[dict], extra=lambda p: ()) -> list[dict]:
+    puesto = _puesto_por_precio(lista)
+    return sorted(lista, key=lambda p: (*extra(p), puesto[id(p)], _rango(p)))
+
+
 def _sin_seguidas(lista: list[dict]) -> bool:
     return all(a["categoria"] != b["categoria"] for a, b in zip(lista, lista[1:]))
 
@@ -32,9 +55,9 @@ def _candidatos(productos: list[dict], usados: dict[str, str], hoy: dt.date) -> 
         dias = (hoy - dt.date.fromisoformat(f[:10])).days if f else None
         # Los anotados hoy mismo siguen libres: repetir la corrida del día da los mismos productos.
         return dias is None or dias == 0 or dias >= DIAS_SIN_REPETIR
-    # Primero los que tienen cuotas (04/12: en Paraguay importa la cuota).
-    return sorted((p for p in productos if p["tiendas"] >= 2 and p["conStock"] and libre(p)),
-                  key=lambda p: (not p.get("cuota"), _rango(p)))
+    # Primero los que tienen cuotas (04/12: en Paraguay importa la cuota); después, los más accesibles de su categoría.
+    return _por_accesible([p for p in productos if p["tiendas"] >= 2 and p["conStock"] and libre(p)],
+                          extra=lambda p: (not p.get("cuota"),))
 
 
 def _variado(ordenados: list[dict], n: int) -> list[dict]:
@@ -69,7 +92,7 @@ def elegir_del_dia(productos: list[dict], usados: dict[str, str], hoy: dt.date, 
 
 
 def elegir_carrusel(productos: list[dict], n: int = 8) -> list[dict]:
-    cand = sorted((p for p in productos if p["tiendas"] >= 2 and p["conStock"]), key=_rango)
+    cand = _por_accesible([p for p in productos if p["tiendas"] >= 2 and p["conStock"]])
     ganchos = [p for p in cand if p["categoria"] in GANCHOS]
     return _variado(ganchos + [p for p in cand if p not in ganchos], n)
 
