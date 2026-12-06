@@ -42,7 +42,7 @@
    "franja": "13",
    "formato": "enlace",
    "id": "2026-12-06-13-enlace",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/aire-tokyo-split-12000-btu-on-off/?ref=facebook&v=2026-12-06-13-enlace",
    "textos": {
     "facebook": "❄️ Aire Tokyo Split 12000 BTU On/Off desde 36 cuotas de Gs. 163.000 👉 https://chetek.pages.dev/p/aire-tokyo-split-12000-btu-on-off/?ref=facebook&v=2026-12-06-13-enlace\n\nEncontralo más barato: Chetek compara 9 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n🔁 Compartilo con quien lo esté buscando.\n\nPrecios de las webs de cada tienda al 03/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/aire-tokyo-split-12000-btu-on-off/?ref=facebook&v=2026-12-06-13-enlace",
@@ -55,7 +55,15 @@
     "https://chetek.pages.dev/redes/2026-12-06/13-enlace/enlace.jpg"
    ],
    "imagen_ig": "https://chetek.pages.dev/redes/2026-12-06/13-enlace/ig.jpg",
-   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-06/13-enlace/historia.jpg"
+   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-06/13-enlace/historia.jpg",
+   "publicado": [
+    "Facebook (enlace)",
+    "Instagram (foto)",
+    "Historia de Facebook",
+    "Historia de Instagram"
+   ],
+   "errores": [],
+   "cuando": "2026-12-06T13:16-03:00"
   },
   {
    "producto": {
