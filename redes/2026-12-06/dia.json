@@ -74,7 +74,7 @@
    "franja": "17",
    "formato": "enlace",
    "id": "2026-12-06-17-enlace",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/tv-samsung-55-un55u8000h/?ref=facebook&v=2026-12-06-17-enlace",
    "textos": {
     "facebook": "📺 TV Samsung 55\" UN55U8000H desde 18 cuotas de Gs. 239.000 👉 https://chetek.pages.dev/p/tv-samsung-55-un55u8000h/?ref=facebook&v=2026-12-06-17-enlace\n\nTu próxima compra, al mejor precio: Chetek compara 5 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n💬 ¿Qué estás por comprar? Contanos en los comentarios.\n\nPrecios de las webs de cada tienda al 03/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/tv-samsung-55-un55u8000h/?ref=facebook&v=2026-12-06-17-enlace",
@@ -87,7 +87,15 @@
     "https://chetek.pages.dev/redes/2026-12-06/17-enlace/enlace.jpg"
    ],
    "imagen_ig": "https://chetek.pages.dev/redes/2026-12-06/17-enlace/ig.jpg",
-   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-06/17-enlace/historia.jpg"
+   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-06/17-enlace/historia.jpg",
+   "publicado": [
+    "Facebook (enlace)",
+    "Instagram (foto)",
+    "Historia de Facebook",
+    "Historia de Instagram"
+   ],
+   "errores": [],
+   "cuando": "2026-12-06T16:26-03:00"
   },
   {
    "producto": {
