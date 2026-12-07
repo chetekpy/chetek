@@ -401,3 +401,72 @@ def test_historias_en_facebook_e_instagram(monkeypatch):
     assert ("PAG/photos", {"url": "https://c/historia.jpg", "published": "false", "access_token": "TOKPAG"}) in g.llamadas
     assert ("PAG/photo_stories", {"photo_id": "123", "access_token": "TOKPAG"}) in g.llamadas
     assert ("IG/media", {"image_url": "https://c/historia.jpg", "media_type": "STORIES", "access_token": "TOK"}) in g.llamadas
+
+
+# ---------- Métricas diarias ----------
+def _pedir_falso(respuestas):
+    """Simula Graph: devuelve la respuesta según un fragmento de la ruta; un valor Exception se lanza."""
+    def pedir(ruta, *a, **k):
+        for clave, r in respuestas.items():
+            if clave in ruta:
+                if isinstance(r, Exception):
+                    raise r
+                return r
+        raise RuntimeError("ruta no prevista: " + ruta)
+    return pedir
+
+
+def test_recolectar_metricas_guarda_dia_y_publicaciones(tmp_path):
+    ahora = dt.datetime(2026, 12, 7, 7, 45, tzinfo=redes_auto.PY)
+    pedir = _pedir_falso({
+        "fields=followers_count,fan_count": {"followers_count": 8},
+        "/insights?metric=page_impressions_unique": {"data": [{"name": "page_impressions_unique",
+                                                               "values": [{"value": 41}]},
+                                                              {"name": "page_post_engagements",
+                                                               "values": [{"value": 6}]}]},
+        "/posts?": {"data": [{"id": "P1", "created_time": "2026-12-06T13:00:00+0000", "message": "Hola\nmás",
+                              "reactions": {"summary": {"total_count": 3}},
+                              "comments": {"summary": {"total_count": 1}}, "shares": {"count": 2}}]},
+        "P1/insights": {"data": [{"name": "post_impressions_unique", "values": [{"value": 30}]},
+                                 {"name": "post_clicks", "values": [{"value": 4}]}]},
+        "fields=followers_count&": {"followers_count": 1},
+        "/insights?metric=reach&period=day": {"data": [{"name": "reach", "values": [{"value": 5}]}]},
+        "/media?": {"data": []},
+    })
+    datos = redes_auto.recolectar_metricas(tmp_path, ahora, ("PAG", "tokp", "IG", "tok"), pedir)
+    dia = datos["dias"]["2026-12-06"]
+    assert dia["facebook"] == {"seguidores": 8, "alcance": 41, "interacciones": 6}
+    assert dia["instagram"] == {"seguidores": 1, "alcance": 5}
+    p = datos["piezas"]["facebook:P1"]
+    assert (p["alcance"], p["clics"], p["reacciones"], p["compartidos"]) == (30, 4, 3, 2)
+    assert p["texto"] == "Hola" and datos["errores"] == []
+    assert (tmp_path / "redes" / "metricas.json").exists()
+
+
+def test_un_dato_que_falla_no_frena_y_queda_anotado(tmp_path):
+    ahora = dt.datetime(2026, 12, 7, 7, 45, tzinfo=redes_auto.PY)
+    pedir = _pedir_falso({
+        "fields=followers_count,fan_count": {"followers_count": 8},
+        "/insights?metric=page_impressions_unique": RuntimeError("403: falta el permiso read_insights"),
+        "/posts?": {"data": []},
+        "fields=followers_count&": {"followers_count": 1},
+        "/insights?metric=reach": RuntimeError("403: instagram_manage_insights"),
+        "/media?": {"data": []},
+    })
+    datos = redes_auto.recolectar_metricas(tmp_path, ahora, ("PAG", "tokp", "IG", "tok"), pedir)
+    assert datos["dias"]["2026-12-06"]["facebook"] == {"seguidores": 8}
+    assert len(datos["errores"]) == 2 and "read_insights" in datos["errores"][0]
+
+
+def test_resumen_de_alcance_con_lo_que_mas_llego(tmp_path):
+    (tmp_path / "redes").mkdir()
+    (tmp_path / "redes" / "metricas.json").write_text(json.dumps({
+        "dias": {"2026-12-05": {"facebook": {"alcance": 100}, "instagram": {"alcance": 10}},
+                 "2026-12-06": {"facebook": {"alcance": 50}, "instagram": {"alcance": 0}}},
+        "piezas": {"facebook:A": {"red": "facebook", "fecha": "2026-12-05", "texto": "Celular barato", "alcance": 90},
+                   "instagram:B": {"red": "instagram", "fecha": "2026-12-06", "texto": "", "alcance": 200}},
+        "errores": ["Facebook: alcance de la página: 403"]}), encoding="utf-8")
+    lineas = "\n".join(redes_auto.lineas_alcance(tmp_path, dt.date(2026, 12, 7)))
+    assert "Facebook 150 personas" in lineas and "Instagram 10" in lineas
+    assert lineas.index("Instagram \"(sin texto)\" 200") < lineas.index("Facebook \"Celular barato\" 90")
+    assert "Meta no dio" in lineas
