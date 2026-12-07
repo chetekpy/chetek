@@ -809,6 +809,135 @@ TAREAS = [  # una tarea gratis por semana para Stefan, que es lo que más hace c
 ]
 
 
+# ---------- Métricas diarias (alcance e interacciones) ----------
+METRICAS_DIAS = 60      # días de la cuenta que se guardan
+METRICAS_PIEZAS = 30    # días de publicaciones que se siguen (cada día se vuelven a leer)
+
+
+def _unix(dia):
+    return int(dt.datetime.combine(dia, dt.time(0), PY).timestamp())
+
+
+def _ultimo_valor(resp):
+    """Último valor de cada métrica de una respuesta de insights: {nombre: número}."""
+    out = {}
+    for m in (resp or {}).get("data", []):
+        vals = m.get("values") or []
+        if vals:
+            out[m["name"]] = vals[-1].get("value", 0)
+    return out
+
+
+def recolectar_metricas(base, ahora=None, cuentas=None, pedir=None):
+    """Guarda en redes/metricas.json (rama datos) lo que Meta da de ayer en la cuenta y de cada publicación de
+    las últimas semanas: alcance, clics, reacciones y comentarios. Si Meta no da un dato (por ejemplo, falta un
+    permiso), queda anotado en "errores" en vez de frenar el agente."""
+    g = pedir or graph
+    ahora = ahora or dt.datetime.now(PY)
+    hoy = ahora.date()
+    ayer = hoy - dt.timedelta(days=1)
+    pagina, tok_pag, ig, tok = cuentas or cuentas_meta()
+    errores = []
+
+    def intentar(nombre, fn):
+        try:
+            return fn()
+        except Exception as e:
+            errores.append(f"{nombre}: {str(e)[:200]}")
+            return None
+
+    ventana = f"since={_unix(ayer)}&until={_unix(hoy)}"
+    fb = intentar("Facebook: seguidores", lambda: g(f"{pagina}?fields=followers_count,fan_count&access_token={tok_pag}")) or {}
+    dia = {"facebook": {"seguidores": fb.get("followers_count") or fb.get("fan_count")}}
+    ins = intentar("Facebook: alcance de la página", lambda: g(
+        f"{pagina}/insights?metric=page_impressions_unique,page_post_engagements&period=day&{ventana}&access_token={tok_pag}"))
+    if ins is not None:
+        v = _ultimo_valor(ins)
+        dia["facebook"].update(alcance=v.get("page_impressions_unique"), interacciones=v.get("page_post_engagements"))
+    if ig:
+        ci = intentar("Instagram: cuenta", lambda: g(f"{ig}?fields=followers_count&access_token={tok}")) or {}
+        dia["instagram"] = {"seguidores": ci.get("followers_count")}
+        ins = intentar("Instagram: alcance de la cuenta", lambda: g(
+            f"{ig}/insights?metric=reach&period=day&{ventana}&access_token={tok}"))
+        if ins is not None:
+            dia["instagram"]["alcance"] = _ultimo_valor(ins).get("reach")
+
+    # Publicaciones de Facebook de las últimas semanas (las páginas de producto y las de marca también son posts)
+    piezas = {}
+    desde = _unix(hoy - dt.timedelta(days=METRICAS_PIEZAS))
+    posts = intentar("Facebook: publicaciones", lambda: g(
+        f"{pagina}/posts?fields=id,created_time,message,shares,reactions.summary(true).limit(0),"
+        f"comments.summary(true).limit(0)&limit=50&since={desde}&access_token={tok_pag}")) or {}
+    for p in posts.get("data", []):
+        pid = p["id"]
+        fila = {"red": "facebook", "fecha": p.get("created_time", "")[:10],
+                "texto": (p.get("message") or "").splitlines()[0][:80] if p.get("message") else "",
+                "reacciones": (p.get("reactions") or {}).get("summary", {}).get("total_count", 0),
+                "comentarios": (p.get("comments") or {}).get("summary", {}).get("total_count", 0),
+                "compartidos": (p.get("shares") or {}).get("count", 0)}
+        ins = intentar(f"Facebook: alcance de {pid}", lambda: g(
+            f"{pid}/insights?metric=post_impressions_unique,post_clicks&access_token={tok_pag}"))
+        if ins is not None:
+            v = _ultimo_valor(ins)
+            fila.update(alcance=v.get("post_impressions_unique"), clics=v.get("post_clicks"))
+        piezas[f"facebook:{pid}"] = fila
+
+    # Publicaciones de Instagram de las últimas semanas
+    if ig:
+        medios = intentar("Instagram: publicaciones", lambda: g(
+            f"{ig}/media?fields=id,timestamp,caption,like_count,comments_count&limit=50&access_token={tok}")) or {}
+        for m in medios.get("data", []):
+            if (m.get("timestamp") or "")[:10] < (hoy - dt.timedelta(days=METRICAS_PIEZAS)).isoformat():
+                continue
+            fila = {"red": "instagram", "fecha": m["timestamp"][:10],
+                    "texto": (m.get("caption") or "").splitlines()[0][:80] if m.get("caption") else "",
+                    "reacciones": m.get("like_count", 0), "comentarios": m.get("comments_count", 0)}
+            ins = intentar(f"Instagram: alcance de {m['id']}", lambda: g(
+                f"{m['id']}/insights?metric=reach,saved,shares&access_token={tok}"))
+            if ins is not None:
+                v = _ultimo_valor(ins)
+                fila.update(alcance=v.get("reach"), guardados=v.get("saved", 0), compartidos=v.get("shares", 0))
+            piezas[f"instagram:{m['id']}"] = fila
+
+    # Se guarda junto con lo anterior: se conservan los días y publicaciones que siguen dentro de la ventana
+    f = base / "redes" / "metricas.json"
+    datos = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"dias": {}, "piezas": {}}
+    datos["dias"][ayer.isoformat()] = dia
+    datos["piezas"].update(piezas)
+    datos["dias"] = dict(sorted(datos["dias"].items())[-METRICAS_DIAS:])
+    limite = (hoy - dt.timedelta(days=METRICAS_PIEZAS)).isoformat()
+    datos["piezas"] = {k: v for k, v in datos["piezas"].items() if v.get("fecha", "") >= limite}
+    datos["actualizada"] = ahora.isoformat(timespec="minutes")
+    datos["errores"] = errores
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf-8")
+    return datos
+
+
+def lineas_alcance(base, hoy, dias=7):
+    """Líneas del resumen semanal con el alcance de la semana y la publicación que más llegó. Vacío si no hay datos."""
+    f = base / "redes" / "metricas.json"
+    if not f.exists():
+        return ["📈 Alcance: todavía no hay datos de Meta. Se empiezan a guardar desde la próxima corrida."]
+    datos = json.loads(f.read_text(encoding="utf-8"))
+    desde = (hoy - dt.timedelta(days=dias)).isoformat()
+    semana = {k: v for k, v in datos.get("dias", {}).items() if desde <= k < hoy.isoformat()}
+    lineas = []
+    if semana:
+        fb = sum((d.get("facebook") or {}).get("alcance") or 0 for d in semana.values())
+        ig = sum((d.get("instagram") or {}).get("alcance") or 0 for d in semana.values())
+        lineas.append(f"\n📈 Alcance de la semana: Facebook {fb} personas, Instagram {ig} (suma de cada día).")
+    top = sorted((p for p in datos.get("piezas", {}).values() if p.get("fecha", "") >= desde and p.get("alcance")),
+                 key=lambda p: -p["alcance"])[:3]
+    if top:
+        lineas.append("🏆 Lo que más llegó: " + " · ".join(
+            f"{p['red'].capitalize()} \"{p.get('texto') or '(sin texto)'}\" {p['alcance']} personas" for p in top))
+    if datos.get("errores"):
+        lineas.append("⚠️ Meta no dio algunos datos: " + "; ".join(datos["errores"][:3])
+                      + ". Si es un permiso, hay que pedirlo en la app de Meta.")
+    return lineas
+
+
 def contar_registros(regs, desde, hasta, categorias):
     """Registros de la semana por "Llegó desde" (ref) y por categoría del producto que miraba al registrarse."""
     origen, categoria = {}, {}
@@ -936,6 +1065,12 @@ def resumen(base, chat=None):
     except Exception as e:
         lineas.append(f"\n👥 Seguidores: no los pude leer esta vez ({str(e)[:120]}).")
 
+    # 2b. Alcance de Facebook e Instagram (lo junta recolectar_metricas cada día)
+    try:
+        lineas += lineas_alcance(base, hoy)
+    except Exception as e:
+        lineas.append(f"\n📈 Alcance: no lo pude leer ({str(e)[:120]}).")
+
     # 3. Constancia
     piezas = []
     for f in (base / "redes").glob("20*/dia.json"):
@@ -982,6 +1117,11 @@ def diagnostico(carpeta, error):
 if __name__ == "__main__":
     accion, carpeta = sys.argv[1], Path(sys.argv[2]).resolve()
     try:
+        if accion == "generar":  # antes de armar las piezas; si falla, no frena el resto
+            try:
+                recolectar_metricas(carpeta)
+            except Exception as e:
+                print(f"Métricas de Meta no guardadas: {e}")
         {"generar": generar, "aprobar": aprobar, "resumen": resumen}[accion](carpeta)
     except BaseException as e:
         diagnostico(carpeta, e)
