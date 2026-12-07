@@ -96,7 +96,7 @@ def test_paginas_por_categoria(tmp_path):
                         ("g2", "celulares", "Cel B", "olier", 1000000, "", "1")], fecha="2026-12-03")
     generar_paginas(tmp_path)
     html = (tmp_path / "cuotas" / "heladeras" / "index.html").read_text(encoding="utf-8")
-    assert "<title>Heladeras en cuotas en Paraguay: compará 2 tiendas gratis | Chetek</title>" in html
+    assert "<title>Heladeras en cuotas: compará 2 tiendas gratis | Chetek</title>" in html
     assert 'href="/p/heladera-a/"' in html and "Alex, Olier" in html
     assert 'href="/cuotas/celulares/"' in html  # enlaza a las otras categorías
     mapa = (tmp_path / "p" / "sitemap.xml").read_text(encoding="utf-8")

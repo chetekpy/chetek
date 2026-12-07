@@ -31,6 +31,15 @@ def _gs(n: int) -> str:
     return "Gs. " + f"{n:,}".replace(",", ".")
 
 
+LARGO_TITULO = 60  # Google corta los títulos más largos (cuenta con " | Chetek")
+
+
+def titulo_categoria(titulo_cat: str, n_tiendas: int) -> str:
+    """Título de la página de categoría, sin " | Chetek". Si no entra en LARGO_TITULO, se quita "gratis"."""
+    titulo = f"{titulo_cat} en cuotas: compará {n_tiendas} tiendas gratis"
+    return titulo if len(titulo + " | Chetek") <= LARGO_TITULO else titulo.removesuffix(" gratis")
+
+
 def _orden(x: dict):
     # Primero los que tienen cuotas, después los que están en más tiendas, y la cuota más baja primero.
     return (x["cuota"] is None, -x["n_tiendas"], x["cuota"][1] if x["cuota"] else min(x["precios"]))
@@ -47,7 +56,7 @@ def escribir_categorias(datos: Path, items: list[dict], sitio: str) -> list[str]
         tiendas = sorted({nombres.get(t, t) for x in lista for t in x["tiendas"]})
         cuotas = [x["cuota"][1] for x in lista if x["cuota"]]
         gancho = f"en cuotas desde {_gs(min(cuotas))} por mes" if cuotas else f"desde {_gs(min(min(x['precios']) for x in lista))}"
-        titulo = f"{titulo_cat} en cuotas en Paraguay: compará {len(tiendas)} tiendas gratis"
+        titulo = titulo_categoria(titulo_cat, len(tiendas))
         desc = (f"{titulo_cat} {gancho}. Compará gratis cuotas y precios de {len(lista)} productos en "
                 f"{len(tiendas)} tiendas de Paraguay: {', '.join(tiendas[:8])} y más.")
         url = f"{sitio}/cuotas/{cat}/"
