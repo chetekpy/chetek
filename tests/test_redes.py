@@ -371,7 +371,7 @@ def test_marca_una_vez_por_hora(tmp_path, monkeypatch):
     assert avisos == []  # si sale bien, no molesta en Telegram
 
 
-def test_marca_se_turna_con_secreto(tmp_path):
+def test_marca_sale_solo_secreto(tmp_path):
     for mid in ("cuota", "secreto"):
         (tmp_path / "m" / mid).mkdir(parents=True)
         (tmp_path / "m" / mid / "index.html").write_text("x", encoding="utf-8")
@@ -379,7 +379,7 @@ def test_marca_se_turna_con_secreto(tmp_path):
     pub = lambda pieza, base: llamadas.append(pieza) or (["Facebook (enlace)"], [])
     for h in (4, 7, 10, 13):
         redes_auto.publicar_marca(tmp_path, 1, hora(h, 5), pub)
-    assert ["/m/secreto/" in p["enlace"] for p in llamadas] == [False, True, False, True]
+    assert ["/m/secreto/" in p["enlace"] for p in llamadas] == [True, True, True, True]
     assert "cazadores" in llamadas[1]["textos"]["facebook"]
     assert not any("imagen_ig" in p for p in llamadas)
     redes_auto.publicar_marca(tmp_path, 1, hora(19, 5), pub)
