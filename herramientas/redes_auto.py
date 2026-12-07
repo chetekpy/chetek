@@ -706,7 +706,7 @@ def aprobar(base):
 MARCA_ID = "cuota"
 # 06/12: se intercala con una segunda pieza, "secreto" (imagen fija diseñada con Stefan), una vez cada una.
 MARCA_SECRETO = ("secreto", "Psst… solo para cazadores de ofertas", "Contado y cuotas de {n} tiendas, comparados")
-MARCAS = [MARCA_ID, MARCA_SECRETO[0]]
+MARCAS = [MARCA_SECRETO[0]]  # 07/12: Stefan pidió que salga solo la del secreto
 SECRETO_IG_HORA = 19  # la del secreto de las 19 h sale también como foto en Instagram
 MARCA_DESDE, MARCA_HASTA = 4, 23  # horas de Paraguay en que sale (Stefan, 04/12)
 MARCA_CADA_H = 3  # 05/12: 4, 7, 10, 13, 16, 19 y 22 h
