@@ -74,7 +74,7 @@
    "franja": "17",
    "formato": "enlace",
    "id": "2026-12-07-17-enlace",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/samsung-a06-128gb/?ref=facebook&v=2026-12-07-17-enlace",
    "textos": {
     "facebook": "📱 Samsung A06 128GB desde 18 cuotas de Gs. 59.000 👉 https://chetek.pages.dev/p/samsung-a06-128gb/?ref=facebook&v=2026-12-07-17-enlace\n\nAntes de comprar, compará: Chetek compara 2 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n💬 Etiquetá a alguien que lo esté buscando.\n\nPrecios de las webs de cada tienda al 03/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/samsung-a06-128gb/?ref=facebook&v=2026-12-07-17-enlace",
@@ -87,7 +87,15 @@
     "https://chetek.pages.dev/redes/2026-12-07/17-enlace/enlace.jpg"
    ],
    "imagen_ig": "https://chetek.pages.dev/redes/2026-12-07/17-enlace/ig.jpg",
-   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-07/17-enlace/historia.jpg"
+   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-07/17-enlace/historia.jpg",
+   "publicado": [
+    "Facebook (enlace)",
+    "Instagram (foto)",
+    "Historia de Facebook",
+    "Historia de Instagram"
+   ],
+   "errores": [],
+   "cuando": "2026-12-07T16:55-03:00"
   },
   {
    "producto": {
