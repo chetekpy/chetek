@@ -56,7 +56,9 @@
     caja(ctx, x - pad, y - pad * 0.6, total + pad * 2, size * 1.15 + pad * 1.2, size * 0.25, VERDE_OSC);
     ctx.fillStyle = "#fff"; ctx.fillText("Chetek", x, y);
     const w = ctx.measureText("Chetek").width;
-    ctx.fillStyle = AMARILLO; ctx.fillText(".", x + w, y);
+    // Punto redondo amarillo, con la base alineada a la línea de las letras (08/12/2026).
+    ctx.fillStyle = AMARILLO; ctx.beginPath();
+    ctx.arc(x + w + size * 0.21, y + size * 0.9 - size * 0.15, size * 0.15, 0, 7); ctx.fill();
   }
   // Dirección web con fondo amarillo (pedido del 07/12/2026): la frase en blanco y la dirección sobre amarillo.
   function pie(ctx, W, H) {
