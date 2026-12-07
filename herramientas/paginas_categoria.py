@@ -47,7 +47,7 @@ def escribir_categorias(datos: Path, items: list[dict], sitio: str) -> list[str]
         tiendas = sorted({nombres.get(t, t) for x in lista for t in x["tiendas"]})
         cuotas = [x["cuota"][1] for x in lista if x["cuota"]]
         gancho = f"en cuotas desde {_gs(min(cuotas))} por mes" if cuotas else f"desde {_gs(min(min(x['precios']) for x in lista))}"
-        titulo = f"{titulo_cat} en cuotas en Paraguay: compará {len(tiendas)} tiendas gratis"
+        titulo = f"{titulo_cat} en cuotas: compará {len(tiendas)} tiendas gratis"  # + " | Chetek" (≈60 caracteres)
         desc = (f"{titulo_cat} {gancho}. Compará gratis cuotas y precios de {len(lista)} productos en "
                 f"{len(tiendas)} tiendas de Paraguay: {', '.join(tiendas[:8])} y más.")
         url = f"{sitio}/cuotas/{cat}/"

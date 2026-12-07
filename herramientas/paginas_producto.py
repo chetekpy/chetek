@@ -90,8 +90,8 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
         desde = gs(min(p["precios"]))
         n_t = len(p["tiendas"])
         # 04/12: en Paraguay importa la cuota; es lo que Facebook muestra debajo de la imagen del enlace.
-        titulo = (f"{nombre} en cuotas desde {gs(p['cuota'][1])} por mes: ¿en qué tienda? Miralo gratis"
-                  if p["cuota"] else f"{nombre} desde {desde}: ¿en qué tienda? Miralo gratis")
+        titulo = (f"{nombre} en cuotas desde {gs(p['cuota'][1])} por mes: ¿en qué tienda?"
+                  if p["cuota"] else f"{nombre} desde {desde}: ¿en qué tienda?")
         carpeta = datos / "p" / s
         carpeta.mkdir(parents=True, exist_ok=True)
         gancho = f"Cuotas desde {gs(p['cuota'][1])} por mes" if p["cuota"] else f"Desde {desde} al contado"
