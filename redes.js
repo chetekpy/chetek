@@ -49,14 +49,24 @@
     ctx.fillStyle = color;
     ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill();
   }
+  // Logo: "Chetek." sobre una caja verde oscuro, con el punto amarillo (diseño del 07/12/2026).
   function logo(ctx, x, y, size = 64) {
     ctx.font = `800 ${size}px ${FUENTE}`; ctx.textAlign = "left"; ctx.textBaseline = "top";
+    const total = ctx.measureText("Chetek.").width, pad = size * 0.3;
+    caja(ctx, x - pad, y - pad * 0.6, total + pad * 2, size * 1.15 + pad * 1.2, size * 0.25, VERDE_OSC);
     ctx.fillStyle = "#fff"; ctx.fillText("Chetek", x, y);
     const w = ctx.measureText("Chetek").width;
     ctx.fillStyle = AMARILLO; ctx.fillText(".", x + w, y);
   }
+  // Dirección web con fondo amarillo (pedido del 07/12/2026): la frase en blanco y la dirección sobre amarillo.
   function pie(ctx, W, H) {
-    texto(ctx, `Compará gratis en ${sitio}`, W / 2, H - 150, { size: 40, peso: 700, color: "#fff", centro: true, ancho: W - 120 });
+    const y = H - 150, size = 40, a = "Compará gratis en ", b = sitio;
+    ctx.font = `700 ${size}px ${FUENTE}`; ctx.textAlign = "left"; ctx.textBaseline = "top";
+    const wa = ctx.measureText(a).width, wb = ctx.measureText(b).width;
+    const x = W / 2 - (wa + wb) / 2;
+    ctx.fillStyle = "#fff"; ctx.fillText(a, x, y);
+    caja(ctx, x + wa - 8, y - 8, wb + 16, size * 1.4, 14, AMARILLO);
+    ctx.fillStyle = TINTA; ctx.fillText(b, x + wa, y);
     texto(ctx, `Precios de las webs de cada tienda${FECHA ? " al " + FECHA : ""}. Pueden cambiar: confirmá en la tienda.`, W / 2, H - 92,
       { size: 24, color: "rgba(255,255,255,.8)", centro: true, ancho: W - 140 });
   }
