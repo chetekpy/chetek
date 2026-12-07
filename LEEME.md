@@ -69,6 +69,8 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
 - Desde el 03/12/2026 (política **v4**) ya no hay casilla aparte para WhatsApp: los avisos por WhatsApp quedan dentro
   de esa aceptación y se explican en `privacidad.html`. Quien se registró con la v3 y no marcó avisos ("Quiere
   alertas: No" en la planilla) **no** recibe WhatsApp.
+- Desde el 07/12/2026 (política **v5**, PR #72) la web no nombra a Workin: la política dice "Chetek y los demás
+  servicios del grupo". No cambia el uso de los datos, así que nadie tiene que aceptar de nuevo.
 - En esta computadora está instalado `gh` (GitHub CLI), conectado con la cuenta chetekpy, para abrir pull requests.
 
 ## Google (Search Console)
@@ -79,6 +81,13 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
   XML válido): es la demora normal de la primera lectura. Si sigue así después del 12/12, borrarlo y volver a enviarlo.
 - La portada ya está indexada. El 05/12/2026 se pidió la indexación de cada categoría de `/cuotas/` en "Inspección
   de URLs" (Google permite unas 10 solicitudes por día).
+- El 05/12/2026 Google empezó a mostrar el sitio en sus resultados (aviso de Search Console del 07/12).
+- 07/12/2026 (PR #72): la portada tiene título corto ("Chetek: compará cuotas y precios en Paraguay"), un `<h1>` y
+  `canonical`; los títulos de categorías y productos son más cortos (se ven desde la siguiente recolección).
+  `tests/test_seo.py` falla si una página que Google puede leer pierde el título de hasta 60 caracteres o la
+  descripción, o si la portada pierde el `<h1>` o el `canonical`.
+- Pendiente: en la portada y en cada producto la comparación se dibuja con JavaScript, así que Google lee poco de esas
+  páginas (las de `/cuotas/` sí son texto fijo). La portada todavía no tiene imagen para compartir (`og:image`).
 
 ## Relación con WorkIN
 
