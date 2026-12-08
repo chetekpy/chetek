@@ -105,12 +105,16 @@ class Atributos:
 
 
 def _memoria(t: str) -> tuple[Optional[int], Optional[int]]:
-    """Devuelve (almacenamiento, ram). Soporta '4gb/128gb', '128gb 4gb', '4/128gb', '256gb', '1tb'."""
+    """Devuelve (almacenamiento, ram). Soporta '4gb/128gb', '128gb 4gb', '4/128gb', '4/128', '4+128', '256gb', '1tb'."""
     t = re.sub(r"(\d+)\s*tb\b", lambda m: f"{int(m.group(1)) * 1024}gb", t)
     m = re.search(r"\b(\d{1,2})\s*(?:gb)?\s*/\s*(\d{2,4})\s*gb\b", t) or re.search(r"\b(\d{2,4})\s*gb\s*/\s*(\d{1,2})\s*gb\b", t)
     if m:
         a, b = int(m.group(1)), int(m.group(2))
         return max(a, b), min(a, b)
+    # Sin "gb" al final: "4/128", "6gb/128", "4+128" (RAM hasta 24 y almacenamiento de los tamaños comunes)
+    m = re.search(r"\b([1-9]|1[0-9]|2[0-4])\s*(?:gb)?\s*[/+]\s*(32|64|128|256|512)\b(?!\s*(?:mb|mp|mah|hz|w)\b)", t)
+    if m:
+        return int(m.group(2)), int(m.group(1))
     gbs = [int(x) for x in re.findall(r"\b(\d{1,4})\s*gb\b", t)]
     if not gbs:
         return None, None
@@ -259,7 +263,8 @@ def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
 
 
 def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Optional[str] = None) -> Atributos:
-    t = limpiar(titulo)
+    # "4+128" (RAM+almacenamiento) -> "4/128" antes de limpiar, que borra el "+"
+    t = limpiar(re.sub(r"\b([1-9]|1[0-6])\s*\+\s*(32|64|128|256|512)\b", r"\1/\2", titulo))
     cat = detectar_categoria(titulo, categoria_tienda)
     if cat == "motos":
         # "TL150-13S" -> "TL 150-13S" (así se lee la cilindrada); sin la velocidad máxima ("115 km/h")

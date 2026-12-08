@@ -61,6 +61,29 @@ def exclusivas(grupos: list[Grupo]) -> list[Grupo]:
     return sorted(out, key=lambda g: (CATEGORIAS.index(g.categoria), g.nombre))
 
 
+def escribir_no_reconocidos(ofertas: list[Oferta], ruta: str) -> int:
+    """Ofertas de una categoría de Chetek a las que les falta un dato para compararlas (marca, capacidad...).
+    Sirve para ver qué títulos no entiende el normalizador. Devuelve cuántas son."""
+    from .match import falta_para_comparar
+    from .normalize import atributos
+    filas = []
+    for o in ofertas:
+        if o.sku_tienda.startswith(PREFIJO_JUEGO):
+            continue
+        a = atributos(o.titulo, o.marca, o.categoria_tienda)
+        if a.categoria not in CATEGORIAS:
+            continue
+        falta = falta_para_comparar(a)
+        if falta:
+            filas.append([a.categoria, falta, o.tienda, o.titulo, o.precio_contado, o.url])
+    filas.sort(key=lambda f: (CATEGORIAS.index(f[0]), f[1], f[2], f[3]))
+    with open(ruta, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["categoria", "falta", "tienda", "titulo", "contado", "url"])
+        w.writerows(filas)
+    return len(filas)
+
+
 def escribir_csv(grupos: list[Grupo], ruta: str) -> None:
     with open(ruta, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
