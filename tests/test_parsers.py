@@ -678,3 +678,22 @@ def test_matching_superspuma_entre_tiendas():
 def test_base_mas_colchon_es_el_juego_no_la_base_sola():
     a = atributos("BASE MAS COLCHON HARMONY 1,40 x 1.90 100KG SUPERSPUMA")
     assert (a.marca, a.medida) == ("superspuma", "140x190")
+
+
+def test_nissei_salta_ficha_madre_y_agrega_versiones_faltantes():
+    from chetek.collectors import magento_graphql as mg
+
+    def item(sku, nombre, precio, tipo="SimpleProduct", **kw):
+        return {"__typename": tipo, "sku": sku, "name": nombre, "url_key": f"u{sku}", "stock_status": "OUT_OF_STOCK",
+                "price_range": {"minimum_price": {"regular_price": {"value": precio}, "final_price": {"value": precio}}}, **kw}
+
+    v64, v128 = item("2", "Xiaomi Poco C71 Dual 64 GB - Negro", 900_000), item("3", "Xiaomi Poco C71 Dual 128 GB - Azul", 1_100_000)
+    madre = item("1", "Xiaomi Poco C71 Dual", 900_000, "ConfigurableProduct", variants=[{"product": v64}, {"product": v128}])
+
+    class Cli:
+        def post_json(self, url, body):
+            return {"data": {"products": {"page_info": {"total_pages": 1}, "items": [madre, v64]}}}
+
+    ofertas = list(mg.recolectar(Cli(), "nissei", "https://nissei.com/py", ["celulares"]))
+    assert [o.titulo for o in ofertas] == ["Xiaomi Poco C71 Dual 64 GB - Negro", "Xiaomi Poco C71 Dual 128 GB - Azul"]
+    assert ofertas[1].precio_contado == 1_100_000

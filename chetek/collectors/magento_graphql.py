@@ -21,9 +21,13 @@ query($cat: String!, $page: Int!) {
     total_count
     page_info { total_pages }
     items {
-      sku name url_key stock_status
+      __typename sku name url_key stock_status
       small_image { url }
       price_range { minimum_price { regular_price { value } final_price { value } } }
+      ... on ConfigurableProduct {
+        variants { product { sku name url_key stock_status small_image { url }
+          price_range { minimum_price { regular_price { value } final_price { value } } } } }
+      }
     }
   }
 }"""
@@ -107,6 +111,17 @@ def _leer_promos(cliente, base: str, it: dict) -> list[tuple[int, list[str]]]:
     return promos
 
 
+def versiones_sueltas(versiones: list[dict], vistos: set[str]) -> list[dict]:
+    """Versiones de fichas madre que no vinieron sueltas en el listado (sin repetir)."""
+    out = []
+    for v in versiones:
+        sku = str(v.get("sku"))
+        if v.get("url_key") and sku not in vistos:
+            vistos.add(sku)
+            out.append(v)
+    return out
+
+
 def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
     n = 0
     promos: list[tuple[int, list[str]]] | None = None
@@ -114,11 +129,20 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
         if cat not in CATEGORIAS_NISSEI:
             continue
         cid, page, total = CATEGORIAS_NISSEI[cat], 1, 1
+        vistos: set[str] = set()
+        versiones: list[dict] = []
         while page <= total:
             d = cliente.post_json(base + "/graphql", {"query": QUERY, "variables": {"cat": cid, "page": page}})
             prods = d["data"]["products"]
             total = prods["page_info"]["total_pages"]
             for it in prods["items"]:
+                if it.get("__typename") == "ConfigurableProduct":
+                    # Ficha madre ("Xiaomi Poco C71 Dual"): sin memoria en el nombre y con el precio de la versión más
+                    # barata. Casi todas sus versiones ("... 128 GB - Negro") ya vienen sueltas en el listado;
+                    # las que no, se agregan al final de la categoría.
+                    versiones += [v["product"] for v in it.get("variants") or [] if v.get("product")]
+                    continue
+                vistos.add(str(it["sku"]))
                 if promos is None and it.get("stock_status") == "IN_STOCK" and it.get("url_key"):
                     promos = _leer_promos(cliente, base, it)
                 o = item_a_oferta(it, tienda, base, cat, promos)
@@ -128,3 +152,10 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
                     if limite and n >= limite:
                         return
             page += 1
+        for v in versiones_sueltas(versiones, vistos):
+            o = item_a_oferta(v, tienda, base, cat, promos)
+            if o:
+                yield o
+                n += 1
+                if limite and n >= limite:
+                    return
