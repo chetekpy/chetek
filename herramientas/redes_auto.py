@@ -428,7 +428,7 @@ FRASES_MARCA = [
 ]
 HORA_TXT = {f: f"🕐 {f}:00" for f in FRANJAS}
 DONDE_TXT = {"enlace": "Facebook (enlace), Instagram (foto) e historias a la mañana", "marca": "Facebook (enlace a la web)", "reel": "Reel en Instagram y Facebook",
-             "carrusel": "Carrusel en Instagram"}
+             "carrusel": "Carrusel en Instagram y fotos en Facebook"}
 
 
 def mandar_a_telegram(chat, dia, piezas):
@@ -612,6 +612,16 @@ def publicar_pieza(pieza, base, cuentas=None):
             graph(f"{pagina}/feed", {"message": pieza["textos"]["facebook"], "link": pieza["enlace"],
                                      "access_token": tok_pag})
             hechos.append("Facebook (enlace)")
+        except Exception as e:
+            errores.append(f"Facebook: {e}")
+    if formato == "carrusel":  # 08/12: también en Facebook, como publicación de varias fotos
+        try:
+            _esperar_publicada(pieza["imagenes"])
+            fotos = [graph(f"{pagina}/photos", {"url": u, "published": "false", "access_token": tok_pag})["id"]
+                     for u in pieza["imagenes"]]
+            graph(f"{pagina}/feed", {"message": pieza["textos"]["facebook"], "access_token": tok_pag,
+                                     **{f"attached_media[{i}]": json.dumps({"media_fbid": x}) for i, x in enumerate(fotos)}})
+            hechos.append("Facebook (fotos)")
         except Exception as e:
             errores.append(f"Facebook: {e}")
     if formato == "reel":

@@ -5,6 +5,16 @@
   const FUENTE = 'system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
   const sitio = (CFG.SITIO_URL || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
   let SLIDES = [], FECHA = "", TOP = "";
+  // 08/12: Olfita (la perrita) y Lupi (su lupa) en las piezas, si cargan; si no, la pieza sale igual.
+  const MASCOTA = {};
+  const mascotaLista = Promise.all(Object.entries({ olfateando: "img/olfita-olfateando.webp", sorprendida: "img/olfita-sorprendida.webp", lupi: "img/lupi.webp" })
+    .map(([k, u]) => new Promise((ok) => { const im = new Image(); im.onload = () => { MASCOTA[k] = im; ok(); }; im.onerror = ok; im.src = u; })));
+  // Dibuja la mascota k con su base en (x, yBase), de alto h, centrada en x (o pegada a la derecha si der).
+  function mascota(ctx, k, x, yBase, h, der = false) {
+    const im = MASCOTA[k]; if (!im) return;
+    const w = im.width * h / im.height;
+    ctx.drawImage(im, der ? x - w : x - w / 2, yBase - h, w, h);
+  }
   const FOTOS = new Map(); // url → imagen ya cargada (si la tienda no la deja usar, la pieza sale sin foto)
   function cargarFotos(urls) {
     return Promise.all([...new Set(urls.filter(Boolean))].map((u) => new Promise((listo) => {
@@ -87,6 +97,7 @@
       texto(ctx, "📱 Celulares   📺 Teles   🧊 Heladeras   🏍️ Motos   🛋️ Muebles", 100, y + 80,
         { size: 40, peso: 700, color: "#fff", ancho: W - 200 });
       texto(ctx, "Deslizá y comprá inteligente →", 70, y + 270, { size: 52, peso: 800, color: AMARILLO, ancho: W - 140 });
+      mascota(ctx, "olfateando", W - 50, 245 + extra, 200, true);
     } else if (s.tipo === "cierre") {
       let y = 280 + extra;
       y = texto(ctx, "Comprá inteligente", 70, y, { size: 104, peso: 800, color: "#fff", ancho: W - 140 });
@@ -94,8 +105,10 @@
       caja(ctx, 70, y + 60, W - 140, 130, 65, AMARILLO);
       texto(ctx, sitio, W / 2, y + 96, { size: 56, peso: 800, color: TINTA, centro: true, ancho: W - 180 });
       texto(ctx, "👆 Link en la bio", W / 2, y + 240, { size: 64, peso: 800, color: "#fff", centro: true, ancho: W - 140 });
+      mascota(ctx, "sorprendida", W - 50, 330 + extra, 230, true);
     } else {
       tarjeta(ctx, W, H, extra, s.p, FOTOS.get(s.p.imagen));
+      mascota(ctx, "lupi", W - 70, 150 + extra * 0.35, 120, true);
     }
     pie(ctx, W, H);
   }
@@ -184,6 +197,7 @@
     y = texto(ctx, p.nombre, 120, y + 8, { size: 60, peso: 800, ancho: W - 240, max: 2 });
     gancho(ctx, p, 120, y + 24, { etiqueta: 42, grande: 120, chico: 42, color: VERDE_OSC, colorEt: GRIS, ancho: W - 240 });
     boton(ctx, 90, 1590, W - 180, 150, 60, "Link en el perfil 👆");
+    mascota(ctx, "olfateando", W - 70, 330, 220, true);
     texto(ctx, `Precios de las webs de cada tienda${FECHA ? " al " + FECHA : ""}. Pueden cambiar.`, W / 2, 1490,
       { size: 26, color: GRIS, centro: true, ancho: W - 200 });
   }
@@ -197,6 +211,7 @@
     let y = texto(ctx, titulo, 60, largo ? 135 : 150, { size: largo ? 68 : 84, peso: 800, color: AMARILLO, ancho: 660, alto: 1.05, max: 3 });
     texto(ctx, sub, 60, y + 18, { size: 38, peso: 600, color: "#fff", ancho: 620, max: 2 });
     boton(ctx, 50, 470, 640, 120, 46);
+    mascota(ctx, "lupi", 1150, 100, 80, true);
     [0, 1, 2].forEach((i) => {
       const ultimo = i === 2, x = 760, yy = 110 + i * 150;
       caja(ctx, x, yy, 380, 120, 26, ultimo ? AMARILLO : "#fff");
@@ -485,6 +500,7 @@
     window.__CHETEK_INFO = { fecha: FECHA_ISO, fechaLinda: FECHA, sitio, tiendas: N_TIENDAS };
     // La primera foto que se puede dibujar (si una tienda la bloquea o no existe, prueba la siguiente; si ninguna, null).
     window.__CHETEK_PRIMERA_FOTO = async (urls) => { for (const u of urls || []) if (await fotoDe(u)) return u; return null; };
+    await mascotaLista;
     window.__CHETEK_LISTO = true;
   }).catch(() => { $("grilla").textContent = "No pudimos cargar los precios."; });
 })();
