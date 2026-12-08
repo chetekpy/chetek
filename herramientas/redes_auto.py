@@ -630,6 +630,8 @@ def publicar_pieza(pieza, base, cuentas=None):
             hechos.append("Reel de Facebook")
         except Exception as e:
             errores.append(f"Reel de Facebook: {e}")
+    if pieza.get("solo_facebook"):  # relanzar en Facebook algo que ya salió en Instagram
+        return hechos, errores
     if formato in ("reel", "carrusel") or (formato in ("enlace", "marca") and pieza.get("imagen_ig")):
         if not ig:
             errores.append("Instagram: la página no tiene cuenta de Instagram conectada")
@@ -830,7 +832,7 @@ def publicar_franjas(base, chat, ahora, publicar_fn=None):
         p["estado"] = "publicando"
         f.write_text(json.dumps(dia, ensure_ascii=False, indent=1), encoding="utf-8")
         hechos, errores = publicar_fn(p, base)
-        p.update(estado="publicada" if hechos else "error", publicado=hechos, errores=errores,
+        p.update(estado="publicada" if hechos else "error", solo_facebook=False, publicado=p.get("publicado", []) + hechos, errores=errores,
                  cuando=ahora.isoformat(timespec="minutes"))
         f.write_text(json.dumps(dia, ensure_ascii=False, indent=1), encoding="utf-8")  # nunca dos veces
         nombre = (p.get("producto") or {}).get("nombre") or (f"Marca: {p['marca']['titulo']}" if "marca" in p else "Carrusel de la semana")
