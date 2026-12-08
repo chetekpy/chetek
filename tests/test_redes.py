@@ -470,3 +470,12 @@ def test_resumen_de_alcance_con_lo_que_mas_llego(tmp_path):
     assert "Facebook 150 personas" in lineas and "Instagram 10" in lineas
     assert lineas.index("Instagram \"(sin texto)\" 200") < lineas.index("Facebook \"Celular barato\" 90")
     assert "Meta no dio" in lineas
+
+
+def test_planificar_saltea_productos_sin_foto():
+    cat = catalogo()
+    sin = {p["nombre"] for p in cat[::2]}
+    piezas, _ = redes_auto.planificar_con_foto(cat, {}, MIER, "chetek.pages.dev", "30/11/2026",
+                                               lambda p: p["nombre"] not in sin)
+    usados = redes_auto._productos_de(piezas)
+    assert usados and not any(p["nombre"] in sin for p in usados)
