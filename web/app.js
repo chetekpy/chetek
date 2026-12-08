@@ -190,7 +190,7 @@
     const ok = $("gok");
     ok.textContent = `Hola${d.given_name ? ", " + d.given_name : ""} 👋 Solo falta tu celular.`;
     ok.hidden = false;
-    f.celular.focus();
+    if (!matchMedia("(pointer: coarse)").matches) f.celular.focus();
   }
   let googleListo = false;
   function iniciarGoogle(intentos = 40) {
@@ -248,7 +248,9 @@
     pendiente = art;
     $("modal").classList.add("on");
     iniciarGoogle();
-    $("form").nombre.focus();
+    // En celular no se enfoca el nombre: abre el teclado y el navegador agranda la página (Brave/iPhone, 08/12),
+    // y tapa el botón de Google.
+    if (!matchMedia("(pointer: coarse)").matches) $("form").nombre.focus();
   });
   $("chips").addEventListener("click", (e) => {
     const b = e.target.closest(".chip");
