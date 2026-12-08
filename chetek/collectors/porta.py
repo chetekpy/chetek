@@ -33,6 +33,8 @@ CAT_SLUGS = {
     "motos": re.compile(r"^(motos|motocicletas|motonetas)$"),
     "sommiers": re.compile(r"^(sommiers?|juegos?-de-sommier|sommier-juego-completo|colchones|camas-y-colchones)$"),
     # Olier: "muebles" viene vacío en el listado; los productos están en las subcategorías (30/11/2026)
+    # Olier 97/194/197 (08/12/2026)
+    "audio": re.compile(r"^(audio|parlantes|equipos-de-sonido|auriculares|barras-de-sonido|minicomponentes)$"),
     "muebles": re.compile(r"^(muebles|muebles-de-cocina|escritorios|mesas-(de-comedor|de-luz|de-centro|laterales|bistro)|"
                           r"sillas-(de-comedor|decorativas|de-escritorio)|roperos|sofas|sofa-cama|"
                           r"dormitorio-(infantil|juvenil)|living|comedor)$"),
@@ -80,16 +82,20 @@ def sku_a_oferta(s: dict, tienda: str, url: str, marca=None, categoria=None) -> 
 
 _ADD_RE = re.compile(r"<add-to-cart-with-input\s(.*?)>", re.S)
 _OG_TITLE_RE = re.compile(r'<meta property="og:title" content="([^"]*)"')
+_H1_RE = re.compile(r'<h1[^>]*>\s*([^<]+?)\s*</h1>')
 
 
 def _parsear_add_to_cart(html: str, tienda: str, url: str) -> Oferta | None:
     """Variante de Electroban: <add-to-cart-with-input precio=... v-bind:cuotas=...>."""
     m = _ADD_RE.search(html)
+    # Algunas fichas traen og:title vacío (auriculares, 08/12/2026): entonces el nombre sale del <h1>
     t = _OG_TITLE_RE.search(html)
+    if not (t and t.group(1).strip()):
+        t = _H1_RE.search(html)
     if not m or not t:
         return None
     a = {k.split(":")[-1]: htmlmod.unescape(v) for k, v in _ATTR_RE.findall(m.group(1))}
-    s = {"nombre": htmlmod.unescape(t.group(1)), "codigo_articulo": a.get("codigo_articulo"),
+    s = {"nombre": htmlmod.unescape(t.group(1)).strip(), "codigo_articulo": a.get("codigo_articulo"),
          "getPrecio": a.get("precio"), "getPrecioAnterior": a.get("precio-anterior"),
          "existencia": a.get("existencia"), "cuotas": json.loads(a.get("cuotas") or "[]")}
     b = _BRAND_RE.search(html)

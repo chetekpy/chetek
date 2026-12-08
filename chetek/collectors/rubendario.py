@@ -33,6 +33,7 @@ CATEGORIAS_RD = {
     "aires": [124],         # Aire acondicionado
     "sommiers": [114],      # Somier
     "muebles": [106, 107],  # Muebles, Juego de livings (30/11/2026)
+    "audio": [29, 30],      # Sonido, Minicomponente y parlantes (08/12/2026)
 }
 # Categorías madre u "Outlet", donde a veces quedan productos sueltos.
 MADRES = {

@@ -34,6 +34,7 @@ MARCAS = [
     # audio (08/12/2026)
     "jbl", "bose", "edifier", "soundcore", "anker", "skullcandy", "beats", "sennheiser", "hyperx", "logitech",
     "redragon", "havit", "lenovo", "marshall", "harman", "klipsch", "pioneer", "kolke", "noga", "xtech", "sonos",
+    "xion", "cafini", "hp", "kingston", "dyson", "shokz", "qcy", "oraimo",
 ]
 ALIAS_MARCA = {"iphone": "apple", "redmi": "xiaomi", "poco": "xiaomi", "motostar": "star", "anker": "soundcore"}
 
@@ -46,9 +47,10 @@ AURICULAR_RE = r"\b(auricular(es)?|audifonos?|headset|headphones?|earbuds|buds|a
 # Auriculares: solo de marca conocida (los genéricos "TWS" son muchos, baratos y no se pueden comparar)
 MARCAS_AURICULAR = {"jbl", "sony", "samsung", "apple", "xiaomi", "redmi", "huawei", "motorola", "philips", "panasonic",
                     "lg", "skullcandy", "beats", "bose", "sennheiser", "edifier", "soundcore", "anker", "hyperx",
-                    "logitech", "redragon", "havit", "lenovo", "honor", "realme", "oppo", "marshall"}
+                    "logitech", "redragon", "havit", "lenovo", "honor", "realme", "oppo", "marshall", "aiwa", "hp",
+                    "kingston", "dyson", "shokz", "qcy", "oraimo"}
 NO_AUDIO_RE = (r"\b(microfonos?|para auto|automotriz|autoradio|auto radio|estereo para|soporte|cables?|fundas?|"
-               r"estuche|repuesto|adaptador|bateria)\b")
+               r"estuche|repuesto|adaptador)\b")
 # Combos que empiezan con otro producto ("TV ... + barra de sonido de regalo") son de ese producto
 OTRO_PRODUCTO_RE = r"(tv|televisor|smart tv|celular|smartphone|notebook|heladera|lavarropas?)\b"
 

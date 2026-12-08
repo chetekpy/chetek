@@ -32,6 +32,7 @@ LISTADOS = {
     "sommiers": ["/rubro/48/sommier", "/rubro/107/sommiers", "/familia/723/colchones",
                  "/buscar?s=sommier", "/buscar?s=somier"],
     # Muebles (30/11/2026): solo la 1.ª página de cada listado, así que se suman búsquedas por tipo de mueble.
+    "audio": ["/rubro/202/equipos-de-sonido"],  # 08/12/2026
     "muebles": ["/rubro/16/muebles", "/familia/353/mueble-de-cocina", "/buscar?s=ropero", "/buscar?s=sofa",
                 "/buscar?s=living", "/buscar?s=comoda", "/buscar?s=escritorio", "/buscar?s=rack", "/buscar?s=silla",
                 "/buscar?s=mesa", "/buscar?s=cabecera", "/buscar?s=placard"],

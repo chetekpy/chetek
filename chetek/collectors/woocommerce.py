@@ -28,6 +28,7 @@ CATEGORIAS_WOO = {
         "heladeras": [57],
         "lavarropas": [54],
         "aires": [205],
+        "audio": [52, 653, 344, 570],  # parlantes y minicomponentes, auriculares, barras, portátiles (08/12/2026)
         "muebles": [22],  # Muebles (living, comedor, dormitorio, cocina), 30/11/2026
     },
 }

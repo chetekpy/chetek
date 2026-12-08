@@ -16,8 +16,8 @@ from ..models import Oferta, PlanCuotas
 from .base import a_entero
 
 QUERY = """
-query($cat: String!, $page: Int!) {
-  products(filter: {category_id: {eq: $cat}}, pageSize: 100, currentPage: $page) {
+query($cat: [String], $page: Int!) {
+  products(filter: {category_id: {in: $cat}}, pageSize: 100, currentPage: $page) {
     total_count
     page_info { total_pages }
     items {
@@ -34,7 +34,8 @@ query($cat: String!, $page: Int!) {
 
 # category_id de Nissei por categoría de Chetek
 CATEGORIAS_NISSEI = {"celulares": "287", "televisores": "258", "heladeras": "1064", "lavarropas": "1173", "aires": "1504",
-                    "muebles": "182"}  # muebles: sillas gamer (Nissei no vende otros muebles)
+                    "muebles": "182",
+                    "audio": ["146", "155", "150"]}  # auriculares, speakers, micro/minisystems (08/12/2026)  # muebles: sillas gamer (Nissei no vende otros muebles)
 
 
 def promo_bancaria(pagina: str) -> list[tuple[int, list[str]]]:
@@ -132,7 +133,7 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
         vistos: set[str] = set()
         versiones: list[dict] = []
         while page <= total:
-            d = cliente.post_json(base + "/graphql", {"query": QUERY, "variables": {"cat": cid, "page": page}})
+            d = cliente.post_json(base + "/graphql", {"query": QUERY, "variables": {"cat": cid if isinstance(cid, list) else [cid], "page": page}})
             prods = d["data"]["products"]
             total = prods["page_info"]["total_pages"]
             for it in prods["items"]:

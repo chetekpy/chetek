@@ -7,7 +7,9 @@ SI = [("Parlante JBL Flip 6 Bluetooth Negro", "Parlante"), ("PARLANTE PORTATIL S
       ("Barra de sonido Samsung HW-B450 para TV", "Barra de sonido"), ("Soundbar LG S40T", "Barra de sonido"),
       ("Home Theater Sony HT-S20R 5.1", "Home theater"),
       ("Auricular JBL Tune 520BT Bluetooth", "Auricular"), ("Samsung Galaxy Buds FE", "Auricular"),
-      ("Apple AirPods Pro 2", "Auricular")]
+      ("Apple AirPods Pro 2", "Auricular"),
+      ("PARLANTE TOKYO PARTY BOOM 10,5\" BATERIA 10800MAH BT-TWS 1 - Unica", "Parlante"),
+      ("Auricular Aiwa AW-K11-BK Negro", "Auricular"), ("Speaker Xion Power Box XI-SDBOX2 Bluetooth 8000 W", "Parlante")]
 NO = ["Auricular Bluetooth TWS Inalámbrico", "Micrófono Karaoke inalámbrico", "Parlante para auto 6x9 Pioneer",
       "Estéreo para auto con Bluetooth", "Soporte para barra de sonido", "Cable auxiliar 3.5mm",
       "Oppo Reno16 CPH2865 5G Dual 512 GB - Pop White + Oppo Enco Buds",
@@ -19,6 +21,7 @@ def test_detecta_audio_y_tipo():
     for t, tipo in SI:
         assert detectar_categoria(t, None) == "audio", t
         assert atributos(t).tipo == tipo, t
+        assert atributos(t).marca, t
 
 
 def test_no_es_audio():
@@ -69,3 +72,12 @@ def test_slug_de_audio():
     assert all(p.search(s) for s in ["parlante-jbl-flip-6", "minicomponente-sony-mhc-v13", "barra-de-sonido-lg-s40t",
                                      "auricular-jbl-tune-520bt", "home-theater-sony"])
     assert not p.search("cable-auxiliar-3-5mm")
+
+
+def test_electroban_sin_og_title_usa_h1():
+    from chetek.collectors import porta
+    html = ('<meta property="og:title" content="">'
+            '<h1 class="product-title mb-0">Auriculares Smartfy Fs01 Con Bluetooth &ndash; Negro</h1>'
+            '<add-to-cart-with-input precio="120000" existencia="5" v-bind:cuotas="[]"></add-to-cart-with-input>')
+    o = porta.parsear_producto(html, "electroban", "https://www.electroban.com.py/producto/1/x")
+    assert o is not None and o.titulo == "Auriculares Smartfy Fs01 Con Bluetooth – Negro"
