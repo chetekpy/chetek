@@ -697,3 +697,12 @@ def test_nissei_salta_ficha_madre_y_agrega_versiones_faltantes():
     ofertas = list(mg.recolectar(Cli(), "nissei", "https://nissei.com/py", ["celulares"]))
     assert [o.titulo for o in ofertas] == ["Xiaomi Poco C71 Dual 64 GB - Negro", "Xiaomi Poco C71 Dual 128 GB - Azul"]
     assert ofertas[1].precio_contado == 1_100_000
+
+
+def test_memoria_sin_gb_al_final():
+    for titulo, alm, ram in [("CELULAR HONOR X5B 4/128", 128, 4), ("CELULAR XIAOMI REDMI NOTE 14 PRO 8/256", 256, 8),
+                             ("Celular Iphone 15 6GB/128/5G A3090 - Black", 128, 6),
+                             ("CELULAR OUKITEL G6 ORANGE 4+128 WITH NFC", 128, 4)]:
+        a = atributos(titulo)
+        assert (a.almacenamiento_gb, a.ram_gb) == (alm, ram), titulo
+    assert atributos("Samsung Galaxy A16 SM-A165M/DS Dual").almacenamiento_gb is None

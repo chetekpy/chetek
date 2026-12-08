@@ -14,7 +14,7 @@ from . import db
 from .http import BloqueadoError, Cliente, TopePedidosError
 from .juegos import armar_juegos
 from .match import agrupar
-from .report import comparables, escribir_csv, escribir_html, exclusivas
+from .report import comparables, escribir_csv, escribir_html, escribir_no_reconocidos, exclusivas
 from .tiendas import EXTRA, PROTOTIPO, TIENDAS
 
 
@@ -59,10 +59,11 @@ def comparar(args) -> None:
     escribir_csv(excl, os.path.join(args.salida, "exclusivas.csv"))  # sección "Solo en 1 tienda" de la web
     escribir_html(comp, os.path.join(args.salida, "comparacion.html"), resumen)
     escribir_info(os.path.join(args.salida, "info.json"), ofertas, comp, args.fecha)
+    sin_reconocer = escribir_no_reconocidos(ofertas, os.path.join(args.salida, "no-reconocidos.csv"))
     from .collectors import chacomer
     chacomer.escribir_estado_enlaces(os.path.join(args.salida, "chacomer-enlaces.csv"), ofertas)
     print(f"{len(ofertas)} ofertas, {len(grupos)} productos, {len(comp)} en 2+ tiendas, "
-          f"{len(excl)} solo en 1 tienda -> {args.salida}/")
+          f"{len(excl)} solo en 1 tienda, {sin_reconocer} sin reconocer -> {args.salida}/")
 
 
 def escribir_info(ruta: str, ofertas, comp, fecha: str | None = None) -> None:
