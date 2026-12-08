@@ -39,7 +39,10 @@
   <form class="hoja" id="form" novalidate>
     <h3 id="mtit">Descubrí dónde está más barato, gratis</h3>
     <div class="nota">Dejanos tu nombre y celular una sola vez y te mostramos la tienda más barata al contado y en cuotas, con todos los precios, de todos los productos.</div>
-    <label>Nombre y apellido<input type="text" name="nombre" autocomplete="name" required maxlength="80"></label>
+    <div id="google" hidden><div id="gboton"></div><div class="nota o">o con tu nombre</div></div>
+    <div class="nota" id="gok" hidden></div>
+    <input type="hidden" name="gtoken">
+    <label id="lnombre">Nombre y apellido<input type="text" name="nombre" autocomplete="name" required maxlength="80"></label>
     <label>Celular<input type="tel" name="celular" placeholder="0981 123 456" autocomplete="tel" inputmode="tel" required maxlength="20"></label>
     <input class="oculto" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label class="check"><input type="checkbox" name="acepto" required>
@@ -50,6 +53,7 @@
   </form>
 </div>
 
+<script src="https://accounts.google.com/gsi/client" async></script>
 <script src="config.js"></script>
 <script src="datos.js"></script>
 <script src="app.js"></script>
