@@ -519,6 +519,18 @@ def _esperar_ig(cid, tok, max_seg=300):
     raise RuntimeError("Instagram tardó demasiado en procesar el archivo")
 
 
+def _publicar_contenedor(ig, cid, tok, intentos=6):
+    """media_publish con reintentos: Meta a veces responde 9007 ("Media ID is not available") aunque el contenedor
+    ya diga FINISHED, sobre todo en carruseles. Se espera y se reintenta."""
+    for i in range(intentos):
+        try:
+            return graph(f"{ig}/media_publish", {"creation_id": cid, "access_token": tok})
+        except Exception as e:
+            if i == intentos - 1 or not any(c in str(e) for c in ("9007", "2207027", "is_transient\":true")):
+                raise
+            time.sleep(20 * (i + 1))
+
+
 def socios_de_turno(base):
     """Páginas socias (herramientas/socios.json) invitadas como colaboradoras. Instagram admite 3 por publicación:
     con una lista larga se van turnando en orden (cada publicación y cada Reel invitan a las 3 siguientes),
@@ -574,7 +586,7 @@ def _publicar_ig(ig, tok, pieza, base):
                                     "access_token": tok}, socios)
         _esperar_ig(cid, tok)
         nombre = "Carrusel de Instagram"
-    graph(f"{ig}/media_publish", {"creation_id": cid, "access_token": tok})
+    _publicar_contenedor(ig, cid, tok)
     return nombre + (f" (con invitación a {', '.join(socios)})" if socios and not aviso else ""), aviso
 
 
@@ -639,7 +651,7 @@ def _publicar_historias(pagina, tok_pag, ig, tok, imagen, hechos, errores):
     try:
         cid = graph(f"{ig}/media", {"image_url": imagen, "media_type": "STORIES", "access_token": tok})["id"]
         _esperar_ig(cid, tok)
-        graph(f"{ig}/media_publish", {"creation_id": cid, "access_token": tok})
+        _publicar_contenedor(ig, cid, tok)
         hechos.append("Historia de Instagram")
     except Exception as e:
         errores.append(f"Historia de Instagram: {e}")
