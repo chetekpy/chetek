@@ -706,3 +706,12 @@ def test_memoria_sin_gb_al_final():
         a = atributos(titulo)
         assert (a.almacenamiento_gb, a.ram_gb) == (alm, ram), titulo
     assert atributos("Samsung Galaxy A16 SM-A165M/DS Dual").almacenamiento_gb is None
+
+
+def test_hidrolavadoras_no_son_lavarropas():
+    from chetek.normalize import detectar_categoria
+    for t in ["HIDROLAVADORA WASKO LAVOR 2200W", "Hidrolavadora Electrolux UWS2250 1800 W", "WAP LAVADORA MAXI 1800 3HP",
+              "HIDROLAVADORA DAEWOO 3 EN 1 ASPIRADORA+SOPLADORA HDAV100A", "HIDROL WASKO MAXI 1400W 330L/H 70BAR"]:
+        assert detectar_categoria(t, None) == "otros", t
+    for t in ["LAVADORA HISENSE WF1I6041BW INVERTER CARGA FRONTAL 6 KG BLANCO", "Lavadora LG Carga Superior WT9MVTB 9Kg Negro"]:
+        assert detectar_categoria(t, None) == "lavarropas", t
