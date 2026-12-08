@@ -4,6 +4,10 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;c
 a{color:var(--verde-osc)}
 .cab{background:var(--verde);color:#fff;padding:22px 16px 56px}
 .cab .in,.cont{max-width:880px;margin:0 auto}
+.cab .in{position:relative;padding-right:150px}
+.olfita{position:absolute;right:8px;bottom:-26px;z-index:1;width:150px;height:auto;pointer-events:none}
+.vacio img{width:110px;height:auto;margin-bottom:6px}
+@media(max-width:480px){.cab .in{padding-right:96px}.olfita{width:96px;bottom:-24px}}
 .marca{font-weight:800;font-size:28px;letter-spacing:-.5px}
 .marca span{color:var(--amarillo)}
 .cab p{margin:6px 0 0;opacity:.92;font-size:16px}
