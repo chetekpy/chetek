@@ -185,6 +185,24 @@ def textos_carrusel(productos: list[dict], fecha_linda: str) -> dict:
     }
 
 
+def _productos_de(piezas: list[dict]) -> list[dict]:
+    return [p for x in piezas for p in (x.get("productos") or [x["producto"]] if x.get("producto") or x.get("productos") else [])]
+
+
+def planificar_con_foto(productos, estado, hoy, sitio, fecha_linda, tiene_foto, intentos: int = 15):
+    """08/12: como planificar, pero sin productos que se quedarían sin foto (la de la tienda más barata no se usa
+    para no delatarla, y algunas tiendas no dejan bajar sus fotos desde GitHub). Se sacan y se vuelve a elegir."""
+    sin_foto: set[str] = set()
+    for _ in range(intentos):
+        piezas, nuevo = planificar([p for p in productos if p["nombre"] not in sin_foto], estado, hoy, sitio, fecha_linda)
+        faltan = {p["nombre"] for p in _productos_de(piezas) if not tiene_foto(p)}
+        if not faltan:
+            break
+        print("Sin foto, se saltean:", ", ".join(sorted(faltan)))
+        sin_foto |= faltan
+    return piezas, nuevo
+
+
 def planificar(productos: list[dict], estado: dict, hoy: dt.date, sitio: str, fecha_linda: str):
     """Las piezas del día (sin dibujar) y el estado con los productos usados anotados."""
     estado = {**estado, "usados": dict(estado.get("usados", {}))}
@@ -256,7 +274,8 @@ def _generar(base, chat):
         armar_marca(base, pag, info)
         productos = pag.js("() => __CHETEK_PRODUCTOS()")
         estado = leer_estado(base)
-        piezas, estado = planificar(productos, estado, hoy, info["sitio"], info["fechaLinda"])
+        piezas, estado = planificar_con_foto(productos, estado, hoy, info["sitio"], info["fechaLinda"],
+                                             lambda p: pag.js("u => __CHETEK_PRIMERA_FOTO(u)", p["imagenes"]))
         if not piezas:
             sys.exit("No hay productos para publicar hoy (¿el reporte está vacío?).")
         dia = base / "redes" / hoy.isoformat()
