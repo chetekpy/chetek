@@ -97,7 +97,8 @@ Chetek y WorkIN son **proyectos separados**. WorkIN solo **lee** los precios de 
 
 - 04/12: 24 correos a medios (ver `prensa/correo-medios.md`). Ese texto dice "en otra cuesta Gs. 1.805.000 sin descuento"; Olier lo muestra como precio anterior. No se manda corrección: si responden, se corrige respondiendo al mismo hilo.
 - 05/12: lote 1 de 18 correos enviados desde chetekpy@gmail.com (`prensa/lote-medios-2026-12-05.md`). Planilla `prensa/medios-paraguay.xlsx` marcada "Contactado" (copia previa: `medios-paraguay-antes-del-05-12.xlsx`).
-- Pendiente: lote 2. 5Días no se contacta por correo (su formulario de prensa hay que usarlo a mano).
+- 07/12: lote 2 (18 medios) y tandas 1 a 7 de correo personal. 15 rebotes definitivos (ver `prensa/rebotes-medios.md`).
+- Pendiente: buscar otro contacto (WhatsApp o Facebook) para los rebotes. 5Días no se contacta por correo (su formulario de prensa hay que usarlo a mano).
 
 ## Redes (Facebook e Instagram)
 
