@@ -678,3 +678,12 @@ def test_matching_superspuma_entre_tiendas():
 def test_base_mas_colchon_es_el_juego_no_la_base_sola():
     a = atributos("BASE MAS COLCHON HARMONY 1,40 x 1.90 100KG SUPERSPUMA")
     assert (a.marca, a.medida) == ("superspuma", "140x190")
+
+
+def test_memoria_sin_gb_al_final():
+    for titulo, alm, ram in [("CELULAR HONOR X5B 4/128", 128, 4), ("CELULAR XIAOMI REDMI NOTE 14 PRO 8/256", 256, 8),
+                             ("Celular Iphone 15 6GB/128/5G A3090 - Black", 128, 6),
+                             ("CELULAR OUKITEL G6 ORANGE 4+128 WITH NFC", 128, 4)]:
+        a = atributos(titulo)
+        assert (a.almacenamiento_gb, a.ram_gb) == (alm, ram), titulo
+    assert atributos("Samsung Galaxy A16 SM-A165M/DS Dual").almacenamiento_gb is None
