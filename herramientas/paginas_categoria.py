@@ -15,6 +15,7 @@ CATEGORIAS = {  # (título, en minúscula, "todos los" / "todas las")
     "heladeras": ("Heladeras", "heladeras", "todas las"), "lavarropas": ("Lavarropas", "lavarropas", "todos los"),
     "aires": ("Aires acondicionados", "aires acondicionados", "todos los"), "motos": ("Motos", "motos", "todas las"),
     "sommiers": ("Sommiers", "sommiers", "todos los"), "muebles": ("Muebles", "muebles", "todos los"),
+    "audio": ("Audio", "equipos de audio", "todos los"),
 }
 MAX_PRODUCTOS = 80
 
