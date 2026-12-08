@@ -3,6 +3,9 @@ window.CHETEK = {
   // Dirección del "Apps Script" de Google que guarda los registros en la planilla de Stefan.
   // Mientras esté vacía, el formulario no deja registrarse (no se pierde ningún dato).
   REGISTRO_URL: "https://script.google.com/macros/s/AKfycbwGM2ZQmoXKe14hc2O8n1JrIfOXErxaLC_MIo0MsCSN37sLj74nBgMUG4yTQLvZwsx3/exec",
+  // "Seguir con Google" en el registro: ID de cliente OAuth (tipo "Aplicación web") de Google Cloud.
+  // Mientras esté vacío, el botón no aparece y el registro sigue como siempre (nombre y celular).
+  GOOGLE_CLIENT_ID: "232041332201-e4pk7iac2i81650v44f000lvv0vj0g8t.apps.googleusercontent.com",
   // Contacto para consultas y para pedir que se borren los datos (se muestra en la política de privacidad).
   CONTACTO: "chetekpy@gmail.com",
   // Dirección pública de la página (para los textos de redes).

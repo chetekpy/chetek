@@ -10,7 +10,9 @@ const HOJA_VISTAS = "Productos vistos";
 const COLUMNAS_VISTAS = ["Fecha", "Celular", "WhatsApp", "Producto", "Categoría", "Llegó desde"];
 // Clave para que el agente de redes lea el resumen semanal (solo fechas y origen, nunca nombres ni celulares).
 const CLAVE_RESUMEN = "duWAKitRUKq8rdIQY50QgEt9";
-const COLUMNAS = ["Fecha", "Nombre", "Celular", "WhatsApp", "Quiere alertas", "Aceptó política", "Producto que miraba", "Llegó desde", "Versión política"];
+const COLUMNAS = ["Fecha", "Nombre", "Celular", "WhatsApp", "Quiere alertas", "Aceptó política", "Producto que miraba", "Llegó desde", "Versión política", "Correo (Google)"];
+// "Seguir con Google": mismo ID de cliente que GOOGLE_CLIENT_ID en web/config.js.
+const GOOGLE_CLIENT_ID = "232041332201-e4pk7iac2i81650v44f000lvv0vj0g8t.apps.googleusercontent.com";
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
@@ -23,6 +25,7 @@ function doPost(e) {
     const libro = SpreadsheetApp.openById(PLANILLA_ID);
     const hoja = libro.getSheetByName(HOJA) || libro.insertSheet(HOJA);
     if (hoja.getLastRow() === 0) { hoja.appendRow(COLUMNAS); hoja.setFrozenRows(1); }
+    if (hoja.getRange(1, COLUMNAS.length).getValue() === "") hoja.getRange(1, COLUMNAS.length).setValue(COLUMNAS[COLUMNAS.length - 1]);
     hoja.appendRow([
       new Date(),
       texto(p.nombre, 80),
@@ -33,6 +36,7 @@ function doPost(e) {
       texto(p.producto, 120),
       texto(p.origen, 60),
       texto(p.politica, 20),
+      correoGoogle(p.gtoken),
     ]);
   } finally {
     lock.releaseLock();
@@ -66,6 +70,21 @@ function anotarVista(p, cel) {
     lock.releaseLock();
   }
   return respuesta("ok");
+}
+
+// Correo de quien entró con Google, solo si Google confirma que el token es válido, es para Chetek y el correo está
+// verificado. Si algo falla, el registro se guarda igual, sin correo.
+function correoGoogle(token) {
+  if (!token || !GOOGLE_CLIENT_ID) return "";
+  try {
+    const r = UrlFetchApp.fetch("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(token), { muteHttpExceptions: true });
+    if (r.getResponseCode() !== 200) return "";
+    const d = JSON.parse(r.getContentText());
+    if (d.aud !== GOOGLE_CLIENT_ID || String(d.email_verified) !== "true") return "";
+    return texto(d.email, 120);
+  } catch (e) {
+    return "";
+  }
 }
 
 // Evita que un texto empiece con =, +, - o @ (la planilla lo tomaría como fórmula).
