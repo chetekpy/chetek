@@ -48,6 +48,10 @@ catálogo oficial de `tokyo.com.py` (de NGO, el importador) como referencia: lle
 código o por línea + tamaño (por ejemplo, todos los "Cecilia Inverter 8 kg" quedan juntos). Ese catálogo se actualiza
 a mano con `herramientas/referencia_tokyo.py` cuando Tokyo saca modelos nuevos (PR #50, 03/12/2026).
 
+**Títulos no reconocidos.** `reporte/no-reconocidos.csv` (rama `datos`) lista las ofertas a las que les falta un
+dato para compararlas (marca, almacenamiento, medida o BTU), con la tienda y el título. El 08/12 eran 2.821, casi
+todas muebles sin marca.
+
 En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el reporte agrupa 355 productos que se venden en 2 o más tiendas.
 
 ## Cuándo se recolectan los precios

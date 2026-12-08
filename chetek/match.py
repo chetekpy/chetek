@@ -120,6 +120,20 @@ NOMBRE_TIPO_AIRE = {"split": "Split", "piso-techo": "Piso Techo", "cassette": "C
                     "portatil": "Portátil", "ventana": "Ventana", "multi-split": "Multi Split"}
 
 
+def falta_para_comparar(a: Atributos) -> str | None:
+    """Qué dato le falta a un título para poder compararlo con otra tienda (None si no le falta nada).
+    Debe seguir las mismas condiciones que los bloques de agrupar()."""
+    if not a.marca:
+        return "marca"
+    if a.categoria == "celulares" and not a.almacenamiento_gb:
+        return "almacenamiento"
+    if a.categoria == "sommiers" and not a.medida:
+        return "medida"
+    if a.categoria == "aires" and not a.capacidad:
+        return "capacidad (BTU)"
+    return None
+
+
 def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
     attrs = [atributos(o.titulo, o.marca, o.categoria_tienda) for o in ofertas]
     uf = _UF(len(ofertas))
