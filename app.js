@@ -245,5 +245,5 @@
     }
     chips(); mostrar();
     if (FIJO && registrado()) { const art = document.querySelector(`.prod[data-id="${CSS.escape(FIJO.id)}"]`); if (art) abrir(art); }
-  }).catch(() => { $("nota").textContent = "No pudimos cargar los precios. Probá recargar la página en un rato."; });
+  }).catch(() => { $("lista").innerHTML = ""; $("nota").textContent = "No pudimos cargar los precios. Probá recargar la página en un rato."; });
 })();

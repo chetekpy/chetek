@@ -19,7 +19,12 @@ a{color:var(--verde-osc)}
 .chip{border:1px solid var(--borde);background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer}
 .chip.on{background:var(--verde);color:#fff;border-color:var(--verde)}
 h2{font-size:19px;margin:26px 0 10px}
-h1#titulo{font-size:19px;margin:26px 0 10px}
+h1#titulo{font-size:19px;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+h1#titulo::before{content:"";width:30px;height:31px;flex:none;background:url(img/lupi.webp) center/contain no-repeat}
+.cargando{text-align:center;color:var(--gris);padding:36px 0}
+.cargando img{width:64px;height:auto;margin-bottom:8px;animation:lupi 1.6s ease-in-out infinite}
+@keyframes lupi{0%,100%{transform:translate(-14px,0) rotate(-12deg)}50%{transform:translate(14px,-6px) rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){.cargando img{animation:none}}
 .nota{color:var(--gris);font-size:13px}
 .prod{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:14px;margin-bottom:12px}
 .prod .cat{font-size:12px;color:var(--verde-osc);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
