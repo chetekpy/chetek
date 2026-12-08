@@ -97,7 +97,7 @@
       texto(ctx, "📱 Celulares   📺 Teles   🧊 Heladeras   🏍️ Motos   🛋️ Muebles", 100, y + 80,
         { size: 40, peso: 700, color: "#fff", ancho: W - 200 });
       texto(ctx, "Deslizá y comprá inteligente →", 70, y + 270, { size: 52, peso: 800, color: AMARILLO, ancho: W - 140 });
-      mascota(ctx, "olfateando", W - 60, H - 175, 300, true);
+      mascota(ctx, "olfateando", W - 50, 245 + extra, 200, true);
     } else if (s.tipo === "cierre") {
       let y = 280 + extra;
       y = texto(ctx, "Comprá inteligente", 70, y, { size: 104, peso: 800, color: "#fff", ancho: W - 140 });
