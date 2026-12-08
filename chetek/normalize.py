@@ -374,6 +374,8 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
     t2 = re.sub(r"\b\d+(?:[.,]\d+)?\s*(?:l|lt|lts|litros?|kg|kgs|kilos?|cc|cm|mts?|m)\b", " ", t2)
     if cat != "motos":  # en motos "TL200-XPERT" son dos palabras
         t2 = re.sub(r"(?<=[a-z])-(?=\d)|(?<=\d)-(?=[a-z])", "", t2)  # DC-44 -> dc44
+    if cat == "audio":  # potencia, pulgadas del parlante y "BT"/"RMS" no son el modelo ("200W RMS", '6.5"')
+        t2 = re.sub(r"\b\d+(?:[.,]\d+)?\s*(?:w|watts?|\")(?=\s|$)|\b(bt|rms|fm|usb)\b", " ", t2)
     modelo = tuple(tok for tok in t2.replace("-", " ").split() if tok not in quitar)
     if cat == "motos":
         # "Full" es otra versión (Free vs Free Full); el tipo de moto (rutera, trail...) cada tienda lo escribe distinto

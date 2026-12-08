@@ -81,3 +81,8 @@ def test_electroban_sin_og_title_usa_h1():
             '<add-to-cart-with-input precio="120000" existencia="5" v-bind:cuotas="[]"></add-to-cart-with-input>')
     o = porta.parsear_producto(html, "electroban", "https://www.electroban.com.py/producto/1/x")
     assert o is not None and o.titulo == "Auriculares Smartfy Fs01 Con Bluetooth – Negro"
+
+
+def test_nombre_sin_potencia():
+    a = atributos("PARLANTE INALAMBRICO LG XBOOM XL5S BT 200W RMS - Unica")
+    assert "200w" not in a.modelo_tokens and "bt" not in a.modelo_tokens and "rms" not in a.modelo_tokens

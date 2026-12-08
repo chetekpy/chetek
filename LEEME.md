@@ -31,7 +31,13 @@ Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez
 
 ## Qué productos compara
 
-Celulares, televisores, heladeras, lavarropas, **aires acondicionados** (desde el 03/12/2026), motos, sommiers y muebles.
+Celulares, televisores, heladeras, lavarropas, **aires acondicionados** (desde el 03/12/2026), motos, sommiers, muebles y **audio** (desde el 10/12/2026).
+
+**Audio** (pedido de Stefan, 08/12/2026: un parlante de regalo no se podía comparar): parlantes, minicomponentes, barras de
+sonido, home theater y auriculares **de marca** (JBL, Sony, Samsung, AirPods...; los genéricos no). Cada producto lleva el
+tipo en el nombre ("Parlante JBL Flip 6") y se compara por marca, tipo y código de modelo. Un "+ auricular de regalo" en
+el título de un celular no lo vuelve audio. "Solo en 1 tienda": desde Gs. 100.000 (auriculares, desde Gs. 150.000).
+Micrófonos y audio de auto quedan afuera. Diseño: `docs/superpowers/specs/2026-12-08-categoria-audio-design.md`.
 
 Los aires se comparan por marca, BTU, tipo (split, portátil, piso techo, cassette...) e inverter u on/off.
 
