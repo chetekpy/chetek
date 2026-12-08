@@ -153,7 +153,7 @@
     }
     // Todos los productos, de a 100 con un botón "Ver más" para que la página no se ponga lenta.
     let html = lista.length ? lista.slice(0, limite).map(tarjeta).join("")
-      : `<div class="vacio">No encontramos ese producto todavía. Probá con otra palabra (por ejemplo, solo la marca).</div>`;
+      : `<div class="vacio"><img src="img/olfita-sorprendida.webp" width="110" height="133" alt="Olfita sorprendida"><br>No encontramos ese producto todavía. Probá con otra palabra (por ejemplo, solo la marca).</div>`;
     if (lista.length > limite) {
       html += `<button class="btn sec mas" type="button" id="mas">Ver más (${lista.length - limite} productos más)</button>`;
     }
