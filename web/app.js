@@ -173,6 +173,38 @@
     return /^09\d{8}$/.test(d) ? "595" + d.slice(1) : null;
   }
 
+  // 08/12: "Seguir con Google" trae nombre y correo; después solo falta el celular (Google no lo da).
+  // El token lo verifica el Apps Script con Google: el correo de la planilla sale de ahí, no de lo que diga la página.
+  function leerToken(t) {
+    try {
+      const b = t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+      return JSON.parse(decodeURIComponent(escape(atob(b))));
+    } catch { return {}; }
+  }
+  function conGoogle(r) {
+    const f = $("form"), d = leerToken(r.credential);
+    f.gtoken.value = r.credential;
+    if (d.name) f.nombre.value = d.name;
+    $("google").hidden = true;
+    $("lnombre").hidden = !!d.name;
+    const ok = $("gok");
+    ok.textContent = `Hola${d.given_name ? ", " + d.given_name : ""} 👋 Solo falta tu celular.`;
+    ok.hidden = false;
+    f.celular.focus();
+  }
+  let googleListo = false;
+  function iniciarGoogle(intentos = 40) {
+    if (googleListo || !CFG.GOOGLE_CLIENT_ID) return;
+    if (!(window.google && google.accounts && google.accounts.id)) {
+      if (intentos > 0) setTimeout(() => iniciarGoogle(intentos - 1), 250);
+      return;
+    }
+    google.accounts.id.initialize({ client_id: CFG.GOOGLE_CLIENT_ID, callback: conGoogle, ux_mode: "popup" });
+    google.accounts.id.renderButton($("gboton"), { theme: "outline", size: "large", shape: "pill", text: "continue_with", locale: "es", width: 280 });
+    $("google").hidden = false;
+    googleListo = true;
+  }
+
   async function registrar(ev) {
     ev.preventDefault();
     const f = ev.target, err = $("err");
@@ -187,9 +219,9 @@
     const btn = $("enviar");
     btn.disabled = true; btn.textContent = "Enviando...";
     const datos = new URLSearchParams({
-      nombre, celular: cel, alertas: "si", acepto: "si",
+      nombre, celular: cel, alertas: "si", acepto: "si", gtoken: f.gtoken.value,
       producto: pendiente ? (buscar(pendiente.dataset.id) || {}).nombre || "" : "",
-      origen, politica: "v4-2026-12",
+      origen, politica: "v6-2026-12",
     });
     try {
       await fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", body: datos });
@@ -215,6 +247,7 @@
     if (registrado() || art.querySelector(".detalle").innerHTML) return abrir(art);
     pendiente = art;
     $("modal").classList.add("on");
+    iniciarGoogle();
     $("form").nombre.focus();
   });
   $("chips").addEventListener("click", (e) => {
