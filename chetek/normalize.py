@@ -232,6 +232,9 @@ def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
     if re.search(r"\b(funda|cargador|cable|protector|vidrio|soporte|auricular|reloj|smartwatch|tablet|case|rack|"
                  r"cubre|almohada|respaldo|cabecera|repuesto|casco|cubierta|filtro|manguera|bateria|control remoto)\b", re.sub(r"\bsin soporte\b", "", tt)):
         return "accesorios"
+    # Hidrolavadoras (lavadoras de alta presión, marca WAP): "hidrolavadora" contiene "lavado" y caía en lavarropas
+    if re.search(r"hidro\s*lav|\bhidrol\b|\bwap\b|alta presion|\d+\s*bar\b", tt):
+        return "otros"
     if re.search(r"\b(motosierra|motobomba|motoguadana|bicicleta)", tt) or re.search(r"\bmoto\b.*\b(a bateria|infantil|juguete)\b", tt):
         return "otros"
     if re.search(AIRE_RE, tt) and not re.search(NO_AIRE_RE, tt) and not re.search(NO_AIRE_SUELTO_RE, tt):
