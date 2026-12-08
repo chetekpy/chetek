@@ -1,0 +1,180 @@
+{
+ "dias": {
+  "2026-12-07": {
+   "facebook": {
+    "seguidores": 8
+   },
+   "instagram": {
+    "seguidores": 1
+   }
+  }
+ },
+ "piezas": {
+  "instagram:18480410296187830": {
+   "red": "instagram",
+   "fecha": "2026-12-07",
+   "texto": "🤫 Psst… solo para cazadores de ofertas.",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:17916702288592374": {
+   "red": "instagram",
+   "fecha": "2026-12-07",
+   "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:18139001635750312": {
+   "red": "instagram",
+   "fecha": "2026-12-07",
+   "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:18096548582226170": {
+   "red": "instagram",
+   "fecha": "2026-12-07",
+   "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:18174201658479693": {
+   "red": "instagram",
+   "fecha": "2026-12-07",
+   "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:18476461417186607": {
+   "red": "instagram",
+   "fecha": "2026-12-06",
+   "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:18140368114637747": {
+   "red": "instagram",
+   "fecha": "2026-12-06",
+   "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:18122688764057927": {
+   "red": "instagram",
+   "fecha": "2026-12-06",
+   "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:18196995388397505": {
+   "red": "instagram",
+   "fecha": "2026-12-06",
+   "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:18109161026344031": {
+   "red": "instagram",
+   "fecha": "2026-12-05",
+   "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:18113674243934037": {
+   "red": "instagram",
+   "fecha": "2026-12-05",
+   "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:18420442810091566": {
+   "red": "instagram",
+   "fecha": "2026-12-05",
+   "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:18128527714905843": {
+   "red": "instagram",
+   "fecha": "2026-12-05",
+   "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
+   "reacciones": 1,
+   "comentarios": 0
+  },
+  "instagram:18171909619519319": {
+   "red": "instagram",
+   "fecha": "2026-12-03",
+   "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:17911889511356531": {
+   "red": "instagram",
+   "fecha": "2026-12-03",
+   "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
+   "reacciones": 0,
+   "comentarios": 1
+  },
+  "instagram:18648536275026733": {
+   "red": "instagram",
+   "fecha": "2026-12-02",
+   "texto": "✅ Tu próxima compra, al mejor precio.",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:18120078947013153": {
+   "red": "instagram",
+   "fecha": "2026-12-01",
+   "texto": "¿Necesitás algo nuevo para tu casa? Hacé una compra inteligente con Chetek ✅",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:18652540426018579": {
+   "red": "instagram",
+   "fecha": "2026-12-01",
+   "texto": "¿Necesitás algo nuevo para tu casa? Hacé una compra inteligente con Chetek ✅",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:18609791707070524": {
+   "red": "instagram",
+   "fecha": "2026-12-01",
+   "texto": "✅ Tu próxima compra, al mejor precio.",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:18180592510453893": {
+   "red": "instagram",
+   "fecha": "2026-11-28",
+   "texto": "🔥 Las 10 mejores ofertas de la semana en tiendas de Paraguay (28/11/2026)",
+   "reacciones": 2,
+   "comentarios": 0
+  }
+ },
+ "actualizada": "2026-12-08T08:40-03:00",
+ "errores": [
+  "Facebook: alcance de la página: 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AVjFQJ1pf49c3ALJb6SEJJB\"}}",
+  "Instagram: alcance de la cuenta: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AIU46SkIT14GcS93xZlUvJ6\"}}",
+  "Facebook: publicaciones: 400: {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https:\\/\\/developers.facebook.com\\/docs\\/apps\\/rev",
+  "Instagram: alcance de 18480410296187830: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ASTP79cubK0If_pZxcPv3Lf\"}}",
+  "Instagram: alcance de 17916702288592374: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AXOrltyXiuKxUw-6-oLjUwu\"}}",
+  "Instagram: alcance de 18139001635750312: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ADHolEVSlcxJHrVGXd-ob53\"}}",
+  "Instagram: alcance de 18096548582226170: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A23VQ7PmrddYTX8CYr5t_N5\"}}",
+  "Instagram: alcance de 18174201658479693: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AoqWf7Myd9kpV9ju9rwDaY6\"}}",
+  "Instagram: alcance de 18476461417186607: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AkLB1TRhMw-k6hqehukuaI-\"}}",
+  "Instagram: alcance de 18140368114637747: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AyAAB-2McsN6ObJZkWdMuAf\"}}",
+  "Instagram: alcance de 18122688764057927: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ARX_wSm3FNYtKthmAZ0dL71\"}}",
+  "Instagram: alcance de 18196995388397505: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Agq3jMx40UBr71wYnuYRoF4\"}}",
+  "Instagram: alcance de 18109161026344031: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AhTwKMSEbDDHEeDXh9ml4kk\"}}",
+  "Instagram: alcance de 18113674243934037: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ArhfZKbmv790GZMoH6_Zb9S\"}}",
+  "Instagram: alcance de 18420442810091566: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A1LG7-mFUEuV29StgQyBXQd\"}}",
+  "Instagram: alcance de 18128527714905843: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AbPgYlcFDSITHApfQbDnKM0\"}}",
+  "Instagram: alcance de 18171909619519319: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"APU_evpr3DvrupiXnzAUC3a\"}}",
+  "Instagram: alcance de 17911889511356531: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AAQuNkugv02uTql6AP_pXGp\"}}",
+  "Instagram: alcance de 18648536275026733: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ATcGxPxkd24smSaB99bqLcU\"}}",
+  "Instagram: alcance de 18120078947013153: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AseSPpRPuHTw-Ex8WcDd2ku\"}}",
+  "Instagram: alcance de 18652540426018579: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AhGFGM4bzB4V316J6AniQXI\"}}",
+  "Instagram: alcance de 18609791707070524: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AAeU11udmTXQ-VMsbc6eS3x\"}}",
+  "Instagram: alcance de 18180592510453893: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AUicSQpbHmP-gfUFUZTlBZ0\"}}"
+ ]
+}

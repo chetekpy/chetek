@@ -1,4 +1,4 @@
-2026-12-06T16:26-03:00
+2026-12-08T08:40-03:00
 Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 1357, in do_open
     h.request(req.get_method(), req.selector, req.data, headers,
@@ -27,12 +27,14 @@ ConnectionResetError: [Errno 104] Connection reset by peer
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/runner/work/chetek/chetek/herramientas/redes_auto.py", line 985, in <module>
+  File "/home/runner/work/chetek/chetek/herramientas/redes_auto.py", line 1125, in <module>
     {"generar": generar, "aprobar": aprobar, "resumen": resumen}[accion](carpeta)
-  File "/home/runner/work/chetek/chetek/herramientas/redes_auto.py", line 701, in aprobar
-    publicar_franjas(base, chat, dt.datetime.now(PY))
-  File "/home/runner/work/chetek/chetek/herramientas/redes_auto.py", line 799, in publicar_franjas
-    tg("sendMessage", {"chat_id": chat, "text": msg})
+  File "/home/runner/work/chetek/chetek/herramientas/redes_auto.py", line 237, in generar
+    _generar(base, chat)
+  File "/home/runner/work/chetek/chetek/herramientas/redes_auto.py", line 279, in _generar
+    mandar_a_telegram(chat, dia, piezas)
+  File "/home/runner/work/chetek/chetek/herramientas/redes_auto.py", line 445, in mandar_a_telegram
+    tg("sendPhoto", {"chat_id": chat, "caption": texto},
   File "/home/runner/work/chetek/chetek/herramientas/redes_auto.py", line 76, in tg
     r = _pedir(url + metodo, datos, archivos)
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -58,7 +60,7 @@ Traceback (most recent call last):
     raise URLError(err)
 urllib.error.URLError: <urlopen error [Errno 104] Connection reset by peer>
 
-getMe: {"username": "Chetek_aprobaciones_bot", "url": null, "pending_update_count": null, "last_error_message": null}
+getMe: <urlopen error [Errno 104] Connection reset by peer>
 getWebhookInfo: {"username": null, "url": "", "pending_update_count": 0, "last_error_message": null}
 TELEGRAM_CHAT_ID cargado: no
 META_TOKEN cargado: sí

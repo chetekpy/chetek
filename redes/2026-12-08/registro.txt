@@ -1,4 +1,0 @@
-2026-12-08T00:29-03:00 aprobar: 0 mensajes, 0 toques [], de otro chat: 0, webhook: ninguno
-2026-12-08T05:43-03:00 aprobar: 0 mensajes, 0 toques [], de otro chat: 0, webhook: ninguno
-2026-12-08T07:30-03:00 aprobar: 0 mensajes, 0 toques [], de otro chat: 0, webhook: ninguno
-2026-12-08T08:30-03:00 aprobar: 0 mensajes, 0 toques [], de otro chat: 0, webhook: ninguno
