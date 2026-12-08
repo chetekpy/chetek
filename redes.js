@@ -306,9 +306,9 @@
   // En Instagram y TikTok los enlaces del texto no se pueden tocar ("link en la bio/perfil");
   // en Facebook va el enlace completo con ?ref= para saber de dónde llegó cada registro.
   const enlace = (red) => `${(CFG.SITIO_URL || "").replace(/\/$/, "")}/?ref=${red}`;
-  const EMOJI = { heladeras: "🧊", lavarropas: "🫧", televisores: "📺", celulares: "📱", motos: "🏍️", sommiers: "🛏️", muebles: "🛋️", aires: "❄️" };
+  const EMOJI = { heladeras: "🧊", lavarropas: "🫧", televisores: "📺", celulares: "📱", motos: "🏍️", sommiers: "🛏️", muebles: "🛋️", aires: "❄️", audio: "🔊" };
   const ETIQ_CAT = { heladeras: "#heladeras", lavarropas: "#lavarropas", televisores: "#smarttv", celulares: "#celulares",
-    motos: "#motos", sommiers: "#sommier", muebles: "#muebles", aires: "#aireacondicionado" };
+    motos: "#motos", sommiers: "#sommier", muebles: "#muebles", aires: "#aireacondicionado", audio: "#audio" };
   let N_TIENDAS = 12;
   const semilla = (iso) => Math.floor(Date.parse(iso || "2026-01-01") / 864e5);
   const elegir = (lista, n) => lista[((n % lista.length) + lista.length) % lista.length];
@@ -325,7 +325,8 @@
   }
   const aviso = () => `Precios de las webs de cada tienda${FECHA ? " al " + FECHA : ""}; pueden cambiar, confirmá antes de comprar.`;
   const NUEVO = { heladeras: "una heladera nueva", lavarropas: "un lavarropas nuevo", televisores: "una tele nueva",
-    celulares: "un celular nuevo", motos: "una moto nueva", sommiers: "un sommier nuevo", muebles: "muebles nuevos", aires: "un aire nuevo" };
+    celulares: "un celular nuevo", motos: "una moto nueva", sommiers: "un sommier nuevo", muebles: "muebles nuevos", aires: "un aire nuevo",
+    audio: "un parlante nuevo" };
 
   // Estilo C (elegido por Stefan): tono positivo, sin "te están cobrando de más".
   const GANCHOS_SEMANA = [
