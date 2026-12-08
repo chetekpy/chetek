@@ -25,3 +25,27 @@ def test_no_es_audio():
     for t in NO:
         assert detectar_categoria(t, None) != "audio", t
     assert detectar_categoria(NO[-1], None) == "televisores"
+
+
+def _o(tienda, titulo, precio):
+    from chetek.models import Oferta
+    return Oferta(tienda=tienda, sku_tienda=titulo, titulo=titulo, url="https://x/" + tienda, precio_contado=precio)
+
+
+def test_agrupa_mismo_parlante():
+    from chetek.match import agrupar
+    g = agrupar([_o("alex", "Parlante JBL Flip 6 Negro", 900_000), _o("tupi", "PARLANTE JBL FLIP6 BLUETOOTH", 950_000),
+                 _o("olier", "Parlante JBL Flip 5 Azul", 700_000)])
+    audio = sorted(sorted(x.tiendas) for x in g if x.categoria == "audio")
+    assert audio == [["alex", "tupi"], ["olier"]]
+    assert any(x.nombre.startswith("Parlante JBL Flip 6") for x in g)
+
+
+def test_agrupa_por_codigo_y_no_mezcla_tipos():
+    from chetek.match import agrupar
+    g = agrupar([_o("alex", "Barra de sonido Samsung HW-B450 2.1", 1_500_000),
+                 _o("nissei", "Soundbar Samsung HW-B450/ZP Bluetooth", 1_450_000),
+                 _o("tupi", "Auricular JBL Tune 520BT Negro", 400_000), _o("olier", "AURICULAR JBL TUNE 520 BT AZUL", 390_000),
+                 _o("bristol", "Parlante JBL Go 4", 300_000), _o("alex", "Auricular JBL Tune 720BT", 600_000)])
+    audio = sorted(sorted(x.tiendas) for x in g if x.categoria == "audio")
+    assert audio == [["alex"], ["alex", "nissei"], ["bristol"], ["olier", "tupi"]]

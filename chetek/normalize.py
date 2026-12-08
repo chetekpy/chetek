@@ -351,6 +351,15 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
         t = re.sub(r"\bs\s*/\s*pt\b|\bsin pt\b", " ", t)  # "S/PT" = sin pillow top (el modelo común)
         if re.search(r"\b(premium|top plus)\b", t):
             t = re.sub(r"\bpt\b", " ", t)  # Koala Premium y Top Plus siempre son pillow top
+    if cat == "audio":
+        # "FLIP6" -> "flip 6", "520 BT" -> "520bt"; sin canales ("2.1", "5.1") ni palabras del tipo de equipo
+        t = re.sub(r"\b(flip|charge|go|clip|pulse|xtreme|encore|boombox)(\d)\b", r"\1 \2", t)
+        t = re.sub(r"\b(\d{3})\s+bt\b", r"\1bt", t)
+        t = re.sub(r"\b\d\.\d(\.\d)?\b", " ", t)
+        quitar |= {"parlante", "parlantes", "portatil", "bluetooth", "inalambrico", "inalambricos", "barra", "de", "sonido",
+                   "soundbar", "auricular", "auriculares", "audifono", "audifonos", "minicomponente", "mini", "componente",
+                   "torre", "home", "theater", "theatre", "speaker", "con", "sistema", "micro", "headphones", "headset",
+                   "over", "ear", "in", "on", "tws", "true", "wireless", "zp", "zs", "zl"}
     if cat == "televisores":
         # Lo que unas tiendas dicen y otras no ("Frameless", "C/Chromecast incluido"): no es el modelo
         quitar |= {"frameless", "chromecast", "cromecast", "incluido", "integrado", "wifi", "bluetooth", "hdmi", "usb",
