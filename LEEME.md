@@ -124,6 +124,14 @@ El agente de redes corre solo en GitHub (`redes-agente.yml`). Desde el 05/12/202
   (por ejemplo, falta un permiso), el resumen lo dice en vez de fallar.
 - Para cambiar horarios: `herramientas/redes_eleccion.py` (`FRANJAS`, `FRANJA_CARRUSEL`), `herramientas/redes_auto.py` (`MARCA_CADA_H`, `FRANJA_HORA`) y el comentario del cron en `.github/workflows/redes-agente.yml`.
 
+### Reels (a mano)
+
+Los reels no los hace el agente: se arman en la PC (carpeta `Chetek/Redes/reels/`, fuera del repo) con Remotion.
+- **Mascota:** Olfita, una perrita, con su lupa Lupi. Voz en off: Tania (`es-PY-TaniaNeural`, edge-tts).
+- Cada reel lleva portada propia y el primer cuadro ya muestra el gancho.
+- Se publican desde Meta Business Suite (Facebook e Instagram juntos) con la etiqueta "Hecho con IA".
+- Reel 01 "Qué es Chetek" publicado el 08/12/2026.
+
 ## Siguiente paso
 
 Hacer la **app para el usuario final**: una aplicación donde cualquier persona busque un producto y vea en qué tienda le conviene comprarlo, al contado o en cuotas.
