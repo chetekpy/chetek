@@ -23,6 +23,10 @@ SLUG_CATEGORIAS = {
         r"modular|banqueta|taburete|baul|chaise|esquinero|cristalero|cristalera|botinero|zapatero|zapatera|vajillero|armario|gavetero|cajonero|archivador|"
         r"panel-(?:de-|para-)?tv|mueble|cajonera|cuna|futon|recibidor|butaca|mecedora|divan|camarote|cucheta|repisa|"
         r"alacena|bajo-mesada|tocador|chiffonier|chifonier|banco)(-|$)", re.I),
+    # Audio (08/12/2026): parlantes, minicomponentes, barras de sonido, home theater y auriculares
+    "audio": re.compile(r"^(parlantes?|altavoz|speaker|torre-de-(sonido|audio)|mini-?componentes?|micro-?sistema|"
+                        r"barra-de-sonido|soundbar|home-theat(er|re)|auricular(es)?|audifonos?|headset|airpods|"
+                        r"jbl|galaxy-buds)(-|$)", re.I),
 }
 TODAS = list(SLUG_CATEGORIAS)
 

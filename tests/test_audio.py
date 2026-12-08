@@ -49,3 +49,23 @@ def test_agrupa_por_codigo_y_no_mezcla_tipos():
                  _o("bristol", "Parlante JBL Go 4", 300_000), _o("alex", "Auricular JBL Tune 720BT", 600_000)])
     audio = sorted(sorted(x.tiendas) for x in g if x.categoria == "audio")
     assert audio == [["alex"], ["alex", "nissei"], ["bristol"], ["olier", "tupi"]]
+
+
+def test_precio_minimo_solo_en_una_tienda():
+    from chetek.match import Grupo
+    from chetek.report import exclusivas
+
+    def g(nombre, precio):
+        return Grupo(clave=nombre, categoria="audio", nombre=nombre, ofertas=[_o("alex", nombre, precio)])
+
+    quedan = {x.nombre for x in exclusivas([g("Auricular JBL A", 120_000), g("Auricular JBL B", 160_000),
+                                            g("Parlante JBL C", 110_000), g("Parlante JBL D", 90_000)])}
+    assert quedan == {"Auricular JBL B", "Parlante JBL C"}
+
+
+def test_slug_de_audio():
+    from chetek.collectors.base import SLUG_CATEGORIAS
+    p = SLUG_CATEGORIAS["audio"]
+    assert all(p.search(s) for s in ["parlante-jbl-flip-6", "minicomponente-sony-mhc-v13", "barra-de-sonido-lg-s40t",
+                                     "auricular-jbl-tune-520bt", "home-theater-sony"])
+    assert not p.search("cable-auxiliar-3-5mm")
