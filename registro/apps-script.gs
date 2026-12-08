@@ -12,7 +12,7 @@ const COLUMNAS_VISTAS = ["Fecha", "Celular", "WhatsApp", "Producto", "Categoría
 const CLAVE_RESUMEN = "duWAKitRUKq8rdIQY50QgEt9";
 const COLUMNAS = ["Fecha", "Nombre", "Celular", "WhatsApp", "Quiere alertas", "Aceptó política", "Producto que miraba", "Llegó desde", "Versión política", "Correo (Google)"];
 // "Seguir con Google": mismo ID de cliente que GOOGLE_CLIENT_ID en web/config.js.
-const GOOGLE_CLIENT_ID = "";
+const GOOGLE_CLIENT_ID = "232041332201-e4pk7iac2i81650v44f000lvv0vj0g8t.apps.googleusercontent.com";
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
