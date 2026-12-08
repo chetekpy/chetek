@@ -109,7 +109,7 @@
    "franja": "13",
    "formato": "carrusel",
    "id": "2026-12-08-13-carrusel",
-   "estado": "aprobada",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/?ref=instagram",
    "textos": {
     "instagram": "👆 Link en la bio: miralo gratis en chetek.pages.dev\n\nLos precios de esta semana ✅ Comprá inteligente: Chetek compara las principales tiendas de Paraguay por vos.\n\n📺 TV Tokyo 32\" HD Google: desde 18 cuotas de Gs. 79.000\n📱 Xiaomi REDMI A5 64GB: desde 12 cuotas de Gs. 69.000\n📺 TV Hisense 32\" 32a4k: desde 18 cuotas de Gs. 75.000\n📱 Samsung A06 128GB: desde 18 cuotas de Gs. 59.000\n📺 TV Win 32\" 32fs: desde 18 cuotas de Gs. 80.000\n📱 Oppo A20 128GB: desde 12 cuotas de Gs. 79.000\n📺 TV Jam 32\" GTM5ULTRA32NSA: desde 15 cuotas de Gs. 103.000\n📱 Samsung A06 64GB: desde 12 cuotas de Gs. 79.000\n\n¿En qué tienda está cada uno, al contado y en cuotas? Miralo gratis.\n\n📌 Guardalo para cuando vayas a comprar.\n\nPrecios de las webs de cada tienda al 08/12/2026; pueden cambiar, confirmá antes de comprar.\n\n#Paraguay #ofertas #Chetek\n\n👆 Link en la bio",
@@ -129,11 +129,11 @@
     "https://chetek.pages.dev/redes/2026-12-08/13-carrusel/09.jpg",
     "https://chetek.pages.dev/redes/2026-12-08/13-carrusel/10.jpg"
    ],
-   "publicado": [],
-   "errores": [
-    "Instagram: 400: {\"error\":{\"message\":\"Media ID is not available\",\"code\":9007,\"type\":\"OAuthException\",\"error_subcode\":2207027,\"is_transient\":false,\"error_user_msg\":\"El contenido multimedia no está listo para publicarse. Espera un momento.\",\"error_user_title\":\"No se puede publicar\",\"fbtrace_id\":\"A9wtwJi6hJPcweb6IZ2aR9t\"}}"
+   "publicado": [
+    "Carrusel de Instagram"
    ],
-   "cuando": "2026-12-08T13:33-03:00"
+   "errores": [],
+   "cuando": "2026-12-08T14:59-03:00"
   }
  ]
 }
