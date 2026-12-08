@@ -66,7 +66,7 @@
    "franja": "17",
    "formato": "enlace",
    "id": "2026-12-08-17-enlace",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/oppo-a20-128gb/?ref=facebook&v=2026-12-08-17-enlace",
    "textos": {
     "facebook": "📱 Oppo A20 128GB desde 12 cuotas de Gs. 79.000 👉 https://chetek.pages.dev/p/oppo-a20-128gb/?ref=facebook&v=2026-12-08-17-enlace\n\nComprá inteligente: Chetek compara 2 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n📌 Guardalo para cuando vayas a comprar.\n\nPrecios de las webs de cada tienda al 08/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/oppo-a20-128gb/?ref=facebook&v=2026-12-08-17-enlace",
@@ -79,7 +79,16 @@
     "https://chetek.pages.dev/redes/2026-12-08/17-enlace/enlace.jpg"
    ],
    "imagen_ig": "https://chetek.pages.dev/redes/2026-12-08/17-enlace/ig.jpg",
-   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-08/17-enlace/historia.jpg"
+   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-08/17-enlace/historia.jpg",
+   "solo_facebook": false,
+   "publicado": [
+    "Facebook (enlace)",
+    "Instagram (foto)",
+    "Historia de Facebook",
+    "Historia de Instagram"
+   ],
+   "errores": [],
+   "cuando": "2026-12-08T16:30-03:00"
   },
   {
    "producto": {
