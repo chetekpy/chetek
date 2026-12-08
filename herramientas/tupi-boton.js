@@ -3,7 +3,8 @@
 // No pide páginas por su cuenta ni toca nada del sitio.
 (function () {
   var CATS = { 443: "celulares", 461: "televisores", 209: "heladeras", 191: "lavarropas", 192: "lavarropas",
-               193: "lavarropas", 434: "motos", 393: "sommiers", 9: "muebles", 464: "muebles", 178: "aires" };
+               193: "lavarropas", 434: "motos", 393: "sommiers", 9: "muebles", 464: "muebles", 178: "aires",
+               439: "audio", 440: "audio", 441: "audio", 459: "audio" };
   // Sirve en cualquier página de Tupi con productos (categorías, búsquedas, filtros). Si la categoría es una de las
   // de Chetek se anota; si no, queda vacía y el recolector la deduce del nombre del producto (y descarta lo que no sirve).
   if (!/tupi\.com\.py/.test(location.hostname)) {

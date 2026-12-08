@@ -25,6 +25,7 @@ RUTAS = {
     "lavarropas": ["electrodomesticos-del-hogar/lavarropa-secarropa"],
     "sommiers": ["dormitorio/somieres"],
     "aires": ["electrodomesticos-del-hogar/aire-acondicionado"],
+    "audio": ["electronica-informatica/audio-y-sonido"],  # 08/12/2026
     "muebles": ["oficina", "dormitorio", "sala-star", "cocina-comedor", "jardin", "infantil"],
 }
 

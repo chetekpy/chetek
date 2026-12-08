@@ -31,8 +31,28 @@ MARCAS = [
     # muebles
     "guararapes", "henn", "politorno", "bechara", "kappesberg", "madesa", "artely", "movelmax", "nobile", "colibri",
     "tecnomobili", "poliman", "notavel", "lukaliam", "mobilarte", "deymar",
+    # audio (08/12/2026)
+    "jbl", "bose", "edifier", "soundcore", "anker", "skullcandy", "beats", "sennheiser", "hyperx", "logitech",
+    "redragon", "havit", "lenovo", "marshall", "harman", "klipsch", "pioneer", "kolke", "noga", "xtech", "sonos",
+    "xion", "cafini", "hp", "kingston", "dyson", "shokz", "qcy", "oraimo",
 ]
-ALIAS_MARCA = {"iphone": "apple", "redmi": "xiaomi", "poco": "xiaomi", "motostar": "star"}
+ALIAS_MARCA = {"iphone": "apple", "redmi": "xiaomi", "poco": "xiaomi", "motostar": "star", "anker": "soundcore"}
+
+# Audio (Stefan, 08/12/2026): parlantes, minicomponentes, barras de sonido, home theater y auriculares de marca.
+AUDIO_RE = (r"\b(parlantes?|altavoz|altavoces|speaker|torre de sonido|torre de audio|mini ?componentes?|"
+            r"micro ?sistema|barra de sonido|soundbar|home theat(er|re))\b|"
+            r"\bjbl (flip|charge|go|clip|boombox|partybox|xtreme|pulse|encore)\b|\bpartybox\b|\bxboom\b|"
+            r"\bsrs[ -]?x[a-z]?\d|\bmhc[ -]?[a-z]*\d")
+AURICULAR_RE = r"\b(auricular(es)?|audifonos?|headset|headphones?|earbuds|buds|airpods)\b"
+# Auriculares: solo de marca conocida (los genéricos "TWS" son muchos, baratos y no se pueden comparar)
+MARCAS_AURICULAR = {"jbl", "sony", "samsung", "apple", "xiaomi", "redmi", "huawei", "motorola", "philips", "panasonic",
+                    "lg", "skullcandy", "beats", "bose", "sennheiser", "edifier", "soundcore", "anker", "hyperx",
+                    "logitech", "redragon", "havit", "lenovo", "honor", "realme", "oppo", "marshall", "aiwa", "hp",
+                    "kingston", "dyson", "shokz", "qcy", "oraimo"}
+NO_AUDIO_RE = (r"\b(microfonos?|para auto|automotriz|autoradio|auto radio|estereo para|soporte|cables?|fundas?|"
+               r"estuche|repuesto|adaptador)\b")
+# Combos que empiezan con otro producto ("TV ... + barra de sonido de regalo") son de ese producto
+OTRO_PRODUCTO_RE = r"(tv|televisor|smart tv|celular|smartphone|notebook|heladera|lavarropas?)\b"
 
 # Palabras de mueble (living, dormitorio, comedor, oficina). Stefan, 30/11/2026.
 MUEBLE_RE = (r"living|sofas?|sofa cama|sillon(es)?|poltronas?|puff|mesas?|mesitas?|sillas?|comedor|aparador|racks?|"
@@ -98,6 +118,7 @@ class Atributos:
     codigo_modelo: Optional[str]
     capacidad: Optional[int] = None  # litros (heladeras), kg (lavarropas), cc (motos)
     medida: Optional[str] = None     # sommiers: "140x190" en cm
+    tipo: Optional[str] = None       # audio: "Parlante", "Minicomponente", "Barra de sonido", "Home theater", "Auricular"
 
     @property
     def variantes(self) -> frozenset[str]:
@@ -211,9 +232,33 @@ def _clase_aire(t: str) -> str:
     return f"{tipo}-{'inverter' if inverter else 'on-off'}"
 
 
+def _es_audio(tt: str) -> bool:
+    if re.match(OTRO_PRODUCTO_RE, tt) or re.search(NO_AUDIO_RE, tt):
+        return False
+    if re.search(AUDIO_RE, tt):
+        return True
+    return bool(re.search(AURICULAR_RE, tt)) and any(tok in MARCAS_AURICULAR for tok in tt.split())
+
+
+def tipo_audio(t: str) -> str:
+    """Tipo de equipo de audio, para el nombre del producto."""
+    if re.search(AURICULAR_RE, t) and not re.search(r"\b(parlantes?|speaker|altavoz)\b", t):
+        return "Auricular"
+    if re.search(r"\bhome theat(er|re)\b", t):
+        return "Home theater"
+    if re.search(r"\b(barra de sonido|soundbar)\b", t):
+        return "Barra de sonido"
+    if re.search(r"\b(mini ?componentes?|micro ?sistema)\b|\bmhc[ -]?[a-z]*\d", t):
+        return "Minicomponente"
+    return "Parlante"
+
+
 def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
     t = limpiar(f"{titulo} {categoria_tienda or ''}")
     tt = limpiar(titulo)
+    # "Celular ... + auricular de regalo": lo que viene después del "+" es el regalo
+    if _es_audio(limpiar(titulo.split("+")[0])):
+        return "audio"
     # "Cama sommier ..." (Tupi) es un sommier, no un mueble
     if re.match(r"(cama |juego (de )?)?(sommier|somier)\b", tt):
         return "sommiers"
@@ -308,6 +353,15 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
         t = re.sub(r"\bs\s*/\s*pt\b|\bsin pt\b", " ", t)  # "S/PT" = sin pillow top (el modelo común)
         if re.search(r"\b(premium|top plus)\b", t):
             t = re.sub(r"\bpt\b", " ", t)  # Koala Premium y Top Plus siempre son pillow top
+    if cat == "audio":
+        # "FLIP6" -> "flip 6", "520 BT" -> "520bt"; sin canales ("2.1", "5.1") ni palabras del tipo de equipo
+        t = re.sub(r"\b(flip|charge|go|clip|pulse|xtreme|encore|boombox)(\d)\b", r"\1 \2", t)
+        t = re.sub(r"\b(\d{3})\s+bt\b", r"\1bt", t)
+        t = re.sub(r"\b\d\.\d(\.\d)?\b", " ", t)
+        quitar |= {"parlante", "parlantes", "portatil", "bluetooth", "inalambrico", "inalambricos", "barra", "de", "sonido",
+                   "soundbar", "auricular", "auriculares", "audifono", "audifonos", "minicomponente", "mini", "componente",
+                   "torre", "home", "theater", "theatre", "speaker", "con", "sistema", "micro", "headphones", "headset",
+                   "over", "ear", "in", "on", "tws", "true", "wireless", "zp", "zs", "zl"}
     if cat == "televisores":
         # Lo que unas tiendas dicen y otras no ("Frameless", "C/Chromecast incluido"): no es el modelo
         quitar |= {"frameless", "chromecast", "cromecast", "incluido", "integrado", "wifi", "bluetooth", "hdmi", "usb",
@@ -320,6 +374,8 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
     t2 = re.sub(r"\b\d+(?:[.,]\d+)?\s*(?:l|lt|lts|litros?|kg|kgs|kilos?|cc|cm|mts?|m)\b", " ", t2)
     if cat != "motos":  # en motos "TL200-XPERT" son dos palabras
         t2 = re.sub(r"(?<=[a-z])-(?=\d)|(?<=\d)-(?=[a-z])", "", t2)  # DC-44 -> dc44
+    if cat == "audio":  # potencia, pulgadas del parlante y "BT"/"RMS" no son el modelo ("200W RMS", '6.5"')
+        t2 = re.sub(r"\b\d+(?:[.,]\d+)?\s*(?:w|watts?|\")(?=\s|$)|\b(bt|rms|fm|usb)\b", " ", t2)
     modelo = tuple(tok for tok in t2.replace("-", " ").split() if tok not in quitar)
     if cat == "motos":
         # "Full" es otra versión (Free vs Free Full); el tipo de moto (rutera, trail...) cada tienda lo escribe distinto
@@ -341,4 +397,4 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
             break
     if cat in ("sommiers", "motos"):
         codigo = None
-    return Atributos(cat, m, alm, ram, pulg, modelo, codigo, cap, med)
+    return Atributos(cat, m, alm, ram, pulg, modelo, codigo, cap, med, tipo_audio(t) if cat == "audio" else None)

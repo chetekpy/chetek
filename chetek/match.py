@@ -83,6 +83,17 @@ def _mismo_tv(a: Atributos, b: Atributos) -> bool:
     return bool(a.modelo_tokens) and set(a.modelo_tokens) == set(b.modelo_tokens)
 
 
+def _mismo_audio(a: Atributos, b: Atributos) -> bool:
+    """Audio: el código de modelo manda (HW-B450, SRS-XB100, 520BT); si falta, los mismos tokens (Flip 6, Go 4)."""
+    ka, kb = _codigo_base(a.codigo_modelo), _codigo_base(b.codigo_modelo)
+    if ka and kb:
+        return ka == kb
+    if ka or kb:  # uno con código y otro sin: el código tiene que estar entre los tokens del otro
+        cod, otro = (ka, b) if ka else (kb, a)
+        return cod.lower() in "".join(otro.modelo_tokens)
+    return bool(a.modelo_tokens) and set(a.modelo_tokens) == set(b.modelo_tokens)
+
+
 def _mismos_tokens(a: Atributos, b: Atributos) -> bool:
     if a.variantes != b.variantes or not a.modelo_tokens or not b.modelo_tokens:
         return False
@@ -115,7 +126,7 @@ def _mismo_aire(a: Atributos, b: Atributos) -> bool:
 
 
 COMPARADORES = {"cel": _mismo_celular, "tv": _mismo_tv, "electro": _mismo_electro, "tokens": _mismo_por_tokens,
-                "aire": _mismo_aire}
+                "aire": _mismo_aire, "audio": _mismo_audio}
 NOMBRE_TIPO_AIRE = {"split": "Split", "piso-techo": "Piso Techo", "cassette": "Cassette", "ducto": "Ducto",
                     "portatil": "Portátil", "ventana": "Ventana", "multi-split": "Multi Split"}
 
@@ -172,6 +183,8 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
             bloques[("aire", a.marca, a.capacidad, a.medida)].append(i)
         elif a.categoria == "muebles" and a.marca:
             bloques[("tokens", "muebles", a.marca)].append(i)
+        elif a.categoria == "audio" and a.marca:
+            bloques[("audio", a.marca, a.tipo)].append(i)
 
     for (tipo, *_), idx in bloques.items():
         cmp = COMPARADORES[tipo]
@@ -218,6 +231,10 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
             clase = "Inverter" if medida.endswith("-inverter") else "On/Off"
             marca = {"hdplay": "HD Play", "jet": "JET", "vcp": "VCP", "lg": "LG", "tcl": "TCL"}.get(a.marca, a.marca.title())
             nombre = f"Aire {marca} {NOMBRE_TIPO_AIRE.get(tipo, tipo.title())} {a.capacidad} BTU {clase}"
+        elif a.categoria == "audio" and a.marca:
+            marca = {"jbl": "JBL", "lg": "LG"}.get(a.marca, a.marca.title())
+            modelo = a.codigo_modelo or " ".join(a.modelo_tokens).title()
+            nombre = f"{a.tipo} {marca} {modelo}"
         else:
             nombre = Counter(ofertas[i].titulo for i in idx).most_common(1)[0][0]
         g = Grupo(clave=f"g{raiz}", categoria=a.categoria, nombre=" ".join(nombre.split()),
