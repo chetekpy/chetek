@@ -152,10 +152,16 @@
   function tarjeta(ctx, W, H, extra, p, im) {
     const cx = 60, cw = W - 120, cy = 170 + extra, ch = 1000;
     caja(ctx, cx, cy, cw, ch, 36, "#fff");
-    foto(ctx, im, cx + 60, cy + 40, cw - 120, 420, p.categoria);
-    let y = texto(ctx, catNombre(p), cx + 50, cy + 490, { size: 28, peso: 700, color: VERDE });
+    // 09/12: con nombre de 2 líneas y cuota, "por mes (N cuotas)" quedaba debajo del botón: se achica la foto
+    // y el monto para que todo entre arriba del botón.
+    ctx.font = `800 56px ${FUENTE}`;
+    const apretado = lineas(ctx, p.nombre, cw - 100).length > 1 && cuotaGancho(p);
+    const fh = apretado ? 350 : 420;
+    foto(ctx, im, cx + 60, cy + 40, cw - 120, fh, p.categoria);
+    let y = texto(ctx, catNombre(p), cx + 50, cy + fh + 70, { size: 28, peso: 700, color: VERDE });
     y = texto(ctx, p.nombre, cx + 50, y + 10, { size: 56, peso: 800, ancho: cw - 100, max: 2 });
-    gancho(ctx, p, cx + 50, y + 24, { etiqueta: 36, grande: 100, chico: 36, color: VERDE_OSC, colorEt: GRIS, ancho: cw - 100 });
+    y = gancho(ctx, p, cx + 50, y + 24, { etiqueta: 36, grande: apretado ? 92 : 100, chico: 36, color: VERDE_OSC, colorEt: GRIS, ancho: cw - 100 });
+    if (y > cy + ch - 176) console.warn("redes: texto de la tarjeta toca el botón", p.nombre);
     boton(ctx, cx + 40, cy + ch - 160, cw - 80, 124, 50, BOTON_TARJETA);
   }
 
