@@ -10,7 +10,7 @@ historial/*.csv). Así, un producto que alguna vez salió en la primera página 
 aunque Chacomer lo haya movido a la página 2. Las fichas de producto (.html) sí están permitidas.
 
 Además, Stefan pega a mano enlaces de productos en una planilla de Google ("Chetek - enlaces de
-Chacomer", compartida como "cualquier persona con el enlace puede ver"). Cada recolección (martes y jueves) se leen esas
+Chacomer", compartida como "cualquier persona con el enlace puede ver"). Cada recolección (viernes) se leen esas
 fichas y se publica reporte/chacomer-enlaces.csv con el estado de cada enlace, que la planilla
 muestra en su columna B (para avisar si un enlace dejó de funcionar).
 
@@ -107,7 +107,7 @@ PAGINAS_CATEGORIA = {
 _LINK_RE = re.compile(r'href="(https://www\.chacomer\.com\.py/[a-z0-9-]+\.html)"')
 
 
-SEMANAS_HISTORIAL = 16  # fotos (martes y jueves = ~8 semanas): un producto que no aparece en ellas (ej. dado de baja) deja de visitarse
+SEMANAS_HISTORIAL = 8  # fotos (una por viernes = ~8 semanas): un producto que no aparece en ellas (ej. dado de baja) deja de visitarse
 
 
 def urls_de_historial(csvs: list[str], tienda: str) -> set[str]:
