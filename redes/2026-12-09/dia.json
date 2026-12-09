@@ -10,7 +10,7 @@
    "franja": "10",
    "formato": "enlace",
    "id": "2026-12-09-10-enlace",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/tv-jam-32-gtm5ultra32nsa/?ref=facebook&v=2026-12-09-10-enlace",
    "textos": {
     "facebook": "📺 TV Jam 32\" GTM5ULTRA32NSA desde 15 cuotas de Gs. 103.000 👉 https://chetek.pages.dev/p/tv-jam-32-gtm5ultra32nsa/?ref=facebook&v=2026-12-09-10-enlace\n\nAntes de comprar, compará: Chetek compara 2 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n💬 Etiquetá a alguien que lo esté buscando.\n\nPrecios de las webs de cada tienda al 08/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/tv-jam-32-gtm5ultra32nsa/?ref=facebook&v=2026-12-09-10-enlace",
@@ -23,7 +23,16 @@
     "https://chetek.pages.dev/redes/2026-12-09/10-enlace/enlace.jpg"
    ],
    "imagen_ig": "https://chetek.pages.dev/redes/2026-12-09/10-enlace/ig.jpg",
-   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-09/10-enlace/historia.jpg"
+   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-09/10-enlace/historia.jpg",
+   "solo_facebook": false,
+   "publicado": [
+    "Facebook (enlace)",
+    "Instagram (foto)",
+    "Historia de Facebook",
+    "Historia de Instagram"
+   ],
+   "errores": [],
+   "cuando": "2026-12-09T11:18-03:00"
   },
   {
    "producto": {
