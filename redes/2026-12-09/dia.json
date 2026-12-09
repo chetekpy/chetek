@@ -109,7 +109,7 @@
    "franja": "20",
    "formato": "enlace",
    "id": "2026-12-09-20-enlace",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/samsung-a06-64gb/?ref=facebook&v=2026-12-09-20-enlace",
    "textos": {
     "facebook": "📱 Samsung A06 64GB desde 12 cuotas de Gs. 79.000 👉 https://chetek.pages.dev/p/samsung-a06-64gb/?ref=facebook&v=2026-12-09-20-enlace\n\nTu próxima compra, al mejor precio: Chetek compara 2 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n💬 ¿Qué estás por comprar? Contanos en los comentarios.\n\nPrecios de las webs de cada tienda al 08/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/samsung-a06-64gb/?ref=facebook&v=2026-12-09-20-enlace",
@@ -122,7 +122,17 @@
     "https://chetek.pages.dev/redes/2026-12-09/20-enlace/enlace.jpg"
    ],
    "imagen_ig": "https://chetek.pages.dev/redes/2026-12-09/20-enlace/ig.jpg",
-   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-09/20-enlace/historia.jpg"
+   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-09/20-enlace/historia.jpg",
+   "solo_facebook": false,
+   "publicado": [
+    "Facebook (enlace)",
+    "Historia de Facebook",
+    "Historia de Instagram"
+   ],
+   "errores": [
+    "Instagram: 403: {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"Restringimos ciertas actividades para proteger a nuestra comunidad. Avísanos si crees que cometimos un error.\",\"error_user_title\":\"Se bloqueó la acción\",\"fbtrace_id\":\"AzqKiO3OV8bl9OrQGVreRB-\"}}"
+   ],
+   "cuando": "2026-12-09T20:34-03:00"
   }
  ]
 }
