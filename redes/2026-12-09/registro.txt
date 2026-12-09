@@ -1,3 +1,0 @@
-2026-12-09T00:52-03:00 aprobar: 0 mensajes, 0 toques [], de otro chat: 0, webhook: ninguno
-2026-12-09T06:32-03:00 aprobar: 0 mensajes, 0 toques [], de otro chat: 0, webhook: ninguno
-2026-12-09T09:00-03:00 aprobar: 0 mensajes, 0 toques [], de otro chat: 0, webhook: no se pudo ver (<urlopen error [Errno 104] Connection reset by peer>)

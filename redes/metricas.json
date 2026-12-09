@@ -7,6 +7,14 @@
    "instagram": {
     "seguidores": 1
    }
+  },
+  "2026-12-08": {
+   "facebook": {
+    "seguidores": 8
+   },
+   "instagram": {
+    "seguidores": 1
+   }
   }
  },
  "piezas": {
@@ -149,32 +157,80 @@
    "texto": "🔥 Las 10 mejores ofertas de la semana en tiendas de Paraguay (28/11/2026)",
    "reacciones": 2,
    "comentarios": 0
+  },
+  "instagram:17957993472343955": {
+   "red": "instagram",
+   "fecha": "2026-12-08",
+   "texto": "🤫 Psst… solo para cazadores de ofertas.",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:17922546834463351": {
+   "red": "instagram",
+   "fecha": "2026-12-08",
+   "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:18106698209358246": {
+   "red": "instagram",
+   "fecha": "2026-12-08",
+   "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:17991911093880633": {
+   "red": "instagram",
+   "fecha": "2026-12-08",
+   "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:18016117049768417": {
+   "red": "instagram",
+   "fecha": "2026-12-08",
+   "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
+   "reacciones": 0,
+   "comentarios": 0
+  },
+  "instagram:18025661771950634": {
+   "red": "instagram",
+   "fecha": "2026-12-08",
+   "texto": "¿Pagar Gs. 552.000 de más por el mismo celular? 📱",
+   "reacciones": 0,
+   "comentarios": 0
   }
  },
- "actualizada": "2026-12-08T08:40-03:00",
+ "actualizada": "2026-12-09T09:02-03:00",
  "errores": [
-  "Facebook: alcance de la página: 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AVjFQJ1pf49c3ALJb6SEJJB\"}}",
-  "Instagram: alcance de la cuenta: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AIU46SkIT14GcS93xZlUvJ6\"}}",
+  "Facebook: alcance de la página: 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AroazIc6pqIYECV5SVhFIJr\"}}",
+  "Instagram: alcance de la cuenta: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AeNa2UK5WogKT6eK_M59Kyk\"}}",
   "Facebook: publicaciones: 400: {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https:\\/\\/developers.facebook.com\\/docs\\/apps\\/rev",
-  "Instagram: alcance de 18480410296187830: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ASTP79cubK0If_pZxcPv3Lf\"}}",
-  "Instagram: alcance de 17916702288592374: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AXOrltyXiuKxUw-6-oLjUwu\"}}",
-  "Instagram: alcance de 18139001635750312: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ADHolEVSlcxJHrVGXd-ob53\"}}",
-  "Instagram: alcance de 18096548582226170: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A23VQ7PmrddYTX8CYr5t_N5\"}}",
-  "Instagram: alcance de 18174201658479693: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AoqWf7Myd9kpV9ju9rwDaY6\"}}",
-  "Instagram: alcance de 18476461417186607: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AkLB1TRhMw-k6hqehukuaI-\"}}",
-  "Instagram: alcance de 18140368114637747: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AyAAB-2McsN6ObJZkWdMuAf\"}}",
-  "Instagram: alcance de 18122688764057927: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ARX_wSm3FNYtKthmAZ0dL71\"}}",
-  "Instagram: alcance de 18196995388397505: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Agq3jMx40UBr71wYnuYRoF4\"}}",
-  "Instagram: alcance de 18109161026344031: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AhTwKMSEbDDHEeDXh9ml4kk\"}}",
-  "Instagram: alcance de 18113674243934037: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ArhfZKbmv790GZMoH6_Zb9S\"}}",
-  "Instagram: alcance de 18420442810091566: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A1LG7-mFUEuV29StgQyBXQd\"}}",
-  "Instagram: alcance de 18128527714905843: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AbPgYlcFDSITHApfQbDnKM0\"}}",
-  "Instagram: alcance de 18171909619519319: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"APU_evpr3DvrupiXnzAUC3a\"}}",
-  "Instagram: alcance de 17911889511356531: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AAQuNkugv02uTql6AP_pXGp\"}}",
-  "Instagram: alcance de 18648536275026733: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ATcGxPxkd24smSaB99bqLcU\"}}",
-  "Instagram: alcance de 18120078947013153: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AseSPpRPuHTw-Ex8WcDd2ku\"}}",
-  "Instagram: alcance de 18652540426018579: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AhGFGM4bzB4V316J6AniQXI\"}}",
-  "Instagram: alcance de 18609791707070524: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AAeU11udmTXQ-VMsbc6eS3x\"}}",
-  "Instagram: alcance de 18180592510453893: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AUicSQpbHmP-gfUFUZTlBZ0\"}}"
+  "Instagram: alcance de 17957993472343955: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"APcWwhY_yexDeDIt5Z1jHwu\"}}",
+  "Instagram: alcance de 17922546834463351: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AI9Ca1eaxFX3bjK8cERtZkj\"}}",
+  "Instagram: alcance de 18106698209358246: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ADPa2LY1htw-DZf3ejUDq-c\"}}",
+  "Instagram: alcance de 17991911093880633: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A1zBvgGfqGrLgMe0rqDMePO\"}}",
+  "Instagram: alcance de 18016117049768417: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AEaR2vYKt2Y4SWM-SdAgDOW\"}}",
+  "Instagram: alcance de 18025661771950634: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AxylX3tUVyvlLW_Se1_XxP4\"}}",
+  "Instagram: alcance de 18480410296187830: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Asi_Ju1DBIT_cvuhnUIAvaQ\"}}",
+  "Instagram: alcance de 17916702288592374: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AkG0bNmlbLfV0o53v_LHX1S\"}}",
+  "Instagram: alcance de 18139001635750312: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AXPGREyFtDslL6dNdcy8JuG\"}}",
+  "Instagram: alcance de 18096548582226170: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AcQ-L91PreYfYOE_AX4-stI\"}}",
+  "Instagram: alcance de 18174201658479693: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A2izXh-sWyJoZr8JmJ4FEEa\"}}",
+  "Instagram: alcance de 18476461417186607: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A2Jt6KHVfP8gWoFWLU6DCPa\"}}",
+  "Instagram: alcance de 18140368114637747: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Asc1e05PoK9UxX11SulRWSO\"}}",
+  "Instagram: alcance de 18122688764057927: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AL61K6ao_1BF-AT0EaU4orC\"}}",
+  "Instagram: alcance de 18196995388397505: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Asz78HmkkGydL0mEBaynYlS\"}}",
+  "Instagram: alcance de 18109161026344031: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ao_ugsgkBYd0ht3hmoop-97\"}}",
+  "Instagram: alcance de 18113674243934037: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ayb59dI3I9GZ9LuIciOjjWr\"}}",
+  "Instagram: alcance de 18420442810091566: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ATEH2_PRFxoGXTg9Y-4-4vX\"}}",
+  "Instagram: alcance de 18128527714905843: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A1n1fzQ9nWCyZYS_K-mDe9A\"}}",
+  "Instagram: alcance de 18171909619519319: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A7oNouS60a5Q3uxbw323oVr\"}}",
+  "Instagram: alcance de 17911889511356531: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Au1QB_0l_uAVR82QS4uhLBC\"}}",
+  "Instagram: alcance de 18648536275026733: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AghV5yA-UYSqwoz22vTI-e1\"}}",
+  "Instagram: alcance de 18120078947013153: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A0VDob38YWOQuLTBcGAM1cl\"}}",
+  "Instagram: alcance de 18652540426018579: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AkmVt9Uc4cWP3maa--QCD85\"}}",
+  "Instagram: alcance de 18609791707070524: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ArTNzghYwvgm0zdVF6F3QNh\"}}",
+  "Instagram: alcance de 18180592510453893: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AiqnkxOThxOWhCRA86g1lFZ\"}}"
  ]
 }
