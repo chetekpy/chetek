@@ -76,7 +76,7 @@
    "franja": "17",
    "formato": "enlace",
    "id": "2026-12-09-17-enlace",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/tv-lg-32-32lr600bpsc/?ref=facebook&v=2026-12-09-17-enlace",
    "textos": {
     "facebook": "📺 TV Lg 32\" 32LR600BPSC desde 18 cuotas de Gs. 89.000 👉 https://chetek.pages.dev/p/tv-lg-32-32lr600bpsc/?ref=facebook&v=2026-12-09-17-enlace\n\nEncontralo más barato: Chetek compara 4 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n🔁 Compartilo con quien lo esté buscando.\n\nPrecios de las webs de cada tienda al 08/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/tv-lg-32-32lr600bpsc/?ref=facebook&v=2026-12-09-17-enlace",
@@ -89,7 +89,16 @@
     "https://chetek.pages.dev/redes/2026-12-09/17-enlace/enlace.jpg"
    ],
    "imagen_ig": "https://chetek.pages.dev/redes/2026-12-09/17-enlace/ig.jpg",
-   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-09/17-enlace/historia.jpg"
+   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-09/17-enlace/historia.jpg",
+   "solo_facebook": false,
+   "publicado": [
+    "Facebook (enlace)",
+    "Instagram (foto)",
+    "Historia de Facebook",
+    "Historia de Instagram"
+   ],
+   "errores": [],
+   "cuando": "2026-12-09T16:34-03:00"
   },
   {
    "producto": {
