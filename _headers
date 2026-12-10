@@ -1,5 +1,8 @@
 /reporte/*
   Cache-Control: public, max-age=600
+# Cloudflare no comprime text/csv; como text/plain sí (5 veces menos para bajar en el celular).
+/reporte/*.csv
+  Content-Type: text/plain; charset=utf-8
 /historial/*
   X-Robots-Tag: noindex
 /redes/*
