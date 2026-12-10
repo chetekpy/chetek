@@ -156,7 +156,10 @@
       // Página propia de un producto (p/<slug>/): ese producto primero y abajo otras ofertas de la semana.
       lista = [FIJO, ...OFERTAS.filter((p) => p !== FIJO).slice(0, 6)];
       $("titulo").textContent = FIJO.nombre;
-      $("nota").textContent = (FIJO.cuotaGancho ? `Cuotas desde ${D.gs(FIJO.cuotaGancho.monto)} por mes` : `Desde ${D.gs(FIJO.desde)} al contado`)
+      // En una sola tienda el precio se ve solo con registro (igual que en la tarjeta).
+      $("nota").textContent = FIJO.unica
+        ? "Por ahora lo encontramos en una sola tienda. " + (registrado() ? "Mirá el precio 👇" : "¿En cuál y a qué precio? Miralo gratis 👇")
+        : (FIJO.cuotaGancho ? `Cuotas desde ${D.gs(FIJO.cuotaGancho.monto)} por mes` : `Desde ${D.gs(FIJO.desde)} al contado`)
         + `, en ${FIJO.ofertas.length} tiendas. ` +
         (registrado() ? "Mirá en cuál te conviene, al contado y en cuotas 👇" : "¿En cuál? Miralo gratis 👇");
     } else if (!q && !cat) {
