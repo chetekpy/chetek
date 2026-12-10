@@ -69,7 +69,17 @@
         <div class="caja"><div class="et">Más barato en cuotas</div><div class="pr">●● × Gs. ●●●.●●●</div><div class="ti">en 🔒 ●●●●●●</div></div>
       </div>`;
     }
-    // Registrado: primero las cuotas (04/12).
+    // Registrado: la misma cuota que se prometió antes del registro y en los anuncios, ahora con la tienda (10/12).
+    // Si en total conviene más una con tarjeta de banco, va como dato aparte.
+    const g = p.cuotaGancho;
+    if (g) {
+      return `<div class="mejores">
+        <div class="caja"><div class="et">Cuota más baja</div><div class="pr">${g.n} × ${D.gs(g.monto)}</div><div class="ti">con crédito de la tienda en <b>${esc(g.oferta.tiendaNombre)}</b></div>${q && q.conTarjeta
+          ? `<div class="ti">Con tarjeta de banco: ${nCuotas(q)} cuotas sin intereses en <b>${esc(q.tiendaNombre)}</b></div>` : ""}</div>
+        <div class="caja"><div class="et">Más barato al contado</div><div class="pr">${D.gs(c.contado)}</div><div class="ti">en <b>${esc(p.dondeContado)}</b></div></div>
+      </div>`;
+    }
+    // Sin cuota de crédito propio en stock: lo más barato en cuotas que haya.
     return `<div class="mejores">
         <div class="caja"><div class="et">Más barato en cuotas</div>${q
           ? (q.conTarjeta

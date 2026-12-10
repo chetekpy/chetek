@@ -74,7 +74,7 @@
         const m = /(\d+)\s*x\s*Gs\.?\s*([\d.]+)/i.exec(o.cuota);
         if (!m) continue;
         const n = +m[1], monto = +m[2].replace(/\./g, "");
-        if (!g.cuotaGancho || monto < g.cuotaGancho.monto || (monto === g.cuotaGancho.monto && n < g.cuotaGancho.n)) g.cuotaGancho = { n, monto };
+        if (!g.cuotaGancho || monto < g.cuotaGancho.monto || (monto === g.cuotaGancho.monto && n < g.cuotaGancho.n)) g.cuotaGancho = { n, monto, oferta: o };
       }
       const delataCuota = (o) => g.cuotaGancho && o.cuota && o.cuota.replace(/\./g, "").includes(String(g.cuotaGancho.monto));
       // Fotos solo de tiendas más caras que el "desde" (y que no sean la de la cuota más baja): la foto de la más
