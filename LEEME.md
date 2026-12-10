@@ -129,6 +129,15 @@ El agente de redes corre solo en GitHub (`redes-agente.yml`). Desde el 05/12/202
   (por ejemplo, falta un permiso), el resumen lo dice en vez de fallar.
 - Para cambiar horarios: `herramientas/redes_eleccion.py` (`FRANJAS`, `FRANJA_CARRUSEL`), `herramientas/redes_auto.py` (`MARCA_HORAS`, `FRANJA_HORA`) y el comentario del cron en `.github/workflows/redes-agente.yml`.
 
+## Anuncios pagados (Meta)
+
+- **Primera prueba:** del 10/12/2026 a las 13:00 al 24/12/2026 a las 13:00. USD 3 por día, con un límite de USD 42 más IVA. Mujeres de 25 a 55 años, en Paraguay.
+- **Tres anuncios con Olfita y Lupi:** celular y heladera (video con voz y música original) y lavarropas (imagen). Cada uno abre la página de su producto.
+- **Cómo se mide:** por el origen del registro en la planilla (`ads-celular`, `ads-heladera`, `ads-lavarropas`). La web no tiene píxel de Meta.
+- **Al terminar:** 28 registros o más, seguir; de 14 a 27, cambiar las piezas o el formulario; menos de 14, cortar.
+- **Después de cada recolección:** revisar las tres cuotas. Si una cambió, pausar ese anuncio y corregirlo.
+- En la web, después de registrarse, se destaca la misma cuota que promete el anuncio (la más baja con crédito de la tienda, en stock). Las cuotas con tarjeta de banco van debajo.
+
 ## Siguiente paso
 
 Hacer la **app para el usuario final**: una aplicación donde cualquier persona busque un producto y vea en qué tienda le conviene comprarlo, al contado o en cuotas.
