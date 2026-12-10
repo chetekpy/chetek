@@ -6,6 +6,7 @@
   const registrado = () => { try { return !!localStorage.getItem(CLAVE); } catch { return false; } };
   // Celular guardado al registrarse (solo quienes aceptaron la política v3 o posterior).
   const celGuardado = () => { try { return (JSON.parse(localStorage.getItem(CLAVE)) || {}).cel || ""; } catch { return ""; } };
+  const ESPERA_REGISTRO = 4000; // milisegundos
   const vistos = new Set();
   // Anota en la planilla qué producto abrió la persona registrada (una vez por producto en cada visita).
   function anotarVista(p) {
@@ -243,7 +244,11 @@
       origen, politica: "v6-2026-12",
     });
     try {
-      await fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", body: datos });
+      // 10/12: Google a veces tarda o no contesta (navegador de Facebook en iPhone). Se espera hasta 4 segundos y se
+      // muestran los precios igual; el envío no se corta, sigue de fondo. Si falla antes, se avisa.
+      const envio = fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", body: datos, keepalive: true });
+      await Promise.race([envio, new Promise((listo) => setTimeout(listo, ESPERA_REGISTRO))]);
+      envio.catch(() => {});
       try { localStorage.setItem(CLAVE, JSON.stringify({ t: Date.now(), cel })); } catch {}
       $("modal").classList.remove("on");
       const id = pendiente && pendiente.dataset.id;
