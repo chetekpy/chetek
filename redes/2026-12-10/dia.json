@@ -106,7 +106,7 @@
    "franja": "20",
    "formato": "enlace",
    "id": "2026-12-10-20-enlace",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/tv-fama-32-tvf32el2/?ref=facebook&v=2026-12-10-20-enlace",
    "textos": {
     "facebook": "📺 TV Fama 32\" TVF32EL2 desde 18 cuotas de Gs. 65.000 👉 https://chetek.pages.dev/p/tv-fama-32-tvf32el2/?ref=facebook&v=2026-12-10-20-enlace\n\nAntes de comprar, compará: Chetek compara 2 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n💬 Etiquetá a alguien que lo esté buscando.\n\nPrecios de cada tienda al 10/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/tv-fama-32-tvf32el2/?ref=facebook&v=2026-12-10-20-enlace",
@@ -119,7 +119,14 @@
     "https://chetek.pages.dev/redes/2026-12-10/20-enlace/enlace.jpg"
    ],
    "imagen_ig": "https://chetek.pages.dev/redes/2026-12-10/20-enlace/ig.jpg",
-   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-10/20-enlace/historia.jpg"
+   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-10/20-enlace/historia.jpg",
+   "solo_facebook": false,
+   "publicado": [
+    "Facebook (enlace)",
+    "Historia de Facebook"
+   ],
+   "errores": [],
+   "cuando": "2026-12-10T20:44-03:00"
   },
   {
    "franja": "13",
