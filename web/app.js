@@ -28,7 +28,7 @@
     return valor;
   })();
 
-  let PRODS = [], UNICAS = [], OFERTAS = [], cat = "", pendiente = null, FIJO = null;
+  let PRODS = [], UNICAS = [], faltanUnicas = true, OFERTAS = [], cat = "", pendiente = null, FIJO = null;
   const PRODUCTO = window.CHETEK_PRODUCTO || null; // lo pone la página p/<slug>/index.html
   const PASO = 100;
   let limite = PASO;
@@ -169,10 +169,11 @@
       lista = PRODS.concat(UNICAS).filter((p) => (!cat || p.categoria === cat) && pal.every((w) => p.texto.includes(w)))
         .sort((a, b) => b.ofertas.length - a.ofertas.length || a.mejorContado.contado - b.mejorContado.contado);
       $("titulo").textContent = cat && !q ? D.CATEGORIAS[cat] : "Resultados";
-      $("nota").textContent = lista.length ? `${lista.length} producto${lista.length > 1 ? "s" : ""}.` : "";
+      $("nota").textContent = faltanUnicas ? "Buscando en más productos..." : lista.length ? `${lista.length} producto${lista.length > 1 ? "s" : ""}.` : "";
     }
     // Todos los productos, de a 100 con un botón "Ver más" para que la página no se ponga lenta.
     let html = lista.length ? lista.slice(0, limite).map(tarjeta).join("")
+      : faltanUnicas ? `<div class="cargando"><img src="img/lupi.webp" width="71" height="74" alt=""><br>Lupi está buscando los mejores precios...</div>`
       : `<div class="vacio"><img src="img/olfita-sorprendida.webp" width="110" height="133" alt="Olfita sorprendida"><br>No encontramos ese producto todavía. Probá con otra palabra (por ejemplo, solo la marca).</div>`;
     if (lista.length > limite) {
       html += `<button class="btn sec mas" type="button" id="mas">Ver más (${lista.length - limite} productos más)</button>`;
@@ -286,8 +287,20 @@
   $("form").addEventListener("submit", registrar);
   $("cerrar").addEventListener("click", () => { $("modal").classList.remove("on"); pendiente = null; });
 
-  D.cargar().then(({ prods, unicas, fecha }) => {
-    PRODS = prods; UNICAS = unicas || []; OFERTAS = D.mejoresOfertas(prods);
+  // Llegó la segunda lista (productos de una sola tienda): se suma sin cerrar lo que la persona tenga abierto.
+  function sumarUnicas(unicas) {
+    UNICAS = unicas; faltanUnicas = false;
+    chips();
+    if (!$("q").value.trim() && !cat) return; // la portada no los muestra
+    const abiertos = [...document.querySelectorAll(".prod")].filter((a) => a.querySelector(".detalle").innerHTML).map((a) => a.dataset.id);
+    mostrar();
+    for (const a of document.querySelectorAll(".prod")) if (abiertos.includes(a.dataset.id)) abrir(a);
+  }
+
+  D.cargar().then(async ({ prods, unicas, fecha }) => {
+    PRODS = prods; OFERTAS = D.mejoresOfertas(prods);
+    // Página de un producto que no está en la primera lista: puede ser de una sola tienda, hay que esperar la segunda.
+    if (PRODUCTO && !PRODS.some((p) => p.nombre === PRODUCTO.nombre)) { UNICAS = await unicas; faltanUnicas = false; }
     if (fecha) $("fecha").textContent = ` el ${D.fechaLinda(fecha)}`;
     if (params.get("q")) $("q").value = params.get("q");
     if (D.CATEGORIAS[params.get("cat")]) cat = params.get("cat");  // viene de una página /cuotas/<categoría>/
@@ -304,5 +317,6 @@
     }
     chips(); mostrar();
     if (FIJO && registrado()) { const art = document.querySelector(`.prod[data-id="${CSS.escape(FIJO.id)}"]`); if (art) abrir(art); }
+    if (faltanUnicas) unicas.then(sumarUnicas);
   }).catch(() => { $("lista").innerHTML = ""; $("nota").textContent = "No pudimos cargar los precios. Probá recargar la página en un rato."; });
 })();

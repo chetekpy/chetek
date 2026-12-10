@@ -117,7 +117,8 @@
       fetch("reporte/info.json", { cache: "no-cache" }).then((r) => (r.ok && (r.headers.get("content-type") || "").includes("json") ? r.json() : {})).catch(() => ({})),
     ]);
     // Productos que vende una sola tienda (ej. motos Buler de Bristol): sección aparte, sin comparación.
-    const unicas = await fetch("reporte/exclusivas.csv", { cache: "no-cache" })
+    // Es la lista más pesada: va como promesa, para mostrar las ofertas sin esperarla.
+    const unicas = fetch("reporte/exclusivas.csv", { cache: "no-cache" })
       .then((r) => (r.ok && !(r.headers.get("content-type") || "").includes("text/html") ? r.text() : ""))
       .then((t) => (t.trim() ? armarProductos(parseCSV(t), true) : [])).catch(() => []);
     const prods = armarProductos(parseCSV(csv));
