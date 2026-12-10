@@ -715,3 +715,18 @@ def test_hidrolavadoras_no_son_lavarropas():
         assert detectar_categoria(t, None) == "otros", t
     for t in ["LAVADORA HISENSE WF1I6041BW INVERTER CARGA FRONTAL 6 KG BLANCO", "Lavadora LG Carga Superior WT9MVTB 9Kg Negro"]:
         assert detectar_categoria(t, None) == "lavarropas", t
+
+
+def test_pits():
+    import json
+    from chetek.collectors import pits
+    d = json.loads((FX / "pits_grilla.json").read_text(encoding="utf-8"))
+    os_ = [pits.producto_a_oferta(p, "pits", "https://www.pits.com.py") for p in d["productos"]]
+    assert all(os_) and d["total"] > len(os_)
+    o = os_[0]
+    assert o.url.startswith("https://www.pits.com.py/producto/") and o.imagen.startswith("https://www.pits.com.py/")
+    assert o.planes and o.planes[-1].n_cuotas == 16 and o.planes[-1].tipo == "propia"
+    assert o.en_stock is True  # "pedido" (entrega en 7 días) se puede comprar
+    assert pits.producto_a_oferta({"slug": "x", "precioFinal": 0}, "pits", "b") is None
+    agotado = pits.producto_a_oferta({"slug": "x", "precioFinal": 100, "disponible": False, "estado": "agotado"}, "pits", "b")
+    assert agotado.en_stock is False

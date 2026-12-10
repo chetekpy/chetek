@@ -28,6 +28,7 @@ Categorías: celulares, televisores, heladeras, lavarropas, motos, sommiers y mu
 | Big Center | WordPress + WooCommerce | páginas de categoría `/categoria-producto/.../page/N/` (la API de WooCommerce da 403; robots.txt prohíbe `perpage=` y `/tienda/page/`) | propias (3 a 12 cuotas) |
 | Mecal | Porta Agencia Web | catálogo entero de `/get-productos` (~590 productos); marca desde el menú `/marca/ID/slug` | propias (2 a 12 cuotas) |
 | Universo | Laravel propio | sitemap (solo para ubicar las secciones; trae productos dados de baja) + listados `?page=N` + ficha (`ecommerceItem` y `<select class="cuota-select">`). No vende motos | propias (6 a 24 cuotas) |
+| Pits | Next.js propio | API de la grilla `/api/tienda/grilla?tipo=categoria&slug=…&desde=N` (tandas de 48; `productos` + `total`). "Pedido" (entrega en 7 días) cuenta como en stock. No vende motos | propias (2 a 16 cuotas; la grilla trae solo la más larga, `cuotaDesde`) |
 | ~~Casa Arce~~ | | sitio "en construcción" (29/11/2026), sin precios | |
 | ~~Electrofácil~~ | | descartada (el sitio no responde) | |
 
