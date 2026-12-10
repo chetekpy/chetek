@@ -104,7 +104,7 @@ def test_textos_sin_ahorras_hasta_y_con_aviso():
         t = redes_auto.textos_pieza(A17, "enlace", ENLACE, "30/11/2026", k)
         for red in ("facebook", "instagram", "tiktok"):
             assert "ahorr" not in t[red].lower()
-            assert "Precios de las webs de cada tienda al 30/11/2026" in t[red]
+            assert "Precios de cada tienda al 30/11/2026" in t[red]
     assert "#" not in redes_auto.textos_pieza(A17, "enlace", ENLACE, "30/11/2026", 0)["facebook"]
 
 
