@@ -1,5 +1,5 @@
 """Configuración de tiendas: qué recolector usa cada una y su URL base."""
-from .collectors import bigcenter, chacomer, electrojet, electromax, fenicio, magento_graphql, pits, porta, prestashop, rubendario, shoppingchina, shopify, tupi, universo, woocommerce
+from .collectors import bigcenter, centralshop, chacomer, electrojet, electromax, fenicio, hogarfeliz, magento_graphql, pits, porta, prestashop, rubendario, shoppingchina, shopify, tupi, universo, woocommerce
 
 TIENDAS = {
     "bristol": {"nombre": "Bristol", "base": "https://www.bristol.com.py", "recolector": fenicio.recolectar},
@@ -28,6 +28,8 @@ TIENDAS = {
     "pits": {"nombre": "Pits", "base": "https://www.pits.com.py", "recolector": pits.recolectar},
     # Agregadas el 10/12/2026
     "visuar": {"nombre": "Visuar", "base": "https://visuar.com.py", "recolector": prestashop.recolectar},
+    "centralshop": {"nombre": "Central Shop", "base": "https://www.centralshop.com.py", "recolector": centralshop.recolectar},
+    "hogarfeliz": {"nombre": "Hogar Feliz", "base": "https://www.hogarfeliz.com.py", "recolector": hogarfeliz.recolectar},
     # Tienda Móvil: no se suma, mismos productos y precios que Visuar (ver prestashop.py).
     # Credismart: financiera, no publica productos ni precios (10/12/2026).
     "shoppingchina": {"nombre": "Shopping China", "base": "https://shoppingchina.com.py", "recolector": shoppingchina.recolectar},

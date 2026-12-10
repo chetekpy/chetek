@@ -755,3 +755,35 @@ def test_shoppingchina():
     assert (o.sku_tienda, o.precio_contado, o.precio_lista) == ("897648", 1_959_000, 2_057_000)
     assert o.titulo == "AIRE ACONDICIONADO TCL TAC-12CHSA 12000BTU BLANCO 220V"
     assert o.en_stock is True and o.planes == []
+
+
+def test_centralshop():
+    from chetek.collectors import centralshop
+    url = "https://www.centralshop.com.py/products/43695-celular-xiaomi"
+    o = centralshop.parsear_producto((FX / "centralshop_producto.html").read_text(encoding="utf-8"), "centralshop", url, "celulares")
+    assert (o.sku_tienda, o.precio_contado, o.precio_lista, o.ean) == ("43695", 2_040_000, 2_652_000, "6932554469757")
+    assert [(p.n_cuotas, p.monto_cuota) for p in o.planes] == [
+        (3, 730_000), (6, 415_000), (9, 315_000), (12, 255_000), (15, 230_000), (18, 210_000)]
+    assert o.cuota_minima.tipo == "propia" and o.en_stock is True and o.imagen.startswith("https://")
+    assert centralshop.parsear_producto("<html></html>", "centralshop", url) is None
+
+
+def test_hogarfeliz():
+    from chetek.collectors import hogarfeliz
+    ts = hogarfeliz.tarjetas((FX / "hogarfeliz_listado.html").read_text(encoding="utf-8"))
+    os_ = [hogarfeliz.tarjeta_a_oferta(t, "hogarfeliz", "https://www.hogarfeliz.com.py", "aires") for t in ts]
+    assert len(os_) == 3 and all(os_)
+    o = os_[0]
+    assert (o.sku_tienda, o.precio_contado, o.precio_lista) == ("241590", 11_964_000, None)
+    assert len(o.planes) == 17 and (o.cuota_minima.n_cuotas, o.cuota_minima.monto_cuota) == (18, 1_024_000)  # sin "1 x"
+    assert o.url == "https://www.hogarfeliz.com.py/aa-split-goodweather-60000-btu-f-c-r410-p-t-p201"
+    assert os_[2].precio_lista > os_[2].precio_contado  # en oferta: el precio web es el contado
+
+
+def test_muebles_con_numeros_distintos_no_se_juntan():
+    def juntos(a, b):
+        return len(agrupar([Oferta("bristol", "1", a, "u", 1), Oferta("hogarfeliz", "2", b, "u", 2)])) == 1
+    assert not juntos("Ropero Notável NT5020 3 Puertas Freijó Trend Off White", "ROPERO 4 PUERTAS NT5005 NOTAVEL FREIJO TREND/OFF WHITE")
+    assert not juntos("SILLA GAMER LEVEL PANTHER LVS-165 ROSA", "SILLA GAMER PANTHER LEVEL NEGRA LVS-164")
+    assert juntos("Comoda 4 Cajones 1 Puerta Aconchego Henn Blanco | Jequitiba Hp",
+                  "COMODA 1 PUERTA 4 CAJONES ACONCHEGO I724 HENN BLANCO/JEQUITIBA")
