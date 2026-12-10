@@ -134,6 +134,8 @@ El agente de redes corre solo en GitHub (`redes-agente.yml`). Desde el 05/12/202
 - **Primera prueba:** del 10/12/2026 a las 13:00 al 24/12/2026 a las 13:00. USD 3 por día, con un límite de USD 42 más IVA. Mujeres de 25 a 55 años, en Paraguay.
 - **Tres anuncios con Olfita y Lupi:** celular y heladera (video con voz y música original) y lavarropas (imagen). Cada uno abre la página de su producto.
 - **Cómo se mide:** por el origen del registro en la planilla (`ads-celular`, `ads-heladera`, `ads-lavarropas`). La web no tiene píxel de Meta.
+- **Dónde se pierde la gente:** pestaña "Embudo" de la planilla: por día y por origen, cuántos entraron, abrieron el formulario y lo enviaron (sin datos personales; no cuenta a quien ya está registrado).
+- **Registros seguros:** si la planilla no confirma, la página reenvía el registro (hasta 7 días). La columna "ID" evita que se anote dos veces.
 - **Al terminar:** 28 registros o más, seguir; de 14 a 27, cambiar las piezas o el formulario; menos de 14, cortar.
 - **Después de cada recolección:** revisar las tres cuotas. Si una cambió, pausar ese anuncio y corregirlo.
 - En la web, después de registrarse, se destaca la misma cuota que promete el anuncio (la más baja con crédito de la tienda, en stock). Las cuotas con tarjeta de banco van debajo.

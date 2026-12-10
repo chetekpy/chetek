@@ -28,10 +28,65 @@
     return valor;
   })();
 
+  // Cuenta cada paso (entró, abrió el formulario, lo envió) una vez por pestaña, sin datos personales: solo el paso y
+  // de dónde llegó. No cuenta a quien ya se había registrado.
+  function contarPaso(paso) {
+    if (!CFG.REGISTRO_URL || registrado()) return;
+    try {
+      if (sessionStorage.getItem("chetek_paso_" + paso)) return;
+      sessionStorage.setItem("chetek_paso_" + paso, "1");
+    } catch { return; }
+    fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams({ tipo: "paso", paso, origen }) }).catch(() => {});
+  }
+
+  // Registro que todavía no confirmó la planilla: queda en el teléfono y se reenvía hasta que conteste. Lleva un id,
+  // así la planilla no lo anota dos veces. El permiso de Google (gtoken) no se guarda.
+  const CLAVE_PEND = "chetek_pendiente_v1", DIAS_PEND = 7;
+  const borrarPendiente = () => { try { localStorage.removeItem(CLAVE_PEND); } catch {} };
+  function guardarPendiente(datos) {
+    const d = new URLSearchParams(datos);
+    d.delete("gtoken");
+    try { localStorage.setItem(CLAVE_PEND, JSON.stringify({ t: Date.now(), d: d.toString() })); } catch {}
+  }
+  async function enviarRegistro(datos) {
+    const corte = new AbortController(), reloj = setTimeout(() => corte.abort(), 25000);
+    try {
+      const r = await fetch(CFG.REGISTRO_URL, { method: "POST", body: new URLSearchParams(datos), keepalive: true, signal: corte.signal });
+      if (!(await r.json()).estado) throw new Error("sin confirmar");
+      borrarPendiente();
+    } finally { clearTimeout(reloj); }
+  }
+  async function reenviar(datos, intentos = 3) {
+    for (let i = 0; i < intentos; i++) {
+      await new Promise((listo) => setTimeout(listo, 3000 * (i + 1)));
+      try { return await enviarRegistro(datos); } catch {}
+    }
+  }
+  function reenviarPendiente() {
+    let p = null;
+    try { p = JSON.parse(localStorage.getItem(CLAVE_PEND)); } catch {}
+    if (!p || !CFG.REGISTRO_URL) return;
+    if (Date.now() - p.t > DIAS_PEND * 864e5) return borrarPendiente();
+    reenviar(p.d);
+  }
+
   let PRODS = [], UNICAS = [], faltanUnicas = true, OFERTAS = [], cat = "", pendiente = null, FIJO = null;
   const PRODUCTO = window.CHETEK_PRODUCTO || null; // lo pone la página p/<slug>/index.html
   const PASO = 100;
   let limite = PASO;
+
+  // Página de un producto: primero el producto con su cuota y el botón; el buscador, debajo (10/12: quien llega de un
+  // anuncio no veía el botón sin bajar). Si busca algo, vuelve al orden de la portada: buscador y resultados.
+  const buscador = document.querySelector(".buscador"), cajaFijo = document.createElement("div");
+  function ordenar(ficha) {
+    if (document.body.classList.contains("ficha") === ficha) return;
+    document.body.classList.toggle("ficha", ficha);
+    if (ficha) { buscador.before($("titulo"), $("nota"), cajaFijo); return; }
+    cajaFijo.remove(); cajaFijo.innerHTML = "";
+    buscador.after($("titulo"), $("nota"));
+    if (document.activeElement === $("q")) buscador.scrollIntoView({ block: "start" });
+  }
+  if (PRODUCTO) ordenar(true);
   const buscar = (id) => PRODS.find((x) => x.id === id) || UNICAS.find((x) => x.id === id);
   // Cantidad de cuotas de una oferta (sin el valor de la cuota): para las de tarjeta de banco.
   const nCuotas = (o) => { const m = /(\d+)\s*x/i.exec(o.cuota || ""); return m ? m[1] : ""; };
@@ -152,9 +207,12 @@
   function mostrar() {
     const q = D.sinAcentos($("q").value.trim());
     let lista;
-    if (!q && !cat && FIJO) {
+    const ficha = !q && !cat && !!FIJO;
+    ordenar(ficha);
+    if (ficha) {
       // Página propia de un producto (p/<slug>/): ese producto primero y abajo otras ofertas de la semana.
-      lista = [FIJO, ...OFERTAS.filter((p) => p !== FIJO).slice(0, 6)];
+      cajaFijo.innerHTML = tarjeta(FIJO);
+      lista = OFERTAS.filter((p) => p !== FIJO).slice(0, 6);
       $("titulo").textContent = FIJO.nombre;
       // En una sola tienda el precio se ve solo con registro (igual que en la tarjeta).
       $("nota").textContent = FIJO.unica
@@ -229,6 +287,7 @@
     googleListo = true;
   }
 
+  const idRegistro = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
   async function registrar(ev) {
     ev.preventDefault();
     const f = ev.target, err = $("err");
@@ -244,16 +303,22 @@
     btn.disabled = true; btn.textContent = "Enviando...";
     // gtoken: las páginas p/<slug>/ no tienen "Seguir con Google".
     const datos = new URLSearchParams({
+      id: idRegistro,
       nombre, celular: cel, alertas: "si", acepto: "si", gtoken: f.gtoken ? f.gtoken.value : "",
       producto: pendiente ? (buscar(pendiente.dataset.id) || {}).nombre || "" : "",
       origen, politica: "v6-2026-12",
     });
     try {
-      // 10/12: Google a veces tarda o no contesta (navegador de Facebook en iPhone). Se espera hasta 4 segundos y se
-      // muestran los precios igual; el envío no se corta, sigue de fondo. Si falla antes, se avisa.
-      const envio = fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", body: datos, keepalive: true });
+      // Se espera hasta 4 segundos la confirmación y se muestran los precios igual; el envío sigue de fondo y, si no se
+      // confirma, se reintenta. Solo se avisa si no hay conexión (ni siquiera sale el envío sin leer la respuesta).
+      guardarPendiente(datos);
+      const envio = enviarRegistro(datos).catch(async () => {
+        await fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", body: datos, keepalive: true });
+        reenviar(datos);
+      });
+      contarPaso("envio");
       await Promise.race([envio, new Promise((listo) => setTimeout(listo, ESPERA_REGISTRO))]);
-      envio.catch(() => {});
+      envio.catch(() => reenviar(datos));
       try { localStorage.setItem(CLAVE, JSON.stringify({ t: Date.now(), cel })); } catch {}
       $("modal").classList.remove("on");
       const id = pendiente && pendiente.dataset.id;
@@ -268,7 +333,7 @@
     }
   }
 
-  $("lista").addEventListener("click", (e) => {
+  document.querySelector("main").addEventListener("click", (e) => {
     if (e.target.id === "mas") { limite += PASO; return mostrar(); }
     const b = e.target.closest(".ver");
     if (!b) return;
@@ -276,6 +341,7 @@
     if (registrado() || art.querySelector(".detalle").innerHTML) return abrir(art);
     pendiente = art;
     $("modal").classList.add("on");
+    contarPaso("formulario");
     iniciarGoogle();
     // En celular no se enfoca el nombre: abre el teclado y el navegador agranda la página (Brave/iPhone, 08/12),
     // y tapa el botón de Google.
@@ -300,6 +366,10 @@
     mostrar();
     for (const a of document.querySelectorAll(".prod")) if (abiertos.includes(a.dataset.id)) abrir(a);
   }
+
+  contarPaso("visita");
+  reenviarPendiente();
+  addEventListener("online", reenviarPendiente);
 
   D.cargar().then(async ({ prods, unicas, fecha }) => {
     PRODS = prods; OFERTAS = D.mejoresOfertas(prods);
