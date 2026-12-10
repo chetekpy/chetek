@@ -97,7 +97,7 @@
 
   function tabla(p) {
     // Solo el crédito propio de la tienda muestra valor de cuota y total, y es lo que se compara (verde).
-    // Las cuotas con tarjeta de banco (Nissei) dicen la cantidad de cuotas, sin valor ni total.
+    // Las cuotas con tarjeta de banco (Nissei, Visuar) dicen la cantidad de cuotas, sin valor ni total.
     const credito = p.ofertas.filter((o) => !o.conTarjeta);
     const totales = credito.map((o) => o.total).filter((x) => x);
     const minT = totales.length ? Math.min(...totales) : null;
@@ -117,7 +117,7 @@
     </tr>`;
     }).join("");
     return `<table class="tabla"><tr><th>Tienda</th><th>Contado</th><th>Cuota más baja</th><th>Total en cuotas</th></tr>${filas}</table>
-      <div class="nota">Nissei: cuotas sin intereses con tarjeta de banco. El resto: crédito propio de la tienda.</div>`;
+      <div class="nota">Nissei y Visuar: cuotas sin intereses con tarjeta de banco. El resto: crédito propio de la tienda.</div>`;
   }
 
   function abrir(art) {
