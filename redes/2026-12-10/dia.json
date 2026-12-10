@@ -10,7 +10,7 @@
    "franja": "10",
    "formato": "enlace",
    "id": "2026-12-10-10-enlace",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/oukitel-c17-128gb/?ref=facebook&v=2026-12-10-10-enlace",
    "textos": {
     "facebook": "📱 Oukitel C17 128GB desde 18 cuotas de Gs. 71.000 👉 https://chetek.pages.dev/p/oukitel-c17-128gb/?ref=facebook&v=2026-12-10-10-enlace\n\nComprá inteligente: Chetek compara 4 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n📌 Guardalo para cuando vayas a comprar.\n\nPrecios de cada tienda al 10/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/oukitel-c17-128gb/?ref=facebook&v=2026-12-10-10-enlace",
@@ -23,7 +23,17 @@
     "https://chetek.pages.dev/redes/2026-12-10/10-enlace/enlace.jpg"
    ],
    "imagen_ig": "https://chetek.pages.dev/redes/2026-12-10/10-enlace/ig.jpg",
-   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-10/10-enlace/historia.jpg"
+   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-10/10-enlace/historia.jpg",
+   "solo_facebook": false,
+   "publicado": [
+    "Facebook (enlace)",
+    "Historia de Facebook",
+    "Historia de Instagram"
+   ],
+   "errores": [
+    "Instagram: 403: {\"error\":{\"message\":\"Application request limit reached\",\"code\":4,\"type\":\"OAuthException\",\"error_subcode\":2207051,\"is_transient\":false,\"error_user_msg\":\"Restringimos ciertas actividades para proteger a nuestra comunidad. Avísanos si crees que cometimos un error.\",\"error_user_title\":\"Se bloqueó la acción\",\"fbtrace_id\":\"AShMVFmU_Cxzl_scXUcgyh1\"}}"
+   ],
+   "cuando": "2026-12-10T11:24-03:00"
   },
   {
    "producto": {
