@@ -156,6 +156,32 @@ def _aviso(fecha_linda):
     return f"Precios de cada tienda al {fecha_linda}; pueden cambiar, confirmá antes de comprar."
 
 
+# 10/12: Meta bloqueó Instagram por antispam y todas las fotos llevaban casi el mismo texto. Una plantilla por día, con
+# otro comienzo, otro orden y otro cierre. Sale una foto de producto por día: ninguna se repite en una semana.
+PLANTILLAS_IG = [
+    "{e} {nombre}, desde {desde}.\n\nEstá en {n} tiendas de Paraguay y no en todas sale lo mismo. "
+    "¿En cuál te conviene? Miralo gratis en el link de la bio.\n\n{aviso}\n\n#Paraguay {tag}",
+    "¿Tenés en la mira {nombre}? {e}\n\nAntes de decidir, mirá esto: hay desde {desde}. Comparamos {n} tiendas, al "
+    "contado y en cuotas.\n\nEntrá desde nuestro perfil a chetek.pages.dev.\n\n{aviso}\n\n{tag} #Chetek",
+    "Desde {desde} 👀\n\nEs lo más bajo que vimos para {nombre}. Olfita ya sabe en qué tienda está, y te lo "
+    "cuenta gratis: link en la bio.\n\n{aviso}\n\n#cuotas {tag}",
+    "{n} tiendas, un mismo producto: {nombre} {e}\n\nEl más bajo arranca en {desde}. Guardá esta publicación y compará "
+    "antes de salir a comprar, en chetek.pages.dev.\n\n{aviso}\n\n#PreciosParaguay {tag}",
+    "Lupi puso la lupa en {nombre} 🔎\n\nRevisó {n} tiendas y encontró desde {desde}. La tienda, en el link del "
+    "perfil.\n\n¿Qué producto querés que busque?\n\n{aviso}\n\n{tag} #Paraguay",
+    "{e} Dato para quien anda buscando {nombre}: hay desde {desde}.\n\nPasáselo a esa persona. La comparación completa "
+    "es gratis y está en nuestra bio.\n\n{aviso}\n\n#Asuncion {tag}",
+    "¿Cuánto pagarías por {nombre}?\n\nEncontramos desde {desde} {e} Contanos en los comentarios si viste "
+    "otro precio.\n\nComparamos {n} tiendas en chetek.pages.dev.\n\n{aviso}\n\n{tag} #Chetek #Paraguay",
+]
+
+
+def texto_ig(p: dict, fecha_linda: str, k: int) -> str:
+    return PLANTILLAS_IG[k % len(PLANTILLAS_IG)].format(
+        e=EMOJI.get(p["categoria"], "🛒"), nombre=p["nombre"], desde=_desde(p), n=p["tiendas"],
+        aviso=_aviso(fecha_linda), tag=HASHTAG.get(p["categoria"], "#ofertas"))
+
+
 def textos_pieza(p: dict, formato: str, enlace: str, fecha_linda: str, k: int = 0) -> dict:
     e = EMOJI.get(p["categoria"], "🛒")
     gancho = GANCHOS_TXT[k % len(GANCHOS_TXT)]
@@ -167,7 +193,7 @@ def textos_pieza(p: dict, formato: str, enlace: str, fecha_linda: str, k: int = 
     return {
         "facebook": f"{e} {p['nombre']} desde {_desde(p)} 👉 {enlace}\n\n{cuerpo.split(chr(10), 2)[2]}\n\n{cierre}\n\n"
                     f"{_aviso(fecha_linda)}\n\nMiralo gratis 👇\n{enlace}",
-        "instagram": f"{BIO}: miralo gratis en chetek.pages.dev\n\n{cuerpo}\n\n{cierre}\n\n{_aviso(fecha_linda)}\n\n{tags}\n\n{BIO}",
+        "instagram": texto_ig(p, fecha_linda, k),
         "tiktok": f"{cuerpo}\n\n👆 Link en el perfil: miralo gratis en chetek.pages.dev\n\n{_aviso(fecha_linda)}\n\n"
                   f"{tags} #fyp",
     }
@@ -774,6 +800,7 @@ MARCA_ID = "cuota"
 MARCA_SECRETO = ("olfita", "Psst… solo para cazadores de ofertas", "Contado y cuotas de {n} tiendas, comparados")
 MARCAS = [MARCA_SECRETO[0]]  # 07/12: Stefan pidió que salga solo la del secreto
 SECRETO_IG_HORA = 19  # la del secreto de las 19 h sale también como foto en Instagram
+SECRETO_IG_DIA = 6  # solo los domingos (10/12): es siempre la misma imagen y todos los días parecía spam
 MARCA_HORAS = (7, 19)  # horas de Paraguay en que sale (Stefan, 10/12: solo dos por día)
 MARCA_TOLERANCIA_H = 4  # si GitHub arranca tarde, sale igual hasta 4 horas después (7 a 11 y 19 a 23)
 
@@ -827,7 +854,7 @@ def publicar_marca(base, chat, ahora, publicar_fn=None):
     titulo = FRASES_MARCA[0][0] if mid == MARCA_ID else MARCA_SECRETO[1]
     enlace = f"{SITIO}/m/{mid}/?h={ahora.strftime('%d%H')}"
     pieza = {"formato": "marca", "enlace": enlace, "textos": {"facebook": f"{titulo} 👉 {enlace}"}}
-    if mid != MARCA_ID and turno == SECRETO_IG_HORA:  # 06/12: en Instagram, una vez por día
+    if mid != MARCA_ID and turno == SECRETO_IG_HORA and ahora.weekday() == SECRETO_IG_DIA:
         pieza["imagen_ig"] = f"{SITIO}/m/{mid}/ig.jpg"
         pieza["textos"]["instagram"] = ("🤫 Psst… solo para cazadores de ofertas.\n\nComparamos contado y cuotas de "
                                         "las principales tiendas de Paraguay, gratis.\n\n👉 Entrá a chetek.pages.dev "
