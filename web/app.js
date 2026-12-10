@@ -30,13 +30,37 @@
 
   // Cuenta cada paso (entró, abrió el formulario, lo envió) una vez por pestaña, sin datos personales: solo el paso y
   // de dónde llegó. No cuenta a quien ya se había registrado.
+  // Robots conocidos (Meta abre los enlaces de los anuncios para revisarlos). Nombres completos y no "bot" a secas:
+  // hay celulares marca Cubot.
+  const ROBOT = navigator.webdriver || /facebookexternalhit|facebookcatalog|meta-external|googlebot|adsbot|google-inspectiontool|bingbot|yandexbot|applebot|ahrefsbot|semrushbot|bytespider|gptbot|claudebot|headlesschrome|lighthouse/i.test(navigator.userAgent);
   function contarPaso(paso) {
-    if (!CFG.REGISTRO_URL || registrado()) return;
+    if (!CFG.REGISTRO_URL || ROBOT || registrado()) return;
     try {
       if (sessionStorage.getItem("chetek_paso_" + paso)) return;
       sessionStorage.setItem("chetek_paso_" + paso, "1");
     } catch { return; }
     fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams({ tipo: "paso", paso, origen }) }).catch(() => {});
+  }
+
+  // "Entró" se cuenta cuando la persona toca, desliza o escribe, o tiene la página a la vista 5 segundos seguidos:
+  // así no suman las cargas de un instante (10/12: la planilla contó 31 entradas de anuncios y Meta, 8 visitas).
+  const ESPERA_VISITA = 5000;
+  function contarVisita() {
+    const senales = ["pointerdown", "touchstart", "wheel", "keydown"];
+    let reloj;
+    const listo = () => {
+      clearTimeout(reloj);
+      senales.forEach((s) => removeEventListener(s, listo, true));
+      document.removeEventListener("visibilitychange", medir);
+      contarPaso("visita");
+    };
+    const medir = () => {
+      clearTimeout(reloj);
+      if (document.visibilityState === "visible") reloj = setTimeout(listo, ESPERA_VISITA);
+    };
+    senales.forEach((s) => addEventListener(s, listo, { capture: true, passive: true }));
+    document.addEventListener("visibilitychange", medir);
+    medir();
   }
 
   // Registro que todavía no confirmó la planilla: queda en el teléfono y se reenvía hasta que conteste. Lleva un id,
@@ -364,6 +388,7 @@
     if (registrado() || art.querySelector(".detalle").innerHTML) return abrir(art);
     pendiente = art;
     $("modal").classList.add("on");
+    contarPaso("visita"); // por si el toque no se detectó antes: nadie abre el formulario sin haber entrado
     contarPaso("formulario");
     iniciarGoogle();
     // En celular no se enfoca el nombre: abre el teclado y el navegador agranda la página (Brave/iPhone, 08/12),
@@ -390,7 +415,7 @@
     for (const a of document.querySelectorAll(".prod")) if (abiertos.includes(a.dataset.id)) abrir(a);
   }
 
-  contarPaso("visita");
+  contarVisita();
   reenviarPendiente();
   addEventListener("online", reenviarPendiente);
 
