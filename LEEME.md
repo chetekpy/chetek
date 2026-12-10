@@ -18,9 +18,9 @@ Es un programa que visita las páginas web de varias tiendas de Paraguay, anota 
 
 ## Las tiendas
 
-**Chetek recolecta 20 tiendas**:
+**Chetek recolecta 21 tiendas**:
 
-Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez Gimenez, Electrojet, Sueñolar, Koala, Nissei, Tupi, Electromax, Wilmar Center, Rubén Darío Comercial, Go Home, Big Center, Mecal y **Universo** (agregada el 01/12/2026; entra desde la recolección del jueves 03/12).
+Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez Gimenez, Electrojet, Sueñolar, Koala, Nissei, Tupi, Electromax, Wilmar Center, Rubén Darío Comercial, Go Home, Big Center, Mecal, **Universo** (agregada el 01/12/2026) y **Pits** (Lambaré, crédito propio de 2 a 16 cuotas; agregada el 10/12/2026, entra desde la recolección del viernes 11/12).
 
 - **Universo**: no vende motos, y su sección de sommiers ya no existe. En la prueba del 01/12/2026 trajo 237 productos (celulares, televisores, heladeras y lavarropas), todos con cuotas propias.
 - **Casa Arce**: el sitio estaba "en construcción" (29/11/2026), sin precios. Revisar más adelante.

@@ -1,0 +1,365 @@
+{
+ "productos": [
+  {
+   "id": "acf89fb4-5c2d-433d-ac42-fa4d981143c8",
+   "nombre": "GM92WXV 638LTS HELADERA LG",
+   "slug": "gm92wxv-638lts-heladera-lg",
+   "marca": "LG",
+   "categoria": "Heladeras",
+   "categoriaSlug": "heladeras",
+   "rubro": "Heladeras y freezers",
+   "rubroSlug": "heladeras-y-freezers",
+   "imagen": "/uploads/productos/845e28a5-6cea-4bb6-9062-2a58ba197ea4.png",
+   "destacado": false,
+   "garantiaMeses": 0,
+   "precioLista": 21532000,
+   "precioFinal": 21532000,
+   "descuento": 0,
+   "promoNombre": null,
+   "cuotasSinInteres": null,
+   "cuotaDesde": {
+    "nroCuotas": 16,
+    "montoCuota": 2253000,
+    "total": 36048000,
+    "sinInteres": false
+   },
+   "opciones": [
+    {
+     "nroCuotas": 2,
+     "montoCuota": 11122000,
+     "total": 22244000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 3,
+     "montoCuota": 7864000,
+     "total": 23592000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 4,
+     "montoCuota": 6207000,
+     "total": 24828000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 5,
+     "montoCuota": 5026000,
+     "total": 25130000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 6,
+     "montoCuota": 4360000,
+     "total": 26160000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 7,
+     "montoCuota": 3884000,
+     "total": 27188000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 8,
+     "montoCuota": 3528000,
+     "total": 28224000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 9,
+     "montoCuota": 3227000,
+     "total": 29043000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 10,
+     "montoCuota": 3007000,
+     "total": 30070000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 11,
+     "montoCuota": 2846000,
+     "total": 31306000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 12,
+     "montoCuota": 2678000,
+     "total": 32136000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 13,
+     "montoCuota": 2535000,
+     "total": 32955000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 14,
+     "montoCuota": 2428000,
+     "total": 33992000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 15,
+     "montoCuota": 2335000,
+     "total": 35025000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 16,
+     "montoCuota": 2253000,
+     "total": 36048000,
+     "sinInteres": false
+    }
+   ],
+   "disponible": false,
+   "plazoDias": null,
+   "entregaDias": 7,
+   "estado": "pedido"
+  },
+  {
+   "id": "0c3905b1-19e4-493a-8c85-88f371162b06",
+   "nombre": "GS51MPP HEL INOX 509L SBS",
+   "slug": "gs51mpp-hel-inox-509l-sbs",
+   "marca": "LG",
+   "categoria": "Heladeras",
+   "categoriaSlug": "heladeras",
+   "rubro": "Heladeras y freezers",
+   "rubroSlug": "heladeras-y-freezers",
+   "imagen": "/uploads/productos/9f0fd933-d2c6-4441-8c6c-72288b8c1a7f.png",
+   "destacado": false,
+   "garantiaMeses": 0,
+   "precioLista": 8296000,
+   "precioFinal": 8296000,
+   "descuento": 0,
+   "promoNombre": null,
+   "cuotasSinInteres": null,
+   "cuotaDesde": {
+    "nroCuotas": 16,
+    "montoCuota": 868000,
+    "total": 13888000,
+    "sinInteres": false
+   },
+   "opciones": [
+    {
+     "nroCuotas": 2,
+     "montoCuota": 4286000,
+     "total": 8572000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 3,
+     "montoCuota": 3030000,
+     "total": 9090000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 4,
+     "montoCuota": 2392000,
+     "total": 9568000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 5,
+     "montoCuota": 1937000,
+     "total": 9685000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 6,
+     "montoCuota": 1680000,
+     "total": 10080000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 7,
+     "montoCuota": 1497000,
+     "total": 10479000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 8,
+     "montoCuota": 1359000,
+     "total": 10872000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 9,
+     "montoCuota": 1244000,
+     "total": 11196000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 10,
+     "montoCuota": 1159000,
+     "total": 11590000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 11,
+     "montoCuota": 1097000,
+     "total": 12067000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 12,
+     "montoCuota": 1032000,
+     "total": 12384000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 13,
+     "montoCuota": 977000,
+     "total": 12701000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 14,
+     "montoCuota": 936000,
+     "total": 13104000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 15,
+     "montoCuota": 900000,
+     "total": 13500000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 16,
+     "montoCuota": 868000,
+     "total": 13888000,
+     "sinInteres": false
+    }
+   ],
+   "disponible": false,
+   "plazoDias": null,
+   "entregaDias": 7,
+   "estado": "pedido"
+  },
+  {
+   "id": "56ce1f54-75fd-48ec-bf7c-6284274ac2a1",
+   "nombre": "GT51SGD HEL BLACK 509L C DISP",
+   "slug": "gt51sgd-hel-black-509l-c-disp",
+   "marca": "LG",
+   "categoria": "Heladeras",
+   "categoriaSlug": "heladeras",
+   "rubro": "Heladeras y freezers",
+   "rubroSlug": "heladeras-y-freezers",
+   "imagen": "/uploads/productos/519dd9a9-747f-493b-9e1d-d3537c851845.webp",
+   "destacado": false,
+   "garantiaMeses": 0,
+   "precioLista": 7887000,
+   "precioFinal": 7887000,
+   "descuento": 0,
+   "promoNombre": null,
+   "cuotasSinInteres": null,
+   "cuotaDesde": {
+    "nroCuotas": 16,
+    "montoCuota": 826000,
+    "total": 13216000,
+    "sinInteres": false
+   },
+   "opciones": [
+    {
+     "nroCuotas": 2,
+     "montoCuota": 4074000,
+     "total": 8148000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 3,
+     "montoCuota": 2881000,
+     "total": 8643000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 4,
+     "montoCuota": 2274000,
+     "total": 9096000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 5,
+     "montoCuota": 1841000,
+     "total": 9205000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 6,
+     "montoCuota": 1597000,
+     "total": 9582000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 7,
+     "montoCuota": 1423000,
+     "total": 9961000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 8,
+     "montoCuota": 1292000,
+     "total": 10336000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 9,
+     "montoCuota": 1182000,
+     "total": 10638000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 10,
+     "montoCuota": 1102000,
+     "total": 11020000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 11,
+     "montoCuota": 1043000,
+     "total": 11473000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 12,
+     "montoCuota": 981000,
+     "total": 11772000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 13,
+     "montoCuota": 929000,
+     "total": 12077000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 14,
+     "montoCuota": 890000,
+     "total": 12460000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 15,
+     "montoCuota": 856000,
+     "total": 12840000,
+     "sinInteres": false
+    },
+    {
+     "nroCuotas": 16,
+     "montoCuota": 826000,
+     "total": 13216000,
+     "sinInteres": false
+    }
+   ],
+   "disponible": false,
+   "plazoDias": null,
+   "entregaDias": 7,
+   "estado": "pedido"
+  }
+ ],
+ "total": 105
+}

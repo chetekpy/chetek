@@ -1,5 +1,5 @@
 """Configuración de tiendas: qué recolector usa cada una y su URL base."""
-from .collectors import bigcenter, chacomer, electrojet, electromax, fenicio, magento_graphql, porta, rubendario, shopify, tupi, universo, woocommerce
+from .collectors import bigcenter, chacomer, electrojet, electromax, fenicio, magento_graphql, pits, porta, rubendario, shopify, tupi, universo, woocommerce
 
 TIENDAS = {
     "bristol": {"nombre": "Bristol", "base": "https://www.bristol.com.py", "recolector": fenicio.recolectar},
@@ -25,6 +25,7 @@ TIENDAS = {
     "mecal": {"nombre": "Mecal", "base": "https://www.mecalmuebles.com.py", "recolector": porta.recolectar_api},
     # Agregada el 01/12/2026
     "universo": {"nombre": "Universo", "base": "https://www.universo.com.py", "recolector": universo.recolectar},
+    "pits": {"nombre": "Pits", "base": "https://www.pits.com.py", "recolector": pits.recolectar},
     # Casa Arce (casaarce.com.py): sitio "en construcción" el 29/11/2026, sin catálogo ni precios. Revisar más adelante.
     # Electrofácil: descartada (el sitio no responde, 28/11/2026).
 }
