@@ -476,3 +476,46 @@ def test_planificar_saltea_productos_sin_foto():
                                                lambda p: p["nombre"] not in sin)
     usados = redes_auto._productos_de(piezas)
     assert usados and not any(p["nombre"] in sin for p in usados)
+
+
+# ---------- Bloqueo antispam de Instagram (10/12) ----------
+def _pieza_ig(**k):
+    return {"formato": "enlace", "enlace": "https://e", "imagenes": [], "video": None, "imagen_ig": "https://c/ig.jpg",
+            "imagen_historia": "https://c/h.jpg", "textos": {"facebook": "fb", "instagram": "ig"}, **k}
+
+
+def _sin_esperas(monkeypatch, g):
+    monkeypatch.setattr(redes_auto, "graph", g)
+    monkeypatch.setattr(redes_auto, "_esperar_publicada", lambda urls, max_seg=600: None)
+    monkeypatch.setattr(redes_auto, "_esperar_ig", lambda cid, tok, max_seg=300: None)
+
+
+def test_bloqueo_de_instagram_pausa_solo_instagram(monkeypatch, tmp_path):
+    class Bloqueado(Graph):
+        def __call__(self, ruta, datos=None, metodo=None, archivos=None):
+            r = super().__call__(ruta, datos, metodo, archivos)
+            if ruta == "IG/media_publish":
+                raise RuntimeError('403: {"error":{"code":4,"error_subcode":2207051,"is_transient":false}}')
+            return r
+    g = Bloqueado()
+    _sin_esperas(monkeypatch, g)
+    hechos, errores = redes_auto.publicar_pieza(_pieza_ig(), tmp_path, _cuentas())
+    assert hechos == ["Facebook (enlace)", "Historia de Facebook"]
+    assert len(errores) == 1 and "en pausa hasta" in errores[0]
+    assert sum(r == "IG/media_publish" for r, _ in g.llamadas) == 1  # ni siquiera intenta la historia
+    g2 = Graph()
+    _sin_esperas(monkeypatch, g2)
+    hechos, errores = redes_auto.publicar_pieza(_pieza_ig(), tmp_path, _cuentas())
+    assert hechos == ["Facebook (enlace)", "Historia de Facebook"] and errores == []
+    assert not any(r.startswith("IG/") for r, _ in g2.llamadas)
+    redes_auto.guardar_estado(tmp_path, {"ig_pausa_hasta": "2026-01-01T00:00-03:00"})  # pausa vencida
+    hechos, _ = redes_auto.publicar_pieza(_pieza_ig(), tmp_path, _cuentas())
+    assert "Instagram (foto)" in hechos and "Historia de Instagram" in hechos
+
+
+def test_en_instagram_sale_una_sola_foto_de_producto_por_dia(monkeypatch, tmp_path):
+    g = Graph()
+    _sin_esperas(monkeypatch, g)
+    fotos = [f for f in redes_auto.FRANJAS
+             if "Instagram (foto)" in redes_auto.publicar_pieza(_pieza_ig(franja=f), tmp_path, _cuentas())[0]]
+    assert fotos == [redes_auto.IG_FRANJA_FOTO]

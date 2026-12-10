@@ -119,10 +119,10 @@ Chetek y WorkIN son **proyectos separados**. WorkIN solo **lee** los precios de 
 
 El agente de redes corre solo en GitHub (`redes-agente.yml`). Desde el 05/12/2026 (PR #64):
 
-- **Productos:** 4 por día, una vez cada uno, a las 10, 13, 17 y 20 h. En Facebook es un enlace a la página del producto; en Instagram, foto y historia.
+- **Productos:** 4 por día, una vez cada uno, a las 10, 13, 17 y 20 h. En Facebook es un enlace a la página del producto; en Instagram, historia de los 4 y foto solo del de las 10 h (desde el 10/12/2026).
 - **Pieza de marca:** 2 por día en Facebook, a las 7 y 19 h (desde el 10/12/2026); la de las 19 sale también en Instagram. Si GitHub arranca tarde, sale hasta 4 horas después.
 - **Carrusel:** viernes a las 13 h (Instagram y Facebook).
-- Total: 6 publicaciones por día en Facebook y 5 en Instagram, más el carrusel los viernes.
+- Total: 6 publicaciones por día en Facebook y 2 en Instagram, más el carrusel los viernes. Si Meta bloquea Instagram por antispam (subcódigo 2207051), Instagram queda en pausa 48 horas (`ig_pausa_hasta` en `redes/estado.json`) y Facebook sigue.
 - **Métricas:** cada mañana (al armar las piezas) se guarda en la rama `datos` (`redes/metricas.json`) el alcance del día
   de la página y de la cuenta de Instagram, y el alcance, clics, reacciones y comentarios de cada publicación de las
   últimas 4 semanas. El resumen del lunes muestra el alcance de la semana y lo que más llegó. Si Meta no da un dato

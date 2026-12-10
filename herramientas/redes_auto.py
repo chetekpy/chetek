@@ -600,6 +600,28 @@ def _reel_facebook(pagina, tok_pag, pieza):
                                      "description": pieza["textos"]["facebook"], "access_token": tok_pag})
 
 
+# 09 y 10/12: Meta bloqueó las fotos de Instagram por antispam (código 4, subcódigo 2207051). Reintentar lo empeora:
+# se frena todo Instagram por un tiempo (Facebook sigue) y sale una sola foto de producto por día.
+IG_BLOQUEO = "2207051"
+IG_PAUSA_H = 48
+IG_FRANJA_FOTO = "10"  # lejos del "Psst" de las 19 h
+
+
+def ig_en_pausa(base):
+    hasta = leer_estado(base).get("ig_pausa_hasta") if base else None
+    return bool(hasta) and dt.datetime.now(PY) < dt.datetime.fromisoformat(hasta)
+
+
+def _error_ig(base, donde, e):
+    """Texto del problema; si es el bloqueo antispam, además deja Instagram en pausa."""
+    if IG_BLOQUEO not in str(e) or not base:
+        return f"{donde}: {e}"
+    hasta = dt.datetime.now(PY) + dt.timedelta(hours=IG_PAUSA_H)
+    guardar_estado(base, {**leer_estado(base), "ig_pausa_hasta": hasta.isoformat(timespec="minutes")})
+    return (f"{donde}: Meta bloqueó la publicación por antispam. Instagram queda en pausa hasta el "
+            f"{hasta:%d/%m a las %H:%M}; Facebook sigue normal.")
+
+
 def publicar_pieza(pieza, base, cuentas=None):
     """Publica una pieza según su formato. Devuelve (dónde salió, problemas)."""
     pagina, tok_pag, ig, tok = cuentas or cuentas_meta()
@@ -632,7 +654,8 @@ def publicar_pieza(pieza, base, cuentas=None):
             errores.append(f"Reel de Facebook: {e}")
     if pieza.get("solo_facebook"):  # relanzar en Facebook algo que ya salió en Instagram
         return hechos, errores
-    if formato in ("reel", "carrusel") or (formato in ("enlace", "marca") and pieza.get("imagen_ig")):
+    foto_ig = pieza.get("imagen_ig") and pieza.get("franja", IG_FRANJA_FOTO) == IG_FRANJA_FOTO
+    if not ig_en_pausa(base) and (formato in ("reel", "carrusel") or (formato in ("enlace", "marca") and foto_ig)):
         if not ig:
             errores.append("Instagram: la página no tiene cuenta de Instagram conectada")
         else:
@@ -642,13 +665,13 @@ def publicar_pieza(pieza, base, cuentas=None):
                 if aviso:
                     errores.append(aviso)
             except Exception as e:
-                errores.append(f"Instagram: {e}")
+                errores.append(_error_ig(base, "Instagram", e))
     if pieza.get("imagen_historia"):
-        _publicar_historias(pagina, tok_pag, ig, tok, pieza["imagen_historia"], hechos, errores)
+        _publicar_historias(pagina, tok_pag, ig, tok, pieza["imagen_historia"], hechos, errores, base)
     return hechos, errores
 
 
-def _publicar_historias(pagina, tok_pag, ig, tok, imagen, hechos, errores):
+def _publicar_historias(pagina, tok_pag, ig, tok, imagen, hechos, errores, base=None):
     """Historia en Facebook (foto sin publicar + photo_stories) y en Instagram (STORIES). Sin sticker de enlace:
     la API no lo permite; la imagen dice "Link en el perfil"."""
     try:
@@ -658,7 +681,7 @@ def _publicar_historias(pagina, tok_pag, ig, tok, imagen, hechos, errores):
         hechos.append("Historia de Facebook")
     except Exception as e:
         errores.append(f"Historia de Facebook: {e}")
-    if not ig:
+    if not ig or ig_en_pausa(base):
         return
     try:
         cid = graph(f"{ig}/media", {"image_url": imagen, "media_type": "STORIES", "access_token": tok})["id"]
@@ -666,7 +689,7 @@ def _publicar_historias(pagina, tok_pag, ig, tok, imagen, hechos, errores):
         _publicar_contenedor(ig, cid, tok)
         hechos.append("Historia de Instagram")
     except Exception as e:
-        errores.append(f"Historia de Instagram: {e}")
+        errores.append(_error_ig(base, "Historia de Instagram", e))
 
 
 # ---------- Aprobar y publicar por franja horaria ----------
