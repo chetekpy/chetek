@@ -10,6 +10,7 @@ Reglas (conservadoras, para no mezclar productos distintos):
 """
 from __future__ import annotations
 
+import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
@@ -112,6 +113,11 @@ def _mismo_por_tokens(a: Atributos, b: Atributos) -> bool:
     """Motos (marca + cc ya en el bloque) y sommiers (marca + medida ya en el bloque)."""
     if not _mismos_tokens(a, b):
         ca, cb = " ".join(sorted(a.modelo_tokens)), " ".join(sorted(b.modelo_tokens))
+        # Números distintos = productos distintos (ropero NT5005 y NT5020, comedor de 4 y de 6 sillas), aunque el
+        # resto del nombre sea igual. Sí vale que una sola tienda agregue el código (3 o más cifras: "Aconchego I724").
+        na, nb = set(re.findall(r"\d+", ca)), set(re.findall(r"\d+", cb))
+        if na and nb and ((na - nb and nb - na) or any(len(x) < 3 for x in na ^ nb)):
+            return False
         return bool(ca and cb) and a.variantes == b.variantes and fuzz.ratio(ca, cb) >= 92
     return True
 

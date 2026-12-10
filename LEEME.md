@@ -18,10 +18,15 @@ Es un programa que visita las páginas web de varias tiendas de Paraguay, anota 
 
 ## Las tiendas
 
-**Chetek recolecta 21 tiendas**:
+**Chetek recolecta 25 tiendas**:
 
-Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez Gimenez, Electrojet, Sueñolar, Koala, Nissei, Tupi, Electromax, Wilmar Center, Rubén Darío Comercial, Go Home, Big Center, Mecal, **Universo** (agregada el 01/12/2026) y **Pits** (Lambaré, crédito propio de 2 a 16 cuotas; agregada el 10/12/2026, entra desde la recolección del viernes 11/12).
+Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez Gimenez, Electrojet, Sueñolar, Koala, Nissei, Tupi, Electromax, Wilmar Center, Rubén Darío Comercial, Go Home, Big Center, Mecal, **Universo** (agregada el 01/12/2026), **Pits** (Lambaré, crédito propio de 2 a 16 cuotas; agregada el 10/12/2026, entra desde la recolección del viernes 11/12), **Visuar**, **Shopping China**, **Central Shop** y **Hogar Feliz** (agregadas el 10/12/2026, entran desde la recolección del viernes 11/12).
 
+- **Central Shop**: crédito propio, hasta 18 cuotas con cédula. No vende motos.
+- **Hogar Feliz**: crédito propio, hasta 18 cuotas. No informa stock en el listado.
+- **Visuar**: cuotas sin intereses con tarjeta de banco (como Nissei). Se guarda solo lo que está en stock.
+- **Shopping China**: solo precio al contado (las cuotas están en una imagen). Celulares, televisores, aires y audio.
+- **Tienda Móvil**: no se suma, porque tiene los mismos productos y precios que Visuar. **Credismart**: no publica precios.
 - **Universo**: no vende motos, y su sección de sommiers ya no existe. En la prueba del 01/12/2026 trajo 237 productos (celulares, televisores, heladeras y lavarropas), todos con cuotas propias.
 - **Casa Arce**: el sitio estaba "en construcción" (29/11/2026), sin precios. Revisar más adelante.
 
