@@ -153,7 +153,7 @@ def _desde(p):
 
 
 def _aviso(fecha_linda):
-    return f"Precios de las webs de cada tienda al {fecha_linda}; pueden cambiar, confirmá antes de comprar."
+    return f"Precios de cada tienda al {fecha_linda}; pueden cambiar, confirmá antes de comprar."
 
 
 def textos_pieza(p: dict, formato: str, enlace: str, fecha_linda: str, k: int = 0) -> dict:
