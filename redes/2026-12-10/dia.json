@@ -75,7 +75,7 @@
    "franja": "17",
    "formato": "enlace",
    "id": "2026-12-10-17-enlace",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/xiaomi-redmi-a7-pro-64gb/?ref=facebook&v=2026-12-10-17-enlace",
    "textos": {
     "facebook": "📱 Xiaomi REDMI A7 PRO 64GB desde 18 cuotas de Gs. 69.000 👉 https://chetek.pages.dev/p/xiaomi-redmi-a7-pro-64gb/?ref=facebook&v=2026-12-10-17-enlace\n\nTu próxima compra, al mejor precio: Chetek compara 4 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n💬 ¿Qué estás por comprar? Contanos en los comentarios.\n\nPrecios de cada tienda al 10/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/xiaomi-redmi-a7-pro-64gb/?ref=facebook&v=2026-12-10-17-enlace",
@@ -88,7 +88,14 @@
     "https://chetek.pages.dev/redes/2026-12-10/17-enlace/enlace.jpg"
    ],
    "imagen_ig": "https://chetek.pages.dev/redes/2026-12-10/17-enlace/ig.jpg",
-   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-10/17-enlace/historia.jpg"
+   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-10/17-enlace/historia.jpg",
+   "solo_facebook": false,
+   "publicado": [
+    "Facebook (enlace)",
+    "Historia de Facebook"
+   ],
+   "errores": [],
+   "cuando": "2026-12-10T16:57-03:00"
   },
   {
    "producto": {
