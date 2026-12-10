@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "herramientas"))
 from redes_eleccion import GANCHOS, elegir_carrusel, elegir_del_dia, franjas_del_dia  # noqa: E402
 
 MIER = dt.date(2026, 12, 2)
-MARTES = dt.date(2026, 12, 8)
+VIERNES = dt.date(2026, 12, 11)
 
 
 def prod(nombre, cat, tiendas=3, precios=(100, 200), stock=True):
@@ -71,9 +71,9 @@ def test_franjas_un_miercoles():
     assert len({x["producto"]["nombre"] for x in piezas}) == 4  # cada producto sale una sola vez
 
 
-def test_franjas_un_martes_suma_carrusel_de_8():
-    e = elegir_del_dia(catalogo(), {}, MARTES)
-    piezas = franjas_del_dia(e, MARTES, elegir_carrusel(catalogo()))
+def test_franjas_un_viernes_suma_carrusel_de_8():
+    e = elegir_del_dia(catalogo(), {}, VIERNES)
+    piezas = franjas_del_dia(e, VIERNES, elegir_carrusel(catalogo()))
     car = [x for x in piezas if x["formato"] == "carrusel"]
     assert len(car) == 1 and car[0]["franja"] == "13" and len(car[0]["productos"]) == 8
     cats = [p["categoria"] for p in car[0]["productos"]]
@@ -119,8 +119,8 @@ def test_plan_del_dia_con_enlaces_a_la_pagina_del_producto():
     assert all(f == "2026-12-02" for f in estado["usados"].values())
 
 
-def test_plan_del_martes_suma_carrusel_con_link_en_la_bio():
-    piezas, _ = redes_auto.planificar(catalogo(), {}, MARTES, "chetek.pages.dev", "30/11/2026")
+def test_plan_del_viernes_suma_carrusel_con_link_en_la_bio():
+    piezas, _ = redes_auto.planificar(catalogo(), {}, VIERNES, "chetek.pages.dev", "30/11/2026")
     car = [p for p in piezas if p["formato"] == "carrusel"][0]
     assert car["textos"]["instagram"].startswith("👆 Link en la bio")
     assert len(car["productos"]) == 8

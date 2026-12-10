@@ -15,7 +15,7 @@ FRANJAS_MANANA = ["10", "13"]
 FRANJAS_TARDE = ["17", "20"]
 FRANJAS = FRANJAS_MANANA + FRANJAS_TARDE
 FRANJA_CARRUSEL = "13"
-DIAS_CARRUSEL = (1, 3)  # martes y jueves, cuando hay precios nuevos
+DIAS_CARRUSEL = (4,)  # viernes, cuando hay precios nuevos (antes martes y jueves)
 
 
 def _rango(p: dict) -> tuple:

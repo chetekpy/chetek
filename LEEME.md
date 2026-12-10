@@ -32,7 +32,7 @@ Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez
 
 - **Electrofácil quedó descartada**: su página no cargó y no se encontró su tienda online.
 - **Chacomer**: solo se lee la **primera página** de cada categoría, porque las reglas de su sitio web (el archivo llamado robots.txt) no permiten recorrer las páginas siguientes, y Chetek respeta esas reglas. Para sumar más productos, Stefan copia enlaces con el botón `chacomer-boton.html` y los pega en la planilla "Chetek - enlaces de Chacomer" (357 enlaces al 03/12/2026).
-- **Tupi**: bloquea a GitHub (Cloudflare), pero no a la computadora de Stefan. Una tarea de Windows ("Chetek - precios Tupi") lee Tupi el lunes y el miércoles a las 20:00 y sube los precios a GitHub. Si la computadora estaba apagada, lo hace apenas se prende. Los precios de Tupi valen 4 días: si no se actualizan, Tupi queda afuera en vez de mostrar precios viejos.
+- **Tupi**: bloquea a GitHub (Cloudflare), pero no a la computadora de Stefan. Una tarea de Windows ("Chetek - precios Tupi") lee Tupi el jueves a las 20:00 y sube los precios a GitHub. Si la computadora estaba apagada, lo hace apenas se prende. Los precios de Tupi valen 4 días: si no se actualizan, Tupi queda afuera en vez de mostrar precios viejos.
 
 ## Qué productos compara
 
@@ -67,7 +67,7 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
 
 ## Cuándo se recolectan los precios
 
-- Dos veces por semana, **los martes y los jueves a las 00:01** (hora de Paraguay), para que termine antes de que se armen las piezas de redes (07:45).
+- Una vez por semana, **los viernes a las 00:01** (desde el 09/12/2026; antes martes y jueves) (hora de Paraguay), para que termine antes de que se armen las piezas de redes (07:45).
 - La recolección va **más despacio**, con pausas entre página y página, para no molestar a las tiendas.
 - Todo corre solo en GitHub. No hace falta tener la computadora prendida.
 - El historial de precios y los reportes se guardan en la rama `datos` del repositorio en GitHub.
@@ -121,8 +121,8 @@ El agente de redes corre solo en GitHub (`redes-agente.yml`). Desde el 05/12/202
 
 - **Productos:** 4 por día, una vez cada uno, a las 10, 13, 17 y 20 h. En Facebook es un enlace a la página del producto; en Instagram, foto y historia.
 - **Pieza de marca:** 2 por día en Facebook, a las 7 y 19 h (desde el 10/12/2026); la de las 19 sale también en Instagram. Si GitHub arranca tarde, sale hasta 4 horas después.
-- **Carrusel:** martes y jueves a las 13 h (Instagram y Facebook).
-- Total: 6 publicaciones por día en Facebook y 5 en Instagram, más el carrusel martes y jueves.
+- **Carrusel:** viernes a las 13 h (Instagram y Facebook).
+- Total: 6 publicaciones por día en Facebook y 5 en Instagram, más el carrusel los viernes.
 - **Métricas:** cada mañana (al armar las piezas) se guarda en la rama `datos` (`redes/metricas.json`) el alcance del día
   de la página y de la cuenta de Instagram, y el alcance, clics, reacciones y comentarios de cada publicación de las
   últimas 4 semanas. El resumen del lunes muestra el alcance de la semana y lo que más llegó. Si Meta no da un dato

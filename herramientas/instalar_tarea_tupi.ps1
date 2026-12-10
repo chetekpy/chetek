@@ -1,5 +1,5 @@
 # Crea (o actualiza) la tarea de Windows "Chetek - precios Tupi": corre herramientas/tupi_pc.py
-# el lunes y el miércoles a las 20:00 (la noche antes de cada recolección).
+# el jueves a las 20:00 (la noche antes de la recolección del viernes 00:01).
 # Si a esa hora la PC está apagada o suspendida, Windows la corre apenas se prende.
 # Para sacarla:  Unregister-ScheduledTask -TaskName "Chetek - precios Tupi" -Confirm:$false
 $repo = Split-Path -Parent $PSScriptRoot
@@ -8,7 +8,7 @@ $script = Join-Path $repo "herramientas\tupi_pc.py"
 if (-not (Test-Path $python)) { throw "No encuentro $python" }
 
 $accion = New-ScheduledTaskAction -Execute $python -Argument "`"$script`"" -WorkingDirectory $repo
-$cuando = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday, Wednesday -At 8pm
+$cuando = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Thursday -At 8pm
 $ajustes = New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable `
     -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 2) `
     -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 30)

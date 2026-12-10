@@ -1,8 +1,8 @@
 # Agente de redes de Chetek (herramientas/redes_auto.py). Diseño: docs/superpowers/specs/2026-12-03-redes-atractivas-design.md
-# - 07:45 de Paraguay: arma las piezas del día (4 productos con foto y precio de gancho; martes y jueves, además un
+# - 07:45 de Paraguay: arma las piezas del día (4 productos con foto y precio de gancho; viernes, además un
 #   carrusel) y las manda a Telegram como aviso (sin botones desde el 04/12: no hace falta aprobar).
 # - 10, 13, 17 y 20 de Paraguay (4 productos, cada uno una vez; 05/12): publica las piezas de esa franja que no estén rechazadas (Facebook: enlace tocable a la
-#   página del producto; Instagram: foto y historia; carrusel a las 13 los martes y jueves). La pieza de marca sale 2 veces por día (7 y 19).
+#   página del producto; Instagram: foto y historia; carrusel a las 13 los viernes). La pieza de marca sale 2 veces por día (7 y 19).
 #   Se programa 30 min antes porque GitHub suele arrancar tarde. Si cambiás estos horarios, actualizá FRANJA_HORA
 #   en herramientas/redes_auto.py y FRANJAS en herramientas/redes_eleccion.py.
 # Secretos: TELEGRAM_TOKEN, META_TOKEN y, opcional, TELEGRAM_CHAT_ID.

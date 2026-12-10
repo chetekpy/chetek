@@ -20,7 +20,7 @@ Categorías: celulares, televisores, heladeras, lavarropas, motos, sommiers y mu
 | Inverfin | Shopify | `products.json` + HTML de colecciones | propias |
 | Electrojet | Next.js propio | sitemap + HTML | propias |
 | Chacomer | Magento | primera página de motos y electrodomésticos (robots.txt bloquea `/media/` y la paginación) + fichas de fotos anteriores + enlaces que Stefan pega en la planilla "Chetek - enlaces de Chacomer" con el botón de `web/chacomer-boton.html` | propias |
-| Tupi | sitio propio (PHP) | listado JSON `/buscar_paginacion_v4.php` por categoría (trae contado y cuotas en cada tarjeta) | propias (2 a 15 cuotas). Desde GitHub, Cloudflare bloquea al robot. Una tarea de Windows en la PC de Stefan (`herramientas/instalar_tarea_tupi.ps1`) corre `herramientas/tupi_pc.py` domingo y miércoles 20:00 y sube `tupi/precios.csv` a la rama `datos`; de reserva, el botón de `web/tupi-boton.html` y la planilla "Chetek - precios Tupi". Los precios valen 4 días |
+| Tupi | sitio propio (PHP) | listado JSON `/buscar_paginacion_v4.php` por categoría (trae contado y cuotas en cada tarjeta) | propias (2 a 15 cuotas). Desde GitHub, Cloudflare bloquea al robot. Una tarea de Windows en la PC de Stefan (`herramientas/instalar_tarea_tupi.ps1`) corre `herramientas/tupi_pc.py` jueves 20:00 y sube `tupi/precios.csv` a la rama `datos`; de reserva, el botón de `web/tupi-boton.html` y la planilla "Chetek - precios Tupi". Los precios valen 4 días |
 | Electromax | sitio propio (Laravel) | primera página de cada familia + búsquedas (robots.txt prohíbe `page=`), luego cada ficha | propias (7 a 18 cuotas) |
 | Wilmar Center | WordPress + WooCommerce | API pública de la tienda `/wp-json/wc/store/v1/products` por categoría (no vende motos ni sommiers; celulares ocultos) | no publica cuotas (pedido por WhatsApp) |
 | Rubén Darío Comercial | Porta (como Olier) | listado JSON `/get-productos?categorias=ID` (no vende motos) | propias (2 a 18 cuotas) |
@@ -54,7 +54,7 @@ python -m pytest -q
 
 ## Recolección semanal automática
 
-`.github/workflows/recoleccion-semanal.yml` corre **martes y jueves a las 00:01 (hora de Paraguay)**, una tienda por job
+`.github/workflows/recoleccion-semanal.yml` corre **los viernes a las 00:01 (hora de Paraguay)**, una tienda por job
 en paralelo. Al terminar guarda en la rama `datos`:
 
 - `historial/AAAA-MM-DD.csv`: foto de todos los precios de esa semana (contado, lista y planes de cuotas).
