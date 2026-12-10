@@ -16,7 +16,16 @@
     fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", body: datos }).catch(() => {});
   }
   const params = new URLSearchParams(location.search);
-  const origen = params.get("ref") || (document.referrer ? new URL(document.referrer).hostname : "directo");
+  // De dónde llegó la persona. Se recuerda hasta cerrar la pestaña: si pasa a otra página de Chetek antes de
+  // registrarse, no se pierde el ?ref= del anuncio o de la red.
+  const origen = (() => {
+    const ref = params.get("ref");
+    let guardado = "";
+    try { guardado = sessionStorage.getItem("chetek_origen") || ""; } catch {}
+    const valor = ref || guardado || (document.referrer ? new URL(document.referrer).hostname : "directo");
+    try { sessionStorage.setItem("chetek_origen", valor); } catch {}
+    return valor;
+  })();
 
   let PRODS = [], UNICAS = [], OFERTAS = [], cat = "", pendiente = null, FIJO = null;
   const PRODUCTO = window.CHETEK_PRODUCTO || null; // lo pone la página p/<slug>/index.html
