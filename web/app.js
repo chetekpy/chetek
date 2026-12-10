@@ -274,9 +274,21 @@
     ok.hidden = false;
     if (!matchMedia("(pointer: coarse)").matches) f.celular.focus();
   }
+  // Google no deja entrar desde el navegador interno de Facebook e Instagram: ahí no se ofrece, para no mandar a un error.
+  const CON_GOOGLE = !!CFG.GOOGLE_CLIENT_ID && !/FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent);
+  // Las páginas p/<slug>/ (más de mil, ya generadas) no traen el bloque de Google: se agrega acá.
+  if (CON_GOOGLE && !$("google")) {
+    const nombre = $("form").nombre.closest("label");
+    nombre.id = "lnombre";
+    nombre.insertAdjacentHTML("beforebegin", `<div id="google" hidden><div id="gboton"></div><div class="nota o">o con tu nombre</div></div>
+      <div class="nota" id="gok" hidden></div><input type="hidden" name="gtoken">`);
+    const s = document.createElement("script");
+    s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+    document.head.append(s);
+  }
   let googleListo = false;
   function iniciarGoogle(intentos = 40) {
-    if (googleListo || !CFG.GOOGLE_CLIENT_ID) return;
+    if (googleListo || !CON_GOOGLE) return;
     if (!(window.google && google.accounts && google.accounts.id)) {
       if (intentos > 0) setTimeout(() => iniciarGoogle(intentos - 1), 250);
       return;
@@ -301,7 +313,7 @@
     if (!CFG.REGISTRO_URL) return (err.textContent = "El registro todavía no está habilitado. Volvé a intentar en unos días.");
     const btn = $("enviar");
     btn.disabled = true; btn.textContent = "Enviando...";
-    // gtoken: las páginas p/<slug>/ no tienen "Seguir con Google".
+    // gtoken: en el navegador interno de Facebook las páginas p/<slug>/ no tienen "Seguir con Google".
     const datos = new URLSearchParams({
       id: idRegistro,
       nombre, celular: cel, alertas: "si", acepto: "si", gtoken: f.gtoken ? f.gtoken.value : "",
