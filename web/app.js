@@ -195,11 +195,22 @@
       <div class="nota">Nissei y Visuar: cuotas sin intereses con tarjeta de banco. El resto: crédito propio de la tienda.</div>`;
   }
 
+  // Después de registrarse: compartir el producto por WhatsApp. Lleva la cuota a la vista pero no la tienda, igual que
+  // los anuncios, y ?ref=whatsapp para contar en el embudo cuántas personas trae (10/12).
+  function compartir(p) {
+    const enlace = p === FIJO ? `${location.origin}${location.pathname}?ref=whatsapp`
+      : `${location.origin}/?q=${encodeURIComponent(p.nombre)}&ref=whatsapp`;
+    const precio = !p.unica && p.cuotaGancho ? `: ${p.cuotaGancho.n} cuotas de ${D.gs(p.cuotaGancho.monto)}` : "";
+    const texto = `Mirá lo que encontré en Chetek 👀 ${p.nombre}${precio}. Compara las tiendas y te dice en cuál está más barato, gratis: ${enlace}`;
+    return `<a class="btn wsp" href="https://wa.me/?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+      <div class="nota">¿Conocés a alguien que esté por comprar? Pasale el dato.</div>`;
+  }
+
   function abrir(art) {
     const p = buscar(art.dataset.id);
     const det = art.querySelector(".detalle"), btn = art.querySelector(".ver");
     if (det.innerHTML) { det.innerHTML = ""; btn.textContent = p.unica ? "Ver detalle" : `Ver las ${p.ofertas.length} tiendas`; return; }
-    det.innerHTML = tabla(p);
+    det.innerHTML = compartir(p) + tabla(p);
     btn.textContent = "Ocultar";
     anotarVista(p);
   }
