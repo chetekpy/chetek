@@ -120,14 +120,14 @@ Chetek y WorkIN son **proyectos separados**. WorkIN solo **lee** los precios de 
 El agente de redes corre solo en GitHub (`redes-agente.yml`). Desde el 05/12/2026 (PR #64):
 
 - **Productos:** 4 por día, una vez cada uno, a las 10, 13, 17 y 20 h. En Facebook es un enlace a la página del producto; en Instagram, foto y historia.
-- **Pieza de marca:** cada 3 horas, a las 4, 7, 10, 13, 16, 19 y 22 h.
+- **Pieza de marca:** 2 por día en Facebook, a las 7 y 19 h (desde el 10/12/2026); la de las 19 sale también en Instagram. Si GitHub arranca tarde, sale hasta 4 horas después.
 - **Carrusel:** martes y jueves a las 13 h (Instagram y Facebook).
-- Total: unas 11 publicaciones por día en Facebook (antes eran unas 30).
+- Total: 6 publicaciones por día en Facebook y 5 en Instagram, más el carrusel martes y jueves.
 - **Métricas:** cada mañana (al armar las piezas) se guarda en la rama `datos` (`redes/metricas.json`) el alcance del día
   de la página y de la cuenta de Instagram, y el alcance, clics, reacciones y comentarios de cada publicación de las
   últimas 4 semanas. El resumen del lunes muestra el alcance de la semana y lo que más llegó. Si Meta no da un dato
   (por ejemplo, falta un permiso), el resumen lo dice en vez de fallar.
-- Para cambiar horarios: `herramientas/redes_eleccion.py` (`FRANJAS`, `FRANJA_CARRUSEL`), `herramientas/redes_auto.py` (`MARCA_CADA_H`, `FRANJA_HORA`) y el comentario del cron en `.github/workflows/redes-agente.yml`.
+- Para cambiar horarios: `herramientas/redes_eleccion.py` (`FRANJAS`, `FRANJA_CARRUSEL`), `herramientas/redes_auto.py` (`MARCA_HORAS`, `FRANJA_HORA`) y el comentario del cron en `.github/workflows/redes-agente.yml`.
 
 ## Siguiente paso
 
