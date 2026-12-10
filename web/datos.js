@@ -6,6 +6,7 @@
     nissei: "Nissei", inverfin: "Inverfin", chacomer: "Chacomer", electrojet: "Electrojet",
     tupi: "Tupi", electromax: "Electromax", wilmar: "Wilmar Center", rubendario: "Rubén Darío Comercial",
     gohome: "Go Home", bigcenter: "Big Center", mecal: "Mecal", universo: "Universo", pits: "Pits",
+    visuar: "Visuar", shoppingchina: "Shopping China",
   };
   const CATEGORIAS = {
     celulares: "Celulares", televisores: "Televisores", heladeras: "Heladeras",

@@ -730,3 +730,28 @@ def test_pits():
     assert pits.producto_a_oferta({"slug": "x", "precioFinal": 0}, "pits", "b") is None
     agotado = pits.producto_a_oferta({"slug": "x", "precioFinal": 100, "disponible": False, "estado": "agotado"}, "pits", "b")
     assert agotado.en_stock is False
+
+
+def test_visuar():
+    from chetek.collectors import prestashop
+    from chetek.report import bancos_cuota_minima
+    arts = prestashop.articulos((FX / "visuar_listado.html").read_text(encoding="utf-8"))
+    assert len(arts) == 4
+    o = prestashop.articulo_a_oferta(arts[0], "visuar", "celulares")
+    assert (o.titulo, o.marca, o.precio_contado, o.precio_lista) == ("Celular Samsung Galaxy S25 12+512GB", "Samsung", 5_899_000, 7_831_325)
+    assert [(p.n_cuotas, p.monto_cuota, p.tipo) for p in o.planes] == [(18, 327_722, "tarjeta")]
+    assert bancos_cuota_minima(o) == "Continental" and o.en_stock is True
+    assert o.url.startswith("https://visuar.com.py/") and o.imagen.endswith(".jpg")
+    assert "fuera de stock" in prestashop._texto(arts[3]).lower() and prestashop.articulo_a_oferta(arts[3], "visuar") is None
+    for malo in ("iPhone 15 SWAP", "Combo Galaxy S25 + Watch"):  # reacondicionados y combos no se comparan
+        assert prestashop.articulo_a_oferta(arts[0].replace("Celular Samsung Galaxy S25 12+512GB", malo), "visuar") is None
+
+
+def test_shoppingchina():
+    from chetek.collectors import shoppingchina
+    ts = shoppingchina.tarjetas((FX / "shoppingchina_listado.html").read_text(encoding="utf-8"))
+    assert len(ts) == 3
+    o = shoppingchina.tarjeta_a_oferta(ts[0], "shoppingchina", "https://shoppingchina.com.py", "aires")
+    assert (o.sku_tienda, o.precio_contado, o.precio_lista) == ("897648", 1_959_000, 2_057_000)
+    assert o.titulo == "AIRE ACONDICIONADO TCL TAC-12CHSA 12000BTU BLANCO 220V"
+    assert o.en_stock is True and o.planes == []

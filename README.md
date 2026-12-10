@@ -29,6 +29,10 @@ Categorías: celulares, televisores, heladeras, lavarropas, motos, sommiers y mu
 | Mecal | Porta Agencia Web | catálogo entero de `/get-productos` (~590 productos); marca desde el menú `/marca/ID/slug` | propias (2 a 12 cuotas) |
 | Universo | Laravel propio | sitemap (solo para ubicar las secciones; trae productos dados de baja) + listados `?page=N` + ficha (`ecommerceItem` y `<select class="cuota-select">`). No vende motos | propias (6 a 24 cuotas) |
 | Pits | Next.js propio | API de la grilla `/api/tienda/grilla?tipo=categoria&slug=…&desde=N` (tandas de 48; `productos` + `total`). "Pedido" (entrega en 7 días) cuenta como en stock. No vende motos | propias (2 a 16 cuotas; la grilla trae solo la más larga, `cuotaDesde`) |
+| Visuar | PrestaShop | listados de categoría `?page=N` (24 por página), sin abrir fichas. Solo lo que está en stock | con tarjeta, sin intereses (la promo del listado) |
+| Shopping China | Rails propio | listados `/electronicos/celulares?page=N`. No vende heladeras, lavarropas ni motos | no publica (solo un banner) |
+| ~~Tienda Móvil~~ | PrestaShop | no se suma: mismos productos y precios que Visuar (10/12/2026) | |
+| ~~Credismart~~ | WordPress | financiera, sin productos ni precios (10/12/2026) | |
 | ~~Casa Arce~~ | | sitio "en construcción" (29/11/2026), sin precios | |
 | ~~Electrofácil~~ | | descartada (el sitio no responde) | |
 
