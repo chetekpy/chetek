@@ -88,10 +88,15 @@ A17 = {**prod("Samsung A17 128GB", "celulares", tiendas=6, precios=(1394000, 109
 ENLACE = "https://chetek.pages.dev/p/samsung-a17-128gb/?ref=facebook&v=x"
 
 
-def test_textos_instagram_empiezan_y_terminan_con_link_en_la_bio():
-    ig = redes_auto.textos_pieza(A17, "reel", ENLACE, "30/11/2026", 0)["instagram"]
-    assert ig.startswith("👆 Link en la bio") and ig.rstrip().endswith("👆 Link en la bio")
-    assert "Gs. 1.099.000" in ig
+def test_textos_instagram_distintos_toda_la_semana():
+    """10/12: los textos casi iguales son la causa más probable del bloqueo por antispam."""
+    textos = [redes_auto.textos_pieza(A17, "enlace", ENLACE, "30/11/2026", k)["instagram"] for k in range(7)]
+    assert len({t.splitlines()[0] for t in textos}) == 7
+    assert len({t.splitlines()[-1] for t in textos}) == 7
+    for t in textos:
+        assert "Samsung A17 128GB" in t and "Gs. 1.099.000" in t and "{" not in t
+        assert "ahorr" not in t.lower() and "Precios de cada tienda al 30/11/2026" in t
+        assert any(x in t for x in ("bio", "perfil", "chetek.pages.dev"))
 
 
 def test_textos_facebook_llevan_el_enlace_al_principio_y_al_final():
@@ -379,7 +384,10 @@ def test_marca_sale_solo_secreto(tmp_path):
     assert ["/m/olfita/" in p["enlace"] for p in llamadas] == [True]
     assert "cazadores" in llamadas[0]["textos"]["facebook"]
     assert not any("imagen_ig" in p for p in llamadas)
-    redes_auto.publicar_marca(tmp_path, 1, hora(20, 34), pub)  # la de las 19, con atraso
+    domingo = dt.datetime(2026, 12, 13, 20, 34, tzinfo=redes_auto.PY)
+    redes_auto.publicar_marca(tmp_path, 1, domingo - dt.timedelta(days=1), pub)  # sábado: solo Facebook
+    assert len(llamadas) == 2 and "imagen_ig" not in llamadas[-1]
+    redes_auto.publicar_marca(tmp_path, 1, domingo, pub)  # la de las 19, con atraso
     assert llamadas[-1]["imagen_ig"].endswith("/m/olfita/ig.jpg") and "link en la bio" in llamadas[-1]["textos"]["instagram"]
 
 
