@@ -356,34 +356,31 @@ def test_marca_una_vez_por_hora(tmp_path, monkeypatch):
     avisos = []
     monkeypatch.setattr(redes_auto, "tg", lambda m, d=None, a=None: avisos.append(d) or {})
     pub = Publicador()
-    redes_auto.publicar_marca(tmp_path, 1, hora(10, 30), pub)  # sin página armada: nada
+    redes_auto.publicar_marca(tmp_path, 1, hora(7, 30), pub)  # sin página armada: nada
     assert pub.ids == []
     (tmp_path / "m" / "cuota").mkdir(parents=True)
     (tmp_path / "m" / "cuota" / "index.html").write_text("x", encoding="utf-8")
     llamadas = []
     pub2 = lambda pieza, base: llamadas.append(pieza["enlace"]) or (["Facebook (enlace)"], [])
-    redes_auto.publicar_marca(tmp_path, 1, hora(10, 30), pub2)
-    redes_auto.publicar_marca(tmp_path, 1, hora(10, 50), pub2)  # misma hora: no repite
-    redes_auto.publicar_marca(tmp_path, 1, hora(11, 30), pub2)  # 11 h: no toca (cada 3 horas)
-    redes_auto.publicar_marca(tmp_path, 1, hora(13, 30), pub2)
-    redes_auto.publicar_marca(tmp_path, 1, hora(2, 30), pub2)  # de madrugada (0 a 3) no sale
+    redes_auto.publicar_marca(tmp_path, 1, hora(9, 0), pub2)  # GitHub arrancó tarde: la de las 7 sale igual
+    for h in [*range(24), 23]:  # todo el día, cada hora: solo se suma la de las 19
+        redes_auto.publicar_marca(tmp_path, 1, hora(h, 30), pub2)
     assert len(llamadas) == 2 and llamadas[0] != llamadas[1]
     assert avisos == []  # si sale bien, no molesta en Telegram
 
 
 def test_marca_sale_solo_secreto(tmp_path):
-    for mid in ("cuota", "secreto"):
+    for mid in ("cuota", "olfita"):
         (tmp_path / "m" / mid).mkdir(parents=True)
         (tmp_path / "m" / mid / "index.html").write_text("x", encoding="utf-8")
     llamadas = []
     pub = lambda pieza, base: llamadas.append(pieza) or (["Facebook (enlace)"], [])
-    for h in (4, 7, 10, 13):
-        redes_auto.publicar_marca(tmp_path, 1, hora(h, 5), pub)
-    assert ["/m/secreto/" in p["enlace"] for p in llamadas] == [True, True, True, True]
-    assert "cazadores" in llamadas[1]["textos"]["facebook"]
+    redes_auto.publicar_marca(tmp_path, 1, hora(7, 5), pub)
+    assert ["/m/olfita/" in p["enlace"] for p in llamadas] == [True]
+    assert "cazadores" in llamadas[0]["textos"]["facebook"]
     assert not any("imagen_ig" in p for p in llamadas)
-    redes_auto.publicar_marca(tmp_path, 1, hora(19, 5), pub)
-    assert llamadas[-1]["imagen_ig"].endswith("/m/secreto/ig.jpg") and "link en la bio" in llamadas[-1]["textos"]["instagram"]
+    redes_auto.publicar_marca(tmp_path, 1, hora(20, 34), pub)  # la de las 19, con atraso
+    assert llamadas[-1]["imagen_ig"].endswith("/m/olfita/ig.jpg") and "link en la bio" in llamadas[-1]["textos"]["instagram"]
 
 
 def test_historias_en_facebook_e_instagram(monkeypatch):
