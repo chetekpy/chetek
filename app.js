@@ -242,8 +242,9 @@
     if (!CFG.REGISTRO_URL) return (err.textContent = "El registro todavía no está habilitado. Volvé a intentar en unos días.");
     const btn = $("enviar");
     btn.disabled = true; btn.textContent = "Enviando...";
+    // gtoken: las páginas p/<slug>/ no tienen "Seguir con Google".
     const datos = new URLSearchParams({
-      nombre, celular: cel, alertas: "si", acepto: "si", gtoken: f.gtoken.value,
+      nombre, celular: cel, alertas: "si", acepto: "si", gtoken: f.gtoken ? f.gtoken.value : "",
       producto: pendiente ? (buscar(pendiente.dataset.id) || {}).nombre || "" : "",
       origen, politica: "v6-2026-12",
     });
