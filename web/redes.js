@@ -79,7 +79,7 @@
     ctx.fillStyle = "#fff"; ctx.fillText(a, x, y);
     caja(ctx, x + wa - 8, y - 8, wb + 16, size * 1.4, 14, AMARILLO);
     ctx.fillStyle = TINTA; ctx.fillText(b, x + wa, y);
-    texto(ctx, `Precios de las webs de cada tienda${FECHA ? " al " + FECHA : ""}. Pueden cambiar: confirmá en la tienda.`, W / 2, H - 92,
+    texto(ctx, `Precios de cada tienda${FECHA ? " al " + FECHA : ""}. Pueden cambiar: confirmá en la tienda.`, W / 2, H - 92,
       { size: 24, color: "rgba(255,255,255,.8)", centro: true, ancho: W - 140 });
   }
 
@@ -204,7 +204,7 @@
     gancho(ctx, p, 120, y + 24, { etiqueta: 42, grande: 120, chico: 42, color: VERDE_OSC, colorEt: GRIS, ancho: W - 240 });
     boton(ctx, 90, 1590, W - 180, 150, 60, "Link en el perfil 👆");
     mascota(ctx, "olfateando", W - 70, 330, 220, true);
-    texto(ctx, `Precios de las webs de cada tienda${FECHA ? " al " + FECHA : ""}. Pueden cambiar.`, W / 2, 1490,
+    texto(ctx, `Precios de cada tienda${FECHA ? " al " + FECHA : ""}. Pueden cambiar.`, W / 2, 1490,
       { size: 26, color: GRIS, centro: true, ancho: W - 200 });
   }
   function marcaFb(ctx, titulo, sub) {
@@ -302,7 +302,7 @@
       ctx.restore();
     }
     ctx.globalAlpha = 1;
-    texto(ctx, `Precios de las webs de cada tienda${FECHA ? " al " + FECHA : ""}. Pueden cambiar: confirmá en la tienda.`, W / 2, H - 110,
+    texto(ctx, `Precios de cada tienda${FECHA ? " al " + FECHA : ""}. Pueden cambiar: confirmá en la tienda.`, W / 2, H - 110,
       { size: 26, color: "rgba(255,255,255,.75)", centro: true, ancho: W - 140 });
   }
 
@@ -344,7 +344,7 @@
     const donde = red === "facebook" ? enlace(red) : `${sitio} (link en ${red === "tiktok" ? "el perfil" : "la bio"})`;
     return `👉 Compará gratis en ${donde}. Registrate con tu nombre y celular y mirá en qué tienda te conviene, al contado y en cuotas.`;
   }
-  const aviso = () => `Precios de las webs de cada tienda${FECHA ? " al " + FECHA : ""}; pueden cambiar, confirmá antes de comprar.`;
+  const aviso = () => `Precios de cada tienda${FECHA ? " al " + FECHA : ""}; pueden cambiar, confirmá antes de comprar.`;
   const NUEVO = { heladeras: "una heladera nueva", lavarropas: "un lavarropas nuevo", televisores: "una tele nueva",
     celulares: "un celular nuevo", motos: "una moto nueva", sommiers: "un sommier nuevo", muebles: "muebles nuevos", aires: "un aire nuevo",
     audio: "un parlante nuevo" };

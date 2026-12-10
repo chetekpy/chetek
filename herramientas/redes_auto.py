@@ -153,7 +153,7 @@ def _desde(p):
 
 
 def _aviso(fecha_linda):
-    return f"Precios de las webs de cada tienda al {fecha_linda}; pueden cambiar, confirmá antes de comprar."
+    return f"Precios de cada tienda al {fecha_linda}; pueden cambiar, confirmá antes de comprar."
 
 
 def textos_pieza(p: dict, formato: str, enlace: str, fecha_linda: str, k: int = 0) -> dict:
@@ -745,14 +745,14 @@ def aprobar(base):
         publicar_marca(base, chat, dt.datetime.now(PY))
 
 
-# ---------- Pieza de marca: cada 3 horas, de 4 a 22 (04/12; 05/12: antes era cada hora) ----------
+# ---------- Pieza de marca: 2 por día, a las 7 y 19 (10/12; antes era cada 3 horas) ----------
 MARCA_ID = "cuota"
-# 06/12: se intercala con una segunda pieza, "secreto" (imagen fija diseñada con Stefan), una vez cada una.
-MARCA_SECRETO = ("secreto", "Psst… solo para cazadores de ofertas", "Contado y cuotas de {n} tiendas, comparados")
+# La del "Psst" es una imagen fija (marca_secreto*.jpg). 10/12: con Olfita; dirección nueva (m/olfita/) para que Facebook no muestre la imagen vieja guardada.
+MARCA_SECRETO = ("olfita", "Psst… solo para cazadores de ofertas", "Contado y cuotas de {n} tiendas, comparados")
 MARCAS = [MARCA_SECRETO[0]]  # 07/12: Stefan pidió que salga solo la del secreto
 SECRETO_IG_HORA = 19  # la del secreto de las 19 h sale también como foto en Instagram
-MARCA_DESDE, MARCA_HASTA = 4, 23  # horas de Paraguay en que sale (Stefan, 04/12)
-MARCA_CADA_H = 3  # 05/12: 4, 7, 10, 13, 16, 19 y 22 h
+MARCA_HORAS = (7, 19)  # horas de Paraguay en que sale (Stefan, 10/12: solo dos por día)
+MARCA_TOLERANCIA_H = 4  # si GitHub arranca tarde, sale igual hasta 4 horas después (7 a 11 y 19 a 23)
 
 
 def armar_marca(base, pag, info):
@@ -774,31 +774,37 @@ def armar_marca(base, pag, info):
                   f"https://{info['sitio']}/m/{sid}/og.jpg")
 
 
-def marca_de_turno(base, hora):
-    """La pieza de marca que toca en esa hora: se van turnando; si la de turno no está armada, la de la cuota."""
-    mid = MARCAS[(hora - MARCA_DESDE) // MARCA_CADA_H % len(MARCAS)]
+def turno_marca(hora):
+    """El horario de MARCA_HORAS que corresponde a esa hora (con tolerancia), o None si no toca."""
+    return next((h for h in MARCA_HORAS if h <= hora <= h + MARCA_TOLERANCIA_H), None)
+
+
+def marca_de_turno(base, turno):
+    """La pieza de marca que toca en ese horario: se van turnando; si la de turno no está armada, la de la cuota."""
+    mid = MARCAS[MARCA_HORAS.index(turno) % len(MARCAS)]
     return mid if (base / "m" / mid / "index.html").exists() else MARCA_ID
 
 
 def publicar_marca(base, chat, ahora, publicar_fn=None):
-    """Publica la pieza de marca cada MARCA_CADA_H horas. Telegram solo avisa si falla."""
+    """Publica la pieza de marca una vez por cada horario de MARCA_HORAS. Telegram solo avisa si falla."""
     publicar_fn = publicar_fn or publicar_pieza
-    mid = marca_de_turno(base, ahora.hour)
-    pagina = base / "m" / mid / "index.html"
-    if not pagina.exists() or not MARCA_DESDE <= ahora.hour <= MARCA_HASTA:
+    turno = turno_marca(ahora.hour)
+    if turno is None:
         return
-    if (ahora.hour - MARCA_DESDE) % MARCA_CADA_H:
+    mid = marca_de_turno(base, turno)
+    pagina = base / "m" / mid / "index.html"
+    if not pagina.exists():
         return
     f = base / "redes" / "marca.json"
-    hora = ahora.strftime("%Y-%m-%dT%H")
+    hora = f"{ahora:%Y-%m-%d}T{turno:02d}"
     if f.exists() and json.loads(f.read_text(encoding="utf-8")).get("ultima") == hora:
         return
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps({"ultima": hora}), encoding="utf-8")  # antes de publicar: nunca dos en la misma hora
+    f.write_text(json.dumps({"ultima": hora}), encoding="utf-8")  # antes de publicar: nunca dos en el mismo horario
     titulo = FRASES_MARCA[0][0] if mid == MARCA_ID else MARCA_SECRETO[1]
     enlace = f"{SITIO}/m/{mid}/?h={ahora.strftime('%d%H')}"
     pieza = {"formato": "marca", "enlace": enlace, "textos": {"facebook": f"{titulo} 👉 {enlace}"}}
-    if mid != MARCA_ID and ahora.hour == SECRETO_IG_HORA:  # 06/12: en Instagram, una vez por día
+    if mid != MARCA_ID and turno == SECRETO_IG_HORA:  # 06/12: en Instagram, una vez por día
         pieza["imagen_ig"] = f"{SITIO}/m/{mid}/ig.jpg"
         pieza["textos"]["instagram"] = ("🤫 Psst… solo para cazadores de ofertas.\n\nComparamos contado y cuotas de "
                                         "las principales tiendas de Paraguay, gratis.\n\n👉 Entrá a chetek.pages.dev "
@@ -806,7 +812,7 @@ def publicar_marca(base, chat, ahora, publicar_fn=None):
     hechos, errores = publicar_fn(pieza, base)
     print(f"Marca {hora}: {hechos or errores}")
     if errores:
-        aviso = f"⚠️ Pieza de marca de las {ahora:%H}:00: no se pudo publicar."
+        aviso = f"⚠️ Pieza de marca de las {turno:02d}:00: no se pudo publicar."
         tg("sendMessage", {"chat_id": chat, "text": chr(10).join([aviso, *errores])})
 
 

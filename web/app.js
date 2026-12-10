@@ -16,7 +16,16 @@
     fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", body: datos }).catch(() => {});
   }
   const params = new URLSearchParams(location.search);
-  const origen = params.get("ref") || (document.referrer ? new URL(document.referrer).hostname : "directo");
+  // De dónde llegó la persona. Se recuerda hasta cerrar la pestaña: si pasa a otra página de Chetek antes de
+  // registrarse, no se pierde el ?ref= del anuncio o de la red.
+  const origen = (() => {
+    const ref = params.get("ref");
+    let guardado = "";
+    try { guardado = sessionStorage.getItem("chetek_origen") || ""; } catch {}
+    const valor = ref || guardado || (document.referrer ? new URL(document.referrer).hostname : "directo");
+    try { sessionStorage.setItem("chetek_origen", valor); } catch {}
+    return valor;
+  })();
 
   let PRODS = [], UNICAS = [], OFERTAS = [], cat = "", pendiente = null, FIJO = null;
   const PRODUCTO = window.CHETEK_PRODUCTO || null; // lo pone la página p/<slug>/index.html
@@ -97,7 +106,7 @@
 
   function tabla(p) {
     // Solo el crédito propio de la tienda muestra valor de cuota y total, y es lo que se compara (verde).
-    // Las cuotas con tarjeta de banco (Nissei) dicen la cantidad de cuotas, sin valor ni total.
+    // Las cuotas con tarjeta de banco (Nissei, Visuar) dicen la cantidad de cuotas, sin valor ni total.
     const credito = p.ofertas.filter((o) => !o.conTarjeta);
     const totales = credito.map((o) => o.total).filter((x) => x);
     const minT = totales.length ? Math.min(...totales) : null;
@@ -117,7 +126,7 @@
     </tr>`;
     }).join("");
     return `<table class="tabla"><tr><th>Tienda</th><th>Contado</th><th>Cuota más baja</th><th>Total en cuotas</th></tr>${filas}</table>
-      <div class="nota">Nissei: cuotas sin intereses con tarjeta de banco. El resto: crédito propio de la tienda.</div>`;
+      <div class="nota">Nissei y Visuar: cuotas sin intereses con tarjeta de banco. El resto: crédito propio de la tienda.</div>`;
   }
 
   function abrir(art) {
