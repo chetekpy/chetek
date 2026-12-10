@@ -80,3 +80,13 @@ a.marca{color:inherit;text-decoration:none}
 #google .o{margin:0}
 #gok{color:var(--verde,#0b7a4b);font-weight:600}
 [hidden]{display:none!important}
+.ficha .cab{padding-bottom:14px}
+.ficha #titulo{margin:14px 0 4px}
+.ficha #nota{margin-bottom:8px}
+.ficha .buscador{margin:18px 0}
+.ficha .destacado{display:flex;flex-direction:column}
+.ficha .destacado h3{display:none}
+.ficha .destacado .foto{max-height:120px}
+.ficha .destacado .ver{font-size:17px;padding:14px}
+.ficha .destacado .ahorro,.ficha .destacado .detalle{order:1}
+@media(max-width:480px){.ficha .cab{padding-top:12px;padding-bottom:10px}.ficha .cab p{display:none}}

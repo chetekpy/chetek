@@ -40,6 +40,9 @@
   const gs = (n) => (n == null ? "" : "Gs. " + Math.round(n).toLocaleString("es-PY").replace(/,/g, "."));
   const sinAcentos = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
+  // No son fotos del producto: etiqueta vacía de Universo y logo de Mecal.
+  const SIN_FOTO = /universo\.com\.py\/storage\/tags\/|\/logo\.svg/;
+
   function armarProductos(filas, unica = false) {
     const grupos = new Map();
     for (const r of filas) {
@@ -49,7 +52,7 @@
         contado: num(r.contado), lista: num(r.precio_lista), cuota: r.plan_cuota_mas_baja,
         total: num(r.total_financiado), recargo: num(r.recargo_pct), url: r.url,
         tieneCuotas: num(r.total_financiado) != null,
-        conTarjeta: r.tipo_cuotas === "tarjeta", bancos: r.bancos_cuotas || "", imagen: r.imagen || "",
+        conTarjeta: r.tipo_cuotas === "tarjeta", bancos: r.bancos_cuotas || "", imagen: SIN_FOTO.test(r.imagen || "") ? "" : r.imagen || "",
         sinStock: r.en_stock === "0",
       });
     }
