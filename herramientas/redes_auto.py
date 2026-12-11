@@ -949,10 +949,10 @@ def recolectar_metricas(base, ahora=None, cuentas=None, pedir=None):
     fb = intentar("Facebook: seguidores", lambda: g(f"{pagina}?fields=followers_count,fan_count&access_token={tok_pag}")) or {}
     dia = {"facebook": {"seguidores": fb.get("followers_count") or fb.get("fan_count")}}
     ins = intentar("Facebook: alcance de la página", lambda: g(
-        f"{pagina}/insights?metric=page_impressions_unique,page_post_engagements&period=day&{ventana}&access_token={tok_pag}"))
+        f"{pagina}/insights?metric=page_total_media_view_unique,page_post_engagements&period=day&{ventana}&access_token={tok_pag}"))
     if ins is not None:
         v = _ultimo_valor(ins)
-        dia["facebook"].update(alcance=v.get("page_impressions_unique"), interacciones=v.get("page_post_engagements"))
+        dia["facebook"].update(alcance=v.get("page_total_media_view_unique"), interacciones=v.get("page_post_engagements"))
     if ig:
         ci = intentar("Instagram: cuenta", lambda: g(f"{ig}?fields=followers_count&access_token={tok}")) or {}
         dia["instagram"] = {"seguidores": ci.get("followers_count")}
@@ -975,10 +975,10 @@ def recolectar_metricas(base, ahora=None, cuentas=None, pedir=None):
                 "comentarios": (p.get("comments") or {}).get("summary", {}).get("total_count", 0),
                 "compartidos": (p.get("shares") or {}).get("count", 0)}
         ins = intentar(f"Facebook: alcance de {pid}", lambda: g(
-            f"{pid}/insights?metric=post_impressions_unique,post_clicks&access_token={tok_pag}"))
+            f"{pid}/insights?metric=post_total_media_view_unique,post_clicks&access_token={tok_pag}"))
         if ins is not None:
             v = _ultimo_valor(ins)
-            fila.update(alcance=v.get("post_impressions_unique"), clics=v.get("post_clicks"))
+            fila.update(alcance=v.get("post_total_media_view_unique"), clics=v.get("post_clicks"))
         piezas[f"facebook:{pid}"] = fila
 
     # Publicaciones de Instagram de las últimas semanas

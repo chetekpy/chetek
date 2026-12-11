@@ -425,14 +425,14 @@ def test_recolectar_metricas_guarda_dia_y_publicaciones(tmp_path):
     ahora = dt.datetime(2026, 12, 7, 7, 45, tzinfo=redes_auto.PY)
     pedir = _pedir_falso({
         "fields=followers_count,fan_count": {"followers_count": 8},
-        "/insights?metric=page_impressions_unique": {"data": [{"name": "page_impressions_unique",
+        "/insights?metric=page_total_media_view_unique": {"data": [{"name": "page_total_media_view_unique",
                                                                "values": [{"value": 41}]},
                                                               {"name": "page_post_engagements",
                                                                "values": [{"value": 6}]}]},
         "/posts?": {"data": [{"id": "P1", "created_time": "2026-12-06T13:00:00+0000", "message": "Hola\nmás",
                               "reactions": {"summary": {"total_count": 3}},
                               "comments": {"summary": {"total_count": 1}}, "shares": {"count": 2}}]},
-        "P1/insights": {"data": [{"name": "post_impressions_unique", "values": [{"value": 30}]},
+        "P1/insights": {"data": [{"name": "post_total_media_view_unique", "values": [{"value": 30}]},
                                  {"name": "post_clicks", "values": [{"value": 4}]}]},
         "fields=followers_count&": {"followers_count": 1},
         "/insights?metric=reach&period=day": {"data": [{"name": "reach", "values": [{"value": 5}]}]},
@@ -452,7 +452,7 @@ def test_un_dato_que_falla_no_frena_y_queda_anotado(tmp_path):
     ahora = dt.datetime(2026, 12, 7, 7, 45, tzinfo=redes_auto.PY)
     pedir = _pedir_falso({
         "fields=followers_count,fan_count": {"followers_count": 8},
-        "/insights?metric=page_impressions_unique": RuntimeError("403: falta el permiso read_insights"),
+        "/insights?metric=page_total_media_view_unique": RuntimeError("403: falta el permiso read_insights"),
         "/posts?": {"data": []},
         "fields=followers_count&": {"followers_count": 1},
         "/insights?metric=reach": RuntimeError("403: instagram_manage_insights"),
