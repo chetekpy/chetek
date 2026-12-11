@@ -103,7 +103,7 @@
    "franja": "20",
    "formato": "enlace",
    "id": "2026-12-11-20-enlace",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/tv-haustec-32-hatvg1k32khd/?ref=facebook&v=2026-12-11-20-enlace",
    "textos": {
     "facebook": "📺 TV Haustec 32\" HATVG1K32KHD desde 18 cuotas de Gs. 64.000 👉 https://chetek.pages.dev/p/tv-haustec-32-hatvg1k32khd/?ref=facebook&v=2026-12-11-20-enlace\n\nComprá inteligente: Chetek compara 2 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n📌 Guardalo para cuando vayas a comprar.\n\nPrecios de cada tienda al 11/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/tv-haustec-32-hatvg1k32khd/?ref=facebook&v=2026-12-11-20-enlace",
@@ -116,7 +116,14 @@
     "https://chetek.pages.dev/redes/2026-12-11/20-enlace/enlace.jpg"
    ],
    "imagen_ig": "https://chetek.pages.dev/redes/2026-12-11/20-enlace/ig.jpg",
-   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-11/20-enlace/historia.jpg"
+   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-11/20-enlace/historia.jpg",
+   "solo_facebook": false,
+   "publicado": [
+    "Facebook (enlace)",
+    "Historia de Facebook"
+   ],
+   "errores": [],
+   "cuando": "2026-12-11T19:35-03:00"
   },
   {
    "franja": "13",
