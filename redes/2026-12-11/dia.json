@@ -41,7 +41,7 @@
    "franja": "13",
    "formato": "enlace",
    "id": "2026-12-11-13-enlace",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/aire-fama-split-12000-btu-on-off/?ref=facebook&v=2026-12-11-13-enlace",
    "textos": {
     "facebook": "❄️ Aire Fama Split 12000 BTU On/Off desde 18 cuotas de Gs. 149.000 👉 https://chetek.pages.dev/p/aire-fama-split-12000-btu-on-off/?ref=facebook&v=2026-12-11-13-enlace\n\nTu próxima compra, al mejor precio: Chetek compara 3 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n💬 ¿Qué estás por comprar? Contanos en los comentarios.\n\nPrecios de cada tienda al 11/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/aire-fama-split-12000-btu-on-off/?ref=facebook&v=2026-12-11-13-enlace",
@@ -54,7 +54,14 @@
     "https://chetek.pages.dev/redes/2026-12-11/13-enlace/enlace.jpg"
    ],
    "imagen_ig": "https://chetek.pages.dev/redes/2026-12-11/13-enlace/ig.jpg",
-   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-11/13-enlace/historia.jpg"
+   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-11/13-enlace/historia.jpg",
+   "solo_facebook": false,
+   "publicado": [
+    "Facebook (enlace)",
+    "Historia de Facebook"
+   ],
+   "errores": [],
+   "cuando": "2026-12-11T13:58-03:00"
   },
   {
    "producto": {
@@ -108,7 +115,7 @@
    "franja": "13",
    "formato": "carrusel",
    "id": "2026-12-11-13-carrusel",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/?ref=instagram",
    "textos": {
     "instagram": "👆 Link en la bio: miralo gratis en chetek.pages.dev\n\nLos precios de esta semana ✅ Comprá inteligente: Chetek compara las principales tiendas de Paraguay por vos.\n\n📱 Xiaomi REDMI A5 64GB: desde 12 cuotas de Gs. 69.000\n📺 TV Haustec 32\" HATVG1K32KHD: desde 18 cuotas de Gs. 64.000\n📱 Samsung A06 128GB: desde 18 cuotas de Gs. 59.000\n📺 TV Tokyo 32\" HD Google: desde 18 cuotas de Gs. 79.000\n📱 Oppo A20 128GB: desde 12 cuotas de Gs. 79.000\n📺 TV Hisense 32\" 32a4k: desde 18 cuotas de Gs. 75.000\n📱 Samsung A06 64GB: desde 12 cuotas de Gs. 79.000\n📺 TV Fama 32\" TVF32EL2: desde 18 cuotas de Gs. 65.000\n\n¿En qué tienda está cada uno, al contado y en cuotas? Miralo gratis.\n\n📌 Guardalo para cuando vayas a comprar.\n\nPrecios de cada tienda al 11/12/2026; pueden cambiar, confirmá antes de comprar.\n\n#Paraguay #ofertas #Chetek\n\n👆 Link en la bio",
@@ -127,7 +134,13 @@
     "https://chetek.pages.dev/redes/2026-12-11/13-carrusel/08.jpg",
     "https://chetek.pages.dev/redes/2026-12-11/13-carrusel/09.jpg",
     "https://chetek.pages.dev/redes/2026-12-11/13-carrusel/10.jpg"
-   ]
+   ],
+   "solo_facebook": false,
+   "publicado": [
+    "Facebook (fotos)"
+   ],
+   "errores": [],
+   "cuando": "2026-12-11T13:58-03:00"
   }
  ]
 }
