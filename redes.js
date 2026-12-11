@@ -9,12 +9,27 @@
   const MASCOTA = {};
   const mascotaLista = Promise.all(Object.entries({ olfateando: "img/olfita-olfateando.webp", sorprendida: "img/olfita-sorprendida.webp", lupi: "img/lupi.webp" })
     .map(([k, u]) => new Promise((ok) => { const im = new Image(); im.onload = () => { MASCOTA[k] = im; ok(); }; im.onerror = ok; im.src = u; })));
-  // Dibuja la mascota k con su base en (x, yBase), de alto h, centrada en x (o pegada a la derecha si der).
+  // Dibuja la mascota k con su base en (x, yBase), de alto h, centrada en x (o pegada a la derecha si der;
+  // con der = "izq", pegada a la izquierda).
   function mascota(ctx, k, x, yBase, h, der = false) {
     const im = MASCOTA[k]; if (!im) return;
     const w = im.width * h / im.height;
-    ctx.drawImage(im, der ? x - w : x - w / 2, yBase - h, w, h);
+    ctx.drawImage(im, der === "izq" ? x : der ? x - w : x - w / 2, yBase - h, w, h);
   }
+  // 11/12: Instagram bloqueó la cuenta por publicaciones que parecían repetidas. El diseño de las fotos cambia
+  // cada día (fondo, mascota, lado del logo y orden de foto y precio); las piezas de un mismo día lo comparten.
+  // Son 5 diseños y 7 textos: la misma combinación vuelve recién a los 35 días.
+  const DISENOS = [
+    { fondo: VERDE, circulo: VERDE_OSC, mascota: "lupi", espejo: false, textoArriba: false },
+    { fondo: "#0a5f6b", circulo: "#074650", mascota: "olfateando", espejo: true, textoArriba: true },
+    { fondo: VERDE_OSC, circulo: VERDE, mascota: "sorprendida", espejo: false, textoArriba: true },
+    { fondo: TINTA, circulo: VERDE_OSC, mascota: "lupi", espejo: true, textoArriba: false },
+    { fondo: VERDE, circulo: "rgba(255,210,63,.22)", mascota: "olfateando", espejo: false, textoArriba: true },
+  ];
+  const diseno = () => {
+    const n = window.__CHETEK_DISENO ?? Math.floor((Date.now() - 3 * 36e5) / 864e5);  // día de Paraguay
+    return DISENOS[((n % DISENOS.length) + DISENOS.length) % DISENOS.length];
+  };
   const FOTOS = new Map(); // url → imagen ya cargada (si la tienda no la deja usar, la pieza sale sin foto)
   function cargarFotos(urls) {
     return Promise.all([...new Set(urls.filter(Boolean))].map((u) => new Promise((listo) => {
@@ -70,6 +85,10 @@
     ctx.fillStyle = AMARILLO; ctx.beginPath();
     ctx.arc(x + w + size * 0.21, y + size * 0.9 - size * 0.15, size * 0.15, 0, 7); ctx.fill();
   }
+  function logoAncho(ctx, size = 64) {
+    ctx.font = `800 ${size}px ${FUENTE}`;
+    return ctx.measureText("Chetek.").width + size * 0.3;
+  }
   // Dirección web con fondo amarillo (pedido del 07/12/2026): la frase en blanco y la dirección sobre amarillo.
   function pie(ctx, W, H) {
     const y = H - 150, size = 40, a = "Compará gratis en ", b = sitio;
@@ -84,10 +103,11 @@
   }
 
   function dibujar(ctx, W, H, s) {
-    ctx.fillStyle = VERDE; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = VERDE_OSC; ctx.beginPath(); ctx.arc(W + 60, -40, 360, 0, 7); ctx.fill();
+    const d = diseno(), oferta = s.tipo !== "portada" && s.tipo !== "cierre", espejo = oferta && d.espejo;
+    ctx.fillStyle = d.fondo; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = d.circulo; ctx.beginPath(); ctx.arc(espejo ? -60 : W + 60, -40, 360, 0, 7); ctx.fill();
     const extra = (H - 1350) / 2; // en vertical se centra el contenido
-    logo(ctx, 70, 60 + extra * 0.35);
+    logo(ctx, espejo ? W - 70 - logoAncho(ctx) : 70, 60 + extra * 0.35);
     if (s.tipo === "portada") {
       let y = 250 + extra;
       y = texto(ctx, "Los precios de esta semana", 70, y, { size: 104, peso: 800, color: "#fff", ancho: W - 140 });
@@ -107,8 +127,8 @@
       texto(ctx, "👆 Link en la bio", W / 2, y + 240, { size: 64, peso: 800, color: "#fff", centro: true, ancho: W - 140 });
       mascota(ctx, "sorprendida", W - 50, 330 + extra, 230, true);
     } else {
-      tarjeta(ctx, W, H, extra, s.p, FOTOS.get(s.p.imagen));
-      mascota(ctx, "lupi", W - 70, 150 + extra * 0.35, 120, true);
+      tarjeta(ctx, W, H, extra, s.p, FOTOS.get(s.p.imagen), d.textoArriba);
+      mascota(ctx, d.mascota, espejo ? 70 : W - 70, 150 + extra * 0.35, d.mascota === "lupi" ? 120 : 140, espejo ? "izq" : true);
     }
     pie(ctx, W, H);
   }
@@ -149,9 +169,19 @@
 
   // Tarjeta del carrusel (1080×1350): foto grande, nombre y "desde".
   let BOTON_TARJETA = "Tocá y compará gratis 👆";  // en la foto suelta de Instagram: "link en la bio"
-  function tarjeta(ctx, W, H, extra, p, im) {
+  function tarjeta(ctx, W, H, extra, p, im, textoArriba = false) {
     const cx = 60, cw = W - 120, cy = 170 + extra, ch = 1000;
     caja(ctx, cx, cy, cw, ch, 36, "#fff");
+    if (textoArriba) {  // 11/12: variante con nombre y cuota arriba y la foto abajo, sobre el botón
+      let y = texto(ctx, catNombre(p), cx + 50, cy + 50, { size: 28, peso: 700, color: VERDE });
+      y = texto(ctx, p.nombre, cx + 50, y + 10, { size: 56, peso: 800, ancho: cw - 100, max: 2 });
+      y = gancho(ctx, p, cx + 50, y + 20, { etiqueta: 36, grande: 100, chico: 36, color: VERDE_OSC, colorEt: GRIS, ancho: cw - 100 });
+      const fy = y + 30, fh = cy + ch - 190 - fy;
+      if (fh > 120) foto(ctx, im, cx + 60, fy, cw - 120, fh, p.categoria);
+      else console.warn("redes: no entra la foto en la tarjeta", p.nombre);
+      boton(ctx, cx + 40, cy + ch - 160, cw - 80, 124, 50, BOTON_TARJETA);
+      return;
+    }
     // 09/12: con nombre de 2 líneas y cuota, "por mes (N cuotas)" quedaba debajo del botón: se achica la foto
     // y el monto para que todo entre arriba del botón.
     ctx.font = `800 56px ${FUENTE}`;
@@ -193,17 +223,19 @@
   function historiaImg(ctx, p, im) {
     const W = 1080, H = 1920;
     ctx.globalAlpha = 1;
-    ctx.fillStyle = VERDE; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = VERDE_OSC; ctx.beginPath(); ctx.arc(W + 60, -40, 520, 0, 7); ctx.fill();
-    ctx.beginPath(); ctx.arc(-80, H + 60, 420, 0, 7); ctx.fill();
-    logo(ctx, 80, 190, 76);
+    const d = diseno();
+    ctx.fillStyle = d.fondo; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = d.circulo; ctx.beginPath(); ctx.arc(d.espejo ? -60 : W + 60, -40, 520, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(d.espejo ? W + 80 : -80, H + 60, 420, 0, 7); ctx.fill();
+    logo(ctx, d.espejo ? W - 80 - logoAncho(ctx, 76) : 80, 190, 76);
     caja(ctx, 60, 330, W - 120, 1210, 44, "#fff");
     foto(ctx, im, 120, 380, W - 240, 560, p.categoria);
     let y = texto(ctx, catNombre(p), 120, 975, { size: 34, peso: 700, color: VERDE });
     y = texto(ctx, p.nombre, 120, y + 8, { size: 60, peso: 800, ancho: W - 240, max: 2 });
     gancho(ctx, p, 120, y + 24, { etiqueta: 42, grande: 120, chico: 42, color: VERDE_OSC, colorEt: GRIS, ancho: W - 240 });
     boton(ctx, 90, 1590, W - 180, 150, 60, "Link en el perfil 👆");
-    mascota(ctx, "olfateando", W - 70, 330, 220, true);
+    const mk = d.mascota === "lupi" ? "olfateando" : d.mascota;  // Lupi solo es chico; en la historia va Olfita
+    mascota(ctx, mk, d.espejo ? 70 : W - 70, 330, 220, d.espejo ? "izq" : true);
     texto(ctx, `Precios de cada tienda${FECHA ? " al " + FECHA : ""}. Pueden cambiar.`, W / 2, 1490,
       { size: 26, color: GRIS, centro: true, ancho: W - 200 });
   }
