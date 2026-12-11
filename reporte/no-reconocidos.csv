@@ -1,8 +1,9 @@
 categoria,falta,tienda,titulo,contado,url
 celulares,almacenamiento,alex,CELULAR XIAOMI POCO M7 PRO 5G 8/256G,2150000,https://www.alex.com.py/producto/3116/celular-xiaomi-poco-m7-pro-5g-8256g
-celulares,almacenamiento,bristol,Celular Honor X5C 128/4GB - Silver,739000,https://www.bristol.com.py/catalogo/celular-honor-x5c-128-4gb-silver_BS3440819_BS3440819
+celulares,almacenamiento,bristol,Celular Honor X5C 128/4GB - Silver,699000,https://www.bristol.com.py/catalogo/celular-honor-x5c-128-4gb-silver_BS3440819_BS3440819
 celulares,almacenamiento,bristol,Celular Oppo A5 256/4GB - Blanco,1049000,https://www.bristol.com.py/catalogo/celular-oppo-a5-256-4gb-blanco_BS3440851_BS3440851
 celulares,almacenamiento,bristol,Celular Samsung Z Fold6 256/12GB Navy,7999000,https://www.bristol.com.py/catalogo/celular-samsung-z-fold6-256-12gb-navy_BS22210_BS22210
+celulares,almacenamiento,electrojet,Celular Huawei Y7 2018,1366000,https://electrojet.com.py/producto/celular-huawei-y7-2018
 celulares,almacenamiento,gonzalezgimenez,Celular OPPO Reno 10 Grafito,2882000,https://www.gonzalezgimenez.com.py/producto/6163/celular-oppo-reno-10-grafito
 celulares,almacenamiento,gonzalezgimenez,Celular Realme C63 Rmx3939 128/6Gb Blue,1116000,https://www.gonzalezgimenez.com.py/producto/8203/celular-realme-c63-rmx3939-1286gb-blue
 celulares,almacenamiento,gonzalezgimenez,Celular Realme C63 Rmx3939 128/6Gb Green,1116000,https://www.gonzalezgimenez.com.py/producto/8204/celular-realme-c63-rmx3939-1286gb-green
@@ -52,7 +53,7 @@ celulares,almacenamiento,rubendario,TELEFONO SAMSUNG M13 SM-M135-V VERDE,1940000
 celulares,almacenamiento,rubendario,TELEFONO SAMSUNG WAVE 3 GT-S8600,540000,https://www.rubendariocomercial.com.py/producto/10944/telefono-samsung-wave-3-gt-s8600
 celulares,almacenamiento,rubendario,TELEFONO SONY C1904**,1480000,https://www.rubendariocomercial.com.py/producto/763/telefono-sony-c1904
 celulares,almacenamiento,rubendario,TELEFONO SONY D2206GEL XPERIA,1855000,https://www.rubendariocomercial.com.py/producto/1548/telefono-sony-d2206gel-xperia
-celulares,almacenamiento,shoppingchina,CELULAR APPLE IPHONE 17 PRO MAX 1T COSMIC ORANGE,12197000,https://shoppingchina.com.py/producto/celular-apple-iphone-17-pro-max-1t-cosmic-orange-1012582
+celulares,almacenamiento,shoppingchina,CELULAR APPLE IPHONE 17 PRO MAX 1T COSMIC ORANGE,12141000,https://shoppingchina.com.py/producto/celular-apple-iphone-17-pro-max-1t-cosmic-orange-1012582
 celulares,almacenamiento,shoppingchina,CELULAR LG B220 DUAL SIM BLACK,108000,https://shoppingchina.com.py/producto/celular-lg-b220-dual-sim-black-638824
 celulares,almacenamiento,shoppingchina,CELULAR LG G365 4G BLACK,201000,https://shoppingchina.com.py/producto/celular-lg-g365-4g-black-1045790
 celulares,almacenamiento,shoppingchina,CELULAR MOTOROLA G17 POWER 8GB RAM 256G BLUE ALASKAN,1832000,https://shoppingchina.com.py/producto/celular-motorola-g17-power-8gb-ram-256g-blue-alaskan-1061976
@@ -64,6 +65,10 @@ celulares,almacenamiento,universo,CELULAR TCL 503,968800,https://www.universo.co
 celulares,almacenamiento,universo,CELULAR TCL 605,1220800,https://www.universo.com.py/tecnologia/celulares/celular-tcl-605-205781
 celulares,almacenamiento,universo,CELULAR XIAOMI 15C MINT GREEN,1054900,https://www.universo.com.py/tecnologia/celulares/celular-xiaomi-15c-mint-green-301857
 celulares,marca,bigcenter,TRIPODE PARA CAMARA Y CELULAR KVT-449,189000,https://bigcenter.com.py/producto/tripode-para-camara-y-celular-kvt-449/
+celulares,marca,electrojet,Celular UNNECTO Bolt 20 256GB,876000,https://electrojet.com.py/producto/celular-unnecto-bolt-20-256gb
+celulares,marca,electrojet,Celular UNNECTO Bolt 5G 4/128GB Negro,1171000,https://electrojet.com.py/producto/celular-unnecto-bolt-5g-4128gb-negro
+celulares,marca,electrojet,Celular Unnecto Bolt 20 256GB Black,869000,https://electrojet.com.py/producto/celular-unnecto-bolt-20-256gb-black
+celulares,marca,electrojet,Celular Unnecto Eco 10 6/128 Gb Grey,849000,https://electrojet.com.py/producto/celular-unnecto-eco-10-6128-gb-grey
 celulares,marca,nissei,Blackview BL7000 Pro 5G Dual 256 GB - Negro,2414000,https://nissei.com/py/blackview-bl7000-pro-5g-dual-256-gb-negro
 celulares,marca,nissei,Blackview BL9000 5G Dual 512 GB - Negro,3173000,https://nissei.com/py/blackview-bl9000-5g-512-gb-black
 celulares,marca,nissei,Blackview BL9000 5G Dual 512 GB - Negro/Gold,3173000,https://nissei.com/py/blackview-bl9000-5g-dual-512-gb-black-gold
@@ -83,10 +88,10 @@ celulares,marca,nissei,Celular Multijuegos IndaToys con Cuerdas 8 en 1 - Amarill
 celulares,marca,shoppingchina,CELULAR CATERPILLAR B40,266000,https://shoppingchina.com.py/producto/celular-caterpillar-b40-964895
 celulares,marca,shoppingchina,CELULAR OPPPO CPH2363 RENO 7 6GB 128GB BLACK,1652000,https://shoppingchina.com.py/producto/celular-opppo-cph2363-reno-7-6gb-128gb-black-850919
 celulares,marca,shoppingchina,CELULAR OPPPO CPH2363 RENO 7 6GB 128GB BLUE,1437000,https://shoppingchina.com.py/producto/celular-opppo-cph2363-reno-7-6gb-128gb-blue-850924
-celulares,marca,tupi,CELULAR UNNECTO BOLT F1 128MB/64MB 4G CHARCOAL,239000,https://www.tupi.com.py/producto/MKP158220/CELULAR-UNNECTO-BOLT-F1-128MB-64MB-4G-CHARCOAL-
+celulares,marca,tupi,CELULAR UNNECTO BOLT F1 4G CHARCOAL 128MB/64MB,239000,https://www.tupi.com.py/producto/MKP158220/CELULAR-UNNECTO-BOLT-F1-4G-CHARCOAL-128MB-64MB-
 celulares,marca,tupi,CELULAR UNNECTO BOLT F1R 48MB/128MB 4G GRIS,339000,https://www.tupi.com.py/producto/MKP158255/CELULAR-UNNECTO-BOLT-F1R-48MB-128MB-4G-GRIS-
 celulares,marca,tupi,CELULAR UNNECTO BOLT F1R 48MB/128MB 4G ROJO,339000,https://www.tupi.com.py/producto/MKP158260/CELULAR-UNNECTO-BOLT-F1R-48MB-128MB-4G-ROJO-
-celulares,marca,tupi,CELULAR UNNECTO ECO 20 8+8GB/256GB DUAL SIM GRIS CON NFC,1390000,https://www.tupi.com.py/producto/MKP158216/CELULAR-UNNECTO-ECO-20-8+8GB-256GB-DUAL-SIM-GRIS-CON-NFC-
+celulares,marca,tupi,CELULAR UNNECTO ECO 20 8GB/256GB DUAL SIM GRIS CON,1390000,https://www.tupi.com.py/producto/MKP158216/CELULAR-UNNECTO-ECO-20-8GB-256GB-DUAL-SIM-GRIS-CON-
 televisores,marca,bigcenter,ANTENA INTERNA PARA TV DIGITAL QUANTA,79000,https://bigcenter.com.py/producto/antena-interna-para-tv-digital-quanta/
 televisores,marca,bigcenter,TELEVISOR SMART 75″ UHD 4K – LED75SM,6204000,https://bigcenter.com.py/producto/televisor-smart-75-uhd-4k-led75sm/
 televisores,marca,bigcenter,TV SMART FHD 42″ (FTX42FHD2V1),1399000,https://bigcenter.com.py/producto/televisor-42-ftx42fhd2v1-fhd-smart/
@@ -100,6 +105,9 @@ televisores,marca,electroban,TV LED 75” SMART 4K LWEB75 WEBOS BT,5207000,https
 televisores,marca,electroban,TV LED 85” SMART 4K LWEB85 WEBOS BT,7281000,https://www.electroban.com.py/producto/20774/tv-led-85-smart-4k-lweb85-webos-bt
 televisores,marca,electroban,TV QLED 100” SMART 4K QWEB100 WEBOS BT,10406000,https://www.electroban.com.py/producto/20775/tv-qled-100-smart-4k-qweb100-webos-bt
 televisores,marca,electroban,"Tv Led 50"" Magnavox Smart 50mez573/M1",2343000,https://www.electroban.com.py/producto/19421/tv-led-50-magnavox-smart-50mez573m1
+televisores,marca,electrojet,"Televisor FTX de 32""HD Smart FTX32HDV1",775000,https://electrojet.com.py/producto/televisor-ftx-de-32hd-smart-ftx32hdv1
+televisores,marca,electrojet,"Televisor FTX de 40""FHD Smart 40FHD4V1 + Pelota",1014000,https://electrojet.com.py/producto/televisor-ftx-de-40fhd-smart-40fhd4v1-pelota
+televisores,marca,electrojet,"Televisor FTX de 55"" UHD 4K SMART FTX55UHD5V1 *",1932000,https://electrojet.com.py/producto/televisor-ftx-de-55-uhd-4k-smart-ftx55uhd5v1-
 televisores,marca,hogarfeliz,"SMART TV LEVEL 55"" UHD 4K WHALE OS FRAMELESS LVT-250",2718000,https://www.hogarfeliz.com.py/smart-tv-level-55-uhd-4k-whale-os-frameless-lvt-250-p6437
 televisores,marca,hogarfeliz,"SMART TV LEVEL 65"" UHD 4K WHALE OS FRAMELESS LVT-252",4035000,https://www.hogarfeliz.com.py/smart-tv-level-65-uhd-4k-whale-os-frameless-lvt-252-p6438
 televisores,marca,hogarfeliz,"SMART TV LEVEL 75"" UHD 4K WHALE OS FRAMELESS LVT-253",4687000,https://www.hogarfeliz.com.py/smart-tv-level-75-uhd-4k-whale-os-frameless-lvt-253-p6439
@@ -117,7 +125,6 @@ televisores,marca,nissei,"Tv Smart LED Fama 50"" UHD TvF-50WU6  webOS - Negro",2
 televisores,marca,nissei,"Tv Smart LED Fama 65"" UHD TvF-65EL1 Wifi - Negro",4135000,https://nissei.com/py/televisor-smart-led-fama-tvf-65el1-65-uhd-wifi-negro
 televisores,marca,nissei,"Tv Smart LED Fama TVF-55EL1 55"" UHD Wifi - Negro",2519000,https://nissei.com/py/tv-smart-led-fama-tvf-55el1-55-uhd-wifi-negro
 televisores,marca,nissei,"Tv Smart LED Insignia F20 NS-32F201NA26 32"" HD 60 Hz Fire TV - Negro",1064000,https://nissei.com/py/tv-smart-led-insignia-f20-ns-32f201na26-32-hd-60-hz-fire-tv-negro
-televisores,marca,nissei,"Tv Smart QLED Audisat AD-32Q 32"" HD Android Wi-Fi - Negro",885000,https://nissei.com/py/tv-smart-qled-audisat-ad-32q-32-hd-android-wi-fi-conversor-digital-negro
 televisores,marca,nissei,"cSmart LED Insignia FE NS40-FEFL26 39.5"" Full HD 60 Hz Fire TV - Negro",1565000,https://nissei.com/py/tv-smart-led-insignia-fe-ns40-fefl26-39-5-full-hd-60-hz-fire-tv-negro
 televisores,marca,rubendario,"TELEVISOR AOC 32""LED32D324",840000,https://www.rubendariocomercial.com.py/producto/18057/televisor-aoc-32led32d324
 televisores,marca,rubendario,"TELEVISOR CONSUMER 50"" SMART",2340000,https://www.rubendariocomercial.com.py/producto/8038/televisor-consumer-50-smart
@@ -136,7 +143,7 @@ televisores,marca,shoppingchina,MINI TECLADO INALÁMBRICO SATELLITE AK-723G TOUC
 televisores,marca,shoppingchina,SMAR TV MTEK MK32FSAH 32'' HD,826000,https://shoppingchina.com.py/producto/smar-tv-mtek-mk32fsah-32-hd-851515
 televisores,marca,shoppingchina,"SMART TV ASM 32""",754000,https://shoppingchina.com.py/producto/smart-tv-asm-32-1070346
 televisores,marca,shoppingchina,"SMART TV BAK BK-32S 32""",682000,https://shoppingchina.com.py/producto/smart-tv-bak-bk-32s-32-1038341
-televisores,marca,shoppingchina,"SMART TV COBY CY3359-32FL 32"" HD NEGRO",690000,https://shoppingchina.com.py/producto/smart-tv-coby-cy3359-32fl-32-hd-negro-884135
+televisores,marca,shoppingchina,"SMART TV COBY CY3359-32FL 32"" HD NEGRO",686000,https://shoppingchina.com.py/producto/smart-tv-coby-cy3359-32fl-32-hd-negro-884135
 televisores,marca,shoppingchina,"SMART TV ECOGREEN TV SMART 85""",6393000,https://shoppingchina.com.py/producto/smart-tv-ecogreen-tv-smart-85-1079372
 televisores,marca,shoppingchina,"SMART TV HYE HYE32ATHX 32"" HD",661000,https://shoppingchina.com.py/producto/smart-tv-hye-hye32athx-32-hd-897719
 televisores,marca,shoppingchina,"SMART TV INTERBRAS IN3200TV 32"" HD",646000,https://shoppingchina.com.py/producto/smart-tv-interbras-in3200tv-32-hd-942749
@@ -152,10 +159,10 @@ televisores,marca,shoppingchina,"SMART TV MTEK MKQ65FSGU QLED 65"" 4K ULTRA HD",
 televisores,marca,shoppingchina,"SMART TV MTEK MKQ86FSGU QLED 4K 86""",6932000,https://shoppingchina.com.py/producto/smart-tv-mtek-mkq86fsgu-qled-4k-86-1023420
 televisores,marca,shoppingchina,"SMART TV MTEK MY32FSPH HD 32""",740000,https://shoppingchina.com.py/producto/smart-tv-mtek-my32fsph-hd-32-1001188
 televisores,marca,shoppingchina,"TV BAK BK-20D 20"" HD",503000,https://shoppingchina.com.py/producto/tv-bak-bk-20d-20-hd-899996
-televisores,marca,shoppingchina,"TV SMART AUDISAT AD-32Q 32""",711000,https://shoppingchina.com.py/producto/tv-smart-audisat-ad-32q-32-1051792
+televisores,marca,shoppingchina,"TV SMART AUDISAT AD-32Q 32""",708000,https://shoppingchina.com.py/producto/tv-smart-audisat-ad-32q-32-1051792
 televisores,marca,shoppingchina,"TV SMART AUDISAT AD-40Q 40""",1042000,https://shoppingchina.com.py/producto/tv-smart-audisat-ad-40q-40-1051794
 televisores,marca,shoppingchina,"TV SMART AUDISAT AD-43Q 43"" FHD",1149000,https://shoppingchina.com.py/producto/tv-smart-audisat-ad-43q-43-fhd-1051780
-televisores,marca,shoppingchina,"TV SMART AUDISAT AD-50Q 50"" 4K",1580000,https://shoppingchina.com.py/producto/tv-smart-audisat-ad-50q-50-4k-1051797
+televisores,marca,shoppingchina,"TV SMART AUDISAT AD-50Q 50"" 4K",1573000,https://shoppingchina.com.py/producto/tv-smart-audisat-ad-50q-50-4k-1051797
 televisores,marca,shoppingchina,"TV SMART LUXOR 32F1 32"" HD",632000,https://shoppingchina.com.py/producto/tv-smart-luxor-32f1-32-hd-1073702
 televisores,marca,tupi,TV BOX ABC ANDROID 16/256GB A3082,384000,https://www.tupi.com.py/producto/MKP224983/TV-BOX-ABC-ANDROID-16-256GB-A3082-
 televisores,marca,tupi,TV BOX ANDROID ABC 16GB/256GB NEGRO A3080,346000,https://www.tupi.com.py/producto/MKP164501/TV-BOX-ANDROID-ABC-16GB-256GB-NEGRO-A3080-
@@ -210,12 +217,12 @@ heladeras,marca,rubendario,HELADERA CONSUMER 300L. GRIS,2520000,https://www.rube
 heladeras,marca,rubendario,HELADERA CONSUMER 300L. NEGRO,2520000,https://www.rubendariocomercial.com.py/producto/507/heladera-consumer-300l-negro
 heladeras,marca,rubendario,HELADERA CONSUMER 350L 2P COMBINADA NEGRA,3180000,https://www.rubendariocomercial.com.py/producto/2952/heladera-consumer-350l-2p-combinada-negra
 heladeras,marca,tupi,HELADERA BOSCH 570 L KAG93AIEP SIDE BY SIDE FRIO SECO INVERTER INOX CON DETALLES,21164000,https://www.tupi.com.py/producto/93418/HELADERA-BOSCH-570-L-KAG93AIEP-SIDE-BY-SIDE-FRIO-SECO-INVERTER-INOX-CON-DETALLES-
-heladeras,marca,tupi,HELADERA CONSUMER 110L FRIO HUMEDO INOX,1288000,https://www.tupi.com.py/producto/57314/HELADERA-CONSUMER-110L-FRIO-HUMEDO-INOX-
-heladeras,marca,tupi,HELADERA CONSUMER 110L FRIO HUMEDO NEGRO,1319000,https://www.tupi.com.py/producto/49695/HELADERA-CONSUMER-110L-FRIO-HUMEDO-NEGRO-
+heladeras,marca,tupi,HELADERA CONSUMER 110L FRIO HUMEDO INOX,1199000,https://www.tupi.com.py/producto/57314/HELADERA-CONSUMER-110L-FRIO-HUMEDO-INOX-
+heladeras,marca,tupi,HELADERA CONSUMER 110L FRIO HUMEDO NEGRO,1249000,https://www.tupi.com.py/producto/49695/HELADERA-CONSUMER-110L-FRIO-HUMEDO-NEGRO-
 heladeras,marca,tupi,HELADERA CONSUMER 120L VINTAGE ROJO,1998000,https://www.tupi.com.py/producto/39744/HELADERA-CONSUMER-120L-VINTAGE-ROJO-
-heladeras,marca,tupi,HELADERA CONSUMER 350L COMBI FRIO HUMEDO NEGRO,2541000,https://www.tupi.com.py/producto/70067/HELADERA-CONSUMER-350L-COMBI-FRIO-HUMEDO-NEGRO-
-heladeras,marca,tupi,HELADERA CONSUMER 55L FRIGOBAR NEGRO,1172000,https://www.tupi.com.py/producto/49694/HELADERA-CONSUMER-55L-FRIGOBAR-NEGRO-
-heladeras,marca,tupi,HELADERA CONSUMER 55L FRIO HUMEDO INOX,1168000,https://www.tupi.com.py/producto/27285/HELADERA-CONSUMER-55L-FRIO-HUMEDO-INOX-
+heladeras,marca,tupi,HELADERA CONSUMER 350L COMBI FRIO HUMEDO NEGRO,2489000,https://www.tupi.com.py/producto/70067/HELADERA-CONSUMER-350L-COMBI-FRIO-HUMEDO-NEGRO-
+heladeras,marca,tupi,HELADERA CONSUMER 55L FRIGOBAR NEGRO,1109000,https://www.tupi.com.py/producto/49694/HELADERA-CONSUMER-55L-FRIGOBAR-NEGRO-
+heladeras,marca,tupi,HELADERA CONSUMER 55L FRIO HUMEDO INOX,1109000,https://www.tupi.com.py/producto/27285/HELADERA-CONSUMER-55L-FRIO-HUMEDO-INOX-
 heladeras,marca,tupi,HELADERA GENERAL ELECTRIC 300L RGA300FBML FRIO SECO INOX,4232000,https://www.tupi.com.py/producto/147953/HELADERA-GENERAL-ELECTRIC-300L-RGA300FBML-FRIO-SECO-INOX-
 heladeras,marca,tupi,HELADERA GENERAL ELECTRIC 410L RGP410GMU FRIO SECO INOX,4595000,https://www.tupi.com.py/producto/157465/HELADERA-GENERAL-ELECTRIC-410L-RGP410GMU-FRIO-SECO-INOX-
 heladeras,marca,tupi,HELADERA GENERAL ELECTRIC 580LTS. GRH22DEKFSS SIDE BY SIDE FRIO SECO INOX,11925000,https://www.tupi.com.py/producto/147954/HELADERA-GENERAL-ELECTRIC-580LTS.-GRH22DEKFSS-SIDE-BY-SIDE-FRIO-SECO-INOX-
@@ -224,7 +231,6 @@ heladeras,marca,tupi,HELADERA OSTER 511L MULTIDOOR FRIO SECO INOX,12188000,https
 heladeras,marca,tupi,HELADERA QUANTA 46L QTFRI46 1 PUERTA FRIO HUMEDO BLANCO,711000,https://www.tupi.com.py/producto/129948/HELADERA-QUANTA-46L-QTFRI46-1-PUERTA-FRIO-HUMEDO-BLANCO-
 heladeras,marca,tupi,HELADERA QUANTA 75L QTFRI75 FRIO HUMEDO,990000,https://www.tupi.com.py/producto/111178/HELADERA-QUANTA-75L-QTFRI75-FRIO-HUMEDO-
 heladeras,marca,tupi,HELADERA QUANTA 89L 2 PUERTAS FRIO ALGO BLANCO QTFRI89,1221000,https://www.tupi.com.py/producto/129949/HELADERA-QUANTA-89L-2-PUERTAS-FRIO-ALGO-BLANCO-QTFRI89-
-heladeras,marca,tupi,HELADERA QUANTA 91L QTFRV91 FRIO HUMEDO ROJO,1198000,https://www.tupi.com.py/producto/133529/HELADERA-QUANTA-91L-QTFRV91-FRIO-HUMEDO-ROJO-
 heladeras,marca,tupi,HELADERA QUANTA FRIGOBAR QTFRV91 RETRO VINTACLASSIC 91L 220V 7 NIVELES FRIO HUMEDO NEGRO,1184000,https://www.tupi.com.py/producto/133528/HELADERA-QUANTA-FRIGOBAR-QTFRV91-RETRO-VINTACLASSIC-91L-220V-7-NIVELES-FRIO-HUMEDO-NEGRO-
 lavarropas,marca,electroban,Lavarropa Wanke Cat Confort 10.5Kg Semi Aut.,940000,https://www.electroban.com.py/producto/12127/lavarropa-wanke-cat-confort-105kg-semi-aut
 lavarropas,marca,electroban,Lavarropas Semi automático 10 kg,1084000,https://www.electroban.com.py/producto/20779/lavarropas-semi-automatico-10-kg
@@ -234,6 +240,13 @@ lavarropas,marca,electroban,Lavarropas Semiautomático Wanke Cat Premium 20Kg,11
 lavarropas,marca,electroban,Lavarropas Semiautomático Wanke Tradicional 5Kg 3 Programas 220V,1395000,https://www.electroban.com.py/producto/152/lavarropas-semiautomatico-wanke-tradicional-5kg-3-programas-220v
 lavarropas,marca,electroban,Lavarropas automatico 7kg blanco,1863000,https://www.electroban.com.py/producto/20776/lavarropas-automatico-7kg-blanco
 lavarropas,marca,electroban,Lavarropas automático 7kg gris,1863000,https://www.electroban.com.py/producto/20777/lavarropas-automatico-7kg-gris
+lavarropas,marca,electrojet,Lavarropas Candy Automática 7 Kgs Carga Frontal EY27SB7-S+Kit de Lavado,1865000,https://electrojet.com.py/producto/lavarropas-candy-automtica-7-kgs-carga-frontal-ey27sb7-skit-de-lavado
+lavarropas,marca,electrojet,Lavarropas FAMA Maxi Super 2 Tanques 10 Kgs.,1837000,https://electrojet.com.py/producto/lavarropas-fama-maxi-super-2-tanques-10-kgs
+lavarropas,marca,electrojet,Lavarropas FAMA Semiautomática Maxi Pro 2 Tanques 12 Kgs.,1639000,https://electrojet.com.py/producto/lavarropas-fama-semiautomtica-maxi-pro-2-tanques-12-kgs
+lavarropas,marca,electrojet,"Lavarropas Wankee Semiautomática Cat Confort 10,5 Kgs Lila",784000,https://electrojet.com.py/producto/lavarropas-wankee-semiautomtica-cat-confort-105-kgs-lila
+lavarropas,marca,electrojet,Lavarropas Wankee Semiautomática Lis 6 Kgs.,574000,https://electrojet.com.py/producto/lavarropas-wankee-semiautomtica-lis-6-kgs
+lavarropas,marca,electrojet,Lavarropas Wankee Semiautomática Lis 6 Kgs. Bordo,591000,https://electrojet.com.py/producto/lavarropas-wankee-semiautomtica-lis-6-kgs-bordo
+lavarropas,marca,electrojet,Lavarropas Wankee Semiautomática de Madera 5 Kgs.,1298000,https://electrojet.com.py/producto/lavarropas-wankee-semiautomtica-de-madera-5-kgs
 lavarropas,marca,electromax,LAVARROPA MAXWELL LUNA 9KG C/S XQB90,1390000,https://electromax.com.py/producto/10372/lavarropa-maxwell-luna-9kg-cs-xqb90
 lavarropas,marca,hogarfeliz,LAVARROPA LEVEL 7 KILOS INVERTER FRONTAL BLANCA,1608000,https://www.hogarfeliz.com.py/lavarropa-level-7-kilos-inverter-frontal-blanca-p5293
 lavarropas,marca,hogarfeliz,LAVARROPA LEVEL 7 KILOS INVERTER FRONTAL SILVER,1677000,https://www.hogarfeliz.com.py/lavarropa-level-7-kilos-inverter-frontal-silver-p5294
@@ -295,15 +308,17 @@ lavarropas,marca,tupi,LAVARROPAS CONSUMER 6.2KG CARGA SUPERIOR SEMIAUTOMATICO BL
 lavarropas,marca,tupi,LAVARROPAS CONSUMER 7.2KG CARGA SUPERIOR SEMIAUTOMATICO DOBLE TANQUE BLANCO,1140000,https://www.tupi.com.py/producto/69929/LAVARROPAS-CONSUMER-7.2KG-CARGA-SUPERIOR-SEMIAUTOMATICO-DOBLE-TANQUE-BLANCO-
 lavarropas,marca,tupi,LAVARROPAS GENERAL ELECTRIC 11KG LGA71113CBCS CARGA SUPERIOR AUTOMATICO BLANCO,4612000,https://www.tupi.com.py/producto/114917/LAVARROPAS-GENERAL-ELECTRIC-11KG-LGA71113CBCS-CARGA-SUPERIOR-AUTOMATICO-BLANCO-
 lavarropas,marca,tupi,LAVARROPAS LEVEL 8KG LVLA-003 CARGA FRONTAL AUTOMATICO INVERTER PLATEADO,2250000,https://www.tupi.com.py/producto/MKP194076/LAVARROPAS-LEVEL-8KG-LVLA-003-CARGA-FRONTAL-AUTOMATICO-INVERTER-PLATEADO-
-lavarropas,marca,tupi,LAVARROPAS NUGAR 10KG CARGA SUPERIOR SEMIAUTOMATICO BLANCO,792000,https://www.tupi.com.py/producto/MKP136362/LAVARROPAS-NUGAR-10KG-CARGA-SUPERIOR-SEMIAUTOMATICO-BLANCO-
-lavarropas,marca,tupi,LAVARROPAS NUGAR 16KG CARGA SUPERIOR SEMIAUTOMATICO BLANCO,990000,https://www.tupi.com.py/producto/MKP136370/LAVARROPAS-NUGAR-16KG-CARGA-SUPERIOR-SEMIAUTOMATICO-BLANCO-
-lavarropas,marca,tupi,LAVARROPAS NUGAR 16KG CARGA SUPERIOR SEMIAUTOMATICO GRIS,990000,https://www.tupi.com.py/producto/MKP136372/LAVARROPAS-NUGAR-16KG-CARGA-SUPERIOR-SEMIAUTOMATICO-GRIS-
-lavarropas,marca,tupi,LAVARROPAS NUGAR 16KG CARGA SUPERIOR SEMIAUTOMATICO NEGRO,990000,https://www.tupi.com.py/producto/MKP136371/LAVARROPAS-NUGAR-16KG-CARGA-SUPERIOR-SEMIAUTOMATICO-NEGRO-
-lavarropas,marca,tupi,LAVARROPAS NUGAR 20.5KG PLUS CARGA SUPERIOR SEMIAUTOMATICO BLANCO,1096000,https://www.tupi.com.py/producto/MKP136373/LAVARROPAS-NUGAR-20.5KG-PLUS-CARGA-SUPERIOR-SEMIAUTOMATICO-BLANCO-
-lavarropas,marca,tupi,LAVARROPAS NUGAR 20.5KG PLUS CARGA SUPERIOR SEMIAUTOMATICO GRIS,1096000,https://www.tupi.com.py/producto/MKP136375/LAVARROPAS-NUGAR-20.5KG-PLUS-CARGA-SUPERIOR-SEMIAUTOMATICO-GRIS-
-lavarropas,marca,tupi,LAVARROPAS NUGAR 20.5KG PLUS CARGA SUPERIOR SEMIAUTOMATICO NEGRO,1096000,https://www.tupi.com.py/producto/MKP136374/LAVARROPAS-NUGAR-20.5KG-PLUS-CARGA-SUPERIOR-SEMIAUTOMATICO-NEGRO-
+lavarropas,marca,tupi,LAVARROPAS NUGAR 10KG CARGA SUPERIOR SEMIAUTOMATICO BLANCO 10949,792000,https://www.tupi.com.py/producto/MKP136362/LAVARROPAS-NUGAR-10KG-CARGA-SUPERIOR-SEMIAUTOMATICO-BLANCO-10949-
+lavarropas,marca,tupi,LAVARROPAS NUGAR 16KG CARGA SUPERIOR SEMIAUTOMATICO BLANCO 10952,990000,https://www.tupi.com.py/producto/MKP136370/LAVARROPAS-NUGAR-16KG-CARGA-SUPERIOR-SEMIAUTOMATICO-BLANCO-10952-
+lavarropas,marca,tupi,LAVARROPAS NUGAR 16KG CARGA SUPERIOR SEMIAUTOMATICO GRIS 10954,990000,https://www.tupi.com.py/producto/MKP136372/LAVARROPAS-NUGAR-16KG-CARGA-SUPERIOR-SEMIAUTOMATICO-GRIS-10954-
+lavarropas,marca,tupi,LAVARROPAS NUGAR 16KG CARGA SUPERIOR SEMIAUTOMATICO NEGRO 10953,990000,https://www.tupi.com.py/producto/MKP136371/LAVARROPAS-NUGAR-16KG-CARGA-SUPERIOR-SEMIAUTOMATICO-NEGRO-10953-
+lavarropas,marca,tupi,LAVARROPAS NUGAR 20.5KG PLUS CARGA SUPERIOR SEMIAUTOMATICO BLANCO 10955,1096000,https://www.tupi.com.py/producto/MKP136373/LAVARROPAS-NUGAR-20.5KG-PLUS-CARGA-SUPERIOR-SEMIAUTOMATICO-BLANCO-10955-
+lavarropas,marca,tupi,LAVARROPAS NUGAR 20.5KG PLUS CARGA SUPERIOR SEMIAUTOMATICO GRIS 10957,1096000,https://www.tupi.com.py/producto/MKP136375/LAVARROPAS-NUGAR-20.5KG-PLUS-CARGA-SUPERIOR-SEMIAUTOMATICO-GRIS-10957-
+lavarropas,marca,tupi,LAVARROPAS NUGAR 20.5KG PLUS CARGA SUPERIOR SEMIAUTOMATICO NEGRO 10956,1096000,https://www.tupi.com.py/producto/MKP136374/LAVARROPAS-NUGAR-20.5KG-PLUS-CARGA-SUPERIOR-SEMIAUTOMATICO-NEGRO-10956-
 lavarropas,marca,wilmar,Lavarropas Semiautomático FAMA Maxi – 8kg.,1320000,https://wilmarcenter.com.py/producto/lavarropas-semiautomatico-fama-maxi-8kg/
 aires,capacidad (BTU),wilmar,AIRE SPLIT HAUSTEC TSWEES-18R,3866000,https://wilmarcenter.com.py/producto/aire-split-haustec-de-18000-btu/
+aires,marca,electrojet,Split FAMA 12.000 BTU R410,2091000,https://electrojet.com.py/producto/split-fama-12000-btu-r410
+aires,marca,electrojet,Split Goodwather 30.000 BTU,7119000,https://electrojet.com.py/producto/split-goodwather-30000-btu
 aires,marca,hogarfeliz,A.A SPLIT HOFFMAN 12000 BTU F/C HFM12H3A ON/OFF R410A,1650000,https://www.hogarfeliz.com.py/aa-split-hoffman-12000-btu-f-c-hfm12h3a-on-off-r410a-p7056
 aires,marca,hogarfeliz,A.A SPLIT HOFFMAN 18000 BTU AUS-18H53AB-760/18K,2750000,https://www.hogarfeliz.com.py/aa-split-hoffman-18000-btu-aus-18h53ab-760-18k-p4637
 aires,marca,hogarfeliz,A.A SPLIT HOFFMAN 24000BT AUS-24H53AE-822/24K,3815000,https://www.hogarfeliz.com.py/aa-split-hoffman-24000bt-aus-24h53ae-822-24k-p4638
@@ -321,7 +336,7 @@ aires,marca,nissei,Aire Acondicionado Split Elite 18.000 BTU 220v 50Hz - Blanco,
 aires,marca,nissei,Aire Acondicionado Split Quick QAT24B50H-XA1 24.000 BTU 220v 50 Hz - Blanco,6480000,https://nissei.com/py/aire-acondicionado-split-quick-qat24b50h-xa1-24-000-btu-220v-50-hz-blanco
 aires,marca,nissei,Aire Acondicionado Ventana Tokio 9.000 BTU 220v - Blanco,2456000,https://nissei.com/py/aire-acondicionado-ventana-tokio-9000-btu-220v-blanco
 aires,marca,shoppingchina,AIRE ACONDICIONADO CLIMAX INVERTER 18.000 BTU 220V/50-60HZ,4597000,https://shoppingchina.com.py/producto/aire-acondicionado-climax-inverter-18-000-btu-220v-50-60hz-895871
-aires,marca,shoppingchina,AIRE ACONDICIONADO COBY CY-AC-INV-12K INVERTER 12.000 BTU 220V/50HZ,1894000,https://shoppingchina.com.py/producto/aire-acondicionado-coby-cy-ac-inv-12k-inverter-12-000-btu-220v-50hz-964686
+aires,marca,shoppingchina,AIRE ACONDICIONADO COBY CY-AC-INV-12K INVERTER 12.000 BTU 220V/50HZ,1950000,https://shoppingchina.com.py/producto/aire-acondicionado-coby-cy-ac-inv-12k-inverter-12-000-btu-220v-50hz-964686
 aires,marca,shoppingchina,AIRE ACONDICIONADO COBY CY-AC-INV-18K INVERTER 18.000 BTU 220V/50HZ,2801000,https://shoppingchina.com.py/producto/aire-acondicionado-coby-cy-ac-inv-18k-inverter-18-000-btu-220v-50hz-964689
 aires,marca,shoppingchina,AIRE ACONDICIONADO COBY CY-AC-INV-24K INVERTER 24.000 BTU 220V/50HZ,4310000,https://shoppingchina.com.py/producto/aire-acondicionado-coby-cy-ac-inv-24k-inverter-24-000-btu-220v-50hz-964691
 aires,marca,shoppingchina,AIRE ACONDICIONADO CONLUX TIT-1222060 12.000 BTU 220V/60HZ,2168000,https://shoppingchina.com.py/producto/aire-acondicionado-conlux-tit-1222060-12-000-btu-220v-60hz-908920
@@ -330,9 +345,9 @@ aires,marca,shoppingchina,AIRE ACONDICIONADO ECOGREEN ECO-18000BTU 18.000 BTU 22
 aires,marca,shoppingchina,AIRE ACONDICIONADO GOOD AIR 60GADM12 12.000 BTU 220V/60HZ,2701000,https://shoppingchina.com.py/producto/aire-acondicionado-good-air-60gadm12-12-000-btu-220v-60hz-901945
 aires,marca,shoppingchina,AIRE ACONDICIONADO INTERBRAS ITB24000IV INVERTER 24.000 BTU 220V/60HZ,4049000,https://shoppingchina.com.py/producto/aire-acondicionado-interbras-itb24000iv-inverter-24-000-btu-220v-60hz-965942
 aires,marca,shoppingchina,AIRE ACONDICIONADO INVERTER HEIKO HKI-1822060 220V,3376000,https://shoppingchina.com.py/producto/aire-acondicionado-inverter-heiko-hki-1822060-220v-976976
-aires,marca,shoppingchina,AIRE ACONDICIONADO LUXOR LX-12FCPA 12.000 BTU 220V/50HZ,2011000,https://shoppingchina.com.py/producto/aire-acondicionado-luxor-lx-12fcpa-12-000-btu-220v-50hz-901203
-aires,marca,shoppingchina,AIRE ACONDICIONADO LUXOR LX-12GPBR INVERTER SMART CONNECT 12.000 BTU 220V/60HZ,2299000,https://shoppingchina.com.py/producto/aire-acondicionado-luxor-lx-12gpbr-inverter-smart-connect-12-000-btu-220v-60hz-1017578
-aires,marca,shoppingchina,AIRE ACONDICIONADO LUXOR LX-18FCPA 18.000 BTU 220V/50HZ,3232000,https://shoppingchina.com.py/producto/aire-acondicionado-luxor-lx-18fcpa-18-000-btu-220v-50hz-901202
+aires,marca,shoppingchina,AIRE ACONDICIONADO LUXOR LX-12FCPA 12.000 BTU 220V/50HZ,2002000,https://shoppingchina.com.py/producto/aire-acondicionado-luxor-lx-12fcpa-12-000-btu-220v-50hz-901203
+aires,marca,shoppingchina,AIRE ACONDICIONADO LUXOR LX-12GPBR INVERTER SMART CONNECT 12.000 BTU 220V/60HZ,2288000,https://shoppingchina.com.py/producto/aire-acondicionado-luxor-lx-12gpbr-inverter-smart-connect-12-000-btu-220v-60hz-1017578
+aires,marca,shoppingchina,AIRE ACONDICIONADO LUXOR LX-18FCPA 18.000 BTU 220V/50HZ,3218000,https://shoppingchina.com.py/producto/aire-acondicionado-luxor-lx-18fcpa-18-000-btu-220v-50hz-901202
 aires,marca,shoppingchina,AIRE ACONDICIONADO LUXOR LX-18GPBR INVERTER SMART CONNECT 18.000 BTU 220V/60HZ,3304000,https://shoppingchina.com.py/producto/aire-acondicionado-luxor-lx-18gpbr-inverter-smart-connect-18-000-btu-220v-60hz-1017579
 aires,marca,shoppingchina,AIRE ACONDICIONADO LUXOR LX-24GPBR INVERTER SMART CONNECT 24.000 BTU 220V/60HZ,4382000,https://shoppingchina.com.py/producto/aire-acondicionado-luxor-lx-24gpbr-inverter-smart-connect-24-000-btu-220v-60hz-1017580
 aires,marca,tupi,AIRE ACONDICIONADO HOMESTAR SPLIT 18000 BTU CONVENCIONAL FRIO/CALOR 220V LCN 18KCH,3640000,https://www.tupi.com.py/producto/MKP188706/AIRE-ACONDICIONADO-HOMESTAR-SPLIT-18000-BTU-CONVENCIONAL-FRIO-CALOR-220V-LCN-18KCH-
@@ -340,6 +355,7 @@ aires,marca,tupi,AIRE ACONDICIONADO LIVETECH SPLIT 12000 BTU CONVENCIONAL FRIO/C
 aires,marca,tupi,AIRE ACONDICIONADO LIVETECH SPLIT 24000 BTU CONVENCIONAL FRIO/CALOR 220V LVTAC-24HRN1,4490000,https://www.tupi.com.py/producto/MKP076060/AIRE-ACONDICIONADO-LIVETECH-SPLIT-24000-BTU-CONVENCIONAL-FRIO-CALOR-220V-LVTAC-24HRN1-
 aires,marca,tupi,AIRE ACONDICIONADO WHITE-WESTINGHOUSE SPLIT 36000 BTU FRIO/CALOR CON KIT WW-G19LX-36,7980000,https://www.tupi.com.py/producto/MKP044756/AIRE-ACONDICIONADO-WHITE-WESTINGHOUSE-SPLIT-36000-BTU-FRIO-CALOR-CON-KIT-WW-G19LX-36-
 motos,marca,chacomer,MOTOS - CHACOMER,470305,https://www.chacomer.com.py/moto.html
+motos,marca,electrojet,Moto Blitz 110 SE Negro,5626000,https://electrojet.com.py/producto/moto-blitz-110-se-negro
 sommiers,marca,bigcenter,COLCHON INFANTIL POP KIDS SUSPER SPUMA 100 X 190 (790),799000,https://bigcenter.com.py/producto/colchon-infantil-pop-kids-susper-spuma-100-x-190-790/
 sommiers,marca,mecal,"BASE ALDAN 0,81 X 0,81 CROM",469000,https://www.mecalmuebles.com.py/producto/2614/base-aldan-081-x-081-crom
 sommiers,marca,mecal,BASE COVENCIONAL 1.40X1.90 NEGRO,433000,https://www.mecalmuebles.com.py/producto/3080/base-covencional-140x190-negro
@@ -508,31 +524,13 @@ sommiers,marca,tupi,CAMA SOMMIER SLEEPKING 160X200 REY MAX PREMIUM RESORTES BONN
 sommiers,marca,tupi,CAMA SOMMIER SLEEPKING 160X200 REY MAX PREMIUM RESORTES BONNEL + CABECERA FLORENCIA + DIVAN BAULERA + MESITAS,11726000,https://www.tupi.com.py/producto/MKP146946/CAMA-SOMMIER-SLEEPKING-160X200-REY-MAX-PREMIUM-RESORTES-BONNEL-+-CABECERA-FLORENCIA-+-DIVAN-BAULERA-+-MESITAS-
 sommiers,marca,tupi,CAMA SOMMIER SLEEPKING 180X200 REY MAX PREMIUM RESORTES BONNEL,8366000,https://www.tupi.com.py/producto/MKP146944/CAMA-SOMMIER-SLEEPKING-180X200-REY-MAX-PREMIUM-RESORTES-BONNEL-
 sommiers,marca,tupi,CAMA SOMMIER SLEEPKING 200X200 REY MAX PREMIUM RESORTES BONNEL,9150000,https://www.tupi.com.py/producto/MKP146945/CAMA-SOMMIER-SLEEPKING-200X200-REY-MAX-PREMIUM-RESORTES-BONNEL-
-sommiers,marca,tupi,COLCHON + BOLSA DE DORMIR DISEÑO CACHORROS BESTWAY 68109 1.58CM X 66CM,231000,https://www.tupi.com.py/producto/MKP015974/COLCHON-+-BOLSA-DE-DORMIR-DISENO-CACHORROS-BESTWAY-68109-1.58CM-X-66CM-
-sommiers,marca,tupi,COLCHON + BOLSA DE DORMIR DISEÑO UNICORNIO BESTWAY 68111 1.58CM X 66CM,231000,https://www.tupi.com.py/producto/MKP012368/COLCHON-+-BOLSA-DE-DORMIR-DISENO-UNICORNIO-BESTWAY-68111-1.58CM-X-66CM-
-sommiers,marca,tupi,COLCHON AIRBED QUEEN CON 2 ALMOHADAS BESTWAY 203CM X 152CM 67374,139000,https://www.tupi.com.py/producto/MKP016837/COLCHON-AIRBED-QUEEN-CON-2-ALMOHADAS-BESTWAY-203CM-X-152CM-67374-
-sommiers,marca,tupi,COLCHON AUTOINFLABLE TRITECH QUEEN BESTWAY 203X152CM 67403,387000,https://www.tupi.com.py/producto/MKP065749/COLCHON-AUTOINFLABLE-TRITECH-QUEEN-BESTWAY-203X152CM-67403-
-sommiers,marca,tupi,COLCHON AUTOINFLABLE TRITECH TWIN BESTWAY 191X97CM 67401,285000,https://www.tupi.com.py/producto/MKP065748/COLCHON-AUTOINFLABLE-TRITECH-TWIN-BESTWAY-191X97CM-67401-
-sommiers,marca,tupi,COLCHON ELECTRICO AUTOINFLABLE BESTWAY FULL CON BOMBA USB INCORPORADA 191X137X30CM 671BR,275000,https://www.tupi.com.py/producto/MKP075827/COLCHON-ELECTRICO-AUTOINFLABLE-BESTWAY-FULL-CON-BOMBA-USB-INCORPORADA-191X137X30CM-671BR-
-sommiers,marca,tupi,COLCHON ELECTRICO AUTOINFLABLE BESTWAY FULL CON BOMBA USB INCORPORADA 203X152X36CM 671BU,348000,https://www.tupi.com.py/producto/MKP075829/COLCHON-ELECTRICO-AUTOINFLABLE-BESTWAY-FULL-CON-BOMBA-USB-INCORPORADA-203X152X36CM-671BU-
-sommiers,marca,tupi,COLCHON ELECTRICO AUTOINFLABLE BESTWAY TWIN CON BOMBA USB INCORPORADA 188X99X30CM 671BQ,245000,https://www.tupi.com.py/producto/MKP075826/COLCHON-ELECTRICO-AUTOINFLABLE-BESTWAY-TWIN-CON-BOMBA-USB-INCORPORADA-188X99X30CM-671BQ-
-sommiers,marca,tupi,COLCHON ELECTRICO AUTOINFLABLE BESTWAY TWIN CON BOMBA USB INCORPORADA 191X97X36CM 671BT,277000,https://www.tupi.com.py/producto/MKP075828/COLCHON-ELECTRICO-AUTOINFLABLE-BESTWAY-TWIN-CON-BOMBA-USB-INCORPORADA-191X97X36CM-671BT-
 sommiers,marca,tupi,COLCHON IMPACTO 1.40 X 1.90 PREMIUM,3905000,https://www.tupi.com.py/producto/MKP032353/COLCHON-IMPACTO-1.40-X-1.90-PREMIUM-
 sommiers,marca,tupi,COLCHON IMPACTO 140X190 EUROTOP,4645000,https://www.tupi.com.py/producto/MKP032240/COLCHON-IMPACTO-140X190-EUROTOP-
 sommiers,marca,tupi,COLCHON IMPACTO 160X200 CLASSIC,3454000,https://www.tupi.com.py/producto/MKP032237/COLCHON-IMPACTO-160X200-CLASSIC-
 sommiers,marca,tupi,COLCHON IMPACTO ORTOPEDICO 140X190X15DELUXE MATELASSE,1160000,https://www.tupi.com.py/producto/MKP141277/COLCHON-IMPACTO-ORTOPEDICO-140X190X15DELUXE-MATELASSE-
-sommiers,marca,tupi,COLCHON INFLABLE AZUL BESTWAY 67000 185CM X 76CM,68000,https://www.tupi.com.py/producto/MKP016836/COLCHON-INFLABLE-AZUL-BESTWAY-67000-185CM-X-76CM-
-sommiers,marca,tupi,COLCHON INFLABLE AZUL BESTWAY 67002 191CM X 137CM,96000,https://www.tupi.com.py/producto/MKP021543/COLCHON-INFLABLE-AZUL-BESTWAY-67002-191CM-X-137CM-
-sommiers,marca,tupi,COLCHON INFLABLE BESTWAY 67001 188CM X 99CM AZUL SIN INFLADOR,75000,https://www.tupi.com.py/producto/MKP015531/COLCHON-INFLABLE-BESTWAY-67001-188CM-X-99CM-AZUL-SIN-INFLADOR-
 sommiers,marca,tupi,COLCHON INFLABLE CLASIC INTEX 137X191X25CM I64758,100000,https://www.tupi.com.py/producto/MKP015458/COLCHON-INFLABLE-CLASIC-INTEX-137X191X25CM-I64758-
 sommiers,marca,tupi,COLCHON INFLABLE CLASIC INTEX 152X203X25CM I64759,114000,https://www.tupi.com.py/producto/MKP015459/COLCHON-INFLABLE-CLASIC-INTEX-152X203X25CM-I64759-
 sommiers,marca,tupi,COLCHON INFLABLE CLASIC INTEX 99X191X25CM I64757,81000,https://www.tupi.com.py/producto/MKP015457/COLCHON-INFLABLE-CLASIC-INTEX-99X191X25CM-I64757-
-sommiers,marca,tupi,COLCHON INFLABLE COLEMAN GO! CON BOMBA DE PIE 185X76CM 90719,213000,https://www.tupi.com.py/producto/MKP075819/COLCHON-INFLABLE-COLEMAN-GO!-CON-BOMBA-DE-PIE-185X76CM-90719-
-sommiers,marca,tupi,COLCHON INFLABLE CON BOMBA DE PIE 67223 BESTWAY 185CM X 76CM AZUL,89000,https://www.tupi.com.py/producto/MKP015539/COLCHON-INFLABLE-CON-BOMBA-DE-PIE-67223-BESTWAY-185CM-X-76CM-AZUL-
-sommiers,marca,tupi,COLCHON INFLABLE DOBLE NEGRO BESTWAY 3 EN 1 67922,391000,https://www.tupi.com.py/producto/MKP047031/COLCHON-INFLABLE-DOBLE-NEGRO-BESTWAY-3-EN-1-67922-
-sommiers,marca,tupi,COLCHON INFLABLE DREAMCHASE UNICORNIO BESTWAY 67713,230000,https://www.tupi.com.py/producto/MKP003807/COLCHON-INFLABLE-DREAMCHASE-UNICORNIO-BESTWAY-67713-
-sommiers,marca,tupi,COLCHON INFLABLE GRIS COLEMAN GO! 185X76CM 90722,186000,https://www.tupi.com.py/producto/MKP075821/COLCHON-INFLABLE-GRIS-COLEMAN-GO!-185X76CM-90722-
-sommiers,marca,tupi,COLCHON INFLABLE GRIS COLEMAN GO! 190X137CM 90723,292000,https://www.tupi.com.py/producto/MKP075822/COLCHON-INFLABLE-GRIS-COLEMAN-GO!-190X137CM-90723-
 sommiers,marca,tupi,COLCHON INFLABLE INDIVIDUAL STANDARD CLASSIC DOWNY TALLE S INTEX I64756,66000,https://www.tupi.com.py/producto/MKP015824/COLCHON-INFLABLE-INDIVIDUAL-STANDARD-CLASSIC-DOWNY-TALLE-S-INTEX-I64756-
 sommiers,marca,tupi,COLCHON INFLABLE INTEX CON INFLADOR INCORPORADO 152X203X46CM I64126,333000,https://www.tupi.com.py/producto/MKP015613/COLCHON-INFLABLE-INTEX-CON-INFLADOR-INCORPORADO-152X203X46CM-I64126-
 sommiers,marca,tupi,COLCHON INFLABLE INTEX CON INFLADOR INCORPORADO 99X191X36CM I64157,187000,https://www.tupi.com.py/producto/MKP015611/COLCHON-INFLABLE-INTEX-CON-INFLADOR-INCORPORADO-99X191X36CM-I64157-
@@ -540,22 +538,14 @@ sommiers,marca,tupi,COLCHON INFLABLE PARA CAMPING INTEX 191X76 CM I64097,328000,
 sommiers,marca,tupi,COLCHON INFLABLE PLUS INTEX 152X203X42CM I64124,266000,https://www.tupi.com.py/producto/MKP015456/COLCHON-INFLABLE-PLUS-INTEX-152X203X42CM-I64124-
 sommiers,marca,tupi,COLCHON NEOFLEX 100X190X25 INFANTIL BLUE,563000,https://www.tupi.com.py/producto/MKP047692/COLCHON-NEOFLEX-100X190X25-INFANTIL-BLUE-
 sommiers,marca,tupi,COLCHON P/ MASCOTA INDUMENTI AZUL,156000,https://www.tupi.com.py/producto/MKP136912/COLCHON-P--MASCOTA-INDUMENTI-AZUL-
-sommiers,marca,tupi,COLCHON PREMIUN INFLABLE INDIVIDUAL BESTWAY 188 X 99 X 22CM,145000,https://www.tupi.com.py/producto/MKP003795/COLCHON-PREMIUN-INFLABLE-INDIVIDUAL-BESTWAY-188-X-99-X-22CM-
 sommiers,marca,tupi,COLCHON THERAMART THERAFLOAT AGUA 178X87CM ANTIESCARAS TM600,750000,https://www.tupi.com.py/producto/MKP124402/COLCHON-THERAMART-THERAFLOAT-AGUA-178X87CM-ANTIESCARAS-TM600-
 sommiers,marca,tupi,COLCHON THERAMART THERATRIO TRIPLE ESPUMA 200X90X15CM ANTIESCARAS TM525,3100000,https://www.tupi.com.py/producto/MKP124391/COLCHON-THERAMART-THERATRIO-TRIPLE-ESPUMA-200X90X15CM-ANTIESCARAS-TM525-
 sommiers,marca,tupi,COLCHON TREBOL 080X190X20CM,697000,https://www.tupi.com.py/producto/2088/COLCHON-TREBOL-080X190X20CM-
 sommiers,marca,tupi,COLCHON TREBOL 160X200X20CM,1404000,https://www.tupi.com.py/producto/237688/COLCHON-TREBOL-160X200X20CM-
 sommiers,marca,tupi,"COLCHONETA BRAVO AC62L1A CELESTE 1.40X0,61 CM",205000,"https://www.tupi.com.py/producto/61529/COLCHONETA-BRAVO-AC62L1A-CELESTE-1.40X0,61-CM-"
 sommiers,marca,tupi,COLCHONETA CAMPING PRO PARA CAMPAMENTO NEGRO,150000,https://www.tupi.com.py/producto/MKP183403/COLCHONETA-CAMPING-PRO-PARA-CAMPAMENTO-NEGRO-
-sommiers,marca,tupi,COLCHONETA CON DISEÑO DE HELADO BESTWAY 43161,77000,https://www.tupi.com.py/producto/MKP047010/COLCHONETA-CON-DISENO-DE-HELADO-BESTWAY-43161-
-sommiers,marca,tupi,"COLCHONETA DE CAMPING WANDER LITE BESTWAY 18858,5CM 69615",178000,"https://www.tupi.com.py/producto/MKP075818/COLCHONETA-DE-CAMPING-WANDER-LITE-BESTWAY-18858,5CM-69615-"
 sommiers,marca,tupi,COLCHONETA FITNESS IMPACTO 0.65X0.90X0.04 SIMIL,193000,https://www.tupi.com.py/producto/MKP055556/COLCHONETA-FITNESS-IMPACTO-0.65X0.90X0.04-SIMIL-
 sommiers,marca,tupi,COLCHONETA IMPACTO CAMPING TEJIDO ALGODON/POLIESTER/LAVABLE,242000,https://www.tupi.com.py/producto/MKP039126/COLCHONETA-IMPACTO-CAMPING-TEJIDO-ALGODON-POLIESTER-LAVABLE-
-sommiers,marca,tupi,COLCHONETA INFLABLE CANDY BESTWAY 43187,85000,https://www.tupi.com.py/producto/MKP047011/COLCHONETA-INFLABLE-CANDY-BESTWAY-43187-
-sommiers,marca,tupi,COLCHONETA INFLABLE DISEÑO DE ARCOIRIS BESTWAY 44107,76000,https://www.tupi.com.py/producto/MKP047014/COLCHONETA-INFLABLE-DISENO-DE-ARCOIRIS-BESTWAY-44107-
-sommiers,marca,tupi,COLCHONETA INFLABLE DOBLE SUMMER COLORS BESTWAY 43055,147000,https://www.tupi.com.py/producto/MKP047009/COLCHONETA-INFLABLE-DOBLE-SUMMER-COLORS-BESTWAY-43055-
-sommiers,marca,tupi,COLCHONETA INFLABLE ISLA CALAVERA BESTWAY 43194,124000,https://www.tupi.com.py/producto/MKP047012/COLCHONETA-INFLABLE-ISLA-CALAVERA-BESTWAY-43194-
-sommiers,marca,tupi,COLCHONETA INFLABLE SILVER DELUXE BESTWAY 43024,72000,https://www.tupi.com.py/producto/MKP047008/COLCHONETA-INFLABLE-SILVER-DELUXE-BESTWAY-43024-
 sommiers,marca,tupi,COLCHONETA YOGA MAT (AZUL) CAMPING PRO,165000,https://www.tupi.com.py/producto/MKP185734/COLCHONETA-YOGA-MAT-(AZUL)-CAMPING-PRO-
 sommiers,marca,tupi,COLCHÓN ANTIESCARAS LCM CON MOTOR SAIKANG MEDICAL,517000,https://www.tupi.com.py/producto/MKP044122/COLCHON-ANTIESCARAS-LCM-CON-MOTOR-SAIKANG-MEDICAL-
 sommiers,marca,tupi,COLCHÓN IMPACTO CON RESORTE LINEA CONFORT 0.80X1.90X0.25,990000,https://www.tupi.com.py/producto/MKP045516/COLCHON-IMPACTO-CON-RESORTE-LINEA-CONFORT-0.80X1.90X0.25-
@@ -970,7 +960,7 @@ muebles,marca,bigcenter,SILLA BUTACA MECEDORA GAMER ROCKING 90K (UTC800),499000,
 muebles,marca,bigcenter,SILLA CAJERA 110 K MACOX (667),699000,https://bigcenter.com.py/producto/silla-cajera-c-posa-pie-100-k-macox-667/
 muebles,marca,bigcenter,SILLA CAJERA C/ POSA BRAZO 100 K MACOX (667+4103),799000,https://bigcenter.com.py/producto/silla-cajera-c-posa-brazo-pie-100-k-macox-6674103/
 muebles,marca,bigcenter,SILLA CAJERA DE TELA C/ POSA PIE 110 K MACOX( 6735),1399000,https://bigcenter.com.py/producto/silla-cajera-de-tela-c-posa-pie-110-k-macox-6735/
-muebles,marca,bigcenter,SILLA CAJERA LEVEL LVS-215,875000,https://bigcenter.com.py/producto/silla-cajera-level-lvs-215/
+muebles,marca,bigcenter,SILLA CAJERA LEVEL LVS-215,599000,https://bigcenter.com.py/producto/silla-cajera-level-lvs-215/
 muebles,marca,bigcenter,SILLA CAJERA LVS007 (7716),699000,https://bigcenter.com.py/producto/butaca-giratoria-con-apoya-pies/
 muebles,marca,bigcenter,SILLA CAJERA TELA MESH CONSU 120K (4786),1299000,https://bigcenter.com.py/producto/silla-cajera-tela-mesh-consu/
 muebles,marca,bigcenter,SILLA COMEDOR FRIDA,580000,https://bigcenter.com.py/producto/silla-comedor-frida/
@@ -1312,15 +1302,86 @@ muebles,marca,bigcenter,TOCADOR ESQUINERO GLITTER MOVEL (M02491BL),899000,https:
 muebles,marca,bigcenter,ZAPATERA MULTIUSO DE TELA TNT / MARRON,269000,https://bigcenter.com.py/producto/zapatera-multiuso-de-tela-tnt-marron/
 muebles,marca,bigcenter,ZAPATERO 3 CAJONES BLANCO (H),650000,https://bigcenter.com.py/producto/zapatero-3-cajones-blanco-h/
 muebles,marca,centralshop,JUEGO DE COMEDOR 4 SILLAS MB GUATAMBU,430000,https://www.centralshop.com.py/products/9122-juego-de-comedor-4-sillas-mb-guatambu
-muebles,marca,centralshop,JUEGO DE COMEDOR 6 SILLAS GUATAMBU,575000,https://www.centralshop.com.py/products/9087-juego-de-comedor-6-sillas-guatambu
 muebles,marca,electroban,Silla Mor Plegable Infantil Colores Surtidos M02009,92000,https://www.electroban.com.py/producto/18009/silla-mor-plegable-infantil-colores-surtidos-m02009
 muebles,marca,electroban,Silla Plegable Con Bolso Termico Coleman Negro C001581,657000,https://www.electroban.com.py/producto/17992/silla-plegable-con-bolso-termico-coleman-negro-c001581
+muebles,marca,electrojet,Butaca Metal Plast con respaldo Cod.270,171000,https://electrojet.com.py/producto/butaca-metal-plast-con-respaldo-cod270
+muebles,marca,electrojet,CBC Muebles Juego de Comedor c/ 4 Sillas Venezia,1381000,https://electrojet.com.py/producto/cbc-muebles-juego-de-comedor-c-4-sillas-venezia
+muebles,marca,electrojet,CBC Muebles Juego de comedor Carioca 4 Sillas,1696000,https://electrojet.com.py/producto/-cbc-muebles-juego-de-comedor-carioca-4-sillas
+muebles,marca,electrojet,Juego CBC Muebles de Comedor 6 Sillas Macizo Cedro Natural,2070000,https://electrojet.com.py/producto/juego-cbc-muebles-de-comedor-6-sillas-macizo-cedro-natural
+muebles,marca,electrojet,Juego CBC Muebles de Comedor 6 Sillas Milano CAOBA BORDO,2368000,https://electrojet.com.py/producto/juego-cbc-muebles-de-comedor-6-sillas-milano-caoba-bordo
+muebles,marca,electrojet,Juego Metal Plast de Comedor 4S CTR Cod. 076,1379000,https://electrojet.com.py/producto/juego-metal-plast-de-comedor-4s-ctr-cod-076
+muebles,marca,electrojet,Juego Metal Plast de Comedor 6 Sillas Isabella 002,1396000,https://electrojet.com.py/producto/juego-metal-plast-de-comedor-6-sillas-isabella-002
+muebles,marca,electrojet,Juego Metal Plast de Comedor Clasica cod 184,870000,https://electrojet.com.py/producto/juego-metal-plast-de-comedor-clasica-cod-184
+muebles,marca,electrojet,Juego Metal Plast de Comedor Clásica cod.160,1254000,https://electrojet.com.py/producto/juego-metal-plast-de-comedor-clsica-cod160
+muebles,marca,electrojet,Juego Metal Plast de Comedor Isabella 4 Silla cod 001,859000,https://electrojet.com.py/producto/juego-metal-plast-de-comedor-isabella-4-silla-cod-001
+muebles,marca,electrojet,Juego Metal Plast de Comedor Moderna 4 Silla cod.435,1130000,https://electrojet.com.py/producto/juego-metal-plast-de-comedor-moderna-4-silla-cod435
+muebles,marca,electrojet,Juego Metal Plast de Comedor STR Cod 061,1209000,https://electrojet.com.py/producto/juego-metal-plast-de-comedor-str-cod-061
+muebles,marca,electrojet,Juego Metal Plast de Comedor Victoria cod.431,1316000,https://electrojet.com.py/producto/juego-metal-plast-de-comedor-victoria-cod431
 muebles,marca,electrojet,Juego Metal Plast de Sillon Elegancia Cod 535,1266000,https://electrojet.com.py/producto/juego-metal-plast-de-sillon-elegancia-cod-535
+muebles,marca,electrojet,Juego Metal Plast de Sillón Confort 4 Silla Cod 295,1898000,https://electrojet.com.py/producto/juego-metal-plast-de-silln-confort-4-silla-cod-295
+muebles,marca,electrojet,Juego Metal Plast de Sillón Confort 4 Silla Cod 297,1452000,https://electrojet.com.py/producto/juego-metal-plast-de-silln-confort-4-silla-cod-297
+muebles,marca,electrojet,Juego de CBC Muebles Comedor 6 Sillas Flamenco Caoba,2193000,https://electrojet.com.py/producto/juego-de-cbc-muebles-comedor-6-sillas-flamenco-caoba
+muebles,marca,electrojet,Juego de Metal Plast Comedor 6 Silla CTR Cod 102,1537000,https://electrojet.com.py/producto/juego-de-metal-plast-comedor-6-silla-ctr-cod-102
+muebles,marca,electrojet,Juego de Metal Plast Comedor 6 Sillas STR Cod 092,1763000,https://electrojet.com.py/producto/juego-de-metal-plast-comedor-6-sillas-str-cod-092
+muebles,marca,electrojet,Juego de Metal Plast Comedor 8 Sillas Cod.145,2865000,https://electrojet.com.py/producto/juego-de-metal-plast-comedor-8-sillas-cod145
+muebles,marca,electrojet,Juego de Metal Plast Comedor CTR Status 8 Silla cod130,2322000,https://electrojet.com.py/producto/juego-de-metal-plast-comedor-ctr-status-8-silla-cod130
+muebles,marca,electrojet,Juego de Metal Plast Comedor Clásica 6 Silla cod.202,1367000,https://electrojet.com.py/producto/juego-de-metal-plast-comedor-clsica-6-silla-cod202
+muebles,marca,electrojet,Juego de Metal Plast Comedor Clásica 8 Silla cod.182,1983000,https://electrojet.com.py/producto/juego-de-metal-plast-comedor-clsica-8-silla-cod182
+muebles,marca,electrojet,Juego de Metal Plast Moderna 6 Sillas cod.425,1390000,https://electrojet.com.py/producto/juego-de-metal-plast-moderna-6-sillas-cod425
+muebles,marca,electrojet,Mesa Envapar Cuadrada de Plástico,228000,https://electrojet.com.py/producto/mesa-envapar-cuadrada-de-plstico
+muebles,marca,electrojet,Mueb. CBC Muebles Placard 4 Puertas LA Espejado c/ Valija Caoba,2789000,https://electrojet.com.py/producto/mueb-cbc-muebles-placard-4-puertas-la-espejado-c-valija-caoba
+muebles,marca,electrojet,"Mueb. Fabricante Muebles Sofá 3,1,1 Dallas Cuerina Negra",1243000,https://electrojet.com.py/producto/mueb-fabricante-muebles-sof-311-dallas-cuerina-negra
 muebles,marca,electrojet,Mueb. Juego Metal Plast Sillones Impacto Cod 016 (R),848000,https://electrojet.com.py/producto/mueb-juego-metal-plast-sillones-impacto-cod-016-r
+muebles,marca,electrojet,Mueb. Juego de Metal Plast Comedor 6 Silla Cod 100,1667000,https://electrojet.com.py/producto/mueb-juego-de-metal-plast-comedor-6-silla-cod-100
+muebles,marca,electrojet,Mueb. Metal Plast Juego Living Soft Cod. 050,1780000,https://electrojet.com.py/producto/mueb-metal-plast-juego-living-soft-cod-050
+muebles,marca,electrojet,Mueb. Metal Plast Juego Sillones Impacto cod 015,1989000,https://electrojet.com.py/producto/mueb-metal-plast-juego-sillones-impacto-cod-015
+muebles,marca,electrojet,Mueb. Metal Plast Juego de Comedor 8 Silla Cod.135,2825000,https://electrojet.com.py/producto/mueb-metal-plast-juego-de-comedor-8-silla-cod135
+muebles,marca,electrojet,Mueb. Metal Plast Juego de comedor 6 Silla cod. 170,1424000,https://electrojet.com.py/producto/mueb-metal-plast-juego-de-comedor-6-silla-cod-170
+muebles,marca,electrojet,Mueb. Metal Plast Juego de comedor 6 Sillas cod 090,1701000,https://electrojet.com.py/producto/mueb-metal-plast-juego-de-comedor-6-sillas-cod-090
+muebles,marca,electrojet,Mueb. Metal Plast Juego de comedor Ideal cod. 190,881000,https://electrojet.com.py/producto/mueb-metal-plast-juego-de-comedor-ideal-cod-190
+muebles,marca,electrojet,Mueb.Juego Metal Plast Sillones Impacto Cod 016,1546000,https://electrojet.com.py/producto/muebjuego-metal-plast-sillones-impacto-cod-016
+muebles,marca,electrojet,Mueb.Juego Metal Plast de Sillones Florencia 385,1345000,https://electrojet.com.py/producto/muebjuego-metal-plast-de-sillones-florencia-385
+muebles,marca,electrojet,Mueble  Fabricante Muebles Placard 2C VD Corredizo,2373000,https://electrojet.com.py/producto/mueble-fabricante-muebles-placard-2c-vd-corredizo
+muebles,marca,electrojet,Mueble  Fabricante Muebles Placard 4C Liso VD,3277000,https://electrojet.com.py/producto/mueble-fabricante-muebles-placard-4c-liso-vd
 muebles,marca,electrojet,Mueble Abba Mesa Centro New Iris,559000,https://electrojet.com.py/producto/mueble-abba-mesa-centro-new-iris
+muebles,marca,electrojet,Mueble Abba Ropero 3 Puertas NT5020 Corredizas BC,1858000,https://electrojet.com.py/producto/mueble-abba-ropero-3-puertas-nt5020-corredizas-bc
+muebles,marca,electrojet,Mueble Bertolini  Aéreo Triple Multipla,571000,https://electrojet.com.py/producto/mueble-bertolini-areo-triple-multipla
+muebles,marca,electrojet,Mueble CBC Muebles Modular Dublin,1546000,https://electrojet.com.py/producto/mueble-cbc-muebles-modular-dublin
+muebles,marca,electrojet,Mueble CBC Muebles Módulos de Cocina 3 Cuerpos 6 Puertas CN,1170000,https://electrojet.com.py/producto/mueble-cbc-muebles-mdulos-de-cocina-3-cuerpos-6-puertas-cn
+muebles,marca,electrojet,Mueble CBC Muebles Placard 2 puertas LA CN,1656000,https://electrojet.com.py/producto/mueble-cbc-muebles-placard-2-puertas-la-cn
+muebles,marca,electrojet,Mueble CBC Muebles Placard 3 Puertas LA Espejado Caoba,2215000,https://electrojet.com.py/producto/mueble-cbc-muebles-placard-3-puertas-la-espejado-caoba
+muebles,marca,electrojet,Mueble CBC Muebles Placard 3 Puertas LA Espejado Cedro Natural,2215000,https://electrojet.com.py/producto/mueble-cbc-muebles-placard-3-puertas-la-espejado-cedro-natural
+muebles,marca,electrojet,Mueble CBC Muebles Placard 3 Puertas LP,1496000,https://electrojet.com.py/producto/mueble-cbc-muebles-placard-3-puertas-lp
+muebles,marca,electrojet,Mueble CBC Muebles Placard 3 Puertas LP Cedro Natural,1496000,https://electrojet.com.py/producto/mueble-cbc-muebles-placard-3-puertas-lp-cedro-natural
+muebles,marca,electrojet,Mueble CBC Muebles Placard 3 Puertas Roma con Espejo Caoba,2025000,https://electrojet.com.py/producto/mueble-cbc-muebles-placard-3-puertas-roma-con-espejo-caoba
+muebles,marca,electrojet,Mueble CBC Muebles Placard 5 Puertas CP - LP Cedro Natural,2302000,https://electrojet.com.py/producto/mueble-cbc-muebles-placard-5-puertas-cp-lp-cedro-natural
+muebles,marca,electrojet,Mueble CBC Muebles Torre p/Horno Microondas 60cm Madera,1397000,https://electrojet.com.py/producto/mueble-cbc-muebles-torre-phorno-microondas-60cm-madera
+muebles,marca,electrojet,Mueble Fabricante Muebles Alcena y Mesada MT 1.00,1356000,https://electrojet.com.py/producto/mueble-fabricante-muebles-alcena-y-mesada-mt-100
+muebles,marca,electrojet,"Mueble Fabricante Muebles Cama Paraiso de madera 1,00x1,90 Sin Colchón",1017000,https://electrojet.com.py/producto/mueble-fabricante-muebles-cama-paraiso-de-madera-100x190-sin-colchn
+muebles,marca,electrojet,Mueble Fabricante Muebles Cama Triple Desarmable,2486000,https://electrojet.com.py/producto/mueble-fabricante-muebles-cama-triple-desarmable
+muebles,marca,electrojet,Mueble Fabricante Muebles Cómoda JR Zapatero,904000,https://electrojet.com.py/producto/mueble-fabricante-muebles-cmoda-jr-zapatero
+muebles,marca,electrojet,Mueble Fabricante Muebles Modulo de Cocina 3C MA,1356000,https://electrojet.com.py/producto/mueble-fabricante-muebles-modulo-de-cocina-3c-ma
+muebles,marca,electrojet,Mueble Fabricante Muebles Modulo de Cocina 4C MA,1582000,https://electrojet.com.py/producto/mueble-fabricante-muebles-modulo-de-cocina-4c-ma
 muebles,marca,electrojet,Mueble Fabricante Muebles Multiuso 3C Cedro,1243000,https://electrojet.com.py/producto/mueble-fabricante-muebles-multiuso-3c-cedro
 muebles,marca,electrojet,Mueble Fabricante Muebles Multiuso 4C CEDRO,1413000,https://electrojet.com.py/producto/mueble-fabricante-muebles-multiuso-4c-cedro
+muebles,marca,electrojet,Mueble Fabricante Muebles Módulo p/ Cocina Madera 4P con Vidrio,1695000,https://electrojet.com.py/producto/mueble-fabricante-muebles-mdulo-p-cocina-madera-4p-con-vidrio
+muebles,marca,electrojet,Mueble Fabricante Muebles Placard 3C RD Corredizo,2825000,https://electrojet.com.py/producto/mueble-fabricante-muebles-placard-3c-rd-corredizo
+muebles,marca,electrojet,Mueble Fabricante Muebles Porta Microondas,627000,https://electrojet.com.py/producto/mueble-fabricante-muebles-porta-microondas
+muebles,marca,electrojet,Mueble Fabricante Muebles Ropero Infantil 2 Puertas C/esquinero,1695000,https://electrojet.com.py/producto/mueble-fabricante-muebles-ropero-infantil-2-puertas-cesquinero
+muebles,marca,electrojet,Mueble Fabricante Muebles Tocador Colonial VD c/sillita,2034000,https://electrojet.com.py/producto/mueble-fabricante-muebles-tocador-colonial-vd-csillita
+muebles,marca,electrojet,Mueble Fabricante MueblesS Cómoda JR Cambiador,904000,https://electrojet.com.py/producto/mueble-fabricante-muebless-cmoda-jr-cambiador
+muebles,marca,electrojet,Mueble Jgo. Fabricante Muebles de Comedor 4 sillas CG,791000,https://electrojet.com.py/producto/mueble-jgo-fabricante-muebles-de-comedor-4-sillas-cg
+muebles,marca,electrojet,Mueble Jgo. Fabricante Muebles de Comedor 6S CG C/ Tapizado,1243000,https://electrojet.com.py/producto/mueble-jgo-fabricante-muebles-de-comedor-6s-cg-c-tapizado
+muebles,marca,electrojet,Mueble Metal Plast Juego de Comedor Redondo 4 Sillas cod.150,1023000,https://electrojet.com.py/producto/mueble-metal-plast-juego-de-comedor-redondo-4-sillas-cod150
+muebles,marca,electrojet,Mueble Módulos CBC de Cocina 4 Cuerpos Cedro Natural,1627000,https://electrojet.com.py/producto/mueble-mdulos-cbc-de-cocina-4-cuerpos-cedro-natural
+muebles,marca,electrojet,Módulo Fabricante Muebles de Cocina 3C Liso,1130000,https://electrojet.com.py/producto/mdulo-fabricante-muebles-de-cocina-3c-liso
 muebles,marca,electrojet,Silla Envapar de Plastico King ECO,63000,https://electrojet.com.py/producto/silla-envapar-de-plastico-king-eco
+muebles,marca,electrojet,Silla Envapar de plástico Coral Eco c/Brazo,54000,https://electrojet.com.py/producto/silla-envapar-de-plstico-coral-eco-cbrazo-
+muebles,marca,electrojet,Silla Envapar de plástico Coral c/ Brazo Envapar,62000,https://electrojet.com.py/producto/silla-envapar-de-plstico-coral-c-brazo-envapar
+muebles,marca,electrojet,Silla Envapar de plástico King,69000,https://electrojet.com.py/producto/silla-envapar-de-plstico-king
+muebles,marca,electrojet,Silla Envapar de plástico Mod. Institucional,63000,https://electrojet.com.py/producto/silla-envapar-de-plstico-mod-institucional-
+muebles,marca,electrojet,Silla Tramontina de plástico c/ posa brazos,95000,https://electrojet.com.py/producto/silla-tramontina-de-plstico-c-posa-brazos
+muebles,marca,electrojet,Silla de Metal c/ Tapizado,160000,https://electrojet.com.py/producto/silla-de-metal-c-tapizado
 muebles,marca,electrojet,Sillas Metal Plast Modelo STR Unidad,225000,https://electrojet.com.py/producto/sillas-metal-plast-modelo-str-unidad
 muebles,marca,electromax,APARADOR 600 BELLA IMBUIA (MOVEISMPO),715000,https://electromax.com.py/producto/77701249/aparador-600-bella-imbuia-moveismpo
 muebles,marca,electromax,APARADOR 930 BELLA IMBUIA (MOVEISMPO),94000,https://electromax.com.py/producto/77701250/aparador-930-bella-imbuia-moveismpo
@@ -1930,6 +1991,7 @@ muebles,marca,mecal,TAPA DE MESA PLATAFORMA 136X136 3130CA,896000,https://www.me
 muebles,marca,mecal,TAPA ESQUINERO 80X80 ASPEN 3110ASP,306000,https://www.mecalmuebles.com.py/producto/2521/tapa-esquinero-80x80-aspen-3110asp
 muebles,marca,mecal,TAPA P/ BALCON ESQUINERO 916X916 MM NEGR,399000,https://www.mecalmuebles.com.py/producto/2608/tapa-p-balcon-esquinero-916x916-mm-negr
 muebles,marca,mecal,ZAPATERA 3 PTAS HAVANA PLUS COLOR BLANCO,590000,https://www.mecalmuebles.com.py/producto/21/zapatera-3-ptas-havana-plus-color-blanco
+muebles,marca,nissei,Alfombra para Silla Gamer Cougar Command S - Negro,535000,https://nissei.com/py/alfombra-para-silla-gamer-cougar-command-s-black
 muebles,marca,nissei,Mesa Gamer Satellite GT-601 RGB 120 x 60 cm - Negro,1282000,https://nissei.com/py/mesa-gamer-satellite-gt-601-rgb-120-x-60-cm-negro
 muebles,marca,nissei,Mesa Gamer Satellite GT-602 RGB 140 x 60 cm - Negro,1382000,https://nissei.com/py/mesa-gamer-satellite-gt-602-rgb-140-x-60-cm-negro
 muebles,marca,nissei,Silla De Escritorio Gamer Cougar Explore Neo con Reposapiés - Negro/Naranja,2226000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-explore-neo-con-reposapies-negro-naranja
@@ -1938,12 +2000,12 @@ muebles,marca,nissei,Silla De Escritorio Gamer Cougar Speeder Neo - Negro,372800
 muebles,marca,nissei,Silla De Escritorio Gamer Cougar Terminator Elite - Negro/Plata,5954000,https://nissei.com/py/silla-cadeira-p-gamer-cougar-terminator-elite-ergonomic-4d-black
 muebles,marca,nissei,Silla Gamer de Simulación de Carreras Conspit GT-Lite - Black,8661000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-conspit-gt-lite-black
 muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Challenge RC.00312 Ajustable - Negro,3091000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-playseat-challenge-rc-00312-ajustable-negro
-muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Challenge X - Negro,2673000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-logitech-challenge-x-negro
+muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Challenge X - Negro,2409000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-logitech-challenge-x-negro
 muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Evolution Pro Actifit REP.00262 Ajustable - Negro,4502000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-playseat-evolution-pro-actifit-rep-00262-ajustable-black
 muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Evolution REM.00004 Ajustable - Actifit,4035000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-playseat-evolution-rem-00004-ajustable-actifit
-muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Fórmula Instinct F1 Edition FO.00334 Ajustable - Negro/Blanco,6650000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-playseat-formula-instinct-f1-edition-fo-00334-ajustable-black-white
+muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Fórmula Instinct F1 Edition FO.00334 Ajustable - Negro/Blanco,4319000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-playseat-formula-instinct-f1-edition-fo-00334-ajustable-black-white
 muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Fórmula Intelligence F1 Edition PFI.00332 Ajustable - Negro/Blanco,25912000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-playseat-formula-intelligence-f1-edition-pfi-00332-ajustable-black-white
-muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Fórmula Pro F1 RF.00024 Ajustable - Negro,12195000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-playseat-formula-rf-00024-ajustable-black
+muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Fórmula Pro F1 RF.00024 Ajustable - Negro,7925000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-playseat-formula-rf-00024-ajustable-black
 muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Sensation Pro Actifit RSP.00110 Ajustable - Negro,15555000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-playseat-sensation-pro-actifit-rsp-00110-ajustable-black
 muebles,marca,nissei,Silla Gamer para Simulación de Carreras Playseat Challenge DD F1 Edition - Blanco/Negro (FO.00336),4691000,https://nissei.com/py/silla-gamer-para-simulacion-de-carreras-playseat-challenge-dd-f1-edition-blanco-negro-fo-00336
 muebles,marca,nissei,Silla Gamer para Simulación de Carreras Playseat Formula Intelligence - Negro (PFI.00234),28149000,https://nissei.com/py/silla-gamer-para-simulacion-de-carreras-playseat-formula-intelligence-black-pfi-00234
@@ -1951,24 +2013,23 @@ muebles,marca,nissei,Silla Gamer para Simulación de Carreras Playseat Thropy - 
 muebles,marca,nissei,Silla Gamer para Simulación de Carreras Playseat Thropy - Rojo (RAP.00314),7126000,https://nissei.com/py/silla-gamer-para-simulacion-de-carreras-playseat-thropy-red-rap-00314
 muebles,marca,nissei,Silla Mecal Director STHE95821N - Negro,1669000,https://nissei.com/py/silla-mecal-director-sthe95821n-negro
 muebles,marca,nissei,Silla de Escritorio Gamer Consumer KB-7001 - Rojo,1380000,https://nissei.com/py/silla-de-escritorio-gamer-consumer-kb-7001-rojo
-muebles,marca,nissei,Silla de Escritorio Gamer Corsair T3 Rush - Carbón (CF-9010057-WW),2995000,https://nissei.com/py/silla-de-escritorio-gamer-corsair-t3-rush-charcoal-cf-9010057-ww
+muebles,marca,nissei,Silla de Escritorio Gamer Corsair T3 Rush - Carbón (CF-9010057-WW),2249000,https://nissei.com/py/silla-de-escritorio-gamer-corsair-t3-rush-charcoal-cf-9010057-ww
 muebles,marca,nissei,Silla de Escritorio Gamer Corsair T3 Rush - Gris/Carbón (CF-9010056-W),3032000,https://nissei.com/py/silla-de-escritorio-gamer-corsair-t3-rush-gray-charcoal-cf-9010056-w
 muebles,marca,nissei,Silla de Escritorio Gamer Corsair TC100 Relaxed Leather - Negro (CF-9010050-WW),2414000,https://nissei.com/py/silla-de-escritorio-gamer-corsair-tc100-relaxed-leather-negro-cf-9010050-ww
 muebles,marca,nissei,Silla de Escritorio Gamer Corsair TC500 Luxe (CF-90100067-WW) - Frost,4871000,https://nissei.com/py/silla-de-escritorio-gamer-corsair-tc500-luxe-cf-90100066-ww-frost
 muebles,marca,nissei,Silla de Escritorio Gamer Corsair TC500 Luxe (CF-9010068-WW) - Sherwood,4809000,https://nissei.com/py/silla-de-escritorio-gamer-corsair-tc500-luxe-cf-9010068-ww-sherwood
 muebles,marca,nissei,Silla de Escritorio Gamer Corsair TC500 Luxe - Shadow (CF-9010066-WW),4809000,https://nissei.com/py/silla-de-escritorio-gamer-corsair-tc500-luxe-shadow-cf-9010066-ww
 muebles,marca,nissei,Silla de Escritorio Gamer Cougar Argo One Ergonomic 3D - Negro/Naranja,4870000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-argo-one-ergonomic-3d-negro-naranja
-muebles,marca,nissei,Silla de Escritorio Gamer Cougar Armor Elite 2D - Blanco/Gris,2078000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-armor-elite-2d-blanco-gris
-muebles,marca,nissei,Silla de Escritorio Gamer Cougar Armor Elite 2D - Negro/Naranja,2078000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-armor-elite-2d-negro-naranja
-muebles,marca,nissei,Silla de Escritorio Gamer Cougar Armor Elite 2D Eva - Rosa/Negro,2042000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-armor-elite-2d-eva-rosa-negro
+muebles,marca,nissei,Silla de Escritorio Gamer Cougar Armor Elite 2D - Blanco/Gris,1349000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-armor-elite-2d-blanco-gris
+muebles,marca,nissei,Silla de Escritorio Gamer Cougar Armor Elite 2D - Negro/Naranja,1245000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-armor-elite-2d-negro-naranja
+muebles,marca,nissei,Silla de Escritorio Gamer Cougar Armor Elite 2D Eva - Rosa/Negro,1325000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-armor-elite-2d-eva-rosa-negro
 muebles,marca,nissei,Silla de Escritorio Gamer Cougar Defensor S 4D - Azul Marino,3668000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-defensor-s-4d-navy-blue
-muebles,marca,nissei,Silla de Escritorio Gamer Cougar Defensor S 4D - Verde,3668000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-defensor-s-4d-green
+muebles,marca,nissei,Silla de Escritorio Gamer Cougar Defensor S 4D - Verde,2569000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-defensor-s-4d-green
 muebles,marca,nissei,Silla de Escritorio Gamer Cougar Hotrod 3D - Negro/Naranja,3479000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-hotrod-3d-negro-naranja
 muebles,marca,nissei,Silla de Escritorio Gamer Cougar Terminator Air - Negro,3745000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-terminator-negro
 muebles,marca,nissei,Silla de Escritorio Gamer Cougar Terminator Elite Gold - Negro/Dorado,5954000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-terminator-elite-gold-negro-dorado
 muebles,marca,nissei,Silla de Escritorio Gamer Gigabyte AGC310 - Negro + Naranja,2852000,https://nissei.com/py/silla-de-escritorio-gamer-gigabyte-agc310-negro-naranja
 muebles,marca,nissei,Silla de Escritorio Gamer Level Panther LVS-165 - Rosa,796000,https://nissei.com/py/silla-de-escritorio-gamer-level-panther-lvs-165-pink
-muebles,marca,nissei,Silla de Escritorio Gamer Level Xtreme LVS-048 - Negro/Rojo,1038000,https://nissei.com/py/silla-de-escritorio-gamer-level-xtreme-lvs-048-negro-rojo
 muebles,marca,nissei,Silla de Escritorio Gamer Level Xtreme LVS-186 con Reposapiés - Rosa/Negro,1038000,https://nissei.com/py/silla-de-escritorio-gamer-level-xtreme-lvs-186-con-reposapies-rosa-negro
 muebles,marca,nissei,Silla de Escritorio Gamer Mtek MK01 - Negro/Azul,1491000,https://nissei.com/py/silla-de-escritorio-gamer-mtek-mk01-negro-azul
 muebles,marca,nissei,Silla de Escritorio Gamer Mtek MK01 - Negro/Gris,1491000,https://nissei.com/py/silla-de-escritorio-gamer-mtek-mk01-negro-gris
@@ -2000,7 +2061,7 @@ muebles,marca,nissei,Silla de Simulación de Carrera Next Level Formula Lite Pro
 muebles,marca,nissei,Silla de Simulación de Carrera Next Level GTLite NLR-S021 - Negro/Rojo,2226000,https://nissei.com/py/silla-de-simulacion-de-carrera-next-level-gtlite-negro-rojo
 muebles,marca,nissei,Silla de Simulación de Carrera Next Level GTLite Pro NLR-S031 - Negro/Rojo,3298000,https://nissei.com/py/silla-de-simulacion-de-carrera-next-level-gtlite-pro-negro-rojo
 muebles,marca,nissei,Silla de Simulación de Vuelo Next Level F-GT Lite Foldable NLR-S015 - Negro/Rojo,3299000,https://nissei.com/py/silla-de-simulacion-de-vuelo-next-level-f-gt-lite-foldable-negro-rojo
-muebles,marca,nissei,Sillón Gamer Cougar Magus - Negro,3299000,https://nissei.com/py/sillon-gamer-cougar-magus-black
+muebles,marca,nissei,Sillón Gamer Cougar Magus - Negro,2779000,https://nissei.com/py/sillon-gamer-cougar-magus-black
 muebles,marca,nissei,Sillón Gamer Cougar Overlord Neo - Gris,3569000,https://nissei.com/py/sillon-gamer-cougar-overlord-neo-gray
 muebles,marca,olier,Aparador Cimol Lira OffWhi/Cinamomo,1080000,https://www.olier.com.py/producto/11349/aparador-cimol-lira-offwhicinamomo
 muebles,marca,olier,Aparador DJ Caren 135 cm Off White,1020000,https://www.olier.com.py/producto/16666/aparador-dj-caren-135-cm-off-white
@@ -2076,7 +2137,6 @@ muebles,marca,olier,Cabecera JB Maraca C/2 Mesas C/Led Natu/Off White,2060000,ht
 muebles,marca,olier,Cabecera JB Maraca C/2 Mesas C/Led Natu/Off White,2370000,https://www.olier.com.py/producto/12997/cabecera-jb-maraca-c2-mesas-cled-natuoff-white
 muebles,marca,olier,Cabecera Linea Laranjeira 240 cm Off White,1135000,https://www.olier.com.py/producto/14679/cabecera-linea-laranjeira-240-cm-off-white
 muebles,marca,olier,"Cabecera Robel Box Zara 1,40/1,60 Capitoné Fre/OW 19007",1340000,https://www.olier.com.py/producto/13448/cabecera-robel-box-zara-140160-capitone-freow-19007
-muebles,marca,olier,Cabecera Robel Concept 160 cm. Freijo/Arena,825000,https://www.olier.com.py/producto/13601/cabecera-robel-concept-160-cm-freijoarena
 muebles,marca,olier,Cabecera Robel Concept P/Somier 140 cm C/Mesitas,1905000,https://www.olier.com.py/producto/13551/cabecera-robel-concept-psomier-140-cm-cmesitas
 muebles,marca,olier,Cabecera Robel Concept Tapizado 140cm. C/ 2 paneles laterales,1235000,https://www.olier.com.py/producto/13603/cabecera-robel-concept-tapizado-140cm-c-2-paneles-laterales
 muebles,marca,olier,Cabecera Robel Concept Tapizado 158 cm. C/ 2 mesas,2010000,https://www.olier.com.py/producto/16658/cabecera-robel-concept-tapizado-158-cm-c-2-mesas
@@ -2136,7 +2196,7 @@ muebles,marca,olier,Mesa Centro Pollus Tangara Noce,3655000,https://www.olier.co
 muebles,marca,olier,Mesa Cimol Grace 90 cm Chumbo / Nature,875000,https://www.olier.com.py/producto/8149/mesa-cimol-grace-90-cm-chumbo-nature
 muebles,marca,olier,Mesa Giratoria Modalle Magna 200 cm.,28325000,https://www.olier.com.py/producto/6227/mesa-giratoria-modalle-magna-200-cm
 muebles,marca,olier,Mesa Lateral CCL CL-2330 Decorativo Dorado,1700000,https://www.olier.com.py/producto/10176/mesa-lateral-ccl-cl-2330-decorativo-dorado
-muebles,marca,olier,Mesa Lateral Dj Petala Off White,805000,https://www.olier.com.py/producto/16837/mesa-lateral-dj-petala-off-white
+muebles,marca,olier,Mesa Lateral Dj Petala Off White,805000,https://www.olier.com.py/index.php/producto/16837/mesa-lateral-dj-petala-off-white
 muebles,marca,olier,Mesa Lateral Imcal Doble Side Cinamomo,860000,https://www.olier.com.py/producto/11727/mesa-lateral-imcal-doble-side-cinamomo
 muebles,marca,olier,Mesa Lateral Imcal Dupla Living Natural/Off White,745000,https://www.olier.com.py/producto/12290/mesa-lateral-imcal-dupla-living-naturaloff-white
 muebles,marca,olier,Mesa Lateral Imcal Dupla Side Cinamomo/Off White,860000,https://www.olier.com.py/producto/11728/mesa-lateral-imcal-dupla-side-cinamomooff-white
@@ -2360,23 +2420,23 @@ muebles,marca,olier,"Panel para Tv Linea San Paulo + 2 Lat Hasta 65"" Tauri/Off 
 muebles,marca,olier,"Panel para Tv Linea San Paulo + Rack Orlando Hasta 65"" Tauari/Off White",2115000,https://www.olier.com.py/producto/14834/panel-para-tv-linea-san-paulo-rack-orlando-hasta-65-tauarioff-white
 muebles,marca,olier,Poltrona + Puff Artecouro Noah Essence Iceberg,7520000,https://www.olier.com.py/producto/9637/poltrona-puff-artecouro-noah-essence-iceberg
 muebles,marca,olier,Poltrona + Puff Artecouro Noah Essense Grey,7520000,https://www.olier.com.py/producto/9635/poltrona-puff-artecouro-noah-essense-grey
-muebles,marca,olier,Poltrona Angelis Desire TC 25116,4995000,https://www.olier.com.py/index.php/producto/1270/poltrona-angelis-desire-tc-25116
+muebles,marca,olier,Poltrona Angelis Desire TC 25116,4995000,https://www.olier.com.py/producto/1270/poltrona-angelis-desire-tc-25116
 muebles,marca,olier,Poltrona Bell Design Ada TC 1098,4870000,https://www.olier.com.py/producto/9465/poltrona-bell-design-ada-tc-1098
 muebles,marca,olier,Poltrona Bell Design Hedi TC 1067,5460000,https://www.olier.com.py/producto/9492/poltrona-bell-design-hedi-tc-1067
 muebles,marca,olier,Poltrona Bianco Ella 1018 Cuero,6025000,https://www.olier.com.py/producto/10866/poltrona-bianco-ella-1018-cuero
 muebles,marca,olier,Poltrona Buriti Lucy 1000 Cuerina,4430000,https://www.olier.com.py/producto/14988/poltrona-buriti-lucy-1000-cuerina
 muebles,marca,olier,Poltrona Buriti Lucy 317,3500000,https://www.olier.com.py/producto/14979/poltrona-buriti-lucy-317
-muebles,marca,olier,Poltrona Buriti Lucy TC 333,3500000,https://www.olier.com.py/index.php/producto/9143/poltrona-buriti-lucy-tc-333
-muebles,marca,olier,Poltrona Combinare Betha TB 147 Choco,2835000,https://www.olier.com.py/index.php/producto/6449/poltrona-combinare-betha-tb-147-choco
-muebles,marca,olier,Poltrona Combinare Betha TB150 Choco,2835000,https://www.olier.com.py/index.php/producto/6448/poltrona-combinare-betha-tb150-choco
-muebles,marca,olier,Poltrona Combinare Grid A497 + 1 Puff Trix TA 348,3295000,https://www.olier.com.py/index.php/producto/6416/poltrona-combinare-grid-a497-1-puff-trix-ta-348
+muebles,marca,olier,Poltrona Buriti Lucy TC 333,3500000,https://www.olier.com.py/producto/9143/poltrona-buriti-lucy-tc-333
+muebles,marca,olier,Poltrona Combinare Betha TB 147 Choco,2835000,https://www.olier.com.py/producto/6449/poltrona-combinare-betha-tb-147-choco
+muebles,marca,olier,Poltrona Combinare Betha TB150 Choco,2835000,https://www.olier.com.py/producto/6448/poltrona-combinare-betha-tb150-choco
+muebles,marca,olier,Poltrona Combinare Grid A497 + 1 Puff Trix TA 348,3295000,https://www.olier.com.py/producto/6416/poltrona-combinare-grid-a497-1-puff-trix-ta-348
 muebles,marca,olier,Poltrona Diqualita Dalia G8 TC 8012,5870000,https://www.olier.com.py/producto/14429/poltrona-diqualita-dalia-g8-tc-8012
 muebles,marca,olier,Poltrona Enele Cordel FX06 Base Corten,8550000,https://www.olier.com.py/producto/10420/poltrona-enele-cordel-fx06-base-corten
 muebles,marca,olier,Poltrona Enele Cordel FX06 Base Nero,8755000,https://www.olier.com.py/producto/10400/poltrona-enele-cordel-fx06-base-nero
 muebles,marca,olier,Poltrona Enele Cuco FX05/06 Base Platinium,6695000,https://www.olier.com.py/producto/10402/poltrona-enele-cuco-fx0506-base-platinium
 muebles,marca,olier,Poltrona Enele Cuco FX06A/FX08 Base Nero,8755000,https://www.olier.com.py/producto/10415/poltrona-enele-cuco-fx06afx08-base-nero
 muebles,marca,olier,Poltrona Enele Céu 6A555,9835000,https://www.olier.com.py/producto/10404/poltrona-enele-ceu-6a555
-muebles,marca,olier,Poltrona Enele Don,9580000,https://www.olier.com.py/index.php/producto/5883/poltrona-enele-don
+muebles,marca,olier,Poltrona Enele Don,9580000,https://www.olier.com.py/producto/5883/poltrona-enele-don
 muebles,marca,olier,Poltrona Enele Lago Base Amendoa FX06,9270000,https://www.olier.com.py/producto/10428/poltrona-enele-lago-base-amendoa-fx06
 muebles,marca,olier,Poltrona Enele Matiz FX06 Base Amendoa,5665000,https://www.olier.com.py/producto/10421/poltrona-enele-matiz-fx06-base-amendoa
 muebles,marca,olier,Poltrona Enele Syd FX06 Base Amendoa,7005000,https://www.olier.com.py/producto/12753/poltrona-enele-syd-fx06-base-amendoa
@@ -2394,7 +2454,7 @@ muebles,marca,olier,Poltrona Jardim Trilla M1-060 Mad.2407,2215000,https://www.o
 muebles,marca,olier,Poltrona Jardim Xingu M1-085 Giratorio/Cuero 2409,7160000,https://www.olier.com.py/producto/13710/poltrona-jardim-xingu-m1-085-giratoriocuero-2409
 muebles,marca,olier,Poltrona Jardim Xingu M1-085 Giratorio/Cuero 2516,7470000,https://www.olier.com.py/producto/13719/poltrona-jardim-xingu-m1-085-giratoriocuero-2516
 muebles,marca,olier,Poltrona Jardim Xingu M1-085 Giratorio/Cuero 2534,7930000,https://www.olier.com.py/producto/13709/poltrona-jardim-xingu-m1-085-giratoriocuero-2534
-muebles,marca,olier,Poltrona Jmarcon Arco 1017 JM132,2265000,https://www.olier.com.py/index.php/producto/5891/poltrona-jmarcon-arco-1017-jm132
+muebles,marca,olier,Poltrona Jmarcon Arco 1017 JM132,2265000,https://www.olier.com.py/producto/5891/poltrona-jmarcon-arco-1017-jm132
 muebles,marca,olier,Poltrona Jmarcon Arco AME/376 JM132,2420000,https://www.olier.com.py/producto/5890/poltrona-jmarcon-arco-ame376-jm132
 muebles,marca,olier,Poltrona Modalle Baeza 680013,16995000,https://www.olier.com.py/producto/6225/poltrona-modalle-baeza-680013
 muebles,marca,olier,Poltrona Modalle Caplin 6.680.013,16995000,https://www.olier.com.py/producto/6237/poltrona-modalle-caplin-6680013
@@ -2406,9 +2466,10 @@ muebles,marca,olier,Poltrona Rudnick Alma Natural TEC7J,4530000,https://www.olie
 muebles,marca,olier,Poltrona Rudnick Natu Eco Cedro TEC7T,3710000,https://www.olier.com.py/producto/14534/poltrona-rudnick-natu-eco-cedro-tec7t
 muebles,marca,olier,Poltrona Rudnick Vogue Agatha Natural TEC4L,3605000,https://www.olier.com.py/producto/12251/poltrona-rudnick-vogue-agatha-natural-tec4l
 muebles,marca,olier,Poltrona Rudnick Vogue Agatha Natural TEC93,3605000,https://www.olier.com.py/producto/12250/poltrona-rudnick-vogue-agatha-natural-tec93
-muebles,marca,olier,Poltrona Samec Palermo TC 721,3500000,https://www.olier.com.py/index.php/producto/8117/poltrona-samec-palermo-tc-721
+muebles,marca,olier,Poltrona Samec Palermo TC 721,3500000,https://www.olier.com.py/producto/8117/poltrona-samec-palermo-tc-721
 muebles,marca,olier,Poltrona Temda Amora Giratoria Flora 07,3965000,https://www.olier.com.py/producto/14890/poltrona-temda-amora-giratoria-flora-07
 muebles,marca,olier,Poltrona Temda Amora Giratoria Lino 22448,3965000,https://www.olier.com.py/producto/14888/poltrona-temda-amora-giratoria-lino-22448
+muebles,marca,olier,Poltrona Temda Sabrina Giratoria Urano 03,3040000,https://www.olier.com.py/producto/14885/poltrona-temda-sabrina-giratoria-urano-03
 muebles,marca,olier,Poltrona Temda Sabrina Giratoria Urano 07,3040000,https://www.olier.com.py/producto/14886/poltrona-temda-sabrina-giratoria-urano-07
 muebles,marca,olier,Puff Matrix Dream G-536 Gris,620000,https://www.olier.com.py/producto/18053/puff-matrix-dream-g-536-gris
 muebles,marca,olier,Puff Rudnick Bliss Natural/Caramelo TEC7R,1440000,https://www.olier.com.py/producto/12240/puff-rudnick-bliss-naturalcaramelo-tec7r
@@ -2787,6 +2848,7 @@ muebles,marca,tupi,BAUL MALETERO QP QUALITY PARTS PARA MOTOCICLETA 45 L PLATA,15
 muebles,marca,tupi,BAUL ZAPATERO TAPA CAPITONE 180,1615000,https://www.tupi.com.py/producto/MKP146938/BAUL-ZAPATERO-TAPA-CAPITONE-180-
 muebles,marca,tupi,CABECERA BARCELONA HETA MBAE 100,768000,https://www.tupi.com.py/producto/MKP114722/CABECERA-BARCELONA--HETA--MBAE-100-
 muebles,marca,tupi,CABECERA DE MADERA GLORIA/ RATAN 160 CORONEL,1625000,https://www.tupi.com.py/producto/MKP032186/CABECERA-DE-MADERA-GLORIA--RATAN-160-CORONEL-
+muebles,marca,tupi,CABECERA DORITA HOME CAIRO CAPITONE 1.40 ROSA,1199000,https://www.tupi.com.py/producto/MKP059627/CABECERA-DORITA-HOME-CAIRO-CAPITONE-1.40-ROSA-
 muebles,marca,tupi,CABECERA DORITA HOME INFANTIL RATON 120X150CM PANA GRIS,1495000,https://www.tupi.com.py/producto/MKP060554/CABECERA-DORITA-HOME-INFANTIL-RATON-120X150CM-PANA-GRIS-
 muebles,marca,tupi,CABECERA MONTE CARLO 1.60 COLOR CAQUI,1159000,https://www.tupi.com.py/producto/MKP174482/CABECERA-MONTE-CARLO-1.60-COLOR-CAQUI-
 muebles,marca,tupi,CABECERA MOSCOU DOBUE CREMA 1.40,1139000,https://www.tupi.com.py/producto/MKP039806/CABECERA-MOSCOU-DOBUE-CREMA-1.40-
@@ -2808,7 +2870,6 @@ muebles,marca,tupi,CAMA DOS PISOS SUGO 100X190 HIERRO/MADERA PETEREBY,7080000,ht
 muebles,marca,tupi,CAMA EUROSLEEP 1.58X198 BASE DIVIDIDA CON MASAJEADOR RELAX CONFORT,8242000,https://www.tupi.com.py/producto/MKP056996/CAMA-EUROSLEEP-1.58X198-BASE-DIVIDIDA-CON-MASAJEADOR-RELAX-CONFORT-
 muebles,marca,tupi,CAMA HOSPITALARIA 4 POSICIONES POLTRONA Y COLCHÓN BASE -AR,21875000,https://www.tupi.com.py/producto/MKP196614/CAMA-HOSPITALARIA-4-POSICIONES-POLTRONA-Y-COLCHON-BASE--AR-
 muebles,marca,tupi,CAMA HOSPITALARIA SAIKANG 96X200 3 FUNCIONES MANUAL,7688000,https://www.tupi.com.py/producto/MKP173893/CAMA-HOSPITALARIA-SAIKANG-96X200-3-FUNCIONES-MANUAL-
-muebles,marca,tupi,CAMA INFLABLE INFANTIL AIRBED OSITO 67712 BESTWAY 188X109X89CM,192000,https://www.tupi.com.py/producto/MKP003806/CAMA-INFLABLE-INFANTIL-AIRBED-OSITO-67712-BESTWAY-188X109X89CM-
 muebles,marca,tupi,CAMA INMAPOL 160X200 ECO PILLOW JAC GRIS CON NEGRO CON CABECERA Y 2 ALMOHADAS,1649000,https://www.tupi.com.py/producto/197201/CAMA-INMAPOL-160X200-ECO-PILLOW-JAC-GRIS-CON-NEGRO-CON-CABECERA-Y--2-ALMOHADAS-
 muebles,marca,tupi,CAMA INMAPOL CARAVAGGIO PILLOW 160X200 NEGRO +CABECERA + 2 ALMOHADAS,2312000,https://www.tupi.com.py/producto/197209/CAMA-INMAPOL-CARAVAGGIO-PILLOW-160X200-NEGRO-+CABECERA-+-2-ALMOHADAS-
 muebles,marca,tupi,CAMA INMAPOL CARAVAGGIO PILLOW 180X200 NEGRO BASE DIVIDIDA + CABECERA + 2 ALMOHADAS,2747000,https://www.tupi.com.py/producto/197210/CAMA-INMAPOL-CARAVAGGIO-PILLOW-180X200-NEGRO-BASE-DIVIDIDA-+-CABECERA-+-2-ALMOHADAS-
@@ -2855,6 +2916,7 @@ muebles,marca,tupi,ESCRITORIO INFANTIL ENVAPAR GLAM 3 GAVETAS,255000,https://www
 muebles,marca,tupi,ESCRITORIO ISABELLA 13 CAJONES - MADECOR,3987000,https://www.tupi.com.py/producto/MKP211484/ESCRITORIO-ISABELLA-13-CAJONES---MADECOR-
 muebles,marca,tupi,ESCRITORIO MADECOR MILANO DESK MDF 140 X 80 CM 10 CAJONES BLANCO,3509000,https://www.tupi.com.py/producto/MKP146627/ESCRITORIO-MADECOR-MILANO-DESK-MDF-140-X-80-CM-10-CAJONES-BLANCO-
 muebles,marca,tupi,ESCRITORIO OFICINA ECLIPSIO COM-050-W C/ ESTANTE BLANCO,1908000,https://www.tupi.com.py/producto/MKP149600/ESCRITORIO-OFICINA-ECLIPSIO-COM-050-W-C--ESTANTE-BLANCO-
+muebles,marca,tupi,ESCRITORIO QM DE HIERRO CON TAPA DE MELAMINA 120 X 60 X 75 CM AMADERADO,500000,https://www.tupi.com.py/producto/MKP221296/ESCRITORIO-QM-DE-HIERRO-CON-TAPA-DE-MELAMINA-120-X-60-X-75-CM-AMADERADO-
 muebles,marca,tupi,ESCRITORIO QM DE MELAMINA CON REPISAS 120 X 60 X 75 CM AMADERADO,590000,https://www.tupi.com.py/producto/MKP221312/ESCRITORIO-QM-DE-MELAMINA-CON-REPISAS-120-X-60-X-75-CM-AMADERADO-
 muebles,marca,tupi,ESCRITORIO SUGO PC GAMER 130X70 NEGRO,3060000,https://www.tupi.com.py/producto/MKP060870/ESCRITORIO-SUGO-PC-GAMER-130X70-NEGRO-
 muebles,marca,tupi,ESCRITORIO UNANIME GAMER DRX 5000 PRETO | VERMELHO 732,811000,https://www.tupi.com.py/producto/MKP166839/ESCRITORIO-UNANIME-GAMER-DRX-5000-PRETO-|-VERMELHO-732-
@@ -2873,6 +2935,7 @@ muebles,marca,tupi,JUEGO DE COMEDOR CBC CARIOCA 6 SILLAS MADERA RECTANGULAR CAOB
 muebles,marca,tupi,JUEGO DE COMEDOR CBC FLAMENGO 6 SILLAS MADERA RECTANGULAR BORDO J6FC BORDO,2640000,https://www.tupi.com.py/producto/MKP032099/JUEGO-DE-COMEDOR-CBC-FLAMENGO-6-SILLAS-MADERA-RECTANGULAR-BORDO-J6FC-BORDO-
 muebles,marca,tupi,JUEGO DE COMEDOR CBC MACIZO 6 SILLAS MADERA RECTANGULAR CEDRO NATURAL J6MCN,2492000,https://www.tupi.com.py/producto/MKP032115/JUEGO-DE-COMEDOR-CBC-MACIZO-6-SILLAS-MADERA-RECTANGULAR-CEDRO-NATURAL-J6MCN-
 muebles,marca,tupi,JUEGO DE COMEDOR CBC MACIZO 8 SILLAS MADERA RECTANGULAR CEDRO NATURAL J8MCN,3025000,https://www.tupi.com.py/producto/MKP032056/JUEGO-DE-COMEDOR-CBC-MACIZO-8-SILLAS-MADERA-RECTANGULAR-CEDRO-NATURAL-J8MCN-
+muebles,marca,tupi,"JUEGO DE COMEDOR CLASSIC MIRNO C/ 6 SILLAS CLASSIC 1,60X080 MADERA PINO",4171000,"https://www.tupi.com.py/producto/MKP040609/JUEGO-DE-COMEDOR-CLASSIC-MIRNO-C--6-SILLAS-CLASSIC-1,60X080-MADERA-PINO-"
 muebles,marca,tupi,JUEGO DE COMEDOR CONFORTARTE ABRIELLE 4 SILLAS METAL/RATÁN #CNFRT750110,1526000,https://www.tupi.com.py/producto/MKP038609/JUEGO-DE-COMEDOR-CONFORTARTE-ABRIELLE-4-SILLAS-METAL-RATAN-#CNFRT750110-
 muebles,marca,tupi,JUEGO DE COMEDOR CONFORTARTE AVANT 12 SILLAS MADERA RECTANGULAR #CNFRT750101,14355000,https://www.tupi.com.py/producto/MKP041092/JUEGO-DE-COMEDOR-CONFORTARTE-AVANT-12-SILLAS-MADERA-RECTANGULAR-#CNFRT750101-
 muebles,marca,tupi,JUEGO DE COMEDOR CONFORTARTE VECELO 4 SILLAS METAL/RATÁN #CNFRT750220,1556000,https://www.tupi.com.py/producto/MKP038608/JUEGO-DE-COMEDOR-CONFORTARTE-VECELO-4-SILLAS-METAL-RATAN-#CNFRT750220-
@@ -2926,10 +2989,12 @@ muebles,marca,tupi,JUEGO DE COMEDOR MUEBLES NOVA 6 SILLAS CHIPRE MESA X,3800000,
 muebles,marca,tupi,JUEGO DE COMEDOR MUEBLES NOVA 6 SILLAS CURVO RANURADO,3500000,https://www.tupi.com.py/producto/MKP191047/JUEGO-DE-COMEDOR-MUEBLES-NOVA-6-SILLAS-CURVO-RANURADO-
 muebles,marca,tupi,JUEGO DE COMEDOR MUEBLES NOVA 6 SILLAS MARCO TAPIZADO MESA X,3800000,https://www.tupi.com.py/producto/MKP191048/JUEGO-DE-COMEDOR-MUEBLES-NOVA-6-SILLAS-MARCO-TAPIZADO-MESA-X-
 muebles,marca,tupi,JUEGO DE COMEDOR MUEBLES NOVA 6 SILLAS REJILLA MESA U,3800000,https://www.tupi.com.py/producto/MKP191049/JUEGO-DE-COMEDOR-MUEBLES-NOVA-6-SILLAS-REJILLA-MESA-U-
+muebles,marca,tupi,JUEGO DE COMEDOR MUEBLES NOVA 8 SILLAS FAJAS MULTIPLES,4700000,https://www.tupi.com.py/producto/MKP191052/JUEGO-DE-COMEDOR-MUEBLES-NOVA-8-SILLAS-FAJAS-MULTIPLES-
 muebles,marca,tupi,JUEGO DE COMEDOR MUEBLES NOVA 8 SILLAS TAPIZADO MESA CUADRADA X,5200000,https://www.tupi.com.py/producto/MKP191053/JUEGO-DE-COMEDOR-MUEBLES-NOVA-8-SILLAS-TAPIZADO-MESA-CUADRADA-X-
 muebles,marca,tupi,JUEGO DE COMEDOR UNANIME 4 SILLAS MADERA MACIZA RECTANGULAR CHOCOLATE 815,1157000,https://www.tupi.com.py/producto/MKP177877/JUEGO-DE-COMEDOR-UNANIME-4-SILLAS-MADERA-MACIZA-RECTANGULAR-CHOCOLATE-815-
 muebles,marca,tupi,JUEGO DE COMEDOR UNANIME 4 SILLAS MADERA MACIZA RECTANGULAR MEL 814,1157000,https://www.tupi.com.py/producto/MKP177876/JUEGO-DE-COMEDOR-UNANIME-4-SILLAS-MADERA-MACIZA-RECTANGULAR-MEL-814-
 muebles,marca,tupi,JUEGO DE COMEDOR UNANIME 6 SILLAS MADERA MACIZA RECTANGULAR MEL 817,1555000,https://www.tupi.com.py/producto/MKP177883/JUEGO-DE-COMEDOR-UNANIME-6-SILLAS-MADERA-MACIZA-RECTANGULAR-MEL-817-
+muebles,marca,tupi,JUEGO DE COMEDOR UNANIME IMPERIAL 8 SILLAS MDF Y MULTILAMINADO RECTANGULAR CHOCOLATE,7284000,https://www.tupi.com.py/producto/MKP226645/JUEGO-DE-COMEDOR-UNANIME-IMPERIAL-8-SILLAS-MDF-Y-MULTILAMINADO-RECTANGULAR-CHOCOLATE-
 muebles,marca,tupi,JUEGO DE COMEDOR UNANIME LARI 6 SILLAS ZOE MDF RECTANGULAR CEDRO/CEDRO 827,4138000,https://www.tupi.com.py/producto/MKP181036/JUEGO-DE-COMEDOR-UNANIME-LARI-6-SILLAS-ZOE-MDF-RECTANGULAR-CEDRO-CEDRO-827-
 muebles,marca,tupi,JUEGO DE COMEDOR UNANIME YARA 6 SILLAS MDF RECTANGULAR FREIJO/OFF WHITE 821,6065000,https://www.tupi.com.py/producto/MKP177984/JUEGO-DE-COMEDOR-UNANIME-YARA-6-SILLAS-MDF-RECTANGULAR-FREIJO-OFF-WHITE-821-
 muebles,marca,tupi,JUEGO DE COMEDOR UNIQUE 4 SILLAS PLEGABLES NEGRO,1390000,https://www.tupi.com.py/producto/MKP061221/JUEGO-DE-COMEDOR-UNIQUE-4-SILLAS-PLEGABLES-NEGRO-
@@ -2946,12 +3011,15 @@ muebles,marca,tupi,MESA DE CENTRO GUADA MADERA/VIDRIO/INOX IMPACTO,4780000,https
 muebles,marca,tupi,MESA DE CENTRO INDO 80X120X42 PUENTE DE VIDRIO IMPACTO,5410000,https://www.tupi.com.py/producto/MKP032325/MESA-DE-CENTRO-INDO-80X120X42-PUENTE-DE-VIDRIO-IMPACTO-
 muebles,marca,tupi,"MESA DE CENTRO MUEBLES CORONEL IDEAL VIDRIO MADERA 1,10 X 0,49 CM",1875000,"https://www.tupi.com.py/producto/MKP032160/MESA-DE-CENTRO-MUEBLES-CORONEL-IDEAL-VIDRIO-MADERA-1,10-X-0,49-CM-"
 muebles,marca,tupi,MESA DE CENTRO NUGAR LIZ OFF WHITE Y CINAMOMO,674000,https://www.tupi.com.py/producto/MKP146676/MESA-DE-CENTRO-NUGAR-LIZ-OFF-WHITE-Y-CINAMOMO-
+muebles,marca,tupi,"MESA DE CENTRO TAMBOR MADERA LUSTRE RESTO 1,32X0,45 IMPACTO",3145000,"https://www.tupi.com.py/producto/MKP032285/MESA-DE-CENTRO-TAMBOR-MADERA-LUSTRE-RESTO-1,32X0,45-IMPACTO-"
+muebles,marca,tupi,MESA DE CENTRO TEBARROT ELEGANCE 120X68 CM NATURAL 10713/PLUS,773000,https://www.tupi.com.py/producto/MKP053532/MESA-DE-CENTRO-TEBARROT-ELEGANCE-120X68-CM-NATURAL-10713-PLUS-
 muebles,marca,tupi,MESA DE COMEDOR DALLA COSTA TM93CR ROSE REDONDA 105 CM CARVALHO,1146000,https://www.tupi.com.py/producto/MKP212289/MESA-DE-COMEDOR-DALLA-COSTA-TM93CR-ROSE-REDONDA-105-CM-CARVALHO-
 muebles,marca,tupi,MESA DE COMEDOR SUGO SATINADO HIERRO Y MADERA MACIZA PINO Y BLANCO,3480000,https://www.tupi.com.py/producto/MKP139990/MESA-DE-COMEDOR-SUGO-SATINADO-HIERRO-Y-MADERA-MACIZA-PINO-Y-BLANCO-
+muebles,marca,tupi,MESA DE COMEDOR UMU 5 PERSONAS MADERA PARAISO REDONDA 110 CM NATURAL MES-RED110-NAT,2625000,https://www.tupi.com.py/producto/MKP065703/MESA-DE-COMEDOR-UMU-5-PERSONAS-MADERA-PARAISO-REDONDA-110-CM-NATURAL-MES-RED110-NAT-
 muebles,marca,tupi,MESA DE LUZ FLOTANTE – MELAMINA COLOR MADERA 50 CM,432000,https://www.tupi.com.py/producto/MKP202453/MESA-DE-LUZ-FLOTANTE-–-MELAMINA-COLOR-MADERA-50-CM-
 muebles,marca,tupi,MESA DE LUZ GLORIA RECTO MUEBLES CORONEL 2 CAJONES MARRÃ“N OSCURO,628000,https://www.tupi.com.py/producto/MKP032172/MESA-DE-LUZ-GLORIA-RECTO-MUEBLES-CORONEL-2-CAJONES-MARRÃ“N-OSCURO-
+muebles,marca,tupi,MESA DE LUZ MADECOR ISADORA 3 CAJONES BLANCO ML4,1219000,https://www.tupi.com.py/producto/MKP145564/MESA-DE-LUZ-MADECOR-ISADORA-3-CAJONES-BLANCO-ML4-
 muebles,marca,tupi,MESA ESCRITORIO GAMER XTRIKE ME DK-05 LUCES RGB SOPORTE VASO AURICULAR,1100000,https://www.tupi.com.py/producto/MKP213041/MESA-ESCRITORIO-GAMER-XTRIKE-ME-DK-05-LUCES-RGB-SOPORTE-VASO-AURICULAR-
-muebles,marca,tupi,"MESA JARDIN ANNECY RECTANGULAR PLEGABLE BLANCO 1,20M X60CM X74CM PM-003",285000,"https://www.tupi.com.py/producto/MKP075742/MESA-JARDIN-ANNECY-RECTANGULAR-PLEGABLE-BLANCO-1,20M-X60CM-X74CM-PM-003-"
 muebles,marca,tupi,MESA LATERAL CHARLOTTE - CARVALHO MENTA/ROBLE,525000,https://www.tupi.com.py/producto/MKP034632/MESA-LATERAL-CHARLOTTE---CARVALHO-MENTA-ROBLE-
 muebles,marca,tupi,MESA LATERAL CHARLOTTE CARVALHO/OFF WHITE,519000,https://www.tupi.com.py/producto/MKP034555/MESA-LATERAL-CHARLOTTE-CARVALHO-OFF-WHITE-
 muebles,marca,tupi,MESA PLEGABLE MADECOR MDF 80X72X16 CM BLANCO,1434000,https://www.tupi.com.py/producto/MKP158824/MESA-PLEGABLE-MADECOR-MDF-80X72X16-CM-BLANCO-
@@ -3000,6 +3068,7 @@ muebles,marca,tupi,"RACK UNANIME P/TV HASTA 70"" ECTOR CEDRO | BALI 799",1091000
 muebles,marca,tupi,"RACK UNANIME P/TV HASTA 70"" ECTOR FREIJÓ | OFF WHITE 798",1091000,https://www.tupi.com.py/producto/MKP177755/RACK-UNANIME-P-TV-HASTA-70--ECTOR-FREIJO-|-OFF-WHITE-798-
 muebles,marca,tupi,"RACK UNANIME P/TV HASTA 70"" OLIMPIC CEDRO | BALI 803",964000,https://www.tupi.com.py/producto/MKP177763/RACK-UNANIME-P-TV-HASTA-70--OLIMPIC-CEDRO-|-BALI-803-
 muebles,marca,tupi,"RACK UNANIME P/TV HASTA 70"" OLIMPIC FREIJÓ | OFF WHITE 802",964000,https://www.tupi.com.py/producto/MKP177762/RACK-UNANIME-P-TV-HASTA-70--OLIMPIC-FREIJO-|-OFF-WHITE-802-
+muebles,marca,tupi,"RACK UNANIME P/TV HASTA 75"" HELO BALI | CEDRO 800",1055000,https://www.tupi.com.py/producto/MKP177759/RACK-UNANIME-P-TV-HASTA-75--HELO-BALI-|-CEDRO-800-
 muebles,marca,tupi,"RACK UNANIME P/TV HASTA 75"" HELO OFF WHITE | FREIJÓ 801",1055000,https://www.tupi.com.py/producto/MKP177760/RACK-UNANIME-P-TV-HASTA-75--HELO-OFF-WHITE-|-FREIJO-801-
 muebles,marca,tupi,ROPERO ABIERTO DECOTEAM DDR-045 PERCHERO TRIPLE NEGRO 630801,213000,https://www.tupi.com.py/producto/MKP061023/ROPERO-ABIERTO-DECOTEAM-DDR-045-PERCHERO-TRIPLE-NEGRO-630801-
 muebles,marca,tupi,ROPERO CBC PLACARD 2 PUERTAS 2 CAJONES CEDRO NATURAL P2LACN,2029000,https://www.tupi.com.py/producto/MKP032119/ROPERO-CBC-PLACARD-2-PUERTAS-2-CAJONES-CEDRO-NATURAL-P2LACN-
@@ -3036,8 +3105,8 @@ muebles,marca,tupi,ROPERO UNANIME AURORA 4 PUERTAS 4 CAJONES JATOBA ANDI135,3451
 muebles,marca,tupi,ROPERO UNANIME BRAGA 8 PUERTAS BLANCO 716,2031000,https://www.tupi.com.py/producto/MKP166175/ROPERO-UNANIME-BRAGA-8-PUERTAS-BLANCO-716-
 muebles,marca,tupi,ROPERO UNANIME BRAGA 8 PUERTAS CARVALHO OAK 717,2031000,https://www.tupi.com.py/producto/MKP166176/ROPERO-UNANIME-BRAGA-8-PUERTAS-CARVALHO-OAK-717-
 muebles,marca,tupi,ROPERO UNANIME BRAGA 8 PUERTAS NATURE | OFF WHITE 718,2031000,https://www.tupi.com.py/producto/MKP166177/ROPERO-UNANIME-BRAGA-8-PUERTAS-NATURE-|-OFF-WHITE-718-
-muebles,marca,tupi,ROPERO UNANIME COMODA CRISTAL 2 PUERTAS 4 CAJONES BLANCO/CAMARIM FLEX VELLA158,1500000,https://www.tupi.com.py/producto/MKP044191/ROPERO-UNANIME-COMODA-CRISTAL-2-PUERTAS-4-CAJONES-BLANCO-CAMARIM-FLEX-VELLA158-
 muebles,marca,tupi,ROPERO UNANIME COMODA CRISTAL 2 PUERTAS 4 CAJONES FENDI VELLA157,1500000,https://www.tupi.com.py/producto/MKP044193/ROPERO-UNANIME-COMODA-CRISTAL-2-PUERTAS-4-CAJONES-FENDI-VELLA157-
+muebles,marca,tupi,ROPERO UNANIME COMODA CRISTAL 2 PUERTAS 4 CAJONES NATURE VELLA156,1500000,https://www.tupi.com.py/producto/MKP044192/ROPERO-UNANIME-COMODA-CRISTAL-2-PUERTAS-4-CAJONES-NATURE-VELLA156-
 muebles,marca,tupi,ROPERO UNANIME DEMOCRATA 3 PUERTAS CORREDIZAS JATOBA/ARENA FLEX ANDI130,6925000,https://www.tupi.com.py/producto/MKP045851/ROPERO-UNANIME-DEMOCRATA-3-PUERTAS-CORREDIZAS-JATOBA-ARENA-FLEX---ANDI130-
 muebles,marca,tupi,ROPERO UNANIME DUBAI 4 PUERTAS NATURE /ALASCA VELLA134,2883000,https://www.tupi.com.py/producto/MKP024999/ROPERO-UNANIME-DUBAI-4-PUERTAS-NATURE--ALASCA-VELLA134-
 muebles,marca,tupi,ROPERO UNANIME MILAN 6 PUERTAS CAPUCCINO | MENTA 743,2209000,https://www.tupi.com.py/producto/MKP169919/ROPERO-UNANIME-MILAN-6-PUERTAS-CAPUCCINO-|-MENTA-743-
@@ -3081,11 +3150,10 @@ muebles,marca,tupi,SILLA GAMING LOKI EM-GC01 NEGRO,1063000,https://www.tupi.com.
 muebles,marca,tupi,SILLA INFANTIL MOR 2009 PLEGABLE COLORES SURTIDOS VENTA POR UNIDAD M02009,74000,https://www.tupi.com.py/producto/MKP001639/SILLA-INFANTIL-MOR-2009-PLEGABLE-COLORES-SURTIDOS-VENTA-POR-UNIDAD-M02009-
 muebles,marca,tupi,SILLA LEVEL TOLIX CON ASIENTO DE MADERA NG LVS-017,413000,https://www.tupi.com.py/producto/MKP036865/SILLA-LEVEL-TOLIX-CON-ASIENTO-DE-MADERA-NG-LVS-017-
 muebles,marca,tupi,SILLA OFICINA CONSUMER 9004 CMR-9004,1400000,https://www.tupi.com.py/producto/MKP180613/SILLA-OFICINA-CONSUMER-9004-CMR-9004-
-muebles,marca,tupi,SILLA PARA OFICINA GIRATORIA CH-2019 AZUL CONSUMER,1081000,https://www.tupi.com.py/producto/31306/SILLA-PARA-OFICINA-GIRATORIA-CH-2019-AZUL-CONSUMER-
+muebles,marca,tupi,SILLA PARA OFICINA GIRATORIA CH-2019 AZUL CONSUMER,980000,https://www.tupi.com.py/producto/31306/SILLA-PARA-OFICINA-GIRATORIA-CH-2019-AZUL-CONSUMER-
 muebles,marca,tupi,SILLA PLEGABLE BLANCA UNIQUE MPB C/DISEÑO DE RATAN,197000,https://www.tupi.com.py/producto/MKP199880/SILLA-PLEGABLE-BLANCA-UNIQUE-MPB-C-DISENO-DE-RATAN-
 muebles,marca,tupi,SILLA PLEGABLE COLEMAN 20258 METALICO COLOR ROJO C00151,258000,https://www.tupi.com.py/producto/MKP039659/SILLA-PLEGABLE-COLEMAN-20258-METALICO-COLOR-ROJO-C00151-
 muebles,marca,tupi,SILLA PLEGABLE COLEMAN AZUL C00158,447000,https://www.tupi.com.py/producto/80809/SILLA-PLEGABLE-COLEMAN-AZUL-C00158-
-muebles,marca,tupi,SILLA PLEGABLE GOLEADER CON PORTAVASOS AZUL 100 KG,101000,https://www.tupi.com.py/producto/MKP225583/SILLA-PLEGABLE-GOLEADER-CON-PORTAVASOS-AZUL-100-KG-
 muebles,marca,tupi,SILLA PLEGABLE HAWAPI CAPITAN C/ BOLSO (50 X 84 X 80CM) NEGRO,140000,https://www.tupi.com.py/producto/MKP153267/SILLA-PLEGABLE-HAWAPI-CAPITAN-C--BOLSO-(50-X-84-X-80CM)-NEGRO-
 muebles,marca,tupi,SILLA PLEGABLE MOR 2052 ACERO AZUL A CUADROS M02052,96000,https://www.tupi.com.py/producto/MKP001642/SILLA-PLEGABLE-MOR-2052-ACERO-AZUL-A-CUADROS-M02052-
 muebles,marca,tupi,SILLA PLEGABLE RATTAN UNIQUE MARRON SPR,197000,https://www.tupi.com.py/producto/MKP038710/SILLA-PLEGABLE-RATTAN-UNIQUE-MARRON-SPR-
@@ -3110,9 +3178,9 @@ muebles,marca,tupi,SOFA ALTEZZA MARGOT 2 LUGARES MARRON + MESA + 2 ALMOHADAS,103
 muebles,marca,tupi,SOFA ALTEZZA MARGOT 3+2 LUGARES GRIS + MESA + 2 ALMOHADAS,1826000,https://www.tupi.com.py/producto/MKP073876/SOFA-ALTEZZA-MARGOT-3+2-LUGARES-GRIS-+-MESA-+-2-ALMOHADAS-
 muebles,marca,tupi,SOFA ALTEZZA MARGOT 3+2 LUGARES MARRON + MESA + 5 ALMOHADAS,1826000,https://www.tupi.com.py/producto/MKP059828/SOFA-ALTEZZA-MARGOT-3+2-LUGARES-MARRON-+-MESA-+-5-ALMOHADAS-
 muebles,marca,tupi,SOFA ALTEZZA SERENA 3 LUGARES,3000000,https://www.tupi.com.py/producto/MKP167699/SOFA-ALTEZZA-SERENA-3-LUGARES-
+muebles,marca,tupi,SOFA BW SOFA COMPRIMIDO NEGRO,1150000,https://www.tupi.com.py/producto/MKP150375/SOFA-BW-SOFA-COMPRIMIDO-NEGRO-
 muebles,marca,tupi,SOFA CAMA 1005 3CPO TELA NEGRO,4097000,https://www.tupi.com.py/producto/MKP043789/SOFA-CAMA-1005-3CPO--TELA-NEGRO-
 muebles,marca,tupi,SOFA CAMA ANNECY 198X138X62 CM 200 KG SIN INFLADOR,349000,https://www.tupi.com.py/producto/MKP138397/SOFA-CAMA-ANNECY-198X138X62-CM-200-KG-SIN-INFLADOR-
-muebles,marca,tupi,SOFA CAMA BESTWAY 5 EN 1 NEGRO,239000,https://www.tupi.com.py/producto/MKP047033/SOFA-CAMA-BESTWAY-5-EN-1-NEGRO-
 muebles,marca,tupi,SOFA CAMA UNANIME ASUNCION 2 CUERPOS BEIGE 77,5900000,https://www.tupi.com.py/producto/MKP061415/SOFA-CAMA-UNANIME-ASUNCION-2-CUERPOS-BEIGE-77-
 muebles,marca,tupi,SOFA CAMA UNANIME ASUNCION 2 CUERPOS MARRON 91,5900000,https://www.tupi.com.py/producto/MKP069260/SOFA-CAMA-UNANIME-ASUNCION-2-CUERPOS-MARRON-91-
 muebles,marca,tupi,SOFA CAMA UNANIME ITAPUA 1 CUERPO AZUL + 2 ALMOHADAS,3798000,https://www.tupi.com.py/producto/MKP036511/SOFA-CAMA-UNANIME-ITAPUA-1-CUERPO-AZUL-+-2-ALMOHADAS-
@@ -3129,8 +3197,10 @@ muebles,marca,tupi,SOFA DORITA HOME CAROLYNNE 2 CUERPOS MARFIL MADERA REFORESTAD
 muebles,marca,tupi,SOFA DORITA HOME CECILIA MARFIL SOFCECI05,2656000,https://www.tupi.com.py/producto/MKP107696/SOFA-DORITA-HOME-CECILIA-MARFIL-SOFCECI05-
 muebles,marca,tupi,SOFA DORITA HOME JIMENA 1 CUERPO GRIS,1874000,https://www.tupi.com.py/producto/MKP145297/SOFA-DORITA-HOME-JIMENA-1-CUERPO-GRIS-
 muebles,marca,tupi,SOFA DORITA HOME LISBOA 3 CUERPOS CUERO ECOLOGICO,4999000,https://www.tupi.com.py/producto/MKP173796/SOFA-DORITA-HOME-LISBOA-3-CUERPOS-CUERO-ECOLOGICO-
+muebles,marca,tupi,SOFA DORITA HOME MUDRA 3 CUERPOS,3750000,https://www.tupi.com.py/producto/MKP105540/SOFA-DORITA-HOME-MUDRA-3-CUERPOS-
 muebles,marca,tupi,SOFA ESQUINERO COUFA 977A ECOCUERO MARRON,26697000,https://www.tupi.com.py/producto/MKP038790/SOFA-ESQUINERO-COUFA-977A-ECOCUERO-MARRON-
 muebles,marca,tupi,SOFA ESQUINERO DORITA HOME MONACO MARRON,2113000,https://www.tupi.com.py/producto/MKP195629/SOFA-ESQUINERO-DORITA-HOME-MONACO-MARRON-
+muebles,marca,tupi,SOFA ESQUINERO IMPACTO ANIBAL 3 CUERPOS BEIGE CLARO + PUFF,16520000,https://www.tupi.com.py/producto/MKP036335/SOFA-ESQUINERO-IMPACTO-ANIBAL-3-CUERPOS-BEIGE-CLARO-+-PUFF-
 muebles,marca,tupi,SOFA ESQUINERO MODULAR AURA BEIGE,5040000,https://www.tupi.com.py/producto/MKP211257/SOFA-ESQUINERO-MODULAR-AURA-BEIGE-
 muebles,marca,tupi,SOFA ESQUINERO SUEÑO DORADO 3 CUERPOS BEIGE CLARO,2250000,https://www.tupi.com.py/producto/MKP128101/SOFA-ESQUINERO-SUENO-DORADO-3-CUERPOS-BEIGE-CLARO-
 muebles,marca,tupi,SOFA ESQUINERO SUEÑO DORADO 3 CUERPOS GRIS,2250000,https://www.tupi.com.py/producto/MKP152605/SOFA-ESQUINERO-SUENO-DORADO-3-CUERPOS-GRIS-
@@ -3144,6 +3214,7 @@ muebles,marca,tupi,SOFA ESQUINERO UNANIME PILAR 6 LUGARES GRIS + MESA,3424000,ht
 muebles,marca,tupi,SOFA ESQUINERO UNANIME VILLARRICA MARRON + 4 ALMOHADAS 839,5271000,https://www.tupi.com.py/producto/MKP202724/SOFA-ESQUINERO-UNANIME-VILLARRICA-MARRON-+-4-ALMOHADAS-839-
 muebles,marca,tupi,SOFA HONDURAS 2 LUGARES MAJORIS 312 -1.90CM 02698,3879000,https://www.tupi.com.py/producto/MKP038055/SOFA-HONDURAS-2-LUGARES-MAJORIS-312--1.90CM-02698-
 muebles,marca,tupi,SOFA MUEBLE DALLAS 3+1 CUERPOS,1950000,https://www.tupi.com.py/producto/MKP163506/SOFA-MUEBLE-DALLAS-3+1-CUERPOS-
+muebles,marca,tupi,SOFA RECLINABLE 9032 2 CPOS TELA GRIS J6248-17,8193000,https://www.tupi.com.py/producto/MKP043919/SOFA-RECLINABLE-9032-2-CPOS--TELA-GRIS-J6248-17-
 muebles,marca,tupi,SOFA RECLINABLE 981 3/2 CUERPOS ECO MARRON,19281000,https://www.tupi.com.py/producto/MKP043776/SOFA-RECLINABLE-981-3-2-CUERPOS-ECO-MARRON-
 muebles,marca,tupi,SOFA RECLINABLE COUFA 2 CUERPOS AZUL + CONSOLA 981,9605000,https://www.tupi.com.py/producto/MKP039779/SOFA-RECLINABLE-COUFA-2-CUERPOS-AZUL-+-CONSOLA-981-
 muebles,marca,tupi,SOFA RECLINABLE COUFA 3 CUERPOS GRIS CON PORTAVASOS,8899000,https://www.tupi.com.py/producto/MKP044013/SOFA-RECLINABLE-COUFA-3-CUERPOS-GRIS-CON-PORTAVASOS-
@@ -3153,6 +3224,7 @@ muebles,marca,tupi,SOFA RECLINABLE COUFA 9032 2 CUERPOS MARRON,8193000,https://w
 muebles,marca,tupi,SOFA RECLINABLE COUFA 933 2 CUERPOS GRIS J6248-19/ECO NEGRO 933,8617000,https://www.tupi.com.py/producto/MKP039780/SOFA-RECLINABLE-COUFA-933-2-CUERPOS-GRIS-J6248-19-ECO-NEGRO-933-
 muebles,marca,tupi,SOFA RECLINABLE COUFA 933 3 CUERPOS GRIS J6248-17,9676000,https://www.tupi.com.py/producto/MKP039793/SOFA-RECLINABLE-COUFA-933-3-CUERPOS-GRIS-J6248-17-
 muebles,marca,tupi,SOFA RETRACTIL DORITA HOME MARIANNE MARFIL,5874000,https://www.tupi.com.py/producto/MKP087315/SOFA-RETRACTIL-DORITA-HOME-MARIANNE-MARFIL-
+muebles,marca,tupi,SOFA RETRACTIL RECLINABLE DE 2 CUERPOS MILAN GRIS,4800000,https://www.tupi.com.py/producto/MKP211253/SOFA-RETRACTIL-RECLINABLE-DE-2-CUERPOS-MILAN-GRIS-
 muebles,marca,tupi,SOFA RETRACTIL RECLINABLE DE 2 CUERPOS MILAN MARRON,4800000,https://www.tupi.com.py/producto/MKP211254/SOFA-RETRACTIL-RECLINABLE-DE--2-CUERPOS-MILAN-MARRON-
 muebles,marca,tupi,SOFA RETRACTIL UNANIME ALBERDI 2 LUGARES BEIGE,4508000,https://www.tupi.com.py/producto/MKP132948/SOFA-RETRACTIL-UNANIME-ALBERDI-2-LUGARES-BEIGE-
 muebles,marca,tupi,SOFA RETRACTIL UNANIME ALBERDI 2 LUGARES GRIS,4508000,https://www.tupi.com.py/producto/MKP173780/SOFA-RETRACTIL-UNANIME-ALBERDI-2-LUGARES-GRIS-
@@ -3168,12 +3240,14 @@ muebles,marca,tupi,SOFA UNANIME ITAUGUA 3+1+1 CUERPOS AZUL + 2 ALMOHADAS,3448000
 muebles,marca,tupi,SOFA UNANIME ITAUGUA 3+1+1 CUERPOS MARRON + 2 ALMOHADAS,3448000,https://www.tupi.com.py/producto/MKP037032/SOFA-UNANIME-ITAUGUA-3+1+1-CUERPOS-MARRON-+-2-ALMOHADAS-
 muebles,marca,tupi,SOFA UNANIME LUQUE 3+2 CUERPOS MARRON/BEIGE + 5 ALMOHADAS 825,2416000,https://www.tupi.com.py/producto/MKP179491/SOFA-UNANIME-LUQUE-3+2-CUERPOS-MARRON-BEIGE-+-5-ALMOHADAS-825-
 muebles,marca,tupi,SOFA UNANIME NEW ITA 3 LUGARES BEIGE OSCURO + 2 ALMOHADAS,1241000,https://www.tupi.com.py/producto/MKP164198/SOFA-UNANIME-NEW-ITA-3-LUGARES-BEIGE-OSCURO-+-2-ALMOHADAS-
+muebles,marca,tupi,SOFA UNANIME NEW ITA 3 LUGARES MARRON + 2 ALMOHADAS,1241000,https://www.tupi.com.py/producto/MKP107136/SOFA-UNANIME-NEW-ITA-3-LUGARES-MARRON-+-2-ALMOHADAS-
 muebles,marca,tupi,SOFA UNANIME NEW ITA 3+2 CUERPOS BEIGE OSCURO + 4 ALMOHADAS,2636000,https://www.tupi.com.py/producto/MKP164197/SOFA-UNANIME-NEW-ITA-3+2-CUERPOS-BEIGE-OSCURO-+-4-ALMOHADAS-
 muebles,marca,tupi,SOFA UNANIME NEW SAN LORENZO 2 LUGARES BEIGE CON CHAISE + 2 ALMOHADAS,2239000,https://www.tupi.com.py/producto/MKP067739/SOFA-UNANIME-NEW-SAN-LORENZO-2-LUGARES-BEIGE-CON-CHAISE-+-2-ALMOHADAS-
 muebles,marca,tupi,SOFA UNANIME NEW SAN LORENZO 2 LUGARES GRIS CON CHAISE + MESA + 2 ALMOHADAS,2239000,https://www.tupi.com.py/producto/MKP067740/SOFA-UNANIME-NEW-SAN-LORENZO-2-LUGARES-GRIS-CON-CHAISE-+-MESA-+-2-ALMOHADAS-
 muebles,marca,tupi,SOFA UNANIME NEW SAN LORENZO 3 LUGARES BEIGE CON CHAISE + 2 ALMOHADAS,2712000,https://www.tupi.com.py/producto/MKP055791/SOFA-UNANIME-NEW-SAN-LORENZO-3-LUGARES-BEIGE-CON-CHAISE-+-2-ALMOHADAS-
 muebles,marca,tupi,SOFA UNANIME NEW SAN LORENZO 3 LUGARES MARRON CON CHAISE + 2 ALMOHADAS,2712000,https://www.tupi.com.py/producto/MKP055787/SOFA-UNANIME-NEW-SAN-LORENZO-3-LUGARES-MARRON-CON-CHAISE-+-2-ALMOHADAS-
 muebles,marca,tupi,SOFA UNANIME PIRIBEBUY 2 LUGARES GRIS + PUFF,2063000,https://www.tupi.com.py/producto/MKP044210/SOFA-UNANIME-PIRIBEBUY-2-LUGARES-GRIS-+-PUFF-
+muebles,marca,tupi,SOFA UNANIME PIRIBEBUY 2 LUGARES MARRON + PUFF,2063000,https://www.tupi.com.py/producto/MKP045763/SOFA-UNANIME-PIRIBEBUY-2-LUGARES-MARRON-+-PUFF-
 muebles,marca,tupi,SOFA UNANIME SAN JUAN 3 CUERPOS BEIGE + 2 PUFF + MESA + 4 ALMOHADAS,2526000,https://www.tupi.com.py/producto/MKP008080/SOFA-UNANIME-SAN-JUAN-3-CUERPOS-BEIGE-+-2-PUFF-+-MESA-+-4-ALMOHADAS-
 muebles,marca,tupi,SOFA UNANIME SAN JUAN 3 CUERPOS NEGRO + 2 PUFF + MESA + 4 ALMOHADAS,2526000,https://www.tupi.com.py/producto/MKP014855/SOFA-UNANIME-SAN-JUAN-3-CUERPOS-NEGRO-+-2-PUFF-+-MESA-+-4-ALMOHADAS-
 muebles,marca,tupi,SOFA UNANIME YPANE 3 CUERPOS BEIGE + POLTRONA + PUFF,3787000,https://www.tupi.com.py/producto/MKP067803/SOFA-UNANIME-YPANE-3-CUERPOS-BEIGE-+-POLTRONA-+-PUFF-
@@ -3189,6 +3263,7 @@ muebles,marca,tupi,SOFÁ RETRÁCTIL RECLINABLE PROLIVINGS LOFT 2 CUERPOS MARFIL,
 muebles,marca,tupi,SOFÁ RETRÁCTIL RECLINABLE PROLIVINGS LOFT 3 CUERPOS COLOR BEIGE,6600000,https://www.tupi.com.py/producto/MKP190721/SOFA-RETRACTIL-RECLINABLE-PROLIVINGS-LOFT-3-CUERPOS-COLOR-BEIGE-
 muebles,marca,tupi,SOFÁ RETRÁCTIL RECLINABLE PROLIVINGS LOFT 3 CUERPOS GRIS,6600000,https://www.tupi.com.py/producto/MKP190722/SOFA-RETRACTIL-RECLINABLE-PROLIVINGS-LOFT-3-CUERPOS-GRIS-
 muebles,marca,tupi,TOCADOR C/ BUTACA NEFERTITI 1.10X0.50X0.78 MUEBLES CORONEL,2068000,https://www.tupi.com.py/producto/MKP032163/TOCADOR-C--BUTACA-NEFERTITI-1.10X0.50X0.78-MUEBLES-CORONEL-
+muebles,marca,tupi,TOCADOR ECLIPSIO TOC-007-B 3 EN 1 + BUTACA,4260000,https://www.tupi.com.py/producto/MKP077578/TOCADOR-ECLIPSIO-TOC-007-B-3-EN-1-+-BUTACA-
 muebles,marca,tupi,TOCADOR MADECOR AZALEA LED BLANCO TOC13,2020000,https://www.tupi.com.py/producto/MKP104718/TOCADOR-MADECOR-AZALEA-LED-BLANCO-TOC13-
 muebles,marca,tupi,TOCADOR MADECOR COMBO BUTACA + ESTANTE BLANCO TOC03,2385000,https://www.tupi.com.py/producto/MKP061029/TOCADOR-MADECOR-COMBO-BUTACA-+-ESTANTE-BLANCO-TOC03-
 muebles,marca,tupi,TOCADOR MADECOR ESENCIAL C/ LED BLANCO TOC06,1350000,https://www.tupi.com.py/producto/MKP061228/TOCADOR-MADECOR-ESENCIAL-C--LED-BLANCO-TOC06-
@@ -3235,12 +3310,12 @@ audio,marca,nissei,Parlante FTX Boom SP-16MBY 16W Bluetooth,127000,https://nisse
 audio,marca,nissei,Parlante FTX Max SP-30MBK 30W Bluetooth,169000,https://nissei.com/py/parlante-ftx-max-sp-30mbk-30w-bluetooth
 audio,marca,nissei,Parlante FTX Wave SP-8SBK 8W Bluetooth IPX7 - Negro,68000,https://nissei.com/py/parlante-ftx-wave-sp-8sbk-8w-bluetooth-ipx7-negro
 audio,marca,nissei,Parlante Inalámbrico Einhell TC-SR 18 Li Bluetooth Solo - Rojo/Negro,358000,https://nissei.com/py/tc-sr-18-li-solo-altoparlante-inalambrico-solo
-audio,marca,nissei,Parlante Klip Xtreme Groovesplash KBS-030BK 6W Bluetooth IPX7 - Negro,98000,https://nissei.com/py/parlante-klip-xtreme-groovesplash-kbs-030bk-6w-bluetooth-ipx7-negro
-audio,marca,nissei,Parlante Klip Xtreme Groovesplash KBS-030GN 6W Bluetooth IPX7 - Verde,98000,https://nissei.com/py/parlante-klip-xtreme-groovesplash-kbs-030gn-6w-bluetooth-ipx7-verde
-audio,marca,nissei,Parlante Klip Xtreme Groovesplash KBS-030PR 6W Bluetooth IPX7 - Púrpura,98000,https://nissei.com/py/parlante-klip-xtreme-groovesplash-kbs-030pr-6w-bluetooth-ipx7-purpura
-audio,marca,nissei,Parlante Klip Xtreme Groovesplash KBS-030RD 6W Bluetooth IPX7 - Rojo,98000,https://nissei.com/py/parlante-klip-xtreme-groovesplash-kbs-030rd-6w-bluetooth-ipx7-rojo
-audio,marca,nissei,Parlante Klip Xtreme Zoundfire KBS-250BK 12W Bluetooth IPX6 - Negro,178000,https://nissei.com/py/parlante-klip-xtreme-zoundfire-kbs-250bk-12w-bluetooth-ipx6-negro
-audio,marca,nissei,Parlante Portatil Fujita Japan Emi 4 Bluetooth - Negro,72000,https://nissei.com/py/speaker-portatil-fujita-japan-emi-4-black-bt-3hs-bat
+audio,marca,nissei,Parlante Klip Xtreme Groovesplash KBS-030BK 6W Bluetooth IPX7 - Negro,97000,https://nissei.com/py/parlante-klip-xtreme-groovesplash-kbs-030bk-6w-bluetooth-ipx7-negro
+audio,marca,nissei,Parlante Klip Xtreme Groovesplash KBS-030GN 6W Bluetooth IPX7 - Verde,97000,https://nissei.com/py/parlante-klip-xtreme-groovesplash-kbs-030gn-6w-bluetooth-ipx7-verde
+audio,marca,nissei,Parlante Klip Xtreme Groovesplash KBS-030PR 6W Bluetooth IPX7 - Púrpura,97000,https://nissei.com/py/parlante-klip-xtreme-groovesplash-kbs-030pr-6w-bluetooth-ipx7-purpura
+audio,marca,nissei,Parlante Klip Xtreme Groovesplash KBS-030RD 6W Bluetooth IPX7 - Rojo,97000,https://nissei.com/py/parlante-klip-xtreme-groovesplash-kbs-030rd-6w-bluetooth-ipx7-rojo
+audio,marca,nissei,Parlante Klip Xtreme Zoundfire KBS-250BK 12W Bluetooth IPX6 - Negro,177000,https://nissei.com/py/parlante-klip-xtreme-zoundfire-kbs-250bk-12w-bluetooth-ipx6-negro
+audio,marca,nissei,Parlante Portatil Fujita Japan Emi 4 Bluetooth - Negro,75000,https://nissei.com/py/speaker-portatil-fujita-japan-emi-4-black-bt-3hs-bat
 audio,marca,nissei,Speaker Amazon Echo Dot Max Alexa Smart - Amethyst,742000,https://nissei.com/py/speaker-amazon-echo-dot-max-alexa-smart-amethyst
 audio,marca,nissei,Speaker Amazon Echo Dot Max Alexa Smart Bluetooth - Glacier White,690000,https://nissei.com/py/speaker-amazon-echo-dot-max-alexa-smart-bluetooth-white
 audio,marca,nissei,Speaker Amazon Echo Dot Max Alexa Smart Bluetooth - Graphite,655000,https://nissei.com/py/speaker-amazon-echo-dot-max-alexa-smart-bluetooth-black
@@ -3258,11 +3333,10 @@ audio,marca,nissei,Speaker Gamer para PC Satellite AS-92009B RGB Bluetooth - Neg
 audio,marca,nissei,Speaker Joog Pair 1000 130 W Bluetooth con Trípode - Negro,1519000,https://nissei.com/py/speaker-joog-pair-1000-130-w-bluetooth-con-tripode-negro
 audio,marca,nissei,Speaker Joog Pair 300 100 W Bluetooth - Gris/Rojo + Micrófono,1400000,https://nissei.com/py/speaker-joog-pair-300-100-w-bluetooth-gris-rojo-microfono
 audio,marca,nissei,Speaker Joog Pair Ultra 450 W Bluetooth - Grey,2673000,https://nissei.com/py/speaker-joog-pair-ultra-450-w-bluetooth-grey
-audio,marca,nissei,"Speaker Joog Shell S2 con Pantalla 8"" Bluetooth WiFi 140 W - Dorado",2591000,https://nissei.com/py/speaker-joog-shell-s2-con-pantalla-8-bluetooth-wifi-140-w-gold
 audio,marca,nissei,Speaker Portatil Fujita Japan Emi 7 Bluetooth - Negro,45000,https://nissei.com/py/speaker-portatil-fujita-japan-emi-7-black
 audio,marca,nissei,Speaker Portátil Argom Boogielink ARG-SP3110BK Bluetooth - Black,215000,https://nissei.com/py/speaker-portatil-argom-boogielink-arg-sp3110bk-bluetooth-black
 audio,marca,nissei,Speaker Portátil Argom Boogielink ARG-SP3110PK Bluetooth - Pink,215000,https://nissei.com/py/speaker-portatil-argom-boogielink-arg-sp3110pk-bluetooth-pink
-audio,marca,nissei,Speaker Portátil Fujita Japan Emi 6 RGB Bluetooth - Negro,197000,https://nissei.com/py/speaker-portatil-fujita-japan-emi-6-rgb-negro
+audio,marca,nissei,Speaker Portátil Fujita Japan Emi 6 RGB Bluetooth - Negro,220000,https://nissei.com/py/speaker-portatil-fujita-japan-emi-6-rgb-negro
 audio,marca,nissei,Speaker Portátil G-Tide SV30 Bluetooth - Negro,161000,https://nissei.com/py/speaker-g-tide-sv30-black
 audio,marca,nissei,Speaker Portátil G-Tide SV80 Bluetooth - Azul,380000,https://nissei.com/py/speaker-g-tide-sv80-blue
 audio,marca,nissei,Speaker Portátil Joog Pair X 200 W Bluetooth - Gris/Negro + 1 Micrófono,1699000,https://nissei.com/py/speaker-portatil-joog-pair-x-200-w-bluetooth-gris-negro-1-microfono
@@ -3273,7 +3347,7 @@ audio,marca,nissei,Speaker Portátil Satellite AS-L824 400 W Bluetooth - Black,8
 audio,marca,nissei,Speaker Satellite AS-677U USB para PC - Negro,45000,https://nissei.com/py/speaker-satellite-as-677u-usb-para-pc-negro
 audio,marca,nissei,Speaker SoundPEATS Peats Guitarist Bluetooth,297000,https://nissei.com/py/speaker-soundpeats-peats-guitarist-bluetooth
 audio,marca,nissei,Speaker de Karaoke Joog Bold XS-1000 TWS Bluetooth - Black + 2 Micrófonos,2047000,https://nissei.com/py/speaker-de-karaoke-joog-bold-xs-1000-tws-bluetooth-black-2-microfonos
-audio,marca,nissei,Speaker de Karaoke Joog Shell S3 con Pantalla Bluetooth - White + 2 Micrófonos,2279000,https://nissei.com/py/speaker-de-karaoke-joog-shell-s3-con-pantalla-bluetooth-white-2-microfonos
+audio,marca,nissei,Speaker de Karaoke Joog Shell S3 con Pantalla Bluetooth - White + 2 Micrófonos,2137000,https://nissei.com/py/speaker-de-karaoke-joog-shell-s3-con-pantalla-bluetooth-white-2-microfonos
 audio,marca,rubendario,HOME THEATER HB COLT 8153 C/VID. CANYON,935000,https://www.rubendariocomercial.com.py/producto/4831/home-theater-hb-colt-8153-cvid-canyon
 audio,marca,rubendario,PARLANTE BOOMBASTIC BCS-200,595000,https://www.rubendariocomercial.com.py/producto/17972/parlante-boombastic-bcs-200
 audio,marca,rubendario,"PARLANTE CONSUMER 10"" ROCKER BT10",2100000,https://www.rubendariocomercial.com.py/producto/2982/parlante-consumer-10-rocker-bt10
@@ -3302,7 +3376,6 @@ audio,marca,shoppingchina,PARLANTE PARA TECHO KEF CI160ES KEF CI160ES PARLANTE P
 audio,marca,shoppingchina,SOUNDBAR NAKAMICHI APOLLO 520,2227000,https://shoppingchina.com.py/producto/soundbar-nakamichi-apollo-520-1054117
 audio,marca,shoppingchina,SOUNDBAR NAKAMICHI APOLLO 550,2514000,https://shoppingchina.com.py/producto/soundbar-nakamichi-apollo-550-1054118
 audio,marca,shoppingchina,SPEAKER AUDISAT X10,108000,https://shoppingchina.com.py/producto/speaker-audisat-x10-1021846
-audio,marca,shoppingchina,SPEAKER AUDISAT X120 BOOMBOX,503000,https://shoppingchina.com.py/producto/speaker-audisat-x120-boombox-1028907
 audio,marca,shoppingchina,SPEAKER AUDISAT X5 PLAY,72000,https://shoppingchina.com.py/producto/speaker-audisat-x5-play-1021845
 audio,marca,shoppingchina,SPEAKER AUDISAT X5 POWER,72000,https://shoppingchina.com.py/producto/speaker-audisat-x5-power-1021844
 audio,marca,shoppingchina,SPEAKER AUDISAT X60 POWER,251000,https://shoppingchina.com.py/producto/speaker-audisat-x60-power-1028905
@@ -3314,7 +3387,7 @@ audio,marca,shoppingchina,SPEAKER COMPAQ CMQ-100W GRIS,1343000,https://shoppingc
 audio,marca,shoppingchina,SPEAKER DEVIA SOUND LANYARD 0-A2,144000,https://shoppingchina.com.py/producto/speaker-devia-sound-lanyard-0-a2-1063238
 audio,marca,shoppingchina,SPEAKER DEVIA SOUND LITE 4 BT WHITE,129000,https://shoppingchina.com.py/producto/speaker-devia-sound-lite-4-bt-white-1026161
 audio,marca,shoppingchina,SPEAKER DEVIA SOUND LITE1 BLACK,144000,https://shoppingchina.com.py/producto/speaker-devia-sound-lite1-black-982392
-audio,marca,shoppingchina,SPEAKER DEVIA SOUND LITE1 BLUE,144000,https://shoppingchina.com.py/producto/speaker-devia-sound-lite1-blue-982391
+audio,marca,shoppingchina,SPEAKER DEVIA SOUND LITE1 BLUE,143000,https://shoppingchina.com.py/producto/speaker-devia-sound-lite1-blue-982391
 audio,marca,shoppingchina,SPEAKER DEVIA SOUND LITE2 BLUE,101000,https://shoppingchina.com.py/producto/speaker-devia-sound-lite2-blue-982395
 audio,marca,shoppingchina,SPEAKER DEVIA SOUND LITE3 BLACK,144000,https://shoppingchina.com.py/producto/speaker-devia-sound-lite3-black-982396
 audio,marca,shoppingchina,SPEAKER ECOPOWER EP-2118,86000,https://shoppingchina.com.py/producto/speaker-ecopower-ep-2118-946454
@@ -3324,8 +3397,8 @@ audio,marca,shoppingchina,SPEAKER G-TIDE SV80 AZUL,323000,https://shoppingchina.
 audio,marca,shoppingchina,SPEAKER G-TIDE SV80 NEGRO,323000,https://shoppingchina.com.py/producto/speaker-g-tide-sv80-negro-957222
 audio,marca,shoppingchina,SPEAKER G-TIDE THUNDER BASS MAX BLACK,1286000,https://shoppingchina.com.py/producto/speaker-g-tide-thunder-bass-max-black-1016888
 audio,marca,shoppingchina,SPEAKER G-TIDE THUNDER BASS PRO BLUE,970000,https://shoppingchina.com.py/producto/speaker-g-tide-thunder-bass-pro-blue-1016868
-audio,marca,shoppingchina,SPEAKER G-TIDE THUNDERBASS AZUL,711000,https://shoppingchina.com.py/producto/speaker-g-tide-thunderbass-azul-1008570
-audio,marca,shoppingchina,SPEAKER G-TIDE THUNDERBASS NEGRO,711000,https://shoppingchina.com.py/producto/speaker-g-tide-thunderbass-negro-1008569
+audio,marca,shoppingchina,SPEAKER G-TIDE THUNDERBASS AZUL,708000,https://shoppingchina.com.py/producto/speaker-g-tide-thunderbass-azul-1008570
+audio,marca,shoppingchina,SPEAKER G-TIDE THUNDERBASS NEGRO,708000,https://shoppingchina.com.py/producto/speaker-g-tide-thunderbass-negro-1008569
 audio,marca,shoppingchina,SPEAKER GROOVESPLASH KLIP XTREME KBS-030PR LILA,144000,https://shoppingchina.com.py/producto/speaker-groovesplash-klip-xtreme-kbs-030pr-lila-977438
 audio,marca,shoppingchina,SPEAKER JACKY WU KARAOKE BT,1164000,https://shoppingchina.com.py/producto/speaker-jacky-wu-karaoke-bt-1018408
 audio,marca,shoppingchina,SPEAKER KARAOKE ECOPOWER EP-S702,1544000,https://shoppingchina.com.py/producto/speaker-karaoke-ecopower-ep-s702-1021662
@@ -3357,115 +3430,92 @@ audio,marca,shoppingchina,SPEAKER TRONSMART T7 LIFE BLACK,251000,https://shoppin
 audio,marca,shoppingchina,SPEAKER TRONSMART T7 LIFE BLUE,251000,https://shoppingchina.com.py/producto/speaker-tronsmart-t7-life-blue-897370
 audio,marca,shoppingchina,SPEAKER TRONSMART T7 NEGRO,323000,https://shoppingchina.com.py/producto/speaker-tronsmart-t7-negro-897322
 audio,marca,shoppingchina,SPEAKER WIWU TUNDER P24 BLUE,251000,https://shoppingchina.com.py/producto/speaker-wiwu-tunder-p24-blue-794694
-audio,marca,tupi,ALTAVOZ MB LA18-10 SUBWOOFER 18 + ARRAY 10 BLUETOOTH TWS CON DSP,3980000,https://www.tupi.com.py/producto/MKP069758/ALTAVOZ-MB-LA18-10-SUBWOOFER-18-+-ARRAY-10-BLUETOOTH-TWS-CON-DSP-
 audio,marca,tupi,BARRA DE SONIDO CON SUBW-ACTIVO-AIWA-1300W-BT5.0-NEGRO(AWSBH22),753000,https://www.tupi.com.py/producto/233140/BARRA-DE-SONIDO-CON-SUBW-ACTIVO-AIWA-1300W-BT5.0-NEGRO(AWSBH22)-
 audio,marca,tupi,BARRA DE SONIDO LONZUER BEYOND 50W NEGRO,993000,https://www.tupi.com.py/producto/MKP173442/BARRA-DE-SONIDO-LONZUER-BEYOND-50W-NEGRO-
 audio,marca,tupi,BUKI L{AMPARA CON PARLANTE Y CARGA SOLAR 3700802105107,365000,https://www.tupi.com.py/producto/MKP041829/BUKI-L{AMPARA-CON-PARLANTE-Y-CARGA-SOLAR-3700802105107-
-audio,marca,tupi,COMBO PARLANTE VERBATIM 70224 CUBE + RELOJ SMART WATCH ARGOM WT-6040BK S40 NEGRO RTC90899,427000,https://www.tupi.com.py/producto/231579/COMBO-PARLANTE-VERBATIM-70224-CUBE-+-RELOJ-SMART-WATCH-ARGOM-WT-6040BK-S40-NEGRO-RTC90899-
-audio,marca,tupi,CONSERVADORA CON PARLANTE IGLOO 13L PMC BLANCO/ROJO 1P 37X28X35CM 27736,1368000,https://www.tupi.com.py/producto/145730/CONSERVADORA-CON-PARLANTE-IGLOO-13L-PMC-BLANCO-ROJO-1P-37X28X35CM-27736-
-audio,marca,tupi,CONSERVADORA CON PARLANTE IGLOO 13L PMC KLTNS BLANCO 1P 37X28X35CM 27774,1276000,https://www.tupi.com.py/producto/145728/CONSERVADORA-CON-PARLANTE-IGLOO-13L-PMC-KLTNS-BLANCO-1P-37X28X35CM-27774-
-audio,marca,tupi,CONSERVADORA CON PARLANTE IGLOO 13L PMC KLTNS ROSA 1P 37X28X35 CM 27733,1300000,https://www.tupi.com.py/producto/145732/CONSERVADORA-CON-PARLANTE-IGLOO-13L-PMC-KLTNS-ROSA-1P-37X28X35-CM-27733-
-audio,marca,tupi,CONSERVADORA CON PARLANTE IGLOO 13L PMC KLTNS SN AZUL/ROJO 1P 37X28X35CM 27775,1276000,https://www.tupi.com.py/producto/145729/CONSERVADORA-CON-PARLANTE-IGLOO-13L-PMC-KLTNS-SN-AZUL-ROJO-1P-37X28X35CM-27775-
-audio,marca,tupi,CONSERVADORA CON PARLANTE IGLOO 13L PMC ROSA/VERDE 1P 37X28X35CM 27735,1300000,https://www.tupi.com.py/producto/145731/CONSERVADORA-CON-PARLANTE-IGLOO-13L-PMC-ROSA-VERDE-1P-37X28X35CM-27735-
+audio,marca,tupi,CONSERVADORA CON PARLANTE BLUETOOTH IGLOO KOOLTUNES 13L AZUL CON ROJO 27775,1276000,https://www.tupi.com.py/producto/145729/CONSERVADORA-CON-PARLANTE-BLUETOOTH-IGLOO-KOOLTUNES-13L-AZUL-CON-ROJO-27775-
+audio,marca,tupi,CONSERVADORA CON PARLANTE BLUETOOTH IGLOO KOOLTUNES 13L BLANCO 27774,1276000,https://www.tupi.com.py/producto/145728/CONSERVADORA-CON-PARLANTE-BLUETOOTH-IGLOO-KOOLTUNES-13L-BLANCO-27774-
+audio,marca,tupi,CONSERVADORA CON PARLANTE BLUETOOTH IGLOO KOOLTUNES 13L BLANCO CON ROJO 27736,905000,https://www.tupi.com.py/producto/145730/CONSERVADORA-CON-PARLANTE-BLUETOOTH-IGLOO-KOOLTUNES-13L-BLANCO-CON-ROJO-27736-
+audio,marca,tupi,CONSERVADORA CON PARLANTE BLUETOOTH IGLOO KOOLTUNES 13L ROSA 27733,905000,https://www.tupi.com.py/producto/145732/CONSERVADORA-CON-PARLANTE-BLUETOOTH-IGLOO-KOOLTUNES-13L-ROSA-27733-
+audio,marca,tupi,CONSERVADORA CON PARLANTE BLUETOOTH IGLOO KOOLTUNES 13L ROSA CON VERDE 27735,905000,https://www.tupi.com.py/producto/145731/CONSERVADORA-CON-PARLANTE-BLUETOOTH-IGLOO-KOOLTUNES-13L-ROSA-CON-VERDE-27735-
 audio,marca,tupi,KIT PARLANTE PARA MOTO,147000,https://www.tupi.com.py/producto/MKP170825/KIT-PARLANTE-PARA-MOTO-
-audio,marca,tupi,PARLANTE ACTIVO DB TECHNOLOGIES B-HYPE 15 220V,3360000,https://www.tupi.com.py/producto/MKP087295/PARLANTE-ACTIVO-DB-TECHNOLOGIES-B-HYPE-15-220V-
-audio,marca,tupi,PARLANTE ACTIVO MACKIE THUMP 210,2944000,https://www.tupi.com.py/producto/MKP171483/PARLANTE-ACTIVO-MACKIE-THUMP-210-
+audio,marca,tupi,"PARLANTE ACTIVO DB TECHNOLOGIES B-HYPE 15 15"" 220V 400W",3360000,https://www.tupi.com.py/producto/MKP087295/PARLANTE-ACTIVO-DB-TECHNOLOGIES-B-HYPE-15-15--220V-400W-
+audio,marca,tupi,PARLANTE ACTIVO LINE ARRAY DB TECHNOLOGIES DVA T12 1410W,26791000,https://www.tupi.com.py/producto/MKP178468/PARLANTE-ACTIVO-LINE-ARRAY-DB-TECHNOLOGIES-DVA-T12-1410W-
+audio,marca,tupi,PARLANTE ACTIVO MACKIE COLUMN BLUETOOTH,6868000,https://www.tupi.com.py/producto/MKP171480/PARLANTE-ACTIVO-MACKIE-COLUMN-BLUETOOTH-
+audio,marca,tupi,"PARLANTE ACTIVO MACKIE SRM-215 V-CLASS 15"" 2000W",7124000,https://www.tupi.com.py/producto/MKP171482/PARLANTE-ACTIVO-MACKIE-SRM-215-V-CLASS-15--2000W-
+audio,marca,tupi,"PARLANTE ACTIVO MACKIE THUMP 210 10""",2944000,https://www.tupi.com.py/producto/MKP171483/PARLANTE-ACTIVO-MACKIE-THUMP-210-10--
+audio,marca,tupi,"PARLANTE ACTIVO MB ARRAY L8 8"" BLUETOOTH 160W",960000,https://www.tupi.com.py/producto/MKP062948/PARLANTE-ACTIVO-MB-ARRAY-L8-8--BLUETOOTH-160W-
 audio,marca,tupi,"PARLANTE ACTIVO MB PRO PRX815 15"" BLUETOOTH 700W RMS",2400000,https://www.tupi.com.py/producto/MKP203463/PARLANTE-ACTIVO-MB-PRO-PRX815-15--BLUETOOTH-700W-RMS-
-audio,marca,tupi,PARLANTE ACTIVO MEGASONIC EON 615,1330000,https://www.tupi.com.py/producto/MKP179252/PARLANTE-ACTIVO-MEGASONIC-EON-615-
-audio,marca,tupi,PARLANTE AIWA-BT-140W KARAOKE/FM/USB/MIC.INC-AWSS40BT,232000,https://www.tupi.com.py/producto/233051/PARLANTE-AIWA-BT-140W-KARAOKE-FM-USB-MIC.INC-AWSS40BT-
-audio,marca,tupi,PARLANTE AMAZON ALEXA ECHO DOT 5TH GEN SEA BLUE 2022 41409-8 GTIA 1 MES,588000,https://www.tupi.com.py/producto/105340/PARLANTE-AMAZON-ALEXA-ECHO-DOT-5TH-GEN-SEA-BLUE-2022-41409-8-GTIA-1-MES-
-audio,marca,tupi,PARLANTE AMAZON ALEXA ECHO DOT 5TH GEN SMART CHARCOAL 41408-1,439000,https://www.tupi.com.py/producto/98422/PARLANTE-AMAZON-ALEXA-ECHO-DOT-5TH-GEN-SMART-CHARCOAL-41408-1-
-audio,marca,tupi,PARLANTE AMAZON DOT KIDS ALEXA 5TH GEN SMART DRAGO 41411-1,481000,https://www.tupi.com.py/producto/98426/PARLANTE-AMAZON-DOT-KIDS-ALEXA-5TH-GEN-SMART-DRAGO-41411-1-
-audio,marca,tupi,"PARLANTE AMPLIFICADO MB SUBWOOFER 15"" + COLUMNA ARRAY",4225000,https://www.tupi.com.py/producto/MKP081376/PARLANTE-AMPLIFICADO-MB-SUBWOOFER-15--+-COLUMNA-ARRAY-
-audio,marca,tupi,"PARLANTE AMPLIFICADO MB SUBWOOFER 18"" + COLUMNA ARRAY",4465000,https://www.tupi.com.py/producto/MKP081372/PARLANTE-AMPLIFICADO-MB-SUBWOOFER-18--+-COLUMNA-ARRAY-
-audio,marca,tupi,"PARLANTE ANNECY DP-1429 12.1"" WIFI BLUETOOTH KARAOKE LUCES",3049000,https://www.tupi.com.py/producto/MKP185175/PARLANTE-ANNECY-DP-1429-12.1--WIFI-BLUETOOTH-KARAOKE-LUCES-
-audio,marca,tupi,PARLANTE ANNECY DP-1430 WIFI BLUETOOTH 30000W NEGRO KARAOKE LUCES,2980000,https://www.tupi.com.py/producto/MKP185221/PARLANTE-ANNECY-DP-1430-WIFI-BLUETOOTH-30000W-NEGRO-KARAOKE-LUCES-
-audio,marca,tupi,PARLANTE ANNECY ZQS10209 INALAMBRICO 2 PARLANTES DE 10 PULGADAS 46W X 2,882000,https://www.tupi.com.py/producto/MKP185170/PARLANTE-ANNECY-ZQS10209-INALAMBRICO-2-PARLANTES-DE-10-PULGADAS-46W-X-2-
-audio,marca,tupi,PARLANTE ANNECY ZQS4270M MULTIFUNCION CINEMA KARAOKE,171000,https://www.tupi.com.py/producto/MKP067809/PARLANTE-ANNECY-ZQS4270M-MULTIFUNCION-CINEMA-KARAOKE-
-audio,marca,tupi,PARLANTE ANNECY ZQS4273M MULTIFUNCIONAL CINEMA KARAOKE,163000,https://www.tupi.com.py/producto/MKP067807/PARLANTE-ANNECY-ZQS4273M-MULTIFUNCIONAL-CINEMA-KARAOKE-
-audio,marca,tupi,"PARLANTE ANNECY ZQS8232 2 X 8"" 30W X2 BATERIA RECARGABLE CON LUCES LED",673000,https://www.tupi.com.py/producto/MKP088715/PARLANTE-ANNECY-ZQS8232-2-X-8--30W-X2-BATERIA-RECARGABLE-CON-LUCES-LED-
-audio,marca,tupi,PARLANTE ARGOMTECH RAVE 100 INALAMBRICO PARA FIESTAS BLUETOOTH TWS CON LUCES LED,1325000,https://www.tupi.com.py/producto/MKP143191/PARLANTE-ARGOMTECH-RAVE-100-INALAMBRICO-PARA-FIESTAS-BLUETOOTH-TWS-CON-LUCES-LED-
-audio,marca,tupi,PARLANTE ARGOMTECH SP-3110BK BOOGIELINK NEGRO RT180608,190000,https://www.tupi.com.py/producto/131264/PARLANTE-ARGOMTECH-SP-3110BK-BOOGIELINK-NEGRO-RT180608-
-audio,marca,tupi,"PARLANTE ARRAY ACTIVO MB L8 8"" BLUETOOTH 160W RMS",960000,https://www.tupi.com.py/producto/MKP062948/PARLANTE-ARRAY-ACTIVO-MB-L8-8--BLUETOOTH-160W-RMS-
-audio,marca,tupi,PARLANTE ATIVA MACKIE COLUMN PORTABLE,6868000,https://www.tupi.com.py/producto/MKP171480/PARLANTE-ATIVA-MACKIE-COLUMN-PORTABLE-
-audio,marca,tupi,"PARLANTE AUTOMOTIVO DK 1350 12"" 4 OHM",1254000,https://www.tupi.com.py/producto/MKP156548/PARLANTE-AUTOMOTIVO-DK-1350-12--4-OHM-
-audio,marca,tupi,"PARLANTE AUTOMOTIVO DK 3250 12"" 2 OHM",2046000,https://www.tupi.com.py/producto/MKP156550/PARLANTE-AUTOMOTIVO-DK-3250-12--2-OHM-
-audio,marca,tupi,"PARLANTE AUTOMOTIVO DK 3250 12"" 4 OHM",2046000,https://www.tupi.com.py/producto/MKP156549/PARLANTE-AUTOMOTIVO-DK-3250-12--4-OHM-
-audio,marca,tupi,"PARLANTE AUTOMOTIVO DK 700 12"" 4 OHM",660000,https://www.tupi.com.py/producto/MKP156547/PARLANTE-AUTOMOTIVO-DK-700-12--4-OHM-
-audio,marca,tupi,"PARLANTE AUTOMOTIVO EROS 2.2 12"" 4 OHM",1558000,https://www.tupi.com.py/producto/MKP156576/PARLANTE-AUTOMOTIVO-EROS-2.2-12--4-OHM-
-audio,marca,tupi,"PARLANTE AUTOMOTIVO EROS 3.0 12"" 4 OHM",1510000,https://www.tupi.com.py/producto/MKP156579/PARLANTE-AUTOMOTIVO-EROS-3.0-12--4-OHM-
-audio,marca,tupi,"PARLANTE AUTOMOTIVO EROS 5.2 12"" 4 OHM",2020000,https://www.tupi.com.py/producto/MKP156577/PARLANTE-AUTOMOTIVO-EROS-5.2-12--4-OHM-
-audio,marca,tupi,"PARLANTE AUTOMOTIVO EROS 700 12"" 4 OHM",858000,https://www.tupi.com.py/producto/MKP156578/PARLANTE-AUTOMOTIVO-EROS-700-12--4-OHM-
-audio,marca,tupi,"PARLANTE AUTOMOTIVO EROS XBASS 4000 12"" 4 OHM",1452000,https://www.tupi.com.py/producto/MKP156580/PARLANTE-AUTOMOTIVO-EROS-XBASS-4000-12--4-OHM-
-audio,marca,tupi,"PARLANTE AUTOMOTIVO EROS XBASS 7200 12"" 4 OHM",2178000,https://www.tupi.com.py/producto/MKP156581/PARLANTE-AUTOMOTIVO-EROS-XBASS-7200-12--4-OHM-
-audio,marca,tupi,"PARLANTE AUTOMOTIVO FR AUDIO 650 EVO 12"" 4 OHM",462000,https://www.tupi.com.py/producto/MKP158398/PARLANTE-AUTOMOTIVO-FR-AUDIO-650-EVO-12--4-OHM-
+audio,marca,tupi,"PARLANTE ACTIVO MEGASONIC EON 615 15"" BLUETOOTH",1330000,https://www.tupi.com.py/producto/MKP179252/PARLANTE-ACTIVO-MEGASONIC-EON-615-15--BLUETOOTH-
+audio,marca,tupi,"PARLANTE ACTIVO ONSOUND FUSION 10 10"" BLUETOOTH",1991000,https://www.tupi.com.py/producto/MKP132737/PARLANTE-ACTIVO-ONSOUND-FUSION-10-10--BLUETOOTH-
+audio,marca,tupi,"PARLANTE ACTIVO ONSOUND FUSION 115 15"" BLUETOOTH",4788000,https://www.tupi.com.py/producto/MKP132740/PARLANTE-ACTIVO-ONSOUND-FUSION-115-15--BLUETOOTH-
+audio,marca,tupi,"PARLANTE ACTIVO ONSOUND FUSION 12 12"" BLUETOOTH",2618000,https://www.tupi.com.py/producto/MKP132738/PARLANTE-ACTIVO-ONSOUND-FUSION-12-12--BLUETOOTH-
+audio,marca,tupi,"PARLANTE ACTIVO ONSOUND FUSION 8 8"" BLUETOOTH",1696000,https://www.tupi.com.py/producto/MKP132736/PARLANTE-ACTIVO-ONSOUND-FUSION-8-8--BLUETOOTH-
+audio,marca,tupi,"PARLANTE ANNECY DP-1429 12"" CON PANTALLA 12.1"" WIFI BLUETOOTH + MICROFONO",3049000,https://www.tupi.com.py/producto/MKP185175/PARLANTE-ANNECY-DP-1429-12--CON-PANTALLA-12.1--WIFI-BLUETOOTH-+-MICROFONO-
+audio,marca,tupi,"PARLANTE ANNECY DP-1430 15"" CON PANTALLA 14.1"" WIFI BLUETOOTH 30000W NEGRO + MICROFONO",2980000,https://www.tupi.com.py/producto/MKP185221/PARLANTE-ANNECY-DP-1430-15--CON-PANTALLA-14.1--WIFI-BLUETOOTH-30000W-NEGRO-+-MICROFONO-
+audio,marca,tupi,"PARLANTE ANNECY DP-1431 2 X 10"" CON PANTALLA WIFI BLUETOOTH + MICROFONO",3077000,https://www.tupi.com.py/producto/MKP185169/PARLANTE-ANNECY-DP-1431-2-X-10--CON-PANTALLA-WIFI-BLUETOOTH-+-MICROFONO-
+audio,marca,tupi,"PARLANTE ANNECY DP1421 2 X 12"" CON RUEDAS Y PANTALLA 15.4"" WIFI BLUETOOTH 120W + MICROFONO",3884000,https://www.tupi.com.py/producto/MKP185174/PARLANTE-ANNECY-DP1421-2-X-12--CON-RUEDAS-Y-PANTALLA-15.4--WIFI-BLUETOOTH-120W-+-MICROFONO-
+audio,marca,tupi,"PARLANTE ANNECY ZQS10208 2 X 10"" BLUETOOTH 50W + MICROFONO",882000,https://www.tupi.com.py/producto/MKP185180/PARLANTE-ANNECY-ZQS10208-2-X-10--BLUETOOTH-50W-+-MICROFONO-
+audio,marca,tupi,"PARLANTE ANNECY ZQS10209 2 X 10"" BLUETOOTH + MICROFONOS",882000,https://www.tupi.com.py/producto/MKP185170/PARLANTE-ANNECY-ZQS10209-2-X-10--BLUETOOTH-+-MICROFONOS-
+audio,marca,tupi,"PARLANTE ANNECY ZQS12131 12"" BLUETOOTH + MICROFONO INALAMBRICO",461000,https://www.tupi.com.py/producto/MKP185176/PARLANTE-ANNECY-ZQS12131-12--BLUETOOTH-+-MICROFONO-INALAMBRICO-
+audio,marca,tupi,"PARLANTE ANNECY ZQS12155 12"" BLUETOOTH 30W + MICROFONO",337000,https://www.tupi.com.py/producto/MKP080848/PARLANTE-ANNECY-ZQS12155-12--BLUETOOTH-30W-+-MICROFONO-
+audio,marca,tupi,"PARLANTE ANNECY ZQS4239 4"" BLUETOOTH + MICROFONO",141000,https://www.tupi.com.py/producto/MKP067808/PARLANTE-ANNECY-ZQS4239-4--BLUETOOTH-+-MICROFONO-
+audio,marca,tupi,PARLANTE ANNECY ZQS4270M MULTIFUNCION CINEMA BLUETOOTH 5W + MICROFONO,171000,https://www.tupi.com.py/producto/MKP067809/PARLANTE-ANNECY-ZQS4270M-MULTIFUNCION-CINEMA-BLUETOOTH-5W-+-MICROFONO-
+audio,marca,tupi,"PARLANTE ANNECY ZQS4273M MULTIFUNCION CINEMA 4"" BLUETOOTH 16W + MICROFONO",163000,https://www.tupi.com.py/producto/MKP067807/PARLANTE-ANNECY-ZQS4273M-MULTIFUNCION-CINEMA-4--BLUETOOTH-16W-+-MICROFONO-
+audio,marca,tupi,"PARLANTE ANNECY ZQS4290 2 X 4"" BLUETOOTH 25W + 2 MICROFONOS",348000,https://www.tupi.com.py/producto/MKP185179/PARLANTE-ANNECY-ZQS4290-2-X-4--BLUETOOTH-25W-+-2-MICROFONOS-
+audio,marca,tupi,"PARLANTE ANNECY ZQS6169 6.5"" BLUETOOTH + MICROFONO",370000,https://www.tupi.com.py/producto/MKP185219/PARLANTE-ANNECY-ZQS6169-6.5--BLUETOOTH-+-MICROFONO-
+audio,marca,tupi,"PARLANTE ANNECY ZQS6169 6.5"" BLUETOOTH + MICROFONO",365000,https://www.tupi.com.py/producto/MKP185220/PARLANTE-ANNECY-ZQS6169-6.5--BLUETOOTH-+-MICROFONO-
+audio,marca,tupi,"PARLANTE ANNECY ZQS6301 3 X 6"" BLUETOOTH 30W + MICROFONO",439000,https://www.tupi.com.py/producto/MKP185172/PARLANTE-ANNECY-ZQS6301-3-X-6--BLUETOOTH-30W-+-MICROFONO-
+audio,marca,tupi,"PARLANTE ANNECY ZQS8180 8"" BLUETOOTH 40W + MICROFONO INALAMBRICO",363000,https://www.tupi.com.py/producto/MKP067817/PARLANTE-ANNECY-ZQS8180-8--BLUETOOTH-40W-+-MICROFONO-INALAMBRICO-
+audio,marca,tupi,"PARLANTE ANNECY ZQS8232 2 X 8"" BLUETOOTH + MICROFONO",673000,https://www.tupi.com.py/producto/MKP088715/PARLANTE-ANNECY-ZQS8232-2-X-8--BLUETOOTH-+-MICROFONO-
+audio,marca,tupi,"PARLANTE ANNECY ZQS8238 2 X 8"" BLUETOOTH 20W + MICROFONO INALAMBRICO",520000,https://www.tupi.com.py/producto/MKP185233/PARLANTE-ANNECY-ZQS8238-2-X-8--BLUETOOTH-20W-+-MICROFONO-INALAMBRICO-
+audio,marca,tupi,"PARLANTE ANNECY ZQS8239 2 X 8"" BLUETOOTH 40W + MICROFONO",482000,https://www.tupi.com.py/producto/MKP185178/PARLANTE-ANNECY-ZQS8239-2-X-8--BLUETOOTH-40W-+-MICROFONO-
+audio,marca,tupi,"PARLANTE ANNECY ZQS8290 2 X 8"" BLUETOOTH + MICROFONO",595000,https://www.tupi.com.py/producto/MKP185234/PARLANTE-ANNECY-ZQS8290-2-X-8--BLUETOOTH-+-MICROFONO-
+audio,marca,tupi,PARLANTE ARGOMTECH BOOGIELINK SP-3110BK BLUETOOTH 8W NEGRO RT180608,190000,https://www.tupi.com.py/producto/131264/PARLANTE-ARGOMTECH-BOOGIELINK-SP-3110BK-BLUETOOTH-8W-NEGRO-RT180608-
+audio,marca,tupi,"PARLANTE ARGOMTECH RAVE 100 2 X 10"" CON RUEDAS BLUETOOTH 200W + MICROFONO INALAMBRICO",1325000,https://www.tupi.com.py/producto/MKP143191/PARLANTE-ARGOMTECH-RAVE-100-2-X-10--CON-RUEDAS-BLUETOOTH-200W-+-MICROFONO-INALAMBRICO-
 audio,marca,tupi,PARLANTE COAXIAL KOJIMA TZ2 6.5 PULGADAS 60 W RMS 180 W MAX,300000,https://www.tupi.com.py/producto/MKP226631/PARLANTE-COAXIAL-KOJIMA-TZ2-6.5-PULGADAS-60-W-RMS-180-W-MAX-
-audio,marca,tupi,PARLANTE COAXIAL MARINO ROCKFORD FOSGATE M1-8 8 RGB BLANCO,2362000,https://www.tupi.com.py/producto/MKP170253/PARLANTE-COAXIAL-MARINO-ROCKFORD-FOSGATE-M1-8-8-RGB-BLANCO-
-audio,marca,tupi,PARLANTE COAXIAL MARINO ROCKFORD FOSGATE M2-65 6.5 BLANCO,3789000,https://www.tupi.com.py/producto/MKP170286/PARLANTE-COAXIAL-MARINO-ROCKFORD-FOSGATE-M2-65-6.5-BLANCO-
-audio,marca,tupi,PARLANTE COAXIAL ROCKFORD FOSGATE PRIME R165X3 3 VIAS,391000,https://www.tupi.com.py/producto/MKP146727/PARLANTE-COAXIAL-ROCKFORD-FOSGATE-PRIME-R165X3-3-VIAS-
-audio,marca,tupi,PARLANTE CONSUMER EVO BLUETOOTH AUX USB SD FM 500W CON LUCES LED,472000,https://www.tupi.com.py/producto/223421/PARLANTE-CONSUMER-EVO-BLUETOOTH-AUX-USB-SD-FM-500W-CON-LUCES-LED-
-audio,marca,tupi,PARLANTE CONSUMER ROCKER BT10 10 BLUETOOTH,1760000,https://www.tupi.com.py/producto/69109/PARLANTE-CONSUMER-ROCKER-BT10-10-BLUETOOTH-
-audio,marca,tupi,"PARLANTE CONSUMER ROCKER BT6 6.5"" BLUETOOTH",685000,https://www.tupi.com.py/producto/69107/PARLANTE-CONSUMER-ROCKER-BT6-6.5--BLUETOOTH-
-audio,marca,tupi,"PARLANTE CONSUMER ROCKER BT8 8"" BLUETOOTH",898000,https://www.tupi.com.py/producto/69108/PARLANTE-CONSUMER-ROCKER-BT8-8--BLUETOOTH-
-audio,marca,tupi,PARLANTE DB TECHNOLOGIES DVA T12,26791000,https://www.tupi.com.py/producto/MKP178468/PARLANTE-DB-TECHNOLOGIES-DVA-T12-
-audio,marca,tupi,"PARLANTE DE AMBIENTACION MEGASONIC FL SP 3204 4"" WATERPROOF",290000,https://www.tupi.com.py/producto/MKP179253/PARLANTE-DE-AMBIENTACION-MEGASONIC-FL-SP-3204-4--WATERPROOF-
-audio,marca,tupi,"PARLANTE DE AMBIENTACION MEGASONIC FL SP 3205 5"" WATERPROOF",335000,https://www.tupi.com.py/producto/MKP179254/PARLANTE-DE-AMBIENTACION-MEGASONIC-FL-SP-3205-5--WATERPROOF-
-audio,marca,tupi,"PARLANTE DE TECHO MB CS-616BT 6.5"" BLUETOOTH ACTIVO + PASIVO PAR",460000,https://www.tupi.com.py/producto/MKP077464/PARLANTE-DE-TECHO-MB-CS-616BT-6.5--BLUETOOTH-ACTIVO-+-PASIVO-PAR-
+audio,marca,tupi,"PARLANTE CONSUMER 12"" CON RUEDAS BLUETOOTH 1000W + PEDESTAL + 2 MICROFONOS INALAMBRICOS",1140000,https://www.tupi.com.py/producto/32413/PARLANTE-CONSUMER-12--CON-RUEDAS-BLUETOOTH-1000W-+-PEDESTAL-+-2-MICROFONOS-INALAMBRICOS-
+audio,marca,tupi,"PARLANTE CONSUMER 15"" CON RUEDAS BLUETOOTH 1500W + PEDESTAL + 2 MICROFONOS INALAMBRICOS",1199000,https://www.tupi.com.py/producto/41459/PARLANTE-CONSUMER-15--CON-RUEDAS-BLUETOOTH-1500W-+-PEDESTAL-+-2-MICROFONOS-INALAMBRICOS-
+audio,marca,tupi,"PARLANTE CONSUMER EVO 5.25"" BLUETOOTH 30W",472000,https://www.tupi.com.py/producto/223421/PARLANTE-CONSUMER-EVO-5.25--BLUETOOTH-30W-
+audio,marca,tupi,"PARLANTE CONSUMER ROCKER BT10 2 X 10"" BLUETOOTH 100W + MICROFONO",1760000,https://www.tupi.com.py/producto/69109/PARLANTE-CONSUMER-ROCKER-BT10-2-X-10--BLUETOOTH-100W-+-MICROFONO-
+audio,marca,tupi,"PARLANTE CONSUMER ROCKER BT6 2 X 6.5"" BLUETOOTH 35W",685000,https://www.tupi.com.py/producto/69107/PARLANTE-CONSUMER-ROCKER-BT6-2-X-6.5--BLUETOOTH-35W-
+audio,marca,tupi,"PARLANTE CONSUMER ROCKER BT8 2 X 8"" BLUETOOTH 45W",849000,https://www.tupi.com.py/producto/69108/PARLANTE-CONSUMER-ROCKER-BT8-2-X-8--BLUETOOTH-45W-
+audio,marca,tupi,PARLANTE CONSUMER SPIDER 2.1 BLUETOOTH 950W,560000,https://www.tupi.com.py/producto/223420/PARLANTE-CONSUMER-SPIDER-2.1-BLUETOOTH-950W-
 audio,marca,tupi,PARLANTE DE TECHO SIERA LSP 3020 ANALOGICO 20W,305000,https://www.tupi.com.py/producto/MKP199177/PARLANTE-DE-TECHO-SIERA-LSP-3020-ANALOGICO-20W-
-audio,marca,tupi,PARLANTE FOXBOX WARP LYRA 7W,173000,https://www.tupi.com.py/producto/MKP160998/PARLANTE-FOXBOX-WARP-LYRA-7W-
-audio,marca,tupi,"PARLANTE FR AUDIO 05 5""",212000,https://www.tupi.com.py/producto/MKP139792/PARLANTE-FR-AUDIO-05-5--
-audio,marca,tupi,"PARLANTE FR AUDIO 1.2 8"" 1200W",304000,https://www.tupi.com.py/producto/MKP139804/PARLANTE-FR-AUDIO-1.2-8--1200W-
-audio,marca,tupi,PARLANTE FR AUDIO 1330 5,219000,https://www.tupi.com.py/producto/MKP139791/PARLANTE-FR-AUDIO-1330-5-
-audio,marca,tupi,"PARLANTE FR AUDIO 165AS 2 VIAS 6.5""",608000,https://www.tupi.com.py/producto/MKP139796/PARLANTE-FR-AUDIO-165AS-2-VIAS-6.5--
-audio,marca,tupi,"PARLANTE FR AUDIO 4000 4""",185000,https://www.tupi.com.py/producto/MKP139794/PARLANTE-FR-AUDIO-4000-4--
-audio,marca,tupi,"PARLANTE FR AUDIO 6000 6,5""",396000,"https://www.tupi.com.py/producto/MKP139790/PARLANTE-FR-AUDIO-6000-6,5--"
-audio,marca,tupi,"PARLANTE FR AUDIO 607 6.5""",350000,https://www.tupi.com.py/producto/MKP139788/PARLANTE-FR-AUDIO-607-6.5--
-audio,marca,tupi,"PARLANTE FR AUDIO 6523 6.5""",350000,https://www.tupi.com.py/producto/MKP139789/PARLANTE-FR-AUDIO-6523-6.5--
-audio,marca,tupi,PARLANTE FR AUDIO 938 6X9,462000,https://www.tupi.com.py/producto/MKP139795/PARLANTE-FR-AUDIO-938-6X9-
-audio,marca,tupi,PARLANTE FR AUDIO TR 1250 4 OHM,1716000,https://www.tupi.com.py/producto/MKP185103/PARLANTE-FR-AUDIO-TR-1250-4-OHM-
-audio,marca,tupi,PARLANTE FR AUDIO TR 1650 4 OHM,1848000,https://www.tupi.com.py/producto/MKP185102/PARLANTE-FR-AUDIO-TR-1650-4-OHM-
-audio,marca,tupi,PARLANTE FR AUDIO TR 2250 4 OHM,1954000,https://www.tupi.com.py/producto/MKP185100/PARLANTE-FR-AUDIO-TR-2250-4-OHM-
-audio,marca,tupi,PARLANTE FR AUDIO TR 620 4 OHM,792000,https://www.tupi.com.py/producto/MKP185099/PARLANTE-FR-AUDIO-TR-620-4-OHM-
-audio,marca,tupi,PARLANTE FR AUDIO TR 850 4 OHM,1215000,https://www.tupi.com.py/producto/MKP185101/PARLANTE-FR-AUDIO-TR-850-4-OHM-
-audio,marca,tupi,PARLANTE INALAMBRICO EINHELL TC-SR 18 LI CON BATERIA 2.5AH + CARGADOR 4514150SK,656000,https://www.tupi.com.py/producto/MKP001120/PARLANTE-INALAMBRICO-EINHELL-TC-SR-18-LI-CON-BATERIA-2.5AH-+-CARGADOR-4514150SK-
+audio,marca,tupi,PARLANTE EINHELL TC-SR 18 LI BLUETOOTH 2 X 3W + BATERIA 2.5AH + CARGADOR 4514150SK,656000,https://www.tupi.com.py/producto/MKP001120/PARLANTE-EINHELL-TC-SR-18-LI-BLUETOOTH-2-X-3W-+-BATERIA-2.5AH-+-CARGADOR-4514150SK-
+audio,marca,tupi,PARLANTE FOXBOX WARP LYRA BLUETOOTH 7W,173000,https://www.tupi.com.py/producto/MKP160998/PARLANTE-FOXBOX-WARP-LYRA-BLUETOOTH-7W-
+audio,marca,tupi,PARLANTE INTELIGENTE AMAZON ECHO DOT 5TA GEN ALEXA WIFI BLUETOOTH AZUL 41409-8,588000,https://www.tupi.com.py/producto/105340/PARLANTE-INTELIGENTE-AMAZON-ECHO-DOT-5TA-GEN-ALEXA-WIFI-BLUETOOTH-AZUL-41409-8-
+audio,marca,tupi,PARLANTE INTELIGENTE AMAZON ECHO DOT 5TA GEN ALEXA WIFI BLUETOOTH GRIS OSCURO 41408-1,438000,https://www.tupi.com.py/producto/98422/PARLANTE-INTELIGENTE-AMAZON-ECHO-DOT-5TA-GEN-ALEXA-WIFI-BLUETOOTH-GRIS-OSCURO-41408-1-
+audio,marca,tupi,PARLANTE INTELIGENTE AMAZON ECHO DOT KIDS 5TA GEN ALEXA WIFI BLUETOOTH DRAGON 41411-1,481000,https://www.tupi.com.py/producto/98426/PARLANTE-INTELIGENTE-AMAZON-ECHO-DOT-KIDS-5TA-GEN-ALEXA-WIFI-BLUETOOTH-DRAGON-41411-1-
 audio,marca,tupi,PARLANTE INTELIGENTE AMAZON ECHO POP 1RA GENERACION WIFI TEAL 47474-0 CON DETALLES,370000,https://www.tupi.com.py/producto/107296/PARLANTE-INTELIGENTE-AMAZON-ECHO-POP-1RA-GENERACION-WIFI-TEAL-47474-0-CON-DETALLES-
 audio,marca,tupi,PARLANTE INTELIGENTE AMAZON ECHO POP WIFI BLANCO CON DETALLES,352000,https://www.tupi.com.py/producto/103170/PARLANTE-INTELIGENTE-AMAZON-ECHO-POP-WIFI-BLANCO-CON-DETALLES-
 audio,marca,tupi,PARLANTE KOJIMA TB1 6X9 150W 50W,250000,https://www.tupi.com.py/producto/MKP205812/PARLANTE-KOJIMA-TB1-6X9-150W-50W-
 audio,marca,tupi,PARLANTE KOJIMA TX1 2 VIAS 180W 60W,450000,https://www.tupi.com.py/producto/MKP205813/PARLANTE-KOJIMA-TX1-2-VIAS-180W-60W-
 audio,marca,tupi,PARLANTE KOJIMA TX2 2 VIAS KIT 90W,600000,https://www.tupi.com.py/producto/MKP205814/PARLANTE-KOJIMA-TX2-2-VIAS-KIT-90W-
 audio,marca,tupi,PARLANTE KOJIMA TZ1 6.5 PULGADAS 135W 45W,250000,https://www.tupi.com.py/producto/MKP205811/PARLANTE-KOJIMA-TZ1-6.5-PULGADAS-135W-45W-
-audio,marca,tupi,PARLANTE LA18-12 SUB SUBWOOFER 18 + ARRAY 12 BLUETOOTH TWS CON DSP,4390000,https://www.tupi.com.py/producto/MKP068664/PARLANTE--LA18-12-SUB-SUBWOOFER-18-+-ARRAY-12-BLUETOOTH-TWS-CON-DSP-
-audio,marca,tupi,PARLANTE LONZUER ACTION 30W NEGRO,648000,https://www.tupi.com.py/producto/MKP173443/PARLANTE-LONZUER-ACTION-30W-NEGRO-
-audio,marca,tupi,PARLANTE LONZUER DREAM 60W NEGRO,968000,https://www.tupi.com.py/producto/MKP173440/PARLANTE-LONZUER-DREAM-60W-NEGRO-
-audio,marca,tupi,PARLANTE LONZUER FLY 60W NEGRO,993000,https://www.tupi.com.py/producto/MKP173444/PARLANTE-LONZUER-FLY-60W-NEGRO-
-audio,marca,tupi,PARLANTE LONZUER IDEA 60W NEGRO,993000,https://www.tupi.com.py/producto/MKP173441/PARLANTE-LONZUER-IDEA-60W-NEGRO-
-audio,marca,tupi,PARLANTE LONZUER INNOVATION 60W NEGRO,1232000,https://www.tupi.com.py/producto/MKP173445/PARLANTE-LONZUER-INNOVATION-60W-NEGRO-
-audio,marca,tupi,PARLANTE MACKIE SRM-215 V CLASS 2000W,7124000,https://www.tupi.com.py/producto/MKP171482/PARLANTE-MACKIE-SRM-215-V-CLASS-2000W-
-audio,marca,tupi,PARLANTE MB LG18-8 SUBWOOFER 18 + ARRAY 8 BLUETOOTH TWS CON DSP,3640000,https://www.tupi.com.py/producto/MKP069762/PARLANTE-MB-LG18-8-SUBWOOFER-18-+-ARRAY-8-BLUETOOTH-TWS-CON-DSP-
-audio,marca,tupi,PARLANTE MEGASTAR BOOMFIRE KLS-100 BLUETOOTH AUX SD USB FM TWS 1200W LED BATERIA,667000,https://www.tupi.com.py/producto/148998/PARLANTE-MEGASTAR-BOOMFIRE-KLS-100-BLUETOOTH-AUX-SD-USB-FM-TWS-1200W-LED-BATERIA-
-audio,marca,tupi,PARLANTE MEGASTAR SPA1561DJ 15 BLUETOOTH SIN BATERIA ECUALIZADOR,1644000,https://www.tupi.com.py/producto/145066/PARLANTE-MEGASTAR-SPA1561DJ-15-BLUETOOTH-SIN-BATERIA-ECUALIZADOR-
-audio,marca,tupi,PARLANTE MINI TORRE ANNECY ZQS4239 MULTIFUNCIONAL,141000,https://www.tupi.com.py/producto/MKP067808/PARLANTE-MINI-TORRE-ANNECY-ZQS4239-MULTIFUNCIONAL-
-audio,marca,tupi,PARLANTE MOONKI BOSSA MW-PB250 PARTY BLUETOOTH 900W PMPO,1176000,https://www.tupi.com.py/producto/MKP139375/PARLANTE-MOONKI-BOSSA-MW-PB250-PARTY-BLUETOOTH-900W-PMPO-
+audio,marca,tupi,PARLANTE LONZUER ACTION BLUETOOTH 30W NEGRO,648000,https://www.tupi.com.py/producto/MKP173443/PARLANTE-LONZUER-ACTION-BLUETOOTH-30W-NEGRO-
+audio,marca,tupi,PARLANTE LONZUER DREAM BLUETOOTH 60W NEGRO,968000,https://www.tupi.com.py/producto/MKP173440/PARLANTE-LONZUER-DREAM-BLUETOOTH-60W-NEGRO-
+audio,marca,tupi,PARLANTE LONZUER FLY BLUETOOTH 60W NEGRO,993000,https://www.tupi.com.py/producto/MKP173444/PARLANTE-LONZUER-FLY-BLUETOOTH-60W-NEGRO-
+audio,marca,tupi,PARLANTE LONZUER IDEA BLUETOOTH 60W NEGRO,993000,https://www.tupi.com.py/producto/MKP173441/PARLANTE-LONZUER-IDEA-BLUETOOTH-60W-NEGRO-
+audio,marca,tupi,PARLANTE LONZUER INNOVATION BLUETOOTH 60W NEGRO + MICROFONO INALAMBRICO,1232000,https://www.tupi.com.py/producto/MKP173445/PARLANTE-LONZUER-INNOVATION-BLUETOOTH-60W-NEGRO-+-MICROFONO-INALAMBRICO-
+audio,marca,tupi,"PARLANTE MARINO ROCKFORD FOSGATE M1-8 8"" COAXIAL 2 VIAS RGB BLANCO",2362000,https://www.tupi.com.py/producto/MKP170253/PARLANTE-MARINO-ROCKFORD-FOSGATE-M1-8-8--COAXIAL-2-VIAS-RGB-BLANCO-
+audio,marca,tupi,"PARLANTE MARINO ROCKFORD FOSGATE M2-65 6.5"" COAXIAL 2 VIAS RGB BLANCO",3789000,https://www.tupi.com.py/producto/MKP170286/PARLANTE-MARINO-ROCKFORD-FOSGATE-M2-65-6.5--COAXIAL-2-VIAS-RGB-BLANCO-
+audio,marca,tupi,PARLANTE MEGASONIC GZ-15 BLUETOOTH + MICROFONO,540000,https://www.tupi.com.py/producto/MKP179259/PARLANTE-MEGASONIC-GZ-15-BLUETOOTH-+-MICROFONO-
+audio,marca,tupi,"PARLANTE MEGASONIC MD-10-12 12"" CON RUEDAS BLUETOOTH + MICROFONO",420000,https://www.tupi.com.py/producto/MKP179257/PARLANTE-MEGASONIC-MD-10-12-12--CON-RUEDAS-BLUETOOTH-+-MICROFONO-
+audio,marca,tupi,"PARLANTE MEGASONIC MD-10-15 15"" BLUETOOTH + MICROFONO",540000,https://www.tupi.com.py/producto/MKP179258/PARLANTE-MEGASONIC-MD-10-15-15--BLUETOOTH-+-MICROFONO-
+audio,marca,tupi,PARLANTE MEGASTAR BOOMFIRE KLS-100 BLUETOOTH 1200W + MICROFONO,667000,https://www.tupi.com.py/producto/148998/PARLANTE-MEGASTAR-BOOMFIRE-KLS-100-BLUETOOTH-1200W-+-MICROFONO-
+audio,marca,tupi,"PARLANTE MEGASTAR SPA1561DJ 15"" BLUETOOTH 50000W + MICROFONO INALAMBRICO",1644000,https://www.tupi.com.py/producto/145066/PARLANTE-MEGASTAR-SPA1561DJ-15--BLUETOOTH-50000W-+-MICROFONO-INALAMBRICO-
+audio,marca,tupi,"PARLANTE MOONKI BOSSA MINI MW-PB65LT 6.5"" BLUETOOTH 1200W",1020000,https://www.tupi.com.py/producto/MKP123847/PARLANTE-MOONKI-BOSSA-MINI-MW-PB65LT-6.5--BLUETOOTH-1200W-
+audio,marca,tupi,PARLANTE MOONKI BOSSA MW-PB250 BLUETOOTH 900W,1176000,https://www.tupi.com.py/producto/MKP139375/PARLANTE-MOONKI-BOSSA-MW-PB250-BLUETOOTH-900W-
+audio,marca,tupi,"PARLANTE MOONKI MALIBU MS-R105BLT 5.5"" BLUETOOTH 18W NARANJA",395000,https://www.tupi.com.py/producto/MKP123536/PARLANTE-MOONKI-MALIBU-MS-R105BLT-5.5--BLUETOOTH-18W-NARANJA-
+audio,marca,tupi,"PARLANTE MOONKI TRIP MA-D65TR 2 X 6.5"" BLUETOOTH 60W + MICROFONO INALAMBRICO",900000,https://www.tupi.com.py/producto/MKP115284/PARLANTE-MOONKI-TRIP-MA-D65TR-2-X-6.5--BLUETOOTH-60W-+-MICROFONO-INALAMBRICO-
 audio,marca,tupi,PARLANTE MTX TR40C 4 45RMS COMPACTO POTENTE Y VERSATIL,240000,https://www.tupi.com.py/producto/MKP226284/PARLANTE-MTX-TR40C-4-45RMS-COMPACTO-POTENTE-Y-VERSATIL-
-audio,marca,tupi,PARLANTE MTX TR65C 6.5 PULGADAS 65RMS NEGRO/ROJO,290000,https://www.tupi.com.py/producto/MKP079324/PARLANTE-MTX-TR65C-6.5-PULGADAS-65RMS-NEGRO-ROJO-
-audio,marca,tupi,PARLANTE MTX TR69C 6X9 PULGADAS 80 RMS NEGRO/ROJO,400000,https://www.tupi.com.py/producto/MKP079325/PARLANTE-MTX-TR69C-6X9-PULGADAS-80-RMS-NEGRO-ROJO-
-audio,marca,tupi,PARLANTE MTX TX265S NEGRO 6.5 PULGADAS 65RMS,380000,https://www.tupi.com.py/producto/MKP079327/PARLANTE-MTX-TX265S-NEGRO-6.5-PULGADAS-65RMS-
-audio,marca,tupi,PARLANTE MTX TX465C NEGRO 6.5 PULGADAS 80RMS,390000,https://www.tupi.com.py/producto/MKP079328/PARLANTE-MTX-TX465C-NEGRO-6.5-PULGADAS-80RMS-
-audio,marca,tupi,PARLANTE MTX TX465S KIT 2 VIAS 80RMS,450000,https://www.tupi.com.py/producto/MKP157715/PARLANTE-MTX-TX465S-KIT-2-VIAS-80RMS-
-audio,marca,tupi,PARLANTE MTX TX665C NEGRO CON ROJO 6.5 PULGADAS 90RMS,480000,https://www.tupi.com.py/producto/MKP079329/PARLANTE-MTX-TX665C-NEGRO-CON-ROJO-6.5-PULGADAS-90RMS-
-audio,marca,tupi,PARLANTE MTX TX665S 6.5 PULGADAS 90RMS NEGRO/ROJO,700000,https://www.tupi.com.py/producto/MKP079330/PARLANTE-MTX-TX665S-6.5-PULGADAS-90RMS-NEGRO-ROJO-
-audio,marca,tupi,PARLANTE NAKAMICHI CS1618 6.5 KIT 200W 30W,230000,https://www.tupi.com.py/producto/MKP135676/PARLANTE-NAKAMICHI-CS1618-6.5-KIT-200W-30W-
-audio,marca,tupi,PARLANTE NAKAMICHI NSE1648 6.5 2 VIAS 260W 40W,160000,https://www.tupi.com.py/producto/MKP135677/PARLANTE-NAKAMICHI-NSE1648-6.5-2-VIAS-260W-40W-
-audio,marca,tupi,PARLANTE ONSOUND FUSION 10 10P,1991000,https://www.tupi.com.py/producto/MKP132737/PARLANTE-ONSOUND-FUSION-10-10P-
-audio,marca,tupi,PARLANTE ONSOUND FUSION 12 12P,2618000,https://www.tupi.com.py/producto/MKP132738/PARLANTE-ONSOUND-FUSION-12-12P-
-audio,marca,tupi,PARLANTE ONSOUND FUSION 8 8P,1696000,https://www.tupi.com.py/producto/MKP132736/PARLANTE-ONSOUND-FUSION-8-8P-
+audio,marca,tupi,"PARLANTE PARA AMBIENTES MEGASONIC FL SP 3204 4"" RESISTENTE AL AGUA",290000,https://www.tupi.com.py/producto/MKP179253/PARLANTE-PARA-AMBIENTES-MEGASONIC-FL-SP-3204-4--RESISTENTE-AL-AGUA-
+audio,marca,tupi,"PARLANTE PARA AMBIENTES MEGASONIC FL SP 3205 5"" RESISTENTE AL AGUA",335000,https://www.tupi.com.py/producto/MKP179254/PARLANTE-PARA-AMBIENTES-MEGASONIC-FL-SP-3205-5--RESISTENTE-AL-AGUA-
+audio,marca,tupi,"PARLANTE PARA TECHO MB CS-616BT 6.5"" BLUETOOTH 2 X 60W ACTIVO + PASIVO PAR",460000,https://www.tupi.com.py/producto/MKP077464/PARLANTE-PARA-TECHO-MB-CS-616BT-6.5--BLUETOOTH-2-X-60W-ACTIVO-+-PASIVO-PAR-
 audio,marca,tupi,"PARLANTE PASIVO MEGASONIC KP 051 10""",475000,https://www.tupi.com.py/producto/MKP179249/PARLANTE-PASIVO-MEGASONIC-KP-051-10--
 audio,marca,tupi,"PARLANTE PASIVO MEGASONIC KP 052 12""",590000,https://www.tupi.com.py/producto/MKP179250/PARLANTE-PASIVO-MEGASONIC-KP-052-12--
 audio,marca,tupi,"PARLANTE PASIVO MEGASONIC KP 055 15""",720000,https://www.tupi.com.py/producto/MKP179251/PARLANTE-PASIVO-MEGASONIC-KP-055-15--
-audio,marca,tupi,PARLANTE PORTATIL MOONKI BOSSA MINI MW-PB65LT BLUETOOTH 5.0 1200W PMPO,1020000,https://www.tupi.com.py/producto/MKP123847/PARLANTE-PORTATIL-MOONKI-BOSSA-MINI-MW-PB65LT-BLUETOOTH-5.0-1200W-PMPO-
-audio,marca,tupi,"PARLANTE PORTATIL MOONKI MALIBU MS-R105BLT 5.5"" BLUETOOTH 500W PMPO NARANJA",395000,https://www.tupi.com.py/producto/MKP123536/PARLANTE-PORTATIL-MOONKI-MALIBU-MS-R105BLT-5.5--BLUETOOTH-500W-PMPO-NARANJA-
-audio,marca,tupi,PARLANTE PORTATIL MOONKI TRIP MA-D65TR BLUETOOTH 5.0 900W PMPO 60W RMS,900000,https://www.tupi.com.py/producto/MKP115284/PARLANTE-PORTATIL-MOONKI-TRIP-MA-D65TR-BLUETOOTH-5.0-900W-PMPO-60W-RMS-
-audio,marca,tupi,PARLANTE PORTATIL QUANTA QTSPB64N BLUETOOTH 5W AZUL RESISTENTE AL AGUA,147000,https://www.tupi.com.py/producto/122554/PARLANTE-PORTATIL-QUANTA-QTSPB64N-BLUETOOTH-5W-AZUL-RESISTENTE-AL-AGUA-
 audio,marca,tupi,PARLANTE PORTATIL QUANTA QTSPT20 TITAN SOUND BLUETOOTH TWS FM 20W AZUL IPX4 - CON DETALLES,168000,https://www.tupi.com.py/producto/122558/PARLANTE-PORTATIL-QUANTA-QTSPT20-TITAN-SOUND-BLUETOOTH-TWS-FM-20W-AZUL-IPX4---CON-DETALLES-
 audio,marca,tupi,PARLANTE PROFESIONAL DE PARED FONESTAR EXTERIORES 60W 8 OHM BLANCO IP66,438000,https://www.tupi.com.py/producto/MKP199201/PARLANTE-PROFESIONAL-DE-PARED-FONESTAR-EXTERIORES-60W-8-OHM-BLANCO-IP66-
 audio,marca,tupi,PARLANTE PROFESIONAL DE PARED FONESTAR EXTERIORES 60W 8 OHM NEGRO IP66,465000,https://www.tupi.com.py/producto/MKP199200/PARLANTE-PROFESIONAL-DE-PARED-FONESTAR-EXTERIORES-60W-8-OHM-NEGRO-IP66-
@@ -3480,14 +3530,12 @@ audio,marca,tupi,PARLANTE PROFESIONAL SUPERFICIE FIJA FONESTAR EXTERIORES 20W 8 
 audio,marca,tupi,PARLANTE PROFESIONAL SUPERFICIE FIJA FONESTAR EXTERIORES 20W 8 OHM NEGRO IP66,280000,https://www.tupi.com.py/producto/MKP199199/PARLANTE-PROFESIONAL-SUPERFICIE-FIJA-FONESTAR-EXTERIORES-20W-8-OHM-NEGRO-IP66-
 audio,marca,tupi,PARLANTE QUANTA QTALF20 3 VIAS COAXIAL NEGRO 20W QTALF20 - CON DETALLES,116000,https://www.tupi.com.py/producto/92540/PARLANTE-QUANTA-QTALF20-3-VIAS-COAXIAL-NEGRO-20W-QTALF20---CON-DETALLES-
 audio,marca,tupi,"PARLANTE QUANTA QTALF35 35W NEGRO COAXIAL 5 VIAS 6""X9"" - CON DETALLES",166000,https://www.tupi.com.py/producto/92559/PARLANTE-QUANTA-QTALF35-35W-NEGRO-COAXIAL-5-VIAS-6-X9----CON-DETALLES-
+audio,marca,tupi,PARLANTE QUANTA QTSPB64N BLUETOOTH 5W AZUL,147000,https://www.tupi.com.py/producto/122554/PARLANTE-QUANTA-QTSPB64N-BLUETOOTH-5W-AZUL-
 audio,marca,tupi,PARLANTE QUANTA QTSPC100 CON CAMARA WIFI APP TUYA 128GB 4K 6HR NEGRO - CON DETALLES,630000,https://www.tupi.com.py/producto/123891/PARLANTE-QUANTA-QTSPC100-CON-CAMARA-WIFI-APP-TUYA-128GB-4K-6HR-NEGRO---CON-DETALLES-
-audio,marca,tupi,"PARLANTE ROCKFORD FOSGATE R165-S KIT 2 VIAS 6.5""",602000,https://www.tupi.com.py/producto/MKP146729/PARLANTE-ROCKFORD-FOSGATE-R165-S-KIT-2-VIAS-6.5--
 audio,marca,tupi,PARLANTE SIERA PARA PARED 100V 20W,453000,https://www.tupi.com.py/producto/MKP199178/PARLANTE-SIERA-PARA-PARED-100V-20W-
-audio,marca,tupi,PARLANTE SOUNDPEATS PEATS GUITARIST,303000,https://www.tupi.com.py/producto/MKP104410/PARLANTE-SOUNDPEATS-PEATS-GUITARIST-
-audio,marca,tupi,"PARLANTE SUB AMPLIFICADO MB 15"" 1200W",2280000,https://www.tupi.com.py/producto/MKP194589/PARLANTE-SUB-AMPLIFICADO-MB-15--1200W-
-audio,marca,tupi,"PARLANTE SUBWOOFER ROCKFORD FOSGATE M1D4-12 COLOR OPTIX 12"" BLANCO",3232000,https://www.tupi.com.py/producto/MKP170256/PARLANTE-SUBWOOFER-ROCKFORD-FOSGATE-M1D4-12-COLOR-OPTIX-12--BLANCO-
-audio,marca,tupi,PARLANTE TORRE DE AUDIO AIWA-DJ PARTY-4000W-BT-KARAOKE-USB-RCA-AUX-AW-POC15,2144000,https://www.tupi.com.py/producto/233128/PARLANTE-TORRE-DE-AUDIO-AIWA-DJ-PARTY-4000W-BT-KARAOKE-USB-RCA-AUX-AW-POC15-
+audio,marca,tupi,PARLANTE SOUNDPEATS PEATS GUITARIST BLUETOOTH,303000,https://www.tupi.com.py/producto/MKP104410/PARLANTE-SOUNDPEATS-PEATS-GUITARIST-BLUETOOTH-
 audio,marca,tupi,"PARLANTE TRITON AK 6.1 12"" 4 OHM",1936000,https://www.tupi.com.py/producto/MKP227887/PARLANTE-TRITON-AK-6.1-12--4-OHM-
+audio,marca,tupi,PARLANTE VERBATIM CUBE 70224 + RELOJ SMART WATCH ARGOM S40 WT-6040BK NEGRO RTC90899,427000,https://www.tupi.com.py/producto/231579/PARLANTE-VERBATIM-CUBE-70224-+-RELOJ-SMART-WATCH-ARGOM-S40-WT-6040BK-NEGRO-RTC90899-
 audio,marca,tupi,PARLANTE VERBATIM MINI 70232 BLUETOOTH 3W BLANCO - CON DETALLES,60000,https://www.tupi.com.py/producto/96175/PARLANTE-VERBATIM-MINI-70232-BLUETOOTH-3W-BLANCO---CON-DETALLES-
 audio,marca,tupi,PEDESTAL MB PARA BAFFLE/ALTAVOZ/PARLANTES TYS13-ROJO,180000,https://www.tupi.com.py/producto/MKP132855/PEDESTAL-MB-PARA-BAFFLE-ALTAVOZ-PARLANTES-TYS13-ROJO-
 audio,marca,tupi,PEDESTAL MB PARA BAFFLE/PARLANTES/ALTAVOZ – TYS13,180000,https://www.tupi.com.py/producto/MKP132854/PEDESTAL-MB-PARA-BAFFLE-PARLANTES-ALTAVOZ-–-TYS13-
@@ -3497,4 +3545,3 @@ audio,marca,tupi,PEDESTAL REFORZADO MB PARA BAFFLE/PARLANTES/ALTAVOZ – TYS10,2
 audio,marca,tupi,SOUNDBAR ANNECY 2.0 16 PULGADAS 50W DE POTENCIA HDMI/BT/AUX SE04,477000,https://www.tupi.com.py/producto/MKP076043/SOUNDBAR-ANNECY-2.0-16-PULGADAS-50W-DE-POTENCIA-HDMI-BT-AUX-SE04-
 audio,marca,tupi,SOUNDBAR ANNECY 2.0 34 PULGADAS CONEXIONES HDMI/BT/AUX/OPTICAL SONIDO 3D SG01,751000,https://www.tupi.com.py/producto/MKP076042/SOUNDBAR-ANNECY-2.0-34-PULGADAS-CONEXIONES-HDMI-BT-AUX-OPTICAL-SONIDO-3D-SG01-
 audio,marca,tupi,SOUNDBAR ANNECY BESTISAN 2.0 32 PULGADAS 80W SW SONIDO 3D HDMI/BT/AUX/OPTICAL SG02,801000,https://www.tupi.com.py/producto/MKP081498/SOUNDBAR-ANNECY-BESTISAN-2.0-32-PULGADAS-80W-SW-SONIDO-3D-HDMI-BT-AUX-OPTICAL-SG02-
-audio,marca,tupi,SPEAKER SPIDER 2.1 AUX/USB/SD/BT/FM 950W CONSUMER,560000,https://www.tupi.com.py/producto/223420/SPEAKER-SPIDER-2.1-AUX-USB-SD-BT-FM-950W-CONSUMER-
