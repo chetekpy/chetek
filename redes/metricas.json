@@ -855,7 +855,7 @@
    "compartidos": 0
   }
  },
- "actualizada": "2026-12-11T08:37-03:00",
+ "actualizada": "2026-12-11T09:05-03:00",
  "errores": [
   "Instagram: alcance de 18180592510453893: 400: {\"error\":{\"message\":\"Invalid parameter\",\"code\":100,\"type\":\"OAuthException\",\"error_data\":{\"blame_field_specs\":[[\"\"]]},\"error_subcode\":2108006,\"is_transient\":false,\"error_user_msg\":\"El contenido mu"
  ]
