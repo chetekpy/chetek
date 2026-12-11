@@ -23,6 +23,17 @@
    "instagram": {
     "seguidores": 1
    }
+  },
+  "2026-12-10": {
+   "facebook": {
+    "seguidores": 8,
+    "alcance": 3154,
+    "interacciones": 113
+   },
+   "instagram": {
+    "seguidores": 2,
+    "alcance": 354
+   }
   }
  },
  "piezas": {
@@ -31,133 +42,190 @@
    "fecha": "2026-12-07",
    "texto": "🤫 Psst… solo para cazadores de ofertas.",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 1,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:17916702288592374": {
    "red": "instagram",
    "fecha": "2026-12-07",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 1,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18139001635750312": {
    "red": "instagram",
    "fecha": "2026-12-07",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 2,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18096548582226170": {
    "red": "instagram",
    "fecha": "2026-12-07",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 3,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18174201658479693": {
    "red": "instagram",
    "fecha": "2026-12-07",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 2,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18476461417186607": {
    "red": "instagram",
    "fecha": "2026-12-06",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 2,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18140368114637747": {
    "red": "instagram",
    "fecha": "2026-12-06",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 3,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18122688764057927": {
    "red": "instagram",
    "fecha": "2026-12-06",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 2,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18196995388397505": {
    "red": "instagram",
    "fecha": "2026-12-06",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 1,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18109161026344031": {
    "red": "instagram",
    "fecha": "2026-12-05",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 0,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18113674243934037": {
    "red": "instagram",
    "fecha": "2026-12-05",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 1,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18420442810091566": {
    "red": "instagram",
    "fecha": "2026-12-05",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 2,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18128527714905843": {
    "red": "instagram",
    "fecha": "2026-12-05",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 1,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 2,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18171909619519319": {
    "red": "instagram",
    "fecha": "2026-12-03",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 2,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:17911889511356531": {
    "red": "instagram",
    "fecha": "2026-12-03",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
-   "comentarios": 1
+   "comentarios": 1,
+   "alcance": 4,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18648536275026733": {
    "red": "instagram",
    "fecha": "2026-12-02",
    "texto": "✅ Tu próxima compra, al mejor precio.",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 1,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18120078947013153": {
    "red": "instagram",
    "fecha": "2026-12-01",
    "texto": "¿Necesitás algo nuevo para tu casa? Hacé una compra inteligente con Chetek ✅",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 5,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18652540426018579": {
    "red": "instagram",
    "fecha": "2026-12-01",
    "texto": "¿Necesitás algo nuevo para tu casa? Hacé una compra inteligente con Chetek ✅",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 2,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18609791707070524": {
    "red": "instagram",
    "fecha": "2026-12-01",
    "texto": "✅ Tu próxima compra, al mejor precio.",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 1,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18180592510453893": {
    "red": "instagram",
@@ -171,106 +239,624 @@
    "fecha": "2026-12-08",
    "texto": "🤫 Psst… solo para cazadores de ofertas.",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 1,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:17922546834463351": {
    "red": "instagram",
    "fecha": "2026-12-08",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 2,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18106698209358246": {
    "red": "instagram",
    "fecha": "2026-12-08",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 1,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:17991911093880633": {
    "red": "instagram",
    "fecha": "2026-12-08",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 2,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18016117049768417": {
    "red": "instagram",
    "fecha": "2026-12-08",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 1,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18025661771950634": {
    "red": "instagram",
    "fecha": "2026-12-08",
    "texto": "¿Pagar Gs. 552.000 de más por el mismo celular? 📱",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 1,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:17944767396403761": {
    "red": "instagram",
    "fecha": "2026-12-09",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 1,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18121060453817265": {
    "red": "instagram",
    "fecha": "2026-12-09",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 1,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:17977723307961462": {
    "red": "instagram",
    "fecha": "2026-12-09",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 1,
+   "guardados": 0,
+   "compartidos": 0
   },
   "instagram:18141972055630169": {
    "red": "instagram",
    "fecha": "2026-12-09",
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
-   "comentarios": 0
+   "comentarios": 0,
+   "alcance": 1,
+   "guardados": 0,
+   "compartidos": 0
+  },
+  "facebook:1443582385510517_122114003457558110": {
+   "red": "facebook",
+   "fecha": "2026-12-10",
+   "texto": "Psst… solo para cazadores de ofertas 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122114003283558110": {
+   "red": "facebook",
+   "fecha": "2026-12-10",
+   "texto": "📺 TV Fama 32\" TVF32EL2 desde 18 cuotas de Gs. 65.000 👉 https://chetek.pages.dev/",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122113955865558110": {
+   "red": "facebook",
+   "fecha": "2026-12-10",
+   "texto": "📱 Xiaomi REDMI A7 PRO 64GB desde 18 cuotas de Gs. 69.000 👉 https://chetek.pages.",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122113888707558110": {
+   "red": "facebook",
+   "fecha": "2026-12-10",
+   "texto": "Los precios de esta semana 👉 https://chetek.pages.dev/?ref=facebook",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122113887855558110": {
+   "red": "facebook",
+   "fecha": "2026-12-10",
+   "texto": "🔊 Auricular Sony Mdr E9Lp desde 15 cuotas de Gs. 7.000 👉 https://chetek.pages.de",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122113840101558110": {
+   "red": "facebook",
+   "fecha": "2026-12-10",
+   "texto": "📱 Oukitel C17 128GB desde 18 cuotas de Gs. 71.000 👉 https://chetek.pages.dev/p/o",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122113828317558110": {
+   "red": "facebook",
+   "fecha": "2026-12-10",
+   "texto": "¿El mismo celular con distinta cuota? 📱 Olfita y su compañero Lupi te traen la c",
+   "reacciones": 1,
+   "comentarios": 1,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_4677989132530938": {
+   "red": "facebook",
+   "fecha": "2026-12-10",
+   "texto": "",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122113782027558110": {
+   "red": "facebook",
+   "fecha": "2026-12-10",
+   "texto": "¿Dónde está la cuota más baja? 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122113533807558110": {
+   "red": "facebook",
+   "fecha": "2026-12-09",
+   "texto": "📱 Samsung A06 64GB desde 12 cuotas de Gs. 79.000 👉 https://chetek.pages.dev/p/sa",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 1
+  },
+  "facebook:1443582385510517_122113481823558110": {
+   "red": "facebook",
+   "fecha": "2026-12-09",
+   "texto": "Psst… solo para cazadores de ofertas 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122113481553558110": {
+   "red": "facebook",
+   "fecha": "2026-12-09",
+   "texto": "📺 TV Lg 32\" 32LR600BPSC desde 18 cuotas de Gs. 89.000 👉 https://chetek.pages.dev",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122113420311558110": {
+   "red": "facebook",
+   "fecha": "2026-12-09",
+   "texto": "Psst… solo para cazadores de ofertas 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122113419885558110": {
+   "red": "facebook",
+   "fecha": "2026-12-09",
+   "texto": "🧊 Heladera Midas MDMH300 300L desde 24 cuotas de Gs. 112.000 👉 https://chetek.pa",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122113381503558110": {
+   "red": "facebook",
+   "fecha": "2026-12-09",
+   "texto": "📺 TV Jam 32\" GTM5ULTRA32NSA desde 15 cuotas de Gs. 103.000 👉 https://chetek.page",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122113066341558110": {
+   "red": "facebook",
+   "fecha": "2026-12-09",
+   "texto": "Psst… solo para cazadores de ofertas 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122113020315558110": {
+   "red": "facebook",
+   "fecha": "2026-12-08",
+   "texto": "Psst… solo para cazadores de ofertas 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122113020057558110": {
+   "red": "facebook",
+   "fecha": "2026-12-08",
+   "texto": "📺 TV Win 32\" 32fs desde 18 cuotas de Gs. 80.000 👉 https://chetek.pages.dev/p/tv-",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122112963009558110": {
+   "red": "facebook",
+   "fecha": "2026-12-08",
+   "texto": "📱 Oppo A20 128GB desde 12 cuotas de Gs. 79.000 👉 https://chetek.pages.dev/p/oppo",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122112954357558110": {
+   "red": "facebook",
+   "fecha": "2026-12-08",
+   "texto": "Psst… solo para cazadores de ofertas 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 3
+  },
+  "facebook:1443582385510517_122112953949558110": {
+   "red": "facebook",
+   "fecha": "2026-12-08",
+   "texto": "Los precios de esta semana 👉 https://chetek.pages.dev/?ref=facebook",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122112898647558110": {
+   "red": "facebook",
+   "fecha": "2026-12-08",
+   "texto": "Psst… solo para cazadores de ofertas 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_1506887828202235": {
+   "red": "facebook",
+   "fecha": "2026-12-08",
+   "texto": "",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122112806277558110": {
+   "red": "facebook",
+   "fecha": "2026-12-08",
+   "texto": "¿Pagar Gs. 552.000 de más por el mismo celular? 📱",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 31,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122112786375558110": {
+   "red": "facebook",
+   "fecha": "2026-12-08",
+   "texto": "📺 TV Hisense 32\" 32a4k desde 18 cuotas de Gs. 75.000 👉 https://chetek.pages.dev/",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122112737631558110": {
+   "red": "facebook",
+   "fecha": "2026-12-08",
+   "texto": "Psst… solo para cazadores de ofertas 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122112523137558110": {
+   "red": "facebook",
+   "fecha": "2026-12-08",
+   "texto": "Psst… solo para cazadores de ofertas 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122112477831558110": {
+   "red": "facebook",
+   "fecha": "2026-12-07",
+   "texto": "Psst… solo para cazadores de ofertas 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122112477549558110": {
+   "red": "facebook",
+   "fecha": "2026-12-07",
+   "texto": "📺 TV Hisense 32\" 32A4NV desde 18 cuotas de Gs. 63.000 👉 https://chetek.pages.dev",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122112442281558110": {
+   "red": "facebook",
+   "fecha": "2026-12-07",
+   "texto": "Psst… solo para cazadores de ofertas 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122112442119558110": {
+   "red": "facebook",
+   "fecha": "2026-12-07",
+   "texto": "📱 Samsung A06 128GB desde 18 cuotas de Gs. 59.000 👉 https://chetek.pages.dev/p/s",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122112387765558110": {
+   "red": "facebook",
+   "fecha": "2026-12-07",
+   "texto": "",
+   "reacciones": 1,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122112338205558110": {
+   "red": "facebook",
+   "fecha": "2026-12-07",
+   "texto": "❄️ Aire Haustec Split 12000 BTU On/Off desde 18 cuotas de Gs. 151.000 👉 https://",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122112297345558110": {
+   "red": "facebook",
+   "fecha": "2026-12-07",
+   "texto": "Psst… solo para cazadores de ofertas 👉 ",
+   "reacciones": 0,
+   "comentarios": 1,
+   "compartidos": 30,
+   "alcance": 0,
+   "clics": 1
+  },
+  "facebook:1443582385510517_122112252597558110": {
+   "red": "facebook",
+   "fecha": "2026-12-07",
+   "texto": "📱 Xiaomi REDMI A5 64GB desde 12 cuotas de Gs. 69.000 👉 https://chetek.pages.dev/",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122112207315558110": {
+   "red": "facebook",
+   "fecha": "2026-12-07",
+   "texto": "¿Dónde está la cuota más baja? 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 10,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122112005487558110": {
+   "red": "facebook",
+   "fecha": "2026-12-07",
+   "texto": "¿Dónde está la cuota más baja? 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122111964039558110": {
+   "red": "facebook",
+   "fecha": "2026-12-06",
+   "texto": "¿Dónde está la cuota más baja? 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122111963853558110": {
+   "red": "facebook",
+   "fecha": "2026-12-06",
+   "texto": "📱 Samsung A17 256GB desde 18 cuotas de Gs. 139.000 👉 https://chetek.pages.dev/p/",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122111892027558110": {
+   "red": "facebook",
+   "fecha": "2026-12-06",
+   "texto": "📺 TV Samsung 55\" UN55U8000H desde 18 cuotas de Gs. 239.000 👉 https://chetek.page",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122111829795558110": {
+   "red": "facebook",
+   "fecha": "2026-12-06",
+   "texto": "¿Dónde está la cuota más baja? 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122111829375558110": {
+   "red": "facebook",
+   "fecha": "2026-12-06",
+   "texto": "❄️ Aire Tokyo Split 12000 BTU On/Off desde 36 cuotas de Gs. 163.000 👉 https://ch",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122111758965558110": {
+   "red": "facebook",
+   "fecha": "2026-12-06",
+   "texto": "¿Dónde está la cuota más baja? 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122111758479558110": {
+   "red": "facebook",
+   "fecha": "2026-12-06",
+   "texto": "📺 TV Samsung 65\" UN65U8000HGXP desde 18 cuotas de Gs. 299.000 👉 https://chetek.p",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122111689977558110": {
+   "red": "facebook",
+   "fecha": "2026-12-06",
+   "texto": "¿Dónde está la cuota más baja? 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122111519397558110": {
+   "red": "facebook",
+   "fecha": "2026-12-06",
+   "texto": "¿Dónde está la cuota más baja? 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122111477871558110": {
+   "red": "facebook",
+   "fecha": "2026-12-05",
+   "texto": "📱 Xiaomi REDMI 15C 128GB desde 18 cuotas de Gs. 59.000 👉 https://chetek.pages.de",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122111463447558110": {
+   "red": "facebook",
+   "fecha": "2026-12-05",
+   "texto": "¿Dónde está la cuota más baja? 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122111421939558110": {
+   "red": "facebook",
+   "fecha": "2026-12-05",
+   "texto": "¿Dónde está la cuota más baja? 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122111421657558110": {
+   "red": "facebook",
+   "fecha": "2026-12-05",
+   "texto": "📺 TV Tokyo 65\" QLED 4K Google desde 24 cuotas de Gs. 217.000 👉 https://chetek.pa",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "instagram:18028129766712266": {
+   "red": "instagram",
+   "fecha": "2026-12-10",
+   "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
+   "reacciones": 0,
+   "comentarios": 0,
+   "alcance": 2,
+   "guardados": 0,
+   "compartidos": 0
+  },
+  "instagram:18085716944426500": {
+   "red": "instagram",
+   "fecha": "2026-12-10",
+   "texto": "¿El mismo celular con distinta cuota? 📱 Olfita y su compañero Lupi te traen la c",
+   "reacciones": 0,
+   "comentarios": 0,
+   "alcance": 3,
+   "guardados": 0,
+   "compartidos": 0
   }
  },
- "actualizada": "2026-12-10T09:18-03:00",
+ "actualizada": "2026-12-11T08:37-03:00",
  "errores": [
-  "Facebook: alcance de la página: 400: {\"error\":{\"message\":\"(#100) The value must be a valid insights metric\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"Aps_riOYjXbP986moMDT_PR\"}}",
-  "Instagram: alcance de la cuenta: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AmVm8b45GqaxGaxP5A5srsl\"}}",
-  "Facebook: publicaciones: 400: {\"error\":{\"message\":\"(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https:\\/\\/developers.facebook.com\\/docs\\/apps\\/rev",
-  "Instagram: alcance de 17944767396403761: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A46zUGp2YiV00g-nZbkI4om\"}}",
-  "Instagram: alcance de 18121060453817265: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A0NvGZLdDbBVia1XETrpHq5\"}}",
-  "Instagram: alcance de 17977723307961462: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AzMEspzGdHwXLW4tN3FvuYo\"}}",
-  "Instagram: alcance de 18141972055630169: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AF0FswNuI6stxxakvASjkt-\"}}",
-  "Instagram: alcance de 17957993472343955: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ayt4FtdS3AnzWobK8qOa8lJ\"}}",
-  "Instagram: alcance de 17922546834463351: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AURhFZkoQQWT4dVWvISj8-S\"}}",
-  "Instagram: alcance de 18106698209358246: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Aq09xZ3ShxHqB6_8fqAfaoB\"}}",
-  "Instagram: alcance de 17991911093880633: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AJh4s4_OcKkwOTvYiSv4Dip\"}}",
-  "Instagram: alcance de 18016117049768417: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AXBm22E6hL8biutUrQTpOGg\"}}",
-  "Instagram: alcance de 18025661771950634: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ANMl6_Qrt0ZZO89PqVCQXij\"}}",
-  "Instagram: alcance de 18480410296187830: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A52G-nuVLXLA9Johjj2N7ps\"}}",
-  "Instagram: alcance de 17916702288592374: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AHFNlcPIXygJLbwyL_INI9U\"}}",
-  "Instagram: alcance de 18139001635750312: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AgLos8S_wcMTx1Y7ArArt1N\"}}",
-  "Instagram: alcance de 18096548582226170: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AmOSw5ItMTDjcb5tOKy396R\"}}",
-  "Instagram: alcance de 18174201658479693: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AQc9-D_auvcd-7A1pZF_j4s\"}}",
-  "Instagram: alcance de 18476461417186607: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A9s4mVIyWcJdJ6OiKW3p3ci\"}}",
-  "Instagram: alcance de 18140368114637747: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AeHbQTk5E9N0R-6niSeH3XS\"}}",
-  "Instagram: alcance de 18122688764057927: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AON1un_y90p79lVEBORA_A6\"}}",
-  "Instagram: alcance de 18196995388397505: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A4GvKNYgzb3CyHCgWPfRCdI\"}}",
-  "Instagram: alcance de 18109161026344031: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AoiWDUEC4OMpPxnMZdfV0XR\"}}",
-  "Instagram: alcance de 18113674243934037: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AKqITvbtQT_0rVpE3vv76CN\"}}",
-  "Instagram: alcance de 18420442810091566: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A84z7OtI4ZMEo811Sr3jIkf\"}}",
-  "Instagram: alcance de 18128527714905843: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A2Do-i3_w9Fu4bBk8YWfM3t\"}}",
-  "Instagram: alcance de 18171909619519319: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AgMNGCmdyWUv_ZEHOdCtRY7\"}}",
-  "Instagram: alcance de 17911889511356531: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A45TEqEHOQgDP__QrgXIC1o\"}}",
-  "Instagram: alcance de 18648536275026733: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AdNK6vtrc_SH8hiqPnjWQXW\"}}",
-  "Instagram: alcance de 18120078947013153: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AYtcHo4tU-odBrEJGPbPWt9\"}}",
-  "Instagram: alcance de 18652540426018579: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AeJcgXkKwVPpXx5lL2mmJjD\"}}",
-  "Instagram: alcance de 18609791707070524: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A0gTkLB--XQ8QwpXiDMtCbx\"}}",
-  "Instagram: alcance de 18180592510453893: 400: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AMWaAG1XHiGc_WWcIuddhwk\"}}"
+  "Instagram: alcance de 18180592510453893: 400: {\"error\":{\"message\":\"Invalid parameter\",\"code\":100,\"type\":\"OAuthException\",\"error_data\":{\"blame_field_specs\":[[\"\"]]},\"error_subcode\":2108006,\"is_transient\":false,\"error_user_msg\":\"El contenido mu"
  ]
 }
