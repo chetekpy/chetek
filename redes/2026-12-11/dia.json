@@ -72,7 +72,7 @@
    "franja": "17",
    "formato": "enlace",
    "id": "2026-12-11-17-enlace",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/honor-x5c-128gb/?ref=facebook&v=2026-12-11-17-enlace",
    "textos": {
     "facebook": "📱 Honor X5C 128GB desde 18 cuotas de Gs. 86.000 👉 https://chetek.pages.dev/p/honor-x5c-128gb/?ref=facebook&v=2026-12-11-17-enlace\n\nAntes de comprar, compará: Chetek compara 7 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n💬 Etiquetá a alguien que lo esté buscando.\n\nPrecios de cada tienda al 11/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/honor-x5c-128gb/?ref=facebook&v=2026-12-11-17-enlace",
@@ -85,7 +85,14 @@
     "https://chetek.pages.dev/redes/2026-12-11/17-enlace/enlace.jpg"
    ],
    "imagen_ig": "https://chetek.pages.dev/redes/2026-12-11/17-enlace/ig.jpg",
-   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-11/17-enlace/historia.jpg"
+   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-11/17-enlace/historia.jpg",
+   "solo_facebook": false,
+   "publicado": [
+    "Facebook (enlace)",
+    "Historia de Facebook"
+   ],
+   "errores": [],
+   "cuando": "2026-12-11T17:45-03:00"
   },
   {
    "producto": {
