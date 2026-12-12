@@ -33,6 +33,8 @@ TIENDAS = {
     # Tienda Móvil: no se suma, mismos productos y precios que Visuar (ver prestashop.py).
     # Credismart: financiera, no publica productos ni precios (10/12/2026).
     "shoppingchina": {"nombre": "Shopping China", "base": "https://shoppingchina.com.py", "recolector": shoppingchina.recolectar},
+    # Agregada el 12/12/2026 (Fenicio, crédito propio "Comprá en cuotas" de 1 a 18 cuotas)
+    "alemaniacell": {"nombre": "Alemania Cell", "base": "https://www.alemaniacell.com", "recolector": fenicio.recolectar_alemaniacell},
     # Casa Arce (casaarce.com.py): sitio "en construcción" el 29/11/2026, sin catálogo ni precios. Revisar más adelante.
     # Electrofácil: descartada (el sitio no responde, 28/11/2026).
 }

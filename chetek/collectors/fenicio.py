@@ -1,4 +1,4 @@
-"""Recolector para tiendas en plataforma Fenicio (Bristol, Tienda Gonzalito).
+"""Recolector para tiendas en plataforma Fenicio (Bristol, Tienda Gonzalito, Alemania Cell).
 
 Fuente: sitemap/catalogo-articulos.xml -> página de cada artículo, que incluye
 un JSON con código, marca, categoría y precio, y un <select> con los planes de
@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 from ..models import Oferta, PlanCuotas
 from .base import a_entero, filtrar_por_categoria, locs
 
-_PLAN_RE = re.compile(r'data-(?:cuotas|numero)="(\d+)"\s+data-precio="([\d.]+)"')
+_PLAN_RE = re.compile(r'(?:data-(?:cuotas|numero)="|value="Cuota_)(\d+)"\s+data-precio="([\d.]+)"')
 _VENTA_RE = re.compile(r'class="precio venta">\s*<span class="sim">PYG</span>\s*<span class="monto">([\d.]+)')
 _LISTA_RE = re.compile(r'class="precio lista">\s*<span class="sim">PYG</span>\s*<span class="monto">([\d.]+)')
 
@@ -70,4 +70,27 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
             print(f"  [{tienda}] error en {u}: {e}")
             continue
         if o:
+            yield o
+
+
+# Alemania Cell nombra sus celulares por marca ("samsung-galaxy-s26-...", "xiaomi-poco-...", "honor-x7e-..."),
+# sin "celular" en la dirección. Se abren esos artículos y se guardan solo los que la tienda pone en "Celulares".
+_CELULAR_POR_MARCA = re.compile(r"^(samsung-galaxy-|xiaomi-|redmi-|poco-|honor-|motorola-|oppo-|google-pixel|nokia-|tecno-|infinix-|realme-)", re.I)
+
+
+def recolectar_alemaniacell(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
+    todas = locs(cliente.get(base + "/sitemap/catalogo-articulos.xml"))
+    urls = filtrar_por_categoria(todas, categorias, _slug)
+    extra = []
+    if "celulares" in categorias:
+        ya = set(urls)
+        extra = [u for u in todas if u not in ya and _CELULAR_POR_MARCA.search(_slug(u))]
+    revisar = set(extra)
+    for u in (urls + extra)[:limite]:
+        try:
+            o = parsear_articulo(cliente.get(u), tienda, u)
+        except Exception as e:  # una página rota no frena el resto
+            print(f"  [{tienda}] error en {u}: {e}")
+            continue
+        if o and (u not in revisar or (o.categoria_tienda or "").startswith("Celulares")):
             yield o
