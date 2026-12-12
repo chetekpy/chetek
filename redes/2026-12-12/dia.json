@@ -105,7 +105,7 @@
    "franja": "20",
    "formato": "enlace",
    "id": "2026-12-12-20-enlace",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/moto-taiga-tl-2g-free-110cc/?ref=facebook&v=2026-12-12-20-enlace",
    "textos": {
     "facebook": "🏍️ Moto Taiga TL 2G FREE 110cc desde 30 cuotas de Gs. 199.000 👉 https://chetek.pages.dev/p/moto-taiga-tl-2g-free-110cc/?ref=facebook&v=2026-12-12-20-enlace\n\nEncontralo más barato: Chetek compara 2 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n🔁 Compartilo con quien lo esté buscando.\n\nPrecios de cada tienda al 11/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/moto-taiga-tl-2g-free-110cc/?ref=facebook&v=2026-12-12-20-enlace",
@@ -118,7 +118,15 @@
     "https://chetek.pages.dev/redes/2026-12-12/20-enlace/enlace.jpg"
    ],
    "imagen_ig": "https://chetek.pages.dev/redes/2026-12-12/20-enlace/ig.jpg",
-   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-12/20-enlace/historia.jpg"
+   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-12/20-enlace/historia.jpg",
+   "solo_facebook": false,
+   "publicado": [
+    "Facebook (enlace)",
+    "Historia de Facebook",
+    "Historia de Instagram"
+   ],
+   "errores": [],
+   "cuando": "2026-12-12T20:25-03:00"
   }
  ]
 }
