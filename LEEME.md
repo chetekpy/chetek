@@ -79,8 +79,11 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
 
 ## Registro en la web
 
-- Para ver las tiendas, la persona deja nombre y celular y marca **una sola casilla**: "Acepto que Chetek guarde mis
-  datos y los productos que miro, y que Chetek y su grupo me ofrezcan sus servicios, según la política de privacidad".
+- Para ver las tiendas, la persona deja nombre y celular y toca el botón. Desde el 12/12/2026 no hay casilla: debajo del
+  botón dice "Al tocar el botón aceptás que Chetek guarde tus datos y los productos que mirás, y que Chetek y su grupo te
+  ofrezcan sus servicios, según la política de privacidad" (no se usa una casilla ya tildada: no vale como consentimiento).
+- **Quien llega de un anuncio** (`?ref=ads-...`) ve gratis la tienda de la cuota más baja del producto del anuncio; el
+  registro queda para ver todas las tiendas y el contado (12/12/2026: de 93 entradas de anuncios, solo 5 abrieron el formulario).
 - Desde el 03/12/2026 (política **v4**) ya no hay casilla aparte para WhatsApp: los avisos por WhatsApp quedan dentro
   de esa aceptación y se explican en `privacidad.html`. Quien se registró con la v3 y no marcó avisos ("Quiere
   alertas: No" en la planilla) **no** recibe WhatsApp.
