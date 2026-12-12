@@ -34,6 +34,17 @@
     "seguidores": 2,
     "alcance": 354
    }
+  },
+  "2026-12-11": {
+   "facebook": {
+    "seguidores": 8,
+    "alcance": 3192,
+    "interacciones": 114
+   },
+   "instagram": {
+    "seguidores": 2,
+    "alcance": 210
+   }
   }
  },
  "piezas": {
@@ -840,7 +851,7 @@
    "texto": "👆 Link en la bio: miralo gratis en chetek.pages.dev",
    "reacciones": 0,
    "comentarios": 0,
-   "alcance": 2,
+   "alcance": 3,
    "guardados": 0,
    "compartidos": 0
   },
@@ -853,9 +864,89 @@
    "alcance": 3,
    "guardados": 0,
    "compartidos": 0
+  },
+  "facebook:1443582385510517_122114646765558110": {
+   "red": "facebook",
+   "fecha": "2026-12-12",
+   "texto": "Psst… solo para cazadores de ofertas 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122114452407558110": {
+   "red": "facebook",
+   "fecha": "2026-12-11",
+   "texto": "Psst… solo para cazadores de ofertas 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122114452173558110": {
+   "red": "facebook",
+   "fecha": "2026-12-11",
+   "texto": "📺 TV Haustec 32\" HATVG1K32KHD desde 18 cuotas de Gs. 64.000 👉 https://chetek.pag",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122114427717558110": {
+   "red": "facebook",
+   "fecha": "2026-12-11",
+   "texto": "📱 Honor X5C 128GB desde 18 cuotas de Gs. 86.000 👉 https://chetek.pages.dev/p/hon",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122114369493558110": {
+   "red": "facebook",
+   "fecha": "2026-12-11",
+   "texto": "Los precios de esta semana 👉 https://chetek.pages.dev/?ref=facebook",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122114368827558110": {
+   "red": "facebook",
+   "fecha": "2026-12-11",
+   "texto": "❄️ Aire Fama Split 12000 BTU On/Off desde 18 cuotas de Gs. 149.000 👉 https://che",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 2
+  },
+  "facebook:1443582385510517_122114278701558110": {
+   "red": "facebook",
+   "fecha": "2026-12-11",
+   "texto": "Psst… solo para cazadores de ofertas 👉 ",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
+  },
+  "facebook:1443582385510517_122114278551558110": {
+   "red": "facebook",
+   "fecha": "2026-12-11",
+   "texto": "📱 Xiaomi POCO C71 128GB desde 18 cuotas de Gs. 59.000 👉 https://chetek.pages.dev",
+   "reacciones": 0,
+   "comentarios": 0,
+   "compartidos": 0,
+   "alcance": 0,
+   "clics": 0
   }
  },
- "actualizada": "2026-12-11T09:05-03:00",
+ "actualizada": "2026-12-12T08:45-03:00",
  "errores": [
   "Instagram: alcance de 18180592510453893: 400: {\"error\":{\"message\":\"Invalid parameter\",\"code\":100,\"type\":\"OAuthException\",\"error_data\":{\"blame_field_specs\":[[\"\"]]},\"error_subcode\":2108006,\"is_transient\":false,\"error_user_msg\":\"El contenido mu"
  ]
