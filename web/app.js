@@ -207,11 +207,12 @@
   function tabla(p) {
     // Solo el crédito propio de la tienda muestra valor de cuota y total, y es lo que se compara (verde).
     // Las cuotas con tarjeta de banco (Nissei, Visuar) dicen la cantidad de cuotas, sin valor ni total.
-    const credito = p.ofertas.filter((o) => !o.conTarjeta);
+    // 12/12: las tiendas sin stock no ganan el verde (la cuota más baja de arriba es solo en stock) y lo dicen.
+    const credito = p.ofertas.filter((o) => !o.conTarjeta && !o.sinStock);
     const totales = credito.map((o) => o.total).filter((x) => x);
     const minT = totales.length ? Math.min(...totales) : null;
     const montoCuota = (o) => { if (o.conTarjeta) return null; const m = /(\d+)\s*x\s*Gs\.?\s*([\d.]+)/i.exec(o.cuota || ""); return m ? +m[2].replace(/\./g, "") : null; };
-    const montos = p.ofertas.map(montoCuota).filter((x) => x != null);
+    const montos = p.ofertas.filter((o) => !o.sinStock).map(montoCuota).filter((x) => x != null);
     const minC = montos.length ? Math.min(...montos) : null;
     const filas = p.ofertas.map((o) => {
       const cuota = o.conTarjeta
@@ -219,10 +220,10 @@
         : (o.tieneCuotas ? esc(o.cuota.replace(" x ", " × ")) : '<span class="t">Sin cuotas</span>');
       const total = o.conTarjeta ? "" : `${o.total ? D.gs(o.total) : ""}${o.recargo != null ? `<div class="t">${o.recargo >= 0 ? "+" : ""}${Math.round(o.recargo)}% vs. contado</div>` : ""}`;
       return `<tr>
-      <td><a href="${esc(o.url)}" target="_blank" rel="noopener nofollow">${esc(o.tiendaNombre)}</a><div class="t">${esc(o.titulo)}</div></td>
+      <td><a href="${esc(o.url)}" target="_blank" rel="noopener nofollow">${esc(o.tiendaNombre)}</a><div class="t">${esc(o.titulo)}</div>${o.sinStock ? '<div class="t"><b>Sin stock</b></div>' : ""}</td>
       <td class="${o.contado === p.mejorContado.contado ? "best" : ""}">${o.lista && o.lista > o.contado ? `<s>${D.gs(o.lista)}</s><br>` : ""}${D.gs(o.contado)}</td>
-      <td class="${minC != null && montoCuota(o) === minC ? "best" : ""}">${cuota}</td>
-      <td class="${!o.conTarjeta && o.total && o.total === minT ? "best" : ""}">${total}</td>
+      <td class="${minC != null && !o.sinStock && montoCuota(o) === minC ? "best" : ""}">${cuota}</td>
+      <td class="${!o.conTarjeta && !o.sinStock && o.total && o.total === minT ? "best" : ""}">${total}</td>
     </tr>`;
     }).join("");
     return `<table class="tabla"><tr><th>Tienda</th><th>Contado</th><th>Cuota más baja</th><th>Total en cuotas</th></tr>${filas}</table>
