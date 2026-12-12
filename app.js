@@ -28,6 +28,10 @@
     return valor;
   })();
 
+  // 12/12: quien llega de un anuncio ve gratis la tienda de la cuota del anuncio (lo que el anuncio promete); el
+  // registro queda para ver todas las tiendas y el contado. Embudo del 10-11/12: 93 entradas, 5 abrieron el formulario.
+  const DESDE_ANUNCIO = /^ads-/.test(origen);
+
   // Cuenta cada paso (entró, abrió el formulario, lo envió) una vez por pestaña, sin datos personales: solo el paso y
   // de dónde llegó. No cuenta a quien ya se había registrado.
   // Robots conocidos (Meta abre los enlaces de los anuncios para revisarlos). Nombres completos y no "bot" a secas:
@@ -135,6 +139,12 @@
           : `<div class="ti">La tienda no publica cuotas</div>`}</div>
       </div>`;
     }
+    if (!registrado() && p.cuotaGancho && DESDE_ANUNCIO && p === FIJO) {
+      return `<div class="mejores bloq">
+        <div class="caja"><div class="et">Cuotas desde</div><div class="pr gancho">${D.gs(p.cuotaGancho.monto)} <small>por mes, ${p.cuotaGancho.n} cuotas</small></div><div class="ti" style="filter:none;color:inherit;user-select:auto">en <b>${esc(p.cuotaGancho.oferta.tiendaNombre)}</b></div></div>
+        <div class="caja"><div class="et">Más barato al contado</div><div class="pr">Gs. ●.●●●.●●●</div><div class="ti">en 🔒 ●●●●●●</div></div>
+      </div>`;
+    }
     if (!registrado() && p.cuotaGancho) {
       // 04/12: la cuota más baja a la vista (es lo que prometen las redes); la tienda y el contado, con registro.
       return `<div class="mejores bloq">
@@ -190,7 +200,7 @@
       ${cajas(p)}
       ${p.ahorro > 0 ? `<div class="ahorro">Entre tiendas hay hasta <b>${D.gs(p.ahorro)}</b> de diferencia al contado.</div>` : ""}
       <div class="detalle"></div>
-      <button class="btn ver" type="button">${reg ? `Ver las ${p.ofertas.length} tiendas` : p.cuotaGancho ? "¿En qué tienda está esa cuota? Ver gratis" : "¿Dónde está más barato? Ver gratis"}</button>
+      <button class="btn ver" type="button">${reg ? `Ver las ${p.ofertas.length} tiendas` : fijo && DESDE_ANUNCIO && p.cuotaGancho ? `Ver las ${p.ofertas.length} tiendas y el contado, gratis` : p.cuotaGancho ? "¿En qué tienda está esa cuota? Ver gratis" : "¿Dónde está más barato? Ver gratis"}</button>
     </article>`;
   }
 
@@ -254,7 +264,8 @@
         ? "Por ahora lo encontramos en una sola tienda. " + (registrado() ? "Mirá el precio 👇" : "¿En cuál y a qué precio? Miralo gratis 👇")
         : (FIJO.cuotaGancho ? `Cuotas desde ${D.gs(FIJO.cuotaGancho.monto)} por mes` : `Desde ${D.gs(FIJO.desde)} al contado`)
         + `, en ${FIJO.ofertas.length} tiendas. ` +
-        (registrado() ? "Mirá en cuál te conviene, al contado y en cuotas 👇" : "¿En cuál? Miralo gratis 👇");
+        (registrado() ? "Mirá en cuál te conviene, al contado y en cuotas 👇"
+          : DESDE_ANUNCIO && FIJO.cuotaGancho ? `La más baja está en ${FIJO.cuotaGancho.oferta.tiendaNombre} 👇` : "¿En cuál? Miralo gratis 👇");
     } else if (!q && !cat) {
       lista = OFERTAS;
       $("titulo").textContent = "Las mejores ofertas de la semana";
@@ -334,6 +345,16 @@
     googleListo = true;
   }
 
+  // 12/12: sin casilla de aceptación (un paso menos). Tocar el botón es aceptar, y el texto está justo debajo.
+  // No se usa una casilla ya tildada: eso no vale como consentimiento. Corre acá para cubrir también las páginas p/<slug>/.
+  (() => {
+    const f = $("form"), chk = f.acepto;
+    if (!chk) return;
+    const texto = chk.closest("label").querySelector("span").innerHTML.replace(/^Acepto que/, "Al tocar el botón aceptás que").replace(/mis datos/, "tus datos").replace(/que miro/, "que mirás").replace(/me ofrezcan/, "te ofrezcan");
+    chk.closest("label").remove();
+    $("enviar").insertAdjacentHTML("afterend", `<div class="nota acepta">${texto}</div>`);
+  })();
+
   const idRegistro = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
   async function registrar(ev) {
     ev.preventDefault();
@@ -344,7 +365,6 @@
     if (f.web.value) return; // trampa para robots
     if (nombre.length < 3) return (err.textContent = "Escribí tu nombre.");
     if (!cel) return (err.textContent = "Revisá el celular: tiene que ser un número de Paraguay, por ejemplo 0981 123 456.");
-    if (!f.acepto.checked) return (err.textContent = "Para seguir, marcá que aceptás la política de privacidad.");
     if (!CFG.REGISTRO_URL) return (err.textContent = "El registro todavía no está habilitado. Volvé a intentar en unos días.");
     const btn = $("enviar");
     btn.disabled = true; btn.textContent = "Enviando...";
