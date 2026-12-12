@@ -20,7 +20,7 @@ Es un programa que visita las páginas web de varias tiendas de Paraguay, anota 
 
 **Chetek recolecta 26 tiendas**:
 
-Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez Gimenez, Electrojet, Sueñolar, Koala, Nissei, Tupi, Electromax, Wilmar Center, Rubén Darío Comercial, Go Home, Big Center, Mecal, **Universo** (agregada el 01/12/2026), **Pits** (Lambaré, crédito propio de 2 a 16 cuotas; agregada el 10/12/2026, entra desde la recolección del viernes 11/12), **Visuar**, **Shopping China**, **Central Shop** y **Hogar Feliz** (agregadas el 10/12/2026, entran desde la recolección del viernes 11/12) y **Alemania Cell** (agregada el 12/12/2026, entra desde la recolección del viernes 18/12).
+Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez Gimenez, Electrojet, Sueñolar, Koala, Nissei, Tupi, Electromax, Wilmar Center, Rubén Darío Comercial, Go Home, Big Center, Mecal, **Universo** (agregada el 01/12/2026), **Pits** (Lambaré, crédito propio de 2 a 16 cuotas; agregada el 10/12/2026, entra desde la recolección del viernes 11/12), **Visuar**, **Shopping China**, **Central Shop** y **Hogar Feliz** (agregadas el 10/12/2026, entran desde la recolección del viernes 11/12) y **Alemania Cell** (agregada el 12/12/2026, entra desde la recolección del martes 15/12).
 
 - **Central Shop**: crédito propio, hasta 18 cuotas con cédula. No vende motos.
 - **Hogar Feliz**: crédito propio, hasta 18 cuotas. No informa stock en el listado.
@@ -33,7 +33,7 @@ Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez
 
 - **Electrofácil quedó descartada**: su página no cargó y no se encontró su tienda online.
 - **Chacomer**: solo se lee la **primera página** de cada categoría, porque las reglas de su sitio web (el archivo llamado robots.txt) no permiten recorrer las páginas siguientes, y Chetek respeta esas reglas. Para sumar más productos, Stefan copia enlaces con el botón `chacomer-boton.html` y los pega en la planilla "Chetek - enlaces de Chacomer" (357 enlaces al 03/12/2026).
-- **Tupi**: bloquea a GitHub (Cloudflare), pero no a la computadora de Stefan. Una tarea de Windows ("Chetek - precios Tupi") lee Tupi el jueves a las 20:00 y sube los precios a GitHub. Si la computadora estaba apagada, lo hace apenas se prende. Los precios de Tupi valen 4 días: si no se actualizan, Tupi queda afuera en vez de mostrar precios viejos.
+- **Tupi**: bloquea a GitHub (Cloudflare), pero no a la computadora de Stefan. Una tarea de Windows ("Chetek - precios Tupi") lee Tupi los lunes y jueves a las 20:00 y sube los precios a GitHub. Si la computadora estaba apagada, lo hace apenas se prende. Los precios de Tupi valen 4 días: si no se actualizan, Tupi queda afuera en vez de mostrar precios viejos.
 
 ## Qué productos compara
 
@@ -68,7 +68,7 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
 
 ## Cuándo se recolectan los precios
 
-- Una vez por semana, **los viernes a las 00:01** (desde el 09/12/2026; antes martes y jueves) (hora de Paraguay), para que termine antes de que se armen las piezas de redes (07:45).
+- Dos veces por semana, **los martes y viernes a las 00:01** (hora de Paraguay; desde el 12/12/2026, del 09/12 al 12/12 solo viernes), para que termine antes de que se armen las piezas de redes (07:45).
 - La recolección va **más despacio**, con pausas entre página y página, para no molestar a las tiendas.
 - Todo corre solo en GitHub. No hace falta tener la computadora prendida.
 - El historial de precios y los reportes se guardan en la rama `datos` del repositorio en GitHub.
