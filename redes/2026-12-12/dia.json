@@ -73,7 +73,7 @@
    "franja": "17",
    "formato": "enlace",
    "id": "2026-12-12-17-enlace",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/oukitel-c68-plus-128gb/?ref=facebook&v=2026-12-12-17-enlace",
    "textos": {
     "facebook": "📱 Oukitel C68 PLUS 128GB desde 18 cuotas de Gs. 83.000 👉 https://chetek.pages.dev/p/oukitel-c68-plus-128gb/?ref=facebook&v=2026-12-12-17-enlace\n\nComprá inteligente: Chetek compara 5 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n📌 Guardalo para cuando vayas a comprar.\n\nPrecios de cada tienda al 11/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/oukitel-c68-plus-128gb/?ref=facebook&v=2026-12-12-17-enlace",
@@ -86,7 +86,15 @@
     "https://chetek.pages.dev/redes/2026-12-12/17-enlace/enlace.jpg"
    ],
    "imagen_ig": "https://chetek.pages.dev/redes/2026-12-12/17-enlace/ig.jpg",
-   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-12/17-enlace/historia.jpg"
+   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-12/17-enlace/historia.jpg",
+   "solo_facebook": false,
+   "publicado": [
+    "Facebook (enlace)",
+    "Historia de Facebook",
+    "Historia de Instagram"
+   ],
+   "errores": [],
+   "cuando": "2026-12-12T16:44-03:00"
   },
   {
    "producto": {
