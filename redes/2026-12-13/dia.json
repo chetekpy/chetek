@@ -74,7 +74,7 @@
    "franja": "17",
    "formato": "enlace",
    "id": "2026-12-13-17-enlace",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/moto-kenton-viva-110cc/?ref=facebook&v=2026-12-13-17-enlace",
    "textos": {
     "facebook": "🏍️ Moto Kenton VIVA 110cc desde 30 cuotas de Gs. 205.000 👉 https://chetek.pages.dev/p/moto-kenton-viva-110cc/?ref=facebook&v=2026-12-13-17-enlace\n\nEncontralo más barato: Chetek compara 5 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n🔁 Compartilo con quien lo esté buscando.\n\nPrecios de cada tienda al 11/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/moto-kenton-viva-110cc/?ref=facebook&v=2026-12-13-17-enlace",
@@ -87,7 +87,14 @@
     "https://chetek.pages.dev/redes/2026-12-13/17-enlace/enlace.jpg"
    ],
    "imagen_ig": "https://chetek.pages.dev/redes/2026-12-13/17-enlace/ig.jpg",
-   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-13/17-enlace/historia.jpg"
+   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-13/17-enlace/historia.jpg",
+   "solo_facebook": false,
+   "publicado": [
+    "Facebook (enlace)",
+    "Historia de Facebook"
+   ],
+   "errores": [],
+   "cuando": "2026-12-13T16:44-03:00"
   },
   {
    "producto": {
