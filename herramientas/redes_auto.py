@@ -453,7 +453,7 @@ FRASES_MARCA = [
     ("¿Dónde está la cuota más baja?", "Comparamos {n} tiendas por vos, gratis"),  # la elegida por Stefan (04/12)
 ]
 HORA_TXT = {f: f"🕐 {f}:00" for f in FRANJAS}
-DONDE_TXT = {"enlace": "Facebook (enlace), Instagram (foto) e historias a la mañana", "marca": "Facebook (enlace a la web)", "reel": "Reel en Instagram y Facebook",
+DONDE_TXT = {"enlace": "Facebook (enlace), Instagram (foto) e historias a la mañana", "marca": "Facebook (foto con enlace a la web)", "reel": "Reel en Instagram y Facebook",
              "carrusel": "Carrusel en Instagram y fotos en Facebook"}
 
 
@@ -653,7 +653,14 @@ def publicar_pieza(pieza, base, cuentas=None):
     pagina, tok_pag, ig, tok = cuentas or cuentas_meta()
     hechos, errores = [], []
     formato = pieza["formato"]
-    if formato in ("enlace", "marca"):
+    if formato == "marca" and pieza.get("imagen_fb"):  # 13/12: foto con el enlace en el texto (más alcance que un enlace)
+        try:
+            graph(f"{pagina}/photos", {"url": pieza["imagen_fb"], "caption": pieza["textos"]["facebook"],
+                                       "access_token": tok_pag})
+            hechos.append("Facebook (foto)")
+        except Exception as e:
+            errores.append(f"Facebook: {e}")
+    elif formato in ("enlace", "marca"):
         try:
             # Que Facebook vuelva a leer la página del producto (imagen y título nuevos) antes de publicar.
             graph("", {"id": pieza["enlace"], "scrape": "true", "access_token": tok_pag})
@@ -853,7 +860,9 @@ def publicar_marca(base, chat, ahora, publicar_fn=None):
     f.write_text(json.dumps({"ultima": hora}), encoding="utf-8")  # antes de publicar: nunca dos en el mismo horario
     titulo = FRASES_MARCA[0][0] if mid == MARCA_ID else MARCA_SECRETO[1]
     enlace = f"{SITIO}/m/{mid}/?h={ahora.strftime('%d%H')}"
-    pieza = {"formato": "marca", "enlace": enlace, "textos": {"facebook": f"{titulo} 👉 {enlace}"}}
+    foto = "ig.jpg" if (base / "m" / mid / "ig.jpg").exists() else "og.jpg"  # la vertical ocupa más pantalla
+    pieza = {"formato": "marca", "enlace": enlace, "imagen_fb": f"{SITIO}/m/{mid}/{foto}",
+             "textos": {"facebook": f"{titulo} 👉 {enlace}"}}
     if mid != MARCA_ID and turno == SECRETO_IG_HORA and ahora.weekday() == SECRETO_IG_DIA:
         pieza["imagen_ig"] = f"{SITIO}/m/{mid}/ig.jpg"
         pieza["textos"]["instagram"] = ("🤫 Psst… solo para cazadores de ofertas.\n\nComparamos contado y cuotas de "
