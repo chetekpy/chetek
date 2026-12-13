@@ -391,6 +391,23 @@ def test_marca_sale_solo_secreto(tmp_path):
     assert llamadas[-1]["imagen_ig"].endswith("/m/olfita/ig.jpg") and "link en la bio" in llamadas[-1]["textos"]["instagram"]
 
 
+def test_marca_sale_como_foto_en_facebook(tmp_path, monkeypatch):
+    """13/12: la pieza de marca sale en Facebook como foto, con el enlace en el texto (antes, publicación de enlace)."""
+    (tmp_path / "m" / "olfita").mkdir(parents=True)
+    (tmp_path / "m" / "olfita" / "index.html").write_text("x", encoding="utf-8")
+    (tmp_path / "m" / "olfita" / "ig.jpg").write_bytes(b"x")
+    piezas = []
+    redes_auto.publicar_marca(tmp_path, 1, hora(7, 5), lambda pieza, base: piezas.append(pieza) or (["ok"], []))
+    assert piezas[0]["imagen_fb"].endswith("/m/olfita/ig.jpg")
+    g = Graph()
+    monkeypatch.setattr(redes_auto, "graph", g)
+    hechos, errores = redes_auto.publicar_pieza(piezas[0], tmp_path, _cuentas())
+    assert errores == [] and hechos == ["Facebook (foto)"]
+    ruta, datos = g.llamadas[0]
+    assert ruta == "PAG/photos" and datos["url"] == piezas[0]["imagen_fb"]
+    assert piezas[0]["enlace"] in datos["caption"] and len(g.llamadas) == 1
+
+
 def test_historias_en_facebook_e_instagram(monkeypatch):
     """04/12: la pieza de la mañana sale además como historia en Facebook e Instagram."""
     g = Graph()
