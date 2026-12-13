@@ -105,7 +105,7 @@
    "franja": "20",
    "formato": "enlace",
    "id": "2026-12-13-20-enlace",
-   "estado": "pendiente",
+   "estado": "publicada",
    "enlace": "https://chetek.pages.dev/p/honor-x7c-8-256gb/?ref=facebook&v=2026-12-13-20-enlace",
    "textos": {
     "facebook": "📱 Honor X7C 8 256GB desde 12 cuotas de Gs. 99.000 👉 https://chetek.pages.dev/p/honor-x7c-8-256gb/?ref=facebook&v=2026-12-13-20-enlace\n\nTu próxima compra, al mejor precio: Chetek compara 2 tiendas de Paraguay por vos y te muestra dónde te conviene, al contado y en cuotas.\n\n💬 ¿Qué estás por comprar? Contanos en los comentarios.\n\nPrecios de cada tienda al 11/12/2026; pueden cambiar, confirmá antes de comprar.\n\nMiralo gratis 👇\nhttps://chetek.pages.dev/p/honor-x7c-8-256gb/?ref=facebook&v=2026-12-13-20-enlace",
@@ -118,7 +118,14 @@
     "https://chetek.pages.dev/redes/2026-12-13/20-enlace/enlace.jpg"
    ],
    "imagen_ig": "https://chetek.pages.dev/redes/2026-12-13/20-enlace/ig.jpg",
-   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-13/20-enlace/historia.jpg"
+   "imagen_historia": "https://chetek.pages.dev/redes/2026-12-13/20-enlace/historia.jpg",
+   "solo_facebook": false,
+   "publicado": [
+    "Facebook (enlace)",
+    "Historia de Facebook"
+   ],
+   "errores": [],
+   "cuando": "2026-12-13T19:37-03:00"
   }
  ]
 }
