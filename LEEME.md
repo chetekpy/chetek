@@ -121,7 +121,9 @@ Chetek y WorkIN son **proyectos separados**. WorkIN solo **lee** los precios de 
 
 ## Redes (Facebook e Instagram)
 
-El agente de redes corre solo en GitHub (`redes-agente.yml`). Desde el 05/12/2026 (PR #64):
+**Desde el 14/12/2026 el agente de redes está apagado.** Las publicaciones se cargan a mano desde el navegador (Business Suite para Facebook e Instagram, TikTok Studio, YouTube Studio): una pieza por día (memes locales, "¡BAJÓ!" con fecha, listas para guardar), con fotos reales de los productos y Olfita y Lupi como las que buscan ofertas, nunca las que compran. Cada video va a las cuatro redes. Antes de publicar se verifican en vivo los precios que muestra la pieza.
+
+Lo que sigue describe cómo funcionaba el agente (`redes-agente.yml`), del 05/12/2026 (PR #64) al 14/12/2026:
 
 - **Productos:** 4 por día, una vez cada uno, a las 10, 13, 17 y 20 h. En Facebook es un enlace a la página del producto; en Instagram, historia de los 4 y foto solo del de las 10 h (desde el 10/12/2026).
 - **Pieza de marca:** 2 por día en Facebook, a las 7 y 19 h (desde el 10/12/2026), como foto con el enlace en el texto (desde el 13/12; las de producto salen como enlace); la de las 19 sale también en Instagram, solo los domingos (es siempre la misma imagen). Si GitHub arranca tarde, sale hasta 4 horas después.
@@ -135,7 +137,7 @@ El agente de redes corre solo en GitHub (`redes-agente.yml`). Desde el 05/12/202
 
 ## Anuncios pagados (Meta)
 
-- **Primera prueba:** del 10/12/2026 a las 13:00 al 24/12/2026 a las 13:00. USD 3 por día, con un límite de USD 42 más IVA. Mujeres de 25 a 55 años, en Paraguay.
+- **Primera prueba:** del 10/12/2026 a las 13:00, pausada el 14/12/2026 (iba a durar hasta el 24/12). USD 3 por día, con un límite de USD 42 más IVA. Mujeres de 25 a 55 años, en Paraguay.
 - **Tres anuncios con Olfita y Lupi:** celular y heladera (video con voz y música original) y lavarropas (imagen). Cada uno abre la página de su producto.
 - **Cómo se mide:** por el origen del registro en la planilla (`ads-celular`, `ads-heladera`, `ads-lavarropas`). La web no tiene píxel de Meta.
 - **Dónde se pierde la gente:** pestaña "Embudo" de la planilla: por día y por origen, cuántos entraron, abrieron el formulario y lo enviaron (sin datos personales; no cuenta a quien ya está registrado). "Entraron" suma solo si la persona toca, desliza o escribe, o tiene la página a la vista 5 segundos; no cuenta robots conocidos. Los números anteriores a este cambio (10/12/2026) incluyen cargas de un instante y no se comparan con los nuevos.
@@ -143,6 +145,7 @@ El agente de redes corre solo en GitHub (`redes-agente.yml`). Desde el 05/12/202
 - **Al terminar:** 28 registros o más, seguir; de 14 a 27, cambiar las piezas o el formulario; menos de 14, cortar.
 - **Después de cada recolección:** revisar las tres cuotas. Si una cambió, pausar ese anuncio y corregirlo.
 - En la web, después de registrarse, se destaca la misma cuota que promete el anuncio (la más baja con crédito de la tienda, en stock). Las cuotas con tarjeta de banco van debajo.
+- **Segunda campaña, "Chetek registro dic 2026" (desde el 14/12/2026 hasta el 24/12):** formulario instantáneo de Meta (nombre y celular ya cargados del perfil, un toque), USD 3 por día, mujeres de 25 a 55 en Paraguay. Tres anuncios: meme de chat (la misma heladera con Gs. 2.088.000 de diferencia), "¡BAJÓ!" del lavarropas y la lista de celulares de menos de Gs. 100.000 por mes. Los contactos pasan solos a la planilla cada 15 minutos (`traerLeadsMeta()` en `registro/apps-script.gs`, PR #118), con origen `ads-form-<anuncio>`.
 
 ## Siguiente paso
 
