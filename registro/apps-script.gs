@@ -131,6 +131,103 @@ function correoGoogle(token) {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Registros del formulario instantáneo de Meta (anuncios de "Clientes potenciales").
+// Cada 15 minutos lee los contactos nuevos de los formularios de la página y los anota en "Registros",
+// con origen ads-form-<anuncio> (ej. "Form meme" → ads-form-meme) y el ID "meta-<id del contacto>" para no repetir.
+// Token: Configuración del proyecto → Propiedades del script → META_TOKEN_LEADS (usuario del sistema chetek-n8n,
+// con leads_retrieval, pages_show_list, pages_read_engagement, pages_manage_ads y ads_read). Nunca en el repositorio.
+// Para encenderlo: ejecutar una vez activarLeadsMeta() desde el editor.
+// ---------------------------------------------------------------------------
+const PAGINA_META = "1443582385510517"; // página de Facebook de Chetek
+const GRAPH_META = "https://graph.facebook.com/v21.0/";
+const POLITICA_FORM = "v6-2026-12"; // versión de la política vigente cuando se armó el formulario
+
+function activarLeadsMeta() {
+  ScriptApp.getProjectTriggers().filter((t) => t.getHandlerFunction() === "traerLeadsMeta").forEach((t) => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger("traerLeadsMeta").timeBased().everyMinutes(15).create();
+  traerLeadsMeta();
+}
+
+function graphMeta(ruta, token) {
+  const r = UrlFetchApp.fetch(GRAPH_META + ruta + (ruta.indexOf("?") < 0 ? "?" : "&") + "access_token=" + encodeURIComponent(token), { muteHttpExceptions: true });
+  const d = JSON.parse(r.getContentText());
+  if (d.error) throw new Error("Meta: " + d.error.message);
+  return d;
+}
+
+// Lee todos los formularios de la página y anota los contactos que todavía no están (por ID).
+function traerLeadsMeta() {
+  const tokenSistema = PropertiesService.getScriptProperties().getProperty("META_TOKEN_LEADS");
+  if (!tokenSistema) throw new Error("Falta META_TOKEN_LEADS en las propiedades del script.");
+  const tokenPagina = graphMeta(PAGINA_META + "?fields=access_token", tokenSistema).access_token;
+  const formularios = graphMeta(PAGINA_META + "/leadgen_forms?fields=id,name&limit=100", tokenPagina).data || [];
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const libro = SpreadsheetApp.openById(PLANILLA_ID);
+    const hoja = libro.getSheetByName(HOJA) || libro.insertSheet(HOJA);
+    if (hoja.getLastRow() === 0) { hoja.appendRow(COLUMNAS); hoja.setFrozenRows(1); }
+    const n = hoja.getLastRow() - 1;
+    const ids = new Set(n > 0 ? hoja.getRange(2, COLUMNAS.length, n, 1).getValues().map((f) => String(f[0])) : []);
+    const nuevas = [];
+    formularios.forEach((form) => {
+      let ruta = form.id + "/leads?fields=id,created_time,field_data,ad_name,is_organic&limit=100";
+      while (ruta) {
+        const d = graphMeta(ruta, tokenPagina);
+        (d.data || []).forEach((lead) => {
+          const id = "meta-" + lead.id;
+          if (ids.has(id)) return;
+          ids.add(id);
+          nuevas.push(filaLead(lead, id));
+        });
+        const sig = d.paging && d.paging.next;
+        ruta = sig ? sig.replace(GRAPH_META, "").replace(/([?&])access_token=[^&]*&?/, "$1") : "";
+      }
+    });
+    nuevas.sort((a, b) => a[0] - b[0]);
+    if (nuevas.length) hoja.getRange(hoja.getLastRow() + 1, 1, nuevas.length, COLUMNAS.length).setValues(nuevas);
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// Convierte un contacto de Meta en una fila con las mismas columnas que los registros de la web.
+// Meta nombra los campos según el idioma del formulario (full_name o nombre_completo, phone_number o número_de_teléfono)
+// y manda también el parámetro de seguimiento (origen = ads-form): se reconocen por nombre.
+function filaLead(lead, id) {
+  const sinTilde = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const campos = {};
+  (lead.field_data || []).forEach((c) => { campos[sinTilde(c.name)] = (c.values || []).join(", "); });
+  const clave = (re) => Object.keys(campos).find((k) => re.test(k));
+  const kNombre = clave(/full_name|nombre/);
+  const kCel = clave(/phone|telefono|celular/);
+  const kCorreo = clave(/email|correo/);
+  const kOrigen = clave(/^origen$|^ref$/);
+  let cel = String(campos[kCel] || "").replace(/\D/g, "");
+  if (/^09\d{8}$/.test(cel)) cel = "595" + cel.slice(1);
+  if (/^9\d{8}$/.test(cel)) cel = "595" + cel;
+  const valido = /^5959\d{8}$/.test(cel);
+  const producto = Object.keys(campos).filter((k) => [kNombre, kCel, kCorreo, kOrigen].indexOf(k) < 0).map((k) => campos[k]).join(", ");
+  const anuncio = sinTilde(lead.ad_name || "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const base = campos[kOrigen] || "ads-form";
+  const origen = lead.is_organic ? base + "-organico" : base + (anuncio ? "-" + anuncio.replace(/^form-/, "") : "");
+  return [
+    new Date(lead.created_time),
+    texto(campos[kNombre], 80),
+    valido ? "'0" + cel.slice(3) : texto(campos[kCel], 30),
+    valido ? "https://wa.me/" + cel : "",
+    "Sí", // el formulario promete avisar cuando baje lo que busca
+    "Sí", // el formulario se envía aceptando la política de privacidad
+    texto(producto, 120),
+    origen,
+    POLITICA_FORM,
+    texto(campos[kCorreo], 120),
+    id,
+  ];
+}
+
 // Evita que un texto empiece con =, +, - o @ (la planilla lo tomaría como fórmula).
 function texto(s, max) {
   return String(s || "").replace(/[\r\n\t]+/g, " ").trim().slice(0, max).replace(/^[=+\-@]/, "'$&");
