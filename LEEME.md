@@ -121,7 +121,9 @@ Chetek y WorkIN son **proyectos separados**. WorkIN solo **lee** los precios de 
 
 ## Redes (Facebook e Instagram)
 
-El agente de redes corre solo en GitHub (`redes-agente.yml`). Desde el 05/12/2026 (PR #64):
+**Desde el 14/12/2026 el agente de redes está apagado** (`gh workflow disable "Agente de redes"`; se vuelve a prender con `gh workflow enable "Agente de redes" -R chetekpy/chetek`). Lo reemplaza una pieza por día cargada a mano desde el navegador (Business Suite, TikTok Studio y YouTube Studio), con fotos reales de productos y un llamado a registrarse que se lea con calma. **Las redes quedaron en pausa** desde el cierre del 14/12 hasta que Stefan avise. Lo que sigue describe cómo funcionaba el agente, por si se vuelve a prender.
+
+Hasta el 14/12/2026 el agente de redes corría solo en GitHub (`redes-agente.yml`). Desde el 05/12/2026 (PR #64):
 
 - **Productos:** 4 por día, una vez cada uno, a las 10, 13, 17 y 20 h. En Facebook es un enlace a la página del producto; en Instagram, historia de los 4 y foto solo del de las 10 h (desde el 10/12/2026).
 - **Pieza de marca:** 2 por día en Facebook, a las 7 y 19 h (desde el 10/12/2026), como foto con el enlace en el texto (desde el 13/12; las de producto salen como enlace); la de las 19 sale también en Instagram, solo los domingos (es siempre la misma imagen). Si GitHub arranca tarde, sale hasta 4 horas después.
