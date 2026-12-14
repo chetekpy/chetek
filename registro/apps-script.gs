@@ -194,27 +194,36 @@ function traerLeadsMeta() {
 }
 
 // Convierte un contacto de Meta en una fila con las mismas columnas que los registros de la web.
+// Meta nombra los campos según el idioma del formulario (full_name o nombre_completo, phone_number o número_de_teléfono)
+// y manda también el parámetro de seguimiento (origen = ads-form): se reconocen por nombre.
 function filaLead(lead, id) {
+  const sinTilde = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const campos = {};
-  (lead.field_data || []).forEach((c) => { campos[c.name] = (c.values || []).join(", "); });
-  let cel = String(campos.phone_number || "").replace(/\D/g, "");
+  (lead.field_data || []).forEach((c) => { campos[sinTilde(c.name)] = (c.values || []).join(", "); });
+  const clave = (re) => Object.keys(campos).find((k) => re.test(k));
+  const kNombre = clave(/full_name|nombre/);
+  const kCel = clave(/phone|telefono|celular/);
+  const kCorreo = clave(/email|correo/);
+  const kOrigen = clave(/^origen$|^ref$/);
+  let cel = String(campos[kCel] || "").replace(/\D/g, "");
   if (/^09\d{8}$/.test(cel)) cel = "595" + cel.slice(1);
   if (/^9\d{8}$/.test(cel)) cel = "595" + cel;
   const valido = /^5959\d{8}$/.test(cel);
-  const producto = Object.keys(campos).filter((k) => ["full_name", "phone_number", "email"].indexOf(k) < 0).map((k) => campos[k]).join(", ");
-  const anuncio = String(lead.ad_name || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const origen = lead.is_organic ? "ads-form-organico" : "ads-form" + (anuncio ? "-" + anuncio.replace(/^form-/, "") : "");
+  const producto = Object.keys(campos).filter((k) => [kNombre, kCel, kCorreo, kOrigen].indexOf(k) < 0).map((k) => campos[k]).join(", ");
+  const anuncio = sinTilde(lead.ad_name || "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const base = campos[kOrigen] || "ads-form";
+  const origen = lead.is_organic ? base + "-organico" : base + (anuncio ? "-" + anuncio.replace(/^form-/, "") : "");
   return [
     new Date(lead.created_time),
-    texto(campos.full_name, 80),
-    valido ? "'0" + cel.slice(3) : texto(campos.phone_number, 30),
+    texto(campos[kNombre], 80),
+    valido ? "'0" + cel.slice(3) : texto(campos[kCel], 30),
     valido ? "https://wa.me/" + cel : "",
     "Sí", // el formulario promete avisar cuando baje lo que busca
     "Sí", // el formulario se envía aceptando la política de privacidad
     texto(producto, 120),
     origen,
     POLITICA_FORM,
-    texto(campos.email, 120),
+    texto(campos[kCorreo], 120),
     id,
   ];
 }
