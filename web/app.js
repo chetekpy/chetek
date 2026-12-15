@@ -17,6 +17,22 @@
     fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", body: datos }).catch(() => {});
   }
   const params = new URLSearchParams(location.search);
+  // 15/12: final del anuncio "¡Ayudala!" (juego en pausa). Acá llega el botón del formulario de Meta ya enviado: se ve a
+  // Olfita vencer a Precio Caro y no se vuelven a pedir los datos. El parámetro se borra de la dirección para que, si la
+  // persona comparte el enlace, quien lo abra se registre como siempre.
+  if (params.get("final") === "olfita" && $("buscadorcaja")) {
+    try { if (!registrado()) localStorage.setItem(CLAVE, JSON.stringify({ t: Date.now(), cel: "" })); } catch {}
+    const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $("buscadorcaja").insertAdjacentHTML("beforebegin", `<section class="final">
+      <video src="img/final-olfita.mp4" poster="img/final-olfita.webp" width="720" height="480" muted playsinline ${quieto ? "controls" : "autoplay"} aria-label="Olfita vence a Precio Caro"></video>
+      <h2>¡Salvaste a Olfita!</h2>
+      <p>Precio Caro salió corriendo. Ya tenés tu registro: buscá lo que querés comprar y mirá dónde está más barato.</p>
+    </section>`);
+    document.body.classList.add("confinal");
+    const limpia = new URLSearchParams(location.search);
+    limpia.delete("final");
+    history.replaceState(null, "", location.pathname + (limpia.toString() ? "?" + limpia : "") + location.hash);
+  }
   // De dónde llegó la persona. Se recuerda hasta cerrar la pestaña: si pasa a otra página de Chetek antes de
   // registrarse, no se pierde el ?ref= del anuncio o de la red.
   const origen = (() => {
