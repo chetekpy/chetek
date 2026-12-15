@@ -7,7 +7,7 @@
     tupi: "Tupi", electromax: "Electromax", wilmar: "Wilmar Center", rubendario: "Rubén Darío Comercial",
     gohome: "Go Home", bigcenter: "Big Center", mecal: "Mecal", universo: "Universo", pits: "Pits",
     visuar: "Visuar", shoppingchina: "Shopping China", centralshop: "Central Shop", hogarfeliz: "Hogar Feliz",
-    alemaniacell: "Alemania Cell",
+    alemaniacell: "Alemania Cell", reimpex: "Reimpex",
   };
   const CATEGORIAS = {
     celulares: "Celulares", televisores: "Televisores", heladeras: "Heladeras",
