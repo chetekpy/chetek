@@ -91,3 +91,10 @@ a.marca{color:inherit;text-decoration:none}
 .ficha .destacado .ver{font-size:17px;padding:14px}
 .ficha .destacado .ahorro,.ficha .destacado .detalle{order:1}
 @media(max-width:480px){.ficha .cab{padding-top:12px;padding-bottom:10px}.ficha .cab p{display:none}}
+.final{margin-top:-34px;background:#fff;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.08);overflow:hidden;text-align:center;position:relative;z-index:2}
+.final video{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;background:#8fd6a4}
+.final h2{margin:14px 14px 4px;font-size:24px;color:var(--verde-osc)}
+.final p{margin:0 14px 16px;font-size:16px}
+.confinal .buscador{margin-top:14px}
+.confinal .olfita{display:none}
+.confinal .cab p{display:none}
