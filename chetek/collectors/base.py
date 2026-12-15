@@ -6,12 +6,12 @@ from typing import Iterable
 
 # Patrones de URL (slug) para no descargar todo el catálogo en el prototipo.
 SLUG_CATEGORIAS = {
-    "celulares": re.compile(r"^(celular|smartphone|iphone)", re.I),
+    "celulares": re.compile(r"^(telefono-)?(celular|smartphone|iphone)", re.I),
     "televisores": re.compile(r"^(tv|televisor|smart-tv)(-|$)", re.I),
     "heladeras": re.compile(r"^(heladera|refrigerador)", re.I),
     "lavarropas": re.compile(r"^(lavarropa|lavasecarropa|lava-y-seca|lavadora)", re.I),
     "motos": re.compile(r"^(moto|motocicleta|motoneta|scooter|cuatriciclo)(-|$)", re.I),
-    "sommiers": re.compile(r"^(sommier|somier|colchon|juego-de-sommier)", re.I),
+    "sommiers": re.compile(r"^(sommier|somier|colchon|juego-de-somm?ier)", re.I),
     # Aires (03/12/2026): "aire-acondicionado-...", "split-haier-...", "aa-split-...", "aire-portatil-..."
     "aires": re.compile(r"^(?!aire-libre)(aires?|aa|split|acondicionador(es)?-de-aire|acond-de-aire)(-|$)", re.I),
     # Muebles (Stefan, 30/11/2026): living, dormitorio, comedor, oficina. Sin "mesa de planchar", "banco de pesas",

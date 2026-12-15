@@ -526,6 +526,17 @@ def test_motos_slug_motoneta():
     assert not SLUG_CATEGORIAS["motos"].search("motosierra-stihl-ms-180")
 
 
+def test_slug_telefono_celular_y_juego_de_somier():
+    """Electroban (15/12/2026): "telefono-celular-..." y "juego-de-somier-..." quedaban afuera."""
+    from chetek.collectors.base import SLUG_CATEGORIAS
+    cel, som = SLUG_CATEGORIAS["celulares"], SLUG_CATEGORIAS["sommiers"]
+    assert all(cel.search(s) for s in ["telefono-celular-xiaomi-redmi-15c-8256gb", "celular-samsung-a07", "iphone-15"])
+    assert not any(cel.search(s) for s in ["telefono-inalambrico-panasonic", "telefono-fijo-intelbras",
+                                           "soporte-para-telefono-celular"])
+    assert all(som.search(s) for s in ["juego-de-somier-emotion-colchones-parana", "juego-de-sommier-parana"])
+    assert not som.search("juego-de-sabanas-queen")
+
+
 def test_alex_moto_star_listado():
     from chetek.collectors.porta import oferta_moto
     s = {"nombre": "XRM 150", "codigo_articulo": "XRM150-CKD", "getPrecio": 8650000, "precio_lista": 9422000,
