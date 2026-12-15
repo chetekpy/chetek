@@ -24,7 +24,7 @@ MARCAS = [
     # motos
     "kenton", "yamaha", "honda", "suzuki", "leopard", "star", "taiga", "motomel", "kawasaki", "bajaj",
     "tvs", "zanella", "mondial", "keller", "buler", "kymco", "royal", "benelli", "cfmoto", "hero", "vince",
-    "voge", "morbidelli", "smartfy", "biemme", "motostar",
+    "voge", "morbidelli", "smartfy", "biemme", "motostar", "maruti", "qjmotor",
     # sommiers
     "koala", "suenolar", "parana", "inducol", "simmons", "king koil", "piero", "gani", "nogal", "probel",
     "ortobom", "castor", "cannon", "dormilona", "dreams", "superspuma",

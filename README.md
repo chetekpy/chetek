@@ -32,6 +32,7 @@ Categorías: celulares, televisores, heladeras, lavarropas, motos, sommiers y mu
 | Central Shop | propio | sitemap + ficha (JSON-LD y lista de planes; ~240 fichas, unos 12 min). robots.txt prohíbe `/api/` y `?q=` | propias (hasta 18 cuotas) |
 | Hogar Feliz | propio | listados `/catalogo/<nombre>-c<id>` y `.2`, `.3`... (20 por página), sin abrir fichas. Sin robots.txt ni dato de stock | propias (hasta 18 cuotas, todas en el listado) |
 | Alemania Cell | Fenicio | sitemap + ficha (como Bristol). Sus celulares no dicen "celular" en la dirección: se abren los de marca (Samsung Galaxy, Xiaomi, Honor...) y se guardan los de la categoría "Celulares" | propias (selector "Comprá en cuotas", 1 a 18) |
+| Reimpex | Porta Agencia Web | catálogo entero de `/get-productos` (256 artículos); quedan las categorías de motos (10 a 14), nombradas por `modelo` para juntar los colores. Existencia siempre 0 = sin dato de stock | propias (30 o 37 cuotas); con "entrega mínima" va solo el contado |
 | Visuar | PrestaShop | listados de categoría `?page=N` (24 por página), sin abrir fichas. Solo lo que está en stock | con tarjeta, sin intereses (la promo del listado) |
 | Shopping China | Rails propio | listados `/electronicos/celulares?page=N`. No vende heladeras, lavarropas ni motos | no publica (solo un banner) |
 | ~~Tienda Móvil~~ | PrestaShop | no se suma: mismos productos y precios que Visuar (10/12/2026) | |
