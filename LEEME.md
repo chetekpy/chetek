@@ -18,13 +18,14 @@ Es un programa que visita las páginas web de varias tiendas de Paraguay, anota 
 
 ## Las tiendas
 
-**Chetek recolecta 26 tiendas**:
+**Chetek recolecta 27 tiendas**:
 
-Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez Gimenez, Electrojet, Sueñolar, Koala, Nissei, Tupi, Electromax, Wilmar Center, Rubén Darío Comercial, Go Home, Big Center, Mecal, **Universo** (agregada el 01/12/2026), **Pits** (Lambaré, crédito propio de 2 a 16 cuotas; agregada el 10/12/2026, entra desde la recolección del viernes 11/12), **Visuar**, **Shopping China**, **Central Shop** y **Hogar Feliz** (agregadas el 10/12/2026, entran desde la recolección del viernes 11/12) y **Alemania Cell** (agregada el 12/12/2026, entra desde la recolección del martes 15/12).
+Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez Gimenez, Electrojet, Sueñolar, Koala, Nissei, Tupi, Electromax, Wilmar Center, Rubén Darío Comercial, Go Home, Big Center, Mecal, **Universo** (agregada el 01/12/2026), **Pits** (Lambaré, crédito propio de 2 a 16 cuotas; agregada el 10/12/2026, entra desde la recolección del viernes 11/12), **Visuar**, **Shopping China**, **Central Shop** y **Hogar Feliz** (agregadas el 10/12/2026, entran desde la recolección del viernes 11/12), **Alemania Cell** (agregada el 12/12/2026, entra desde la recolección del martes 15/12) y **Reimpex** (agregada el 15/12/2026, entra desde la recolección del viernes 18/12).
 
 - **Central Shop**: crédito propio, hasta 18 cuotas con cédula. No vende motos.
 - **Hogar Feliz**: crédito propio, hasta 18 cuotas. No informa stock en el listado.
 - **Alemania Cell**: crédito propio ("Comprá en cuotas"), de 1 a 18 cuotas. Celulares, televisores y audio; no vende heladeras, lavarropas ni motos.
+- **Reimpex**: solo motos (Leopard, Maruti, QJMotor y Royal Enfield), en 30 o 37 cuotas propias. No informa stock. Las Royal Enfield piden una entrega mínima (de Gs. 5 a 20 millones) además de las cuotas: se guarda solo el contado, para no mostrar una cuota que no se puede comparar. Al 15/12/2026, ninguna otra tienda de Chetek vende estas marcas, así que salen en "Solo en 1 tienda".
 - **Visuar**: cuotas sin intereses con tarjeta de banco (como Nissei). Se guarda solo lo que está en stock.
 - **Shopping China**: solo precio al contado (las cuotas están en una imagen). Celulares, televisores, aires y audio.
 - **Tienda Móvil**: no se suma, porque tiene los mismos productos y precios que Visuar. **Credismart**: no publica precios.

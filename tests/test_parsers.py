@@ -537,6 +537,54 @@ def test_slug_telefono_celular_y_juego_de_somier():
     assert not som.search("juego-de-sabanas-queen")
 
 
+def _reimpex(id, nombre, modelo, marca, cat, resumen="", n=30, monto=399000, precio=9990000):
+    return {"id": id, "nombre": nombre, "modelo": modelo, "codigo_articulo": f"C{id}", "getPrecio": precio,
+            "getPrecioAnterior": 0, "existencia": 0, "url_ver": f"https://www.reimpex.com.py/x/producto/{id}/y",
+            "cuotas": [{"cantidad": n, "monto_cuota": monto}],
+            "producto": {"categoria_id": cat, "marca": {"nombre": marca}, "resumen": resumen}}
+
+
+def test_reimpex():
+    """15/12/2026: solo motos; sin stock informado; con entrega mínima la cuota no se compara."""
+    from chetek.collectors.porta import ofertas_reimpex
+    entrega = "<p>Sujeto\r\na entrega mínima de Gs. 5.000.000</p>"
+    os_ = ofertas_reimpex([
+        _reimpex(1, "HT 200 BA NEGRO", "HT 200 BA", "LEOPARD", 10),
+        _reimpex(5, "HB 110 BUZZ A MARUTI AZUL", "HB 110 BUZZ A MARUTI", "MARUTI", 11),
+        _reimpex(18, "HB 110 BUZZ LUXURY BLANCO", "HB 110 LUXURY", "LEOPARD", 11),
+        _reimpex(295, "HB110 BUZZ LUXURY PLUS ROJO", "HB 110 LUXURY", "LEOPARD", 11),
+        _reimpex(73, "SRV 350 BLANCO", "SRV 350 (QJ350-12E)", "QJMOTOR", 14, "*Sujeto a entrega de la primera cuota", 37),
+        _reimpex(123, "HUNTER 350 REBEL BLUE", "HUNTER 350", "ROYAL ENFIELD", 14, entrega, 37, 996000),
+        _reimpex(297, "HUNTER 350 TOKYO BLACK", "HUNTER 350", "ROYAL ENFIELD", 14, "", 37, 996000),
+        _reimpex(91, "CASCO QJMOTOR RR", "CASCO QJMOTOR RR", "QJMOTOR", 40),
+    ], "reimpex")
+    o = {x.sku_tienda: x for x in os_}
+    assert [x.titulo for x in os_] == [
+        "Moto Leopard HT 200 BA", "Moto Maruti HB 110 BUZZ A", "Moto Leopard HB 110 LUXURY",
+        "Moto Leopard HB 110 LUXURY PLUS", "Moto Qjmotor SRV 350", "Moto Royal Enfield HUNTER 350",
+        "Moto Royal Enfield HUNTER 350"]
+    assert all(x.en_stock is None for x in os_)
+    assert (o["C1"].precio_contado, o["C1"].planes[0].n_cuotas, o["C1"].planes[0].monto_cuota) == (9990000, 30, 399000)
+    assert o["C73"].planes and o["C73"].nota_cuotas is None
+    # el color sin la aclaración hereda la entrega mínima de su modelo
+    for c in ("C123", "C297"):
+        assert o[c].planes == [] and o[c].nota_cuotas == "En cuotas, con entrega mínima de Gs. 5.000.000"
+
+
+def test_reimpex_sin_foto():
+    from chetek.collectors.porta import ofertas_reimpex
+    s = {**_reimpex(1, "HT 200 BA AZUL", "HT 200 BA", "LEOPARD", 10),
+         "primera_imagen": "https://www.reimpex.com.py/assets_template/img/image_placeholder.jpg"}
+    assert ofertas_reimpex([s], "reimpex")[0].imagen is None
+
+
+def test_reimpex_atributos():
+    a = atributos("Moto Leopard HT 200 BA", "Leopard")
+    assert (a.categoria, a.marca, a.capacidad, a.modelo_tokens) == ("motos", "leopard", 200, ("ht", "ba"))
+    assert atributos("Moto Maruti HB 110 BUZZ A", "Maruti").marca == "maruti"
+    assert atributos("Moto Qjmotor SRK 600", "Qjmotor").modelo_tokens == ("srk",)
+
+
 def test_alex_moto_star_listado():
     from chetek.collectors.porta import oferta_moto
     s = {"nombre": "XRM 150", "codigo_articulo": "XRM150-CKD", "getPrecio": 8650000, "precio_lista": 9422000,

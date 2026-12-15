@@ -35,6 +35,8 @@ TIENDAS = {
     "shoppingchina": {"nombre": "Shopping China", "base": "https://shoppingchina.com.py", "recolector": shoppingchina.recolectar},
     # Agregada el 12/12/2026 (Fenicio, crédito propio "Comprá en cuotas" de 1 a 18 cuotas)
     "alemaniacell": {"nombre": "Alemania Cell", "base": "https://www.alemaniacell.com", "recolector": fenicio.recolectar_alemaniacell},
+    # Agregada el 15/12/2026 (motos; "en cuotas" propias de 30 y 37)
+    "reimpex": {"nombre": "Reimpex", "base": "https://www.reimpex.com.py", "recolector": porta.recolectar_reimpex},
     # Casa Arce (casaarce.com.py): sitio "en construcción" el 29/11/2026, sin catálogo ni precios. Revisar más adelante.
     # Electrofácil: descartada (el sitio no responde, 28/11/2026).
 }

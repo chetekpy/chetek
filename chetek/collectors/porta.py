@@ -1,5 +1,5 @@
 """Recolector para tiendas hechas por Porta Agencia Web
-(Alex, Electroban, González Giménez por página de producto; Olier, Sueñolar, Koala y Mecal por su API de listado).
+(Alex, Electroban, González Giménez por página de producto; Olier, Sueñolar, Koala, Mecal y Reimpex por su API de listado).
 
 Dos fuentes posibles, con los mismos datos (precio, lista, stock, código de barras, cuotas):
 - Página /producto/ID/slug -> componente <ficha-producto :skus="[...]"> (Alex, Electroban, González Giménez).
@@ -171,6 +171,64 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
             continue
         if o:
             yield o
+
+
+# Reimpex (motos Leopard, Maruti, QJMotor y Royal Enfield; 15/12/2026). No tiene sitemap: se lee el listado completo
+# (256 artículos, 13 páginas) y se dejan solo las categorías de motos, sin accesorios ni indumentaria.
+MOTOS_REIMPEX = {10, 11, 12, 13, 14}  # rutera, motoneta, todo terreno, tradicional, alta gamma
+_ENTREGA_RE = re.compile(r"entrega\s+m[ií]nima\s+de\s+Gs\.?\s*(\d[\d.]*\d)", re.I)
+
+
+def ofertas_reimpex(skus: list[dict], tienda: str) -> list[Oferta]:
+    """Cada color es un artículo: se nombran por el modelo, así quedan juntos.
+
+    Las Royal Enfield piden una entrega mínima además de las cuotas: su cuota no se puede comparar con las de otras
+    tiendas, así que va como nota y no como plan. Algunos colores no traen la aclaración y la toman de su modelo.
+    """
+    def clave(s):
+        return ((s.get("producto") or {}).get("marca") or {}).get("nombre"), s.get("modelo")
+
+    motos = [s for s in skus if (s.get("producto") or {}).get("categoria_id") in MOTOS_REIMPEX]
+    entregas = {}
+    for s in motos:
+        m = _ENTREGA_RE.search(s["producto"].get("resumen") or "")
+        if m:
+            entregas[clave(s)] = m.group(1)
+    out = []
+    for s in motos:
+        marca = (clave(s)[0] or "").strip().title() or None
+        nombre = s.get("nombre") or ""
+        modelo = re.sub(r"\s*\([^)]*\)", "", s.get("modelo") or nombre)
+        if marca:
+            modelo = re.sub(rf"\b{re.escape(marca)}\b", "", modelo, flags=re.I)
+        for version in ("DUAL", "PLUS"):  # el campo "modelo" no las distingue
+            if re.search(rf"\b{version}\b", nombre) and version not in modelo:
+                modelo += f" {version}"
+        o = sku_a_oferta({**s, "nombre": f"Moto {marca or ''} {modelo}"}, tienda, s.get("url_ver") or "", marca, "motos")
+        if not o:
+            continue
+        o.en_stock = None  # la tienda publica existencia 0 en todos: no informa el stock
+        if "image_placeholder" in (o.imagen or ""):
+            o.imagen = None
+        entrega = entregas.get(clave(s))
+        if entrega and o.planes:
+            # sin el monto: la web toma cualquier "37 x Gs. ..." de este texto como una cuota común
+            o.nota_cuotas = f"En cuotas, con entrega mínima de Gs. {entrega}"
+            o.planes = []
+        out.append(o)
+    return out
+
+
+def recolectar_reimpex(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
+    if "motos" not in categorias:
+        return
+    page, ultima, skus = 1, 1, {}
+    while page <= ultima:
+        pag = cliente.get_json(f"{base}/get-productos?page={page}")["paginacion"]
+        ultima = pag.get("last_page") or 1
+        skus.update({s["id"]: s for s in pag.get("data") or []})
+        page += 1
+    yield from ofertas_reimpex(list(skus.values()), tienda)[:limite]
 
 
 # Tiendas chicas: su catálogo entero entra en /get-productos sin categoría (las categorías del menú vienen vacías
