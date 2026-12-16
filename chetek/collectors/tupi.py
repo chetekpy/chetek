@@ -42,6 +42,7 @@ CATEGORIAS_TUPI = {
     "celulares": [443],
     "televisores": [461],
     "heladeras": [209],
+    "congeladores": [206],  # Congeladores y freezers (16/12/2026)
     "lavarropas": [191, 192, 193],  # automáticos, semiautomáticos, lavasecarropas
     "motos": [434],  # motos a combustión
     "sommiers": [393],

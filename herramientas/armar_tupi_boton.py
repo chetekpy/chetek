@@ -67,6 +67,7 @@ CATEGORIAS = [
     ("Celulares", "https://www.tupi.com.py/categoria/443/celulares/"),
     ("Televisores", "https://www.tupi.com.py/categoria/461/televisores/"),
     ("Heladeras", "https://www.tupi.com.py/categoria/209/heladeras/"),
+    ("Congeladores", "https://www.tupi.com.py/categoria/206/congeladores-y-freezers/"),
     ("Lavarropas automáticos", "https://www.tupi.com.py/categoria/191/lavarropas-automaticos/"),
     ("Lavarropas semiautomáticos", "https://www.tupi.com.py/categoria/192/lavarropas-semiautomaticos/"),
     ("Lavasecarropas", "https://www.tupi.com.py/categoria/193/lavasecarropas/"),

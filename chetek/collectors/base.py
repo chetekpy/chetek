@@ -9,6 +9,8 @@ SLUG_CATEGORIAS = {
     "celulares": re.compile(r"^(telefono-)?(celular|smartphone|iphone)", re.I),
     "televisores": re.compile(r"^(tv|televisor|smart-tv)(-|$)", re.I),
     "heladeras": re.compile(r"^(heladera|refrigerador)", re.I),
+    # Congeladores (16/12/2026): "congelador-...", "freezer-...", "hisense-congelador-..."
+    "congeladores": re.compile(r"^(?!heladera|refrigerador|combo|bolsa|bandeja|para|repuesto)([a-z0-9]+-)?(congelador|freezer)(es)?(-|$)", re.I),
     "lavarropas": re.compile(r"^(lavarropa|lavasecarropa|lava-y-seca|lavadora)", re.I),
     "motos": re.compile(r"^(moto|motocicleta|motoneta|scooter|cuatriciclo)(-|$)", re.I),
     "sommiers": re.compile(r"^(sommier|somier|colchon|juego-de-somm?ier)", re.I),
