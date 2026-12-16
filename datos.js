@@ -10,7 +10,7 @@
     alemaniacell: "Alemania Cell", reimpex: "Reimpex",
   };
   const CATEGORIAS = {
-    celulares: "Celulares", televisores: "Televisores", heladeras: "Heladeras",
+    celulares: "Celulares", televisores: "Televisores", heladeras: "Heladeras", congeladores: "Congeladores",
     lavarropas: "Lavarropas", aires: "Aires", motos: "Motos", sommiers: "Sommiers", muebles: "Muebles",
     audio: "Audio",
   };
