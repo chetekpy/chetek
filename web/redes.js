@@ -211,7 +211,7 @@
 
   // Pieza de marca (1200×630, enlace a la web): frase corta y grande + tiendas con candado, una destacada.
   // Para que se entienda de una qué es Chetek y den ganas de tocar por curiosidad.
-  // Botón naranja grande con sombra (el que eligió Stefan el 04/12), igual en todas las piezas.
+  // Botón naranja grande con sombra (elegido el 04/12), igual en todas las piezas.
   function boton(ctx, x, y, w, h, size, txt = "Tocá y compará gratis 👉") {
     ctx.save(); ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
     caja(ctx, x, y, w, h, h / 2, "#ff6a13");
@@ -381,7 +381,7 @@
     celulares: "un celular nuevo", motos: "una moto nueva", sommiers: "un sommier nuevo", muebles: "muebles nuevos", aires: "un aire nuevo",
     audio: "un parlante nuevo" };
 
-  // Estilo C (elegido por Stefan): tono positivo, sin "te están cobrando de más".
+  // Estilo C (elegido): tono positivo, sin "te están cobrando de más".
   const GANCHOS_SEMANA = [
     () => "Tu próxima compra, al mejor precio ✅",
     () => "¿Necesitás algo nuevo para tu casa? Hacé una compra inteligente con Chetek ✅",
