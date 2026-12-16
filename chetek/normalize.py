@@ -17,6 +17,7 @@ MARCAS = [
     "electrolux", "whirlpool", "consul", "brastemp", "midea", "mueller", "continental", "bgh", "tokyo",
     "electra", "enxuta", "mabe", "frigidaire", "gplus", "goldstar", "prae", "kenwood", "atlas", "colormaq",
     "suggar", "britania", "esmaltec", "beko", "hitachi", "speed", "comfee", "daewoo", "haier", "ge",
+    "fama", "ugur", "fricon", "briket", "gelopar", "consumer", "oster", "rdc",  # congeladores (16/12/2026)
     # aires
     "carrier", "gree", "springer", "york", "trane", "fujitsu", "daikin", "hyundai", "sanyo", "philco", "elgin",
     "westinghouse", "goodweather", "olimpo", "airwell", "surrey", "electra", "nakamura", "visivo", "jet", "vcp",
@@ -178,7 +179,8 @@ def _medida(t: str) -> Optional[str]:
 
 
 def _capacidad(t: str, cat: str) -> Optional[int]:
-    pats = {"heladeras": r"\b(\d{2,3})\s*(?:l|lt|lts|litros?)\b",
+    litros = r"\b(\d{2,3})\s*(?:l|lt|lts|litros?)\b"
+    pats = {"heladeras": litros, "congeladores": litros,
             "lavarropas": r"\b(\d{1,2}(?:[.,]\d)?)\s*(?:kg|kilos?|kgs|kls|k)\b",  # "6K.1000RPM", "7 KLS"
             "motos": r"\b(\d{2,4})\s*(?:cc)?\b"}
     if cat not in pats:
@@ -228,7 +230,7 @@ def _aire_de_casa(tt: str) -> str:
 def _clase_aire(t: str) -> str:
     """'split-inverter', 'portatil-on-off', ... Sin decir inverter se toma como on/off (convencional)."""
     tipo = next((nombre for nombre, pat in TIPOS_AIRE if re.search(pat, t)), "split")
-    inverter = re.search(r"\binverter\b", t)
+    inverter = re.search(r"\binverter\b|\d[a-z]{1,3}inv\b", t)  # o en el código: "AF-12AAINV"
     return f"{tipo}-{'inverter' if inverter else 'on-off'}"
 
 
@@ -253,12 +255,25 @@ def tipo_audio(t: str) -> str:
     return "Parlante"
 
 
+# Congeladores de casa (Stefan, 16/12/2026). Sin los comerciales para helados (tapa de vidrio curvo), cámaras,
+# repuestos ni combos con heladera. El nombre puede empezar con la marca ("Hisense Congelador ...").
+CONGELADOR_RE = r"(\S+ )?(congelador|freezer)(es)?\b"
+NO_CONGELADOR_RE = (r"^(bolsas?|bandejas?|para|p/|repuesto|combo|con|termometro|exhibidora?)\b|"
+                    r"\b(heladera|refrigerador|helados?|p/ ?hela|mini camara|baldes|exhibidora?|tcon[hp]\d+r?)\b")
+
+
+def _es_congelador(tt: str) -> bool:
+    return bool(re.match(CONGELADOR_RE, tt)) and not re.search(NO_CONGELADOR_RE, tt)
+
+
 def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
     t = limpiar(f"{titulo} {categoria_tienda or ''}")
     tt = limpiar(titulo)
     # "Celular ... + auricular de regalo": lo que viene después del "+" es el regalo
     if _es_audio(limpiar(titulo.split("+")[0])):
         return "audio"
+    if _es_congelador(tt):  # antes que accesorios: "congelador ... tapa de vidrio"
+        return "congeladores"
     # "Cama sommier ..." (Tupi) es un sommier, no un mueble
     if re.match(r"(cama |juego (de )?)?(sommier|somier)\b", tt):
         return "sommiers"
@@ -314,6 +329,13 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
     # "4+128" (RAM+almacenamiento) -> "4/128" antes de limpiar, que borra el "+"
     t = limpiar(re.sub(r"\b([1-9]|1[0-6])\s*\+\s*(32|64|128|256|512)\b", r"\1/\2", titulo))
     cat = detectar_categoria(titulo, categoria_tienda)
+    if cat == "congeladores":
+        # "CHB 42A" -> "chb42a", "TOCON350DF" = "TCON350DF", "0513MDRC280FZ" (código interno de Midea) = "MDRC280FZ"
+        t = re.sub(r"\btocon", "tcon", t)
+        t = re.sub(r"\b\d{4}(?=mdrc)", "", t)
+        if "inverter" in t:  # Tokyo: "TCON160DF INVERTER" es el TCON160DFI
+            t = re.sub(r"\b(tcon\d{3}df)\b", r"\1i", t)
+        t = re.sub(r"\b(cha|chb|cvg|gw|hi|h|hl|cf|fr|ft|tcon|jams|udd|mdrc)[ -](?=\d{2})", r"\1", t)
     if cat == "motos":
         # "TL150-13S" -> "TL 150-13S" (así se lee la cilindrada); sin la velocidad máxima ("115 km/h")
         t = re.sub(r"\b([a-z]{1,10})(\d{3})(?=-|\b)", r"\1 \2", t)
@@ -340,7 +362,7 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
     quitar |= {"juego", "base", "lts", "lt", "litros", "kg", "cc", "puertas", "puerta", "p", "frio", "humedo", "seco",
                "no", "frost", "inox", "inoxidable", "carga", "frontal", "superior", "automatico", "automatica",
                "x", "cm", "mts", "y", "medio", "plaza", "plazas", "queen", "king", "unica", "motocicleta", "inverter",
-               "heladera", "refrigerador", "lavarropas", "lavarropa", "lavasecarropas", "moto", "sommier",
+               "heladera", "refrigerador", "congelador", "freezer", "horizontal", "tapa", "tapas", "ciega", "lavarropas", "lavarropa", "lavasecarropas", "moto", "sommier",
                "somier", "colchon", "colhon", "sommiers", "combo", "para", "motoneta", "electrica", "colchones", "cub", "abs"}
     if cat == "sommiers":
         # "B+C+C" (base + colchón + cabecera), abreviaturas de color y "completo" no cambian el modelo

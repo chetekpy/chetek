@@ -38,7 +38,11 @@ Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez
 
 ## Qué productos compara
 
-Celulares, televisores, heladeras, lavarropas, **aires acondicionados** (desde el 03/12/2026), motos, sommiers, muebles y **audio** (desde el 10/12/2026).
+Celulares, televisores, heladeras, **congeladores** (desde el 18/12/2026), lavarropas, **aires acondicionados** (desde el 03/12/2026), motos, sommiers, muebles y **audio** (desde el 10/12/2026).
+
+**Congeladores** (pedido de Stefan, 16/12/2026): congeladores y freezers de casa, horizontales y verticales. Quedan afuera los
+de helados con tapa de vidrio curvo, visicoolers, exhibidoras, conservadoras y los combos con heladera. Se comparan por código de
+modelo; una letra distinta al final es otra versión (TCON230DF es común y TCON230DFI es inverter) y no se mezclan.
 
 **Audio** (pedido de Stefan, 08/12/2026: un parlante de regalo no se podía comparar): parlantes, minicomponentes, barras de
 sonido, home theater y auriculares **de marca** (JBL, Sony, Samsung, AirPods...; los genéricos no). Cada producto lleva el

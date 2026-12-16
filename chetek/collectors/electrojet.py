@@ -60,6 +60,7 @@ LISTADOS = {
                   "marca-de-celulares-de-grandes-prestaciones-a-precios-muy-competitivos"],
     "televisores": ["televisores"],
     "heladeras": ["heladeras"],
+    "congeladores": ["congeladores"],  # 16/12/2026
     "aires": ["acond-de-aire-tipo-pared"],
     "lavarropas": ["lavarropas", "lavasecarropas"],
     "motos": ["motonetas", "motos-de-125-cc-a-250-cc", "motos-cargo", "motos-trail"],

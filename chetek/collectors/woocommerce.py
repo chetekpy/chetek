@@ -26,6 +26,7 @@ CATEGORIAS_WOO = {
         "celulares": [18, 566],
         "televisores": [24, 572],
         "heladeras": [57],
+        "congeladores": [64],  # 16/12/2026
         "lavarropas": [54],
         "aires": [205],
         "audio": [52, 653, 344, 570],  # parlantes y minicomponentes, auriculares, barras, portátiles (08/12/2026)

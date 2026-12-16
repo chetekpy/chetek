@@ -22,6 +22,7 @@ RUTAS = {
     "celulares": ["electronica-informatica/celular-tablet"],
     "televisores": ["electrodomesticos-del-hogar/televisores"],
     "heladeras": ["electrodomestico-de-cocina/heladera-congelador"],
+    "congeladores": ["electrodomestico-de-cocina/heladera-congelador"],  # 16/12/2026
     "lavarropas": ["electrodomesticos-del-hogar/lavarropa-secarropa"],
     "sommiers": ["dormitorio/somieres"],
     "aires": ["electrodomesticos-del-hogar/aire-acondicionado"],

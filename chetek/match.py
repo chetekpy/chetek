@@ -109,6 +109,17 @@ def _mismo_electro(a: Atributos, b: Atributos) -> bool:
     return a.capacidad is not None and a.capacidad == b.capacidad and _mismos_tokens(a, b)
 
 
+def _mismo_congelador(a: Atributos, b: Atributos) -> bool:
+    """Congeladores: una sola letra al final es otra versión (TCON230DF y TCON230DFI inverter; JAMS197B y JAMS197C)."""
+    ka, kb = a.codigo_modelo, b.codigo_modelo
+    if ka and kb:
+        if a.marca == "tokyo":  # "TCON160" a secas puede ser el DF o el DFI: no se une con ninguno
+            return ka == kb
+        corto, largo = sorted((ka, kb), key=len)
+        return ka == kb or (len(corto) >= 5 and largo.startswith(corto) and len(largo) - len(corto) >= 2)
+    return _mismo_electro(a, b)
+
+
 def _mismo_por_tokens(a: Atributos, b: Atributos) -> bool:
     """Motos (marca + cc ya en el bloque) y sommiers (marca + medida ya en el bloque)."""
     if not _mismos_tokens(a, b):
@@ -131,7 +142,7 @@ def _mismo_aire(a: Atributos, b: Atributos) -> bool:
     return True
 
 
-COMPARADORES = {"cel": _mismo_celular, "tv": _mismo_tv, "electro": _mismo_electro, "tokens": _mismo_por_tokens,
+COMPARADORES = {"cel": _mismo_celular, "tv": _mismo_tv, "electro": _mismo_electro, "congelador": _mismo_congelador, "tokens": _mismo_por_tokens,
                 "aire": _mismo_aire, "audio": _mismo_audio}
 NOMBRE_TIPO_AIRE = {"split": "Split", "piso-techo": "Piso Techo", "cassette": "Cassette", "ducto": "Ducto",
                     "portatil": "Portátil", "ventana": "Ventana", "multi-split": "Multi Split"}
@@ -181,6 +192,8 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
             bloques[("tv", a.marca, a.pulgadas)].append(i)
         elif a.categoria in ("heladeras", "lavarropas") and a.marca:
             bloques[("electro", a.categoria, a.marca)].append(i)
+        elif a.categoria == "congeladores" and a.marca:
+            bloques[("congelador", a.marca)].append(i)
         elif a.categoria == "motos" and a.marca:
             bloques[("tokens", "motos", a.marca, a.capacidad)].append(i)
         elif a.categoria == "sommiers" and a.marca and a.medida:
@@ -218,10 +231,11 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
         elif a.categoria == "televisores":
             cod = _codigo_base(a.codigo_modelo)
             nombre = f"TV {(a.marca or '').title()} {a.pulgadas or ''}\" {cod or ' '.join(a.modelo_tokens)}".strip()
-        elif a.categoria in ("heladeras", "lavarropas"):
-            unidad = "L" if a.categoria == "heladeras" else "kg"
+        elif a.categoria in ("heladeras", "congeladores", "lavarropas"):
+            unidad = "kg" if a.categoria == "lavarropas" else "L"
+            tipo = "Congelador" if a.categoria == "congeladores" else a.categoria[:-1].title()
             cap = f" {a.capacidad}{unidad}" if a.capacidad else ""
-            nombre = f"{a.categoria[:-1].title()} {(a.marca or '').title()} {a.codigo_modelo or ' '.join(a.modelo_tokens).upper()}{cap}"
+            nombre = f"{tipo} {(a.marca or '').title()} {a.codigo_modelo or ' '.join(a.modelo_tokens).upper()}{cap}"
         elif a.categoria == "motos":
             cc = f" {a.capacidad}cc" if a.capacidad else ""
             modelo = " ".join(t for t in a.modelo_tokens if t != a.marca).upper()

@@ -12,7 +12,8 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 CATEGORIAS = {  # (título, en minúscula, "todos los" / "todas las")
     "celulares": ("Celulares", "celulares", "todos los"), "televisores": ("Televisores", "televisores", "todos los"),
-    "heladeras": ("Heladeras", "heladeras", "todas las"), "lavarropas": ("Lavarropas", "lavarropas", "todos los"),
+    "heladeras": ("Heladeras", "heladeras", "todas las"),
+    "congeladores": ("Congeladores", "congeladores", "todos los"), "lavarropas": ("Lavarropas", "lavarropas", "todos los"),
     "aires": ("Aires acondicionados", "aires acondicionados", "todos los"), "motos": ("Motos", "motos", "todas las"),
     "sommiers": ("Sommiers", "sommiers", "todos los"), "muebles": ("Muebles", "muebles", "todos los"),
     "audio": ("Audio", "equipos de audio", "todos los"),

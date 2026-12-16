@@ -21,6 +21,7 @@ CATEGORIAS = {
     "celulares": ["celulares"],
     "televisores": ["smart-tv", "televisores"],
     "heladeras": ["heladeras"],
+    "congeladores": ["freezers-y-congeladores"],  # 16/12/2026
     "lavarropas": ["lavarropas", "lavasecarropas"],
     "aires": ["aires-acondicionados"],
     "sommiers": ["sommiers-bases-y-juegos"],
