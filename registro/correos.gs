@@ -9,13 +9,13 @@
  * Los datos de las personas quedan solo en la planilla privada; nunca en el repositorio.
  *
  * Uso: probar() manda una prueba a la propia cuenta. activar() crea el disparador de cada hora; desactivar() lo borra.
- * Ritmo: sube solo (30, 60 y después 100 por día, el tope de Gmail para Apps Script), repartido de 8 a 20 h.
+ * Ritmo: 100 por día (el tope de Gmail para Apps Script), repartido de 8 a 20 h. Un candado evita dos envíos a la vez.
  * Si en el último día rebotó más del 5 % de lo enviado, se pausa solo (estado() lo muestra; reanudar() lo levanta).
  */
 const PLANILLA_CORREOS = "1bcHR7NloG-FG9cHGaTEbaexP1zakAYHnZpq5zWCsgcs"; // planilla "Chetek correos"
 const HOJA_TANDA = "Tanda";
 const HOJA_BAJAS = "Bajas";
-const RITMO = [30, 30, 60, 60, 100]; // por día de envío; después del último, sigue con el último valor
+const RITMO = [100]; // por día de envío; después del último, sigue con el último valor
 const HORA_DESDE = 8, HORA_HASTA = 20;
 const ASUNTO = "{{NOMBRE}}, Olfita encontró dónde está la cuota más baja";
 const IMAGEN_URL = "https://chetek.pages.dev/img/correo-olfita-lupi.jpg";
@@ -26,6 +26,8 @@ function enviarHora() {
   const ahora = new Date();
   const hora = Number(Utilities.formatDate(ahora, "America/Asuncion", "H"));
   if (hora < HORA_DESDE || hora >= HORA_HASTA) return;
+  const candado = LockService.getScriptLock();
+  if (!candado.tryLock(1000)) return; // ya hay otro envío corriendo
   const hoja = SpreadsheetApp.openById(PLANILLA_CORREOS).getSheetByName(HOJA_TANDA);
   const datos = hoja.getDataRange().getValues();
   const col = indices(datos[0]);
@@ -69,7 +71,7 @@ function enviarHora() {
       });
       hoja.getRange(i + 1, col.Enviado + 1, 1, 2).setValues([[new Date(), "enviado"]]);
       n++;
-      Utilities.sleep(4000 + Math.floor(Math.random() * 8000));
+      Utilities.sleep(1500 + Math.floor(Math.random() * 2500)); // hasta ~50 por vuelta dentro de los 6 min
     } catch (err) {
       hoja.getRange(i + 1, col.Estado + 1).setValue("error: " + String(err).slice(0, 80));
     }
