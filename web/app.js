@@ -442,6 +442,23 @@
   $("form").addEventListener("submit", registrar);
   $("cerrar").addEventListener("click", () => { $("modal").classList.remove("on"); pendiente = null; });
 
+  // 17/12: llegada desde el correo (?registro=1&n=Nombre&ref=correo-...): se abre el registro con el nombre ya puesto;
+  // la persona solo escribe su celular y toca el botón (la aceptación sigue debajo del botón). El nombre y el aviso se
+  // borran de la dirección, así no quedan a la vista si comparte el enlace.
+  if (params.get("registro") === "1" || params.has("n")) {
+    const n = (params.get("n") || "").replace(/[^\p{L} .'-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 60);
+    if (n) $("form").nombre.value = n;
+    if (params.get("registro") === "1" && !registrado()) {
+      $("modal").classList.add("on");
+      contarPaso("visita");
+      contarPaso("formulario");
+      iniciarGoogle();
+    }
+    const limpia = new URLSearchParams(location.search);
+    limpia.delete("n"); limpia.delete("registro");
+    history.replaceState(null, "", location.pathname + (limpia.toString() ? "?" + limpia : "") + location.hash);
+  }
+
   // Llegó la segunda lista (productos de una sola tienda): se suma sin cerrar lo que la persona tenga abierto.
   function sumarUnicas(unicas) {
     UNICAS = unicas; faltanUnicas = false;
