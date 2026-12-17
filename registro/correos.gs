@@ -10,7 +10,7 @@
  *
  * Uso: probar() manda una prueba a la propia cuenta. activar() crea el disparador de cada hora; desactivar() lo borra.
  * Ritmo: 100 por día (el tope de Gmail para Apps Script), repartido de 8 a 20 h. Un candado evita dos envíos a la vez.
- * Si en el último día rebotó más del 5 % de lo enviado, se pausa solo (estado() lo muestra; reanudar() lo levanta).
+ * Si en el último día rebotó más del 10 % de lo enviado, se pausa solo (estado() lo muestra; reanudar() lo levanta).
  */
 const PLANILLA_CORREOS = "1bcHR7NloG-FG9cHGaTEbaexP1zakAYHnZpq5zWCsgcs"; // planilla "Chetek correos"
 const HOJA_TANDA = "Tanda";
@@ -20,7 +20,7 @@ const HORA_DESDE = 8, HORA_HASTA = 20;
 const ASUNTO = "{{NOMBRE}}, Olfita encontró dónde está la cuota más baja";
 const IMAGEN_URL = "https://chetek.pages.dev/img/correo-olfita-lupi.jpg";
 const BAJA = "mailto:chetekpy@gmail.com?subject=BAJA&body=No%20quiero%20recibir%20m%C3%A1s%20correos%20de%20Chetek.";
-const REBOTE_MAX = 0.05;
+const REBOTE_MAX = 0.10;
 
 function enviarHora() {
   const ahora = new Date();
@@ -39,7 +39,7 @@ function enviarHora() {
   }
   const props = PropertiesService.getScriptProperties();
   if (props.getProperty("pausa")) return;
-  // Freno por rebotes: si en el último día volvió más del 5 % de lo enviado, se pausa.
+  // Freno por rebotes: si en el último día volvió más del 10 % de lo enviado, se pausa.
   const enviados24 = datos.slice(1).filter((r) => r[col.Enviado] instanceof Date && ahora - r[col.Enviado] < 864e5).length;
   if (enviados24 >= 20) {
     const rebotes = GmailApp.search("from:mailer-daemon newer_than:1d").length;
