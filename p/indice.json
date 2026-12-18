@@ -735,6 +735,10 @@
 "fecha": "2026-12-18",
 "nombre": "Apple 17 PRO 256GB"
 },
+"apple-17-pro-a3256-esim-256gb": {
+"fecha": "2026-12-18",
+"nombre": "Apple 17 PRO A3256 ESIM 256GB"
+},
 "apple-17-pro-deep-esim-a3256-256gb": {
 "fecha": "2026-12-18",
 "nombre": "Apple 17 PRO DEEP ESIM A3256 256GB"
@@ -762,6 +766,10 @@
 "apple-18-pro-256gb": {
 "fecha": "2026-12-18",
 "nombre": "Apple 18 PRO 256GB"
+},
+"apple-18-pro-a3472-5g-esim-256gb": {
+"fecha": "2026-12-18",
+"nombre": "Apple 18 PRO A3472 5G ESIM 256GB"
 },
 "apple-18-pro-a3472-esim-256gb": {
 "fecha": "2026-12-15",
@@ -1491,6 +1499,42 @@
 "fecha": "2026-12-18",
 "nombre": "Cómoda Bala De Menta I710 Henn Blanco"
 },
+"congelador-briket-fr2500-230l": {
+"fecha": "2026-12-18",
+"nombre": "Congelador Briket FR2500 230L"
+},
+"congelador-briket-fr3300-295l": {
+"fecha": "2026-12-18",
+"nombre": "Congelador Briket FR3300 295L"
+},
+"congelador-briket-fr4500-390l": {
+"fecha": "2026-12-18",
+"nombre": "Congelador Briket FR4500 390L"
+},
+"congelador-briket-fr5500-535l": {
+"fecha": "2026-12-18",
+"nombre": "Congelador Briket FR5500 535L"
+},
+"congelador-britania-pfh105b-99l": {
+"fecha": "2026-12-18",
+"nombre": "Congelador Britania PFH105B 99L"
+},
+"congelador-britania-pfh160b-142l": {
+"fecha": "2026-12-18",
+"nombre": "Congelador Britania PFH160B 142L"
+},
+"congelador-britania-pfh205b-199l": {
+"fecha": "2026-12-18",
+"nombre": "Congelador Britania PFH205B 199L"
+},
+"congelador-britania-pfh260b-254l": {
+"fecha": "2026-12-18",
+"nombre": "Congelador Britania PFH260B 254L"
+},
+"congelador-britania-pfh300b-299l": {
+"fecha": "2026-12-18",
+"nombre": "Congelador Britania PFH300B 299L"
+},
 "congelador-consul-cha22-220l": {
 "fecha": "2026-12-18",
 "nombre": "Congelador Consul CHA22 220L"
@@ -1522,6 +1566,10 @@
 "congelador-electrolux-efcc25c5hqw-200l": {
 "fecha": "2026-12-18",
 "nombre": "Congelador Electrolux EFCC25C5HQW 200L"
+},
+"congelador-electrolux-efh10b6y5aw-101l": {
+"fecha": "2026-12-18",
+"nombre": "Congelador Electrolux EFH10B6Y5AW 101L"
 },
 "congelador-electrolux-efux26e5hvs-262l": {
 "fecha": "2026-12-18",
@@ -1591,6 +1639,14 @@
 "fecha": "2026-12-18",
 "nombre": "Congelador Fricon HFED5032C001 503L"
 },
+"congelador-gelopar-ghbs310-310l": {
+"fecha": "2026-12-18",
+"nombre": "Congelador Gelopar GHBS310 310L"
+},
+"congelador-gelopar-ghbs410-410l": {
+"fecha": "2026-12-18",
+"nombre": "Congelador Gelopar GHBS410 410L"
+},
 "congelador-goodweather-gw120xt-100l": {
 "fecha": "2026-12-18",
 "nombre": "Congelador Goodweather GW120XT 100L"
@@ -1639,13 +1695,25 @@
 "fecha": "2026-12-18",
 "nombre": "Congelador Hisense FT300N1AWF 297L"
 },
+"congelador-jam-jamf312ix-238l": {
+"fecha": "2026-12-18",
+"nombre": "Congelador Jam JAMF312IX 238L"
+},
 "congelador-jam-jams197b-200l": {
 "fecha": "2026-12-18",
 "nombre": "Congelador Jam JAMS197B 200L"
 },
+"congelador-jam-jams208f-210l": {
+"fecha": "2026-12-18",
+"nombre": "Congelador Jam JAMS208F 210L"
+},
 "congelador-jam-jams290b-320l": {
 "fecha": "2026-12-18",
 "nombre": "Congelador Jam JAMS290B 320L"
+},
+"congelador-jam-jams418c-420l": {
+"fecha": "2026-12-18",
+"nombre": "Congelador Jam JAMS418C 420L"
 },
 "congelador-jam-jams521c-515l": {
 "fecha": "2026-12-18",
@@ -2103,6 +2171,10 @@
 "fecha": "2026-12-15",
 "nombre": "Heladera Lg GS66SXSC 570L"
 },
+"heladera-lg-gt29wpy-317l": {
+"fecha": "2026-12-18",
+"nombre": "Heladera Lg GT29WPY 317L"
+},
 "heladera-lg-gt51sgd-538l": {
 "fecha": "2026-12-18",
 "nombre": "Heladera Lg GT51SGD 538L"
@@ -2299,6 +2371,10 @@
 "fecha": "2026-12-18",
 "nombre": "Heladera Whirlpool WRE66AK 499L"
 },
+"heladera-whirlpool-wrj25akd-260l": {
+"fecha": "2026-12-18",
+"nombre": "Heladera Whirlpool WRJ25AKD 260L"
+},
 "heladera-whirlpool-wrm25akduw-243l": {
 "fecha": "2026-12-18",
 "nombre": "Heladera Whirlpool WRM25AKDUW 243L"
@@ -2331,6 +2407,10 @@
 "fecha": "2026-12-18",
 "nombre": "Heladera Whirlpool WRO85MK 554L"
 },
+"heladera-whirlpool-wro88ak-610l": {
+"fecha": "2026-12-18",
+"nombre": "Heladera Whirlpool WRO88AK 610L"
+},
 "heladera-whirlpool-wrs955fdwx-518l": {
 "fecha": "2026-12-18",
 "nombre": "Heladera Whirlpool WRS955FDWX 518L"
@@ -2346,6 +2426,10 @@
 "honor-magic-8-lite-256gb": {
 "fecha": "2026-12-18",
 "nombre": "Honor MAGIC 8 LITE 256GB"
+},
+"honor-magic-8-lite-5g-256gb": {
+"fecha": "2026-12-18",
+"nombre": "Honor MAGIC 8 LITE 5G 256GB"
 },
 "honor-magic7-lite-5g-512gb": {
 "fecha": "2026-12-18",
@@ -2390,6 +2474,10 @@
 "honor-x7d-desert-256gb": {
 "fecha": "2026-12-11",
 "nombre": "Honor X7D DESERT 256GB"
+},
+"honor-x7e-256gb": {
+"fecha": "2026-12-18",
+"nombre": "Honor X7E 256GB"
 },
 "lavarropa-arno-ml91-13kg": {
 "fecha": "2026-12-18",
@@ -2743,6 +2831,10 @@
 "fecha": "2026-12-10",
 "nombre": "Lavarropa Lg WM20EGNTS6P 20kg"
 },
+"lavarropa-lg-wm9obvf6-9kg": {
+"fecha": "2026-12-18",
+"nombre": "Lavarropa Lg WM9OBVF6 9kg"
+},
 "lavarropa-lg-wt13wpbk-13kg": {
 "fecha": "2026-12-18",
 "nombre": "Lavarropa Lg WT13WPBK 13kg"
@@ -2756,7 +2848,7 @@
 "nombre": "Lavarropa Lg WT16BVTB 16kg"
 },
 "lavarropa-lg-wt16wvtb": {
-"fecha": "2026-12-10",
+"fecha": "2026-12-18",
 "nombre": "Lavarropa Lg WT16WVTB"
 },
 "lavarropa-lg-wt19bsb-19kg": {
@@ -2931,6 +3023,10 @@
 "fecha": "2026-12-08",
 "nombre": "Lavarropa Samsung WD12FG6B34BEZS 8kg"
 },
+"lavarropa-samsung-wd14bb904dgbzs-14kg": {
+"fecha": "2026-12-18",
+"nombre": "Lavarropa Samsung WD14BB904DGBZS 14kg"
+},
 "lavarropa-samsung-wd22t-13kg": {
 "fecha": "2026-12-18",
 "nombre": "Lavarropa Samsung WD22T 13kg"
@@ -2958,6 +3054,10 @@
 "lavarropa-samsung-ww70fg3m05awey-7kg": {
 "fecha": "2026-12-18",
 "nombre": "Lavarropa Samsung WW70FG3M05AWEY 7kg"
+},
+"lavarropa-samsung-ww70t3020bw-7kg": {
+"fecha": "2026-12-18",
+"nombre": "Lavarropa Samsung WW70T3020BW 7kg"
 },
 "lavarropa-tcl-f708tlw-8kg": {
 "fecha": "2026-12-18",
@@ -3443,6 +3543,10 @@
 "fecha": "2026-12-18",
 "nombre": "Oukitel C72 128GB"
 },
+"oukitel-g6-128gb": {
+"fecha": "2026-12-18",
+"nombre": "Oukitel G6 128GB"
+},
 "oukitel-p1-pro-256gb": {
 "fecha": "2026-12-18",
 "nombre": "Oukitel P1 PRO 256GB"
@@ -3607,6 +3711,10 @@
 "fecha": "2026-12-18",
 "nombre": "Parlante JBL 350RMS"
 },
+"parlante-jbl-65cf": {
+"fecha": "2026-12-18",
+"nombre": "Parlante JBL 65CF"
+},
 "parlante-jbl-boombox-3": {
 "fecha": "2026-12-18",
 "nombre": "Parlante JBL Boombox 3"
@@ -3716,7 +3824,7 @@
 "nombre": "Parlante JBL Grip"
 },
 "parlante-jbl-grip-camuflado": {
-"fecha": "2026-12-10",
+"fecha": "2026-12-18",
 "nombre": "Parlante JBL Grip Camuflado"
 },
 "parlante-jbl-grip-orange": {
@@ -5443,6 +5551,10 @@
 "fecha": "2026-12-18",
 "nombre": "TV Samsung 75\" UN75U8000H"
 },
+"tv-samsung-77-qn77s85haexpr": {
+"fecha": "2026-12-18",
+"nombre": "TV Samsung 77\" QN77S85HAEXPR"
+},
 "tv-samsung-77-s85h-oled": {
 "fecha": "2026-12-18",
 "nombre": "TV Samsung 77\" s85h oled"
@@ -5643,6 +5755,10 @@
 "fecha": "2026-12-18",
 "nombre": "Xiaomi POCO C71 128GB"
 },
+"xiaomi-poco-c71-64gb": {
+"fecha": "2026-12-18",
+"nombre": "Xiaomi POCO C71 64GB"
+},
 "xiaomi-poco-c85-128gb": {
 "fecha": "2026-12-11",
 "nombre": "Xiaomi POCO C85 128GB"
@@ -5751,6 +5867,10 @@
 "fecha": "2026-12-18",
 "nombre": "Xiaomi REDMI NOTE 15 PRO 5G 256GB"
 },
+"xiaomi-redmi-note-15-pro-5g-512gb": {
+"fecha": "2026-12-18",
+"nombre": "Xiaomi REDMI NOTE 15 PRO 5G 512GB"
+},
 "xiaomi-redmi-note-15-pro-plus-5g-512gb": {
 "fecha": "2026-12-18",
 "nombre": "Xiaomi REDMI NOTE 15 PRO PLUS 5G 512GB"
@@ -5767,6 +5887,10 @@
 "fecha": "2026-12-18",
 "nombre": "Xiaomi REDMI NOTE 17 5G 256GB"
 },
+"xiaomi-redmi-note-17-celestial-256gb": {
+"fecha": "2026-12-18",
+"nombre": "Xiaomi REDMI NOTE 17 CELESTIAL 256GB"
+},
 "xiaomi-redmi-note-17-pro-5g-256gb": {
 "fecha": "2026-12-18",
 "nombre": "Xiaomi REDMI NOTE 17 PRO 5G 256GB"
@@ -5782,6 +5906,14 @@
 "xiaomi-redmi-note-17-pro-max-5g-512gb": {
 "fecha": "2026-12-15",
 "nombre": "Xiaomi REDMI NOTE 17 PRO MAX 5G 512GB"
+},
+"xiaomi-redmi-note-17-pro-max-5g-blush-256gb": {
+"fecha": "2026-12-18",
+"nombre": "Xiaomi REDMI NOTE 17 PRO MAX 5G BLUSH 256GB"
+},
+"xiaomi-redmi-note-17-teal-256gb": {
+"fecha": "2026-12-18",
+"nombre": "Xiaomi REDMI NOTE 17 TEAL 256GB"
 },
 "zapatero-politorno-3-cajones-3006-marron-oscuro": {
 "fecha": "2026-12-18",
