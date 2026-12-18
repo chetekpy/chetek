@@ -1171,6 +1171,10 @@
 "fecha": "2026-12-18",
 "nombre": "Aspiradora Electrolux LIT31 1L"
 },
+"aspiradora-emtop-evcr0801-12l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Emtop EVCR0801 12L"
+},
 "aspiradora-itatiaia-apita2essa": {
 "fecha": "2026-12-18",
 "nombre": "Aspiradora Itatiaia APITA2ESSA"
@@ -1183,13 +1187,25 @@
 "fecha": "2026-12-18",
 "nombre": "Aspiradora Karcher Kap VC3PLUS"
 },
+"aspiradora-karcher-kap-vc3plus-0-9l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher Kap VC3PLUS 0,9L"
+},
 "aspiradora-karcher-lava-classic-puzzi43": {
 "fecha": "2026-12-18",
 "nombre": "Aspiradora Karcher Lava Classic PUZZI43"
 },
+"aspiradora-karcher-lava-classic-puzzi43-30l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher Lava Classic PUZZI43 30L"
+},
 "aspiradora-karcher-nt151": {
 "fecha": "2026-12-18",
 "nombre": "Aspiradora Karcher NT151"
+},
+"aspiradora-karcher-nt151-15l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher NT151 15L"
 },
 "aspiradora-karcher-nt301-30l": {
 "fecha": "2026-12-18",
@@ -1199,9 +1215,25 @@
 "fecha": "2026-12-18",
 "nombre": "Aspiradora Karcher NT502"
 },
+"aspiradora-karcher-nt502-50l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher NT502 50L"
+},
+"aspiradora-karcher-nt702-70l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher NT702 70L"
+},
+"aspiradora-karcher-nt902-90l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher NT902 90L"
+},
 "aspiradora-karcher-se4": {
 "fecha": "2026-12-18",
 "nombre": "Aspiradora Karcher SE4"
+},
+"aspiradora-karcher-se4-4l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher SE4 4L"
 },
 "aspiradora-karcher-vc4": {
 "fecha": "2026-12-18",
@@ -1243,6 +1275,14 @@
 "fecha": "2026-12-18",
 "nombre": "Aspiradora Karcher WD3 17L"
 },
+"aspiradora-lusqtoff-la1500mm-15l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Lusqtoff LA1500MM 15L"
+},
+"aspiradora-lusqtoff-ltl208-20l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Lusqtoff LTL208 20L"
+},
 "aspiradora-mega-star-vc1802": {
 "fecha": "2026-12-18",
 "nombre": "Aspiradora Mega Star VC1802"
@@ -1255,9 +1295,17 @@
 "fecha": "2026-12-18",
 "nombre": "Aspiradora Mondial Turbo AP15"
 },
+"aspiradora-mondial-turbo-ap15-1l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Mondial Turbo AP15 1L"
+},
 "aspiradora-mondial-turbo-ap41gi": {
 "fecha": "2026-12-18",
 "nombre": "Aspiradora Mondial Turbo AP41GI"
+},
+"aspiradora-mondial-ultra-ap39-0-4l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Mondial Ultra AP39 0,4L"
 },
 "aspiradora-nappo-auto-nlau313": {
 "fecha": "2026-12-18",
@@ -1266,6 +1314,10 @@
 "aspiradora-nappo-nlah026-2l": {
 "fecha": "2026-12-18",
 "nombre": "Aspiradora Nappo NLAH026 2L"
+},
+"aspiradora-nappo-nlah099-0-8l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Nappo NLAH099 0,8L"
 },
 "aspiradora-nappo-nlah166": {
 "fecha": "2026-12-18",
@@ -1295,9 +1347,21 @@
 "fecha": "2026-12-18",
 "nombre": "Aspiradora Quanta Duoflex QTAVD21 0,4L"
 },
+"aspiradora-robot-electrolux-erb44": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora robot Electrolux ERB44"
+},
 "aspiradora-robot-karcher-rcv1": {
 "fecha": "2026-12-18",
 "nombre": "Aspiradora robot Karcher RCV1"
+},
+"aspiradora-robot-karcher-rcv1-0-31l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora robot Karcher RCV1 0,31L"
+},
+"aspiradora-robot-karcher-rcv3": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora robot Karcher RCV3"
 },
 "aspiradora-robot-nappo-nlar278": {
 "fecha": "2026-12-18",
@@ -1323,9 +1387,21 @@
 "fecha": "2026-12-18",
 "nombre": "Aspiradora Samsung Stick Bespoke Jet VS20A95923B"
 },
+"aspiradora-samsung-vc18m3110-2l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Samsung VC18M3110 2L"
+},
 "aspiradora-samsung-vc18m3110vb-2l": {
 "fecha": "2026-12-18",
 "nombre": "Aspiradora Samsung VC18M3110VB 2L"
+},
+"aspiradora-smartfy-app01-0-185l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Smartfy APP01 0,185L"
+},
+"aspiradora-stihl-trituradora-sh56": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Stihl Trituradora SH56"
 },
 "aspiradora-tokyo-turbo-pro-cap-25l": {
 "fecha": "2026-12-18",
@@ -1339,13 +1415,25 @@
 "fecha": "2026-12-18",
 "nombre": "Aspiradora Wasko Duster 25L"
 },
+"aspiradora-wasko-energy25-25l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Wasko ENERGY25 25L"
+},
 "aspiradora-wasko-gtprofi-18l": {
 "fecha": "2026-12-18",
 "nombre": "Aspiradora Wasko Gtprofi 18L"
 },
+"aspiradora-wasko-gtprofit35-35l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Wasko GTPROFIT35 35L"
+},
 "aspiradora-wasko-lava-gbp20-20l": {
 "fecha": "2026-12-18",
 "nombre": "Aspiradora Wasko Lava GBP20 20L"
+},
+"aspiradora-xiaomi-vacuum-bhr084aeu-0-52l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Xiaomi Vacuum BHR084AEU 0,52L"
 },
 "auricular-aiwa-awk56": {
 "fecha": "2026-12-18",
@@ -8235,13 +8323,25 @@
 "fecha": "2026-12-11",
 "nombre": "Parlante Xion XISD114"
 },
+"plancha-ariete-929-724": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Ariete 929-724"
+},
 "plancha-ariete-929-726": {
 "fecha": "2026-12-18",
 "nombre": "Plancha Ariete 929-726"
 },
+"plancha-ariete-929-745": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Ariete 929-745"
+},
 "plancha-arno-drygliss": {
 "fecha": "2026-12-18",
 "nombre": "Plancha Arno Drygliss"
+},
+"plancha-arno-drygliss-fs3110b2": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Arno Drygliss FS3110B2"
 },
 "plancha-arno-vapor-ecogliss-fec2": {
 "fecha": "2026-12-18",
@@ -8251,6 +8351,10 @@
 "fecha": "2026-12-18",
 "nombre": "Plancha Arno Vapor Ecogliss FV1741"
 },
+"plancha-arno-vapor-ecogliss-fv2c34b2": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Arno Vapor Ecogliss FV2C34B2"
+},
 "plancha-arno-vapor-essential-fv10": {
 "fecha": "2026-12-18",
 "nombre": "Plancha Arno Vapor Essential FV10"
@@ -8258,6 +8362,10 @@
 "plancha-arno-vapor-essential-fv1051": {
 "fecha": "2026-12-18",
 "nombre": "Plancha Arno Vapor Essential FV1051"
+},
+"plancha-arno-vapor-travelgliss": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Arno Vapor Travelgliss"
 },
 "plancha-arno-vapor-ultragliss-fmv": {
 "fecha": "2026-12-18",
@@ -8295,6 +8403,10 @@
 "fecha": "2026-12-18",
 "nombre": "Plancha Britania BFV2000P"
 },
+"plancha-britania-vapor-bvp50a": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Britania Vapor BVP50A"
+},
 "plancha-consumer-vapor-cmrv1": {
 "fecha": "2026-12-18",
 "nombre": "Plancha Consumer Vapor CMRV1"
@@ -8306,6 +8418,10 @@
 "plancha-electrobras-vapor-ebpv20": {
 "fecha": "2026-12-18",
 "nombre": "Plancha Electrobras Vapor EBPV20"
+},
+"plancha-electrobras-vapor-ultra-care-ebpv20": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Electrobras Vapor Ultra Care EBPV20"
 },
 "plancha-electrolux-vapor-esi10-0-2l": {
 "fecha": "2026-12-18",
@@ -8391,9 +8507,21 @@
 "fecha": "2026-12-18",
 "nombre": "Plancha Oster Granizo GCSTBS5002053"
 },
+"plancha-oster-niebla-gcstbs5001053": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Oster Niebla GCSTBS5001053"
+},
+"plancha-oster-vapor-aeroglide-bordo-gcstac7201053": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Oster Vapor Aeroglide Bordo GCSTAC7201053"
+},
 "plancha-oster-vapor-gcstbs5004053": {
 "fecha": "2026-12-18",
 "nombre": "Plancha Oster Vapor GCSTBS5004053"
+},
+"plancha-oster-vapor-rociado-gcstbs5004053": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Oster Vapor Rociado GCSTBS5004053"
 },
 "plancha-peabody-peps20": {
 "fecha": "2026-12-18",
@@ -8419,6 +8547,18 @@
 "fecha": "2026-12-18",
 "nombre": "Plancha Quanta QTFVV10"
 },
+"plancha-quanta-steampure-qtpvv200-1-7l": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Quanta Steampure QTPVV200 1,7L"
+},
+"plancha-quanta-vapor-qtpvd120-0-24l": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Quanta Vapor QTPVD120 0,24L"
+},
+"plancha-quanta-viaje-qtfvv10": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Quanta Viaje QTFVV10"
+},
 "plancha-smartfy-vapor-pv01b": {
 "fecha": "2026-12-18",
 "nombre": "Plancha Smartfy Vapor PV01B"
@@ -8442,6 +8582,22 @@
 "plancha-ufesa-pv2600": {
 "fecha": "2026-12-18",
 "nombre": "Plancha Ufesa PV2600"
+},
+"plancha-ufesa-pv3300": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Ufesa PV3300"
+},
+"plancha-ufesa-vapor-cobalt": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Ufesa Vapor Cobalt"
+},
+"plancha-ufesa-vapor-steam-tech": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Ufesa Vapor Steam Tech"
+},
+"plancha-willpex-wp9182": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Willpex WP9182"
 },
 "pochoclera-ariete-929-964": {
 "fecha": "2026-12-18",
@@ -10247,6 +10403,10 @@
 "fecha": "2026-12-18",
 "nombre": "Vaporizador de ropa Nappo NEP031"
 },
+"vaporizador-de-ropa-nappo-nep203": {
+"fecha": "2026-12-18",
+"nombre": "Vaporizador de ropa Nappo NEP203"
+},
 "vaporizador-de-ropa-quanta-qtpvd120": {
 "fecha": "2026-12-18",
 "nombre": "Vaporizador de ropa Quanta QTPVD120"
@@ -10254,6 +10414,14 @@
 "vaporizador-de-ropa-quanta-steampure-qtpvv200-1-7l": {
 "fecha": "2026-12-18",
 "nombre": "Vaporizador de ropa Quanta Steampure QTPVV200 1,7L"
+},
+"ventilador-airboss-axial-ab36": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador Airboss Axial AB36"
+},
+"ventilador-airboss-axial-ab42": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador Airboss Axial AB42"
 },
 "ventilador-britania-bvt301-12": {
 "fecha": "2026-12-18",
@@ -10263,13 +10431,33 @@
 "fecha": "2026-12-18",
 "nombre": "Ventilador Consumer Axial 30\""
 },
+"ventilador-de-mesa-britania-bvt400-16": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de mesa Britania BVT400 16\""
+},
+"ventilador-de-mesa-britania-bvt500-20": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de mesa Britania BVT500 20\""
+},
 "ventilador-de-mesa-ftx-aura-hbtf1502": {
 "fecha": "2026-12-18",
 "nombre": "Ventilador de mesa FTX Aura HBTF1502"
 },
+"ventilador-de-mesa-ftx-aura-met-hbtf1502": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de mesa FTX Aura Met HBTF1502"
+},
+"ventilador-de-mesa-mondial-vsp30b-12": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de mesa Mondial VSP30B 12\""
+},
 "ventilador-de-mesa-mondial-vsp40b-16": {
 "fecha": "2026-12-18",
 "nombre": "Ventilador de mesa Mondial VSP40B 16\""
+},
+"ventilador-de-pared-caterpillar-hv14s": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pared Caterpillar HV14S"
 },
 "ventilador-de-pared-consumer-humidificador-26": {
 "fecha": "2026-12-18",
@@ -10343,6 +10531,22 @@
 "fecha": "2026-12-18",
 "nombre": "Ventilador de pared Tokyo VETOKPAI30R 30\""
 },
+"ventilador-de-pie-britania-bvt450-16": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Britania BVT450 16\""
+},
+"ventilador-de-pie-caterpillar-hvosf20s-20": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Caterpillar HVOSF20S 20\""
+},
+"ventilador-de-pie-caterpillar-hvpd18ac-18": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Caterpillar HVPD18AC 18\""
+},
+"ventilador-de-pie-consumer-humidificador-26": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Consumer Humidificador 26\""
+},
 "ventilador-de-pie-fama-fd2613-26": {
 "fecha": "2026-12-18",
 "nombre": "Ventilador de pie Fama FD2613 26\""
@@ -10358,6 +10562,10 @@
 "ventilador-de-pie-ftx-brisa-metal-fs40mf": {
 "fecha": "2026-12-18",
 "nombre": "Ventilador de pie FTX Brisa Metal FS40MF"
+},
+"ventilador-de-pie-ftx-confort-plast-hbef02": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie FTX Confort Plast HBEF02"
 },
 "ventilador-de-pie-gol-dvsf26g-26": {
 "fecha": "2026-12-18",
@@ -10387,6 +10595,10 @@
 "fecha": "2026-12-18",
 "nombre": "Ventilador de pie Jam FST50 20\""
 },
+"ventilador-de-pie-level-lvc200-26": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Level LVC200 26\""
+},
 "ventilador-de-pie-level-lvc201-30": {
 "fecha": "2026-12-18",
 "nombre": "Ventilador de pie Level LVC201 30\""
@@ -10402,6 +10614,10 @@
 "ventilador-de-pie-mega-star-humidificador-fan22": {
 "fecha": "2026-12-18",
 "nombre": "Ventilador de pie Mega Star Humidificador FAN22"
+},
+"ventilador-de-pie-mondial-vtx40c8p-16": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Mondial VTX40C8P 16\""
 },
 "ventilador-de-pie-nappo-nvp068-16": {
 "fecha": "2026-12-18",
@@ -10459,6 +10675,18 @@
 "fecha": "2026-12-18",
 "nombre": "Ventilador de pie Tokyo VETOKPII34 34\""
 },
+"ventilador-de-pie-ufesa-ottawa-sfm1850-18": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Ufesa Ottawa SFM1850 18\""
+},
+"ventilador-de-techo-consumer-motor-pesado-56": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de techo Consumer Motor Pesado 56\""
+},
+"ventilador-de-techo-consumer-motor-pesado-luz-56": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de techo Consumer Motor Pesado Luz 56\""
+},
 "ventilador-de-techo-fama-vf56-56": {
 "fecha": "2026-12-18",
 "nombre": "Ventilador de techo Fama VF56 56\""
@@ -10470,6 +10698,10 @@
 "ventilador-de-techo-jam-tcf604-56": {
 "fecha": "2026-12-18",
 "nombre": "Ventilador de techo Jam TCF604 56\""
+},
+"ventilador-de-techo-midas-vt2001n-56": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de techo Midas VT2001N 56\""
 },
 "ventilador-de-techo-speed-svt5v": {
 "fecha": "2026-12-18",
@@ -10495,9 +10727,33 @@
 "fecha": "2026-12-18",
 "nombre": "Ventilador de techo Win Motor Pesado 56\""
 },
+"ventilador-de-torre-quanta-aereus-sileo-qtvts50": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de torre Quanta Aereus Sileo QTVTS50"
+},
+"ventilador-ftx-rafaga-plast-kyt507": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador FTX Rafaga Plast KYT507"
+},
+"ventilador-jadever-jdlf1507-7": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador Jadever JDLF1507 7\""
+},
+"ventilador-jam-tbf1221-20": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador Jam TBF1221 20\""
+},
+"ventilador-jam-tfs1502-20": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador Jam TFS1502 20\""
+},
 "ventilador-level-humidificador-26": {
 "fecha": "2026-12-18",
 "nombre": "Ventilador Level Humidificador 26\""
+},
+"ventilador-midas-ve1805-18": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador Midas VE1805 18\""
 },
 "ventilador-mondial-coluna-aletas-super-turbo-16": {
 "fecha": "2026-12-18",
@@ -10514,6 +10770,14 @@
 "ventilador-nappo-turbo-nv1006-20": {
 "fecha": "2026-12-18",
 "nombre": "Ventilador Nappo Turbo NV1006 20\""
+},
+"ventilador-quanta-humid-qtvh240-20": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador Quanta Humid QTVH240 20\""
+},
+"ventilador-quanta-humidificador-qtvuam1-18": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador Quanta Humidificador QTVUAM1 18\""
 },
 "ventilador-quanta-qtvh240-20": {
 "fecha": "2026-12-18",
