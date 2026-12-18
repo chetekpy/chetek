@@ -266,6 +266,40 @@ def _es_congelador(tt: str) -> bool:
     return bool(re.match(CONGELADOR_RE, tt)) and not re.search(NO_CONGELADOR_RE, tt)
 
 
+# Cocinas y hornos (Stefan, 18/12/2026): cocinas, anafes, hornos, microondas, campanas y lavavajillas de casa.
+# Sin muebles de cocina, utensilios, repuestos, combos ni equipos industriales.
+TIPOS_COCINA = (("Lavavajillas", r"lava ?vajillas?|lavaplatos"), ("Microondas", r"(horno )?micro ?-?ondas?"),
+                ("Campana", r"campanas?|extractor (de (aire|cocina)|para cocina)|depurador(a|es)?|purificador(?=.*\b(cocina|extractor|[5-9]0 ?cms?)\b)"),
+                ("Horno", r"hornos?|hornitos?"),
+                ("Anafe", r"anafes?|encimeras?|cooktop|placas?(?=.*\b(gas|\d ?h|hornallas?|indu\w*|infra\w*|vitro\w*|coccion)\b)|"
+                          r"cocinas? (anafe|cooktop|encimera)"),
+                ("Cocina", r"cocinas?|cocinillas?|coc gas"))
+COCINA_RE = r"(\S+ ){0,2}?(" + "|".join(p for _, p in TIPOS_COCINA) + r")\b"
+NO_COCINA_RE = (r"^(kit|juego|jgo|conjunto|combo|mueble|modulo|torre|balanza|mesa|mesada|soporte|repuesto|guantes?|platos?|tapa|para|p/|funda|set|"
+                r"accesorios?|bandejas?|mezcladora|griferia|grifo|canilla|bateria|utensilios?|reloj|silla|alfombra|detergente|bacha|pileta|"
+                r"organizador|estante|escurridor|termometro|rejilla|parrilla|piedra|timer|cuchillos?|olla|sarten|perilla|quemador|bajo|panel|"
+                r"lampara|carro|carrito|base|filtro|manguera|regulador|ducto|cano|tubo|freidora|air ?fryer|licuadora|ventilador|estufa|"
+                r"gabinete|armarios?|porta|alacena|aereo|aparador|rack|freezer|heladera|pastillas?|limpiador|abrillantador|sal)\b|"
+                r"\b(industrial(es)?|mdf|mdp|modulada|modular|compacta|gabinetes?|juguete|infantil|vivenda|nicho|painel|aereo\d+|balcon\d+|mdl\d+|muneca|didactica|detergente|capsulas|"
+                r"salamandra|cajones|cajon|aereos?|alacena|bajo ?mesada|\d+ (puertas|modulos)|cocina .*piezas|hornos? .*a lena|"
+                r"\d+ ?p \d+ ?c|tatakua|para pan|panadero|pastelero|rotativo|sin motor|camping|portagarrafa)\b")
+
+
+# "Horno 42L + licuadora", "placa + ondulador", "horno + anafe": son combos, no se comparan con el producto suelto
+COMBO_COCINA_RE = (r"\+\s*(ondulador|licuadora|anafe|horno|microondas|campana|freidora|batidora|cafetera|plancha|parlante|"
+                   r"heladera|cocina|multiprocesador\w*|ollas tramontina|juego|set)\b")
+
+
+def _es_cocina(tt: str, titulo: str = "") -> bool:
+    if re.search(COMBO_COCINA_RE, sin_acentos(titulo.lower())):
+        return False
+    return bool(re.match(COCINA_RE, tt)) and not re.search(NO_COCINA_RE, tt)
+
+
+def tipo_cocina(t: str) -> str:
+    return next((n for n, p in TIPOS_COCINA if re.match(rf"(\S+ ){{0,2}}?({p})\b", t)), "Cocina")
+
+
 def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
     t = limpiar(f"{titulo} {categoria_tienda or ''}")
     tt = limpiar(titulo)
@@ -274,6 +308,8 @@ def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
         return "audio"
     if _es_congelador(tt):  # antes que accesorios: "congelador ... tapa de vidrio"
         return "congeladores"
+    if _es_cocina(tt, titulo):  # antes que accesorios y muebles: "cocina ... tapa de vidrio", "horno de mesa"
+        return "cocinas"
     # "Cama sommier ..." (Tupi) es un sommier, no un mueble
     if re.match(r"(cama |juego (de )?)?(sommier|somier)\b", tt):
         return "sommiers"
@@ -340,6 +376,10 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
         # "TL150-13S" -> "TL 150-13S" (así se lee la cilindrada); sin la velocidad máxima ("115 km/h")
         t = re.sub(r"\b([a-z]{1,10})(\d{3})(?=-|\b)", r"\1 \2", t)
         t = re.sub(r"\b\d{2,3}\s*km\s*/?\s*h\b", " ", t)
+    if cat == "cocinas":
+        from .cocinas import atributos_cocina
+        c = atributos_cocina(titulo, marca)
+        return Atributos(cat, c.marca, None, None, None, tuple(sorted(c.linea)), c.codigo, c.medida, None, c.tipo)
     alm, ram = _memoria(t)
     pulg = _pulgadas(t) if cat == "televisores" else None
     cap = _capacidad(t, cat)

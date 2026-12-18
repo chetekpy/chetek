@@ -27,6 +27,7 @@ CATEGORIAS_WOO = {
         "televisores": [24, 572],
         "heladeras": [57],
         "congeladores": [64],  # 16/12/2026
+        "cocinas": [62, 360, 361, 56, 371],  # cocinas, anafes, campanas, hornos y microondas, lavavajillas (18/12/2026)
         "lavarropas": [54],
         "aires": [205],
         "audio": [52, 653, 344, 570],  # parlantes y minicomponentes, auriculares, barras, portátiles (08/12/2026)

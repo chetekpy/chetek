@@ -20,6 +20,9 @@ CATEGORIAS = {
     "televisores": ["televisores-c52"],
     "heladeras": ["refrigeracion-c16"],
     "congeladores": ["congeladores-c28"],  # 16/12/2026
+    "cocinas": ["cocinas-a-gas-c12", "cocinas-combinadas-c123", "cocinas-electricas-c81", "cocinas-de-mesa-a-gas-c70",
+                "cocinas-de-mesa-combinadas-c50", "cocinas-de-mesa-electricas-c39", "hornos-electricos-c13", "microondas-c14",
+                "campanas-c46", "lavavajillas-c9"],  # 18/12/2026
     "lavarropas": ["lavarropas-automaticas-c-frontal-c42", "lavarropas-automaticas-c-superior-c40", "lavarropas-semiautomaticas-c63"],
     "aires": ["aire-tipo-split-c56", "aire-tipo-portatil-c61"],
     "motos": ["motos-c283"],

@@ -101,6 +101,7 @@ PAGINAS_CATEGORIA = {
     "motos": ["/moto.html", "/moto/kenton.html", "/moto/yamaha.html", "/moto/electricas.html"],
     "heladeras": ["/hogar/electrodomesticos.html", "/"],
     "congeladores": ["/hogar/electrodomesticos.html", "/"],  # 16/12/2026
+    "cocinas": ["/hogar/electrodomesticos.html", "/"],  # 18/12/2026
     "lavarropas": ["/hogar/electrodomesticos.html", "/"],
     "televisores": ["/hogar/electrodomesticos.html"],
     "aires": ["/hogar/electrodomesticos.html"],  # y los enlaces de la planilla

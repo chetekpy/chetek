@@ -27,6 +27,9 @@ LISTADOS = {
     "televisores": ["/familia/443/tv-led"],
     "heladeras": ["/familia/474/heladeras", "/familia/744/refrigeracion"],
     "congeladores": ["/rubro/78/congeladores", "/buscar?s=congelador"],  # 16/12/2026
+    "cocinas": ["/familia/412/cocina", "/rubro/201/cocinas", "/familia/413/horno-electrico", "/rubro/208/hornos-electricos",
+                "/familia/438/microondas", "/rubro/81/microondas", "/familia/447/anafe", "/rubro/200/anafes-y-placas-de-cocina",
+                "/rubro/210/lavavajillas", "/buscar?s=campana"],  # 18/12/2026
     "aires": ["/familia/449/aire-acondicionado"],
     "lavarropas": ["/familia/417/lavarropa", "/familia/753/lavado-secado"],
     "motos": [],

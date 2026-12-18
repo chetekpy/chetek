@@ -30,6 +30,7 @@ CATEGORIAS_RD = {
     "televisores": [61],    # Televisor
     "heladeras": [53],      # Heladera
     "congeladores": [123],  # Refrigeración: están sueltos en la categoría madre (16/12/2026)
+    "cocinas": [41],        # Cocina (18/12/2026)
     "lavarropas": [52],     # Lavarropas y Secarropas
     "aires": [124],         # Aire acondicionado
     "sommiers": [114],      # Somier
@@ -41,6 +42,7 @@ MADRES = {
     "celulares": [128],     # Tecnología
     "televisores": [60],    # Imagen
     "heladeras": [123, 40],  # Refrigeración, Hogar
+    "cocinas": [40],
     "lavarropas": [40],     # Hogar
     "sommiers": [106],      # Muebles
 }

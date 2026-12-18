@@ -28,6 +28,8 @@ CAT_SLUGS = {
     "televisores": re.compile(r"^(televisores?|tv|smart-tv|tvs)$"),
     "heladeras": re.compile(r"^(heladeras?|refrigeracion)$"),
     "congeladores": re.compile(r"^(congeladores|freezer)$"),  # Olier 143 y 146 (16/12/2026)
+    # Olier 163, 165, 166, 169, 172 y 173 (18/12/2026)
+    "cocinas": re.compile(r"^(cocinas|encimeras|anafes|campanas|hornos(-electricos)?|lavavajillas|microondas)$"),
     "lavarropas": re.compile(r"^(lavarropas|lavado|lavado-y-secado)$"),
     # Alex 76, Electroban 303, González Giménez 127 y 248-250/493, Olier 87/90/91/198 (03/12/2026)
     "aires": re.compile(r"^(aires?-acondicionados?|acondicionadores-(de-aire|split-[a-z]+|portatiles)|aire-(split|piso-techo|cassette|portatil))$"),

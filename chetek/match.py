@@ -16,6 +16,7 @@ from dataclasses import dataclass, field
 
 from rapidfuzz import fuzz
 
+from .cocinas import atributos_cocina, nombre_cocina, unir_cocinas
 from .models import Oferta
 from .normalize import Atributos, atributos
 from .referencias import modelo_oficial, nombre as nombre_oficial
@@ -205,6 +206,9 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
         elif a.categoria == "audio" and a.marca:
             bloques[("audio", a.marca, a.tipo)].append(i)
 
+    cocinas = {i: atributos_cocina(o.titulo, o.marca) for i, (o, a) in enumerate(zip(ofertas, attrs)) if a.categoria == "cocinas"}
+    unir_cocinas(list(cocinas), cocinas, {i: ofertas[i].precio_contado for i in cocinas}, uf.union)
+
     for (tipo, *_), idx in bloques.items():
         cmp = COMPARADORES[tipo]
         for x in range(len(idx)):
@@ -255,6 +259,8 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
             marca = {"jbl": "JBL", "lg": "LG"}.get(a.marca, a.marca.title())
             modelo = a.codigo_modelo or " ".join(a.modelo_tokens).title()
             nombre = f"{a.tipo} {marca} {modelo}"
+        elif a.categoria == "cocinas" and (n := nombre_cocina([cocinas[i] for i in idx if i in cocinas])):
+            nombre = n
         else:
             nombre = Counter(ofertas[i].titulo for i in idx).most_common(1)[0][0]
         g = Grupo(clave=f"g{raiz}", categoria=a.categoria, nombre=" ".join(nombre.split()),
