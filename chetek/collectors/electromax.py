@@ -30,10 +30,11 @@ LISTADOS = {
     "cocinas": ["/familia/412/cocina", "/rubro/201/cocinas", "/familia/413/horno-electrico", "/rubro/208/hornos-electricos",
                 "/familia/438/microondas", "/rubro/81/microondas", "/familia/447/anafe", "/rubro/200/anafes-y-placas-de-cocina",
                 "/rubro/210/lavavajillas", "/buscar?s=campana"],  # 18/12/2026
-    "pequenos": ["/familia/440/licuadoras", "/familia/437/procesadora", "/familia/419/freidoras", "/familia/453/ollas", "/familia/463/exprimidora",
+    # también aspiradoras y planchas; los ventiladores van en "aires" (18/12/2026)
+    "pequenos": ["/familia/454/aspiradoras", "/rubro/104/hogar-y-limpieza"] + ["/familia/440/licuadoras", "/familia/437/procesadora", "/familia/419/freidoras", "/familia/453/ollas", "/familia/463/exprimidora",
                  "/rubro/106/pequenos-electrodomesticos", "/rubro/185/preparacion-de-alimentos", "/rubro/197/preparacion-de-bebidas",
                  "/rubro/77/freidoras"],  # 18/12/2026
-    "aires": ["/familia/449/aire-acondicionado"],
+    "aires": ["/familia/416/ventiladores", "/rubro/75/ventiladores"] + ["/familia/449/aire-acondicionado"],
     "lavarropas": ["/familia/417/lavarropa", "/familia/753/lavado-secado"],
     "motos": [],
     "sommiers": ["/rubro/48/sommier", "/rubro/107/sommiers", "/familia/723/colchones",

@@ -38,7 +38,7 @@ Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez
 
 ## Qué productos compara
 
-Celulares, televisores, heladeras, **congeladores** (desde el 18/12/2026), **cocinas y hornos** (desde el 18/12/2026), **pequeños electrodomésticos** (segunda etapa), lavarropas, **aires acondicionados** (desde el 03/12/2026), motos, sommiers, muebles y **audio** (desde el 10/12/2026).
+Celulares, televisores, heladeras, **congeladores** (desde el 18/12/2026), **cocinas y hornos** (desde el 18/12/2026), **pequeños electrodomésticos** (desde el 18/12/2026; incluye aspiradoras y planchas), lavarropas, **climatización** (aires desde el 03/12/2026, ventiladores desde el 18/12/2026; código interno `aires`), motos, sommiers, muebles y **audio** (desde el 10/12/2026).
 
 **Congeladores** (pedido de Stefan, 16/12/2026): congeladores y freezers de casa, horizontales y verticales. Quedan afuera los
 de helados con tapa de vidrio curvo, visicoolers, exhibidoras, conservadoras y los combos con heladera. Se comparan por código de
@@ -50,9 +50,13 @@ no lo publica, por línea ("Moderatto", "Listo Plus") más hornallas, litros o a
 Las reglas están en `chetek/cocinas.py`. "Solo en 1 tienda": desde Gs. 100.000.
 
 **Pequeños electrodomésticos** (pedido de Stefan, 18/12/2026): licuadoras, mixers, batidoras, procesadoras, freidoras de aire,
-cafeteras, hervidoras, tostadoras, sandwicheras, ollas eléctricas, exprimidores y similares. Quedan afuera planchas, aspiradoras,
+cafeteras, hervidoras, tostadoras, sandwicheras, ollas eléctricas, exprimidores y similares. Quedan afuera
 utensilios manuales, repuestos y equipos gastronómicos. Se comparan por código de modelo o, si falta, por línea más litros, tazas o
 watts (`chetek/pequenos.py`). "Solo en 1 tienda": desde Gs. 60.000.
+
+**Aspiradoras y planchas** van en esa misma categoría; los **ventiladores**, en Climatización (pedido de Stefan). Se comparan
+igual que los pequeños; en los ventiladores la medida son las pulgadas (40 cm = 16"). Quedan afuera estufas, caloventiladores,
+planchitas de pelo, planchas grill, tablas de planchar, repuestos y combos (`chetek/hogar.py`).
 
 **Audio** (pedido de Stefan, 08/12/2026: un parlante de regalo no se podía comparar): parlantes, minicomponentes, barras de
 sonido, home theater y auriculares **de marca** (JBL, Sony, Samsung, AirPods...; los genéricos no). Cada producto lleva el

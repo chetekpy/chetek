@@ -62,8 +62,9 @@ LISTADOS = {
     "heladeras": ["heladeras"],
     "congeladores": ["congeladores"],  # 16/12/2026
     "cocinas": ["cocinas", "microondas", "lavavajillas", "hornos-elctricos", "campanas-de-cocina", "placas-de-cocinas", "empotrables-de-cocina"],
-    "pequenos": ["licuadoras", "batidoras", "amasadoras", "cafeteras-elctricas", "freidoras", "freidoras-de-aire", "productos-pequeos-de-cocina"],  # 18/12/2026
-    "aires": ["acond-de-aire-tipo-pared"],
+    # también aspiradoras y planchas; los ventiladores van en "aires" (18/12/2026)
+    "pequenos": ["aspiradoras-para-el-hogar", "planchas"] + ["licuadoras", "batidoras", "amasadoras", "cafeteras-elctricas", "freidoras", "freidoras-de-aire", "productos-pequeos-de-cocina"],  # 18/12/2026
+    "aires": ["ventiladores", "ventiladores-industriales"] + ["acond-de-aire-tipo-pared"],
     "lavarropas": ["lavarropas", "lavasecarropas"],
     "motos": ["motonetas", "motos-de-125-cc-a-250-cc", "motos-cargo", "motos-trail"],
     "sommiers": ["sommier-100-x-190", "sommier-120-x-190", "sommier-140-x-190", "sommier-160-x-200",

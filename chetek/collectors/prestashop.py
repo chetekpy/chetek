@@ -31,10 +31,11 @@ CATEGORIAS = {
         "congeladores": ["electrodomesticos/heladeras-y-freezers/freezers-y-congeladores/"],  # 16/12/2026
         "cocinas": [f"electrodomesticos/cocina/{c}/" for c in ("cocinas", "anafes", "hornos-electricos", "microondas", "campanas")]
                    + ["electrodomesticos/lavado-y-secado/lavavajillas/"],  # 18/12/2026
-        "pequenos": [f"electrodomesticos/pequenos-electrodomesticos/{c}/" for c in
+        # también aspiradoras y planchas; los ventiladores van en "aires" (18/12/2026)
+        "pequenos": ["electrodomesticos/limpieza/aspiradoras/", "electrodomesticos/pequenos-electrodomesticos/planchas/"] + [f"electrodomesticos/pequenos-electrodomesticos/{c}/" for c in
                      ("batidoras-y-mixers", "cafeteras", "exprimidores-y-extractores", "freidoras-de-aire", "hervidoras")],  # 18/12/2026
         "lavarropas": ["electrodomesticos/lavado-y-secado/lavarropas/", "electrodomesticos/lavado-y-secado/lavasecarropas/"],
-        "aires": ["climatizacion/aires-acondicionados/"],
+        "aires": ["climatizacion/ventiladores/"] + ["climatizacion/aires-acondicionados/"],
         "muebles": ["hogar-y-jardin/muebles/", "gaming-streaming/sillas-gamer/", "gaming-streaming/escritorios-gamer/"],
         "audio": _AUDIO,
     },

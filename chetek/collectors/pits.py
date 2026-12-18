@@ -23,9 +23,10 @@ CATEGORIAS = {
     "heladeras": ["heladeras"],
     "congeladores": ["freezers-y-congeladores"],  # 16/12/2026
     "cocinas": ["cocinas", "anafes", "hornos-electricos", "microondas", "campanas-y-purificadores", "lavavajillas"],  # 18/12/2026
-    "pequenos": ["pequenos-electrodomesticos"],  # 18/12/2026
+    # también aspiradoras y planchas; los ventiladores van en "aires" (18/12/2026)
+    "pequenos": ["hogar-y-aire-libre"] + ["pequenos-electrodomesticos"],  # 18/12/2026
     "lavarropas": ["lavarropas", "lavasecarropas"],
-    "aires": ["aires-acondicionados"],
+    "aires": ["climatizacion", "aires-acondicionados"],
     "sommiers": ["sommiers-bases-y-juegos"],
     "muebles": ["muebles"],
     "audio": ["parlantes", "barras-de-sonido", "auriculares", "audio"],

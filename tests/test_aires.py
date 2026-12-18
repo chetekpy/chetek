@@ -23,7 +23,7 @@ def test_reconoce_aires():
 def test_no_son_aires():
     for t in ["FREIDORA DE AIRE MONDIAL 4L", "Purificador de aire Xiaomi", "CORTINA DE AIRE 90CM",
               "Soporte para aire acondicionado split", "Control remoto universal para aire acondicionado",
-              "Compresor de aire 50L", "Colchón de aire inflable 2 plazas", "Climatizador evaporativo Tokyo",
+              "Compresor de aire 50L", "Colchón de aire inflable 2 plazas",
               "Kit de instalación para aire acondicionado 3 metros",
               "ACONDICIONADOR PANTENE 400ML", "Shampoo y acondicionador Sedal",  # Tupi categoría 100
               # comerciales: no son para casa (portada del 03/12)

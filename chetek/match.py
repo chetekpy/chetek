@@ -19,6 +19,7 @@ from rapidfuzz import fuzz
 from .cocinas import atributos_cocina, nombre_cocina, unir_cocinas
 from .models import Oferta
 from .normalize import Atributos, atributos
+from .hogar import TIPOS_HOGAR
 from .pequenos import atributos_pequeno, nombre_pequeno, unir_pequenos
 from .referencias import modelo_oficial, nombre as nombre_oficial
 
@@ -159,7 +160,7 @@ def falta_para_comparar(a: Atributos) -> str | None:
         return "almacenamiento"
     if a.categoria == "sommiers" and not a.medida:
         return "medida"
-    if a.categoria == "aires" and not a.capacidad:
+    if a.categoria == "aires" and not a.capacidad and a.tipo not in TIPOS_HOGAR:
         return "capacidad (BTU)"
     return None
 
@@ -209,7 +210,8 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
 
     cocinas = {i: atributos_cocina(o.titulo, o.marca) for i, (o, a) in enumerate(zip(ofertas, attrs)) if a.categoria == "cocinas"}
     unir_cocinas(list(cocinas), cocinas, {i: ofertas[i].precio_contado for i in cocinas}, uf.union)
-    pequenos = {i: atributos_pequeno(o.titulo, o.marca) for i, (o, a) in enumerate(zip(ofertas, attrs)) if a.categoria == "pequenos"}
+    pequenos = {i: atributos_pequeno(o.titulo, o.marca) for i, (o, a) in enumerate(zip(ofertas, attrs))
+                if a.categoria == "pequenos" or a.tipo in TIPOS_HOGAR}
     unir_pequenos(list(pequenos), pequenos, {i: ofertas[i].precio_contado for i in pequenos}, uf.union)
 
     for (tipo, *_), idx in bloques.items():
@@ -264,7 +266,7 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
             nombre = f"{a.tipo} {marca} {modelo}"
         elif a.categoria == "cocinas" and (n := nombre_cocina([cocinas[i] for i in idx if i in cocinas])):
             nombre = n
-        elif a.categoria == "pequenos" and (n := nombre_pequeno([pequenos[i] for i in idx if i in pequenos])):
+        elif (a.categoria == "pequenos" or a.tipo in TIPOS_HOGAR) and (n := nombre_pequeno([pequenos[i] for i in idx if i in pequenos])):
             nombre = n
         else:
             nombre = Counter(ofertas[i].titulo for i in idx).most_common(1)[0][0]

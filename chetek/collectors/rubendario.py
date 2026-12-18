@@ -31,9 +31,10 @@ CATEGORIAS_RD = {
     "heladeras": [53],      # Heladera
     "congeladores": [123],  # Refrigeración: están sueltos en la categoría madre (16/12/2026)
     "cocinas": [41],        # Cocina (18/12/2026)
-    "pequenos": [82, 83],   # Pequeños, Batidora (18/12/2026)
+    # también aspiradoras y planchas; los ventiladores van en "aires" (18/12/2026)
+    "pequenos": [40] + [82, 83],   # Pequeños, Batidora (18/12/2026)
     "lavarropas": [52],     # Lavarropas y Secarropas
-    "aires": [124],         # Aire acondicionado
+    "aires": [124, 40, 82],         # Aire acondicionado
     "sommiers": [114],      # Somier
     "muebles": [106, 107],  # Muebles, Juego de livings (30/11/2026)
     "audio": [29, 30],      # Sonido, Minicomponente y parlantes (08/12/2026)

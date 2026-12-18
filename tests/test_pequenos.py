@@ -10,7 +10,7 @@ SI = ["LICUADORA NAPPO DE MESA VASO DE VIDRIO 1.5L", "MULTIPROCESADORA C/BATIDOR
       "Robot de Cocina 9 en 1 Nappo Power Chef NERO-357 1400 W - Negro 4.5 L", "Picadora Nappo NEI-142 de carne", "FREIDORA HORNO 12L",
       "OLLA ELECTRICA ARROCERA MIDEA 1.8L", "MULTIPROCESADOR + LICUADORA NAPPO NED-058 9 EN 1 650W 220V", "MIXER DE MANO CON BATERIA RECARGABLE NEM-151"]
 NO = ["Microondas Midea 20L con Grill", "Horno Nappo NEH-247 eléctrico y Freidora de aire 28L", "Base para Cafetera Portátil OutIn - Verde",
-      "Waflera Manual Severin", "Freidora a Gas Metvisa TFG-6 - 7L", "Grill Industrial Tokyo LR-813 2 tapas - Plata", "PLANCHA A VAPOR ARNO ECOGLISS",
+      "Waflera Manual Severin", "Freidora a Gas Metvisa TFG-6 - 7L", "Grill Industrial Tokyo LR-813 2 tapas - Plata", 
       "PROCESADOR INTEL CORE I5 12400F", "MIXER BEHRINGER 8 CANALES", "Cafetera Italiana 6 tazas", "Batidora G. Paniz Planetaria 220v - Epoxi 18L",
       "COMBO LICUADORA + BATIDORA", "PAVA TROPEIRO 2300ML · COPPER", "LICUADORA INDUSTRIAL 10L", "SET JARRA 1.9L + MATE 330ML"]
 
@@ -26,7 +26,7 @@ def test_slug():
     p = SLUG_CATEGORIAS["pequenos"]
     for s in ("licuadora-oster-x", "mini-procesador-y", "air-fryer-goodweather-10lts", "jarra-electrica-midea", "olla-a-presion-electrica-x"):
         assert p.search(s), s
-    for s in ("vaso-licuadora-x", "jarra-termica", "plancha-a-vapor", "olla-tramontina", "microondas-con-grill"):
+    for s in ("vaso-licuadora-x", "jarra-termica", "planchita-de-pelo", "olla-tramontina", "microondas-con-grill"):
         assert not p.search(s), s
 
 

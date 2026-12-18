@@ -15,6 +15,7 @@ from functools import lru_cache
 from typing import Optional
 
 from .cocinas import MARCAS_COCINA, _MEDIDA_CLARA, _NO_MARCA, _SINONIMOS, mismo_codigo
+from .hogar import TIPOS_HOGAR, pulgadas, tipo_hogar
 from .normalize import ALIAS_MARCA, COLORES, MARCAS, limpiar, sin_acentos
 
 # El orden importa: "licuadora de mano" es un mixer y "batidora planetaria" una batidora.
@@ -59,7 +60,7 @@ NO_PEQUENO_RE = re.compile(
 COMBO_RE = re.compile(r"\+ ?(1 )?(hervidor|jarra electrica|plancha|tostador|sandwich|cafetera|licuadora|freidora|horno|anafe|microondas|batidora|"
                       r"ventilador|parlante|aspiradora|olla|exprimidor|set|juego|kit|vajilla)\w*")
 
-_SIN_PEQ = ((r"\bdanny home\b", "dannyhome"), (r"\bair ?-?fr[iy]er\b", "airfryer"), (r"\bb ?& ?d\b", "blackdecker"), (r"\bkitchen aid\b", "kitchenaid"),
+_SIN_PEQ = ((r"\bdanny home\b", "dannyhome"), (r"\bair boss\b", "airboss"), (r"\bcat(?= |$)", "caterpillar"), (r"\bberlinger haus\b", "berlingerhaus"), (r"\bair ?-?fr[iy]er\b", "airfryer"), (r"\bb ?& ?d\b", "blackdecker"), (r"\bkitchen aid\b", "kitchenaid"),
             (r"\bhamilton beach\b", "hamilton"), (r"\bhamilton beac?h?\b", "hamilton"), (r"\bdolce ?gusto\b", "dolcegusto"), (r"\bnutri ?bullet\b", "nutribullet"),
             (r"\bespress?o\b|\bexpress?o?\b", "espresso"))
 MARCAS_PEQ = MARCAS_COCINA | {
@@ -69,8 +70,11 @@ MARCAS_PEQ = MARCAS_COCINA | {
     "mondial", "britaniamix", "amoi", "mideia", "bialetti", "flama", "vitamix", "instant", "cosori", "tristar", "orbegozo", "jata", "solac",
     "electrostar", "jam", "midas", "goodweather", "speed", "fama", "prosper", "sokany", "sonifer", "raf", "silvercrest", "dsp", "haeger", "lacor",
     "rebel", "prizm", "satellite", "ecopower", "coby", "roadstar", "consumer", "xtreme", "punktal", "enxuta", "microsonic", "blanik", "everest",
+    "caterpillar", "argo", "wahson", "ventos", "emtop", "yato", "deerma", "fanttik", "mova", "tineco", "wasko", "interbras", "homeville", "willpex", "sthor", "prae",
+    "singer", "gladiator", "intex", "jisulife", "hdplay", "stihl", "airboss", "italux", "karcher", "xiaomi", "roborock", "ecovacs", "dreame", "ezviz", "lusqtoff", "einhell", "stanley", "gamma", "kojima", "dyson", "rowenta", "level", "gol", "jota", "venti", "delta",
+    "spirit", "wahl", "shark", "bissell", "irobot", "tcl", "hisense", "dewalt", "makita", "total", "ingco", "truper", "wadfow", "hoover", "loren", "lorensid", "solaster", "martau", "qualitas", "steamax",
     "consul", "brastemp", "melitta", "outin", "luxor", "krab", "lexical", "molimix", "dlux", "jadever", "onida", "atma", "berlingerhaus", "quick", "dannyhome", "kuvings", "severin", "walita", "fun", "nardelli", "century", "kolke", "tokyo", "dako", "elgin", "wonder"}
-MARCAS_PEQ -= {"fun", "nex", "instant", "wonder", "everest", "century"}
+MARCAS_PEQ -= {"fun", "nex", "instant", "wonder", "everest", "century", "total"}
 
 _RUIDO = set("""
  licuadora licuadoras batidora batidoras mixer mixers minipimer pimer procesadora procesador procesadores multiprocesadora multiprocesador multi
@@ -87,12 +91,19 @@ _RUIDO = set("""
  en1 2en1 3en1 4en1 5en1 6en1 apto hielo bivolt profesional capacidad espejado tapa espresso capsulas capsula goteo filtros super max hd simple doble dual grande ceramica
  vertical facil tipo uso hogar domestico power potente rpm bar bares ventana visor inteligente ind industrial
 """.split()) - {"max", "simple", "dual", "super", "turbo"}
+# Solo para ventiladores, aspiradoras y planchas (hogar.py)
+_RUIDO_HOGAR = _RUIDO | set("""
+ ventilador ventiladores climatizador circulador techo pared piso pie pedestal columna torre oscilante aspas aspa palas pala helice helices pulg pulgadas plg
+ aspiradora aspiradoras aspirador polvo liquido liquidos solido solidos seco humedo bateria recargable inalambrica inalambrico sin bolsa hepa deposito tanque
+ plancha planchas ropa vaporizador vaporizadora seca suela golpe robot trapeador limpiador limpieza
+""".split())
 _GENERICAS = {"plus", "pro", "max", "simple", "dual", "super", "turbo", "mini", "premium", "deluxe", "smart", "chef", "compact", "compacta", "compacto",
               "inverter", "wifi", "retro", "classic", "clasica", "familiar", "duo", "xl", "xxl", "slim", "eco", "gourmet", "style", "home", "kitchen",
               "ultra", "total", "practica", "practic", "bebe", "barista", "walita", "serie", "vapor", "mecanica", "semiautomatica", "sandwich", "fruta", "cooker", "fry", "oven"}
+_GENERICAS_HOGAR = _GENERICAS | {"pesado", "liviano", "industrial", "residencial", "luz", "electronico", "clean", "steam", "glide", "easy", "power", "air", "cyclone", "ciclonica"}
 _MEDIDA = re.compile(r"\d+([.,]\d+)?(l|lt|lts|ltrs?|litros?|ml|cc|w|kw|watts?|v|hz|cm|cms|mm|kg|kgs|g|gr|grs|vel|veloc\w*|velocidad\w*|min|tazas?|tz|bar|bares|pzs?|pcs|"
                      r"panes|rebanadas|func?|funciones|prog\w*|en1|in1|en|x|niveles|rpm|c|oz|un|uni|hs?|acc|ac|cuch\w*|bat\w*|jarras?|vasos?|s|p|r|t|n|cup|cups|pot\w*)"
-                     r"|\d+/\d+v?|\d+([.,]\d+)?|\d+x\d+(x\d+)?(cm)?|\d+v?-\d+v?|\d+w\d+v|\d+l\d+w|\d+[.,]\d+l\w*")
+                     r"|\d+(pulg|pa|mah|aspas?|palas?)|(pie|techo|pared|mesa)\d+|\d+/\d+v?|\d+([.,]\d+)?|\d+x\d+(x\d+)?(cm)?|\d+v?-\d+v?|\d+w\d+v|\d+l\d+w|\d+[.,]\d+l\w*")
 _INTERNO = re.compile(r"t\d{4}|a\d{6}|[a-z]\d{3}")
 
 
@@ -108,7 +119,7 @@ class Pequeno:
 
     @property
     def distintiva(self) -> bool:
-        return bool(self.linea - _GENERICAS)
+        return bool(self.linea - (_GENERICAS_HOGAR if self.tipo in TIPOS_HOGAR else _GENERICAS))
 
 
 def tipo_pequeno(t: str) -> Optional[str]:
@@ -139,6 +150,8 @@ def _marca(t: str, marca: Optional[str]) -> Optional[str]:
 
 
 def _codigo(t: str, marca: Optional[str]) -> Optional[str]:
+    if marca == "karcher" and (n := re.search(r"\b(wd|vcl|vc|sc|bv|nt|se|ds|t|fc|rcv|puzzi) ?-?(\d{1,2}(?:/\d)?)( (?:plus|premium|classic|deluxe|easyfix|cyclonic|compact|s|p|v)\b)?", t)):
+        return re.sub(r"[ /]", "", n.group()).replace("-", "").upper()
     if marca == "ariete" and (n := re.search(r"\b(9\d{2}) ?[-/] ?(\d{3})\b", t)):  # "929-764" y "929/764"
         return f"{n.group(1)}-{n.group(2)}"
     codigo = None
@@ -149,7 +162,7 @@ def _codigo(t: str, marca: Optional[str]) -> Optional[str]:
             c = re.sub(rf"^{re.escape(marca)}(?=.*\d)", "", c)
         if marca == "midas":
             c = re.sub(r"^md(?=[a-z])", "", c)
-        if marca and re.fullmatch(r"[a-z]{1,3}-\d{2,3}", tok):  # Mondial "E-10", "S-07"
+        if marca and re.fullmatch(r"(?!pie)[a-z]{1,3}-\d{2,3}", tok):  # Mondial "E-10", "S-07"
             return c.upper()
         if len(c) < 4 or not re.search(r"\d", c) or not re.search(r"[a-z]", c) or _MEDIDA.fullmatch(c) or _INTERNO.fullmatch(c):
             continue
@@ -165,20 +178,25 @@ def _codigo(t: str, marca: Optional[str]) -> Optional[str]:
 @lru_cache(maxsize=20_000)
 def atributos_pequeno(titulo: str, marca: Optional[str] = None) -> Pequeno:
     t = limpiar(titulo)
-    tipo = tipo_pequeno(t) or "Electrodoméstico"
+    hogar = tipo_hogar(t)
+    tipo = hogar or tipo_pequeno(t) or "Electrodoméstico"
+    ruido = _RUIDO_HOGAR if hogar else _RUIDO
+    ventilador = tipo.startswith(("Ventilador", "Climatizador"))
     for pat, rep in _SINONIMOS + _SIN_PEQ:
         t = re.sub(pat, rep, t)
     t = re.sub(r"[®™°º*]|\.(?!\d)", " ", t)
     m = _marca(t, marca)
-    lit = re.search(r"(?<![\d.,])(\d{1,2}(?:[.,]\d{1,2})?) ?(?:l|lt|lts|ltrs?|litros?)\b", t)
+    lit = re.search(r"(?<![\d.,a-z])(\d{1,2}(?:[.,]\d{1,2})?) ?(?:l|lt|lts|ltrs?|litros?)\b", t)
     ml = re.search(r"\b(\d{3,4}) ?(?:ml|cc)\b", t)
     taz = re.search(r"\b(\d{1,2}) ?(?:tazas?|tz|cups?)\b", t)
     medida = float(lit.group(1).replace(",", ".")) if lit else int(ml.group(1)) / 1000 if ml else 100 + int(taz.group(1)) if taz else None  # tazas: 112 son 12 tazas
-    w = re.search(r"\b(\d{3,4}) ?w(?:atts?)?\b", t)
+    if ventilador:
+        medida = 200 + p if (p := pulgadas(t, m)) else None  # 220 son 20 pulgadas
+    w = re.search(r"\b(\d{2,4} |\d{2,4})w(?:atts?)?\b" if ventilador else r"\b(\d{3,4}) ?w(?:atts?)?\b", t)
     tokens = []
     for p in re.split(r"[\s/\-]+", t):
         p = re.sub(r"^\.+|[^a-z0-9]+$", "", p)
-        if len(p) < 2 or p in _RUIDO or p in COLORES or p == m or p in tokens or re.search(r"\d", p):
+        if len(p) < 2 or p in ruido or p in COLORES or p == m or p in tokens or re.search(r"\d", p):
             continue
         tokens.append(p)
     return Pequeno(tipo, m, _codigo(re.sub(r"\b([a-z]{2,}\d)\.(\d)", r"\1\2", t), m), frozenset(tokens), medida, int(w.group(1)) if w else None, " ".join(tokens[:4]))
@@ -237,6 +255,6 @@ def nombre_pequeno(miembros: list[Pequeno]) -> Optional[str]:
     tipo = Counter(x.tipo for x in miembros).most_common(1)[0][0]
     medidas = Counter(x.medida for x in miembros if x.medida)
     medida = medidas.most_common(1)[0][0] if medidas else None
-    txt = "" if not medida else "" if 100 < medida < 104 else f"{medida - 100:g} tazas" if medida > 100 else f"{medida:g}L".replace(".", ",")
+    txt = "" if not medida else f'{medida - 200:g}"' if medida > 200 else "" if 100 < medida < 104 else f"{medida - 100:g} tazas" if medida > 100 else f"{medida:g}L".replace(".", ",")
     marca = _NOMBRE_MARCA.get(a.marca, a.marca.title())
     return " ".join(f"{tipo} {marca} {linea.title()} {codigo} {txt}".split())

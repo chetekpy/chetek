@@ -16,7 +16,7 @@ CATEGORIAS = {  # (título, en minúscula, "todos los" / "todas las")
     "congeladores": ("Congeladores", "congeladores", "todos los"),
     "cocinas": ("Cocinas y hornos", "cocinas y hornos", "todas las"),
     "pequenos": ("Pequeños electro", "pequeños electrodomésticos", "todos los"), "lavarropas": ("Lavarropas", "lavarropas", "todos los"),
-    "aires": ("Aires acondicionados", "aires acondicionados", "todos los"), "motos": ("Motos", "motos", "todas las"),
+    "aires": ("Climatización", "aires acondicionados y ventiladores", "todos los"), "motos": ("Motos", "motos", "todas las"),
     "sommiers": ("Sommiers", "sommiers", "todos los"), "muebles": ("Muebles", "muebles", "todos los"),
     "audio": ("Audio", "equipos de audio", "todos los"),
 }

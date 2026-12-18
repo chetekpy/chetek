@@ -31,13 +31,14 @@ CAT_SLUGS = {
     # Olier 163, 165, 166, 169, 172 y 173 (18/12/2026)
     "cocinas": re.compile(r"^(cocinas|encimeras|anafes|campanas|hornos(-electricos)?|lavavajillas|microondas)$"),
     # González Giménez 188-428, Olier 118-253, Electroban 324-702, Alex 64 (18/12/2026)
-    "pequenos": re.compile(r"^(batidoras?(-planetarias)?|cafeteras(-con-capsulas|-personales)?|freidoras?(-con-aceite|-electricas)?|air-fryers?|"
+    "pequenos": re.compile(r"^(aspirado-y-limpieza|aspiradoras(-convencionales|-de-mano|-a-bateria|-robot)?|planchas(-secas|-a-vapor|-de-mano|-verticales)?|vaporizador(es)?|"
+                           r"batidoras?(-planetarias)?|cafeteras(-con-capsulas|-personales)?|freidoras?(-con-aceite|-electricas)?|air-fryers?|"
                            r"sandwicheras(-y-wafleras)?|tostador(as|es)(-y-sandwicheras)?|exprimidor(es|as)|extractor(es)?-de-jugos?|hervidoras(-electricas)?|"
                            r"licuadoras(-multiprocesadores-y-mixer)?|mixer|multiprocesador(es)?|procesador(as|es)|ollas-electricas|"
                            r"pequenos-electrodomesticos)$"),
     "lavarropas": re.compile(r"^(lavarropas|lavado|lavado-y-secado)$"),
     # Alex 76, Electroban 303, González Giménez 127 y 248-250/493, Olier 87/90/91/198 (03/12/2026)
-    "aires": re.compile(r"^(aires?-acondicionados?|acondicionadores-(de-aire|split-[a-z]+|portatiles)|aire-(split|piso-techo|cassette|portatil))$"),
+    "aires": re.compile(r"^(ventilacion|ventilador(es)?(-combinado|-de-(pie|techo|mesa|piso|pared))?|climatizadores|aires?-acondicionados?|acondicionadores-(de-aire|split-[a-z]+|portatiles)|aire-(split|piso-techo|cassette|portatil))$"),
     "motos": re.compile(r"^(motos|motocicletas|motonetas)$"),
     "sommiers": re.compile(r"^(sommiers?|juegos?-de-sommier|sommier-juego-completo|colchones|camas-y-colchones)$"),
     # Olier: "muebles" viene vacío en el listado; los productos están en las subcategorías (30/11/2026)
