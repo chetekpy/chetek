@@ -42,7 +42,7 @@ function enviarHora() {
   // Freno por rebotes: si en el último día volvió más del 10 % de lo enviado, se pausa.
   const enviados24 = datos.slice(1).filter((r) => r[col.Enviado] instanceof Date && ahora - r[col.Enviado] < 864e5).length;
   if (enviados24 >= 20) {
-    const rebotes = GmailApp.search("from:mailer-daemon newer_than:1d").length;
+    const rebotes = GmailApp.search("from:mailer-daemon newer_than:1d subject:Failure").length; // sin los "Delay" (casilla llena)
     if (rebotes / enviados24 > REBOTE_MAX) {
       props.setProperty("pausa", "PAUSADO: " + rebotes + " rebotes de " + enviados24 + " (" + hoy + ")");
       return;
