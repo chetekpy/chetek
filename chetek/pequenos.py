@@ -69,7 +69,7 @@ MARCAS_PEQ = MARCAS_COCINA | {
     "mondial", "britaniamix", "amoi", "mideia", "bialetti", "flama", "vitamix", "instant", "cosori", "tristar", "orbegozo", "jata", "solac",
     "electrostar", "jam", "midas", "goodweather", "speed", "fama", "prosper", "sokany", "sonifer", "raf", "silvercrest", "dsp", "haeger", "lacor",
     "rebel", "prizm", "satellite", "ecopower", "coby", "roadstar", "consumer", "xtreme", "punktal", "enxuta", "microsonic", "blanik", "everest",
-    "consul", "brastemp", "melitta", "outin", "quick", "dannyhome", "kuvings", "severin", "walita", "fun", "nardelli", "century", "kolke", "tokyo", "dako", "elgin", "wonder"}
+    "consul", "brastemp", "melitta", "outin", "luxor", "krab", "lexical", "molimix", "dlux", "jadever", "onida", "atma", "berlingerhaus", "quick", "dannyhome", "kuvings", "severin", "walita", "fun", "nardelli", "century", "kolke", "tokyo", "dako", "elgin", "wonder"}
 MARCAS_PEQ -= {"fun", "nex", "instant", "wonder", "everest", "century"}
 
 _RUIDO = set("""
@@ -89,7 +89,7 @@ _RUIDO = set("""
 """.split()) - {"max", "simple", "dual", "super", "turbo"}
 _GENERICAS = {"plus", "pro", "max", "simple", "dual", "super", "turbo", "mini", "premium", "deluxe", "smart", "chef", "compact", "compacta", "compacto",
               "inverter", "wifi", "retro", "classic", "clasica", "familiar", "duo", "xl", "xxl", "slim", "eco", "gourmet", "style", "home", "kitchen",
-              "ultra", "total", "practica", "practic", "bebe", "barista", "vapor", "mecanica", "semiautomatica", "sandwich", "fruta", "cooker", "fry", "oven"}
+              "ultra", "total", "practica", "practic", "bebe", "barista", "walita", "serie", "vapor", "mecanica", "semiautomatica", "sandwich", "fruta", "cooker", "fry", "oven"}
 _MEDIDA = re.compile(r"\d+([.,]\d+)?(l|lt|lts|ltrs?|litros?|ml|cc|w|kw|watts?|v|hz|cm|cms|mm|kg|kgs|g|gr|grs|vel|veloc\w*|velocidad\w*|min|tazas?|tz|bar|bares|pzs?|pcs|"
                      r"panes|rebanadas|func?|funciones|prog\w*|en1|in1|en|x|niveles|rpm|c|oz|un|uni|hs?|acc|ac|cuch\w*|bat\w*|jarras?|vasos?|s|p|r|t|n|cup|cups|pot\w*)"
                      r"|\d+/\d+v?|\d+([.,]\d+)?|\d+x\d+(x\d+)?(cm)?|\d+v?-\d+v?|\d+w\d+v|\d+l\d+w|\d+[.,]\d+l\w*")
@@ -123,7 +123,8 @@ def tipo_pequeno(t: str) -> Optional[str]:
 
 def es_pequeno(tt: str, titulo: str = "") -> bool:
     crudo = sin_acentos(titulo.lower()) if titulo else tt
-    return bool(PEQUENO_RE.match(tt)) and not NO_PEQUENO_RE.search(tt) and not COMBO_RE.search(crudo)
+    return bool(PEQUENO_RE.match(tt)) and not NO_PEQUENO_RE.search(tt) \
+        and not COMBO_RE.search(re.sub(r"(procesador\w*( de alimentos)?|picadora\b.{0,20}) ?\+ ?licuadora", "procesadora", crudo))
 
 
 def _marca(t: str, marca: Optional[str]) -> Optional[str]:
@@ -138,6 +139,8 @@ def _marca(t: str, marca: Optional[str]) -> Optional[str]:
 
 
 def _codigo(t: str, marca: Optional[str]) -> Optional[str]:
+    if marca == "ariete" and (n := re.search(r"\b(9\d{2}) ?[-/] ?(\d{3})\b", t)):  # "929-764" y "929/764"
+        return f"{n.group(1)}-{n.group(2)}"
     for tok in re.findall(r"(?<![a-z0-9.,])[a-z0-9]+(?:-[a-z0-9]+)*(?![a-z0-9])", t):
         partes = [p for p in tok.split("-") if not _MEDIDA_CLARA.fullmatch(p)]
         c = "".join(partes)
@@ -163,7 +166,7 @@ def atributos_pequeno(titulo: str, marca: Optional[str] = None) -> Pequeno:
         t = re.sub(pat, rep, t)
     t = re.sub(r"[®™°º*]|\.(?!\d)", " ", t)
     m = _marca(t, marca)
-    lit = re.search(r"\b(\d{1,2}(?:[.,]\d{1,2})?) ?(?:l|lt|lts|ltrs?|litros?)\b", t)
+    lit = re.search(r"(?<![\d.,])(\d{1,2}(?:[.,]\d{1,2})?) ?(?:l|lt|lts|ltrs?|litros?)\b", t)
     ml = re.search(r"\b(\d{3,4}) ?(?:ml|cc)\b", t)
     taz = re.search(r"\b(\d{1,2}) ?(?:tazas?|tz|cups?)\b", t)
     medida = float(lit.group(1).replace(",", ".")) if lit else int(ml.group(1)) / 1000 if ml else 100 + int(taz.group(1)) if taz else None  # tazas: 112 son 12 tazas
@@ -174,7 +177,7 @@ def atributos_pequeno(titulo: str, marca: Optional[str] = None) -> Pequeno:
         if len(p) < 2 or p in _RUIDO or p in COLORES or p == m or p in tokens or re.search(r"\d", p):
             continue
         tokens.append(p)
-    return Pequeno(tipo, m, _codigo(t, m), frozenset(tokens), medida, int(w.group(1)) if w else None, " ".join(tokens[:4]))
+    return Pequeno(tipo, m, _codigo(re.sub(r"\b([a-z]{2,}\d)\.(\d)", r"\1\2", t), m), frozenset(tokens), medida, int(w.group(1)) if w else None, " ".join(tokens[:4]))
 
 
 def misma_linea(a: Pequeno, b: Pequeno) -> bool:
@@ -201,7 +204,9 @@ def unir_pequenos(indices: list[int], attrs: dict[int, Pequeno], precios: dict[i
         sin = [i for i in idx if not attrs[i].codigo]
         for n, i in enumerate(con):
             for j in con[n + 1:]:
-                if mismo_codigo(attrs[i].codigo, attrs[j].codigo):
+                a, b = attrs[i], attrs[j]
+                # con el código entero, los litros mal escritos no separan; si uno es prefijo del otro, sí
+                if a.codigo == b.codigo or mismo_codigo(a.codigo, b.codigo) and (not a.medida or not b.medida or a.medida == b.medida):
                     union(i, j)
         for n, i in enumerate(sin):
             for j in sin[n + 1:]:
@@ -224,7 +229,7 @@ def nombre_pequeno(miembros: list[Pequeno]) -> Optional[str]:
     codigo = min((x.codigo for x in miembros if x.codigo), key=len, default="")
     veces = Counter(p for x in miembros for p in x.linea)
     largo = next((x.texto_linea for x in miembros if x.distintiva), "")
-    linea = " ".join(p for p in largo.split() if not codigo or (veces[p] > 1 and len(p) > 2 and not codigo.lower().startswith(p)))
+    linea = " ".join(p for p in largo.split() if not codigo or (veces[p] > 1 and len(p) > 2 and p not in codigo.lower()))
     tipo = Counter(x.tipo for x in miembros).most_common(1)[0][0]
     medidas = Counter(x.medida for x in miembros if x.medida)
     medida = medidas.most_common(1)[0][0] if medidas else None

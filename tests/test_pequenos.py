@@ -8,7 +8,7 @@ from chetek.pequenos import atributos_pequeno
 SI = ["LICUADORA NAPPO DE MESA VASO DE VIDRIO 1.5L", "MULTIPROCESADORA C/BATIDORA Y ACC NED-058", "ELECTROBRAS AIR FRYER · MAX - 6.1L",
       "Jarra Nappo NEJ-345 eléctrica de vidrio 1.8L con luz LED", "ECM10 CAFETERA - CAPACIDAD DE 600ML", "SANDWICHERA, GRILL Y WAFLERA NAPPO NEG-195 3 EN 1",
       "Robot de Cocina 9 en 1 Nappo Power Chef NERO-357 1400 W - Negro 4.5 L", "Picadora Nappo NEI-142 de carne", "FREIDORA HORNO 12L",
-      "OLLA ELECTRICA ARROCERA MIDEA 1.8L", "MIXER DE MANO CON BATERIA RECARGABLE NEM-151"]
+      "OLLA ELECTRICA ARROCERA MIDEA 1.8L", "MULTIPROCESADOR + LICUADORA NAPPO NED-058 9 EN 1 650W 220V", "MIXER DE MANO CON BATERIA RECARGABLE NEM-151"]
 NO = ["Microondas Midea 20L con Grill", "Horno Nappo NEH-247 eléctrico y Freidora de aire 28L", "Base para Cafetera Portátil OutIn - Verde",
       "Waflera Manual Severin", "Freidora a Gas Metvisa TFG-6 - 7L", "Grill Industrial Tokyo LR-813 2 tapas - Plata", "PLANCHA A VAPOR ARNO ECOGLISS",
       "PROCESADOR INTEL CORE I5 12400F", "MIXER BEHRINGER 8 CANALES", "Cafetera Italiana 6 tazas", "Batidora G. Paniz Planetaria 220v - Epoxi 18L",
@@ -48,11 +48,15 @@ def test_une_el_mismo_producto():
     assert _grupos(("a", "Batidora Planetaria Tokyo MAXFORCE 1500 W - Negro 5L", 531_000),
                    ("b", "BATIDORA PLANETARIA MAXFORCE TOKYO BLANCA 10 VEL BOWL INOX 5LT 1500W", 669_000)) == [["a", "b"]]
 
+    assert _grupos(("a", "Hervidor de Agua Ariete 929-935 - 1.7L", 695_000), ("b", "HERVIDORA ELÉCTRICA ARIETE 929/935 1,7L POSITANO 220V", 965_000)) == [["a", "b"]]
+
 
 def test_no_mezcla():
     assert _grupos(("a", "Freidora Nappo NEF-242 8L", 508_000), ("b", "Freidora Nappo NEF-276 8L", 746_000)) == [["a"], ["b"]]
     # sin modelo no se sabe si es la misma
     assert _grupos(("a", "Licuadora Midea 1.5 L.", 203_000), ("b", "Licuadora Midea De Vidrio 1.5 L. 1.000 W.", 261_000)) == [["a"], ["b"]]
+    # el modelo lleva los litros adentro
+    assert _grupos(("a", "HERVIDORA SPEED 1.5L SJE1.5L", 125_000), ("b", "Jarra Eléctrica Speed SJE1.7LII - Blanco 1.7L", 192_000)) == [["a"], ["b"]]
     # misma línea, otro tamaño
     assert _grupos(("a", "Freidora Tokyo Crispy 4L", 300_000), ("b", "Freidora Tokyo Crispy 8L", 450_000)) == [["a"], ["b"]]
 
