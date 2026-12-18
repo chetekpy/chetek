@@ -57,6 +57,8 @@ def test_no_mezcla():
     assert _grupos(("a", "Licuadora Midea 1.5 L.", 203_000), ("b", "Licuadora Midea De Vidrio 1.5 L. 1.000 W.", 261_000)) == [["a"], ["b"]]
     # el modelo lleva los litros adentro
     assert _grupos(("a", "HERVIDORA SPEED 1.5L SJE1.5L", 125_000), ("b", "Jarra Eléctrica Speed SJE1.7LII - Blanco 1.7L", 192_000)) == [["a"], ["b"]]
+    # el título trae dos modelos: vale el último
+    assert _grupos(("a", "AIRFRYER HAUSTEC HAAIRF-10SDN 10 LITROS", 597_500), ("b", "AIRFRYER HAUSTEC HAAIRF-10SDN 5.5 LITROS HAAIRF-5SDN", 293_000)) == [["a"], ["b"]]
     # misma línea, otro tamaño
     assert _grupos(("a", "Freidora Tokyo Crispy 4L", 300_000), ("b", "Freidora Tokyo Crispy 8L", 450_000)) == [["a"], ["b"]]
 

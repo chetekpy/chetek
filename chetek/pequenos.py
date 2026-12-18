@@ -141,6 +141,7 @@ def _marca(t: str, marca: Optional[str]) -> Optional[str]:
 def _codigo(t: str, marca: Optional[str]) -> Optional[str]:
     if marca == "ariete" and (n := re.search(r"\b(9\d{2}) ?[-/] ?(\d{3})\b", t)):  # "929-764" y "929/764"
         return f"{n.group(1)}-{n.group(2)}"
+    codigo = None
     for tok in re.findall(r"(?<![a-z0-9.,])[a-z0-9]+(?:-[a-z0-9]+)*(?![a-z0-9])", t):
         partes = [p for p in tok.split("-") if not _MEDIDA_CLARA.fullmatch(p)]
         c = "".join(partes)
@@ -154,8 +155,11 @@ def _codigo(t: str, marca: Optional[str]) -> Optional[str]:
             continue
         if re.fullmatch(r"(por|de|con|c|x)\d+\w*|\d+(vel|w|v|l|lts|taz|en1)\w{0,8}", c):
             continue
-        return c.upper()
-    return None
+        if codigo is None:
+            codigo = c
+        elif (n := re.match(r"[a-z]{4,}", codigo)) and c.startswith(n.group()) and c != codigo:
+            codigo = c  # "HAAIRF-10SDN 5.5 LITROS HAAIRF-5SMN": el nombre de otro modelo quedó pegado; el propio va al final
+    return codigo.upper() if codigo else None
 
 
 @lru_cache(maxsize=20_000)
