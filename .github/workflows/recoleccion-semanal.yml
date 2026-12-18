@@ -77,10 +77,15 @@ jobs:
           # Tupi sale de lo que subió la PC: se vuelve a leer (segundos), por si cambió cómo se lee
           rm -f data/tupi.db
           python -m chetek --db data/tupi.db recolectar --tiendas tupi
+      # Si una tienda no respondió, entra con su última lectura buena (hasta 7 días) en vez de desaparecer de la web
+      - name: Completar las tiendas que no se pudieron leer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python herramientas/completar_tiendas.py data previas
       - name: Comparar y exportar foto semanal
         run: |
           ls -la data
-          python -m chetek --db "data/*.db" comparar --salida salida/reporte ${FECHA:+--fecha $FECHA}
+          python -m chetek --db "data/*.db,previas/*.db" comparar --atrasadas previas/atrasadas.json --salida salida/reporte ${FECHA:+--fecha $FECHA}
           python -m chetek --db "data/*.db" exportar --salida salida/historial ${FECHA:+--fecha $FECHA}
       - name: Guardar en la rama datos
         run: |

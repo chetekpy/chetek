@@ -94,6 +94,9 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
 - Si solo hay que corregir cómo se compara o se muestra algo, **no hace falta recolectar de nuevo**: en GitHub,
   Actions → "Recolección semanal" → "Run workflow" con la casilla **rehacer**. Usa los precios ya recolectados
   (GitHub los guarda 7 días) y tarda un par de minutos.
+- **Si una tienda no responde**, entra con su última lectura buena (hasta 7 días) y el pie de la web dice de qué fecha es
+  (`herramientas/completar_tiendas.py`). Cuenta como fallida una lectura vacía o con menos del 30 % de los productos de la
+  anterior. Esos precios viejos no van al historial del día.
 - Redes: cada corrida que revisa las aprobaciones de Telegram anota lo que recibió en `redes/<fecha>/registro.txt`
   (rama `datos`).
 

@@ -58,7 +58,7 @@ def comparar(args) -> None:
     excl = exclusivas(grupos)
     escribir_csv(excl, os.path.join(args.salida, "exclusivas.csv"))  # sección "Solo en 1 tienda" de la web
     escribir_html(comp, os.path.join(args.salida, "comparacion.html"), resumen)
-    escribir_info(os.path.join(args.salida, "info.json"), ofertas, comp, args.fecha)
+    escribir_info(os.path.join(args.salida, "info.json"), ofertas, comp, args.fecha, args.atrasadas)
     sin_reconocer = escribir_no_reconocidos(ofertas, os.path.join(args.salida, "no-reconocidos.csv"))
     from .collectors import chacomer
     chacomer.escribir_estado_enlaces(os.path.join(args.salida, "chacomer-enlaces.csv"), ofertas)
@@ -66,19 +66,22 @@ def comparar(args) -> None:
           f"{len(excl)} solo en 1 tienda, {sin_reconocer} sin reconocer -> {args.salida}/")
 
 
-def escribir_info(ruta: str, ofertas, comp, fecha: str | None = None) -> None:
+def escribir_info(ruta: str, ofertas, comp, fecha: str | None = None, atrasadas: str | None = None) -> None:
     """Fecha y totales de la corrida, para la página web (muestra "precios del dd/mm/aaaa")."""
     import json
     from datetime import date
     info = {"fecha": fecha or date.today().isoformat(), "ofertas": len(ofertas), "productos_comparables": len(comp),
             "tiendas": sorted({o.tienda for o in ofertas})}
+    if atrasadas and os.path.exists(atrasadas):  # tiendas que hoy no respondieron: {tienda: fecha de sus precios}
+        with open(atrasadas, encoding="utf-8") as f:
+            info["atrasadas"] = json.load(f)
     with open(ruta, "w", encoding="utf-8") as f:
         json.dump(info, f, ensure_ascii=False)
 
 
 def _cargar_todas(ruta: str):
     import glob
-    rutas = sorted(glob.glob(ruta)) if "*" in ruta else [ruta]
+    rutas = [r for parte in ruta.split(",") for r in (sorted(glob.glob(parte)) if "*" in parte else [parte])]
     return [o for r in rutas for o in db.cargar(db.conectar(r))]
 
 
@@ -113,6 +116,7 @@ def main() -> None:
     c = sub.add_parser("comparar")
     c.add_argument("--salida", default="reporte")
     c.add_argument("--fecha", default=None, help="fecha de los precios, AAAA-MM-DD (por defecto, hoy)")
+    c.add_argument("--atrasadas", default=None, help="JSON de completar_tiendas.py: tiendas con precios de una lectura anterior")
     c.set_defaults(fn=comparar)
     e = sub.add_parser("exportar")
     e.add_argument("--salida", default="historial")
