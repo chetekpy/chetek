@@ -473,11 +473,12 @@
   reenviarPendiente();
   addEventListener("online", reenviarPendiente);
 
-  D.cargar().then(async ({ prods, unicas, fecha }) => {
+  D.cargar().then(async ({ prods, unicas, fecha, atrasadas }) => {
     PRODS = prods; OFERTAS = D.mejoresOfertas(prods);
     // Página de un producto que no está en la primera lista: puede ser de una sola tienda, hay que esperar la segunda.
     if (PRODUCTO && !PRODS.some((p) => p.nombre === PRODUCTO.nombre)) { UNICAS = await unicas; faltanUnicas = false; }
-    if (fecha) $("fecha").textContent = ` el ${D.fechaLinda(fecha)}`;
+    const viejas = Object.entries(atrasadas).map(([t, f]) => `${D.TIENDAS[t] || t}, el ${D.fechaLinda(f)}`);  // hoy no respondieron
+    if (fecha) $("fecha").textContent = ` el ${D.fechaLinda(fecha)}${viejas.length ? ` (${viejas.join("; ")})` : ""}`;
     if (params.get("q")) $("q").value = params.get("q");
     if (D.CATEGORIAS[params.get("cat")]) cat = params.get("cat");  // viene de una página /cuotas/<categoría>/
     if (PRODUCTO) {
