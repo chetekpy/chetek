@@ -204,7 +204,7 @@
 "nombre": "Aire Goodweather Ventana 18000 BTU On/Off"
 },
 "aire-gree-split-12000-btu-on-off": {
-"fecha": "2026-12-10",
+"fecha": "2026-12-18",
 "nombre": "Aire Gree Split 12000 BTU On/Off"
 },
 "aire-gree-split-18000-btu-on-off": {
@@ -658,6 +658,270 @@
 "aire-york-split-24000-btu-on-off": {
 "fecha": "2026-12-18",
 "nombre": "Aire York Split 24000 BTU On/Off"
+},
+"anafe-ariston-nia640b-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Ariston NIA640B 4 hornallas"
+},
+"anafe-atlas-agile-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Atlas Agile 4 hornallas"
+},
+"anafe-atlas-agile-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Atlas Agile 5 hornallas"
+},
+"anafe-atlas-agile-up-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Atlas Agile Up 4 hornallas"
+},
+"anafe-beko-fbm6701w": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Beko FBM6701W"
+},
+"anafe-beko-fbm67320xs-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Beko FBM67320XS 4 hornallas"
+},
+"anafe-beko-hdmc32400tx-2-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Beko HDMC32400TX 2 hornallas"
+},
+"anafe-beko-hiag64225sx-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Beko HIAG64225SX 4 hornallas"
+},
+"anafe-beko-hiaw75225-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Beko HIAW75225 5 hornallas"
+},
+"anafe-beko-hic64400e-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Beko HIC64400E 4 hornallas"
+},
+"anafe-beko-hii64401mt-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Beko HII64401MT 4 hornallas"
+},
+"anafe-beko-hilm64120s-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Beko HILM64120S 4 hornallas"
+},
+"anafe-beko-hilw64322s-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Beko HILW64322S 4 hornallas"
+},
+"anafe-bosch-pop6b6k30-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Bosch POP6B6K30 4 hornallas"
+},
+"anafe-dako-supreme-glass-2-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Dako Supreme Glass 2 hornallas"
+},
+"anafe-electrolux-etef24-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Electrolux ETEF24 4 hornallas"
+},
+"anafe-electrolux-etih3022-2-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Electrolux ETIH3022 2 hornallas"
+},
+"anafe-electrolux-ie62h-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Electrolux IE62H 4 hornallas"
+},
+"anafe-electrolux-ie6lp-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Electrolux IE6LP 4 hornallas"
+},
+"anafe-electrolux-ke4gc-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Electrolux KE4GC 4 hornallas"
+},
+"anafe-electrolux-ke4xc-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Electrolux KE4XC 4 hornallas"
+},
+"anafe-electrolux-ke5tp-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Electrolux KE5TP 5 hornallas"
+},
+"anafe-fama-nona-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Fama Nona 4 hornallas"
+},
+"anafe-fama-nona-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Fama Nona 5 hornallas"
+},
+"anafe-ge-pvp6014s1-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe GE PVP6014S1 4 hornallas"
+},
+"anafe-haustec-haanafga4hrn-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Haustec HAANAFGA4HRN 4 hornallas"
+},
+"anafe-haustec-haanafga5hrn-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Haustec HAANAFGA5HRN 5 hornallas"
+},
+"anafe-haustec-haanafvi2hsn-2-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Haustec HAANAFVI2HSN 2 hornallas"
+},
+"anafe-hisense-hhu60ceec-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Hisense HHU60CEEC 4 hornallas"
+},
+"anafe-itatiaia-ess4-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Itatiaia ESS4 4 hornallas"
+},
+"anafe-itatiaia-itamaster-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Itatiaia Itamaster 4 hornallas"
+},
+"anafe-itatiaia-itamaster-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Itatiaia Itamaster 5 hornallas"
+},
+"anafe-itatiaia-master-cimas2003-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Itatiaia Master CIMAS2003 4 hornallas"
+},
+"anafe-jam-laguna-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Jam Laguna 4 hornallas"
+},
+"anafe-mega-star-er582-2-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Mega Star ER582 2 hornallas"
+},
+"anafe-mega-star-er68-1-hornalla": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Mega Star ER68 1 hornalla"
+},
+"anafe-midea-mc6f6002r242-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Midea MC6F6002R242 4 hornallas"
+},
+"anafe-midea-mcid351-2-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Midea MCID351 2 hornallas"
+},
+"anafe-mueller-mcg4bk-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Mueller MCG4BK 4 hornallas"
+},
+"anafe-nappo-nee372": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Nappo NEE372"
+},
+"anafe-nappo-nee373": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Nappo NEE373"
+},
+"anafe-nappo-nee375-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Nappo NEE375 4 hornallas"
+},
+"anafe-nappo-nee376-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Nappo NEE376 4 hornallas"
+},
+"anafe-quanta-qtcei220-2-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Quanta QTCEI220 2 hornallas"
+},
+"anafe-quanta-qtfei200-1-hornalla": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Quanta QTFEI200 1 hornalla"
+},
+"anafe-quanta-qtfgi270-2-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Quanta QTFGI270 2 hornallas"
+},
+"anafe-samsung-ctr264-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Samsung CTR264 4 hornallas"
+},
+"anafe-samsung-ctr432nb02-2-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Samsung CTR432NB02 2 hornallas"
+},
+"anafe-samsung-na3000h-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Samsung NA3000H 4 hornallas"
+},
+"anafe-samsung-na64h3000ak-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Samsung NA64H3000AK 4 hornallas"
+},
+"anafe-samsung-na64h3010as-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Samsung NA64H3010AS 4 hornallas"
+},
+"anafe-samsung-na75j3030as-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Samsung NA75J3030AS 5 hornallas"
+},
+"anafe-smartfy-fg01b-1-hornalla": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Smartfy FG01B 1 hornalla"
+},
+"anafe-tokyo-anka-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Tokyo Anka 4 hornallas"
+},
+"anafe-tokyo-bv33-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Tokyo BV33 4 hornallas"
+},
+"anafe-tokyo-cook-2-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Tokyo Cook 2 hornallas"
+},
+"anafe-tokyo-monalisa-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Tokyo Monalisa 4 hornallas"
+},
+"anafe-tokyo-musa-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Tokyo Musa 4 hornallas"
+},
+"anafe-tokyo-odalisa-2-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Tokyo Odalisa 2 hornallas"
+},
+"anafe-tokyo-tok2zi2i-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Tokyo TOK2ZI2I 4 hornallas"
+},
+"anafe-tokyo-tok4zv-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Tokyo TOK4ZV 4 hornallas"
+},
+"anafe-tokyo-tok4zvl-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Tokyo TOK4ZVL 4 hornallas"
+},
+"anafe-tokyo-tokac2zi2v-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Tokyo TOKAC2ZI2V 4 hornallas"
+},
+"anafe-whirlpool-acm807ba-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Whirlpool ACM807BA 4 hornallas"
+},
+"anafe-whirlpool-wdf77dim": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Whirlpool WDF77DIM"
+},
+"anafe-whirlpool-wdj77dim-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Whirlpool WDJ77DIM 4 hornallas"
 },
 "aparador-cayman-legno-salinas-170697": {
 "fecha": "2026-12-18",
@@ -1470,6 +1734,402 @@
 "cajonera-politorno-maia-3-cajones-negro-castano-2487": {
 "fecha": "2026-12-18",
 "nombre": "CAJONERA POLITORNO MAIA 3 CAJONES NEGRO/CASTAÑO 2487"
+},
+"campana-beko-bhca94640bh-90-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Beko BHCA94640BH 90 cm"
+},
+"campana-beko-forma-bhcb66641bbhs-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Beko Forma BHCB66641BBHS 60 cm"
+},
+"campana-beko-hca62640w-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Beko HCA62640W 60 cm"
+},
+"campana-beko-hci91845-90-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Beko HCI91845 90 cm"
+},
+"campana-beko-invertida-bhcb61622bxh-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Beko Invertida BHCB61622BXH 60 cm"
+},
+"campana-beko-piramide-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Beko Piramide 60 cm"
+},
+"campana-beko-piramide-hcp61310i-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Beko Piramide HCP61310I 60 cm"
+},
+"campana-bosch-dft63ac50-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Bosch DFT63AC50 60 cm"
+},
+"campana-bosch-dul63cc55-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Bosch DUL63CC55 60 cm"
+},
+"campana-bosch-isla-dib97im50-90-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Bosch Isla DIB97IM50 90 cm"
+},
+"campana-electrolux-ejil907exi-90-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Electrolux EJIL907EXI 90 cm"
+},
+"campana-electrolux-ejwcp365teks-90-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Electrolux EJWCP365TEKS 90 cm"
+},
+"campana-electrolux-ejwj24s5-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Electrolux EJWJ24S5 60 cm"
+},
+"campana-electrolux-ejwl607exi-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Electrolux EJWL607EXI 60 cm"
+},
+"campana-electrolux-ejwl907-90-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Electrolux EJWL907 90 cm"
+},
+"campana-electrolux-silv-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Electrolux Silv 60 cm"
+},
+"campana-haustec-hacamp60sci-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Haustec HACAMP60SCI 60 cm"
+},
+"campana-haustec-hacamp60sti-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Haustec HACAMP60STI 60 cm"
+},
+"campana-haustec-hacamp60svi-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Haustec HACAMP60SVI 60 cm"
+},
+"campana-haustec-hacamp90sci-90-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Haustec HACAMP90SCI 90 cm"
+},
+"campana-haustec-hacamte60sei-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Haustec HACAMTE60SEI 60 cm"
+},
+"campana-hisense-ch6tl4bx-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Hisense CH6TL4BX 60 cm"
+},
+"campana-midea-60l07-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Midea 60L07 60 cm"
+},
+"campana-midea-90v33-90-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Midea 90V33 90 cm"
+},
+"campana-midea-mew0a17-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Midea MEW0A17 60 cm"
+},
+"campana-nappo-curva-nee367-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Nappo Curva NEE367 60 cm"
+},
+"campana-nappo-curva-nee368-90-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Nappo Curva NEE368 90 cm"
+},
+"campana-nappo-nee170-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Nappo NEE170 60 cm"
+},
+"campana-nappo-nee365-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Nappo NEE365 60 cm"
+},
+"campana-nappo-nee369-90-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Nappo NEE369 90 cm"
+},
+"campana-nappo-nee370-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Nappo NEE370 60 cm"
+},
+"campana-nappo-nee371-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Nappo NEE371 60 cm"
+},
+"campana-samsung-control-nk24m5070bs-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Samsung Control NK24M5070BS 60 cm"
+},
+"campana-samsung-control-nk36m5070bs-90-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Samsung Control NK36M5070BS 90 cm"
+},
+"campana-samsung-nk24m1030is-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Samsung NK24M1030IS 60 cm"
+},
+"campana-tokyo-curved60-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Tokyo CURVED60 60 cm"
+},
+"campana-tokyo-curved90-90-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Tokyo CURVED90 90 cm"
+},
+"campana-tokyo-isla90-90-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Tokyo ISLA90 90 cm"
+},
+"campana-tokyo-nea-90-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Tokyo Nea 90 cm"
+},
+"campana-whirlpool-chimney-wai65ardwl-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Whirlpool Chimney WAI65ARDWL 60 cm"
+},
+"campana-whirlpool-chimney-wai95ardwl-90-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Whirlpool Chimney WAI95ARDWL 90 cm"
+},
+"campana-whirlpool-decorative-wai96ar-90-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Whirlpool Decorative WAI96AR 90 cm"
+},
+"campana-whirlpool-war60rpim-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Whirlpool WAR60RPIM 60 cm"
+},
+"campana-whirlpool-wcollection-90-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Whirlpool Wcollection 90 cm"
+},
+"cocina-abbatec-mbarete-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Abbatec Mbarete 4 hornallas"
+},
+"cocina-atlas-coliseum-plus-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Atlas Coliseum Plus 4 hornallas"
+},
+"cocina-atlas-monaco-plus-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Atlas Monaco Plus 4 hornallas"
+},
+"cocina-beko-fse52130dx-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Beko FSE52130DX 4 hornallas"
+},
+"cocina-dako-amazonas-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Dako Amazonas 4 hornallas"
+},
+"cocina-dako-luna-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Dako Luna 4 hornallas"
+},
+"cocina-dako-luna-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Dako Luna 5 hornallas"
+},
+"cocina-dako-supreme-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Dako Supreme 5 hornallas"
+},
+"cocina-dako-supreme-glass-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Dako Supreme Glass 4 hornallas"
+},
+"cocina-dako-supreme-glass-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Dako Supreme Glass 5 hornallas"
+},
+"cocina-electrolux-76gsr-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Electrolux 76GSR 5 hornallas"
+},
+"cocina-electrolux-fe4db-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Electrolux FE4DB 4 hornallas"
+},
+"cocina-electrolux-fe4dc-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Electrolux FE4DC 4 hornallas"
+},
+"cocina-electrolux-fe4tc-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Electrolux FE4TC 4 hornallas"
+},
+"cocina-electrolux-fe4xsr-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Electrolux FE4XSR 4 hornallas"
+},
+"cocina-electrolux-fe5ad-2-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Electrolux FE5AD 2 hornallas"
+},
+"cocina-electrolux-fe5dc-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Electrolux FE5DC 5 hornallas"
+},
+"cocina-electrolux-fe5tc-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Electrolux FE5TC 5 hornallas"
+},
+"cocina-fama-aria-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Fama Aria 4 hornallas"
+},
+"cocina-fama-aria-glass-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Fama Aria Glass 4 hornallas"
+},
+"cocina-fama-aria-glass-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Fama Aria Glass 5 hornallas"
+},
+"cocina-fama-mia-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Fama Mia 4 hornallas"
+},
+"cocina-haustec-aura-hacociho4hrab-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Haustec Aura HACOCIHO4HRAB 4 hornallas"
+},
+"cocina-haustec-aura-max-hacociho4hrapb-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Haustec Aura Max HACOCIHO4HRAPB 4 hornallas"
+},
+"cocina-haustec-essenza-hacociho4hrsgb-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Haustec Essenza HACOCIHO4HRSGB 4 hornallas"
+},
+"cocina-haustec-gema-hacociho4hrppb-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Haustec Gema HACOCIHO4HRPPB 4 hornallas"
+},
+"cocina-haustec-gema-pro-hacociho4hrpgb-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Haustec Gema Pro HACOCIHO4HRPGB 4 hornallas"
+},
+"cocina-haustec-gema-pro-hacociho5hrpgn-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Haustec Gema Pro HACOCIHO5HRPGN 5 hornallas"
+},
+"cocina-jam-eva-top-glass-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Jam Eva Top Glass 4 hornallas"
+},
+"cocina-jam-eva-top-glass-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Jam Eva Top Glass 5 hornallas"
+},
+"cocina-kenok-fbse2b-2-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Kenok FBSE2B 2 hornallas"
+},
+"cocina-kenok-fbse4b-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Kenok FBSE4B 4 hornallas"
+},
+"cocina-midas-mariscal-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Midas Mariscal 4 hornallas"
+},
+"cocina-mueller-decorato-gourmet-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Mueller Decorato Gourmet 5 hornallas"
+},
+"cocina-mueller-decorato-vetro-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Mueller Decorato Vetro 4 hornallas"
+},
+"cocina-mueller-decorato-vetro-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Mueller Decorato Vetro 5 hornallas"
+},
+"cocina-mueller-decorato-vetro-gourmet-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Mueller Decorato Vetro Gourmet 5 hornallas"
+},
+"cocina-mueller-fratello-mfi4bb-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Mueller Fratello MFI4BB 4 hornallas"
+},
+"cocina-mueller-fratello-mfi5bb-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Mueller Fratello MFI5BB 5 hornallas"
+},
+"cocina-mueller-fratello-vetro-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Mueller Fratello Vetro 4 hornallas"
+},
+"cocina-mueller-fratello-vetro-mfv4bb-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Mueller Fratello Vetro MFV4BB 4 hornallas"
+},
+"cocina-mueller-moderatto-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Mueller Moderatto 5 hornallas"
+},
+"cocina-mueller-moderatto-mfi4ba-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Mueller Moderatto MFI4BA 4 hornallas"
+},
+"cocina-mueller-moderatto-mfi5ba-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Mueller Moderatto MFI5BA 5 hornallas"
+},
+"cocina-mueller-moderatto-mfi6ba-6-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Mueller Moderatto MFI6BA 6 hornallas"
+},
+"cocina-mueller-piacere-mfi4bf-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Mueller Piacere MFI4BF 4 hornallas"
+},
+"cocina-mueller-piacere-vetro-mfv5bf-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Mueller Piacere Vetro MFV5BF 5 hornallas"
+},
+"cocina-samsung-nx52a5411cs-6-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Samsung NX52A5411CS 6 hornallas"
+},
+"cocina-samsung-nx52a7422-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Samsung NX52A7422 5 hornallas"
+},
+"cocina-tokyo-bravo-glass-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Tokyo Bravo Glass 4 hornallas"
+},
+"cocina-tokyo-bravo-plus-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Tokyo Bravo Plus 4 hornallas"
+},
+"cocina-tokyo-bravo-plus-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Tokyo Bravo Plus 5 hornallas"
+},
+"cocina-tokyo-flamex-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Tokyo Flamex 4 hornallas"
+},
+"cocina-tokyo-flamex-plus-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Tokyo Flamex Plus 4 hornallas"
+},
+"cocina-whirlpool-wfd5ncr-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Whirlpool WFD5NCR 5 hornallas"
 },
 "colchon-koala-premium-140x190": {
 "fecha": "2026-12-18",
@@ -2375,6 +3035,10 @@
 "fecha": "2026-12-18",
 "nombre": "Heladera Whirlpool WRJ25AKD 260L"
 },
+"heladera-whirlpool-wrj25akduw-248l": {
+"fecha": "2026-12-18",
+"nombre": "Heladera Whirlpool WRJ25AKDUW 248L"
+},
 "heladera-whirlpool-wrm25akduw-243l": {
 "fecha": "2026-12-18",
 "nombre": "Heladera Whirlpool WRM25AKDUW 243L"
@@ -2478,6 +3142,330 @@
 "honor-x7e-256gb": {
 "fecha": "2026-12-18",
 "nombre": "Honor X7E 256GB"
+},
+"horno-ariete-vintage-18l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Ariete Vintage 18L"
+},
+"horno-ariston-fa3540hixa-66l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Ariston FA3540HIXA 66L"
+},
+"horno-ariston-fi5851cixa-71l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Ariston FI5851CIXA 71L"
+},
+"horno-ariston-fi7871spixa-73l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Ariston FI7871SPIXA 73L"
+},
+"horno-atlas-practico-ah44etp-44l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Atlas Practico AH44ETP 44L"
+},
+"horno-beko-bbie12100xd-66l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Beko BBIE12100XD 66L"
+},
+"horno-beko-bbie123001xd-72l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Beko BBIE123001XD 72L"
+},
+"horno-black-decker-cto300cl-52l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Black+Decker CTO300CL 52L"
+},
+"horno-bosch-hba514es3-71l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Bosch HBA514ES3 71L"
+},
+"horno-bosch-hbf011ba2-66l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Bosch HBF011BA2 66L"
+},
+"horno-bosch-hbg536eb4-71l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Bosch HBG536EB4 71L"
+},
+"horno-britania-bfe44p-44l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Britania BFE44P 44L"
+},
+"horno-britania-bfe49-49l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Britania BFE49 49L"
+},
+"horno-consumer-cmrhe80-80l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Consumer CMRHE80 80L"
+},
+"horno-dako-supreme-bs6055-44l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Dako Supreme BS6055 44L"
+},
+"horno-electrobras-big-chef-ebhe66-66l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Electrobras Big Chef EBHE66 66L"
+},
+"horno-electrolux-eocc24t7mpqs-70l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Electrolux EOCC24T7MPQS 70L"
+},
+"horno-electrolux-eoei24m5tscrb-80l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Electrolux EOEI24M5TSCRB 80L"
+},
+"horno-electrolux-me4ep-43l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Electrolux ME4EP 43L"
+},
+"horno-electrolux-oe4eh-50l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Electrolux OE4EH 50L"
+},
+"horno-fama-dn45mml-45l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Fama DN45MML 45L"
+},
+"horno-fama-hf60-60l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Fama HF60 60L"
+},
+"horno-fama-hf60a": {
+"fecha": "2026-12-18",
+"nombre": "Horno Fama HF60A"
+},
+"horno-fama-hfc45-45l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Fama HFC45 45L"
+},
+"horno-fama-hfe45-45l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Fama HFE45 45L"
+},
+"horno-fama-m3520f": {
+"fecha": "2026-12-18",
+"nombre": "Horno Fama M3520F"
+},
+"horno-fama-m4501f": {
+"fecha": "2026-12-18",
+"nombre": "Horno Fama M4501F"
+},
+"horno-fama-m7001-70l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Fama M7001 70L"
+},
+"horno-ftx-eo2602s-60l": {
+"fecha": "2026-12-18",
+"nombre": "Horno FTX EO2602S 60L"
+},
+"horno-goodweather-gw35f-35l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Goodweather GW35F 35L"
+},
+"horno-goodweather-gw35s-35l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Goodweather GW35S 35L"
+},
+"horno-goodweather-gw45f-45l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Goodweather GW45F 45L"
+},
+"horno-goodweather-gw65-65l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Goodweather GW65 65L"
+},
+"horno-haustec-hahorn9c61sn-61l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Haustec HAHORN9C61SN 61L"
+},
+"horno-haustec-hahorn9c61ss-61l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Haustec HAHORN9C61SS 61L"
+},
+"horno-haustec-hahornme45sg-45l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Haustec HAHORNME45SG 45L"
+},
+"horno-haustec-hahornme46sg-46l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Haustec HAHORNME46SG 46L"
+},
+"horno-jam-rml-dn60erml-60l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Jam Rml DN60ERML 60L"
+},
+"horno-midas-he46sc-46l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Midas HE46SC 46L"
+},
+"horno-midas-he50sc-50l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Midas HE50SC 50L"
+},
+"horno-midas-he63sc-63l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Midas HE63SC 63L"
+},
+"horno-midas-turbo-he45t-45l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Midas Turbo HE45T 45L"
+},
+"horno-midea-mc38ege-38l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Midea MC38EGE 38L"
+},
+"horno-mueller-air-mfb35g-35l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Mueller Air MFB35G 35L"
+},
+"horno-mueller-delicci-44l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Mueller Delicci 44L"
+},
+"horno-mueller-fratello-44l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Mueller Fratello 44L"
+},
+"horno-mueller-fratello-mfb50b-50l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Mueller Fratello MFB50B 50L"
+},
+"horno-mueller-mfe50k-50l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Mueller MFE50K 50L"
+},
+"horno-mueller-sapore-44l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Mueller Sapore 44L"
+},
+"horno-mueller-sapore-mfb50k-50l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Mueller Sapore MFB50K 50L"
+},
+"horno-mueller-sonetto-44l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Mueller Sonetto 44L"
+},
+"horno-mueller-sonetto-mfb50f-50l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Mueller Sonetto MFB50F 50L"
+},
+"horno-nappo-nee342-65l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Nappo NEE342 65L"
+},
+"horno-nappo-neh034-46l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Nappo NEH034 46L"
+},
+"horno-nappo-neh043-36l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Nappo NEH043 36L"
+},
+"horno-nappo-neh289-60l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Nappo NEH289 60L"
+},
+"horno-nappo-neh361-48l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Nappo NEH361 48L"
+},
+"horno-nappo-neh362-35l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Nappo NEH362 35L"
+},
+"horno-nappo-neh394-46l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Nappo NEH394 46L"
+},
+"horno-quanta-qthe45-45l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Quanta QTHE45 45L"
+},
+"horno-samsung-dual-cook-airfryer-nv7b5645-76l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Samsung Dual Cook Airfryer NV7B5645 76L"
+},
+"horno-samsung-nv7b4040vas-76l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Samsung NV7B4040VAS 76L"
+},
+"horno-tokyo-1ban-46l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Tokyo 1BAN 46L"
+},
+"horno-tokyo-basic-edtkrh4-46l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Tokyo Basic EDTKRH4 46L"
+},
+"horno-tokyo-elisa-60l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Tokyo Elisa 60L"
+},
+"horno-tokyo-exquisite-45l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Tokyo Exquisite 45L"
+},
+"horno-tokyo-exquisite-46l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Tokyo Exquisite 46L"
+},
+"horno-tokyo-isa-60l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Tokyo Isa 60L"
+},
+"horno-tokyo-listo-plus-46l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Tokyo Listo Plus 46L"
+},
+"horno-tokyo-listo-plus-56l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Tokyo Listo Plus 56L"
+},
+"horno-tokyo-listo-plus-66l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Tokyo Listo Plus 66L"
+},
+"horno-tokyo-listo-plus-mig-46l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Tokyo Listo Plus Mig 46L"
+},
+"horno-tokyo-listo-plus-mig-56l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Tokyo Listo Plus Mig 56L"
+},
+"horno-tokyo-pop-time-45l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Tokyo Pop Time 45L"
+},
+"horno-tokyo-vapor-yxd8a": {
+"fecha": "2026-12-18",
+"nombre": "Horno Tokyo Vapor YXD8A"
+},
+"horno-tokyo-yxd1a": {
+"fecha": "2026-12-18",
+"nombre": "Horno Tokyo YXD1A"
+},
+"horno-tokyo-zara-60l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Tokyo Zara 60L"
+},
+"horno-ufesa-vapor-vaporino-cv4000": {
+"fecha": "2026-12-18",
+"nombre": "Horno Ufesa Vapor Vaporino CV4000"
+},
+"horno-whirlpool-w7om44s1p-73l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Whirlpool W7OM44S1P 73L"
+},
+"horno-whirlpool-wcollection-woc74as-73l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Whirlpool Wcollection WOC74AS 73L"
+},
+"horno-whirlpool-woc73ae-73l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Whirlpool WOC73AE 73L"
 },
 "lavarropa-arno-ml91-13kg": {
 "fecha": "2026-12-18",
@@ -2756,7 +3744,7 @@
 "nombre": "Lavarropa Haustec LAVADORA HALAVASE7NCB 9 PROGRAMAS 7kg"
 },
 "lavarropa-haustec-lavadora-halavase7ncn-9-programas-7kg": {
-"fecha": "2026-12-03",
+"fecha": "2026-12-18",
 "nombre": "Lavarropa Haustec LAVADORA HALAVASE7NCN 9 PROGRAMAS 7kg"
 },
 "lavarropa-haustec-lavadora-halavasu8scb-8-programas-8kg": {
@@ -3231,6 +4219,66 @@
 "fecha": "2026-12-08",
 "nombre": "Lavarropas Tokyo Cecilia Touch Inverter 1400RPM 8 kg"
 },
+"lavavajillas-beko-bdfn26430x-14-cubiertos": {
+"fecha": "2026-12-18",
+"nombre": "Lavavajillas Beko BDFN26430X 14 cubiertos"
+},
+"lavavajillas-beko-dvn06430w-14-cubiertos": {
+"fecha": "2026-12-18",
+"nombre": "Lavavajillas Beko DVN06430W 14 cubiertos"
+},
+"lavavajillas-bosch-smv2itx09e-13-cubiertos": {
+"fecha": "2026-12-18",
+"nombre": "Lavavajillas Bosch SMV2ITX09E 13 cubiertos"
+},
+"lavavajillas-electrolux-ehff14e5ms-14-cubiertos": {
+"fecha": "2026-12-18",
+"nombre": "Lavavajillas Electrolux EHFF14E5MS 14 cubiertos"
+},
+"lavavajillas-lg-df222fp-14-cubiertos": {
+"fecha": "2026-12-18",
+"nombre": "Lavavajillas LG DF222FP 14 cubiertos"
+},
+"lavavajillas-mabe-mlv14-14-cubiertos": {
+"fecha": "2026-12-18",
+"nombre": "Lavavajillas Mabe MLV14 14 cubiertos"
+},
+"lavavajillas-quanta-aquacube-dual-qtlpd01": {
+"fecha": "2026-12-18",
+"nombre": "Lavavajillas Quanta Aquacube Dual QTLPD01"
+},
+"lavavajillas-samsung-dw60-14-cubiertos": {
+"fecha": "2026-12-18",
+"nombre": "Lavavajillas Samsung DW60 14 cubiertos"
+},
+"lavavajillas-samsung-dw60a8050fg-14-cubiertos": {
+"fecha": "2026-12-18",
+"nombre": "Lavavajillas Samsung DW60A8050FG 14 cubiertos"
+},
+"lavavajillas-samsung-dw60m6050fs-14-cubiertos": {
+"fecha": "2026-12-18",
+"nombre": "Lavavajillas Samsung DW60M6050FS 14 cubiertos"
+},
+"lavavajillas-samsung-pantalla-dw60m6040fw-13-cubiertos": {
+"fecha": "2026-12-18",
+"nombre": "Lavavajillas Samsung Pantalla DW60M6040FW 13 cubiertos"
+},
+"lavavajillas-samsung-smart-things-dw60a-14-cubiertos": {
+"fecha": "2026-12-18",
+"nombre": "Lavavajillas Samsung Smart Things DW60A 14 cubiertos"
+},
+"lavavajillas-tokyo-aquamax-15-cubiertos": {
+"fecha": "2026-12-18",
+"nombre": "Lavavajillas Tokyo Aquamax 15 cubiertos"
+},
+"lavavajillas-whirlpool-wlv14sy-14-cubiertos": {
+"fecha": "2026-12-18",
+"nombre": "Lavavajillas Whirlpool WLV14SY 14 cubiertos"
+},
+"lavavajillas-whirlpool-wsfo3t-10-cubiertos": {
+"fecha": "2026-12-18",
+"nombre": "Lavavajillas Whirlpool WSFO3T 10 cubiertos"
+},
 "mesa-centro-colibri-jeri-freijo-off-white": {
 "fecha": "2026-12-18",
 "nombre": "Mesa Centro Colibri Jeri Freijo Off White"
@@ -3242,6 +4290,238 @@
 "mesa-office-nt2060-notavel-blanco": {
 "fecha": "2026-12-08",
 "nombre": "MESA OFFICE NT2060 NOTAVEL BLANCO"
+},
+"microondas-beko-mgb25332-25l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Beko MGB25332 25L"
+},
+"microondas-beko-moc20100wfb-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Beko MOC20100WFB 20L"
+},
+"microondas-bosch-bel523ms0-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Bosch BEL523MS0 20L"
+},
+"microondas-bosch-bel554mb0-25l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Bosch BEL554MB0 25L"
+},
+"microondas-bosch-bel7321b1-21l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Bosch BEL7321B1 21L"
+},
+"microondas-bosch-fel023ms2-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Bosch FEL023MS2 20L"
+},
+"microondas-britania-pmo28bb-28l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Britania PMO28BB 28L"
+},
+"microondas-britania-pmo42eb-42l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Britania PMO42EB 42L"
+},
+"microondas-consumer-cmrmo25-25l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Consumer CMRMO25 25L"
+},
+"microondas-electrobras-ebhm21-21l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Electrobras EBHM21 21L"
+},
+"microondas-electrolux-emdn20s5mlg-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Electrolux EMDN20S5MLG 20L"
+},
+"microondas-electrolux-emdn20s5mlw-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Electrolux EMDN20S5MLW 20L"
+},
+"microondas-electrolux-emdn31g5mnw-31l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Electrolux EMDN31G5MNW 31L"
+},
+"microondas-electrolux-emdo20s5g-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Electrolux EMDO20S5G 20L"
+},
+"microondas-electrolux-emtp24g5gxb-30l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Electrolux EMTP24G5GXB 30L"
+},
+"microondas-electrolux-emty31s2mxb-31l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Electrolux EMTY31S2MXB 31L"
+},
+"microondas-fama-dgmn30a-30l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Fama DGMN30A 30L"
+},
+"microondas-fama-mf20ap-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Fama MF20AP 20L"
+},
+"microondas-fama-mf25ap-25l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Fama MF25AP 25L"
+},
+"microondas-goodweather-gw20ap-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Goodweather GW20AP 20L"
+},
+"microondas-goodweather-gw30ap-30l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Goodweather GW30AP 30L"
+},
+"microondas-goodweather-gwag928-28l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Goodweather GWAG928 28L"
+},
+"microondas-goodweather-gwem925-28l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Goodweather GWEM925 28L"
+},
+"microondas-haustec-hamicro20mdn-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Haustec HAMICRO20MDN 20L"
+},
+"microondas-haustec-hamicro20mmb-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Haustec HAMICRO20MMB 20L"
+},
+"microondas-hisense-hb20mobx5-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Hisense HB20MOBX5 20L"
+},
+"microondas-jam-am925akn-25l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Jam AM925AKN 25L"
+},
+"microondas-lg-mh7032jas-30l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas LG MH7032JAS 30L"
+},
+"microondas-lg-mh8236gir-42l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas LG MH8236GIR 42L"
+},
+"microondas-lg-ms2082f-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas LG MS2082F 20L"
+},
+"microondas-mabe-hmm7sejch-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Mabe HMM7SEJCH 20L"
+},
+"microondas-mabe-mei1174zjss-30l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Mabe MEI1174ZJSS 30L"
+},
+"microondas-midas-mog20lm-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Midas MOG20LM 20L"
+},
+"microondas-midas-mog29l-29l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Midas MOG29L 29L"
+},
+"microondas-midas-mog36lm-36l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Midas MOG36LM 36L"
+},
+"microondas-nappo-em720cxxu-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Nappo EM720CXXU 20L"
+},
+"microondas-nappo-nex189-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Nappo NEX189 20L"
+},
+"microondas-nappo-nex320-28l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Nappo NEX320 28L"
+},
+"microondas-nappo-nex363-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Nappo NEX363 20L"
+},
+"microondas-oster-bogkcw20040-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Oster BOGKCW20040 20L"
+},
+"microondas-quanta-qtmd20-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Quanta QTMD20 20L"
+},
+"microondas-quanta-qtmd30-30l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Quanta QTMD30 30L"
+},
+"microondas-samsung-grill-mg23k3515-23l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Samsung Grill MG23K3515 23L"
+},
+"microondas-samsung-ms20a3010al-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Samsung MS20A3010AL 20L"
+},
+"microondas-samsung-ms32dg4504ate3-32l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Samsung MS32DG4504ATE3 32L"
+},
+"microondas-samsung-quick-defrost-23l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Samsung Quick Defrost 23L"
+},
+"microondas-samsung-quick-defrost-ms23k3513ak-23l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Samsung Quick Defrost MS23K3513AK 23L"
+},
+"microondas-tokyo-orbit-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Tokyo Orbit 20L"
+},
+"microondas-tokyo-orbit-grill-tok20mg-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Tokyo Orbit Grill TOK20MG 20L"
+},
+"microondas-tokyo-orbit-grill-tok25ln-25l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Tokyo Orbit Grill TOK25LN 25L"
+},
+"microondas-tokyo-orbit-tok20log-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Tokyo Orbit TOK20LOG 20L"
+},
+"microondas-tokyo-tok25bl-25l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Tokyo TOK25BL 25L"
+},
+"microondas-tokyo-tokb30-30l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Tokyo TOKB30 30L"
+},
+"microondas-whirlpool-grill-wmg25szim-25l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Whirlpool Grill WMG25SZIM 25L"
+},
+"microondas-whirlpool-wm1114-38l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Whirlpool WM1114 38L"
+},
+"microondas-whirlpool-wmg30sz-30l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Whirlpool WMG30SZ 30L"
+},
+"microondas-whirlpool-wms20bzim-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Whirlpool WMS20BZIM 20L"
+},
+"microondas-whirlpool-wms20s-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Whirlpool WMS20S 20L"
 },
 "minicomponente-lg-cj45": {
 "fecha": "2026-12-18",
@@ -3438,6 +4718,14 @@
 "motorola-g06-128gb": {
 "fecha": "2026-12-18",
 "nombre": "Motorola G06 128GB"
+},
+"motorola-g06-xt2535-2-128gb": {
+"fecha": "2026-12-18",
+"nombre": "Motorola G06 XT2535 2 128GB"
+},
+"motorola-g17-256gb": {
+"fecha": "2026-12-18",
+"nombre": "Motorola G17 256GB"
 },
 "motorola-g32-128gb": {
 "fecha": "2026-12-18",
@@ -5904,7 +7192,7 @@
 "nombre": "Xiaomi REDMI NOTE 17 PRO MAX 5G 256GB"
 },
 "xiaomi-redmi-note-17-pro-max-5g-512gb": {
-"fecha": "2026-12-15",
+"fecha": "2026-12-18",
 "nombre": "Xiaomi REDMI NOTE 17 PRO MAX 5G 512GB"
 },
 "xiaomi-redmi-note-17-pro-max-5g-blush-256gb": {
