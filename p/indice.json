@@ -99,6 +99,18 @@
 "fecha": "2026-12-15",
 "nombre": "Aire Enxuta Split 18000 BTU On/Off"
 },
+"aire-fama-cassette-60000-btu-on-off": {
+"fecha": "2026-12-18",
+"nombre": "Aire Fama Cassette 60000 BTU On/Off"
+},
+"aire-fama-piso-techo-36000-btu-on-off": {
+"fecha": "2026-12-18",
+"nombre": "Aire Fama Piso Techo 36000 BTU On/Off"
+},
+"aire-fama-piso-techo-60000-btu-on-off": {
+"fecha": "2026-12-18",
+"nombre": "Aire Fama Piso Techo 60000 BTU On/Off"
+},
 "aire-fama-split-12000-btu-inverter": {
 "fecha": "2026-12-18",
 "nombre": "Aire Fama Split 12000 BTU Inverter"
@@ -122,6 +134,10 @@
 "aire-goodweather-cassette-12000-btu-on-off": {
 "fecha": "2026-12-18",
 "nombre": "Aire Goodweather Cassette 12000 BTU On/Off"
+},
+"aire-goodweather-cassette-18000-btu-inverter": {
+"fecha": "2026-12-18",
+"nombre": "Aire Goodweather Cassette 18000 BTU Inverter"
 },
 "aire-goodweather-cassette-18000-btu-on-off": {
 "fecha": "2026-12-18",
@@ -187,9 +203,17 @@
 "fecha": "2026-12-18",
 "nombre": "Aire Goodweather Split 28000 BTU Inverter"
 },
+"aire-goodweather-split-30000-btu-inverter": {
+"fecha": "2026-12-18",
+"nombre": "Aire Goodweather Split 30000 BTU Inverter"
+},
 "aire-goodweather-split-30000-btu-on-off": {
 "fecha": "2026-12-18",
 "nombre": "Aire Goodweather Split 30000 BTU On/Off"
+},
+"aire-goodweather-split-36000-btu-on-off": {
+"fecha": "2026-12-18",
+"nombre": "Aire Goodweather Split 36000 BTU On/Off"
 },
 "aire-goodweather-split-60000-btu-on-off": {
 "fecha": "2026-12-18",
@@ -1119,6 +1143,210 @@
 "fecha": "2026-12-18",
 "nombre": "ARMARIO ARCHIVO 4 CAJONES 15MM MOVELMAX GRIS"
 },
+"aspiradora-beko-bks5423": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Beko BKS5423"
+},
+"aspiradora-black-decker-lavable-vcbd603cl-3l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Black+Decker Lavable VCBD603CL 3L"
+},
+"aspiradora-black-decker-vcbd8530cl-2-5l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Black+Decker VCBD8530CL 2,5L"
+},
+"aspiradora-bosch-bhn24l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Bosch BHN24L"
+},
+"aspiradora-daewoo-davcw9030l-30l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Daewoo DAVCW9030L 30L"
+},
+"aspiradora-electrolux-a10n1": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Electrolux A10N1"
+},
+"aspiradora-electrolux-lit31-1l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Electrolux LIT31 1L"
+},
+"aspiradora-itatiaia-apita2essa": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Itatiaia APITA2ESSA"
+},
+"aspiradora-karcher-ds6": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher DS6"
+},
+"aspiradora-karcher-kap-vc3plus": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher Kap VC3PLUS"
+},
+"aspiradora-karcher-lava-classic-puzzi43": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher Lava Classic PUZZI43"
+},
+"aspiradora-karcher-nt151": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher NT151"
+},
+"aspiradora-karcher-nt301-30l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher NT301 30L"
+},
+"aspiradora-karcher-nt502": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher NT502"
+},
+"aspiradora-karcher-se4": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher SE4"
+},
+"aspiradora-karcher-vc4": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher VC4"
+},
+"aspiradora-karcher-vc6-0-8l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher VC6 0,8L"
+},
+"aspiradora-karcher-vcl2": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher VCL2"
+},
+"aspiradora-karcher-vcl3-0-5l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher VCL3 0,5L"
+},
+"aspiradora-karcher-vcl3cyclonic-1-5l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher VCL3CYCLONIC 1,5L"
+},
+"aspiradora-karcher-wd1-15l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher WD1 15L"
+},
+"aspiradora-karcher-wd1classic-15l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher WD1CLASSIC 15L"
+},
+"aspiradora-karcher-wd2-12l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher WD2 12L"
+},
+"aspiradora-karcher-wd2plus-12l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher WD2PLUS 12L"
+},
+"aspiradora-karcher-wd3-17l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Karcher WD3 17L"
+},
+"aspiradora-mega-star-vc1802": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Mega Star VC1802"
+},
+"aspiradora-midea-14tar-2l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Midea 14TAR 2L"
+},
+"aspiradora-mondial-turbo-ap15": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Mondial Turbo AP15"
+},
+"aspiradora-mondial-turbo-ap41gi": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Mondial Turbo AP41GI"
+},
+"aspiradora-nappo-auto-nlau313": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Nappo Auto NLAU313"
+},
+"aspiradora-nappo-nlah026-2l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Nappo NLAH026 2L"
+},
+"aspiradora-nappo-nlah166": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Nappo NLAH166"
+},
+"aspiradora-nappo-nlah181": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Nappo NLAH181"
+},
+"aspiradora-nappo-nlah275": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Nappo NLAH275"
+},
+"aspiradora-nappo-nlah383": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Nappo NLAH383"
+},
+"aspiradora-nappo-wet-and-dry-nlai028-20l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Nappo Wet And Dry NLAI028 20L"
+},
+"aspiradora-nappo-wet-and-dry-nlai156-20l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Nappo Wet And Dry NLAI156 20L"
+},
+"aspiradora-quanta-duoflex-qtavd21-0-4l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Quanta Duoflex QTAVD21 0,4L"
+},
+"aspiradora-robot-karcher-rcv1": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora robot Karcher RCV1"
+},
+"aspiradora-robot-nappo-nlar278": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora robot Nappo NLAR278"
+},
+"aspiradora-robot-nappo-nlar377": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora robot Nappo NLAR377"
+},
+"aspiradora-robot-xiaomi-s40c": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora robot Xiaomi S40C"
+},
+"aspiradora-robot-xiaomi-vacuum-bhr084aeu": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora robot Xiaomi Vacuum BHR084AEU"
+},
+"aspiradora-samsung-jetbot-sensor-lidar-vr30t85513w-0-3l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Samsung Jetbot Sensor Lidar VR30T85513W 0,3L"
+},
+"aspiradora-samsung-stick-bespoke-jet-vs20a95923b": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Samsung Stick Bespoke Jet VS20A95923B"
+},
+"aspiradora-samsung-vc18m3110vb-2l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Samsung VC18M3110VB 2L"
+},
+"aspiradora-tokyo-turbo-pro-cap-25l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Tokyo Turbo Pro Cap 25L"
+},
+"aspiradora-tokyo-turbo-pro-cap-30l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Tokyo Turbo Pro Cap 30L"
+},
+"aspiradora-wasko-duster-25l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Wasko Duster 25L"
+},
+"aspiradora-wasko-gtprofi-18l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Wasko Gtprofi 18L"
+},
+"aspiradora-wasko-lava-gbp20-20l": {
+"fecha": "2026-12-18",
+"nombre": "Aspiradora Wasko Lava GBP20 20L"
+},
 "auricular-aiwa-awk56": {
 "fecha": "2026-12-18",
 "nombre": "Auricular Aiwa AWK56"
@@ -1775,9 +2003,29 @@
 "fecha": "2026-12-18",
 "nombre": "Base Koala Premium 160x200"
 },
+"batidora-ariete-929-924": {
+"fecha": "2026-12-18",
+"nombre": "Batidora Ariete 929-924"
+},
+"batidora-ariete-929-925": {
+"fecha": "2026-12-18",
+"nombre": "Batidora Ariete 929-925"
+},
+"batidora-ariete-929-926": {
+"fecha": "2026-12-18",
+"nombre": "Batidora Ariete 929-926"
+},
 "batidora-ariete-capri-929-947-5-5l": {
 "fecha": "2026-12-18",
 "nombre": "Batidora Ariete Capri 929-947 5,5L"
+},
+"batidora-ariete-positano-929-948-5-5l": {
+"fecha": "2026-12-18",
+"nombre": "Batidora Ariete Positano 929-948 5,5L"
+},
+"batidora-ariete-vintage-929-701-5-5l": {
+"fecha": "2026-12-18",
+"nombre": "Batidora Ariete Vintage 929-701 5,5L"
 },
 "batidora-arno-bake-easy-km10-3-5l": {
 "fecha": "2026-12-18",
@@ -1786,6 +2034,10 @@
 "batidora-arno-inspirart-sx71": {
 "fecha": "2026-12-18",
 "nombre": "Batidora Arno Inspirart SX71"
+},
+"batidora-arno-mini-chef-bowls-hm11": {
+"fecha": "2026-12-18",
+"nombre": "Batidora Arno Mini Chef Bowls HM11"
 },
 "batidora-arno-sx33-4l": {
 "fecha": "2026-12-18",
@@ -1798,6 +2050,26 @@
 "batidora-beko-hmm81504bx": {
 "fecha": "2026-12-18",
 "nombre": "Batidora Beko HMM81504BX"
+},
+"batidora-bosch-mmb2111s-0-65l": {
+"fecha": "2026-12-18",
+"nombre": "Batidora Bosch MMB2111S 0,65L"
+},
+"batidora-bosch-mums2ew00": {
+"fecha": "2026-12-18",
+"nombre": "Batidora Bosch MUMS2EW00"
+},
+"batidora-britania-bbp70a-4l": {
+"fecha": "2026-12-18",
+"nombre": "Batidora Britania BBP70A 4L"
+},
+"batidora-britania-bbp760p-4-5l": {
+"fecha": "2026-12-18",
+"nombre": "Batidora Britania BBP760P 4,5L"
+},
+"batidora-britania-bbp900a-4-5l": {
+"fecha": "2026-12-18",
+"nombre": "Batidora Britania BBP900A 4,5L"
 },
 "batidora-cadence-bat401-3-5l": {
 "fecha": "2026-12-18",
@@ -1819,6 +2091,18 @@
 "fecha": "2026-12-18",
 "nombre": "Batidora FTX PM2135 5L"
 },
+"batidora-kenwood-go-4l": {
+"fecha": "2026-12-18",
+"nombre": "Batidora Kenwood Go 4L"
+},
+"batidora-kenwood-quickmix-go": {
+"fecha": "2026-12-18",
+"nombre": "Batidora Kenwood Quickmix Go"
+},
+"batidora-kenwood-quickmix-go-terracota": {
+"fecha": "2026-12-18",
+"nombre": "Batidora Kenwood Quickmix Go Terracota"
+},
 "batidora-mallory-activa-duo-plus-3-5l": {
 "fecha": "2026-12-18",
 "nombre": "Batidora Mallory Activa Duo Plus 3,5L"
@@ -1827,6 +2111,10 @@
 "fecha": "2026-12-18",
 "nombre": "Batidora Midea MJKM6001W 4L"
 },
+"batidora-mondial-b44b": {
+"fecha": "2026-12-18",
+"nombre": "Batidora Mondial B44B"
+},
 "batidora-mondial-b44w-3-6l": {
 "fecha": "2026-12-18",
 "nombre": "Batidora Mondial B44W 3,6L"
@@ -1834,6 +2122,10 @@
 "batidora-mondial-bella-massa-b23np-4l": {
 "fecha": "2026-12-18",
 "nombre": "Batidora Mondial Bella Massa B23NP 4L"
+},
+"batidora-mondial-bella-massa-b55r-4l": {
+"fecha": "2026-12-18",
+"nombre": "Batidora Mondial Bella Massa B55R 4L"
 },
 "batidora-mondial-bp02pwti": {
 "fecha": "2026-12-18",
@@ -1850,6 +2142,10 @@
 "batidora-mondial-premium-bp02pbti": {
 "fecha": "2026-12-18",
 "nombre": "Batidora Mondial Premium BP02PBTI"
+},
+"batidora-mondial-premium-bp02pbti-4-5l": {
+"fecha": "2026-12-18",
+"nombre": "Batidora Mondial Premium BP02PBTI 4,5L"
 },
 "batidora-nappo-nea012-2l": {
 "fecha": "2026-12-18",
@@ -1887,6 +2183,14 @@
 "fecha": "2026-12-18",
 "nombre": "Batidora Ufesa BV4655"
 },
+"batidora-westinghouse-retro-wkhm250bk": {
+"fecha": "2026-12-18",
+"nombre": "Batidora Westinghouse Retro WKHM250BK"
+},
+"batidora-westinghouse-retro-wkhm250bu": {
+"fecha": "2026-12-18",
+"nombre": "Batidora Westinghouse Retro WKHM250BU"
+},
 "cabecera-parana-victoria-140-gris": {
 "fecha": "2026-12-08",
 "nombre": "Cabecera Parana Victoria 140 Gris"
@@ -1894,6 +2198,10 @@
 "cabecera-parana-victoria-160-gris": {
 "fecha": "2026-12-15",
 "nombre": "Cabecera Parana Victoria 160 Gris"
+},
+"cafetera-ariete-929-696-12-tazas": {
+"fecha": "2026-12-18",
+"nombre": "Cafetera Ariete 929-696 12 tazas"
 },
 "cafetera-ariete-929-869": {
 "fecha": "2026-12-18",
@@ -1907,6 +2215,10 @@
 "fecha": "2026-12-18",
 "nombre": "Cafetera Ariete Ametista 929-919"
 },
+"cafetera-ariete-ametista-capuccino-929-919": {
+"fecha": "2026-12-18",
+"nombre": "Cafetera Ariete Ametista Capuccino 929-919"
+},
 "cafetera-ariete-capri-929-949-0-9l": {
 "fecha": "2026-12-18",
 "nombre": "Cafetera Ariete Capri 929-949 0,9L"
@@ -1919,6 +2231,10 @@
 "fecha": "2026-12-18",
 "nombre": "Cafetera Ariete Vintage 929-781"
 },
+"cafetera-ariete-vintage-929-781-12-tazas": {
+"fecha": "2026-12-18",
+"nombre": "Cafetera Ariete Vintage 929-781 12 tazas"
+},
 "cafetera-ariete-vintage-929-784-0-9l": {
 "fecha": "2026-12-18",
 "nombre": "Cafetera Ariete Vintage 929-784 0,9L"
@@ -1930,6 +2246,10 @@
 "cafetera-ariete-vintage-929-847-0-9l": {
 "fecha": "2026-12-18",
 "nombre": "Cafetera Ariete Vintage 929-847 0,9L"
+},
+"cafetera-arno-element-1-8l": {
+"fecha": "2026-12-18",
+"nombre": "Cafetera Arno Element 1,8L"
 },
 "cafetera-arno-preferita-18-tazas": {
 "fecha": "2026-12-18",
@@ -1951,6 +2271,14 @@
 "fecha": "2026-12-18",
 "nombre": "Cafetera Black+Decker Cup Vortex Technology CM0916BCL"
 },
+"cafetera-black-decker-cup-vortex-technology-cm0916bcl-12-tazas": {
+"fecha": "2026-12-18",
+"nombre": "Cafetera Black+Decker Cup Vortex Technology CM0916BCL 12 tazas"
+},
+"cafetera-bosch-tka2m111": {
+"fecha": "2026-12-18",
+"nombre": "Cafetera Bosch TKA2M111"
+},
 "cafetera-bosch-tka2m113-1-25l": {
 "fecha": "2026-12-18",
 "nombre": "Cafetera Bosch TKA2M113 1,25L"
@@ -1959,9 +2287,21 @@
 "fecha": "2026-12-18",
 "nombre": "Cafetera Bosch TKA2M114 1,25L"
 },
+"cafetera-bosch-vero-tie20119": {
+"fecha": "2026-12-18",
+"nombre": "Cafetera Bosch Vero TIE20119"
+},
+"cafetera-britania-bcf19a": {
+"fecha": "2026-12-18",
+"nombre": "Cafetera Britania BCF19A"
+},
 "cafetera-electrolux-cmp70": {
 "fecha": "2026-12-18",
 "nombre": "Cafetera Electrolux CMP70"
+},
+"cafetera-electrolux-cmp70-1-25l": {
+"fecha": "2026-12-18",
+"nombre": "Cafetera Electrolux CMP70 1,25L"
 },
 "cafetera-electrolux-ecm10-0-6l": {
 "fecha": "2026-12-18",
@@ -2011,9 +2351,17 @@
 "fecha": "2026-12-18",
 "nombre": "Cafetera Krups Essential EA816 1,7L"
 },
+"cafetera-krups-evidence-ea894t10": {
+"fecha": "2026-12-18",
+"nombre": "Cafetera Krups Evidence EA894T10"
+},
 "cafetera-krups-virtuoso-adaptador-xp44": {
 "fecha": "2026-12-18",
 "nombre": "Cafetera Krups Virtuoso Adaptador XP44"
+},
+"cafetera-krups-virtuoso-adaptador-xp44-1l": {
+"fecha": "2026-12-18",
+"nombre": "Cafetera Krups Virtuoso Adaptador XP44 1L"
 },
 "cafetera-mega-star-caf107-0-75l": {
 "fecha": "2026-12-18",
@@ -2022,6 +2370,10 @@
 "cafetera-midea-mad1502w-1-5l": {
 "fecha": "2026-12-18",
 "nombre": "Cafetera Midea MAD1502W 1,5L"
+},
+"cafetera-moulinex-dolcegusto-piccolo-mx147": {
+"fecha": "2026-12-18",
+"nombre": "Cafetera Moulinex Dolcegusto Piccolo MX147"
 },
 "cafetera-nappo-barista-craft-pro-nec282": {
 "fecha": "2026-12-18",
@@ -2071,13 +2423,33 @@
 "fecha": "2026-12-18",
 "nombre": "Cafetera Oster BVSTEM6801R057"
 },
+"cafetera-oster-compact-perfect-brew-bvstem7200057": {
+"fecha": "2026-12-18",
+"nombre": "Cafetera Oster Compact Perfect Brew BVSTEM7200057"
+},
+"cafetera-oster-nova-perfect-brew-bvstem7301057": {
+"fecha": "2026-12-18",
+"nombre": "Cafetera Oster Nova Perfect Brew BVSTEM7301057"
+},
 "cafetera-oster-ocaf820220": {
 "fecha": "2026-12-18",
 "nombre": "Cafetera Oster OCAF820220"
 },
+"cafetera-oster-primalatte-bvstem6801m053": {
+"fecha": "2026-12-18",
+"nombre": "Cafetera Oster Primalatte BVSTEM6801M053"
+},
 "cafetera-oster-programable-bvstdc44030532-12-tazas": {
 "fecha": "2026-12-18",
 "nombre": "Cafetera Oster Programable BVSTDC44030532 12 tazas"
+},
+"cafetera-oster-xpert-perfect-brew-bvstem73000572": {
+"fecha": "2026-12-18",
+"nombre": "Cafetera Oster Xpert Perfect Brew BVSTEM73000572"
+},
+"cafetera-peabody-pece5007ixn": {
+"fecha": "2026-12-18",
+"nombre": "Cafetera Peabody PECE5007IXN"
 },
 "cafetera-peabody-pect4205-1-5l": {
 "fecha": "2026-12-18",
@@ -2107,6 +2479,10 @@
 "fecha": "2026-12-18",
 "nombre": "Cafetera Quanta Multicaps QTCMC50"
 },
+"cafetera-quanta-perfetto-qtcam150": {
+"fecha": "2026-12-18",
+"nombre": "Cafetera Quanta Perfetto QTCAM150"
+},
 "cafetera-quanta-qtcme36": {
 "fecha": "2026-12-18",
 "nombre": "Cafetera Quanta QTCME36"
@@ -2115,6 +2491,10 @@
 "fecha": "2026-12-18",
 "nombre": "Cafetera Smartfy CAFE02 1,2L"
 },
+"cafetera-ufesa-capriccio-delux-cg7115": {
+"fecha": "2026-12-18",
+"nombre": "Cafetera Ufesa Capriccio Delux CG7115"
+},
 "cafetera-ufesa-ce7151": {
 "fecha": "2026-12-18",
 "nombre": "Cafetera Ufesa CE7151"
@@ -2122,6 +2502,10 @@
 "cafetera-ufesa-cg7113-6-tazas": {
 "fecha": "2026-12-18",
 "nombre": "Cafetera Ufesa CG7113 6 tazas"
+},
+"cafetera-ufesa-cg7125-12-tazas": {
+"fecha": "2026-12-18",
+"nombre": "Cafetera Ufesa CG7125 12 tazas"
 },
 "cafetera-ufesa-varese-1-5l": {
 "fecha": "2026-12-18",
@@ -2327,6 +2711,14 @@
 "fecha": "2026-12-18",
 "nombre": "Campana Tokyo Nea 90 cm"
 },
+"campana-tokyo-slim60": {
+"fecha": "2026-12-18",
+"nombre": "Campana Tokyo SLIM60"
+},
+"campana-tokyo-slim80": {
+"fecha": "2026-12-18",
+"nombre": "Campana Tokyo SLIM80"
+},
 "campana-tramontina-t948105-60-cm": {
 "fecha": "2026-12-18",
 "nombre": "Campana Tramontina T948105 60 cm"
@@ -2354,6 +2746,14 @@
 "campana-whirlpool-wcollection-90-cm": {
 "fecha": "2026-12-18",
 "nombre": "Campana Whirlpool Wcollection 90 cm"
+},
+"climatizador-electrobras-frio-calor-ebca02": {
+"fecha": "2026-12-18",
+"nombre": "Climatizador Electrobras Frio Calor EBCA02"
+},
+"climatizador-quanta-freshwave-qtcaf35": {
+"fecha": "2026-12-18",
+"nombre": "Climatizador Quanta Freshwave QTCAF35"
 },
 "cocina-abbatec-mbarete-4-hornallas": {
 "fecha": "2026-12-18",
@@ -2967,6 +3367,10 @@
 "fecha": "2026-12-18",
 "nombre": "Exprimidor Jam Candy 1,6L"
 },
+"exprimidor-molimix-mei300": {
+"fecha": "2026-12-18",
+"nombre": "Exprimidor Molimix MEI300"
+},
 "exprimidor-moulinex-vitapress-pc30-0-6l": {
 "fecha": "2026-12-18",
 "nombre": "Exprimidor Moulinex Vitapress PC30 0,6L"
@@ -2979,9 +3383,17 @@
 "fecha": "2026-12-18",
 "nombre": "Exprimidor Tokyo Turbo Pro Conos"
 },
+"exprimidor-ufesa-ex4970-1-2l": {
+"fecha": "2026-12-18",
+"nombre": "Exprimidor Ufesa EX4970 1,2L"
+},
 "exprimidor-westinghouse-wkjm240bk": {
 "fecha": "2026-12-18",
 "nombre": "Exprimidor Westinghouse WKJM240BK"
+},
+"freidora-aiwa-awhaft3501-3-5l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Aiwa AWHAFT3501 3,5L"
 },
 "freidora-aiwa-awot10-12l": {
 "fecha": "2026-12-18",
@@ -3015,6 +3427,14 @@
 "fecha": "2026-12-18",
 "nombre": "Freidora Arno Ultra Ufrp 4,2L"
 },
+"freidora-atma-fr60arbppy-6-5l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Atma FR60ARBPPY 6,5L"
+},
+"freidora-atma-mickey-mouse-fr359py-4-5l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Atma Mickey Mouse FR359PY 4,5L"
+},
 "freidora-black-decker-purifry-afbd421bdcl-4-4l": {
 "fecha": "2026-12-18",
 "nombre": "Freidora Black+Decker Purifry AFBD421BDCL 4,4L"
@@ -3022,6 +3442,22 @@
 "freidora-black-decker-purifry-afbd62-5-5l": {
 "fecha": "2026-12-18",
 "nombre": "Freidora Black+Decker Purifry AFBD62 5,5L"
+},
+"freidora-black-decker-purifry-afbd621bdcl-5-5l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Black+Decker Purifry AFBD621BDCL 5,5L"
+},
+"freidora-britania-baf16a-16l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Britania BAF16A 16L"
+},
+"freidora-britania-bafe53-5-5l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Britania BAFE53 5,5L"
+},
+"freidora-cadence-delicook-frt420220-4-2l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Cadence Delicook FRT420220 4,2L"
 },
 "freidora-cadence-pratic-3l": {
 "fecha": "2026-12-18",
@@ -3031,9 +3467,17 @@
 "fecha": "2026-12-18",
 "nombre": "Freidora Electrobras Classic EBAF89D 9L"
 },
+"freidora-electrobras-ebaf10db-10l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Electrobras EBAF10DB 10L"
+},
 "freidora-electrobras-ebaf65d-6-5l": {
 "fecha": "2026-12-18",
 "nombre": "Freidora Electrobras EBAF65D 6,5L"
+},
+"freidora-electrobras-ebaf66-6-6l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Electrobras EBAF66 6,6L"
 },
 "freidora-electrobras-ebaf70tv-7l": {
 "fecha": "2026-12-18",
@@ -3042,6 +3486,18 @@
 "freidora-electrobras-ebaf85d-8-5l": {
 "fecha": "2026-12-18",
 "nombre": "Freidora Electrobras EBAF85D 8,5L"
+},
+"freidora-electrobras-ebgaf12-11l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Electrobras EBGAF12 11L"
+},
+"freidora-electrobras-nutri-cheff-ebaf75ow-7-5l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Electrobras Nutri Cheff EBAF75OW 7,5L"
+},
+"freidora-electrobras-pratic-ebaf37-3-7l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Electrobras Pratic EBAF37 3,7L"
 },
 "freidora-electrolux-eaf10-3-2l": {
 "fecha": "2026-12-18",
@@ -3062,6 +3518,14 @@
 "freidora-fama-af6011d-6-5l": {
 "fecha": "2026-12-18",
 "nombre": "Freidora Fama AF6011D 6,5L"
+},
+"freidora-ftx-af207-7l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora FTX AF207 7L"
+},
+"freidora-ftx-af210g1-10l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora FTX AF210G1 10L"
 },
 "freidora-ftx-elite-af208v1-8l": {
 "fecha": "2026-12-18",
@@ -3091,6 +3555,14 @@
 "fecha": "2026-12-18",
 "nombre": "Freidora Haustec HAAIRF5SMN 5,5L"
 },
+"freidora-itatiaia-afita2002-5l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Itatiaia AFITA2002 5L"
+},
+"freidora-itatiaia-afita2003-8l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Itatiaia AFITA2003 8L"
+},
 "freidora-krab-anlg-kbfe45-4-2l": {
 "fecha": "2026-12-18",
 "nombre": "Freidora Krab Anlg KBFE45 4,2L"
@@ -3111,6 +3583,10 @@
 "fecha": "2026-12-18",
 "nombre": "Freidora Mega Star HAR260 4L"
 },
+"freidora-midas-dual-elite-8l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Midas Dual Elite 8L"
+},
 "freidora-midea-analogico-4l": {
 "fecha": "2026-12-18",
 "nombre": "Freidora Midea Analogico 4L"
@@ -3127,6 +3603,14 @@
 "fecha": "2026-12-18",
 "nombre": "Freidora Mondial AF30I 3,5L"
 },
+"freidora-mondial-afdo25lfd-25l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Mondial AFDO25LFD 25L"
+},
+"freidora-mondial-afon12lab-12l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Mondial AFON12LAB 12L"
+},
 "freidora-mondial-family-3-5l": {
 "fecha": "2026-12-18",
 "nombre": "Freidora Mondial Family 3,5L"
@@ -3134,6 +3618,10 @@
 "freidora-mondial-family-5l": {
 "fecha": "2026-12-18",
 "nombre": "Freidora Mondial Family 5L"
+},
+"freidora-mondial-family-af50dv-5l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Mondial Family AF50DV 5L"
 },
 "freidora-moulinex-easy-fry-4-2l": {
 "fecha": "2026-12-18",
@@ -3203,9 +3691,17 @@
 "fecha": "2026-12-18",
 "nombre": "Freidora Nappo NEF174 14L"
 },
+"freidora-nappo-nef179-9l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Nappo NEF179 9L"
+},
 "freidora-nappo-nef180-4-5l": {
 "fecha": "2026-12-18",
 "nombre": "Freidora Nappo NEF180 4,5L"
+},
+"freidora-nappo-nef210-12l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Nappo NEF210 12L"
 },
 "freidora-nappo-nef218-7l": {
 "fecha": "2026-12-18",
@@ -3262,6 +3758,10 @@
 "freidora-oster-ofrt520-4-6l": {
 "fecha": "2026-12-18",
 "nombre": "Freidora Oster OFRT520 4,6L"
+},
+"freidora-oster-ofrt6502202-4-8l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Oster OFRT6502202 4,8L"
 },
 "freidora-oster-perform-ofrt510220-4-5l": {
 "fecha": "2026-12-18",
@@ -3363,9 +3863,21 @@
 "fecha": "2026-12-18",
 "nombre": "Freidora Ufesa AF5000 5L"
 },
+"freidora-ufesa-eagle-6-5l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Ufesa Eagle 6,5L"
+},
+"freidora-ufesa-elektra-5l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Ufesa Elektra 5L"
+},
 "freidora-ufesa-jaguar-3-5l": {
 "fecha": "2026-12-18",
 "nombre": "Freidora Ufesa Jaguar 3,5L"
+},
+"freidora-ufesa-phantom-af5000-5l": {
+"fecha": "2026-12-18",
+"nombre": "Freidora Ufesa Phantom AF5000 5L"
 },
 "freidora-ufesa-sensei-12l": {
 "fecha": "2026-12-18",
@@ -3979,6 +4491,14 @@
 "fecha": "2026-12-18",
 "nombre": "Heladera Whirlpool WRS955FDWX 518L"
 },
+"hervidora-ariete-929-885-1-7l": {
+"fecha": "2026-12-18",
+"nombre": "Hervidora Ariete 929-885 1,7L"
+},
+"hervidora-ariete-929-913-1-7l": {
+"fecha": "2026-12-18",
+"nombre": "Hervidora Ariete 929-913 1,7L"
+},
 "hervidora-ariete-capri-929-934-1-7l": {
 "fecha": "2026-12-18",
 "nombre": "Hervidora Ariete Capri 929-934 1,7L"
@@ -4023,6 +4543,14 @@
 "fecha": "2026-12-18",
 "nombre": "Hervidora Britania BCH03RS 1,8L"
 },
+"hervidora-britania-bch06p-1-7l": {
+"fecha": "2026-12-18",
+"nombre": "Hervidora Britania BCH06P 1,7L"
+},
+"hervidora-britania-bch17d-1-7l": {
+"fecha": "2026-12-18",
+"nombre": "Hervidora Britania BCH17D 1,7L"
+},
 "hervidora-cuisinart-cpk1723-1-7l": {
 "fecha": "2026-12-18",
 "nombre": "Hervidora Cuisinart CPK1723 1,7L"
@@ -4042,6 +4570,14 @@
 "hervidora-fama-hf2403": {
 "fecha": "2026-12-18",
 "nombre": "Hervidora Fama HF2403"
+},
+"hervidora-ftx-ek2150-2l": {
+"fecha": "2026-12-18",
+"nombre": "Hervidora FTX EK2150 2L"
+},
+"hervidora-jam-ck1009a-1-7l": {
+"fecha": "2026-12-18",
+"nombre": "Hervidora Jam CK1009A 1,7L"
 },
 "hervidora-jam-ck1011-1-7l": {
 "fecha": "2026-12-18",
@@ -4158,6 +4694,10 @@
 "hervidora-tokyo-easy-pro-1-7l": {
 "fecha": "2026-12-18",
 "nombre": "Hervidora Tokyo Easy Pro 1,7L"
+},
+"hervidora-westinghouse-wkwkh148bu": {
+"fecha": "2026-12-18",
+"nombre": "Hervidora Westinghouse WKWKH148BU"
 },
 "home-theater-notavel-nt1340": {
 "fecha": "2026-12-18",
@@ -4651,9 +5191,17 @@
 "fecha": "2026-12-18",
 "nombre": "Horno Whirlpool WOC73AE 73L"
 },
+"juguera-ariete-capri-929-977": {
+"fecha": "2026-12-18",
+"nombre": "Juguera Ariete Capri 929-977"
+},
 "juguera-mega-star-jc622": {
 "fecha": "2026-12-18",
 "nombre": "Juguera Mega Star JC622"
+},
+"juguera-mondial-e10-1-25l": {
+"fecha": "2026-12-18",
+"nombre": "Juguera Mondial E10 1,25L"
 },
 "juguera-moulinex-ju550d10-1-4l": {
 "fecha": "2026-12-18",
@@ -4666,6 +5214,10 @@
 "juguera-nappo-neju233": {
 "fecha": "2026-12-18",
 "nombre": "Juguera Nappo NEJU233"
+},
+"juguera-oster-fpstje316w051": {
+"fecha": "2026-12-18",
+"nombre": "Juguera Oster FPSTJE316W051"
 },
 "juguera-peabody-pejl6003": {
 "fecha": "2026-12-18",
@@ -5156,7 +5708,7 @@
 "nombre": "Lavarropa Mueller PLUS FIBRA 4kg"
 },
 "lavarropa-mueller-popmatic-6kg": {
-"fecha": "2026-12-11",
+"fecha": "2026-12-18",
 "nombre": "Lavarropa Mueller . POPMATIC 6kg"
 },
 "lavarropa-mueller-poptank-5kg": {
@@ -5619,17 +6171,81 @@
 "fecha": "2026-12-18",
 "nombre": "Licuadora Black+Decker Fusion Blade PB22340"
 },
+"licuadora-bosch-mmb6172s-1-5l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Bosch MMB6172S 1,5L"
+},
+"licuadora-bosch-vitapower-mmb6141b-1-5l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Bosch Vitapower MMB6141B 1,5L"
+},
 "licuadora-britania-b1000": {
 "fecha": "2026-12-18",
 "nombre": "Licuadora Britania B1000"
+},
+"licuadora-britania-b1000-3l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Britania B1000 3L"
+},
+"licuadora-britania-blq1300-3l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Britania BLQ1300 3L"
+},
+"licuadora-britania-blq1380-3l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Britania BLQ1380 3L"
 },
 "licuadora-britania-blq1380p-3l": {
 "fecha": "2026-12-18",
 "nombre": "Licuadora Britania BLQ1380P 3L"
 },
+"licuadora-britania-blq14a-2-3l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Britania BLQ14A 2,3L"
+},
+"licuadora-britania-blqe02a-0-3l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Britania BLQE02A 0,3L"
+},
+"licuadora-britania-diamante-2-6l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Britania Diamante 2,6L"
+},
+"licuadora-cecotec-perfectmix-2000max-1-8l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Cecotec Perfectmix 2000MAX 1,8L"
+},
+"licuadora-decakila-botones-1-5l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Decakila Botones 1,5L"
+},
+"licuadora-electrobras-blender-ebpb600-0-75l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Electrobras Blender EBPB600 0,75L"
+},
+"licuadora-electrobras-ebpb350-0-75l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Electrobras EBPB350 0,75L"
+},
 "licuadora-electrobras-ebtb70-0-35l": {
 "fecha": "2026-12-18",
 "nombre": "Licuadora Electrobras EBTB70 0,35L"
+},
+"licuadora-electrobras-ebtb71-0-35l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Electrobras EBTB71 0,35L"
+},
+"licuadora-electrobras-prime-1-8l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Electrobras Prime 1,8L"
+},
+"licuadora-electrobras-prime-ebl10-1-8l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Electrobras Prime EBL10 1,8L"
+},
+"licuadora-electrobras-travel-blender-ebtb70-0-35l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Electrobras Travel Blender EBTB70 0,35L"
 },
 "licuadora-electrolux-ebs20-1-5l": {
 "fecha": "2026-12-18",
@@ -5642,6 +6258,10 @@
 "licuadora-electrolux-efficient-bse20": {
 "fecha": "2026-12-18",
 "nombre": "Licuadora Electrolux Efficient BSE20"
+},
+"licuadora-electrolux-esb30-1-5l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Electrolux ESB30 1,5L"
 },
 "licuadora-fama-bl827-1-5l": {
 "fecha": "2026-12-18",
@@ -5683,6 +6303,26 @@
 "fecha": "2026-12-18",
 "nombre": "Licuadora Mallory Taurus Glass 2,3L"
 },
+"licuadora-molimix-anetete-ml1200b-3-2l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Molimix Anetete ML1200B 3,2L"
+},
+"licuadora-molimix-anetete-ml1200w-3-2l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Molimix Anetete ML1200W 3,2L"
+},
+"licuadora-molimix-mli800-1-5l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Molimix MLI800 1,5L"
+},
+"licuadora-molimix-multiblend-mlpb600-1-5l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Molimix Multiblend MLPB600 1,5L"
+},
+"licuadora-molimix-turbo-prime-mlv1200": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Molimix Turbo Prime MLV1200"
+},
 "licuadora-mondial-dg01-0-75l": {
 "fecha": "2026-12-18",
 "nombre": "Licuadora Mondial DG01 0,75L"
@@ -5690,6 +6330,10 @@
 "licuadora-mondial-easy-l550b-1-5l": {
 "fecha": "2026-12-18",
 "nombre": "Licuadora Mondial Easy L550B 1,5L"
+},
+"licuadora-mondial-easy-l550r-1-5l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Mondial Easy L550R 1,5L"
 },
 "licuadora-mondial-easy-l550w-2-2l": {
 "fecha": "2026-12-18",
@@ -5706,6 +6350,10 @@
 "licuadora-mondial-l1200wi": {
 "fecha": "2026-12-18",
 "nombre": "Licuadora Mondial L1200WI"
+},
+"licuadora-mondial-l1200wi-3l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Mondial L1200WI 3L"
 },
 "licuadora-mondial-l99fb-2-2l": {
 "fecha": "2026-12-18",
@@ -5739,9 +6387,17 @@
 "fecha": "2026-12-18",
 "nombre": "Licuadora Moulinex LN289 1,75L"
 },
+"licuadora-moulinex-mix-ln289-1-75l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Moulinex Mix LN289 1,75L"
+},
 "licuadora-moulinex-mix-move-0-6l": {
 "fecha": "2026-12-18",
 "nombre": "Licuadora Moulinex Mix Move 0,6L"
+},
+"licuadora-moulinex-mix-move-edxlm15fd10-0-6l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Moulinex Mix Move EDXLM15FD10 0,6L"
 },
 "licuadora-moulinex-perfect-mixcook-bl83-2l": {
 "fecha": "2026-12-18",
@@ -5795,6 +6451,10 @@
 "fecha": "2026-12-18",
 "nombre": "Licuadora Nappo NEL44"
 },
+"licuadora-nappo-nel44-1-5l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Nappo NEL44 1,5L"
+},
 "licuadora-ninja-auto-bn495eu-0-7l": {
 "fecha": "2026-12-18",
 "nombre": "Licuadora Ninja Auto BN495EU 0,7L"
@@ -5807,9 +6467,21 @@
 "fecha": "2026-12-18",
 "nombre": "Licuadora Ninja Blast BC151EU 0,53L"
 },
+"licuadora-oster-blend-blstpyg1310-1-5l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Oster Blend BLSTPYG1310 1,5L"
+},
 "licuadora-oster-blst4128057-1-25l": {
 "fecha": "2026-12-18",
 "nombre": "Licuadora Oster BLST4128057 1,25L"
+},
+"licuadora-oster-blst4655053-1-25l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Oster BLST4655053 1,25L"
+},
+"licuadora-oster-blstagvpb053-1-5l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Oster BLSTAGVPB053 1,5L"
 },
 "licuadora-oster-blstkagbpb053-1-5l": {
 "fecha": "2026-12-18",
@@ -5851,6 +6523,18 @@
 "fecha": "2026-12-18",
 "nombre": "Licuadora Oster BLSTPYG1311NBG053"
 },
+"licuadora-oster-blstpyg1311nbg053-1-5l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Oster BLSTPYG1311NBG053 1,5L"
+},
+"licuadora-oster-blstpyg1312xbg053": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Oster BLSTPYG1312XBG053"
+},
+"licuadora-oster-gomax-blstgfpb20000-0-59l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Oster Gomax BLSTGFPB20000 0,59L"
+},
 "licuadora-oster-kiwi-blstkagkpb053-1-5l": {
 "fecha": "2026-12-18",
 "nombre": "Licuadora Oster Kiwi BLSTKAGKPB053 1,5L"
@@ -5858,6 +6542,10 @@
 "licuadora-oster-oliq606-3-2l": {
 "fecha": "2026-12-18",
 "nombre": "Licuadora Oster OLIQ606 3,2L"
+},
+"licuadora-peabody-pesm1200r-1-5l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Peabody PESM1200R 1,5L"
 },
 "licuadora-peabody-pesm601-1-5l": {
 "fecha": "2026-12-18",
@@ -5867,6 +6555,14 @@
 "fecha": "2026-12-18",
 "nombre": "Licuadora Peabody PESM805R 1,75L"
 },
+"licuadora-peabody-sm601-1-5l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Peabody SM601 1,5L"
+},
+"licuadora-philips-carambola-hr2291-2l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Philips Carambola HR2291 2L"
+},
 "licuadora-philips-hr2126-1-5l": {
 "fecha": "2026-12-18",
 "nombre": "Licuadora Philips HR2126 1,5L"
@@ -5874,6 +6570,10 @@
 "licuadora-philips-hr2242-2l": {
 "fecha": "2026-12-18",
 "nombre": "Licuadora Philips HR2242 2L"
+},
+"licuadora-philips-hr2263-2l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Philips HR2263 2L"
 },
 "licuadora-philips-hr2291-2l": {
 "fecha": "2026-12-18",
@@ -5947,9 +6647,21 @@
 "fecha": "2026-12-18",
 "nombre": "Licuadora Ufesa BS4709 1,5L"
 },
+"licuadora-ufesa-bs4717-1-5l": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Ufesa BS4717 1,5L"
+},
 "licuadora-ufesa-mystic-topaz-2l": {
 "fecha": "2026-12-18",
 "nombre": "Licuadora Ufesa Mystic Topaz 2L"
+},
+"licuadora-ufesa-nutriboom-bs2500": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Ufesa Nutriboom BS2500"
+},
+"licuadora-ufesa-rock-crystal": {
+"fecha": "2026-12-18",
+"nombre": "Licuadora Ufesa Rock Crystal"
 },
 "mesa-centro-colibri-jeri-freijo-off-white": {
 "fecha": "2026-12-18",
@@ -6291,6 +7003,10 @@
 "fecha": "2026-12-18",
 "nombre": "Mixer Beko HBA81762BX"
 },
+"mixer-bosch-ergo-msm4b621": {
+"fecha": "2026-12-18",
+"nombre": "Mixer Bosch Ergo MSM4B621"
+},
 "mixer-britania-bmx355p": {
 "fecha": "2026-12-18",
 "nombre": "Mixer Britania BMX355P"
@@ -6566,6 +7282,10 @@
 "olla-electrica-mondial-pe49rc-2l": {
 "fecha": "2026-12-18",
 "nombre": "Olla eléctrica Mondial PE49RC 2L"
+},
+"olla-electrica-multilaser-ce054": {
+"fecha": "2026-12-18",
+"nombre": "Olla eléctrica Multilaser CE054"
 },
 "olla-electrica-smartfy-pe01g-1l": {
 "fecha": "2026-12-18",
@@ -7515,6 +8235,214 @@
 "fecha": "2026-12-11",
 "nombre": "Parlante Xion XISD114"
 },
+"plancha-ariete-929-726": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Ariete 929-726"
+},
+"plancha-arno-drygliss": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Arno Drygliss"
+},
+"plancha-arno-vapor-ecogliss-fec2": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Arno Vapor Ecogliss FEC2"
+},
+"plancha-arno-vapor-ecogliss-fv1741": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Arno Vapor Ecogliss FV1741"
+},
+"plancha-arno-vapor-essential-fv10": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Arno Vapor Essential FV10"
+},
+"plancha-arno-vapor-essential-fv1051": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Arno Vapor Essential FV1051"
+},
+"plancha-arno-vapor-ultragliss-fmv": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Arno Vapor Ultragliss Fmv"
+},
+"plancha-arno-vapor-ultragliss-plus": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Arno Vapor Ultragliss Plus"
+},
+"plancha-arno-vapor-ultragliss-plus-fmy": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Arno Vapor Ultragliss Plus Fmy"
+},
+"plancha-beko-sim3617": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Beko SIM3617"
+},
+"plancha-black-decker-f54pe": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Black+Decker F54PE"
+},
+"plancha-black-decker-vapor-irbd100cl": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Black+Decker Vapor IRBD100CL"
+},
+"plancha-black-decker-vapor-true-glide-irbd204cl": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Black+Decker Vapor True Glide IRBD204CL"
+},
+"plancha-britania-bfe1000az": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Britania BFE1000AZ"
+},
+"plancha-britania-bfv2000p": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Britania BFV2000P"
+},
+"plancha-consumer-vapor-cmrv1": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Consumer Vapor CMRV1"
+},
+"plancha-electrobras-vapor-ebpv10": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Electrobras Vapor EBPV10"
+},
+"plancha-electrobras-vapor-ebpv20": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Electrobras Vapor EBPV20"
+},
+"plancha-electrolux-vapor-esi10-0-2l": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Electrolux Vapor ESI10 0,2L"
+},
+"plancha-fama-vapor-pf272": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Fama Vapor PF272"
+},
+"plancha-fama-vapor-pf278": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Fama Vapor PF278"
+},
+"plancha-fama-vapor-pf289": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Fama Vapor PF289"
+},
+"plancha-ftx-ei222": {
+"fecha": "2026-12-18",
+"nombre": "Plancha FTX EI222"
+},
+"plancha-haustec-haplanad100sv-0-1l": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Haustec HAPLANAD100SV 0,1L"
+},
+"plancha-haustec-haplance170sa-0-17l": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Haustec HAPLANCE170SA 0,17L"
+},
+"plancha-jam-es1128d": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Jam ES1128D"
+},
+"plancha-jam-vapor-es5078": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Jam Vapor ES5078"
+},
+"plancha-mega-star-pa200": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Mega Star PA200"
+},
+"plancha-mega-star-pa230": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Mega Star PA230"
+},
+"plancha-mega-star-vapor-pa210": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Mega Star Vapor PA210"
+},
+"plancha-mondial-vapor-pratic-f32": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Mondial Vapor Pratic F32"
+},
+"plancha-nappo-nep203": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Nappo NEP203"
+},
+"plancha-nappo-nep230": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Nappo NEP230"
+},
+"plancha-nappo-vapor-nep109": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Nappo Vapor NEP109"
+},
+"plancha-nappo-vapor-vert-nep155-2-7l": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Nappo Vapor Vert NEP155 2,7L"
+},
+"plancha-onida-on992": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Onida ON992"
+},
+"plancha-oster-gcstbs5001053": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Oster GCSTBS5001053"
+},
+"plancha-oster-gcstbs5003053": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Oster GCSTBS5003053"
+},
+"plancha-oster-granizo-gcstbs5002053": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Oster Granizo GCSTBS5002053"
+},
+"plancha-oster-vapor-gcstbs5004053": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Oster Vapor GCSTBS5004053"
+},
+"plancha-peabody-peps20": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Peabody PEPS20"
+},
+"plancha-peabody-vapor-pepvc33": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Peabody Vapor PEPVC33"
+},
+"plancha-philips-dst0520": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Philips DST0520"
+},
+"plancha-philips-serie-sth1010": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Philips Serie STH1010"
+},
+"plancha-philips-vapor-ste1020": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Philips Vapor STE1020"
+},
+"plancha-quanta-qtfvv10": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Quanta QTFVV10"
+},
+"plancha-smartfy-vapor-pv01b": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Smartfy Vapor PV01B"
+},
+"plancha-speed-vapor-spavsb10": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Speed Vapor SPAVSB10"
+},
+"plancha-tokyo-elegant-vapor-1-5l": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Tokyo Elegant Vapor 1,5L"
+},
+"plancha-tokyo-facilita-spray-tok507b": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Tokyo Facilita Spray TOK507B"
+},
+"plancha-tokyo-vapor-joy": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Tokyo Vapor Joy"
+},
+"plancha-ufesa-pv2600": {
+"fecha": "2026-12-18",
+"nombre": "Plancha Ufesa PV2600"
+},
 "pochoclera-ariete-929-964": {
 "fecha": "2026-12-18",
 "nombre": "Pochoclera Ariete 929-964"
@@ -7558,6 +8486,14 @@
 "procesadora-bosch-mmr08r2": {
 "fecha": "2026-12-18",
 "nombre": "Procesadora Bosch MMR08R2"
+},
+"procesadora-britania-all-one-todo-bmp900": {
+"fecha": "2026-12-18",
+"nombre": "Procesadora Britania All One Todo BMP900"
+},
+"procesadora-kenwood-onetouch": {
+"fecha": "2026-12-18",
+"nombre": "Procesadora Kenwood Onetouch"
 },
 "procesadora-molimix-chef-mmp750-1l": {
 "fecha": "2026-12-18",
@@ -7631,6 +8567,10 @@
 "fecha": "2026-12-18",
 "nombre": "Procesadora Tokyo Michef Pro"
 },
+"procesadora-ufesa-quick-slicer": {
+"fecha": "2026-12-18",
+"nombre": "Procesadora Ufesa Quick Slicer"
+},
 "rack-1360-nt1180-notavel-freijo-trend-off-white": {
 "fecha": "2026-12-18",
 "nombre": "Rack 1360 NT1180 Notavel Freijo Trend | Off White"
@@ -7682,6 +8622,10 @@
 "robot-de-cocina-ariete-vintage-929-953": {
 "fecha": "2026-12-18",
 "nombre": "Robot de cocina Ariete Vintage 929-953"
+},
+"robot-de-cocina-bosch-mums2er01": {
+"fecha": "2026-12-18",
+"nombre": "Robot de cocina Bosch MUMS2ER01"
 },
 "robot-de-cocina-nappo-cocina-nero357-4-5l": {
 "fecha": "2026-12-18",
@@ -7907,6 +8851,10 @@
 "fecha": "2026-12-18",
 "nombre": "Sandwichera Ariete 929-984"
 },
+"sandwichera-ariete-easy-929-660": {
+"fecha": "2026-12-18",
+"nombre": "Sandwichera Ariete Easy 929-660"
+},
 "sandwichera-arno-ggra-xl-premium": {
 "fecha": "2026-12-18",
 "nombre": "Sandwichera Arno Ggra Xl Premium"
@@ -7919,6 +8867,10 @@
 "fecha": "2026-12-18",
 "nombre": "Sandwichera Arno SW3315B1"
 },
+"sandwichera-black-decker-triangular-sm24520": {
+"fecha": "2026-12-18",
+"nombre": "Sandwichera Black+Decker Triangular SM24520"
+},
 "sandwichera-black-decker-triangular-sm24520ar": {
 "fecha": "2026-12-18",
 "nombre": "Sandwichera Black+Decker Triangular SM24520AR"
@@ -7926,6 +8878,18 @@
 "sandwichera-black-decker-triangular-sm24530cl": {
 "fecha": "2026-12-18",
 "nombre": "Sandwichera Black+Decker Triangular SM24530CL"
+},
+"sandwichera-black-decker-triangular-sm602f1wdar": {
+"fecha": "2026-12-18",
+"nombre": "Sandwichera Black+Decker Triangular SM602F1WDAR"
+},
+"sandwichera-britania-bgr16": {
+"fecha": "2026-12-18",
+"nombre": "Sandwichera Britania BGR16"
+},
+"sandwichera-britania-press-bgr27i": {
+"fecha": "2026-12-18",
+"nombre": "Sandwichera Britania Press BGR27I"
 },
 "sandwichera-electrobras-ebgs04": {
 "fecha": "2026-12-18",
@@ -7991,6 +8955,14 @@
 "fecha": "2026-12-18",
 "nombre": "Sandwichera Nappo NES243"
 },
+"sandwichera-oster-compacta-platos-hondos-ckstsm4000532": {
+"fecha": "2026-12-18",
+"nombre": "Sandwichera Oster Compacta Platos Hondos CKSTSM4000532"
+},
+"sandwichera-peabody-pesw6141": {
+"fecha": "2026-12-18",
+"nombre": "Sandwichera Peabody PESW6141"
+},
 "sandwichera-tokyo-churrasquera-flexi180": {
 "fecha": "2026-12-18",
 "nombre": "Sandwichera Tokyo Churrasquera FLEXI180"
@@ -8010,6 +8982,10 @@
 "sandwichera-ufesa-sw7850": {
 "fecha": "2026-12-18",
 "nombre": "Sandwichera Ufesa SW7850"
+},
+"sandwichera-ufesa-sw7870": {
+"fecha": "2026-12-18",
+"nombre": "Sandwichera Ufesa SW7870"
 },
 "silla-de-oficina-interlocutor-1162-terracota-movelmax": {
 "fecha": "2026-12-08",
@@ -8339,6 +9315,14 @@
 "fecha": "2026-12-18",
 "nombre": "TOCADOR POLITORNO CAMARÍN CALIFORNIA 190385 BLANCO PARA 6 LUCES 4 CAJONES"
 },
+"tostadora-ariete-929-882": {
+"fecha": "2026-12-18",
+"nombre": "Tostadora Ariete 929-882"
+},
+"tostadora-ariete-929-908": {
+"fecha": "2026-12-18",
+"nombre": "Tostadora Ariete 929-908"
+},
 "tostadora-ariete-capri-929-927": {
 "fecha": "2026-12-18",
 "nombre": "Tostadora Ariete Capri 929-927"
@@ -8375,17 +9359,33 @@
 "fecha": "2026-12-18",
 "nombre": "Tostadora Ariete Vintage 929-968"
 },
+"tostadora-ariete-vintage-pinzas-929-968": {
+"fecha": "2026-12-18",
+"nombre": "Tostadora Ariete Vintage Pinzas 929-968"
+},
 "tostadora-bosch-tat2m121": {
 "fecha": "2026-12-18",
 "nombre": "Tostadora Bosch TAT2M121"
+},
+"tostadora-bosch-tat3m123": {
+"fecha": "2026-12-18",
+"nombre": "Tostadora Bosch TAT3M123"
 },
 "tostadora-bosch-tat4p420": {
 "fecha": "2026-12-18",
 "nombre": "Tostadora Bosch TAT4P420"
 },
+"tostadora-electrobras-prime-ebtp10": {
+"fecha": "2026-12-18",
+"nombre": "Tostadora Electrobras Prime EBTP10"
+},
 "tostadora-electrolux-ets10": {
 "fecha": "2026-12-18",
 "nombre": "Tostadora Electrolux ETS10"
+},
+"tostadora-frigidaire-tof11": {
+"fecha": "2026-12-18",
+"nombre": "Tostadora Frigidaire TOF11"
 },
 "tostadora-mondial-t13": {
 "fecha": "2026-12-18",
@@ -8415,9 +9415,21 @@
 "fecha": "2026-12-18",
 "nombre": "Tostadora Oster OTOR650"
 },
+"tostadora-peabody-pet8127": {
+"fecha": "2026-12-18",
+"nombre": "Tostadora Peabody PET8127"
+},
 "tostadora-philips-hd2581": {
 "fecha": "2026-12-18",
 "nombre": "Tostadora Philips HD2581"
+},
+"tostadora-ufesa-delux-plus": {
+"fecha": "2026-12-18",
+"nombre": "Tostadora Ufesa Delux Plus"
+},
+"tostadora-westinghouse-wkttb809bk": {
+"fecha": "2026-12-18",
+"nombre": "Tostadora Westinghouse WKTTB809BK"
 },
 "tostadora-westinghouse-wkttld7051": {
 "fecha": "2026-12-18",
@@ -9198,6 +10210,318 @@
 "tv-xion-50-xiled50w": {
 "fecha": "2026-12-18",
 "nombre": "TV Xion 50\" XILED50W"
+},
+"vaporizador-de-ropa-ariete-vapor-929-855": {
+"fecha": "2026-12-18",
+"nombre": "Vaporizador de ropa Ariete Vapor 929-855"
+},
+"vaporizador-de-ropa-arno-ropas-pure-pop": {
+"fecha": "2026-12-18",
+"nombre": "Vaporizador de ropa Arno Ropas Pure Pop"
+},
+"vaporizador-de-ropa-arno-ropas-pure-pop-yellow": {
+"fecha": "2026-12-18",
+"nombre": "Vaporizador de ropa Arno Ropas Pure Pop Yellow"
+},
+"vaporizador-de-ropa-electrolux-expert-egs20": {
+"fecha": "2026-12-18",
+"nombre": "Vaporizador de ropa Electrolux Expert EGS20"
+},
+"vaporizador-de-ropa-karcher-sc2": {
+"fecha": "2026-12-18",
+"nombre": "Vaporizador de ropa Karcher SC2"
+},
+"vaporizador-de-ropa-karcher-sc4": {
+"fecha": "2026-12-18",
+"nombre": "Vaporizador de ropa Karcher SC4"
+},
+"vaporizador-de-ropa-mondial-vp07": {
+"fecha": "2026-12-18",
+"nombre": "Vaporizador de ropa Mondial VP07"
+},
+"vaporizador-de-ropa-mondial-vp09": {
+"fecha": "2026-12-18",
+"nombre": "Vaporizador de ropa Mondial VP09"
+},
+"vaporizador-de-ropa-nappo-nep031": {
+"fecha": "2026-12-18",
+"nombre": "Vaporizador de ropa Nappo NEP031"
+},
+"vaporizador-de-ropa-quanta-qtpvd120": {
+"fecha": "2026-12-18",
+"nombre": "Vaporizador de ropa Quanta QTPVD120"
+},
+"vaporizador-de-ropa-quanta-steampure-qtpvv200-1-7l": {
+"fecha": "2026-12-18",
+"nombre": "Vaporizador de ropa Quanta Steampure QTPVV200 1,7L"
+},
+"ventilador-britania-bvt301-12": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador Britania BVT301 12\""
+},
+"ventilador-consumer-axial-30": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador Consumer Axial 30\""
+},
+"ventilador-de-mesa-ftx-aura-hbtf1502": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de mesa FTX Aura HBTF1502"
+},
+"ventilador-de-mesa-mondial-vsp40b-16": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de mesa Mondial VSP40B 16\""
+},
+"ventilador-de-pared-consumer-humidificador-26": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pared Consumer Humidificador 26\""
+},
+"ventilador-de-pared-fama-fw2616r-26": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pared Fama FW2616R 26\""
+},
+"ventilador-de-pared-fama-fw3018r-30": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pared Fama FW3018R 30\""
+},
+"ventilador-de-pared-gol-dvwf30g-30": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pared Gol DVWF30G 30\""
+},
+"ventilador-de-pared-goodweather-gw2616r-26": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pared Goodweather GW2616R 26\""
+},
+"ventilador-de-pared-goodweather-gw3018r-30": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pared Goodweather GW3018R 30\""
+},
+"ventilador-de-pared-haustec-havepar18nc-18": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pared Haustec HAVEPAR18NC 18\""
+},
+"ventilador-de-pared-haustec-havepar30ni-30": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pared Haustec HAVEPAR30NI 30\""
+},
+"ventilador-de-pared-jam-fw18-18": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pared Jam FW18 18\""
+},
+"ventilador-de-pared-level-lvc204-18": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pared Level LVC204 18\""
+},
+"ventilador-de-pared-level-lvc205-26": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pared Level LVC205 26\""
+},
+"ventilador-de-pared-mondial-aletas-super-turbo-16": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pared Mondial Aletas Super Turbo 16\""
+},
+"ventilador-de-pared-mondial-turbo-pro-linea-20": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pared Mondial Turbo Pro Linea 20\""
+},
+"ventilador-de-pared-mondial-vtx40p8p-16": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pared Mondial VTX40P8P 16\""
+},
+"ventilador-de-pared-quanta-tropic-breeze-qtvptb16-16": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pared Quanta Tropic Breeze QTVPTB16 16\""
+},
+"ventilador-de-pared-tokyo-tokpai30r-30": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pared Tokyo TOKPAI30R 30\""
+},
+"ventilador-de-pared-tokyo-vetokpai26r-26": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pared Tokyo VETOKPAI26R 26\""
+},
+"ventilador-de-pared-tokyo-vetokpai30r-30": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pared Tokyo VETOKPAI30R 30\""
+},
+"ventilador-de-pie-fama-fd2613-26": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Fama FD2613 26\""
+},
+"ventilador-de-pie-fama-fd3016-30": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Fama FD3016 30\""
+},
+"ventilador-de-pie-fama-sf20-20": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Fama SF20 20\""
+},
+"ventilador-de-pie-ftx-brisa-metal-fs40mf": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie FTX Brisa Metal FS40MF"
+},
+"ventilador-de-pie-gol-dvsf26g-26": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Gol DVSF26G 26\""
+},
+"ventilador-de-pie-gol-dvsf30g-30": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Gol DVSF30G 30\""
+},
+"ventilador-de-pie-goodweather-gw2610-26": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Goodweather GW2610 26\""
+},
+"ventilador-de-pie-goodweather-gw3010-30": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Goodweather GW3010 30\""
+},
+"ventilador-de-pie-haustec-havepie20nc-20": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Haustec HAVEPIE20NC 20\""
+},
+"ventilador-de-pie-haustec-havepie30ni-30": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Haustec HAVEPIE30NI 30\""
+},
+"ventilador-de-pie-jam-fst50-20": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Jam FST50 20\""
+},
+"ventilador-de-pie-level-lvc201-30": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Level LVC201 30\""
+},
+"ventilador-de-pie-mallory-air-ts-16": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Mallory Air Ts 16\""
+},
+"ventilador-de-pie-mega-star-fan1816a-18": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Mega Star FAN1816A 18\""
+},
+"ventilador-de-pie-mega-star-humidificador-fan22": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Mega Star Humidificador FAN22"
+},
+"ventilador-de-pie-nappo-nvp068-16": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Nappo NVP068 16\""
+},
+"ventilador-de-pie-quanta-humidificador-qtvuam1-18": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Quanta Humidificador QTVUAM1 18\""
+},
+"ventilador-de-pie-speed-svp20p3v-20": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Speed SVP20P3V 20\""
+},
+"ventilador-de-pie-speed-svpapct": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Speed Svpapct"
+},
+"ventilador-de-pie-tokyo-bravisimo-fs50": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Tokyo Bravisimo FS50"
+},
+"ventilador-de-pie-tokyo-bravisimo-fs5011dan": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Tokyo Bravisimo FS5011DAN"
+},
+"ventilador-de-pie-tokyo-fresh-humidificador-26": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Tokyo Fresh Humidificador 26\""
+},
+"ventilador-de-pie-tokyo-fresh-humidificador-opcional-26": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Tokyo Fresh Humidificador Opcional 26\""
+},
+"ventilador-de-pie-tokyo-fs50f1-20": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Tokyo FS50F1 20\""
+},
+"ventilador-de-pie-tokyo-redonda-estable-18": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Tokyo Redonda Estable 18\""
+},
+"ventilador-de-pie-tokyo-redonda-fs20-20": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Tokyo Redonda FS20 20\""
+},
+"ventilador-de-pie-tokyo-vetokpii26-26": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Tokyo VETOKPII26 26\""
+},
+"ventilador-de-pie-tokyo-vetokpii30-30": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Tokyo VETOKPII30 30\""
+},
+"ventilador-de-pie-tokyo-vetokpii34-34": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de pie Tokyo VETOKPII34 34\""
+},
+"ventilador-de-techo-fama-vf56-56": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de techo Fama VF56 56\""
+},
+"ventilador-de-techo-goodweather-gw56m-56": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de techo Goodweather GW56M 56\""
+},
+"ventilador-de-techo-jam-tcf604-56": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de techo Jam TCF604 56\""
+},
+"ventilador-de-techo-speed-svt5v": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de techo Speed SVT5V"
+},
+"ventilador-de-techo-tokyo-motor-liviano-votk56mln-56": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de techo Tokyo Motor Liviano VOTK56MLN 56\""
+},
+"ventilador-de-techo-tokyo-motor-pesado-56": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de techo Tokyo Motor Pesado 56\""
+},
+"ventilador-de-techo-tokyo-pesado-tcf604-56": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de techo Tokyo Pesado TCF604 56\""
+},
+"ventilador-de-techo-wahson-sh56b1-56": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de techo Wahson SH56B1 56\""
+},
+"ventilador-de-techo-win-motor-pesado-56": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador de techo Win Motor Pesado 56\""
+},
+"ventilador-level-humidificador-26": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador Level Humidificador 26\""
+},
+"ventilador-mondial-coluna-aletas-super-turbo-16": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador Mondial Coluna Aletas Super Turbo 16\""
+},
+"ventilador-mondial-vsp30b-12": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador Mondial VSP30B 12\""
+},
+"ventilador-nappo-nvp301-20": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador Nappo NVP301 20\""
+},
+"ventilador-nappo-turbo-nv1006-20": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador Nappo Turbo NV1006 20\""
+},
+"ventilador-quanta-qtvh240-20": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador Quanta QTVH240 20\""
+},
+"ventilador-tokyo-vetopbf2008u": {
+"fecha": "2026-12-18",
+"nombre": "Ventilador Tokyo VETOPBF2008U"
 },
 "waflera-ariete-929-835": {
 "fecha": "2026-12-18",

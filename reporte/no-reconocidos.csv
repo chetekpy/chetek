@@ -227,6 +227,7 @@ cocinas,marca,hogarfeliz,HORNO MICROONDAS 20L EM720CXX-B NEGRO 60HZ (REG),690000
 cocinas,marca,hogarfeliz,PLACA INFRARROJA COMFORT ZONE TOUCH COCZPIT 2000WC/OLLA,264000,https://www.hogarfeliz.com.py/placa-infrarroja-comfort-zone-touch-coczpit-2000wc-olla-p3932
 cocinas,marca,nissei,Anafe a Gas Cooktop U.Top Glass 5 Hornallas - Negro,1276000,https://nissei.com/py/cocina-anafe-a-gas-cooktop-u-top-glass-5-hornallas-negro
 cocinas,marca,nissei,Anafe electrico XI-EH2 Vitrocerámica 2 Hornallas 220v - Negro,590000,https://nissei.com/py/cocina-electrica-anafe-xi-eh2-vitroceramica-2-hornallas-220v-negro
+cocinas,marca,nissei,Extractor De Aire Argo 200 mm,140000,https://nissei.com/py/argo-extractor-200mm-blanco-ele-122417
 cocinas,marca,nissei,Horno para Pizza iGPro IGFL3871 Acero al Carbón - 41 x 61 cm,2490000,https://nissei.com/py/horno-para-pizza-igpro-igfl3871-acero-al-carbon-41-x-61-cm
 cocinas,marca,rubendario,COCINA COBRASA 4H NEGRO,545000,https://www.rubendariocomercial.com.py/producto/2466/cocina-cobrasa-4h-negro
 cocinas,marca,shoppingchina,MICROONDAS LUXOR LX-131ECO 31L 220V NEGRO,572000,https://shoppingchina.com.py/producto/microondas-luxor-lx-131eco-31l-220v-negro-755876
@@ -240,6 +241,9 @@ cocinas,marca,tupi,COCINA A LEÑA MAESTRO N2 DERECHO BLANCO 80599,2140000,https:
 cocinas,marca,tupi,COCINA FRATELLO 4 HORNALLAS GRIS TITANIO 2371 VETRO,1555000,https://www.tupi.com.py/producto/199744/COCINA-FRATELLO-4-HORNALLAS-GRIS-TITANIO-2371-VETRO-
 cocinas,marca,tupi,HORNO A GAS GOZNEY ROCCBOX NEGRO 41.3X53.1X47.3 CM,7248000,https://www.tupi.com.py/producto/MKP113089/HORNO-A-GAS-GOZNEY-ROCCBOX-NEGRO-41.3X53.1X47.3-CM-
 cocinas,marca,tupi,HORNO ELECTRICO COEXMA GHE-102E 220V 50HZ,3592000,https://www.tupi.com.py/producto/272005/HORNO-ELECTRICO-COEXMA-GHE-102E-220V-50HZ-
+pequenos,marca,bigcenter,PLANCHA A VAPOR AZUL,210000,https://bigcenter.com.py/producto/plancha-a-vapor-azul/
+pequenos,marca,bigcenter,PLANCHA A VAPOR ROJO,210000,https://bigcenter.com.py/producto/plancha-a-vapor-rojo/
+pequenos,marca,bigcenter,PLANCHA A VAPOR VERTICAL,500000,https://bigcenter.com.py/producto/plancha-a-vapor-vertical/
 pequenos,marca,bigcenter,SANDWICHERA 220V (TX8826),250000,https://bigcenter.com.py/producto/sandwichera-220v-tx8826/
 pequenos,marca,bigcenter,WAFLERA,290000,https://bigcenter.com.py/producto/waflera/
 pequenos,marca,centralshop,AIR FRYER PRATIC 3.7L 220V 1400W DE POTENCIA EBAF-37,275000,https://www.centralshop.com.py/products/49202-air-fryer-pratic-37l-220v-1400w-de-potencia-ebaf-37
@@ -250,6 +254,9 @@ pequenos,marca,electrojet,"Air Fryer JET 6,5Lts. AF6021-D 220V/50HZ",363000,http
 pequenos,marca,electrojet,Amasadora GASTROBRAS Espiral de mesa 7 kgs.,5356000,https://electrojet.com.py/producto/amasadora-gastrobras-espiral-de-mesa-7-kgs
 pequenos,marca,electrojet,"Hervidora Eléctrica JET Inox. 1,7 Lts. Mod -09022",55000,https://electrojet.com.py/producto/hervidora-elctrica-jet-inox-17-lts-mod-09022-
 pequenos,marca,electrojet,"Licuadora JET 1,5 Lts. Vaso Vidrio SK-150S",220000,https://electrojet.com.py/producto/licuadora-jet-15-lts-vaso-vidrio-sk-150s-
+pequenos,marca,electrojet,Plancha a vapor JET SK-YD-2093,130000,https://electrojet.com.py/producto/plancha-a-vapor-jet-sk-yd-2093
+pequenos,marca,hogarfeliz,ASPIRADORA DE MANO INALAMBRICA WET&DRY P/ AUTO NLAU-313,179000,https://www.hogarfeliz.com.py/aspiradora-de-mano-inalambrica-wet-dry-p-auto-nlau-313-p7590
+pequenos,marca,hogarfeliz,ASPIRADORA DE MANO INALÁMBRICA WET & DRY PARA AUTO NLAU-313 (REG),193000,https://www.hogarfeliz.com.py/aspiradora-de-mano-inalambrica-wet-dry-para-auto-nlau-313-reg-p4847
 pequenos,marca,hogarfeliz,BATIDORA DE MANO MIXER 1 VASO 350W(NG) (REG),101000,https://www.hogarfeliz.com.py/batidora-de-mano-mixer-1-vaso-350w-ng-reg-p4830
 pequenos,marca,hogarfeliz,BATIDORA PLANETARIA BOWL 5L NEA-182 NEGRA (REG),535000,https://www.hogarfeliz.com.py/batidora-planetaria-bowl-5l-nea-182-negra-reg-p4744
 pequenos,marca,hogarfeliz,BATIDORA PLANETARIA BOWL 5L NEA-182 ROJA (REG),535000,https://www.hogarfeliz.com.py/batidora-planetaria-bowl-5l-nea-182-roja-reg-p4745
@@ -261,7 +268,17 @@ pequenos,marca,hogarfeliz,FREIDORA S/ACEITE DIGITAL DOBLE LUXURY 9L NEF-179 (REG
 pequenos,marca,hogarfeliz,HERVIDORA COMFORT ZONE 1.8L BLANCO,105000,https://www.hogarfeliz.com.py/hervidora-comfort-zone-18l-blanco-p3930
 pequenos,marca,hogarfeliz,MIXER DE MANO CON BATERIA RECARGABLE NEM-151 (REG),322000,https://www.hogarfeliz.com.py/mixer-de-mano-con-bateria-recargable-nem-151-reg-p4832
 pequenos,marca,hogarfeliz,MULTIPROCESADOR CADENCEEFFICARE PLUS,481000,https://www.hogarfeliz.com.py/multiprocesador-cadenceefficare-plus-p186
+pequenos,marca,hogarfeliz,PLANCHA SECA SOLIDA OCEAN DRY IRON 3 TEMPERATURAS,92000,https://www.hogarfeliz.com.py/plancha-seca-solida-ocean-dry-iron-3-temperaturas-p5236
 pequenos,marca,mecal,FREIDORA AIRFRYER BRIRANIA BFR30 3L,401000,https://www.mecalmuebles.com.py/producto/3218/freidora-airfryer-brirania-bfr30-3l
+pequenos,marca,nissei,Aspiradora Black & White BWA1-8/220 1200 W - Blanco/Negro,560000,https://nissei.com/py/aspiradora-black-white-bwa1-8-220-1200-w-blanco-negro
+pequenos,marca,nissei,Aspiradora Fascy GT FA8120 1200 W - Amarillo/Negro,536000,https://nissei.com/py/aspiradora-fascy-gt-fa8120-1200-w-amarillo-negro
+pequenos,marca,nissei,Aspiradora Inalámbrica Multiuso Black & White BWAME18/1 18v - Blanco/Negro,798000,https://nissei.com/py/aspiradora-inalambrica-multiuso-black-white-bwame18-1-18v-blanco-negro
+pequenos,marca,nissei,Aspiradora Kaufmann H53169 12V 48W - Negro/Azul,86000,https://nissei.com/py/aspiradora-de-auto-portatil-12v-48w-cha-h53169
+pequenos,marca,nissei,Aspiradora Portátil Kaufmann E10N1206 4 en 1 Inflador y Medidor - Negro,291000,https://nissei.com/py/aspiradora-portatil-multifuncion-4-en-1-con-inflador-y-medidor-cha-e10n1206
+pequenos,marca,nissei,Aspiradora Recargable Black & White BWA75-18C1 150 W- Blanco/Negro,1201000,https://nissei.com/py/aspiradora-recargable-black-white-bwa75-18c1-150-w-blanco-negro
+pequenos,marca,nissei,Aspiradora Total 1400 W para Líquidos y Sólidos,816000,https://nissei.com/py/total-tvc14301-1400w-30l-turquesa-ele-126704
+pequenos,marca,nissei,Aspiradora Total TVLI2006 20 V 20 L con Batería,640000,https://nissei.com/py/total-li-ion-vacuum-cleaner-20v-kit-turquesa-ele-127482
+pequenos,marca,nissei,Aspiradora para Auto 60 W 12v - Negro/Amarillo,147000,https://nissei.com/py/aspiradora-para-auto-truper-60-w-12v-negro-amarillo
 pequenos,marca,nissei,Cafetera De'Longhi Magnifica Start ECAM220.51.B 952/497 1450 W - Black 1.8L,4684000,https://nissei.com/py/cafetera-de-longhi-magnifica-start-ecam220-51-b-1450-w-black-1-8l
 pequenos,marca,nissei,Cafetera Espresso De'Longhi Magnifica Evo Latte 952/493 - Gris/Negro,8451000,https://nissei.com/py/cafetera-expresso-de-longhi-magnifica-evo-latte-952-493-gris-negro
 pequenos,marca,nissei,Cafetera Expresso Superautomático De'Longhi Magnifica Evo 952-496 110v - Negro/ Plata,7001000,https://nissei.com/py/cafetera-expresso-superautomatico-de-longhi-magnifica-evo-952-496-110v-negro-plata
@@ -269,8 +286,8 @@ pequenos,marca,nissei,Cafetera Superautomática De'Longhi Rivelia 952-441 1450 W
 pequenos,marca,nissei,Cafetera Superautomática De'Longhi Rivelia 952-442 1450 W 220v - Gris,9890000,https://nissei.com/py/cafetera-superautomatica-de-longhi-rivelia-952-442-1450-w-220v-gris
 pequenos,marca,nissei,Cafetera Superautomática De'Longhi Rivelia 952-450 1450 W 220v - Beige,9890000,https://nissei.com/py/cafetera-superautomatica-de-longhi-rivelia-952-450-1450-w-220v-beige
 pequenos,marca,nissei,Cafetera Superautomática De'Longhi Rivelia EXAM440.55.B 1450 W 220v - Negro,9851000,https://nissei.com/py/cafetera-superautomatica-de-longhi-rivelia-exam440-55-b-220v-1450-w-negro
-pequenos,marca,nissei,Cafetera a Batería Einhell TE-CF 18 sin Batería - 18 V - Depósito de 240 mL,759000,https://nissei.com/py/cafetera-a-bateria-einhell-te-cf-18-sin-bateria
-pequenos,marca,nissei,Mixer a Bateria Emtop EFN056K 5 en 1 100 W - Negro,521000,https://nissei.com/py/mixer-a-bateria-emtop-efn056k-5-en-1-100-w-negro
+pequenos,marca,nissei,Plancha a Vapor Cerámica - Azul,206000,https://nissei.com/py/plancha-a-vapor-ceramica-azul
+pequenos,marca,nissei,Plancha a Vapor Cerámica - Lila,217000,https://nissei.com/py/plancha-a-vapor-ceramica-lila
 pequenos,marca,olier,Batidora Planetaria GPaniz Bambina 05BBL 5 Lts Bco,5150000,https://www.olier.com.py/producto/14576/batidora-planetaria-gpaniz-bambina-05bbl-5-lts-bco
 pequenos,marca,olier,Cafetera Chemex Café Classic CM-6A 6 Tazas,430000,https://www.olier.com.py/producto/6505/cafetera-chemex-cafe-classic-cm-6a-6-tazas
 pequenos,marca,olier,Cafetera Chemex Café Classic CM-8A 8 Tazas,440000,https://www.olier.com.py/producto/6507/cafetera-chemex-cafe-classic-cm-8a-8-tazas
@@ -280,9 +297,16 @@ pequenos,marca,olier,"Cafetera Profesional Casadio Nettuno 4,5 Lts A/1",19600000
 pequenos,marca,olier,Mixer Artemis A-2001 Gris Matte,2760000,https://www.olier.com.py/producto/11612/mixer-artemis-a-2001-gris-matte
 pequenos,marca,olier,Mixer Artemis Mix 2010,1750000,https://www.olier.com.py/producto/11613/mixer-artemis-mix-2010
 pequenos,marca,olier,Mixer Bosh Clever MSM2610B Negro 600W,310000,https://www.olier.com.py/producto/13424/mixer-bosh-clever-msm2610b-negro-600w
+pequenos,marca,rubendario,ASPIRADORA FASCY 25L.INOX 1400W. FA8225 220V.,980000,https://www.rubendariocomercial.com.py/producto/1060/aspiradora-fascy-25linox-1400w-fa8225-220v
+pequenos,marca,rubendario,ASPIRADORA FASCY CENIZA FA8620 1000W,670000,https://www.rubendariocomercial.com.py/producto/871/aspiradora-fascy-ceniza-fa8620-1000w
+pequenos,marca,rubendario,ASPIRADORA FASCY FA8270 INOX 70L 1400W,1815000,https://www.rubendariocomercial.com.py/producto/2652/aspiradora-fascy-fa8270-inox-70l-1400w
+pequenos,marca,rubendario,ASPIRADORA FASCY FA8272 INOX 70LTS,3160000,https://www.rubendariocomercial.com.py/producto/872/aspiradora-fascy-fa8272-inox-70lts
+pequenos,marca,rubendario,ASPIRADORA FASCY GT 20L 1200W. FA8120 220V.,885000,https://www.rubendariocomercial.com.py/producto/6389/aspiradora-fascy-gt-20l-1200w-fa8120-220v
+pequenos,marca,rubendario,ASPIRADORA WESCO 20L WS8680 1250W,510000,https://www.rubendariocomercial.com.py/producto/5299/aspiradora-wesco-20l-ws8680-1250w
 pequenos,marca,rubendario,CAFETERA MONTI 400 6TAZAS,225000,https://www.rubendariocomercial.com.py/producto/8246/cafetera-monti-400-6tazas
 pequenos,marca,rubendario,CAFETERA PHILPS HD8745 EXPRESS,4600000,https://www.rubendariocomercial.com.py/producto/183/cafetera-philps-hd8745-express
 pequenos,marca,rubendario,MIXER PEABOBY PE-LM327R ROJO 800W.,480000,https://www.rubendariocomercial.com.py/producto/3810/mixer-peaboby-pe-lm327r-rojo-800w
+pequenos,marca,rubendario,PLANCHA RC RC-9A VAPOR,420000,https://www.rubendariocomercial.com.py/producto/7193/plancha-rc-rc-9a-vapor
 pequenos,marca,shoppingchina,CAFETERA FRANCESA LA CAFETIERE LCMON8CPLAV MONACO LAVENDER 1L,195000,https://shoppingchina.com.py/producto/cafetera-francesa-la-cafetiere-lcmon8cplav-monaco-lavender-1l-1105163
 pequenos,marca,shoppingchina,CAFETERA FRANCESA LA CAFETIERE LCSTES6CGLRED VERONA ROJO 290ML,423000,https://shoppingchina.com.py/producto/cafetera-francesa-la-cafetiere-lcstes6cglred-verona-rojo-290ml-1105165
 pequenos,marca,shoppingchina,CAFETERA PORTÁTIL LIFE HOME KF-JN-01 RECARGABLE USB SURTIDO,325000,https://shoppingchina.com.py/producto/cafetera-portatil-life-home-kf-jn-01-recargable-usb-surtido-991655
@@ -291,9 +315,62 @@ pequenos,marca,shoppingchina,PROCESADOR DE ALIMENTOS OMPR550 900ML GRIS 220V,644
 pequenos,marca,shoppingchina,SANDWICHERA BAK BK-312 3 EN 1 750W 220V NEGRO,143000,https://shoppingchina.com.py/producto/sandwichera-bak-bk-312-3-en-1-750w-220v-negro-991043
 pequenos,marca,shoppingchina,SANDWICHERA GRILL NAPO NEG-292 PLATA 220V,322000,https://shoppingchina.com.py/producto/sandwichera-grill-napo-neg-292-plata-220v-1078178
 pequenos,marca,shoppingchina,SANDWICHERA GRILL NAPO NEG-351 PLATA 220V,501000,https://shoppingchina.com.py/producto/sandwichera-grill-napo-neg-351-plata-220v-1079195
+pequenos,marca,tupi,CAFETERA ACERO INOX 300ML FILTRO EN BASE SELECTA 220600,94000,https://www.tupi.com.py/producto/MKP037044/CAFETERA-ACERO-INOX-300ML-FILTRO-EN-BASE-SELECTA-220600-
+pequenos,marca,tupi,CAFETERA DE GOTEO 800 ML BOROSILICATO Y BAMBU,74000,https://www.tupi.com.py/producto/MKP170242/CAFETERA-DE-GOTEO-800-ML-BOROSILICATO-Y-BAMBU-
+pequenos,marca,tupi,CAFETERA ESPRESSO BODUM 150ML BISTRO 12459-01EURO 220V NEGRO,8216000,https://www.tupi.com.py/producto/MKP227963/CAFETERA-ESPRESSO-BODUM-150ML-BISTRO-12459-01EURO-220V-NEGRO-
+pequenos,marca,tupi,CAFETERA FRANCESA CASA PARANA 1000ML,112000,https://www.tupi.com.py/producto/MKP188465/CAFETERA-FRANCESA-CASA-PARANA-1000ML-
+pequenos,marca,tupi,CAFETERA FRANCESA CASA PARANA 350ML,67000,https://www.tupi.com.py/producto/MKP188466/CAFETERA-FRANCESA-CASA-PARANA-350ML-
+pequenos,marca,tupi,CAFETERA FRANCESA CASA PARANA 650 ML,163000,https://www.tupi.com.py/producto/MKP224149/CAFETERA-FRANCESA-CASA-PARANA--650-ML-
+pequenos,marca,tupi,CAFETERA FRANCESA DE VIDRIO LA CAFETIERE 8 TAZAS REF.5057982081713,177000,https://www.tupi.com.py/producto/MKP049007/CAFETERA-FRANCESA-DE-VIDRIO-LA-CAFETIERE--8-TAZAS-REF.5057982081713-
+pequenos,marca,tupi,CAFETERA FRANCESA ZWILLING SORRENTO PLUS VIDRIO DOBLE PARED 800ML 39500-300-0,649000,https://www.tupi.com.py/producto/MKP112849/CAFETERA-FRANCESA-ZWILLING-SORRENTO-PLUS-VIDRIO-DOBLE-PARED-800ML-39500-300-0-
+pequenos,marca,tupi,CAFETERA FRENCH 350ML VIDRIO LINES GRIS SELECTA,77000,https://www.tupi.com.py/producto/MKP061070/CAFETERA-FRENCH-350ML-VIDRIO-LINES-GRIS-SELECTA-
+pequenos,marca,tupi,CAFETERA LA CAFETIÈRE CON CUELLO DE CISNE NEGRO 600 ML REF.5057982086480,268000,https://www.tupi.com.py/producto/MKP049009/CAFETERA-LA-CAFETIERE-CON-CUELLO-DE-CISNE-NEGRO-600-ML-REF.5057982086480-
+pequenos,marca,tupi,CAFETERA MESSINA SELECTA VIDRIO Y PLASTICO 350 ML 478022,28000,https://www.tupi.com.py/producto/MKP037075/CAFETERA-MESSINA-SELECTA-VIDRIO-Y-PLASTICO-350-ML-478022-
+pequenos,marca,tupi,CAFETERA PERSONAL MICKEY MOUSE,134000,https://www.tupi.com.py/producto/MKP048370/CAFETERA--PERSONAL-MICKEY--MOUSE-
+pequenos,marca,tupi,CAFETERA PILOT GOLDEN PARIS,15500000,https://www.tupi.com.py/producto/MKP227256/CAFETERA-PILOT-GOLDEN-PARIS-
+pequenos,marca,tupi,"CAFETERA PISA DE ACERO INOX, 8 TAZAS, BLACK LA CAFETIÈRE",291000,"https://www.tupi.com.py/producto/MKP049062/CAFETERA-PISA-DE-ACERO-INOX,-8-TAZAS,-BLACK-LA-CAFETIERE-"
+pequenos,marca,tupi,"CAFETERA PISA DE ACERO INOX, 8 TAZAS, GREEN LA CAFETIÈRE",291000,"https://www.tupi.com.py/producto/MKP049107/CAFETERA-PISA-DE-ACERO-INOX,-8-TAZAS,-GREEN-LA-CAFETIERE-"
+pequenos,marca,tupi,CAFETERA POR GOTEO MC-CT9105N - MASTER CHEF,120000,https://www.tupi.com.py/producto/MKP144163/CAFETERA-POR-GOTEO-MC-CT9105N---MASTER-CHEF-
+pequenos,marca,tupi,CAFETERA PORTÁTIL DUB 3 EN 1 USB-C RECARGABLE STANDARD,650000,https://www.tupi.com.py/producto/MKP199229/CAFETERA-PORTATIL-DUB-3-EN-1-USB-C-RECARGABLE-STANDARD-
+pequenos,marca,tupi,CAFETERA PRENSA OMINO 350ML,248000,https://www.tupi.com.py/producto/MKP210942/CAFETERA-PRENSA-OMINO-350ML-
+pequenos,marca,tupi,CAFETERA PRENSA SMART 1L NEGRO,215000,https://www.tupi.com.py/producto/MKP210955/CAFETERA-PRENSA-SMART-1L-NEGRO-
+pequenos,marca,tupi,CAFETERA PROFESIONAL RANCILIO CLASSE 5 2 GRUPOS,42500000,https://www.tupi.com.py/producto/MKP227232/CAFETERA-PROFESIONAL-RANCILIO-CLASSE-5-2-GRUPOS-
+pequenos,marca,tupi,CAFETERA RAINBOW 3TZ AMARILLA,231000,https://www.tupi.com.py/producto/MKP210951/CAFETERA-RAINBOW-3TZ-AMARILLA-
+pequenos,marca,tupi,CAFETERA RAINBOW 3TZ ROJA,231000,https://www.tupi.com.py/producto/MKP210947/CAFETERA-RAINBOW-3TZ-ROJA-
+pequenos,marca,tupi,CAFETERA RAINBOW 3TZ VERDE,231000,https://www.tupi.com.py/producto/MKP210949/CAFETERA-RAINBOW-3TZ-VERDE-
+pequenos,marca,tupi,CAFETERA RAINBOW 6TZ AMARILLA,374000,https://www.tupi.com.py/producto/MKP210952/CAFETERA-RAINBOW-6TZ-AMARILLA-
+pequenos,marca,tupi,CAFETERA RAINBOW 6TZ AZUL,374000,https://www.tupi.com.py/producto/MKP210954/CAFETERA-RAINBOW-6TZ-AZUL-
+pequenos,marca,tupi,CAFETERA RAINBOW 6TZ ROSA,374000,https://www.tupi.com.py/producto/MKP210948/CAFETERA-RAINBOW-6TZ-ROSA-
+pequenos,marca,tupi,CAFETERA RAINBOW 6TZ VERDE,374000,https://www.tupi.com.py/producto/MKP210950/CAFETERA-RAINBOW-6TZ-VERDE-
+pequenos,marca,tupi,CAFETERA ROMA LA CAFETIÈRE DE ACERO INOX 8 TAZAS SILVER 1LTS. REF.5057982082574,231000,https://www.tupi.com.py/producto/MKP049151/CAFETERA-ROMA-LA-CAFETIERE-DE-ACERO-INOX---8-TAZAS-SILVER-1LTS.-REF.5057982082574-
+pequenos,marca,tupi,CAFETERA Y LECHERA 350ML TRAM,303000,https://www.tupi.com.py/producto/MKP062443/CAFETERA-Y-LECHERA-350ML-TRAM-
+pequenos,marca,tupi,CAFETERA ZC1050SD02 1.5L,680000,https://www.tupi.com.py/producto/MKP220126/CAFETERA-ZC1050SD02-1.5L-
+pequenos,marca,tupi,CAFETERA. ITALIANO 300ML - CASA PARANÁ,100000,https://www.tupi.com.py/producto/MKP200959/CAFETERA.-ITALIANO--300ML----CASA-PARANA-
+pequenos,marca,tupi,CAFETERA. ITALIANO 300ML - CASA PARANÁ,72000,https://www.tupi.com.py/producto/MKP200957/CAFETERA.-ITALIANO-300ML---CASA-PARANA-
+pequenos,marca,tupi,CAFETERA.600 ML BLANCO - CASA PARANA,118000,https://www.tupi.com.py/producto/MKP185007/CAFETERA.600-ML-BLANCO---CASA-PARANA-
+pequenos,marca,tupi,CAFETERA/TETERA 800 ML EN VIDRIO Y BAMBU,82000,https://www.tupi.com.py/producto/MKP115268/CAFETERA-TETERA-800-ML-EN-VIDRIO-Y-BAMBU-
+pequenos,marca,tupi,CAFETERA/TETERA SELECTA CATANIA FRENCH 600ML BORO/PP BLA,59000,https://www.tupi.com.py/producto/MKP194121/CAFETERA-TETERA-SELECTA-CATANIA-FRENCH-600ML-BORO-PP-BLA-
+pequenos,marca,tupi,CAFETERA/TETERA SELECTA MESSINA 800ML EN VIDRIO Y PLASTICO 321004,41000,https://www.tupi.com.py/producto/MKP037053/CAFETERA-TETERA-SELECTA-MESSINA-800ML-EN-VIDRIO-Y-PLASTICO-321004-
+pequenos,marca,tupi,EXPRIMIDOR DE CITRICOS JOSEPH JOSEPH HELIX (JJ20101),125000,https://www.tupi.com.py/producto/MKP026554/EXPRIMIDOR-DE-CITRICOS-JOSEPH-JOSEPH-HELIX-(JJ20101)-
+pequenos,marca,tupi,EXPRIMIDOR DE FRUTAS BRITANA TURBO PRO 260W BIVOLT,263000,https://www.tupi.com.py/producto/111105/EXPRIMIDOR-DE-FRUTAS-BRITANA-TURBO-PRO-260W-BIVOLT-
+pequenos,marca,tupi,FREIDORA DE AIRE 28L CON VISOR Y STAINLESS STEEL ZEGO,1319000,https://www.tupi.com.py/producto/MKP220120/FREIDORA-DE-AIRE-28L-CON-VISOR-Y-STAINLESS-STEEL-ZEGO-
+pequenos,marca,tupi,FREIDORA DE AIRE ZF8081D (12L),699000,https://www.tupi.com.py/producto/MKP220119/FREIDORA-DE-AIRE-ZF8081D-(12L)-
+pequenos,marca,tupi,FREIDORA ELECTRICA GASTROBRAS MESA ACERO INOXIDABLE 6L 21620 GEFM-6L,685000,https://www.tupi.com.py/producto/149543/FREIDORA-ELECTRICA-GASTROBRAS-MESA-ACERO-INOXIDABLE-6L-21620-GEFM-6L-
+pequenos,marca,tupi,JARRA ELECTRICA APOLO S00120 1.8L 1850W ACERO INOXIDABLE,37000,https://www.tupi.com.py/producto/MKP140864/JARRA-ELECTRICA-APOLO-S00120-1.8L-1850W-ACERO-INOXIDABLE-
+pequenos,marca,tupi,JARRA ELECTRICA SUPREMA 1.7L 2200W,53000,https://www.tupi.com.py/producto/MKP136934/JARRA-ELECTRICA-SUPREMA-1.7L-2200W-
+pequenos,marca,tupi,JARRA ELECTRICA SUPREMA 1.8L ACERO INOXIDABLE,38000,https://www.tupi.com.py/producto/MKP136933/JARRA-ELECTRICA-SUPREMA-1.8L-ACERO-INOXIDABLE-
+pequenos,marca,tupi,LICUADORA BLACK % DECKER 1.5LTS DIGITAL SILVER BL0976-1MDCL JARRA VIDRIO BD85,367000,https://www.tupi.com.py/producto/132438/LICUADORA-BLACK--DECKER-1.5LTS-DIGITAL-SILVER-BL0976-1MDCL-JARRA-VIDRIO-BD85-
+pequenos,marca,tupi,LICUADORA COEXMA ALTA ROTACION 3.5LITROS INOX,1195000,https://www.tupi.com.py/producto/215246/LICUADORA-COEXMA-ALTA-ROTACION-3.5LITROS-INOX-
+pequenos,marca,tupi,LICUADORA OSTERIZER BLST4128-057 CLASSIC COBRE DE 1.25L,1143000,https://www.tupi.com.py/producto/141454/LICUADORA-OSTERIZER-BLST4128-057-CLASSIC-COBRE-DE-1.25L-
+pequenos,marca,tupi,LICUADORA TURBO INOX ROJO MONDIAL12 VELOCIDADES 3.0L 1200W,281000,https://www.tupi.com.py/producto/95362/LICUADORA-TURBO-INOX-ROJO-MONDIAL12-VELOCIDADES-3.0L-1200W-
 pequenos,marca,tupi,PARRILLA ELECTRICA ALLWIN REVESTIMIENTO ANTIADHERENTE TIPO COBRE,238000,https://www.tupi.com.py/producto/MKP231893/PARRILLA-ELECTRICA-ALLWIN-REVESTIMIENTO-ANTIADHERENTE-TIPO-COBRE-
 pequenos,marca,tupi,PARRILLA GIRATORIA GRILL 5 ESPADINES INOXIDABLES 220VOLTS Y 12VOLTS - ROTARY,1943000,https://www.tupi.com.py/producto/MKP051351/PARRILLA-GIRATORIA-GRILL-5-ESPADINES-INOXIDABLES-220VOLTS-Y-12VOLTS---ROTARY-
 pequenos,marca,tupi,PARRILLA GIRATORIA GRILL 7 ESPADINES INOXIDABLES 220VOLTS Y 12VOLTS - ROTARY,2290000,https://www.tupi.com.py/producto/MKP051352/PARRILLA-GIRATORIA-GRILL-7-ESPADINES-INOXIDABLES-220VOLTS-Y-12VOLTS---ROTARY-
+pequenos,marca,tupi,SANDWICHERA 3 EN 1 ALLWIN CON REVESTIMIENTO ANTIADHERENTE,177000,https://www.tupi.com.py/producto/MKP231899/SANDWICHERA-3-EN-1-ALLWIN-CON-REVESTIMIENTO-ANTIADHERENTE-
+pequenos,marca,tupi,SANDWICHERA MULTICOMPARTIMIENTOS WEDNESDAY STOR,44000,https://www.tupi.com.py/producto/MKP124029/SANDWICHERA-MULTICOMPARTIMIENTOS-WEDNESDAY-STOR-
+pequenos,marca,tupi,TOSTADOR NEGRO AT2287 911-845,269000,https://www.tupi.com.py/producto/72976/TOSTADOR-NEGRO-AT2287-911-845-
+pequenos,marca,tupi,TOSTADORA 2 RANURAS BLANCO 911-779,440000,https://www.tupi.com.py/producto/72978/TOSTADORA-2-RANURAS-BLANCO-911-779-
+pequenos,marca,tupi,TOSTADORA DE PAN MICKEY MOUSE,142000,https://www.tupi.com.py/producto/MKP048371/TOSTADORA-DE-PAN--MICKEY-MOUSE-
 lavarropas,marca,electroban,Lavarropa Wanke Cat Confort 10.5Kg Semi Aut.,940000,https://www.electroban.com.py/producto/12127/lavarropa-wanke-cat-confort-105kg-semi-aut
 lavarropas,marca,electroban,Lavarropas Semi automático 10 kg,1041000,https://www.electroban.com.py/producto/20779/lavarropas-semi-automatico-10-kg
 lavarropas,marca,electroban,Lavarropas Semi automático 8kg,895000,https://www.electroban.com.py/producto/20778/lavarropas-semi-automatico-8kg
@@ -303,9 +380,10 @@ lavarropas,marca,electroban,Lavarropas Semiautomático Wanke Tradicional 5Kg 3 P
 lavarropas,marca,electroban,Lavarropas automatico 7kg blanco,1789000,https://www.electroban.com.py/producto/20776/lavarropas-automatico-7kg-blanco
 lavarropas,marca,electroban,Lavarropas automático 7kg gris,1863000,https://www.electroban.com.py/producto/20777/lavarropas-automatico-7kg-gris
 lavarropas,marca,electrojet,Lavarropas Arno Semiautomática Lavete ML91 13 Kgs.,844000,https://electrojet.com.py/producto/lavarropas-arno-semiautomtica-lavete-ml91-13-kgs
+lavarropas,marca,electrojet,"Lavarropas Electro lux Automática c/ Sup.Blanco 9,5 Kgs.W95F5",1752000,https://electrojet.com.py/producto/lavarropas-electro-lux-automtica-c-supblanco-95-kgsw95f5-
 lavarropas,marca,electrojet,"Lavarropas Wankee Semiautomática Cat Confort 10,5 Kgs Lila",784000,https://electrojet.com.py/producto/lavarropas-wankee-semiautomtica-cat-confort-105-kgs-lila
-lavarropas,marca,electrojet,Lavarropas Wankee Semiautomática Lis 6 Kgs.,574000,https://electrojet.com.py/producto/lavarropas-wankee-semiautomtica-lis-6-kgs
 lavarropas,marca,electrojet,Lavarropas Wankee Semiautomática Lis 6 Kgs. Bordo,591000,https://electrojet.com.py/producto/lavarropas-wankee-semiautomtica-lis-6-kgs-bordo
+lavarropas,marca,electrojet,Lavarropas Wankee Semiautomática Mariana 10 Kgs.,871000,https://electrojet.com.py/producto/lavarropas-wankee-semiautomtica-mariana-10-kgs
 lavarropas,marca,electromax,LAVARROPA MAXWELL LUNA 9KG C/S XQB90,1390000,https://electromax.com.py/producto/10372/lavarropa-maxwell-luna-9kg-cs-xqb90
 lavarropas,marca,hogarfeliz,LAVARROPA LEVEL 7 KILOS INVERTER FRONTAL BLANCA,1531000,https://www.hogarfeliz.com.py/lavarropa-level-7-kilos-inverter-frontal-blanca-p5293
 lavarropas,marca,hogarfeliz,LAVARROPA LEVEL 7 KILOS INVERTER FRONTAL SILVER,1597000,https://www.hogarfeliz.com.py/lavarropa-level-7-kilos-inverter-frontal-silver-p5294
@@ -315,6 +393,7 @@ lavarropas,marca,hogarfeliz,LAVARROPAS QUANTA YERUTI 10KG CARGA FRONTAL GRIS QTL
 lavarropas,marca,hogarfeliz,LAVARROPAS QUANTA YERUTI 6KG CARGA FRONTAL GRIS QTLCF6,1759000,https://www.hogarfeliz.com.py/lavarropas-quanta-yeruti-6kg-carga-frontal-gris-qtlcf6-p7640
 lavarropas,marca,hogarfeliz,LAVARROPAS QUANTA YERUTI 8KG CARGA FRONTAL GRIS QTLCF8,1927000,https://www.hogarfeliz.com.py/lavarropas-quanta-yeruti-8kg-carga-frontal-gris-qtlcf8-p7641
 lavarropas,marca,hogarfeliz,Lavasecarropas prowash 500 - BWR 4128BL8-S - CANDY+ EDREDON PILAR DE REGALO,4080000,https://www.hogarfeliz.com.py/lavasecarropas-prowash-500-bwr-4128bl8-s-candy-edredon-pilar-de-regalo-p4913
+lavarropas,marca,nissei,Boquilla de Lavado Kärcher para Tapicería,267000,https://nissei.com/py/boquilla-de-lavado-karcher-para-tapiceria
 lavarropas,marca,nissei,Lavarropa Whirpool WW20BLA9LA - 20kg,4932000,https://nissei.com/py/lavarropa-whirpool-ww20bla9la-20kg
 lavarropas,marca,nissei,Lavarropa Whirpool WW20BTA9LA - 20kg,5037000,https://nissei.com/py/lavarropa-whirpool-ww20bta9la-20kg
 lavarropas,marca,nissei,Lavarropas Automático Candy RapidÓ Inverter RO151056DWHCR-12 - 10.5kg,4149000,https://nissei.com/py/lavarropas-automatico-candy-rapido-inverter-ro151056dwhcr-12-10-5kg
@@ -361,10 +440,28 @@ lavarropas,marca,tupi,LAVARROPAS NUGAR 16KG CARGA SUPERIOR SEMIAUTOMATICO NEGRO 
 lavarropas,marca,tupi,LAVARROPAS NUGAR 20.5KG PLUS CARGA SUPERIOR SEMIAUTOMATICO BLANCO 10955,1057000,https://www.tupi.com.py/producto/MKP136373/LAVARROPAS-NUGAR-20.5KG-PLUS-CARGA-SUPERIOR-SEMIAUTOMATICO-BLANCO-10955-
 lavarropas,marca,tupi,LAVARROPAS NUGAR 20.5KG PLUS CARGA SUPERIOR SEMIAUTOMATICO GRIS 10957,1057000,https://www.tupi.com.py/producto/MKP136375/LAVARROPAS-NUGAR-20.5KG-PLUS-CARGA-SUPERIOR-SEMIAUTOMATICO-GRIS-10957-
 lavarropas,marca,tupi,LAVARROPAS NUGAR 20.5KG PLUS CARGA SUPERIOR SEMIAUTOMATICO NEGRO 10956,1057000,https://www.tupi.com.py/producto/MKP136374/LAVARROPAS-NUGAR-20.5KG-PLUS-CARGA-SUPERIOR-SEMIAUTOMATICO-NEGRO-10956-
+aires,capacidad (BTU),wilmar,AIRE SPLIT HAUSTEC TSWEES-18R,3866000,https://wilmarcenter.com.py/producto/aire-split-haustec-de-18000-btu/
+aires,marca,bigcenter,CLIMATIZADOR FRESH AIR 4 EN 1,499000,https://bigcenter.com.py/producto/climatizador-fresh-air-4-en-1/
+aires,marca,bigcenter,MINI VENTILADOR CON LAPICERA MINI FAN (VR3161),60000,https://bigcenter.com.py/producto/mini-ventilador-con-lapicera-mini-fan/
+aires,marca,bigcenter,VENTILADOR C/ HUMIFICADOR SVH40L3V30,1299000,https://bigcenter.com.py/producto/ventilador-c-humificador-svh40l3v30/
+aires,marca,bigcenter,VENTILADOR CONFORT ZONE 20″ CZ4,349000,https://bigcenter.com.py/producto/ventilador-confort-zone-20-cz4/
+aires,marca,bigcenter,VENTILADOR DE PARED 75W 18″,399000,https://bigcenter.com.py/producto/ventilador-de-pared-75w-18/
+aires,marca,bigcenter,VENTILADOR DE PARED SVDP30,499000,https://bigcenter.com.py/producto/ventilador-de-pared-svdp30p/
+aires,marca,bigcenter,VENTILADOR DE PIE 30 SVP30P,549000,https://bigcenter.com.py/producto/ventilador-de-pie-30-svp30p/
+aires,marca,bigcenter,VENTILADOR DE PIE – FAN1816A,230000,https://bigcenter.com.py/producto/ventilador-de-pie-fan1816a/
+aires,marca,bigcenter,VENTILADOR INDUSTRIAL DE 30¨ – FAN30B,699000,https://bigcenter.com.py/producto/ventilador-industrial-de-30%c2%a8-fan30b/
+aires,marca,bigcenter,VENTILADOR INDUSTRIAL DE PISO AXIAL 30¨,999000,https://bigcenter.com.py/producto/ventilador-industrial-de-piso-axial-30%c2%a8/
+aires,marca,electroban,"Ventilador De Techo Win 56"" Motor Pesado 7 Vel. 100W",349000,https://www.electroban.com.py/producto/19170/ventilador-de-techo-win-56-motor-pesado-7-vel-100w
 aires,marca,electrojet,Split Goodwather 30.000 BTU,7119000,https://electrojet.com.py/producto/split-goodwather-30000-btu
+aires,marca,electrojet,"Ventilador WIN de Techo 56""",318000,https://electrojet.com.py/producto/ventilador-win-de-techo-56-
 aires,marca,hogarfeliz,A.A SPLIT HOFFMAN 12000 BTU F/C HFM12H3A ON/OFF R410A,1650000,https://www.hogarfeliz.com.py/aa-split-hoffman-12000-btu-f-c-hfm12h3a-on-off-r410a-p7056
 aires,marca,hogarfeliz,A.A SPLIT HOFFMAN 18000 BTU AUS-18H53AB-760/18K,2750000,https://www.hogarfeliz.com.py/aa-split-hoffman-18000-btu-aus-18h53ab-760-18k-p4637
 aires,marca,hogarfeliz,A.A SPLIT HOFFMAN 24000BT AUS-24H53AE-822/24K,3815000,https://www.hogarfeliz.com.py/aa-split-hoffman-24000bt-aus-24h53ae-822-24k-p4638
+aires,marca,hogarfeliz,VENTILADOR COMFORT ZONE PIE NEGRO 20 NEGRO VCZFS50,188000,https://www.hogarfeliz.com.py/ventilador-comfort-zone-pie-negro-20-negro-vczfs50-p3927
+aires,marca,hogarfeliz,VENTILADOR DE PARED MEGA STAR18 3 VELOCIDADES,238000,https://www.hogarfeliz.com.py/ventilador-de-pared-mega-star18-3-velocidades-p3549
+aires,marca,hogarfeliz,"VENTILADOR DE PIE DE 20"" CON TIMER NVP-300 (REG)",276000,https://www.hogarfeliz.com.py/ventilador-de-pie-de-20-con-timer-nvp-300-reg-p4723
+aires,marca,hogarfeliz,"VENTILADOR DE PISO 20"" TIPO INDUSTRIAL NVP-301 (REG)",410000,https://www.hogarfeliz.com.py/ventilador-de-piso-20-tipo-industrial-nvp-301-reg-p4726
+aires,marca,mecal,"VENTILADOR MAST DE PIE 18"" 3V",109000,https://www.mecalmuebles.com.py/producto/2564/ventilador-mast-de-pie-18-3v
 aires,marca,nissei,Aire Acondicionado Audisat AC-12PY 12.000 BTU 220v 50 Hz - Blanco,2590000,https://nissei.com/py/aire-acondicionado-audisat-ac-12py-12-000-btu-220v-50-hz-blanco
 aires,marca,nissei,Aire Acondicionado Audisat AC-18BR R410A 18.000 BTU 220v/60Hz,3388000,https://nissei.com/py/aire-acondicionado-audisat-ac-18br-r410a-18-000-btu-220v-60hz
 aires,marca,nissei,Aire Acondicionado Audisat AC-18PY R410A 18.000 BTU 220v/50Hz,3388000,https://nissei.com/py/aire-acondicionado-audisat-ac-18py-r410a-18-000-btu-220v-50hz
@@ -372,6 +469,26 @@ aires,marca,nissei,Aire Acondicionado Audisat AC-24PY-INV Inverter 24.000 BTU 22
 aires,marca,nissei,Aire Acondicionado Split Elite 18.000 BTU 220v 50Hz - Blanco,3721000,https://nissei.com/py/aire-acondicionado-split-elite-18-000-btu-220v-50hz-blanco
 aires,marca,nissei,Aire Acondicionado Split Quick QAT24B50H-XA1 24.000 BTU 220v 50 Hz - Blanco,6480000,https://nissei.com/py/aire-acondicionado-split-quick-qat24b50h-xa1-24-000-btu-220v-50-hz-blanco
 aires,marca,nissei,Aire Acondicionado Ventana Tokio 9.000 BTU 220v - Blanco,2456000,https://nissei.com/py/aire-acondicionado-ventana-tokio-9000-btu-220v-blanco
+aires,marca,nissei,Climatizador Aire Acondicionado Portátil VEAC09 220v - 100L,6700000,https://nissei.com/py/climatizador-aire-acondicionado-portatil-veac09-220v-100l
+aires,marca,nissei,Climatizador de Aire Vankool VAB025-DC 85 W 220v - 13L,800000,https://nissei.com/py/climatizador-de-aire-vankool-vab025-dc-85-w-220v-13l
+aires,marca,nissei,Climatizador de Aire Vankool VAB12-EQ 420 W 220v - 100L,2410000,https://nissei.com/py/climatizador-de-aire-vankool-vab12-eq-420-w-220v-100l
+aires,marca,nissei,Climatizador de Aire Ventisol Clin35 220v - Gris 35L,1757000,https://nissei.com/py/climatizador-de-aire-ventisol-clin35-220v-gris-35l
+aires,marca,nissei,Regulador de Ventilador velocidad para 7 velocidades - Blanco,64000,https://nissei.com/py/generico-regulador-ventilador-chino-7-velocidades-blanco-lin-980041
+aires,marca,nissei,"Ventilador Stark Pro 20"" 80 W",383000,https://nissei.com/py/ventilador-stark-pro-20-80-w
+aires,marca,nissei,"Ventilador de Alta Velocidad Miko 20"" 50cm",218000,https://nissei.com/py/ventilador-mkk-kyt-50-negro-pet-mkkyt-50
+aires,marca,nissei,"Ventilador de Pared Industrial Win 26""1430 RPM 290 W - Negro",463000,https://nissei.com/py/ventilador-de-pared-industrial-win-26-1430-rpm-290-w-negro
+aires,marca,nissei,"Ventilador de Pared Stark Pro 26"" 200 W",693000,https://nissei.com/py/ventilador-de-pared-stark-pro-26-200-w
+aires,marca,nissei,"Ventilador de Pie 18"" 50 W - Negro",270000,https://nissei.com/py/generico-ventilador-de-pie-18-chino-50w-negro-2-piezas-lin-9800551
+aires,marca,nissei,"Ventilador de Pie 20"" con Control Remoto",321000,https://nissei.com/py/ventilador-de-pie-maskin-mkfs-50r-20-con-control-80-w-negro
+aires,marca,nissei,Ventilador de Pie 40 W - Blanco/Negro,173000,https://nissei.com/py/generico-ventilador-pie-chino-2-unidades-40w-blanco-negro-lin-9800541
+aires,marca,nissei,Ventilador de Pie 50 W - Blanco/Negro,267000,https://nissei.com/py/generico-ventilador-pie-chino-2-unidades-50w-blanco-negro-lin-9800511
+aires,marca,nissei,"Ventilador de Pie Industrial 26""",567000,https://nissei.com/py/ventilador-de-pie-industrial-mkfs-650-26-negro
+aires,marca,nissei,"Ventilador de Pie Industrial 30""",620000,https://nissei.com/py/ventilador-de-pie-industrial-masking-mkfs-750-30
+aires,marca,nissei,"Ventilador de Pie Industrial 30"" - Negro",515000,https://nissei.com/py/generico-ventilador-industrial-30-chino-pie-negro-lin-980047
+aires,marca,nissei,"Ventilador de Pie Industrial Win 26""1430 RPM 290 W - Negro",442000,https://nissei.com/py/ventilador-de-pie-industrial-win-26-1430-rpm-290-w-negro
+aires,marca,nissei,"Ventilador de Pie Industrial Win 30"" 1550 RPM 320 W – Negro",569000,https://nissei.com/py/ventilador-de-pie-industrial-win-30-1550-rpm-320-w-negro
+aires,marca,nissei,"Ventilador de Pie Stark Pro 26"" 200 W",728000,https://nissei.com/py/ventilador-de-pie-stark-pro-26-200-w
+aires,marca,olier,Ventilador Mega FAN18164,180000,https://www.olier.com.py/producto/14703/ventilador-mega-fan18164
 aires,marca,shoppingchina,AIRE ACONDICIONADO CLIMAX INVERTER 18.000 BTU 220V/50-60HZ,4576000,https://shoppingchina.com.py/producto/aire-acondicionado-climax-inverter-18-000-btu-220v-50-60hz-895871
 aires,marca,shoppingchina,AIRE ACONDICIONADO COBY CY-AC-INV-12K INVERTER 12.000 BTU 220V/50HZ,1950000,https://shoppingchina.com.py/producto/aire-acondicionado-coby-cy-ac-inv-12k-inverter-12-000-btu-220v-50hz-964686
 aires,marca,shoppingchina,AIRE ACONDICIONADO COBY CY-AC-INV-18K INVERTER 18.000 BTU 220V/50HZ,3003000,https://shoppingchina.com.py/producto/aire-acondicionado-coby-cy-ac-inv-18k-inverter-18-000-btu-220v-50hz-964689
@@ -1397,7 +1514,6 @@ muebles,marca,electrojet,Silla Envapar de Plastico King ECO,63000,https://electr
 muebles,marca,electrojet,Silla Envapar de plástico Coral Eco c/Brazo,54000,https://electrojet.com.py/producto/silla-envapar-de-plstico-coral-eco-cbrazo-
 muebles,marca,electrojet,Silla Envapar de plástico Coral c/ Brazo Envapar,62000,https://electrojet.com.py/producto/silla-envapar-de-plstico-coral-c-brazo-envapar
 muebles,marca,electrojet,Silla Envapar de plástico King,69000,https://electrojet.com.py/producto/silla-envapar-de-plstico-king
-muebles,marca,electrojet,Silla Envapar de plástico Mod. Institucional,63000,https://electrojet.com.py/producto/silla-envapar-de-plstico-mod-institucional-
 muebles,marca,electrojet,Silla Envapar de plástico Mod.Institucional (Blanco),59000,https://electrojet.com.py/producto/silla-envapar-de-plstico-modinstitucional-blanco
 muebles,marca,electrojet,Silla Tramontina de plástico c/ posa brazos,95000,https://electrojet.com.py/producto/silla-tramontina-de-plstico-c-posa-brazos
 muebles,marca,electrojet,Silla de Metal c/ Tapizado,160000,https://electrojet.com.py/producto/silla-de-metal-c-tapizado
@@ -3067,7 +3183,6 @@ muebles,marca,tupi,"PANEL THEATER UNANIME NORUEGA BLANCO P/TV HASTA 55"" 728",94
 muebles,marca,tupi,"PANEL THEATER UNANIME NORUEGA FREIJO | GRAFITE P/TV HASTA 55"" 727",897000,https://www.tupi.com.py/producto/MKP166295/PANEL-THEATER-UNANIME-NORUEGA-FREIJO-|-GRAFITE-P-TV-HASTA-55--727-
 muebles,marca,tupi,"PANEL UNANIME P/TV HASTA 60"" SUIZA FREIJÓ | CINZA CRISTAL LEON110",644000,https://www.tupi.com.py/producto/MKP024944/PANEL-UNANIME-P-TV-HASTA-60--SUIZA-FREIJO-|-CINZA-CRISTAL-LEON110-
 muebles,marca,tupi,"PANEL UNANIME P/TV HASTA 65"" VEGAS 1.6 CINAMOMO MEL | PÉROLA METALIZADO PAR158",1666000,https://www.tupi.com.py/producto/MKP051207/PANEL-UNANIME-P-TV-HASTA-65--VEGAS-1.6-CINAMOMO-MEL-|-PEROLA-METALIZADO-PAR158-
-muebles,marca,tupi,"PANEL UNANIME P/TV HASTA 65"" VEGAS 1.6 PÉROLA METALIZADO | CINAMOMO MEL PAR159",1666000,https://www.tupi.com.py/producto/MKP051209/PANEL-UNANIME-P-TV-HASTA-65--VEGAS-1.6-PEROLA-METALIZADO-|-CINAMOMO-MEL-PAR159-
 muebles,marca,tupi,"PANEL UNANIME P/TV HASTA 70"" ALANA OFF WHITE | FREIJÓ 792",1197000,https://www.tupi.com.py/producto/MKP177744/PANEL-UNANIME-P-TV-HASTA-70--ALANA-OFF-WHITE-|-FREIJO-792-
 muebles,marca,tupi,"PANEL UNANIME P/TV HASTA 70"" TREVISO OFF WHITE | FREIJÓ 790",2698000,https://www.tupi.com.py/producto/MKP177741/PANEL-UNANIME-P-TV-HASTA-70--TREVISO-OFF-WHITE-|-FREIJO-790-
 muebles,marca,tupi,"PANEL UNANIME P/TV HASTA 75"" CAPRI OFF WHITE | FREIJÓ 789",2145000,https://www.tupi.com.py/producto/MKP177739/PANEL-UNANIME-P-TV-HASTA-75--CAPRI-OFF-WHITE-|-FREIJO-789-
@@ -3256,6 +3371,7 @@ muebles,marca,tupi,SOFA UNANIME ATYRA 3 LUGARES BEIGE + CHAISE,2972000,https://w
 muebles,marca,tupi,SOFA UNANIME ATYRA 3 LUGARES GRIS + CHAISE,2972000,https://www.tupi.com.py/producto/MKP035621/SOFA-UNANIME-ATYRA-3-LUGARES-GRIS-+-CHAISE-
 muebles,marca,tupi,SOFA UNANIME ITAUGUA 3+1+1 CUERPOS MARRON + 2 ALMOHADAS,3191000,https://www.tupi.com.py/producto/MKP037032/SOFA-UNANIME-ITAUGUA-3+1+1-CUERPOS-MARRON-+-2-ALMOHADAS-
 muebles,marca,tupi,SOFA UNANIME NEW ITA 3 LUGARES BEIGE OSCURO + 2 ALMOHADAS,1149000,https://www.tupi.com.py/producto/MKP164198/SOFA-UNANIME-NEW-ITA-3-LUGARES-BEIGE-OSCURO-+-2-ALMOHADAS-
+muebles,marca,tupi,SOFA UNANIME NEW ITA 3 LUGARES MARRON + 2 ALMOHADAS,1148000,https://www.tupi.com.py/producto/MKP107136/SOFA-UNANIME-NEW-ITA-3-LUGARES-MARRON-+-2-ALMOHADAS-
 muebles,marca,tupi,SOFA UNANIME NEW ITA 3+2 CUERPOS BEIGE OSCURO + 4 ALMOHADAS,2421000,https://www.tupi.com.py/producto/MKP164197/SOFA-UNANIME-NEW-ITA-3+2-CUERPOS-BEIGE-OSCURO-+-4-ALMOHADAS-
 muebles,marca,tupi,SOFA UNANIME NEW SAN LORENZO 2 LUGARES BEIGE CON CHAISE + 2 ALMOHADAS,1860000,https://www.tupi.com.py/producto/MKP067739/SOFA-UNANIME-NEW-SAN-LORENZO-2-LUGARES-BEIGE-CON-CHAISE-+-2-ALMOHADAS-
 muebles,marca,tupi,SOFA UNANIME NEW SAN LORENZO 2 LUGARES GRIS CON CHAISE + MESA + 2 ALMOHADAS,1860000,https://www.tupi.com.py/producto/MKP067740/SOFA-UNANIME-NEW-SAN-LORENZO-2-LUGARES-GRIS-CON-CHAISE-+-MESA-+-2-ALMOHADAS-
@@ -3306,6 +3422,12 @@ muebles,marca,tupi,"ZAPATERO MIRNO CLÁSICO VOLCABLE 3 CAJONES 0,60X1,48X0,36",2
 muebles,marca,tupi,ZAPATERO MULTIUSO HOGAR Y COSAS 136X60X35,1031000,https://www.tupi.com.py/producto/MKP169746/ZAPATERO-MULTIUSO-HOGAR-Y-COSAS-136X60X35-
 muebles,marca,tupi,ZAPATERO REBATIBLE HOGAR Y COSAS 139X68X25,982000,https://www.tupi.com.py/producto/MKP169747/ZAPATERO-REBATIBLE-HOGAR-Y-COSAS-139X68X25-
 muebles,marca,tupi,ZAPATERO URBAN,3708000,https://www.tupi.com.py/producto/MKP100748/ZAPATERO-URBAN-
+muebles,marca,wilmar,JUEGO DE LIVING JB KALA 2PZ – MARRON MACETA,2860000,https://wilmarcenter.com.py/producto/juego-de-living-jb-kala/
+muebles,marca,wilmar,JUEGO DE LIVING JB – RUBI 3X2 – BEIGE COVERT,2280000,https://wilmarcenter.com.py/producto/juego-de-living-rubi-3-piezas/
+muebles,marca,wilmar,MESA DE CENTRO – ELEVABLE,1552000,https://wilmarcenter.com.py/producto/mesa-de-centro-elevable/
+muebles,marca,wilmar,Silla de Visita Zensei – Alaska,1201000,https://wilmarcenter.com.py/producto/silla-de-visita-zensei-alaska/
+muebles,marca,wilmar,Sofa Kala 2 piezas,2631000,https://wilmarcenter.com.py/producto/sofa-kala-2-piezas-2/
+muebles,marca,wilmar,Sofa Kala 2 piezas,2731000,https://wilmarcenter.com.py/producto/sofa-kala-2-piezas/
 audio,marca,bigcenter,PARLANTE PORTATIL KBOOM M695,99000,https://bigcenter.com.py/producto/parlante-portatil-kboom-m695/
 audio,marca,electroban,Parlante H3C IP66 APRUEBA DE AGUA 7.4V BATERIA 4000MAH 80W,991000,https://www.electroban.com.py/producto/20439/parlante-h3c-ip66-aprueba-de-agua-74v-bateria-4000mah-80w
 audio,marca,electroban,Parlante Peats Guitarist BT 5.0,331000,https://www.electroban.com.py/producto/20295/parlante-peats-guitarist-bt-50
