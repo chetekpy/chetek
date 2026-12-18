@@ -28,11 +28,10 @@ CATEGORIAS_WOO = {
         "heladeras": [57],
         "congeladores": [64],  # 16/12/2026
         "cocinas": [62, 360, 361, 56, 371],  # cocinas, anafes, campanas, hornos y microondas, lavavajillas (18/12/2026)
-        "ventiladores": [204],  # 18/12/2026
-        "limpieza": [369, 372, 413],
-        "pequenos": [51, 53, 77, 298, 354, 355, 356, 646],  # 18/12/2026
+        # también aspiradoras y planchas; los ventiladores van en "aires" (18/12/2026)
+        "pequenos": [369, 372, 413] + [51, 53, 77, 298, 354, 355, 356, 646],  # 18/12/2026
         "lavarropas": [54],
-        "aires": [205],
+        "aires": [204] + [205],
         "audio": [52, 653, 344, 570],  # parlantes y minicomponentes, auriculares, barras, portátiles (08/12/2026)
         "muebles": [22],  # Muebles (living, comedor, dormitorio, cocina), 30/11/2026
     },

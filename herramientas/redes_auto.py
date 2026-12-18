@@ -124,9 +124,9 @@ def _servidor(carpeta):
 
 
 # ---------- Textos (diseño del 03/12/2026): "Comprá inteligente", "Encontralo más barato", nunca "ahorrás hasta" ----------
-EMOJI = {"heladeras": "🧊", "congeladores": "🧊", "cocinas": "🍳", "pequenos": "☕", "lavarropas": "🫧", "limpieza": "🧹", "ventiladores": "🌀", "televisores": "📺", "celulares": "📱", "motos": "🏍️", "aires": "❄️",
+EMOJI = {"heladeras": "🧊", "congeladores": "🧊", "cocinas": "🍳", "pequenos": "☕", "lavarropas": "🫧", "televisores": "📺", "celulares": "📱", "motos": "🏍️", "aires": "❄️",
          "sommiers": "🛏️", "muebles": "🛋️", "audio": "🔊"}
-HASHTAG = {"heladeras": "#heladeras", "congeladores": "#congeladores", "cocinas": "#cocina", "pequenos": "#electrodomesticos", "lavarropas": "#lavarropas", "limpieza": "#hogar", "ventiladores": "#ventiladores", "televisores": "#smarttv", "celulares": "#celulares",
+HASHTAG = {"heladeras": "#heladeras", "congeladores": "#congeladores", "cocinas": "#cocina", "pequenos": "#electrodomesticos", "lavarropas": "#lavarropas", "televisores": "#smarttv", "celulares": "#celulares",
            "motos": "#motos", "sommiers": "#sommier", "muebles": "#muebles",
            "aires": "#aireacondicionado", "audio": "#audio"}
 BIO = "👆 Link en la bio"

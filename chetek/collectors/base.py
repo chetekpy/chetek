@@ -5,6 +5,11 @@ import re
 from typing import Iterable
 
 # Patrones de URL (slug) para no descargar todo el catálogo en el prototipo.
+# Los ventiladores van con los aires ("Climatización"); aspiradoras y planchas, con los pequeños (18/12/2026)
+_VENTILADORES = (r"^(?!(kit|aspa|motor|control|soporte|base|rejilla|repuesto|combo|mini-ventilador-usb)s?-)([a-z0-9]+-){0,1}"
+                               r"(ventilador(es)?|turbo-?circulador|circulador(es)?|climatizador(es)?|enfriador-de-aire)(-|$)")
+_LIMPIEZA = (r"^(?!(kit|bolsa|filtro|manguera|cepillo|accesorio|repuesto|combo|set|mesa|tabla|soporte)s?-)(?!.*-(pelo|cabello|hojas|bifera|grill|asar|sublima\w*)(-|$))"
+                           r"([a-z0-9]+-){0,2}(aspirador(a|as|es)?|planchas?|vaporizador(a|es)?|limpiador(a)?-a-vapor|mopa-a-vapor)(-|$)")
 SLUG_CATEGORIAS = {
     "celulares": re.compile(r"^(telefono-)?(celular|smartphone|iphone)", re.I),
     "televisores": re.compile(r"^(tv|televisor|smart-tv)(-|$)", re.I),
@@ -15,7 +20,7 @@ SLUG_CATEGORIAS = {
     "motos": re.compile(r"^(moto|motocicleta|motoneta|scooter|cuatriciclo)(-|$)", re.I),
     "sommiers": re.compile(r"^(sommier|somier|colchon|juego-de-somm?ier)", re.I),
     # Aires (03/12/2026): "aire-acondicionado-...", "split-haier-...", "aa-split-...", "aire-portatil-..."
-    "aires": re.compile(r"^(?!aire-libre)(aires?|aa|split|acondicionador(es)?-de-aire|acond-de-aire)(-|$)", re.I),
+    "aires": re.compile(_VENTILADORES + "|" + r"^(?!aire-libre)(aires?|aa|split|acondicionador(es)?-de-aire|acond-de-aire)(-|$)", re.I),
     # Muebles (Stefan, 30/11/2026): living, dormitorio, comedor, oficina. Sin "mesa de planchar", "banco de pesas",
     # "silla de auto" ni utensilios ("kit de cocina").
     "muebles": re.compile(
@@ -33,13 +38,8 @@ SLUG_CATEGORIAS = {
         r"extractor-de-(aire|cocina)|depurador(a|es)?|purificador-de-cocina|placa-(infrarroja|vitroceramica|de-induccion|a-induccion|electrica)|"
         r"lavavajillas?|lava-vajillas?|lavaplatos)|"
         r"[a-z0-9]+-(microondas?|lavavajillas?|anafes?|cooktop))(-|$)", re.I),
-    # Ventiladores, aspiradoras y planchas de ropa (18/12/2026)
-    "ventiladores": re.compile(r"^(?!(kit|aspa|motor|control|soporte|base|rejilla|repuesto|combo|mini-ventilador-usb)s?-)([a-z0-9]+-){0,1}"
-                               r"(ventilador(es)?|turbo-?circulador|circulador(es)?|climatizador(es)?|enfriador-de-aire)(-|$)", re.I),
-    "limpieza": re.compile(r"^(?!(kit|bolsa|filtro|manguera|cepillo|accesorio|repuesto|combo|set|mesa|tabla|soporte)s?-)(?!.*-(pelo|cabello|hojas|bifera|grill|asar|sublima\w*)(-|$))"
-                           r"([a-z0-9]+-){0,2}(aspirador(a|as|es)?|planchas?|vaporizador(a|es)?|limpiador(a)?-a-vapor|mopa-a-vapor)(-|$)", re.I),
     # Pequeños electrodomésticos de cocina (18/12/2026)
-    "pequenos": re.compile(
+    "pequenos": re.compile(_LIMPIEZA + "|" +
         r"^(?!(kit|juego|conjunto|combo|vaso|filtro|repuesto|accesorio|capsula|molde|tapa|soporte|set|jarra-(?!electrica|hervidora))s?-)"
         r"([a-z0-9]+-){0,1}(mini-?)?(licuadoras?|mixers?|minipimer|batidoras?|amasadoras?|(multi-?)?procesador(a|as|es)?|picador(a|as)?|picatodo|freidoras?|"
         r"air-?fr[iy]er|cafeteras?|maquina-de-cafe|molinillo|espumador(a)?|hervidor(a|as|es)?|pava-electrica|jarra-(electrica|hervidora)|tostador(a|as|es)?|"

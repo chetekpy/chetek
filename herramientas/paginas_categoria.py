@@ -16,8 +16,7 @@ CATEGORIAS = {  # (título, en minúscula, "todos los" / "todas las")
     "congeladores": ("Congeladores", "congeladores", "todos los"),
     "cocinas": ("Cocinas y hornos", "cocinas y hornos", "todas las"),
     "pequenos": ("Pequeños electro", "pequeños electrodomésticos", "todos los"), "lavarropas": ("Lavarropas", "lavarropas", "todos los"),
-    "limpieza": ("Aspiradoras y planchas", "aspiradoras y planchas", "todas las"), "ventiladores": ("Ventiladores", "ventiladores", "todos los"),
-    "aires": ("Aires acondicionados", "aires acondicionados", "todos los"), "motos": ("Motos", "motos", "todas las"),
+    "aires": ("Climatización", "aires acondicionados y ventiladores", "todos los"), "motos": ("Motos", "motos", "todas las"),
     "sommiers": ("Sommiers", "sommiers", "todos los"), "muebles": ("Muebles", "muebles", "todos los"),
     "audio": ("Audio", "equipos de audio", "todos los"),
 }
@@ -42,10 +41,7 @@ LARGO_TITULO = 60  # Google corta los títulos más largos (cuenta con " | Chete
 def titulo_categoria(titulo_cat: str, n_tiendas: int) -> str:
     """Título de la página de categoría, sin " | Chetek". Si no entra en LARGO_TITULO, se quita "gratis"."""
     titulo = f"{titulo_cat} en cuotas: compará {n_tiendas} tiendas gratis"
-    for t in (titulo, titulo.removesuffix(" gratis")):
-        if len(t + " | Chetek") <= LARGO_TITULO:
-            return t
-    return f"{titulo_cat} en cuotas en {n_tiendas} tiendas"
+    return titulo if len(titulo + " | Chetek") <= LARGO_TITULO else titulo.removesuffix(" gratis")
 
 
 def _orden(x: dict):

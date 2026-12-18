@@ -1,6 +1,6 @@
-"""Ventiladores y "aspiradoras y planchas" (Stefan, 18/12/2026).
+"""Ventiladores (con los aires, en "Climatización"), aspiradoras y planchas (con los pequeños). Stefan, 18/12/2026.
 
-Acá están los tipos y qué entra en cada categoría. La comparación es la de pequenos.py (código de modelo o, si falta,
+Acá están los tipos y qué entra. La comparación es la de pequenos.py (código de modelo o, si falta,
 misma línea y misma medida). En los ventiladores la medida son las pulgadas: 40 cm y 16" son lo mismo.
 """
 from __future__ import annotations
@@ -61,14 +61,20 @@ def tipo_hogar(t: str) -> Optional[str]:
 
 
 def categoria_hogar(tt: str, crudo: str) -> Optional[str]:
-    """"ventiladores", "limpieza" o None. tt: título limpio; crudo: en minúsculas, todavía con los "+"."""
+    """"aires" (ventiladores), "pequenos" (aspiradoras y planchas) o None. crudo: en minúsculas, todavía con los "+"."""
     if _COMBO.search(crudo):
         return None
     if VENTILADOR_RE.match(tt) and not NO_VENTILADOR_RE.search(tt):
-        return "ventiladores"
+        return "aires"
     if LIMPIEZA_RE.match(tt) and not NO_LIMPIEZA_RE.search(tt):
-        return "limpieza"
+        return "pequenos"
     return None
+
+
+def es_ventilador(titulo: str) -> bool:
+    """Un producto de "aires" que es ventilador o climatizador: se compara por modelo y pulgadas, no por BTU."""
+    from .normalize import limpiar, sin_acentos
+    return categoria_hogar(limpiar(titulo), sin_acentos(titulo.lower())) == "aires"
 
 
 def pulgadas(t: str, marca: Optional[str] = None) -> Optional[int]:

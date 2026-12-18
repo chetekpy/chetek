@@ -11,8 +11,8 @@
   };
   const CATEGORIAS = {
     celulares: "Celulares", televisores: "Televisores", heladeras: "Heladeras", congeladores: "Congeladores",
-    cocinas: "Cocinas y hornos", pequenos: "Pequeños electro", limpieza: "Aspiradoras y planchas", ventiladores: "Ventiladores",
-    lavarropas: "Lavarropas", aires: "Aires", motos: "Motos", sommiers: "Sommiers", muebles: "Muebles",
+    cocinas: "Cocinas y hornos", pequenos: "Pequeños electro",
+    lavarropas: "Lavarropas", aires: "Climatización", motos: "Motos", sommiers: "Sommiers", muebles: "Muebles",
     audio: "Audio",
   };
 

@@ -314,7 +314,7 @@ def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
     if es_pequeno(tt, titulo):  # antes que accesorios: "licuadora ... vaso de vidrio"
         return "pequenos"
     from .hogar import categoria_hogar
-    if h := categoria_hogar(tt, sin_acentos(titulo.lower())):
+    if h := categoria_hogar(tt, sin_acentos(titulo.lower())):  # ventiladores -> aires; aspiradoras y planchas -> pequenos
         return h
     # "Cama sommier ..." (Tupi) es un sommier, no un mueble
     if re.match(r"(cama |juego (de )?)?(sommier|somier)\b", tt):
@@ -386,7 +386,8 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
         from .cocinas import atributos_cocina
         c = atributos_cocina(titulo, marca)
         return Atributos(cat, c.marca, None, None, None, tuple(sorted(c.linea)), c.codigo, c.medida, None, c.tipo)
-    if cat in ("pequenos", "ventiladores", "limpieza"):
+    from .hogar import es_ventilador
+    if cat == "pequenos" or cat == "aires" and es_ventilador(titulo):
         from .pequenos import atributos_pequeno
         p = atributos_pequeno(titulo, marca)
         return Atributos(cat, p.marca, None, None, None, tuple(sorted(p.linea)), p.codigo, None, None, p.tipo)

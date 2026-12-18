@@ -23,12 +23,11 @@ CATEGORIAS = {
     "cocinas": ["cocinas-a-gas-c12", "cocinas-combinadas-c123", "cocinas-electricas-c81", "cocinas-de-mesa-a-gas-c70",
                 "cocinas-de-mesa-combinadas-c50", "cocinas-de-mesa-electricas-c39", "hornos-electricos-c13", "microondas-c14",
                 "campanas-c46", "lavavajillas-c9"],  # 18/12/2026
-    "ventiladores": ["ventiladores-de-mesa-c21", "ventiladores-de-pared-c59", "ventiladores-de-pie-c20", "ventiladores-de-techo-c19"],  # 18/12/2026
-    "limpieza": ["aspiradoras-c41", "planchas-c3"],
-    "pequenos": ["batidoras-c53", "cafeteras-c7", "exprimidoras-c47", "freidoras-c73", "hervidoras-c76", "licuadoras-c6", "mixer-c69",
+    # también aspiradoras y planchas; los ventiladores van en "aires" (18/12/2026)
+    "pequenos": ["aspiradoras-c41", "planchas-c3"] + ["batidoras-c53", "cafeteras-c7", "exprimidoras-c47", "freidoras-c73", "hervidoras-c76", "licuadoras-c6", "mixer-c69",
                  "procesadoras-c67", "sandwicheras-c77", "pequenos-electrodomesticos-c269"],  # 18/12/2026
     "lavarropas": ["lavarropas-automaticas-c-frontal-c42", "lavarropas-automaticas-c-superior-c40", "lavarropas-semiautomaticas-c63"],
-    "aires": ["aire-tipo-split-c56", "aire-tipo-portatil-c61"],
+    "aires": ["ventiladores-de-mesa-c21", "ventiladores-de-pared-c59", "ventiladores-de-pie-c20", "ventiladores-de-techo-c19"] + ["aire-tipo-split-c56", "aire-tipo-portatil-c61"],
     "motos": ["motos-c283"],
     "muebles": ["muebles-c118", "living-y-sofas-c281", "roperos-c280", "sillas-c154"],
     "audio": ["eq-de-sonido-c60", "home-theater-c102", "auriculares-c135"],

@@ -24,9 +24,8 @@ RUTAS = {
     "heladeras": ["electrodomestico-de-cocina/heladera-congelador"],
     "congeladores": ["electrodomestico-de-cocina/heladera-congelador"],  # 16/12/2026
     "cocinas": ["electrodomestico-de-cocina/cocinas-extractor", "electrodomestico-de-cocina/horno-microondas"],  # 18/12/2026
-    "ventiladores": ["electrodomesticos-del-hogar/aire-acondicionado"],  # 18/12/2026
-    "limpieza": ["electrodomesticos-del-hogar", "electrodomestico-de-cocina/pequenos-electrodomesticos"],
-    "pequenos": ["electrodomestico-de-cocina/pequenos-electrodomesticos"],  # 18/12/2026
+    # también aspiradoras y planchas; los ventiladores van en "aires" (18/12/2026)
+    "pequenos": ["electrodomesticos-del-hogar"] + ["electrodomestico-de-cocina/pequenos-electrodomesticos"],  # 18/12/2026
     "lavarropas": ["electrodomesticos-del-hogar/lavarropa-secarropa"],
     "sommiers": ["dormitorio/somieres"],
     "aires": ["electrodomesticos-del-hogar/aire-acondicionado"],

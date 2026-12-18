@@ -7,6 +7,7 @@ import re
 from datetime import datetime
 
 from .juegos import PREFIJO as PREFIJO_JUEGO
+from .hogar import es_ventilador
 from .match import Grupo
 from .models import Oferta
 from .tiendas import TIENDAS
@@ -32,7 +33,7 @@ def bancos_cuota_minima(o: Oferta) -> str:
     return m.group(1) if m else ""
 
 
-CATEGORIAS = ("celulares", "televisores", "heladeras", "congeladores", "cocinas", "pequenos", "lavarropas", "limpieza", "aires", "ventiladores", "motos", "sommiers", "muebles", "audio")
+CATEGORIAS = ("celulares", "televisores", "heladeras", "congeladores", "cocinas", "pequenos", "lavarropas", "aires", "motos", "sommiers", "muebles", "audio")
 
 
 def comparables(grupos: list[Grupo]) -> list[Grupo]:
@@ -42,8 +43,9 @@ def comparables(grupos: list[Grupo]) -> list[Grupo]:
 
 # Precio mínimo para no mostrar repuestos o accesorios como si fueran el producto (Stefan, 29/11: mostrar todo,
 # aunque lo venda una sola tienda, en todas las categorías).
-PRECIO_MINIMO_UNICA = {"celulares": 300_000, "televisores": 500_000, "heladeras": 800_000, "congeladores": 600_000, "cocinas": 100_000, "pequenos": 60_000, "limpieza": 60_000, "ventiladores": 80_000, "lavarropas": 800_000, "aires": 1_000_000,
+PRECIO_MINIMO_UNICA = {"celulares": 300_000, "televisores": 500_000, "heladeras": 800_000, "congeladores": 600_000, "cocinas": 100_000, "pequenos": 60_000, "lavarropas": 800_000, "aires": 1_000_000,
                        "motos": 2_000_000, "sommiers": 400_000, "muebles": 150_000, "audio": 100_000}
+PRECIO_MINIMO_VENTILADOR = 80_000  # van con los aires (18/12/2026)
 PRECIO_MINIMO_AURICULAR = 150_000  # auriculares solo de marca y desde Gs. 150.000 (Stefan, 08/12/2026)
 
 
@@ -57,6 +59,8 @@ def exclusivas(grupos: list[Grupo]) -> list[Grupo]:
             continue  # un juego armado de piezas solo sirve para comparar con otra tienda
         o = min(g.ofertas, key=lambda o: o.precio_contado)
         minimo = PRECIO_MINIMO_AURICULAR if g.nombre.startswith("Auricular") else PRECIO_MINIMO_UNICA[g.categoria]
+        if g.categoria == "aires" and es_ventilador(o.titulo):
+            minimo = PRECIO_MINIMO_VENTILADOR
         if o.en_stock is False or o.precio_contado < minimo or len(o.titulo) > 80:
             continue
         out.append(g)

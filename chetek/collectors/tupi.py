@@ -44,13 +44,12 @@ CATEGORIAS_TUPI = {
     "heladeras": [209],
     "congeladores": [206],  # Congeladores y freezers (16/12/2026)
     "cocinas": [36, 202, 194],  # Cocinas y hornos (madre), microondas, lavavajillas (18/12/2026)
-    "ventiladores": [182],  # 18/12/2026
-    "limpieza": [186, 190],
-    "pequenos": [39],  # Pequeños electrodomésticos de cocina (18/12/2026)
+    # también aspiradoras y planchas; los ventiladores van en "aires" (18/12/2026)
+    "pequenos": [186, 190] + [39],  # Pequeños electrodomésticos de cocina (18/12/2026)
     "lavarropas": [191, 192, 193],  # automáticos, semiautomáticos, lavasecarropas
     "motos": [434],  # motos a combustión
     "sommiers": [393],
-    "aires": [178],  # Aires acondicionados (la 100 "acondicionador" no es de aires)
+    "aires": [182] + [178],  # Aires acondicionados (la 100 "acondicionador" no es de aires)
     "audio": [439, 440, 441, 459],  # Auriculares, Equipos de sonido, Parlantes, Barras de sonido (08/12/2026)
     "muebles": [9, 464],  # Muebles (living, comedor, dormitorio, oficina, jardín) y muebles gamer, 30/11/2026
 }
