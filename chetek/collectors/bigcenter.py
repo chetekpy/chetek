@@ -24,6 +24,7 @@ RUTAS = {
     "heladeras": ["electrodomestico-de-cocina/heladera-congelador"],
     "congeladores": ["electrodomestico-de-cocina/heladera-congelador"],  # 16/12/2026
     "cocinas": ["electrodomestico-de-cocina/cocinas-extractor", "electrodomestico-de-cocina/horno-microondas"],  # 18/12/2026
+    "pequenos": ["electrodomestico-de-cocina/pequenos-electrodomesticos"],  # 18/12/2026
     "lavarropas": ["electrodomesticos-del-hogar/lavarropa-secarropa"],
     "sommiers": ["dormitorio/somieres"],
     "aires": ["electrodomesticos-del-hogar/aire-acondicionado"],

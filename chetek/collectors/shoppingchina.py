@@ -19,6 +19,11 @@ CATEGORIAS = {
     "aires": ["electrodomesticos/aire-acondicionado"],
     "cocinas": [f"electrodomesticos/{c}" for c in ("cocina-empotrable", "cocina-espiral", "cocina-induccion", "cocina-infrarroja",
                                                     "horno-electrico", "microondas", "campana", "lavavajilla")],  # 18/12/2026
+    "pequenos": [f"electrodomesticos/{c}" for c in (
+        "licuadora", "licuadora-personal", "mixer", "batidora", "procesador-de-verduras", "air-fryer", "cafetera", "cafetera-c-moledor", "cafetera-express",
+        "molino-de-cafe", "hervidora", "tostadora", "sandwichera", "waflera", "grill", "crepera", "omeletera", "arrocera", "olla-electrica",
+        "exprimidor-de-frutas", "exprimidor-de-jugo", "extractor-de-frutas", "panificadora", "maquina-para-yogurt",
+        "maquina-para-palomitas-de-maiz")],  # 18/12/2026
     "audio": ["electronicos/speaker", "electronicos/sonido-para-el-hogar", "electronicos/auriculares"],
 }
 MAX_PAGINAS = 60

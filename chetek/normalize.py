@@ -275,7 +275,7 @@ TIPOS_COCINA = (("Lavavajillas", r"lava ?vajillas?|lavaplatos"), ("Microondas", 
                           r"cocinas? (anafe|cooktop|encimera)"),
                 ("Cocina", r"cocinas?|cocinillas?|coc gas"))
 COCINA_RE = r"(\S+ ){0,2}?(" + "|".join(p for _, p in TIPOS_COCINA) + r")\b"
-NO_COCINA_RE = (r"^(kit|juego|jgo|conjunto|combo|mueble|modulo|torre|balanza|mesa|mesada|soporte|repuesto|guantes?|platos?|tapa|para|p/|funda|set|"
+NO_COCINA_RE = (r"^(robots?|kit|juego|jgo|conjunto|combo|mueble|modulo|torre|balanza|mesa|mesada|soporte|repuesto|guantes?|platos?|tapa|para|p/|funda|set|"
                 r"accesorios?|bandejas?|mezcladora|griferia|grifo|canilla|bateria|utensilios?|reloj|silla|alfombra|detergente|bacha|pileta|"
                 r"organizador|estante|escurridor|termometro|rejilla|parrilla|piedra|timer|cuchillos?|olla|sarten|perilla|quemador|bajo|panel|"
                 r"lampara|carro|carrito|base|filtro|manguera|regulador|ducto|cano|tubo|freidora|air ?fryer|licuadora|ventilador|estufa|"
@@ -310,6 +310,9 @@ def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
         return "congeladores"
     if _es_cocina(tt, titulo):  # antes que accesorios y muebles: "cocina ... tapa de vidrio", "horno de mesa"
         return "cocinas"
+    from .pequenos import es_pequeno
+    if es_pequeno(tt, titulo):  # antes que accesorios: "licuadora ... vaso de vidrio"
+        return "pequenos"
     # "Cama sommier ..." (Tupi) es un sommier, no un mueble
     if re.match(r"(cama |juego (de )?)?(sommier|somier)\b", tt):
         return "sommiers"
@@ -380,6 +383,10 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
         from .cocinas import atributos_cocina
         c = atributos_cocina(titulo, marca)
         return Atributos(cat, c.marca, None, None, None, tuple(sorted(c.linea)), c.codigo, c.medida, None, c.tipo)
+    if cat == "pequenos":
+        from .pequenos import atributos_pequeno
+        p = atributos_pequeno(titulo, marca)
+        return Atributos(cat, p.marca, None, None, None, tuple(sorted(p.linea)), p.codigo, None, None, p.tipo)
     alm, ram = _memoria(t)
     pulg = _pulgadas(t) if cat == "televisores" else None
     cap = _capacidad(t, cat)

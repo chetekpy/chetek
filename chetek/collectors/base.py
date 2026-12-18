@@ -33,6 +33,13 @@ SLUG_CATEGORIAS = {
         r"extractor-de-(aire|cocina)|depurador(a|es)?|purificador-de-cocina|placa-(infrarroja|vitroceramica|de-induccion|a-induccion|electrica)|"
         r"lavavajillas?|lava-vajillas?|lavaplatos)|"
         r"[a-z0-9]+-(microondas?|lavavajillas?|anafes?|cooktop))(-|$)", re.I),
+    # Pequeños electrodomésticos de cocina (18/12/2026)
+    "pequenos": re.compile(
+        r"^(?!(kit|juego|conjunto|combo|vaso|filtro|repuesto|accesorio|capsula|molde|tapa|soporte|set|jarra-(?!electrica|hervidora))s?-)"
+        r"([a-z0-9]+-){0,1}(mini-?)?(licuadoras?|mixers?|minipimer|batidoras?|amasadoras?|(multi-?)?procesador(a|as|es)?|picador(a|as)?|picatodo|freidoras?|"
+        r"air-?fr[iy]er|cafeteras?|maquina-de-cafe|molinillo|espumador(a)?|hervidor(a|as|es)?|pava-electrica|jarra-(electrica|hervidora)|tostador(a|as|es)?|"
+        r"sandwicheras?|mixteras?|grill|multigrill|parrilla-electrica|waff?leras?|robot-de-cocina|ollas?-([a-z0-9]+-){0,3}(electrica|arrocera)|arroceras?|multicooker|"
+        r"exprimidor(a|as|es)?|jugueras?|extractor-de-(jugo|jugos|frutas)|panificadoras?|pochocleras?|pipoquer(a|o)|yogurteras?|omeleteras?|creperas?)(-|$)", re.I),
     "audio": re.compile(r"^(parlantes?|altavoz|speaker|torre-de-(sonido|audio)|mini-?componentes?|micro-?sistema|"
                         r"barra-de-sonido|soundbar|home-theat(er|re)|auricular(es)?|audifonos?|headset|airpods|"
                         r"jbl|galaxy-buds)(-|$)", re.I),
