@@ -77,3 +77,9 @@ def test_sin_grill_no_dice_grill():
 def test_nombre():
     (g,) = agrupar([Oferta("a", "1", "MICROONDAS DIGITAL NAPPO 20L NEX-189", "https://x/a", 495_000)])
     assert (g.categoria, g.nombre) == ("cocinas", "Microondas Nappo NEX189 20L")
+
+
+def test_titulo_con_dos_modelos():
+    a = atributos_cocina("HORNO ELECTROLUX EMPOTRADO 80 LITROS EOEI24M5TSCRB INOX EOCC24T7MPQS")
+    assert a.codigo == "EOCC24T7MPQS"
+    assert atributos_cocina("LAVAVAJILLAS SAMSUNG DW60A SMART THINGS BLACK DW60A8050FG/ZS").codigo == "DW60A"

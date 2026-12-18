@@ -100,6 +100,7 @@ def _marca(t: str, marca: Optional[str]) -> Optional[str]:
 
 
 def _codigo(t: str, marca: Optional[str]) -> Optional[str]:
+    codigo = None
     for tok in re.findall(r"(?<![a-z0-9])[a-z0-9]+(?:-[a-z0-9]+)*(?![a-z0-9])", t):
         partes = [p for p in tok.split("-") if not _MEDIDA_CLARA.fullmatch(p)]
         c = "".join(partes)
@@ -114,8 +115,11 @@ def _codigo(t: str, marca: Optional[str]) -> Optional[str]:
             continue
         if re.fullmatch(r"\d+(h|hor\w*)[a-z]*|(por|de|con)\d+\w*", c):
             continue
-        return c.upper()
-    return None
+        if codigo is None:
+            codigo = c
+        elif len(codigo) > 9 and len(c) > 9 and c[:2] == codigo[:2] and c != codigo:
+            codigo = c  # Chacomer pega dos modelos ("EOEI24M5TSCRB INOX EOCC24T7MPQS"): el propio va al final
+    return codigo.upper() if codigo else None
 
 
 def _hornallas(t: str) -> Optional[int]:
