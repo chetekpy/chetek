@@ -127,7 +127,7 @@
       .then((r) => (r.ok && !(r.headers.get("content-type") || "").includes("text/html") ? r.text() : ""))
       .then((t) => (t.trim() ? armarProductos(parseCSV(t), true) : [])).catch(() => []);
     const prods = armarProductos(parseCSV(csv));
-    return { prods, unicas, fecha: info.fecha || null };
+    return { prods, unicas, fecha: info.fecha || null, atrasadas: info.atrasadas || {} };
   }
 
   function fechaLinda(iso) {
