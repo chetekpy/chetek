@@ -711,9 +711,21 @@
 "fecha": "2026-12-18",
 "nombre": "Anafe Beko HILW64322S 4 hornallas"
 },
+"anafe-bosch-pbp6b5k80-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Bosch PBP6B5K80 4 hornallas"
+},
 "anafe-bosch-pop6b6k30-4-hornallas": {
 "fecha": "2026-12-18",
 "nombre": "Anafe Bosch POP6B6K30 4 hornallas"
+},
+"anafe-britania-bct4p-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Britania BCT4P 4 hornallas"
+},
+"anafe-britania-bct5p-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Britania BCT5P 5 hornallas"
 },
 "anafe-dako-supreme-glass-2-hornallas": {
 "fecha": "2026-12-18",
@@ -739,13 +751,25 @@
 "fecha": "2026-12-18",
 "nombre": "Anafe Electrolux KE4GC 4 hornallas"
 },
+"anafe-electrolux-ke4gp-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Electrolux KE4GP 4 hornallas"
+},
 "anafe-electrolux-ke4xc-4-hornallas": {
 "fecha": "2026-12-18",
 "nombre": "Anafe Electrolux KE4XC 4 hornallas"
 },
+"anafe-electrolux-ke5hp-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Electrolux KE5HP 5 hornallas"
+},
 "anafe-electrolux-ke5tp-5-hornallas": {
 "fecha": "2026-12-18",
 "nombre": "Anafe Electrolux KE5TP 5 hornallas"
+},
+"anafe-electrolux-ke5xc-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Electrolux KE5XC 5 hornallas"
 },
 "anafe-fama-nona-4-hornallas": {
 "fecha": "2026-12-18",
@@ -779,6 +803,10 @@
 "fecha": "2026-12-18",
 "nombre": "Anafe Itatiaia ESS4 4 hornallas"
 },
+"anafe-itatiaia-essencial-tc-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Itatiaia Essencial Tc 5 hornallas"
+},
 "anafe-itatiaia-itamaster-4-hornallas": {
 "fecha": "2026-12-18",
 "nombre": "Anafe Itatiaia Itamaster 4 hornallas"
@@ -786,6 +814,14 @@
 "anafe-itatiaia-itamaster-5-hornallas": {
 "fecha": "2026-12-18",
 "nombre": "Anafe Itatiaia Itamaster 5 hornallas"
+},
+"anafe-itatiaia-lumi-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Itatiaia Lumi 4 hornallas"
+},
+"anafe-itatiaia-lumi-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Itatiaia Lumi 5 hornallas"
 },
 "anafe-itatiaia-master-cimas2003-4-hornallas": {
 "fecha": "2026-12-18",
@@ -918,6 +954,10 @@
 "anafe-whirlpool-wdf77dim": {
 "fecha": "2026-12-18",
 "nombre": "Anafe Whirlpool WDF77DIM"
+},
+"anafe-whirlpool-wdf77dim-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Anafe Whirlpool WDF77DIM 4 hornallas"
 },
 "anafe-whirlpool-wdj77dim-4-hornallas": {
 "fecha": "2026-12-18",
@@ -1771,9 +1811,33 @@
 "fecha": "2026-12-18",
 "nombre": "Campana Bosch DUL63CC55 60 cm"
 },
+"campana-bosch-dwb66bc50-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Bosch DWB66BC50 60 cm"
+},
+"campana-bosch-dwb96bc50-90-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Bosch DWB96BC50 90 cm"
+},
+"campana-bosch-dwb96bc60-90-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Bosch DWB96BC60 90 cm"
+},
+"campana-bosch-dwk87cm60-80-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Bosch DWK87CM60 80 cm"
+},
 "campana-bosch-isla-dib97im50-90-cm": {
 "fecha": "2026-12-18",
 "nombre": "Campana Bosch Isla DIB97IM50 90 cm"
+},
+"campana-britania-pco60g-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Britania PCO60G 60 cm"
+},
+"campana-britania-pco90g-90-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Britania PCO90G 90 cm"
 },
 "campana-electrolux-ejil907exi-90-cm": {
 "fecha": "2026-12-18",
@@ -1822,6 +1886,14 @@
 "campana-hisense-ch6tl4bx-60-cm": {
 "fecha": "2026-12-18",
 "nombre": "Campana Hisense CH6TL4BX 60 cm"
+},
+"campana-jam-60a15-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Jam 60A15 60 cm"
+},
+"campana-jam-90a15-90-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Jam 90A15 90 cm"
 },
 "campana-midea-60l07-60-cm": {
 "fecha": "2026-12-18",
@@ -1891,6 +1963,10 @@
 "fecha": "2026-12-18",
 "nombre": "Campana Tokyo Nea 90 cm"
 },
+"campana-tramontina-t948105-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Tramontina T948105 60 cm"
+},
 "campana-whirlpool-chimney-wai65ardwl-60-cm": {
 "fecha": "2026-12-18",
 "nombre": "Campana Whirlpool Chimney WAI65ARDWL 60 cm"
@@ -1902,6 +1978,10 @@
 "campana-whirlpool-decorative-wai96ar-90-cm": {
 "fecha": "2026-12-18",
 "nombre": "Campana Whirlpool Decorative WAI96AR 90 cm"
+},
+"campana-whirlpool-wai65ardwr-60-cm": {
+"fecha": "2026-12-18",
+"nombre": "Campana Whirlpool WAI65ARDWR 60 cm"
 },
 "campana-whirlpool-war60rpim-60-cm": {
 "fecha": "2026-12-18",
@@ -1975,6 +2055,10 @@
 "fecha": "2026-12-18",
 "nombre": "Cocina Electrolux FE5AD 2 hornallas"
 },
+"cocina-electrolux-fe5ad-5-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Electrolux FE5AD 5 hornallas"
+},
 "cocina-electrolux-fe5dc-5-hornallas": {
 "fecha": "2026-12-18",
 "nombre": "Cocina Electrolux FE5DC 5 hornallas"
@@ -2023,6 +2107,10 @@
 "fecha": "2026-12-18",
 "nombre": "Cocina Haustec Gema Pro HACOCIHO5HRPGN 5 hornallas"
 },
+"cocina-jam-combi-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Jam Combi 4 hornallas"
+},
 "cocina-jam-eva-top-glass-4-hornallas": {
 "fecha": "2026-12-18",
 "nombre": "Cocina Jam Eva Top Glass 4 hornallas"
@@ -2042,6 +2130,10 @@
 "cocina-midas-mariscal-4-hornallas": {
 "fecha": "2026-12-18",
 "nombre": "Cocina Midas Mariscal 4 hornallas"
+},
+"cocina-midas-suprema-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Midas Suprema 4 hornallas"
 },
 "cocina-mueller-decorato-gourmet-5-hornallas": {
 "fecha": "2026-12-18",
@@ -3147,6 +3239,10 @@
 "fecha": "2026-12-18",
 "nombre": "Horno Ariete Vintage 18L"
 },
+"horno-ariete-vintage-crema-18l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Ariete Vintage Crema 18L"
+},
 "horno-ariston-fa3540hixa-66l": {
 "fecha": "2026-12-18",
 "nombre": "Horno Ariston FA3540HIXA 66L"
@@ -3175,6 +3271,10 @@
 "fecha": "2026-12-18",
 "nombre": "Horno Black+Decker CTO300CL 52L"
 },
+"horno-bosch-hba510br3-71l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Bosch HBA510BR3 71L"
+},
 "horno-bosch-hba514es3-71l": {
 "fecha": "2026-12-18",
 "nombre": "Horno Bosch HBA514ES3 71L"
@@ -3183,6 +3283,10 @@
 "fecha": "2026-12-18",
 "nombre": "Horno Bosch HBF011BA2 66L"
 },
+"horno-bosch-hbf011br0-66l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Bosch HBF011BR0 66L"
+},
 "horno-bosch-hbg536eb4-71l": {
 "fecha": "2026-12-18",
 "nombre": "Horno Bosch HBG536EB4 71L"
@@ -3190,6 +3294,10 @@
 "horno-britania-bfe44p-44l": {
 "fecha": "2026-12-18",
 "nombre": "Horno Britania BFE44P 44L"
+},
+"horno-britania-bfe47p-47l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Britania BFE47P 47L"
 },
 "horno-britania-bfe49-49l": {
 "fecha": "2026-12-18",
@@ -3207,6 +3315,18 @@
 "fecha": "2026-12-18",
 "nombre": "Horno Electrobras Big Chef EBHE66 66L"
 },
+"horno-electrobras-le-grand-chef-66l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Electrobras Le Grand Chef 66L"
+},
+"horno-electrobras-pratic-chef-42l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Electrobras Pratic Chef 42L"
+},
+"horno-electrobras-pro-super-chef-107l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Electrobras Pro Super Chef 107L"
+},
 "horno-electrolux-eocc24t7mpqs-70l": {
 "fecha": "2026-12-18",
 "nombre": "Horno Electrolux EOCC24T7MPQS 70L"
@@ -3222,6 +3342,10 @@
 "horno-electrolux-oe4eh-50l": {
 "fecha": "2026-12-18",
 "nombre": "Horno Electrolux OE4EH 50L"
+},
+"horno-electrolux-oe8ea-80l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Electrolux OE8EA 80L"
 },
 "horno-fama-dn45mml-45l": {
 "fecha": "2026-12-18",
@@ -3254,6 +3378,10 @@
 "horno-fama-m7001-70l": {
 "fecha": "2026-12-18",
 "nombre": "Horno Fama M7001 70L"
+},
+"horno-fischer-gourmet-grill-44l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Fischer Gourmet Grill 44L"
 },
 "horno-ftx-eo2602s-60l": {
 "fecha": "2026-12-18",
@@ -3290,6 +3418,26 @@
 "horno-haustec-hahornme46sg-46l": {
 "fecha": "2026-12-18",
 "nombre": "Horno Haustec HAHORNME46SG 46L"
+},
+"horno-jam-65m90t0-68l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Jam 65M90T0 68L"
+},
+"horno-jam-bo65inox-65l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Jam BO65INOX 65L"
+},
+"horno-jam-bo65ng-65l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Jam BO65NG 65L"
+},
+"horno-jam-dn42erml-42l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Jam DN42ERML 42L"
+},
+"horno-jam-dn50erml-50l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Jam DN50ERML 50L"
 },
 "horno-jam-rml-dn60erml-60l": {
 "fecha": "2026-12-18",
@@ -3351,6 +3499,10 @@
 "fecha": "2026-12-18",
 "nombre": "Horno Mueller Sonetto MFB50F 50L"
 },
+"horno-nappo-gourmet-nef174-14l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Nappo Gourmet NEF174 14L"
+},
 "horno-nappo-nee342-65l": {
 "fecha": "2026-12-18",
 "nombre": "Horno Nappo NEE342 65L"
@@ -3362,6 +3514,10 @@
 "horno-nappo-neh043-36l": {
 "fecha": "2026-12-18",
 "nombre": "Horno Nappo NEH043 36L"
+},
+"horno-nappo-neh202-18l": {
+"fecha": "2026-12-18",
+"nombre": "Horno Nappo NEH202 18L"
 },
 "horno-nappo-neh289-60l": {
 "fecha": "2026-12-18",
@@ -4227,6 +4383,14 @@
 "fecha": "2026-12-18",
 "nombre": "Lavavajillas Beko DVN06430W 14 cubiertos"
 },
+"lavavajillas-bosch-sms25a-12-cubiertos": {
+"fecha": "2026-12-18",
+"nombre": "Lavavajillas Bosch SMS25A 12 cubiertos"
+},
+"lavavajillas-bosch-sms4emi06e": {
+"fecha": "2026-12-18",
+"nombre": "Lavavajillas Bosch SMS4EMI06E"
+},
 "lavavajillas-bosch-smv2itx09e-13-cubiertos": {
 "fecha": "2026-12-18",
 "nombre": "Lavavajillas Bosch SMV2ITX09E 13 cubiertos"
@@ -4291,6 +4455,10 @@
 "fecha": "2026-12-08",
 "nombre": "MESA OFFICE NT2060 NOTAVEL BLANCO"
 },
+"microondas-ariete-vintage-crema-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Ariete Vintage Crema 20L"
+},
 "microondas-beko-mgb25332-25l": {
 "fecha": "2026-12-18",
 "nombre": "Microondas Beko MGB25332 25L"
@@ -4306,6 +4474,10 @@
 "microondas-bosch-bel554mb0-25l": {
 "fecha": "2026-12-18",
 "nombre": "Microondas Bosch BEL554MB0 25L"
+},
+"microondas-bosch-bel554mbo-25l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Bosch BEL554MBO 25L"
 },
 "microondas-bosch-bel7321b1-21l": {
 "fecha": "2026-12-18",
@@ -4330,6 +4502,10 @@
 "microondas-electrobras-ebhm21-21l": {
 "fecha": "2026-12-18",
 "nombre": "Microondas Electrobras EBHM21 21L"
+},
+"microondas-electrobras-grill-ebhm27-27l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Electrobras Grill EBHM27 27L"
 },
 "microondas-electrolux-emdn20s5mlg-20l": {
 "fecha": "2026-12-18",
@@ -4395,9 +4571,21 @@
 "fecha": "2026-12-18",
 "nombre": "Microondas Hisense HB20MOBX5 20L"
 },
+"microondas-jam-ag720c3d-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Jam AG720C3D 20L"
+},
 "microondas-jam-am925akn-25l": {
 "fecha": "2026-12-18",
 "nombre": "Microondas Jam AM925AKN 25L"
+},
+"microondas-jam-grill-ag036afk-36l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Jam Grill AG036AFK 36L"
+},
+"microondas-jam-mb720jay-20l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Jam MB720JAY 20L"
 },
 "microondas-lg-mh7032jas-30l": {
 "fecha": "2026-12-18",
@@ -4450,6 +4638,10 @@
 "microondas-oster-bogkcw20040-20l": {
 "fecha": "2026-12-18",
 "nombre": "Microondas Oster BOGKCW20040 20L"
+},
+"microondas-oster-bogkcw30040-30l": {
+"fecha": "2026-12-18",
+"nombre": "Microondas Oster BOGKCW30040 30L"
 },
 "microondas-quanta-qtmd20-20l": {
 "fecha": "2026-12-18",
