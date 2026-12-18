@@ -17,6 +17,8 @@ CATEGORIAS = {
     "celulares": ["electronicos/celulares"],
     "televisores": ["electronicos/tv-y-accesorios"],
     "aires": ["electrodomesticos/aire-acondicionado"],
+    "cocinas": [f"electrodomesticos/{c}" for c in ("cocina-empotrable", "cocina-espiral", "cocina-induccion", "cocina-infrarroja",
+                                                    "horno-electrico", "microondas", "campana", "lavavajilla")],  # 18/12/2026
     "audio": ["electronicos/speaker", "electronicos/sonido-para-el-hogar", "electronicos/auriculares"],
 }
 MAX_PAGINAS = 60

@@ -29,6 +29,8 @@ CATEGORIAS = {
         "televisores": ["tvs/" + t for t in _TVS],
         "heladeras": ["electrodomesticos/heladeras-y-freezers/heladeras/"],
         "congeladores": ["electrodomesticos/heladeras-y-freezers/freezers-y-congeladores/"],  # 16/12/2026
+        "cocinas": [f"electrodomesticos/cocina/{c}/" for c in ("cocinas", "anafes", "hornos-electricos", "microondas", "campanas")]
+                   + ["electrodomesticos/lavado-y-secado/lavavajillas/"],  # 18/12/2026
         "lavarropas": ["electrodomesticos/lavado-y-secado/lavarropas/", "electrodomesticos/lavado-y-secado/lavasecarropas/"],
         "aires": ["climatizacion/aires-acondicionados/"],
         "muebles": ["hogar-y-jardin/muebles/", "gaming-streaming/sillas-gamer/", "gaming-streaming/escritorios-gamer/"],

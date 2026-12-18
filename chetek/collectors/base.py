@@ -26,6 +26,13 @@ SLUG_CATEGORIAS = {
         r"panel-(?:de-|para-)?tv|mueble|cajonera|cuna|futon|recibidor|butaca|mecedora|divan|camarote|cucheta|repisa|"
         r"alacena|bajo-mesada|tocador|chiffonier|chifonier|banco)(-|$)", re.I),
     # Audio (08/12/2026): parlantes, minicomponentes, barras de sonido, home theater y auriculares
+    # Cocinas y hornos (18/12/2026): cocinas, anafes, hornos, microondas, campanas y lavavajillas
+    "cocinas": re.compile(
+        r"^(?!(kit|juego|conjunto|combo|mueble|modulo|torre|balanza|mesa|soporte|repuesto|guante|plato|tapa|para|funda|set|accesorio)s?-)"
+        r"((mini-?)?(cocinas?|cocinillas?|hornos?|hornitos?|anafes?|encimeras?|cooktop|microondas?|micro-ondas|campanas?|"
+        r"extractor-de-(aire|cocina)|depurador(a|es)?|purificador-de-cocina|placa-(infrarroja|vitroceramica|de-induccion|a-induccion|electrica)|"
+        r"lavavajillas?|lava-vajillas?|lavaplatos)|"
+        r"[a-z0-9]+-(microondas?|lavavajillas?|anafes?|cooktop))(-|$)", re.I),
     "audio": re.compile(r"^(parlantes?|altavoz|speaker|torre-de-(sonido|audio)|mini-?componentes?|micro-?sistema|"
                         r"barra-de-sonido|soundbar|home-theat(er|re)|auricular(es)?|audifonos?|headset|airpods|"
                         r"jbl|galaxy-buds)(-|$)", re.I),
