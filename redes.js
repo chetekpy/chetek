@@ -378,7 +378,7 @@
   }
   const aviso = () => `Precios de cada tienda${FECHA ? " al " + FECHA : ""}; pueden cambiar, confirmá antes de comprar.`;
   const NUEVO = { heladeras: "una heladera nueva", congeladores: "un congelador nuevo", cocinas: "una cocina nueva", pequenos: "un electrodoméstico nuevo", lavarropas: "un lavarropas nuevo", televisores: "una tele nueva",
-    celulares: "un celular nuevo", motos: "una moto nueva", sommiers: "un sommier nuevo", muebles: "muebles nuevos", aires: "un aire nuevo",
+    celulares: "un celular nuevo", motos: "una moto nueva", sommiers: "un sommier nuevo", muebles: "muebles nuevos", aires: "un aire o un ventilador",
     audio: "un parlante nuevo" };
 
   // Estilo C (elegido): tono positivo, sin "te están cobrando de más".
