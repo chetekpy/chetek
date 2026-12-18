@@ -100,8 +100,9 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
   debajo del botón, sin casilla). `n` y `registro` se borran de la dirección. Imagen del correo:
   `web/img/correo-olfita-lupi.jpg`. Las tandas se arman fuera del repositorio (`Chetek\correo-funcionarios`).
   Se mandan desde chetekpy@gmail.com con `registro/correos.gs` (proyecto de Apps Script "Chetek correos" + planilla
-  "Chetek correos"): 100 por día desde el primero (pedido de Stefan, 17/12), de 8 a 20 h; se pausa solo si rebota más del 10 %. Brevo (cuenta de
-  Chetek creada el 17/12) no se usa para esto porque pide certificar consentimiento previo; queda para los registrados.
+  "Chetek correos"): 100 por día desde el primero (pedido de Stefan, 17/12), de 8 a 20 h; se pausa solo si más del 10 % son direcciones inexistentes (las casillas llenas no cuentan); para seguir hay que correr `reanudar()`. Brevo (cuenta de
+  Chetek creada el 17/12) no se usa: pide certificar consentimiento previo y Chetek no tiene dominio propio para autenticarlo
+  (`chetek.pages.dev` no sirve). Decisión de Stefan (18/12): los correos a los registrados también salen por Gmail + Apps Script.
 - En esta computadora está instalado `gh` (GitHub CLI), conectado con la cuenta chetekpy, para abrir pull requests.
 
 ## Google (Search Console)
