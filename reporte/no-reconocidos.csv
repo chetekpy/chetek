@@ -21,6 +21,7 @@ celulares,almacenamiento,nissei,BLU Z4 Music Z253 Dual - Azul,115000,https://nis
 celulares,almacenamiento,nissei,BLU Z4 Music Z253 Dual - Negro/Blue,98000,https://nissei.com/py/blu-z4-music-z253-dual-black-blue
 celulares,almacenamiento,nissei,BLU Z4 Music Z253 Dual - Negro/Red,98000,https://nissei.com/py/blu-z4-music-z253-dual-black-red
 celulares,almacenamiento,nissei,Blu Z4 Music Z253 Dual - Coral,98000,https://nissei.com/py/blu-z4-music-z253-dual-1-8-coral
+celulares,almacenamiento,pits,BOTELLA CON IMAN P/CELULAR TERMICA 960ML NEGRO,73000,https://www.pits.com.py/producto/botella-con-iman-p-celular-termica-960ml-negro
 celulares,almacenamiento,pits,CAGE/JAULA UNIVERSAL SMALLRIG P/ CELULAR - 4299B,470000,https://www.pits.com.py/producto/cage-jaula-universal-smallrig-p-celular-4299b
 celulares,almacenamiento,pits,FILAMENTO P/IMPRESORA 3D ELEGOO PLA GALAXY PURPLE 1KG/1.75MM,186000,https://www.pits.com.py/producto/filamento-p-impresora-3d-elegoo-pla-galaxy-purple-1kg-1-75mm
 celulares,almacenamiento,pits,MICROFONO WIRELESS HOLLYLAND LARK C1 SOLO P/ IPHONE,577000,https://www.pits.com.py/producto/microfono-wireless-hollyland-lark-c1-solo-p-iphone
@@ -146,7 +147,7 @@ televisores,marca,shoppingchina,"SMART TV MTEK MKQ58FSGU QLED 58"" 4K ULTRA HD",
 televisores,marca,shoppingchina,"SMART TV MTEK MKQ65FSGU QLED 65"" 4K ULTRA HD",3325000,https://shoppingchina.com.py/producto/smart-tv-mtek-mkq65fsgu-qled-65-4k-ultra-hd-945212
 televisores,marca,shoppingchina,"SMART TV MTEK MY32FSPH HD 32""",736000,https://shoppingchina.com.py/producto/smart-tv-mtek-my32fsph-hd-32-1001188
 televisores,marca,shoppingchina,"TV BAK BK-20D 20"" HD",501000,https://shoppingchina.com.py/producto/tv-bak-bk-20d-20-hd-899996
-televisores,marca,shoppingchina,"TV SMART AUDISAT AD-32Q 32""",708000,https://shoppingchina.com.py/producto/tv-smart-audisat-ad-32q-32-1051792
+televisores,marca,shoppingchina,"TV SMART AUDISAT AD-32Q 32""",622000,https://shoppingchina.com.py/producto/tv-smart-audisat-ad-32q-32-1051792
 televisores,marca,shoppingchina,"TV SMART AUDISAT AD-43Q 43"" FHD",1144000,https://shoppingchina.com.py/producto/tv-smart-audisat-ad-43q-43-fhd-1051780
 televisores,marca,shoppingchina,"TV SMART AUDISAT AD-50Q 50"" 4K",1573000,https://shoppingchina.com.py/producto/tv-smart-audisat-ad-50q-50-4k-1051797
 televisores,marca,tupi,TV BOX ABC ANDROID 16/256GB A3082,359000,https://www.tupi.com.py/producto/MKP224983/TV-BOX-ABC-ANDROID-16-256GB-A3082-
@@ -165,7 +166,7 @@ heladeras,marca,hogarfeliz,FRIGOBAR NAPPO 50L NEE-327 SILVER,1058000,https://www
 heladeras,marca,hogarfeliz,FRIGOBAR NAPPO 98L NEE-328 SILVER,1400000,https://www.hogarfeliz.com.py/frigobar-nappo-98l-nee-328-silver-p4791
 heladeras,marca,hogarfeliz,FRIGOBAR QUANTA 89L 2 PUERTAS BLANCO QTFRI89,1204000,https://www.hogarfeliz.com.py/frigobar-quanta-89l-2-puertas-blanco-qtfri89-p7169
 heladeras,marca,hogarfeliz,FRIGOBAR QUANTA PUERTA REVERSIBLE 5 NIVELES BLANCO QTFRI46,762000,https://www.hogarfeliz.com.py/frigobar-quanta-puerta-reversible-5-niveles-blanco-qtfri46-p5772
-heladeras,marca,hogarfeliz,FRIGOBAR QUANTA PUERTA REVERSIBLE TEMP AJUSTABLE BLANCO QTFRI75,1005000,https://www.hogarfeliz.com.py/frigobar-quanta-puerta-reversible-temp-ajustable-blanco-qtfri75-p5773
+heladeras,marca,hogarfeliz,FRIGOBAR QUANTA PUERTA REVERSIBLE TEMP AJUSTABLE BLANCO QTFRI75,990000,https://www.hogarfeliz.com.py/frigobar-quanta-puerta-reversible-temp-ajustable-blanco-qtfri75-p5773
 heladeras,marca,hogarfeliz,FRIGOBAR RETRO QUANTA VINTACLASSIC 91L NEGRO QTFRV91,1295000,https://www.hogarfeliz.com.py/frigobar-retro-quanta-vintaclassic-91l-negro-qtfrv91-p7170
 heladeras,marca,hogarfeliz,FRIGOBAR RETRO QUANTA VINTACLASSIC 91L ROJO QTFRV91,1295000,https://www.hogarfeliz.com.py/frigobar-retro-quanta-vintaclassic-91l-rojo-qtfrv91-p7248
 heladeras,marca,hogarfeliz,HELADERA GENERAL ELECTRIC 360L FRIO SECO INOX C/DISPENSER RGP300FBHRB,3105000,https://www.hogarfeliz.com.py/heladera-general-electric-360l-frio-seco-inox-c-dispenser-rgp300fbhrb-p6253
@@ -185,8 +186,6 @@ heladeras,marca,nissei,Heladera Candy CCE4T618DX Frío Seco 2 Puertas - Inoxidab
 heladeras,marca,nissei,Heladera Candy Inverter 2 Puertas - Inoxidable 348L,4261000,https://nissei.com/py/heladera-candy-inverter-2-puertas-inoxidable-348l
 heladeras,marca,nissei,Heladera Candy Inverter Frío Seco 2 Puertas  – Inoxidable 317L,6961000,https://nissei.com/py/heladera-candy-inverter-frio-seco-2-puertas-inoxidable-317l
 heladeras,marca,nissei,Heladera Candy Inverter Frío Seco 2 Puertas – Inox 317L,6898000,https://nissei.com/py/heladera-candy-inverter-frio-seco-2-puertas-inox-317l
-heladeras,marca,nissei,HeladeraBritaniaPRF197PY Frío Seco 2 Puertas 220v - 197L (13093),2372000,https://nissei.com/py/heladera-britania-prf197py-frio-seco-2-puertas-220v-197l-13093
-heladeras,marca,nissei,HeladeraBritaniaPRF210PY Frío Humedo 2 Puertas 220v - Inox 210L (13123),1726000,https://nissei.com/py/heladera-britania-prf210py-frio-humedo-2-puertas-220v-inox-210l-13123
 heladeras,marca,tupi,HELADERA BOSCH 570 L KAG93AIEP SIDE BY SIDE FRIO SECO INVERTER INOX CON DETALLES,15331000,https://www.tupi.com.py/producto/93418/HELADERA-BOSCH-570-L-KAG93AIEP-SIDE-BY-SIDE-FRIO-SECO-INVERTER-INOX-CON-DETALLES-
 heladeras,marca,tupi,HELADERA GENERAL ELECTRIC 300L RGA300FBML FRIO SECO INOX,3746000,https://www.tupi.com.py/producto/147953/HELADERA-GENERAL-ELECTRIC-300L-RGA300FBML-FRIO-SECO-INOX-
 heladeras,marca,tupi,HELADERA GENERAL ELECTRIC 410L RGP410GMU FRIO SECO INOX,4057000,https://www.tupi.com.py/producto/157465/HELADERA-GENERAL-ELECTRIC-410L-RGP410GMU-FRIO-SECO-INOX-
@@ -215,8 +214,15 @@ cocinas,marca,bigcenter,HORNO ELECTRICO EMPOTRABLE,2000000,https://bigcenter.com
 cocinas,marca,electroban,Horno Eléctrico Con Vitrocerámica Hd 48L 250 Grados,990000,https://www.electroban.com.py/producto/19374/horno-electrico-con-vitroceramica-hd-48l-250grados
 cocinas,marca,electroban,Placa Vitrocerámica HD Infrarroja 6 Funciones,280000,https://www.electroban.com.py/producto/19361/placa-vitroceramica-hd-infrarroja-6-funciones
 cocinas,marca,electrojet,Cocina JET 4H. Sirius Plus - Bco. con Enc. Eléct.,710000,https://electrojet.com.py/producto/cocina-jet-4h-sirius-plus-bco-con-enc-elct
+cocinas,marca,electrojet,Horno Eléctrico JET  45 Lts. LO4500 c/ timer,594000,https://electrojet.com.py/producto/horno-elctrico-jet-45-lts-lo4500-c-timer-
+cocinas,marca,electrojet,Horno Eléctrico JET 60 Lts. c/ timer TL-6001,688000,https://electrojet.com.py/producto/horno-elctrico-jet-60-lts-c-timer-tl-6001-
+cocinas,marca,electrojet,Horno FOGATTI Eléctrico 45Lts Calabria,675000,https://electrojet.com.py/producto/horno-fogatti-elctrico-45lts-calabria
+cocinas,marca,electrojet,Horno JET Pizzero a gas P140,1540000,https://electrojet.com.py/producto/horno-jet-pizzero-a-gas-p140
+cocinas,marca,electrojet,Horno JET TL-4504 45 lts. c/ timer,561000,https://electrojet.com.py/producto/horno-jet-tl-4504-45-lts-c-timer
+cocinas,marca,electrojet,Placa COMFORT ZONE Infrarroja Touch 1P COCZPIB,250000,https://electrojet.com.py/producto/placa-comfort-zone-infrarroja-touch-1p-coczpib
 cocinas,marca,electromax,ANAFE INDU 4 BOCAS 9 POT NEGRO EHED63CS,4634000,https://electromax.com.py/producto/444400149/anafe-indu-4-bocas-9-pot-negro-ehed63cs
 cocinas,marca,electromax,COCINA DE MESA CLARICE JUNIOR 2H GLASS,318000,https://electromax.com.py/producto/9204/cocina-de-mesa-clarice-junior-2h-glass
+cocinas,marca,hogarfeliz,HORNO FREIDORA S/ACEITE DIGITAL GOURMET 14L NEF-174 (REG),883000,https://www.hogarfeliz.com.py/horno-freidora-s-aceite-digital-gourmet-14l-nef-174-reg-p4788
 cocinas,marca,hogarfeliz,HORNO MICROONDAS 20L EM720CXX-B NEGRO 60HZ (REG),690000,https://www.hogarfeliz.com.py/horno-microondas-20l-em720cxx-b-negro-60hz-reg-p4823
 cocinas,marca,hogarfeliz,PLACA INFRARROJA COMFORT ZONE TOUCH COCZPIT 2000WC/OLLA,264000,https://www.hogarfeliz.com.py/placa-infrarroja-comfort-zone-touch-coczpit-2000wc-olla-p3932
 cocinas,marca,nissei,Anafe a Gas Cooktop U.Top Glass 5 Hornallas - Negro,1276000,https://nissei.com/py/cocina-anafe-a-gas-cooktop-u-top-glass-5-hornallas-negro
@@ -234,6 +240,60 @@ cocinas,marca,tupi,COCINA A LEÑA MAESTRO N2 DERECHO BLANCO 80599,2140000,https:
 cocinas,marca,tupi,COCINA FRATELLO 4 HORNALLAS GRIS TITANIO 2371 VETRO,1555000,https://www.tupi.com.py/producto/199744/COCINA-FRATELLO-4-HORNALLAS-GRIS-TITANIO-2371-VETRO-
 cocinas,marca,tupi,HORNO A GAS GOZNEY ROCCBOX NEGRO 41.3X53.1X47.3 CM,7248000,https://www.tupi.com.py/producto/MKP113089/HORNO-A-GAS-GOZNEY-ROCCBOX-NEGRO-41.3X53.1X47.3-CM-
 cocinas,marca,tupi,HORNO ELECTRICO COEXMA GHE-102E 220V 50HZ,3592000,https://www.tupi.com.py/producto/272005/HORNO-ELECTRICO-COEXMA-GHE-102E-220V-50HZ-
+pequenos,marca,bigcenter,SANDWICHERA 220V (TX8826),250000,https://bigcenter.com.py/producto/sandwichera-220v-tx8826/
+pequenos,marca,bigcenter,WAFLERA,290000,https://bigcenter.com.py/producto/waflera/
+pequenos,marca,centralshop,AIR FRYER PRATIC 3.7L 220V 1400W DE POTENCIA EBAF-37,275000,https://www.centralshop.com.py/products/49202-air-fryer-pratic-37l-220v-1400w-de-potencia-ebaf-37
+pequenos,marca,electroban,"Hervidora Eléctrica Inox AMU 2,0 Lts",45000,https://www.electroban.com.py/producto/20284/hervidora-electrica-inox-amu-20-lts
+pequenos,marca,electroban,Jarra Eléctrica Electroplus 1.8L,40000,https://www.electroban.com.py/producto/20169/jarra-electrica-electroplus-18l
+pequenos,marca,electrojet,Air Fryer JET 4 Lts. AF4001M 220V/50HZ,297000,https://electrojet.com.py/producto/air-fryer-jet-4-lts-af4001m-220v50hz
+pequenos,marca,electrojet,"Air Fryer JET 6,5Lts. AF6021-D 220V/50HZ",363000,https://electrojet.com.py/producto/air-fryer-jet-65lts-af6021-d-220v50hz
+pequenos,marca,electrojet,Amasadora GASTROBRAS Espiral de mesa 7 kgs.,5356000,https://electrojet.com.py/producto/amasadora-gastrobras-espiral-de-mesa-7-kgs
+pequenos,marca,electrojet,"Hervidora Eléctrica JET Inox. 1,7 Lts. Mod -09022",55000,https://electrojet.com.py/producto/hervidora-elctrica-jet-inox-17-lts-mod-09022-
+pequenos,marca,electrojet,"Licuadora JET 1,5 Lts. Vaso Vidrio SK-150S",220000,https://electrojet.com.py/producto/licuadora-jet-15-lts-vaso-vidrio-sk-150s-
+pequenos,marca,hogarfeliz,BATIDORA DE MANO MIXER 1 VASO 350W(NG) (REG),101000,https://www.hogarfeliz.com.py/batidora-de-mano-mixer-1-vaso-350w-ng-reg-p4830
+pequenos,marca,hogarfeliz,BATIDORA PLANETARIA BOWL 5L NEA-182 NEGRA (REG),535000,https://www.hogarfeliz.com.py/batidora-planetaria-bowl-5l-nea-182-negra-reg-p4744
+pequenos,marca,hogarfeliz,BATIDORA PLANETARIA BOWL 5L NEA-182 ROJA (REG),535000,https://www.hogarfeliz.com.py/batidora-planetaria-bowl-5l-nea-182-roja-reg-p4745
+pequenos,marca,hogarfeliz,CAFETERA ELÉCTRICA CON 2 TAZAS NEC-127 (REG),152000,https://www.hogarfeliz.com.py/cafetera-electrica-con-2-tazas-nec-127-reg-p4748
+pequenos,marca,hogarfeliz,CAFETERA ITAL. ALUMIN 300ML 6T GRIS M/MAD VARENNA,104000,https://www.hogarfeliz.com.py/cafetera-ital-alumin-300ml-6t-gris-m-mad-varenna-p6642
+pequenos,marca,hogarfeliz,FREIDORA DIGITAL 2 EN 1: FREIDORA SIN ACEITE Y PARRILLA 8L NEF-276 (REG),828000,https://www.hogarfeliz.com.py/freidora-digital-2-en-1-freidora-sin-aceite-y-parrilla-8l-nef-276-reg-p4758
+pequenos,marca,hogarfeliz,FREIDORA DIGITAL SIN ACEITE 7L NEF-097 (REG),679000,https://www.hogarfeliz.com.py/freidora-digital-sin-aceite-7l-nef-097-reg-p4765
+pequenos,marca,hogarfeliz,FREIDORA S/ACEITE DIGITAL DOBLE LUXURY 9L NEF-179 (REG),919000,https://www.hogarfeliz.com.py/freidora-s-aceite-digital-doble-luxury-9l-nef-179-reg-p4776
+pequenos,marca,hogarfeliz,HERVIDORA COMFORT ZONE 1.8L BLANCO,105000,https://www.hogarfeliz.com.py/hervidora-comfort-zone-18l-blanco-p3930
+pequenos,marca,hogarfeliz,MIXER DE MANO CON BATERIA RECARGABLE NEM-151 (REG),322000,https://www.hogarfeliz.com.py/mixer-de-mano-con-bateria-recargable-nem-151-reg-p4832
+pequenos,marca,hogarfeliz,MULTIPROCESADOR CADENCEEFFICARE PLUS,481000,https://www.hogarfeliz.com.py/multiprocesador-cadenceefficare-plus-p186
+pequenos,marca,mecal,FREIDORA AIRFRYER BRIRANIA BFR30 3L,401000,https://www.mecalmuebles.com.py/producto/3218/freidora-airfryer-brirania-bfr30-3l
+pequenos,marca,nissei,Cafetera De'Longhi Magnifica Start ECAM220.51.B 952/497 1450 W - Black 1.8L,4684000,https://nissei.com/py/cafetera-de-longhi-magnifica-start-ecam220-51-b-1450-w-black-1-8l
+pequenos,marca,nissei,Cafetera Espresso De'Longhi Magnifica Evo Latte 952/493 - Gris/Negro,8451000,https://nissei.com/py/cafetera-expresso-de-longhi-magnifica-evo-latte-952-493-gris-negro
+pequenos,marca,nissei,Cafetera Expresso Superautomático De'Longhi Magnifica Evo 952-496 110v - Negro/ Plata,7001000,https://nissei.com/py/cafetera-expresso-superautomatico-de-longhi-magnifica-evo-952-496-110v-negro-plata
+pequenos,marca,nissei,Cafetera Superautomática De'Longhi Rivelia 952-441 1450 W 220v - Negro,9890000,https://nissei.com/py/cafetera-superautomatica-de-longhi-rivelia-exam440-55-b-1450-w-220v-negro
+pequenos,marca,nissei,Cafetera Superautomática De'Longhi Rivelia 952-442 1450 W 220v - Gris,9890000,https://nissei.com/py/cafetera-superautomatica-de-longhi-rivelia-952-442-1450-w-220v-gris
+pequenos,marca,nissei,Cafetera Superautomática De'Longhi Rivelia 952-450 1450 W 220v - Beige,9890000,https://nissei.com/py/cafetera-superautomatica-de-longhi-rivelia-952-450-1450-w-220v-beige
+pequenos,marca,nissei,Cafetera Superautomática De'Longhi Rivelia EXAM440.55.B 1450 W 220v - Negro,9851000,https://nissei.com/py/cafetera-superautomatica-de-longhi-rivelia-exam440-55-b-220v-1450-w-negro
+pequenos,marca,nissei,Cafetera a Batería Einhell TE-CF 18 sin Batería - 18 V - Depósito de 240 mL,759000,https://nissei.com/py/cafetera-a-bateria-einhell-te-cf-18-sin-bateria
+pequenos,marca,nissei,Mixer a Bateria Emtop EFN056K 5 en 1 100 W - Negro,521000,https://nissei.com/py/mixer-a-bateria-emtop-efn056k-5-en-1-100-w-negro
+pequenos,marca,olier,Batidora Planetaria GPaniz Bambina 05BBL 5 Lts Bco,5150000,https://www.olier.com.py/producto/14576/batidora-planetaria-gpaniz-bambina-05bbl-5-lts-bco
+pequenos,marca,olier,Cafetera Chemex Café Classic CM-6A 6 Tazas,430000,https://www.olier.com.py/producto/6505/cafetera-chemex-cafe-classic-cm-6a-6-tazas
+pequenos,marca,olier,Cafetera Chemex Café Classic CM-8A 8 Tazas,440000,https://www.olier.com.py/producto/6507/cafetera-chemex-cafe-classic-cm-8a-8-tazas
+pequenos,marca,olier,Cafetera Moccamaster KGB Select Negro,3200000,https://www.olier.com.py/producto/17985/cafetera-moccamaster-kgb-select-negro
+pequenos,marca,olier,Cafetera Profesional Casadio Nettuno 2,28000000,https://www.olier.com.py/producto/14814/cafetera-profesional-casadio-nettuno-2
+pequenos,marca,olier,"Cafetera Profesional Casadio Nettuno 4,5 Lts A/1",19600000,https://www.olier.com.py/producto/12680/cafetera-profesional-casadio-nettuno-45-lts-a1
+pequenos,marca,olier,Mixer Artemis A-2001 Gris Matte,2760000,https://www.olier.com.py/producto/11612/mixer-artemis-a-2001-gris-matte
+pequenos,marca,olier,Mixer Artemis Mix 2010,1750000,https://www.olier.com.py/producto/11613/mixer-artemis-mix-2010
+pequenos,marca,olier,Mixer Bosh Clever MSM2610B Negro 600W,310000,https://www.olier.com.py/producto/13424/mixer-bosh-clever-msm2610b-negro-600w
+pequenos,marca,rubendario,CAFETERA MONTI 400 6TAZAS,225000,https://www.rubendariocomercial.com.py/producto/8246/cafetera-monti-400-6tazas
+pequenos,marca,rubendario,CAFETERA PHILPS HD8745 EXPRESS,4600000,https://www.rubendariocomercial.com.py/producto/183/cafetera-philps-hd8745-express
+pequenos,marca,rubendario,MIXER PEABOBY PE-LM327R ROJO 800W.,480000,https://www.rubendariocomercial.com.py/producto/3810/mixer-peaboby-pe-lm327r-rojo-800w
+pequenos,marca,shoppingchina,CAFETERA FRANCESA LA CAFETIERE LCMON8CPLAV MONACO LAVENDER 1L,195000,https://shoppingchina.com.py/producto/cafetera-francesa-la-cafetiere-lcmon8cplav-monaco-lavender-1l-1105163
+pequenos,marca,shoppingchina,CAFETERA FRANCESA LA CAFETIERE LCSTES6CGLRED VERONA ROJO 290ML,423000,https://shoppingchina.com.py/producto/cafetera-francesa-la-cafetiere-lcstes6cglred-verona-rojo-290ml-1105165
+pequenos,marca,shoppingchina,CAFETERA PORTÁTIL LIFE HOME KF-JN-01 RECARGABLE USB SURTIDO,325000,https://shoppingchina.com.py/producto/cafetera-portatil-life-home-kf-jn-01-recargable-usb-surtido-991655
+pequenos,marca,shoppingchina,EXTRACTOR DE JUGO SATE A-MLP41 BLANCO USB-C,72000,https://shoppingchina.com.py/producto/extractor-de-jugo-sate-a-mlp41-blanco-usb-c-959057
+pequenos,marca,shoppingchina,PROCESADOR DE ALIMENTOS OMPR550 900ML GRIS 220V,644000,https://shoppingchina.com.py/producto/procesador-de-alimentos-ompr550-900ml-gris-220v-1075445
+pequenos,marca,shoppingchina,SANDWICHERA BAK BK-312 3 EN 1 750W 220V NEGRO,143000,https://shoppingchina.com.py/producto/sandwichera-bak-bk-312-3-en-1-750w-220v-negro-991043
+pequenos,marca,shoppingchina,SANDWICHERA GRILL NAPO NEG-292 PLATA 220V,322000,https://shoppingchina.com.py/producto/sandwichera-grill-napo-neg-292-plata-220v-1078178
+pequenos,marca,shoppingchina,SANDWICHERA GRILL NAPO NEG-351 PLATA 220V,501000,https://shoppingchina.com.py/producto/sandwichera-grill-napo-neg-351-plata-220v-1079195
+pequenos,marca,tupi,PARRILLA ELECTRICA ALLWIN REVESTIMIENTO ANTIADHERENTE TIPO COBRE,238000,https://www.tupi.com.py/producto/MKP231893/PARRILLA-ELECTRICA-ALLWIN-REVESTIMIENTO-ANTIADHERENTE-TIPO-COBRE-
+pequenos,marca,tupi,PARRILLA GIRATORIA GRILL 5 ESPADINES INOXIDABLES 220VOLTS Y 12VOLTS - ROTARY,1943000,https://www.tupi.com.py/producto/MKP051351/PARRILLA-GIRATORIA-GRILL-5-ESPADINES-INOXIDABLES-220VOLTS-Y-12VOLTS---ROTARY-
+pequenos,marca,tupi,PARRILLA GIRATORIA GRILL 7 ESPADINES INOXIDABLES 220VOLTS Y 12VOLTS - ROTARY,2290000,https://www.tupi.com.py/producto/MKP051352/PARRILLA-GIRATORIA-GRILL-7-ESPADINES-INOXIDABLES-220VOLTS-Y-12VOLTS---ROTARY-
 lavarropas,marca,electroban,Lavarropa Wanke Cat Confort 10.5Kg Semi Aut.,940000,https://www.electroban.com.py/producto/12127/lavarropa-wanke-cat-confort-105kg-semi-aut
 lavarropas,marca,electroban,Lavarropas Semi automático 10 kg,1041000,https://www.electroban.com.py/producto/20779/lavarropas-semi-automatico-10-kg
 lavarropas,marca,electroban,Lavarropas Semi automático 8kg,895000,https://www.electroban.com.py/producto/20778/lavarropas-semi-automatico-8kg
@@ -301,7 +361,6 @@ lavarropas,marca,tupi,LAVARROPAS NUGAR 16KG CARGA SUPERIOR SEMIAUTOMATICO NEGRO 
 lavarropas,marca,tupi,LAVARROPAS NUGAR 20.5KG PLUS CARGA SUPERIOR SEMIAUTOMATICO BLANCO 10955,1057000,https://www.tupi.com.py/producto/MKP136373/LAVARROPAS-NUGAR-20.5KG-PLUS-CARGA-SUPERIOR-SEMIAUTOMATICO-BLANCO-10955-
 lavarropas,marca,tupi,LAVARROPAS NUGAR 20.5KG PLUS CARGA SUPERIOR SEMIAUTOMATICO GRIS 10957,1057000,https://www.tupi.com.py/producto/MKP136375/LAVARROPAS-NUGAR-20.5KG-PLUS-CARGA-SUPERIOR-SEMIAUTOMATICO-GRIS-10957-
 lavarropas,marca,tupi,LAVARROPAS NUGAR 20.5KG PLUS CARGA SUPERIOR SEMIAUTOMATICO NEGRO 10956,1057000,https://www.tupi.com.py/producto/MKP136374/LAVARROPAS-NUGAR-20.5KG-PLUS-CARGA-SUPERIOR-SEMIAUTOMATICO-NEGRO-10956-
-aires,capacidad (BTU),wilmar,AIRE SPLIT HAUSTEC TSWEES-18R,3866000,https://wilmarcenter.com.py/producto/aire-split-haustec-de-18000-btu/
 aires,marca,electrojet,Split Goodwather 30.000 BTU,7119000,https://electrojet.com.py/producto/split-goodwather-30000-btu
 aires,marca,hogarfeliz,A.A SPLIT HOFFMAN 12000 BTU F/C HFM12H3A ON/OFF R410A,1650000,https://www.hogarfeliz.com.py/aa-split-hoffman-12000-btu-f-c-hfm12h3a-on-off-r410a-p7056
 aires,marca,hogarfeliz,A.A SPLIT HOFFMAN 18000 BTU AUS-18H53AB-760/18K,2750000,https://www.hogarfeliz.com.py/aa-split-hoffman-18000-btu-aus-18h53ab-760-18k-p4637
@@ -333,6 +392,7 @@ aires,marca,tupi,AIRE ACONDICIONADO LIVETECH SPLIT 12000 BTU CONVENCIONAL FRIO/C
 aires,marca,tupi,AIRE ACONDICIONADO LIVETECH SPLIT 24000 BTU CONVENCIONAL FRIO/CALOR 220V LVTAC-24HRN1,4290000,https://www.tupi.com.py/producto/MKP076060/AIRE-ACONDICIONADO-LIVETECH-SPLIT-24000-BTU-CONVENCIONAL-FRIO-CALOR-220V-LVTAC-24HRN1-
 aires,marca,tupi,AIRE ACONDICIONADO WHITE-WESTINGHOUSE SPLIT 36000 BTU FRIO/CALOR CON KIT WW-G19LX-36,7455000,https://www.tupi.com.py/producto/MKP044756/AIRE-ACONDICIONADO-WHITE-WESTINGHOUSE-SPLIT-36000-BTU-FRIO-CALOR-CON-KIT-WW-G19LX-36-
 motos,marca,chacomer,MOTOS - CHACOMER,470305,https://www.chacomer.com.py/moto.html
+motos,marca,electrojet,Moto Blitz 110 SE Negro,5626000,https://electrojet.com.py/producto/moto-blitz-110-se-negro
 sommiers,marca,bigcenter,COLCHON INFANTIL POP KIDS SUSPER SPUMA 100 X 190 (790),799000,https://bigcenter.com.py/producto/colchon-infantil-pop-kids-susper-spuma-100-x-190-790/
 sommiers,marca,mecal,BAS C/ COLCHON 140X190 COMFORT BORDO,1249000,https://www.mecalmuebles.com.py/producto/3563/bas-c-colchon-140x190-comfort-bordo
 sommiers,marca,mecal,"BASE ALDAN 0,81 X 0,81 CROM",469000,https://www.mecalmuebles.com.py/producto/2614/base-aldan-081-x-081-crom
@@ -534,6 +594,7 @@ sommiers,medida,alex,COLCHONETA BRAVO AZUL AC62I1A,271000,https://www.alex.com.p
 sommiers,medida,bigcenter,SOMIER BASE+COLCHON KOALA PREMIUM160X200 (2392) (663),2340000,https://bigcenter.com.py/producto/somier-basecolchon-koala-premium160x200-2392-663/
 sommiers,medida,chacomer,COLCHONETA BRAVO AC62I1A,123500,https://www.chacomer.com.py/colchoneta-bravo.html
 sommiers,medida,chacomer,COLCHONETA NEGRO BRAVO AC62I1N,164700,https://www.chacomer.com.py/colchoneta-negro-bravo.html
+sommiers,medida,electrojet,"Colchón Super Spuma  de Espuma Golden 1,00 x 1,90x0,15cm",610000,https://electrojet.com.py/producto/colchn-super-spuma-de-espuma-golden-100-x-190x015cm
 sommiers,medida,electromax,JUEGO DE SOMMIER MAX PLUS PILLOWTOP 140,1597000,https://electromax.com.py/producto/444400360/juego-de-sommier-max-plus-pillowtop-140
 sommiers,medida,electromax,JUEGO DE SOMMIER PARANA ACQUA 140,4127000,https://electromax.com.py/producto/444400365/juego-de-sommier-parana-acqua-140
 sommiers,medida,electromax,JUEGO DE SOMMIER PARANA CAPRICE 140,2545000,https://electromax.com.py/producto/444400375/juego-de-sommier-parana-caprice-140
@@ -1286,6 +1347,7 @@ muebles,marca,electrojet,Juego Metal Plast de Comedor Victoria cod.431,1316000,h
 muebles,marca,electrojet,Juego Metal Plast de Sillon Elegancia Cod 535,1266000,https://electrojet.com.py/producto/juego-metal-plast-de-sillon-elegancia-cod-535
 muebles,marca,electrojet,Juego Metal Plast de Sillón Confort 4 Silla Cod 295,1898000,https://electrojet.com.py/producto/juego-metal-plast-de-silln-confort-4-silla-cod-295
 muebles,marca,electrojet,Juego Metal Plast de Sillón Confort 4 Silla Cod 297,1452000,https://electrojet.com.py/producto/juego-metal-plast-de-silln-confort-4-silla-cod-297
+muebles,marca,electrojet,Juego Tramontina de Ollas 7pzas New Turquia Rojo + Jgo de Cubiertos 12Pzas Leme,212000,https://electrojet.com.py/producto/juego-tramontina-de-ollas-7pzas-new-turquia-rojo-jgo-de-cubiertos-12pzas-leme
 muebles,marca,electrojet,Juego de CBC Muebles Comedor 6 Sillas Flamenco Caoba,2193000,https://electrojet.com.py/producto/juego-de-cbc-muebles-comedor-6-sillas-flamenco-caoba
 muebles,marca,electrojet,Juego de Metal Plast Comedor 6 Silla CTR Cod 102,1537000,https://electrojet.com.py/producto/juego-de-metal-plast-comedor-6-silla-ctr-cod-102
 muebles,marca,electrojet,Juego de Metal Plast Comedor 6 Sillas STR Cod 092,1763000,https://electrojet.com.py/producto/juego-de-metal-plast-comedor-6-sillas-str-cod-092
@@ -1336,6 +1398,7 @@ muebles,marca,electrojet,Silla Envapar de plástico Coral Eco c/Brazo,54000,http
 muebles,marca,electrojet,Silla Envapar de plástico Coral c/ Brazo Envapar,62000,https://electrojet.com.py/producto/silla-envapar-de-plstico-coral-c-brazo-envapar
 muebles,marca,electrojet,Silla Envapar de plástico King,69000,https://electrojet.com.py/producto/silla-envapar-de-plstico-king
 muebles,marca,electrojet,Silla Envapar de plástico Mod. Institucional,63000,https://electrojet.com.py/producto/silla-envapar-de-plstico-mod-institucional-
+muebles,marca,electrojet,Silla Envapar de plástico Mod.Institucional (Blanco),59000,https://electrojet.com.py/producto/silla-envapar-de-plstico-modinstitucional-blanco
 muebles,marca,electrojet,Silla Tramontina de plástico c/ posa brazos,95000,https://electrojet.com.py/producto/silla-tramontina-de-plstico-c-posa-brazos
 muebles,marca,electrojet,Silla de Metal c/ Tapizado,160000,https://electrojet.com.py/producto/silla-de-metal-c-tapizado
 muebles,marca,electromax,APARADOR 600 BELLA IMBUIA (MOVEISMPO),715000,https://electromax.com.py/producto/77701249/aparador-600-bella-imbuia-moveismpo
@@ -2212,6 +2275,7 @@ muebles,marca,olier,Mesa de Centro Rudnick Leona Cinamo/Natural,1800000,https://
 muebles,marca,olier,Mesa de Centro Rudnick Leona Cinamo/Natural,1550000,https://www.olier.com.py/producto/14509/mesa-de-centro-rudnick-leona-cinamonatural
 muebles,marca,olier,Mesa de Centro Rudnick Lira Cedro,2100000,https://www.olier.com.py/producto/14504/mesa-de-centro-rudnick-lira-cedro
 muebles,marca,olier,Mesa de Centro Rudnick Mayor Libri Ebano/Neg/Fosco,1100000,https://www.olier.com.py/producto/6725/mesa-de-centro-rudnick-mayor-libri-ebanonegfosco
+muebles,marca,olier,Mesa de Centro Rudnick Mayor Marselha Negro,1250000,https://www.olier.com.py/producto/1781/mesa-de-centro-rudnick-mayor-marselha-negro
 muebles,marca,olier,Mesa de Centro Rudnick Natu Cedro/Dorado,1550000,https://www.olier.com.py/producto/14510/mesa-de-centro-rudnick-natu-cedrodorado
 muebles,marca,olier,Mesa de Centro Rudnick Piazza Alamo/Dorado,1200000,https://www.olier.com.py/producto/12209/mesa-de-centro-rudnick-piazza-alamodorado
 muebles,marca,olier,Mesa de Centro Rudnick Ravena Natural,2250000,https://www.olier.com.py/producto/12187/mesa-de-centro-rudnick-ravena-natural
@@ -2606,7 +2670,6 @@ muebles,marca,olier,Sofá Cama Matrix Penelope E-504,4400000,https://www.olier.c
 muebles,marca,olier,Sofá Cama Matrix Penélope G-538,4300000,https://www.olier.com.py/producto/14400/sofa-cama-matrix-penelope-g-538
 muebles,marca,olier,Sofá Cama Matrix Penélope G-540,4400000,https://www.olier.com.py/producto/14857/sofa-cama-matrix-penelope-g-540
 muebles,marca,olier,Sofá Cama Matrix Pillar Gris,3300000,https://www.olier.com.py/producto/14403/sofa-cama-matrix-pillar-gris
-muebles,marca,olier,Sofá Cama Matrix Salome 2 Lugares F-498,3500000,https://www.olier.com.py/producto/14798/sofa-cama-matrix-salome-2-lugares-f-498
 muebles,marca,olier,Sofá Cama Samec 1053 2 Lugares TC 2021,6900000,https://www.olier.com.py/producto/16486/sofa-cama-samec-1053-2-lugares-tc-2021
 muebles,marca,olier,Sofá Cama Samec 1053 2 Lugares TC 2035,7200000,https://www.olier.com.py/producto/16484/sofa-cama-samec-1053-2-lugares-tc-2035
 muebles,marca,olier,Sofá Cama Samec 2010 2 Lugares TC 2000,6850000,https://www.olier.com.py/producto/16508/sofa-cama-samec-2010-2-lugares-tc-2000
@@ -3243,12 +3306,7 @@ muebles,marca,tupi,"ZAPATERO MIRNO CLÁSICO VOLCABLE 3 CAJONES 0,60X1,48X0,36",2
 muebles,marca,tupi,ZAPATERO MULTIUSO HOGAR Y COSAS 136X60X35,1031000,https://www.tupi.com.py/producto/MKP169746/ZAPATERO-MULTIUSO-HOGAR-Y-COSAS-136X60X35-
 muebles,marca,tupi,ZAPATERO REBATIBLE HOGAR Y COSAS 139X68X25,982000,https://www.tupi.com.py/producto/MKP169747/ZAPATERO-REBATIBLE-HOGAR-Y-COSAS-139X68X25-
 muebles,marca,tupi,ZAPATERO URBAN,3708000,https://www.tupi.com.py/producto/MKP100748/ZAPATERO-URBAN-
-muebles,marca,wilmar,JUEGO DE LIVING JB KALA 2PZ – MARRON MACETA,2860000,https://wilmarcenter.com.py/producto/juego-de-living-jb-kala/
-muebles,marca,wilmar,JUEGO DE LIVING JB – RUBI 3X2 – BEIGE COVERT,2280000,https://wilmarcenter.com.py/producto/juego-de-living-rubi-3-piezas/
-muebles,marca,wilmar,MESA DE CENTRO – ELEVABLE,1552000,https://wilmarcenter.com.py/producto/mesa-de-centro-elevable/
-muebles,marca,wilmar,Silla de Visita Zensei – Alaska,1201000,https://wilmarcenter.com.py/producto/silla-de-visita-zensei-alaska/
-muebles,marca,wilmar,Sofa Kala 2 piezas,2631000,https://wilmarcenter.com.py/producto/sofa-kala-2-piezas-2/
-muebles,marca,wilmar,Sofa Kala 2 piezas,2731000,https://wilmarcenter.com.py/producto/sofa-kala-2-piezas/
+audio,marca,bigcenter,PARLANTE PORTATIL KBOOM M695,99000,https://bigcenter.com.py/producto/parlante-portatil-kboom-m695/
 audio,marca,electroban,Parlante H3C IP66 APRUEBA DE AGUA 7.4V BATERIA 4000MAH 80W,991000,https://www.electroban.com.py/producto/20439/parlante-h3c-ip66-aprueba-de-agua-74v-bateria-4000mah-80w
 audio,marca,electroban,Parlante Peats Guitarist BT 5.0,331000,https://www.electroban.com.py/producto/20295/parlante-peats-guitarist-bt-50
 audio,marca,electroban,"Parlante Profesional H2C | Potencia de 60W, Sonido Envolvente y Resistencia IP66",689000,https://www.electroban.com.py/producto/20440/parlante-h2c-ip66-aprueba-de-agua-74v-bateria-4000mah-60w
@@ -3269,8 +3327,10 @@ audio,marca,nissei,Parlante Klip Xtreme Groovesplash KBS-030PR 6W Bluetooth IPX7
 audio,marca,nissei,Parlante Klip Xtreme Groovesplash KBS-030RD 6W Bluetooth IPX7 - Rojo,97000,https://nissei.com/py/parlante-klip-xtreme-groovesplash-kbs-030rd-6w-bluetooth-ipx7-rojo
 audio,marca,nissei,Parlante Klip Xtreme Zoundfire KBS-250BK 12W Bluetooth IPX6 - Negro,177000,https://nissei.com/py/parlante-klip-xtreme-zoundfire-kbs-250bk-12w-bluetooth-ipx6-negro
 audio,marca,nissei,Parlante Portatil Fujita Japan Emi 4 Bluetooth - Negro,75000,https://nissei.com/py/speaker-portatil-fujita-japan-emi-4-black-bt-3hs-bat
+audio,marca,nissei,Speaker Amazon Echo Dot 6ª Gen con Alexa+ - Agave Green,626000,https://nissei.com/py/speaker-amazon-echo-dot-6-gen-con-alexa-agave-green
 audio,marca,nissei,Speaker Amazon Echo Dot 6ª Gen con Alexa+ - Coral Pink,499000,https://nissei.com/py/speaker-amazon-echo-dot-6-gen-con-alexa-coral-pink
 audio,marca,nissei,Speaker Amazon Echo Dot 6ª Gen con Alexa+ - Glacier White,626000,https://nissei.com/py/speaker-amazon-echo-dot-6-gen-con-alexa-glacier-white
+audio,marca,nissei,Speaker Amazon Echo Dot 6ª Gen con Alexa+ - Graphite,499000,https://nissei.com/py/speaker-amazon-echo-dot-6-gen-con-alexa-graphite
 audio,marca,nissei,Speaker Amazon Echo Dot Max Alexa Smart - Amethyst,629000,https://nissei.com/py/speaker-amazon-echo-dot-max-alexa-smart-amethyst
 audio,marca,nissei,Speaker Amazon Echo Dot Max Alexa Smart Bluetooth - Glacier White,619000,https://nissei.com/py/speaker-amazon-echo-dot-max-alexa-smart-bluetooth-white
 audio,marca,nissei,Speaker Amazon Echo Dot Max Alexa Smart Bluetooth - Graphite,655000,https://nissei.com/py/speaker-amazon-echo-dot-max-alexa-smart-bluetooth-black
