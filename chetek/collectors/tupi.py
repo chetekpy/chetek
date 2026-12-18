@@ -44,6 +44,7 @@ CATEGORIAS_TUPI = {
     "heladeras": [209],
     "congeladores": [206],  # Congeladores y freezers (16/12/2026)
     "cocinas": [36, 202, 194],  # Cocinas y hornos (madre), microondas, lavavajillas (18/12/2026)
+    "pequenos": [39],  # Pequeños electrodomésticos de cocina (18/12/2026)
     "lavarropas": [191, 192, 193],  # automáticos, semiautomáticos, lavasecarropas
     "motos": [434],  # motos a combustión
     "sommiers": [393],

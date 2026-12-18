@@ -22,6 +22,8 @@ from .base import a_entero
 COLECCIONES = {"celulares": ["smartphones-1"], "televisores": ["televisores"], "heladeras": ["heladeras"],
                "congeladores": ["congeladores", "freezer"],  # 16/12/2026
                "cocinas": ["cocinas", "anafes", "hornos", "microondas", "campanac", "lavavajillas"],  # 18/12/2026
+               "pequenos": ["licuadoras", "mixer", "batidoras", "cafeteras", "extractores-y-exprimidores", "freidoras", "hervidoras",
+                            "mixtera-grill-sandwichera", "tostadoras"],  # 18/12/2026
                "lavarropas": ["lavarropas"], "motos": ["motos"], "sommiers": ["sommier"], "aires": ["aires"],
                "muebles": ["muebles"], "audio": ["audio"]}  # Inverfin "audio" (380 productos, 08/12/2026)
 

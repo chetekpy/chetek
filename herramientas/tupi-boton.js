@@ -2,7 +2,7 @@
 // de categoría de tupi.com.py que Stefan tiene abierta, y los copia para pegarlos en la planilla de Google.
 // No pide páginas por su cuenta ni toca nada del sitio.
 (function () {
-  var CATS = { 443: "celulares", 461: "televisores", 209: "heladeras", 206: "congeladores", 36: "cocinas", 183: "cocinas", 184: "cocinas", 202: "cocinas", 194: "cocinas", 191: "lavarropas", 192: "lavarropas",
+  var CATS = { 443: "celulares", 461: "televisores", 209: "heladeras", 206: "congeladores", 36: "cocinas", 183: "cocinas", 184: "cocinas", 202: "cocinas", 194: "cocinas", 39: "pequenos", 191: "lavarropas", 192: "lavarropas",
                193: "lavarropas", 434: "motos", 393: "sommiers", 9: "muebles", 464: "muebles", 178: "aires",
                439: "audio", 440: "audio", 441: "audio", 459: "audio" };
   // Sirve en cualquier página de Tupi con productos (categorías, búsquedas, filtros). Si la categoría es una de las

@@ -23,6 +23,8 @@ CATEGORIAS = {
     "cocinas": ["cocinas-a-gas-c12", "cocinas-combinadas-c123", "cocinas-electricas-c81", "cocinas-de-mesa-a-gas-c70",
                 "cocinas-de-mesa-combinadas-c50", "cocinas-de-mesa-electricas-c39", "hornos-electricos-c13", "microondas-c14",
                 "campanas-c46", "lavavajillas-c9"],  # 18/12/2026
+    "pequenos": ["batidoras-c53", "cafeteras-c7", "exprimidoras-c47", "freidoras-c73", "hervidoras-c76", "licuadoras-c6", "mixer-c69",
+                 "procesadoras-c67", "sandwicheras-c77", "pequenos-electrodomesticos-c269"],  # 18/12/2026
     "lavarropas": ["lavarropas-automaticas-c-frontal-c42", "lavarropas-automaticas-c-superior-c40", "lavarropas-semiautomaticas-c63"],
     "aires": ["aire-tipo-split-c56", "aire-tipo-portatil-c61"],
     "motos": ["motos-c283"],

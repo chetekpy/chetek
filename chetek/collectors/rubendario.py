@@ -31,6 +31,7 @@ CATEGORIAS_RD = {
     "heladeras": [53],      # Heladera
     "congeladores": [123],  # Refrigeración: están sueltos en la categoría madre (16/12/2026)
     "cocinas": [41],        # Cocina (18/12/2026)
+    "pequenos": [82, 83],   # Pequeños, Batidora (18/12/2026)
     "lavarropas": [52],     # Lavarropas y Secarropas
     "aires": [124],         # Aire acondicionado
     "sommiers": [114],      # Somier

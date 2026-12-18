@@ -61,7 +61,8 @@ LISTADOS = {
     "televisores": ["televisores"],
     "heladeras": ["heladeras"],
     "congeladores": ["congeladores"],  # 16/12/2026
-    "cocinas": ["cocinas", "microondas", "lavavajillas"],  # 18/12/2026
+    "cocinas": ["cocinas", "microondas", "lavavajillas", "hornos-elctricos", "campanas-de-cocina", "placas-de-cocinas", "empotrables-de-cocina"],
+    "pequenos": ["licuadoras", "batidoras", "amasadoras", "cafeteras-elctricas", "freidoras", "freidoras-de-aire", "productos-pequeos-de-cocina"],  # 18/12/2026
     "aires": ["acond-de-aire-tipo-pared"],
     "lavarropas": ["lavarropas", "lavasecarropas"],
     "motos": ["motonetas", "motos-de-125-cc-a-250-cc", "motos-cargo", "motos-trail"],

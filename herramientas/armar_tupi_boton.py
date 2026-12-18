@@ -71,6 +71,7 @@ CATEGORIAS = [
     ("Cocinas y hornos", "https://www.tupi.com.py/categoria/36/cocinas-y-hornos/"),
     ("Microondas", "https://www.tupi.com.py/categoria/202/microondas/"),
     ("Lavavajillas", "https://www.tupi.com.py/categoria/194/lavavajillas/"),
+    ("Pequeños electrodomésticos", "https://www.tupi.com.py/categoria/39/pequenos-electrodomesticos-de-cocina/"),
     ("Lavarropas automáticos", "https://www.tupi.com.py/categoria/191/lavarropas-automaticos/"),
     ("Lavarropas semiautomáticos", "https://www.tupi.com.py/categoria/192/lavarropas-semiautomaticos/"),
     ("Lavasecarropas", "https://www.tupi.com.py/categoria/193/lavasecarropas/"),
