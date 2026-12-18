@@ -31,6 +31,8 @@ CAT_SLUGS = {
     # Olier 163, 165, 166, 169, 172 y 173 (18/12/2026)
     "cocinas": re.compile(r"^(cocinas|encimeras|anafes|campanas|hornos(-electricos)?|lavavajillas|microondas)$"),
     # González Giménez 188-428, Olier 118-253, Electroban 324-702, Alex 64 (18/12/2026)
+    "ventiladores": re.compile(r"^(ventilacion|ventilador(es)?(-combinado|-de-(pie|techo|mesa|piso|pared))?|climatizadores)$"),
+    "limpieza": re.compile(r"^(aspirado-y-limpieza|aspiradoras(-convencionales|-de-mano|-a-bateria|-robot)?|planchas(-secas|-a-vapor|-de-mano|-verticales)?|vaporizador(es)?)$"),
     "pequenos": re.compile(r"^(batidoras?(-planetarias)?|cafeteras(-con-capsulas|-personales)?|freidoras?(-con-aceite|-electricas)?|air-fryers?|"
                            r"sandwicheras(-y-wafleras)?|tostador(as|es)(-y-sandwicheras)?|exprimidor(es|as)|extractor(es)?-de-jugos?|hervidoras(-electricas)?|"
                            r"licuadoras(-multiprocesadores-y-mixer)?|mixer|multiprocesador(es)?|procesador(as|es)|ollas-electricas|"

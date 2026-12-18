@@ -209,8 +209,9 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
 
     cocinas = {i: atributos_cocina(o.titulo, o.marca) for i, (o, a) in enumerate(zip(ofertas, attrs)) if a.categoria == "cocinas"}
     unir_cocinas(list(cocinas), cocinas, {i: ofertas[i].precio_contado for i in cocinas}, uf.union)
-    pequenos = {i: atributos_pequeno(o.titulo, o.marca) for i, (o, a) in enumerate(zip(ofertas, attrs)) if a.categoria == "pequenos"}
-    unir_pequenos(list(pequenos), pequenos, {i: ofertas[i].precio_contado for i in pequenos}, uf.union)
+    pequenos = {i: atributos_pequeno(o.titulo, o.marca) for i, (o, a) in enumerate(zip(ofertas, attrs)) if a.categoria in ("pequenos", "ventiladores", "limpieza")}
+    for c in ("pequenos", "ventiladores", "limpieza"):
+        unir_pequenos([i for i in pequenos if attrs[i].categoria == c], pequenos, {i: ofertas[i].precio_contado for i in pequenos}, uf.union)
 
     for (tipo, *_), idx in bloques.items():
         cmp = COMPARADORES[tipo]
@@ -264,7 +265,7 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
             nombre = f"{a.tipo} {marca} {modelo}"
         elif a.categoria == "cocinas" and (n := nombre_cocina([cocinas[i] for i in idx if i in cocinas])):
             nombre = n
-        elif a.categoria == "pequenos" and (n := nombre_pequeno([pequenos[i] for i in idx if i in pequenos])):
+        elif a.categoria in ("pequenos", "ventiladores", "limpieza") and (n := nombre_pequeno([pequenos[i] for i in idx if i in pequenos])):
             nombre = n
         else:
             nombre = Counter(ofertas[i].titulo for i in idx).most_common(1)[0][0]

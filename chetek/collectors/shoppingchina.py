@@ -19,6 +19,8 @@ CATEGORIAS = {
     "aires": ["electrodomesticos/aire-acondicionado"],
     "cocinas": [f"electrodomesticos/{c}" for c in ("cocina-empotrable", "cocina-espiral", "cocina-induccion", "cocina-infrarroja",
                                                     "horno-electrico", "microondas", "campana", "lavavajilla")],  # 18/12/2026
+    "ventiladores": ["electrodomesticos/ventilador"],  # 18/12/2026
+    "limpieza": [f"electrodomesticos/{c}" for c in ("aspirador-robot", "aspiradora", "plancha", "plancha-de-viaje")],
     "pequenos": [f"electrodomesticos/{c}" for c in (
         "licuadora", "licuadora-personal", "mixer", "batidora", "procesador-de-verduras", "air-fryer", "cafetera", "cafetera-c-moledor", "cafetera-express",
         "molino-de-cafe", "hervidora", "tostadora", "sandwichera", "waflera", "grill", "crepera", "omeletera", "arrocera", "olla-electrica",

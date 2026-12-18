@@ -28,6 +28,8 @@ CATEGORIAS_WOO = {
         "heladeras": [57],
         "congeladores": [64],  # 16/12/2026
         "cocinas": [62, 360, 361, 56, 371],  # cocinas, anafes, campanas, hornos y microondas, lavavajillas (18/12/2026)
+        "ventiladores": [204],  # 18/12/2026
+        "limpieza": [369, 372, 413],
         "pequenos": [51, 53, 77, 298, 354, 355, 356, 646],  # 18/12/2026
         "lavarropas": [54],
         "aires": [205],

@@ -33,6 +33,11 @@ SLUG_CATEGORIAS = {
         r"extractor-de-(aire|cocina)|depurador(a|es)?|purificador-de-cocina|placa-(infrarroja|vitroceramica|de-induccion|a-induccion|electrica)|"
         r"lavavajillas?|lava-vajillas?|lavaplatos)|"
         r"[a-z0-9]+-(microondas?|lavavajillas?|anafes?|cooktop))(-|$)", re.I),
+    # Ventiladores, aspiradoras y planchas de ropa (18/12/2026)
+    "ventiladores": re.compile(r"^(?!(kit|aspa|motor|control|soporte|base|rejilla|repuesto|combo|mini-ventilador-usb)s?-)([a-z0-9]+-){0,1}"
+                               r"(ventilador(es)?|turbo-?circulador|circulador(es)?|climatizador(es)?|enfriador-de-aire)(-|$)", re.I),
+    "limpieza": re.compile(r"^(?!(kit|bolsa|filtro|manguera|cepillo|accesorio|repuesto|combo|set|mesa|tabla|soporte)s?-)(?!.*-(pelo|cabello|hojas|bifera|grill|asar|sublima\w*)(-|$))"
+                           r"([a-z0-9]+-){0,2}(aspirador(a|as|es)?|planchas?|vaporizador(a|es)?|limpiador(a)?-a-vapor|mopa-a-vapor)(-|$)", re.I),
     # Pequeños electrodomésticos de cocina (18/12/2026)
     "pequenos": re.compile(
         r"^(?!(kit|juego|conjunto|combo|vaso|filtro|repuesto|accesorio|capsula|molde|tapa|soporte|set|jarra-(?!electrica|hervidora))s?-)"

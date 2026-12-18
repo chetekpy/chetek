@@ -102,6 +102,8 @@ PAGINAS_CATEGORIA = {
     "heladeras": ["/hogar/electrodomesticos.html", "/"],
     "congeladores": ["/hogar/electrodomesticos.html", "/"],  # 16/12/2026
     "cocinas": ["/hogar/electrodomesticos.html", "/"],  # 18/12/2026
+    "ventiladores": ["/hogar/electrodomesticos.html", "/"],  # 18/12/2026
+    "limpieza": ["/hogar/aspiradoras.html", "/hogar/electrodomesticos.html", "/"],
     "pequenos": ["/hogar/electrodomesticos.html", "/"],  # 18/12/2026
     "lavarropas": ["/hogar/electrodomesticos.html", "/"],
     "televisores": ["/hogar/electrodomesticos.html"],

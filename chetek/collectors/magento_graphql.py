@@ -37,6 +37,7 @@ CATEGORIAS_NISSEI = {"celulares": "287", "televisores": "258", "heladeras": "106
                     # cocinas, hornos, microondas, anafes, campanas, lavavajillas (18/12/2026)
                     "cocinas": ["722", "720", "708", "719", "938", "921"],
                     # cafeteras, licuadoras y mixers, batidoras, sandwicheras, jarras, otros procesadores, air fryer (18/12/2026)
+                    "ventiladores": "920", "limpieza": ["926", "1176"],  # 18/12/2026
                     "pequenos": ["707", "602", "709", "922", "711", "1511", "966"],
                     "muebles": "182",
                     "audio": ["146", "155", "150"]}  # auriculares, speakers, micro/minisystems (08/12/2026)  # muebles: sillas gamer (Nissei no vende otros muebles)

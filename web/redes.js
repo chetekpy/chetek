@@ -359,8 +359,8 @@
   // En Instagram y TikTok los enlaces del texto no se pueden tocar ("link en la bio/perfil");
   // en Facebook va el enlace completo con ?ref= para saber de dónde llegó cada registro.
   const enlace = (red) => `${(CFG.SITIO_URL || "").replace(/\/$/, "")}/?ref=${red}`;
-  const EMOJI = { heladeras: "🧊", congeladores: "🧊", cocinas: "🍳", pequenos: "☕", lavarropas: "🫧", televisores: "📺", celulares: "📱", motos: "🏍️", sommiers: "🛏️", muebles: "🛋️", aires: "❄️", audio: "🔊" };
-  const ETIQ_CAT = { heladeras: "#heladeras", congeladores: "#congeladores", cocinas: "#cocina", pequenos: "#electrodomesticos", lavarropas: "#lavarropas", televisores: "#smarttv", celulares: "#celulares",
+  const EMOJI = { heladeras: "🧊", congeladores: "🧊", cocinas: "🍳", pequenos: "☕", lavarropas: "🫧", limpieza: "🧹", ventiladores: "🌀", televisores: "📺", celulares: "📱", motos: "🏍️", sommiers: "🛏️", muebles: "🛋️", aires: "❄️", audio: "🔊" };
+  const ETIQ_CAT = { heladeras: "#heladeras", congeladores: "#congeladores", cocinas: "#cocina", pequenos: "#electrodomesticos", lavarropas: "#lavarropas", limpieza: "#hogar", ventiladores: "#ventiladores", televisores: "#smarttv", celulares: "#celulares",
     motos: "#motos", sommiers: "#sommier", muebles: "#muebles", aires: "#aireacondicionado", audio: "#audio" };
   let N_TIENDAS = 12;
   const semilla = (iso) => Math.floor(Date.parse(iso || "2026-01-01") / 864e5);
@@ -377,7 +377,7 @@
     return `👉 Compará gratis en ${donde}. Registrate con tu nombre y celular y mirá en qué tienda te conviene, al contado y en cuotas.`;
   }
   const aviso = () => `Precios de cada tienda${FECHA ? " al " + FECHA : ""}; pueden cambiar, confirmá antes de comprar.`;
-  const NUEVO = { heladeras: "una heladera nueva", congeladores: "un congelador nuevo", cocinas: "una cocina nueva", pequenos: "un electrodoméstico nuevo", lavarropas: "un lavarropas nuevo", televisores: "una tele nueva",
+  const NUEVO = { heladeras: "una heladera nueva", congeladores: "un congelador nuevo", cocinas: "una cocina nueva", pequenos: "un electrodoméstico nuevo", lavarropas: "un lavarropas nuevo", limpieza: "una aspiradora o plancha nueva", ventiladores: "un ventilador nuevo", televisores: "una tele nueva",
     celulares: "un celular nuevo", motos: "una moto nueva", sommiers: "un sommier nuevo", muebles: "muebles nuevos", aires: "un aire nuevo",
     audio: "un parlante nuevo" };
 

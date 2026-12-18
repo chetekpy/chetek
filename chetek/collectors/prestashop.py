@@ -31,6 +31,8 @@ CATEGORIAS = {
         "congeladores": ["electrodomesticos/heladeras-y-freezers/freezers-y-congeladores/"],  # 16/12/2026
         "cocinas": [f"electrodomesticos/cocina/{c}/" for c in ("cocinas", "anafes", "hornos-electricos", "microondas", "campanas")]
                    + ["electrodomesticos/lavado-y-secado/lavavajillas/"],  # 18/12/2026
+        "ventiladores": ["climatizacion/ventiladores/"],  # 18/12/2026
+        "limpieza": ["electrodomesticos/limpieza/aspiradoras/", "electrodomesticos/pequenos-electrodomesticos/planchas/"],
         "pequenos": [f"electrodomesticos/pequenos-electrodomesticos/{c}/" for c in
                      ("batidoras-y-mixers", "cafeteras", "exprimidores-y-extractores", "freidoras-de-aire", "hervidoras")],  # 18/12/2026
         "lavarropas": ["electrodomesticos/lavado-y-secado/lavarropas/", "electrodomesticos/lavado-y-secado/lavasecarropas/"],

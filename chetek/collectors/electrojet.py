@@ -62,6 +62,8 @@ LISTADOS = {
     "heladeras": ["heladeras"],
     "congeladores": ["congeladores"],  # 16/12/2026
     "cocinas": ["cocinas", "microondas", "lavavajillas", "hornos-elctricos", "campanas-de-cocina", "placas-de-cocinas", "empotrables-de-cocina"],
+    "ventiladores": ["ventiladores", "ventiladores-industriales"],  # 18/12/2026
+    "limpieza": ["aspiradoras-para-el-hogar", "planchas"],
     "pequenos": ["licuadoras", "batidoras", "amasadoras", "cafeteras-elctricas", "freidoras", "freidoras-de-aire", "productos-pequeos-de-cocina"],  # 18/12/2026
     "aires": ["acond-de-aire-tipo-pared"],
     "lavarropas": ["lavarropas", "lavasecarropas"],
