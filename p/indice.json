@@ -3003,6 +3003,10 @@
 "fecha": "2026-12-18",
 "nombre": "Cocina Mueller Decorato Vetro Gourmet 5 hornallas"
 },
+"cocina-mueller-fratello-4-hornallas": {
+"fecha": "2026-12-18",
+"nombre": "Cocina Mueller Fratello 4 hornallas"
+},
 "cocina-mueller-fratello-mfi4bb-4-hornallas": {
 "fecha": "2026-12-18",
 "nombre": "Cocina Mueller Fratello MFI4BB 4 hornallas"
@@ -8820,7 +8824,7 @@
 "nombre": "Samsung A04S 64GB"
 },
 "samsung-a05-64gb": {
-"fecha": "2026-12-03",
+"fecha": "2026-12-18",
 "nombre": "Samsung A05 64GB"
 },
 "samsung-a06-128gb": {
@@ -8903,9 +8907,17 @@
 "fecha": "2026-12-18",
 "nombre": "Samsung A37 5G 256GB"
 },
+"samsung-a37-5g-graygreen-256gb": {
+"fecha": "2026-12-18",
+"nombre": "Samsung A37 5G GRAYGREEN 256GB"
+},
 "samsung-a56-256gb": {
 "fecha": "2026-12-18",
 "nombre": "Samsung A56 256GB"
+},
+"samsung-a56-5g-256gb": {
+"fecha": "2026-12-18",
+"nombre": "Samsung A56 5G 256GB"
 },
 "samsung-a57-256gb": {
 "fecha": "2026-12-18",
@@ -8915,17 +8927,37 @@
 "fecha": "2026-12-18",
 "nombre": "Samsung A57 5G 256GB"
 },
+"samsung-a57-5g-6-7-awesome-256gb": {
+"fecha": "2026-12-18",
+"nombre": "Samsung A57 5G 6.7 AWESOME 256GB"
+},
 "samsung-a57-a576b-5g-6-7-awesome-256gb": {
 "fecha": "2026-12-18",
 "nombre": "Samsung A57 A576B 5G 6.7 AWESOME 256GB"
+},
+"samsung-s25-fe-5g-jetblack-128gb": {
+"fecha": "2026-12-18",
+"nombre": "Samsung S25 FE 5G JETBLACK 128GB"
 },
 "samsung-s25-fe-5g-sm-s731b-jetblack-128gb": {
 "fecha": "2026-12-18",
 "nombre": "Samsung S25 FE 5G SM S731B JETBLACK 128GB"
 },
+"samsung-s25-ultra-1024gb": {
+"fecha": "2026-12-18",
+"nombre": "Samsung S25 ULTRA 1024GB"
+},
+"samsung-s25-ultra-256gb": {
+"fecha": "2026-12-18",
+"nombre": "Samsung S25 ULTRA 256GB"
+},
 "samsung-s25-ultra-512gb": {
 "fecha": "2026-12-18",
 "nombre": "Samsung S25 ULTRA 512GB"
+},
+"samsung-s25-ultra-5g-512gb": {
+"fecha": "2026-12-18",
+"nombre": "Samsung S25 ULTRA 5G 512GB"
 },
 "samsung-s25-ultra-s938b-256gb": {
 "fecha": "2026-12-18",
@@ -8951,6 +8983,18 @@
 "fecha": "2026-12-18",
 "nombre": "Samsung S26 FE 256GB"
 },
+"samsung-s26-fe-5g-256gb": {
+"fecha": "2026-12-18",
+"nombre": "Samsung S26 FE 5G 256GB"
+},
+"samsung-s26-fe-5g-blueberry-256gb": {
+"fecha": "2026-12-18",
+"nombre": "Samsung S26 FE 5G BLUEBERRY 256GB"
+},
+"samsung-s26-fe-5g-pistacho-256gb": {
+"fecha": "2026-12-18",
+"nombre": "Samsung S26 FE 5G PISTACHO 256GB"
+},
 "samsung-s26-fe-5g-s741b-256gb": {
 "fecha": "2026-12-11",
 "nombre": "Samsung S26 FE 5G S741B 256GB"
@@ -8966,6 +9010,14 @@
 "samsung-s26-plus-256gb": {
 "fecha": "2026-12-18",
 "nombre": "Samsung S26 PLUS 256GB"
+},
+"samsung-s26-plus-5g-256gb": {
+"fecha": "2026-12-18",
+"nombre": "Samsung S26 PLUS 5G 256GB"
+},
+"samsung-s26-plus-5g-512gb": {
+"fecha": "2026-12-18",
+"nombre": "Samsung S26 PLUS 5G 512GB"
 },
 "samsung-s26-sm-s942b-5g-256gb": {
 "fecha": "2026-12-15",
@@ -10926,6 +10978,10 @@
 "xiaomi-redmi-note-14-128gb": {
 "fecha": "2026-12-18",
 "nombre": "Xiaomi REDMI NOTE 14 128GB"
+},
+"xiaomi-redmi-note-14-pro-256gb": {
+"fecha": "2026-12-18",
+"nombre": "Xiaomi REDMI NOTE 14 PRO 256GB"
 },
 "xiaomi-redmi-note-14-pro-8-256-256gb": {
 "fecha": "2026-12-18",
