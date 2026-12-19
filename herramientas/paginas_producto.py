@@ -59,6 +59,13 @@ def cuota(r: dict) -> tuple[int, int] | None:
     return (int(m.group(1)), int(m.group(2).replace(".", ""))) if m else None
 
 
+def titulo_google(nombre: str) -> str:
+    """<title> de la ficha: lo que se busca en Paraguay es "<modelo> precio paraguay". El de Facebook (og:title) sigue
+    con la cuota."""
+    largo = f"{nombre}: precio y cuotas en Paraguay | Chetek"
+    return largo if len(largo) <= 70 else f"{nombre}: precio en Paraguay"
+
+
 def _js(obj) -> str:
     return json.dumps(obj, ensure_ascii=False).replace("<", "\\u003c")
 
@@ -97,6 +104,7 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
         gancho = f"Cuotas desde {gs(p['cuota'][1])} por mes" if p["cuota"] else f"Desde {desde} al contado"
         (carpeta / "index.html").write_text(plantilla.substitute(
             titulo=html.escape(titulo),
+            titulo_google=html.escape(titulo_google(nombre)),
             nombre=html.escape(nombre),
             desde=html.escape(desde),
             gancho=html.escape(gancho),
