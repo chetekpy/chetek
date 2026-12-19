@@ -20,6 +20,7 @@ CATEGORIAS = {  # (título, en minúscula, "todos los" / "todas las")
     "sommiers": ("Sommiers", "sommiers", "todos los"), "muebles": ("Muebles", "muebles", "todos los"),
     "audio": ("Audio", "equipos de audio", "todos los"),
 }
+NOMBRE_GOOGLE = {"aires": "Aires acondicionados", "pequenos": "Electrodomésticos"}  # como se busca
 MAX_PRODUCTOS = 80
 
 
@@ -39,9 +40,11 @@ LARGO_TITULO = 60  # Google corta los títulos más largos (cuenta con " | Chete
 
 
 def titulo_categoria(titulo_cat: str, n_tiendas: int) -> str:
-    """Título de la página de categoría, sin " | Chetek". Si no entra en LARGO_TITULO, se quita "gratis"."""
-    titulo = f"{titulo_cat} en cuotas: compará {n_tiendas} tiendas gratis"
-    return titulo if len(titulo + " | Chetek") <= LARGO_TITULO else titulo.removesuffix(" gratis")
+    """Título de la página de categoría, sin " | Chetek". En Paraguay se busca "heladera precio paraguay" mucho más que
+    "heladera en cuotas" (Google Trends, 19/12). Si no entra en LARGO_TITULO, se quita la cantidad de tiendas."""
+    corto = f"{titulo_cat}: precios y cuotas en Paraguay"
+    titulo = f"{corto}, {n_tiendas} tiendas"
+    return titulo if len(titulo + " | Chetek") <= LARGO_TITULO else corto
 
 
 def _orden(x: dict):
@@ -60,7 +63,7 @@ def escribir_categorias(datos: Path, items: list[dict], sitio: str) -> list[str]
         tiendas = sorted({nombres.get(t, t) for x in lista for t in x["tiendas"]})
         cuotas = [x["cuota"][1] for x in lista if x["cuota"]]
         gancho = f"en cuotas desde {_gs(min(cuotas))} por mes" if cuotas else f"desde {_gs(min(min(x['precios']) for x in lista))}"
-        titulo = titulo_categoria(titulo_cat, len(tiendas))
+        titulo = titulo_categoria(NOMBRE_GOOGLE.get(cat, titulo_cat), len(tiendas))
         desc = (f"{titulo_cat} {gancho}. Compará gratis cuotas y precios de {len(lista)} productos en "
                 f"{len(tiendas)} tiendas de Paraguay: {', '.join(tiendas[:8])} y más.")
         url = f"{sitio}/cuotas/{cat}/"
@@ -93,7 +96,7 @@ def escribir_categorias(datos: Path, items: list[dict], sitio: str) -> list[str]
   <p>¿Dónde está la cuota más baja? Descubrilo gratis: comparamos cuotas y precios de las principales tiendas de Paraguay.</p>
 </div></header>
 <main class="cont">
-  <h1 class="titcat">{html.escape(titulo_cat)} en cuotas en Paraguay</h1>
+  <h1 class="titcat">{html.escape(NOMBRE_GOOGLE.get(cat, titulo_cat))}: precios y cuotas en Paraguay</h1>
   <p class="nota">{html.escape(titulo_cat)} {html.escape(gancho)}. Comparamos {len(lista)} {html.escape(minus)} en {len(tiendas)} tiendas por vos, gratis. Tocá {"una" if todos == "todas las" else "uno"} para ver en qué tienda te conviene.</p>
   <a class="btn" href="/?cat={cat}">Buscar entre {todos} {html.escape(minus)}</a>
   <div class="lista-cat">
