@@ -79,6 +79,13 @@ catálogo oficial de `tokyo.com.py` (de NGO, el importador) como referencia: lle
 código o por línea + tamaño (por ejemplo, todos los "Cecilia Inverter 8 kg" quedan juntos). Ese catálogo se actualiza
 a mano con `herramientas/referencia_tokyo.py` cuando Tokyo saca modelos nuevos (PR #50, 03/12/2026).
 
+**Celulares** (PR #138, 18/12/2026): la memoria se entiende como la escriba cada tienda ("4/128GB", "128/4GB", "4/128"). El
+código de Samsung ("A07 SM-A075M/DS") se ignora si el nombre del modelo también está en el título; los terminados en 6 (A176)
+son la versión 5G y no se mezclan con la común. "S26+" es el S26 Plus.
+
+**Varias ofertas en una misma tienda** (por ejemplo, un color cada una): se muestra la más barata con stock; a igual contado, la de
+cuota más baja. Una agotada solo aparece si la tienda no tiene otra.
+
 **Títulos no reconocidos.** `reporte/no-reconocidos.csv` (rama `datos`) lista las ofertas a las que les falta un
 dato para compararlas (marca, almacenamiento, medida o BTU), con la tienda y el título. El 08/12 eran 2.821, casi
 todas muebles sin marca.
