@@ -101,6 +101,7 @@ def limpiar(t: str) -> str:
     t = sin_acentos(html.unescape(t).lower())  # Nissei: "Tokyo 32&quot;"
     t = t.replace('"', " pulg ").replace("”", " pulg ").replace("″", " pulg ").replace("''", " pulg ")
     t = re.sub(r"\b(pro|max|ultra|note)\+", r"\1 plus", t)  # "Pro+" es otra versión
+    t = re.sub(r"\b(s\d{1,2})\+(?!\d)", r"\1 plus", t)  # "Galaxy S26+" no es el S26
     t = re.sub(r"(?<=\d),(?=\d)", ".", t)  # 1,40 -> 1.40
     t = re.sub(r"[()\[\],;:+|]", " ", t)
     t = re.sub(r"\bsuper\s*spuma\b", "superspuma", t)  # "Super Spuma" y "SUPERSPUMA" son la misma marca
@@ -133,6 +134,10 @@ def _memoria(t: str) -> tuple[Optional[int], Optional[int]]:
     if m:
         a, b = int(m.group(1)), int(m.group(2))
         return max(a, b), min(a, b)
+    # "128/4GB" (Bristol: "Honor X5C 128/4GB"): el almacenamiento primero y el "gb" solo en la RAM
+    m = re.search(r"\b(32|64|128|256|512)\s*/\s*([1-9]|1[0-9]|2[0-4])\s*gb\b", t)
+    if m:
+        return int(m.group(1)), int(m.group(2))
     # Sin "gb" al final: "4/128", "6gb/128", "4+128" (RAM hasta 24 y almacenamiento de los tamaños comunes)
     m = re.search(r"\b([1-9]|1[0-9]|2[0-4])\s*(?:gb)?\s*[/+]\s*(32|64|128|256|512)\b(?!\s*(?:mb|mp|mah|hz|w)\b)", t)
     if m:
@@ -367,6 +372,20 @@ def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
     return "otros"
 
 
+def _sin_codigo_samsung(t: str) -> str:
+    """"a07 sm-a075m/ds" -> "a07": el código repite el modelo. Solo se saca si el nombre comercial también está en el
+    título y coincide (A07 con A075, S25 con S938); si no, es el único dato del modelo y se deja.
+    Los códigos terminados en 6 son la versión 5G (A17 = A175, A17 5G = A176): si el título no lo dice, se agrega."""
+    def sacar(m):
+        if not re.search(rf"\b{m.group(1)}(?![a-z0-9])", t):
+            return m.group(0)
+        return " 5g " if m.group(2) == "6" and not re.search(r"\b5g\b", t) else " "
+    nuevo = re.sub(r"\b(?:sm[- ])?([aefm]\d{2})(\d)[a-z]{1,2}(?:/ds)?\b", sacar, t)
+    if re.search(r"\bs2\d\b", nuevo):
+        nuevo = re.sub(r"\b(?:sm[- ])?s[79]\d{2}[a-z]{1,2}(?:/ds)?\b", " ", nuevo)
+    return nuevo
+
+
 def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Optional[str] = None) -> Atributos:
     # "4+128" (RAM+almacenamiento) -> "4/128" antes de limpiar, que borra el "+"
     t = limpiar(re.sub(r"\b([1-9]|1[0-6])\s*\+\s*(32|64|128|256|512)\b", r"\1/\2", titulo))
@@ -440,6 +459,11 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
         quitar |= {"frameless", "chromecast", "cromecast", "incluido", "integrado", "wifi", "bluetooth", "hdmi", "usb",
                    "c", "in", "mod", "5.0", str(pulg)}
     quitar |= {str(y) for y in range(2018, 2031)}
+    if cat == "celulares":
+        # La memoria sin "gb" ("4/128", "6gb/128") y el código de Samsung ("SM-A075M/DS", "A075M" = A07) no son el modelo
+        t = re.sub(r"\b([1-9]|1[0-9]|2[0-4])\s*(?:gb)?\s*/\s*(32|64|128|256|512)\b(?!\s*gb)", " ", t)
+        if m == "samsung":
+            t = _sin_codigo_samsung(t)
     t2 = re.sub(r"\b\d+\s*(gb|tb)\b|\b\d+\s*/\s*\d+\s*gb\b|\b\d{2,3}\s*pulg\b|/", " ", t)
     # medidas primero ("160 x 200cm", "1,40 x 1,90"), después las unidades sueltas
     t2 = re.sub(r"\b\d(?:[.,]\d{1,2})?\s*(?:cm|mts?|m)?\s*x\s*\d(?:[.,]\d{1,2})?(?:\s*(?:cm|mts?|m))?\b|"
