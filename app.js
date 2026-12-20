@@ -390,7 +390,7 @@
       id: idRegistro,
       nombre, celular: cel, alertas: "si", acepto: "si", gtoken: f.gtoken ? f.gtoken.value : "",
       producto: pendiente ? (buscar(pendiente.dataset.id) || {}).nombre || "" : "",
-      origen, politica: "v6-2026-12",
+      origen, politica: "v7-2026-12",
     });
     try {
       // Se espera hasta 4 segundos la confirmación y se muestran los precios igual; el envío sigue de fondo y, si no se
