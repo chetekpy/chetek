@@ -119,6 +119,10 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
   alertas: No" en la planilla) **no** recibe WhatsApp.
 - Desde el 07/12/2026 (política **v5**, PR #72) la web no nombra a Workin: la política dice "Chetek y los demás
   servicios del grupo". No cambia el uso de los datos, así que nadie tiene que aceptar de nuevo.
+- Desde el 20/12/2026 (política **v7**) dice que otros servicios del grupo pueden tener acuerdos comerciales con tiendas, y que
+  los datos se pasan a una tienda solo si la persona pide comprar o consultar un crédito ahí. **Amplía el uso:** a quien figure
+  con v6 o anterior en la planilla hay que pedirle permiso antes de pasar sus datos a una tienda. El formulario de Meta sigue
+  anotando v6 (`POLITICA_FORM`) hasta que se arme uno nuevo.
 - **Llegada desde un correo** (17/12/2026): `?registro=1&n=<nombre y apellido>&ref=correo-<tanda>-<código>` abre el
   registro enseguida con el nombre ya escrito; la persona solo pone su celular y toca el botón (la aceptación sigue
   debajo del botón, sin casilla). `n` y `registro` se borran de la dirección. Imagen del correo:
