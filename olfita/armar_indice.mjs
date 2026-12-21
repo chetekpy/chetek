@@ -1,0 +1,92 @@
+// Arma la tabla de productos de Olfita con los mismos CSV y el mismo código que la web (web/datos.js): mismos precios,
+// mismas tiendas y mismo orden.
+// Uso: node olfita/armar_indice.mjs <carpeta con comparacion.csv, exclusivas.csv e info.json> <salida.sql>
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import vm from "node:vm";
+import { normal, sinUnidades, gs } from "./src/texto.js";
+
+const LARGO_MAX = 3800; // WhatsApp corta en 4.096 caracteres; queda lugar para el saludo y el cierre.
+
+export async function leerWeb(carpeta) {
+  const leer = async (ruta) => {
+    const txt = readFileSync(join(carpeta, ruta.split("/").pop()), "utf8");
+    return {
+      ok: true, headers: { get: () => (ruta.endsWith("json") ? "application/json" : "text/csv") },
+      text: async () => txt, json: async () => JSON.parse(txt),
+    };
+  };
+  const window = {};
+  vm.runInNewContext(readFileSync(new URL("../web/datos.js", import.meta.url), "utf8"), { window, fetch: leer });
+  const { prods, unicas, fecha } = await window.ChetekDatos.cargar();
+  const solas = await unicas;
+  if (prods.length < 500 || !solas.length || !fecha) {
+    throw new Error(`Datos incompletos: ${prods.length} comparables, ${solas.length} de una tienda, fecha ${fecha}`);
+  }
+  return { D: window.ChetekDatos, productos: [...prods, ...solas], fecha };
+}
+
+const nCuotas = (o) => (/(\d+)\s*x/i.exec(o.cuota || "") || [])[1] || "";
+
+// Lo que se ve sin registro, igual que en la web: nunca la tienda; si la vende una sola, tampoco el precio.
+export function gancho(p) {
+  if (p.unica) return "";
+  return p.cuotaGancho ? `desde ${p.cuotaGancho.n} × ${gs(p.cuotaGancho.monto)}` : `desde ${gs(p.desde)} al contado`;
+}
+
+// La comparación completa, ya escrita: solo se manda a quien se registró.
+export function detalle(p, D, fecha) {
+  const linea = (o, i, conEnlace) => {
+    const cuota = o.conTarjeta ? `${nCuotas(o)} cuotas sin intereses con tarjeta${o.bancos ? " " + D.listaO(o.bancos) : " de banco"}`
+      : o.tieneCuotas ? o.cuota.replace(" x ", " × ") : "sin cuotas";
+    return `${i + 1}. *${o.tiendaNombre}*${o.sinStock ? " (sin stock)" : ""}: ${gs(o.contado)} contado · ${cuota}${conEnlace && o.url ? "\n" + o.url : ""}`;
+  };
+  const arriba = [`*${p.nombre}*`];
+  if (!p.unica && p.cuotaGancho) {
+    arriba.push(`Cuota más baja: ${p.cuotaGancho.n} × ${gs(p.cuotaGancho.monto)} en ${p.cuotaGancho.oferta.tiendaNombre}`);
+  }
+  if (!p.unica) arriba.push(`Más barato al contado: ${gs(p.mejorContado.contado)} en ${p.dondeContado}`);
+  const abajo = `Precios del ${D.fechaLinda(fecha).slice(0, 5)}. Confirmalos en la tienda antes de comprar.`;
+  const armar = (enlaces) => [arriba.join("\n"), p.ofertas.map((o, i) => linea(o, i, enlaces)).join("\n"), abajo].join("\n\n");
+  const completo = armar(true);
+  if (completo.length <= LARGO_MAX) return completo;
+  const corto = armar(false);
+  if (corto.length > LARGO_MAX) throw new Error(`Comparación demasiado larga: ${p.nombre}`);
+  return corto;
+}
+
+export function armarSQL({ D, productos, fecha }) {
+  const t = (s) => "'" + String(s).replace(/'/g, "''") + "'";
+  const palabras = (s) => ` ${sinUnidades(normal(s).split(" ")).join(" ")} `;
+  const filas = productos.map((p) => "(" + [
+    t(p.id), t(p.nombre), t(p.categoria), p.ofertas.length, p.mejorContado.contado,
+    p.cuotaGancho && !p.unica ? p.cuotaGancho.monto : "NULL",
+    t(gancho(p)), t(detalle(p, D, fecha)), t(palabras(p.nombre)), t(palabras(p.texto)),
+  ].join(",") + ")");
+  const sql = [
+    "DROP TABLE IF EXISTS productos_nuevos;",
+    "CREATE TABLE productos_nuevos (id TEXT PRIMARY KEY, nombre TEXT, categoria TEXT, tiendas INTEGER, contado INTEGER, cuota INTEGER, gancho TEXT, detalle TEXT, pal_nombre TEXT, pal_texto TEXT) WITHOUT ROWID;",
+  ];
+  // D1 acepta hasta 100 KB por instrucción.
+  let lote = [], largo = 0;
+  const soltar = () => {
+    if (lote.length) sql.push("INSERT INTO productos_nuevos VALUES\n" + lote.join(",\n") + ";");
+    lote = []; largo = 0;
+  };
+  for (const f of filas) {
+    const n = Buffer.byteLength(f) + 2;
+    if (largo + n > 90000) soltar();
+    lote.push(f); largo += n;
+  }
+  soltar();
+  // Se cambia todo junto al final: mientras carga, Olfita sigue contestando con los precios anteriores.
+  sql.push("DROP TABLE IF EXISTS productos;", "ALTER TABLE productos_nuevos RENAME TO productos;");
+  return sql.join("\n") + "\n";
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const datos = await leerWeb(process.argv[2]);
+  writeFileSync(process.argv[3], armarSQL(datos));
+  console.log(`${datos.productos.length} productos, precios del ${datos.fecha}`);
+}
