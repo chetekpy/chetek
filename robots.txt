@@ -4,4 +4,4 @@ Disallow: /historial/
 Disallow: /tupi-boton.html
 Disallow: /tupi/
 
-Sitemap: https://chetek.pages.dev/p/sitemap.xml
+Sitemap: https://chetekcompara.com/p/sitemap.xml
