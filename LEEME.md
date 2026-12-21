@@ -133,6 +133,12 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
   (`chetek.pages.dev` no servía; desde el 21/12 hay dominio propio, `chetekcompara.com`, todavía sin autenticar para correo). Decisión de Stefan (18/12): los correos a los registrados también salen por Gmail + Apps Script.
 - En esta computadora está instalado `gh` (GitHub CLI), conectado con la cuenta chetekpy, para abrir pull requests.
 
+## Escribile a Olfita (WhatsApp)
+
+- Bot que contesta el WhatsApp de Chetek con los mismos precios, tiendas y orden que la web. Está en `olfita/` (ver `olfita/LEEME.md`).
+- **Al 21/12/2026: construido y probado con mensajes simulados; todavía sin número ni botón en la web.**
+- Regla: completamente gratis o no se usa (planes gratis de Cloudflare y de Meta, sin tarjeta cargada).
+
 ## Google (Search Console)
 
 - **Dirección oficial desde el 21/12/2026: `https://chetekcompara.com`** (Cloudflare, cuenta chetekpy). `chetek.pages.dev` redirige ahí. Falta darla de alta en Google Search Console.
