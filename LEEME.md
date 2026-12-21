@@ -130,11 +130,12 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
   Se mandan desde chetekpy@gmail.com con `registro/correos.gs` (proyecto de Apps Script "Chetek correos" + planilla
   "Chetek correos"): 100 por día desde el primero (pedido de Stefan, 17/12), de 8 a 20 h; se pausa solo si más del 10 % son direcciones inexistentes (las casillas llenas no cuentan); para seguir hay que correr `reanudar()`. Brevo (cuenta de
   Chetek creada el 17/12) no se usa: pide certificar consentimiento previo y Chetek no tiene dominio propio para autenticarlo
-  (`chetek.pages.dev` no sirve). Decisión de Stefan (18/12): los correos a los registrados también salen por Gmail + Apps Script.
+  (`chetek.pages.dev` no servía; desde el 21/12 hay dominio propio, `chetekcompara.com`, todavía sin autenticar para correo). Decisión de Stefan (18/12): los correos a los registrados también salen por Gmail + Apps Script.
 - En esta computadora está instalado `gh` (GitHub CLI), conectado con la cuenta chetekpy, para abrir pull requests.
 
 ## Google (Search Console)
 
+- **Dirección oficial desde el 21/12/2026: `https://chetekcompara.com`** (Cloudflare, cuenta chetekpy). `chetek.pages.dev` redirige ahí. Falta darla de alta en Google Search Console.
 - `chetek.pages.dev` está en Google Search Console. El sitemap es `p/sitemap.xml` (624 páginas, enviado el
   04/12/2026); `robots.txt` lo nombra.
 - El 05/12/2026 Search Console todavía decía "No se ha podido obtener" para el sitemap. El sitemap funciona (200,

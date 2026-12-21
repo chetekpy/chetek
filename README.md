@@ -108,7 +108,7 @@ antes de su horario.
   TikTok y YouTube Shorts.
 - **09:00, 12:00, 17:00 y 20:00**: publica lo que no esté rechazado (Facebook: fotos y video; Instagram:
   carrusel o foto y Reel). El resultado llega por Telegram.
-- Las piezas quedan en `redes/<fecha>/` de la rama `datos` (las sirve chetek.pages.dev para que Meta baje las
+- Las piezas quedan en `redes/<fecha>/` de la rama `datos` (las sirve chetekcompara.com para que Meta baje las
   imágenes) y se borran a los 10 días.
 - Secretos del repositorio: `TELEGRAM_TOKEN` (bot), `META_TOKEN` (usuario del sistema chetek-n8n) y, opcional,
   `TELEGRAM_CHAT_ID`. Sin este último, el primer chat que le manda `/start` al bot queda como el de aprobaciones.

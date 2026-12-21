@@ -4,7 +4,7 @@
   python herramientas/redes_auto.py aprobar CARPETA_DATOS   # lee los botones de Telegram y publica en Facebook e Instagram
   python herramientas/redes_auto.py resumen CARPETA_DATOS   # resumen semanal con metas (sale solo los lunes con "generar")
 
-CARPETA_DATOS es la rama `datos` (la que sirve chetek.pages.dev). Las piezas se guardan en redes/<id>/
+CARPETA_DATOS es la rama `datos` (la que sirve chetekcompara.com). Las piezas se guardan en redes/<id>/
 para que Facebook e Instagram puedan bajar las imágenes desde la página pública.
 
 Variables de entorno: TELEGRAM_TOKEN, META_TOKEN y (opcional) TELEGRAM_CHAT_ID.
@@ -162,17 +162,17 @@ PLANTILLAS_IG = [
     "{e} {nombre}, desde {desde}.\n\nEstá en {n} tiendas de Paraguay y no en todas sale lo mismo. "
     "¿En cuál te conviene? Miralo gratis en el link de la bio.\n\n{aviso}\n\n#Paraguay {tag}",
     "¿Tenés en la mira {nombre}? {e}\n\nAntes de decidir, mirá esto: hay desde {desde}. Comparamos {n} tiendas, al "
-    "contado y en cuotas.\n\nEntrá desde nuestro perfil a chetek.pages.dev.\n\n{aviso}\n\n{tag} #Chetek",
+    "contado y en cuotas.\n\nEntrá desde nuestro perfil a chetekcompara.com.\n\n{aviso}\n\n{tag} #Chetek",
     "Desde {desde} 👀\n\nEs lo más bajo que vimos para {nombre}. Olfita ya sabe en qué tienda está, y te lo "
     "cuenta gratis: link en la bio.\n\n{aviso}\n\n#cuotas {tag}",
     "{n} tiendas, un mismo producto: {nombre} {e}\n\nEl más bajo arranca en {desde}. Guardá esta publicación y compará "
-    "antes de salir a comprar, en chetek.pages.dev.\n\n{aviso}\n\n#PreciosParaguay {tag}",
+    "antes de salir a comprar, en chetekcompara.com.\n\n{aviso}\n\n#PreciosParaguay {tag}",
     "Lupi puso la lupa en {nombre} 🔎\n\nRevisó {n} tiendas y encontró desde {desde}. La tienda, en el link del "
     "perfil.\n\n¿Qué producto querés que busque?\n\n{aviso}\n\n{tag} #Paraguay",
     "{e} Dato para quien anda buscando {nombre}: hay desde {desde}.\n\nPasáselo a esa persona. La comparación completa "
     "es gratis y está en nuestra bio.\n\n{aviso}\n\n#Asuncion {tag}",
     "¿Cuánto pagarías por {nombre}?\n\nEncontramos desde {desde} {e} Contanos en los comentarios si viste "
-    "otro precio.\n\nComparamos {n} tiendas en chetek.pages.dev.\n\n{aviso}\n\n{tag} #Chetek #Paraguay",
+    "otro precio.\n\nComparamos {n} tiendas en chetekcompara.com.\n\n{aviso}\n\n{tag} #Chetek #Paraguay",
 ]
 
 
@@ -194,7 +194,7 @@ def textos_pieza(p: dict, formato: str, enlace: str, fecha_linda: str, k: int = 
         "facebook": f"{e} {p['nombre']} desde {_desde(p)} 👉 {enlace}\n\n{cuerpo.split(chr(10), 2)[2]}\n\n{cierre}\n\n"
                     f"{_aviso(fecha_linda)}\n\nMiralo gratis 👇\n{enlace}",
         "instagram": texto_ig(p, fecha_linda, k),
-        "tiktok": f"{cuerpo}\n\n👆 Link en el perfil: miralo gratis en chetek.pages.dev\n\n{_aviso(fecha_linda)}\n\n"
+        "tiktok": f"{cuerpo}\n\n👆 Link en el perfil: miralo gratis en chetekcompara.com\n\n{_aviso(fecha_linda)}\n\n"
                   f"{tags} #fyp",
     }
 
@@ -204,10 +204,10 @@ def textos_carrusel(productos: list[dict], fecha_linda: str) -> dict:
     cuerpo = (f"Los precios de esta semana ✅ Comprá inteligente: Chetek compara las principales tiendas de Paraguay "
               f"por vos.\n\n{lista}\n\n¿En qué tienda está cada uno, al contado y en cuotas? Miralo gratis.")
     return {
-        "instagram": f"{BIO}: miralo gratis en chetek.pages.dev\n\n{cuerpo}\n\n📌 Guardalo para cuando vayas a comprar."
+        "instagram": f"{BIO}: miralo gratis en chetekcompara.com\n\n{cuerpo}\n\n📌 Guardalo para cuando vayas a comprar."
                      f"\n\n{_aviso(fecha_linda)}\n\n#Paraguay #ofertas #Chetek\n\n{BIO}",
-        "facebook": f"Los precios de esta semana 👉 https://chetek.pages.dev/?ref=facebook\n\n{cuerpo}\n\n"
-                    f"{_aviso(fecha_linda)}\n\nhttps://chetek.pages.dev/?ref=facebook",
+        "facebook": f"Los precios de esta semana 👉 https://chetekcompara.com/?ref=facebook\n\n{cuerpo}\n\n"
+                    f"{_aviso(fecha_linda)}\n\nhttps://chetekcompara.com/?ref=facebook",
     }
 
 
@@ -866,7 +866,7 @@ def publicar_marca(base, chat, ahora, publicar_fn=None):
     if mid != MARCA_ID and turno == SECRETO_IG_HORA and ahora.weekday() == SECRETO_IG_DIA:
         pieza["imagen_ig"] = f"{SITIO}/m/{mid}/ig.jpg"
         pieza["textos"]["instagram"] = ("🤫 Psst… solo para cazadores de ofertas.\n\nComparamos contado y cuotas de "
-                                        "las principales tiendas de Paraguay, gratis.\n\n👉 Entrá a chetek.pages.dev "
+                                        "las principales tiendas de Paraguay, gratis.\n\n👉 Entrá a chetekcompara.com "
                                         "(link en la bio)\n\n#Paraguay #ofertas #cuotas #Asuncion")
     hechos, errores = publicar_fn(pieza, base)
     print(f"Marca {hora}: {hechos or errores}")

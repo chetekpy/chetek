@@ -19,7 +19,7 @@ from string import Template
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from paginas_categoria import CATEGORIAS, escribir_categorias  # noqa: E402
 
-SITIO = "https://chetek.pages.dev"
+SITIO = "https://chetekcompara.com"
 PLANTILLA = Path(__file__).resolve().parent / "plantilla_producto.html"
 
 
