@@ -135,8 +135,9 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
 
 ## Google (Search Console)
 
-- **Dirección oficial desde el 21/12/2026: `https://chetekcompara.com`** (Cloudflare, cuenta chetekpy). `chetek.pages.dev` redirige ahí. Falta darla de alta en Google Search Console.
-- `chetek.pages.dev` está en Google Search Console. El sitemap es `p/sitemap.xml` (624 páginas, enviado el
+- **Dirección oficial desde el 21/12/2026: `https://chetekcompara.com`** (Cloudflare, cuenta chetekpy). `chetek.pages.dev` redirige ahí. Ya está dada de alta y verificada en Google Search Console (21/12, con chetekpy@gmail.com): no borrar de Cloudflare
+  el registro TXT de verificación.
+- `chetek.pages.dev` (dirección vieja) también está en Google Search Console. El sitemap es `p/sitemap.xml` (624 páginas, enviado el
   04/12/2026); `robots.txt` lo nombra.
 - El 05/12/2026 Search Console todavía decía "No se ha podido obtener" para el sitemap. El sitemap funciona (200,
   XML válido): es la demora normal de la primera lectura. Si sigue así después del 12/12, borrarlo y volver a enviarlo.
