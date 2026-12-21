@@ -1,0 +1,211 @@
+// Pruebas de Olfita con los datos reales de la web, sin WhatsApp, sin internet y sin instalar nada.
+// Antes: copiar comparacion.csv, exclusivas.csv e info.json de la rama datos (reporte/) a datos-prueba/.
+import { test, before, beforeEach } from "node:test";
+import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
+import { leerWeb, armarSQL } from "../armar_indice.mjs";
+import { buscar, palabras, tope } from "../src/buscar.js";
+import { leerPermiso } from "../src/charla.js";
+import olfita from "../src/index.js";
+import { PEDIDOS } from "./pedidos.mjs";
+
+// La misma forma de uso que D1, sobre SQLite.
+function comoD1(sqlite) {
+  const prepare = (sql) => {
+    const con = (v) => ({
+      bind: (...x) => con(x),
+      all: async () => ({ results: sqlite.prepare(sql).all(...v) }),
+      first: async () => sqlite.prepare(sql).get(...v) ?? null,
+      run: async () => ({ meta: { changes: Number(sqlite.prepare(sql).run(...v).changes) } }),
+    });
+    return con([]);
+  };
+  return { prepare, batch: async (l) => { const r = []; for (const s of l) r.push(await s.all()); return r; } };
+}
+
+const YO = "595981123456", SECRETO = "secreto-de-prueba";
+let web, sqlite, env, enviados, planilla, planillaAnda, n = 0;
+
+before(async () => {
+  web = await leerWeb(new URL("../../datos-prueba", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1").replaceAll("%20", " "));
+  sqlite = new DatabaseSync(":memory:");
+  sqlite.exec(readFileSync(new URL("../esquema.sql", import.meta.url), "utf8"));
+  sqlite.exec(armarSQL(web));
+});
+
+beforeEach(() => {
+  sqlite.exec("DELETE FROM personas; DELETE FROM mensajes; DELETE FROM uso;");
+  enviados = []; planilla = []; planillaAnda = true;
+  env = { DB: comoD1(sqlite), META_APP_SECRET: SECRETO, META_TOKEN: "x", META_VERIFICACION: "v", META_NUMERO_ID: "1", META_VERSION: "v27.0", REGISTRO_URL: "https://planilla.test/", POLITICA: "v8", TOPE_MES: "1000", TOPE_BOTON: "900", TOPE_PERSONA: "20" };
+  globalThis.fetch = async (url, op) => {
+    if (String(url).startsWith("https://graph.facebook.com/")) { enviados.push(JSON.parse(op.body)); return new Response("{}"); }
+    if (url === env.REGISTRO_URL) {
+      if (!planillaAnda) return new Response("caída", { status: 500 });
+      planilla.push(Object.fromEntries(op.body)); return new Response("ok");
+    }
+    throw new Error("Pedido inesperado: " + url);
+  };
+});
+
+async function mandar(texto, { de = YO, id = `m${++n}`, tipo = "text", firma } = {}) {
+  const cuerpo = JSON.stringify({ entry: [{ changes: [{ value: { metadata: { phone_number_id: "1" }, messages: [{ from: de, id, type: tipo, ...(tipo === "text" ? { text: { body: texto } } : {}) }] } }] }] });
+  const tareas = [];
+  const r = await olfita.fetch(new Request("https://o.test/whatsapp", { method: "POST", body: cuerpo, headers: { "x-hub-signature-256": firma ?? "sha256=" + createHmac("sha256", SECRETO).update(cuerpo).digest("hex") } }), env, { waitUntil: (p) => tareas.push(p) });
+  await Promise.all(tareas);
+  return { estado: r.status, texto: enviados.at(-1)?.text.body };
+}
+const registros = () => planilla.filter((p) => p.acepto === "si");
+const TIENDAS = () => Object.values(web.D.TIENDAS);
+
+test("cada comparación tiene las mismas tiendas, precios y orden que la web", () => {
+  const filas = new Map(sqlite.prepare("SELECT id, detalle, gancho FROM productos").all().map((f) => [f.id, f]));
+  assert.equal(filas.size, web.productos.length);
+  for (const p of web.productos) {
+    const { detalle, gancho } = filas.get(p.id);
+    const lineas = detalle.split("\n").filter((l) => /^\d+\. \*/.test(l));
+    assert.equal(lineas.length, p.ofertas.length, p.nombre);
+    p.ofertas.forEach((o, i) => {
+      assert.ok(lineas[i].startsWith(`${i + 1}. *${o.tiendaNombre}*${o.sinStock ? " (sin stock)" : ""}: Gs. `), `${p.nombre}: ${lineas[i]}`);
+      assert.equal(+/Gs\. ([\d.]+) contado/.exec(lineas[i])[1].replaceAll(".", ""), Math.round(o.contado));
+      if (!o.conTarjeta && o.tieneCuotas) assert.ok(lineas[i].includes(o.cuota.replace(" x ", " × ")));
+    });
+    assert.ok(detalle.length <= 3800);
+    if (p.unica) assert.equal(gancho, "");
+  }
+});
+
+test("30 pedidos reales encuentran lo que corresponde, sin IA", async () => {
+  assert.equal(PEDIDOS.length, 30);
+  const fallas = [];
+  for (const [pedido, espera] of PEDIDOS) {
+    const r = await buscar(env.DB, pedido, null);
+    const nombres = r.filas.map((f) => f.nombre);
+    const bien = espera === null ? !nombres.length : nombres.length && nombres.every((x) => espera.test(x));
+    if (!bien) fallas.push(`${pedido} -> ${nombres.join(" | ") || "nada"}`);
+  }
+  assert.deepEqual(fallas, []);
+});
+
+test("una charla completa: muestra la cuota sin la tienda, pide permiso, registra y compara", async () => {
+  const p = web.productos.find((x) => !x.unica && x.cuotaGancho && x.ofertas.length >= 5);
+  let r = await mandar(`Hola Olfita, busco ${p.nombre}`);
+  assert.match(r.texto, /^¡Hola! Soy Olfita 🐾/);
+  assert.doesNotMatch(r.texto, /asistente|virtual/i);
+  if (/Respondé con el número/.test(r.texto)) r = await mandar("1");
+  assert.match(r.texto, /0981 123 456/);
+  for (const t of TIENDAS()) assert.ok(!r.texto.includes(t), `Mostró la tienda ${t} sin registro`);
+  assert.equal(registros().length, 0);
+  r = await mandar("si, soy marta gómez");
+  assert.match(r.texto, /^¡Gracias, Marta Gómez!/);
+  assert.match(r.texto, /1\. \*/);
+  assert.equal(registros().length, 1);
+  assert.deepEqual({ ...registros()[0], id: 0, producto: 0 }, { celular: YO, origen: "olfita-whatsapp", nombre: "Marta Gómez", producto: 0, alertas: "si", acepto: "si", politica: "v8", id: 0 });
+  r = await mandar(`${p.nombre}`);
+  assert.doesNotMatch(r.texto, /aceptás/);
+});
+
+test("solo un sí claro es permiso", () => {
+  for (const t of ["Sí, soy Marta", "si soy marta", "Si acepto, me llamo Marta", "dale, marta", "SI. MARTA", "acepto soy Marta", "Sí! Marta 👍"]) assert.deepEqual([leerPermiso(t).si, leerPermiso(t).nombre], [true, "Marta"], t);
+  for (const t of ["si", "Sí!", "acepto", "dale 👍", "ok gracias"]) assert.deepEqual(leerPermiso(t), { si: true }, t);
+  for (const t of ["Marta", "soy Marta"]) assert.equal(leerPermiso(t).si, false, t);
+  for (const t of ["si tienen el a26?", "si tienen el a26", "si pero no quiero que me llamen", "si no me escriben", "sino nada", "siempre", "bueno y cuanto sale", "?", "claro el celular", "si quiero ver", "no se"]) assert.ok(!(leerPermiso(t).si && leerPermiso(t).nombre) && !leerPermiso(t).si, t);
+  for (const t of ["no", "No, gracias", "no acepto"]) assert.deepEqual(leerPermiso(t), { no: true }, t);
+});
+
+async function hastaPermiso(de = YO) {
+  const p = web.productos.find((x) => !x.unica && x.cuotaGancho && x.ofertas.length >= 5);
+  let r = await mandar(`busco ${p.nombre}`, { de });
+  if (/Respondé con el número/.test(r.texto)) r = await mandar("1", { de });
+  return r;
+}
+
+test("sin permiso no se registra: no, nombre solo, sí sin nombre", async () => {
+  await hastaPermiso();
+  assert.match((await mandar("Marta")).texto, /Me falta tu permiso/);
+  assert.equal(registros().length, 0);
+  assert.match((await mandar("si")).texto, /¡Gracias, Marta!/);
+  assert.equal(registros().length, 1);
+  await hastaPermiso("595971000001");
+  assert.match((await mandar("no gracias", { de: "595971000001" })).texto, /no guardo nada/);
+  await hastaPermiso("595971000002");
+  assert.match((await mandar("si", { de: "595971000002" })).texto, /¿Cómo te llamás\?/);
+  assert.equal(registros().length, 1);
+  assert.match((await mandar("pedro", { de: "595971000002" })).texto, /¡Gracias, Pedro!/);
+  assert.equal(registros().length, 2);
+});
+
+test("en vez del permiso, otra búsqueda", async () => {
+  await hastaPermiso();
+  assert.doesNotMatch((await mandar("samsung")).texto, /Samsung!/);
+  assert.equal(registros().length, 0);
+});
+
+test("celular de otro país: muestra la cuota, no pide datos", async () => {
+  assert.match((await hastaPermiso("5491122223333")).texto, /solo a celulares de Paraguay/);
+});
+
+test("baja, borrar datos, persona, robot, audio y otros temas", async () => {
+  await hastaPermiso(); await mandar("si, soy marta");
+  assert.match((await mandar("BAJA")).texto, /no te van a contactar más/);
+  assert.match(planilla.at(-1).producto, /BAJA/);
+  assert.equal(sqlite.prepare("SELECT baja FROM personas").get().baja, 1);
+  assert.doesNotMatch((await mandar("avisame si baja el precio de la heladera")).texto, /no te van a contactar/);
+  assert.match((await mandar("quiero que borren mis datos")).texto, /borré tus datos/);
+  assert.deepEqual({ ...sqlite.prepare("SELECT nombre, registrada FROM personas").get() }, { nombre: null, registrada: null });
+  assert.match((await mandar("quiero hablar con una persona")).texto, /chetekpy@gmail.com/);
+  assert.match((await mandar("sos un robot?")).texto, /Contesto sola/);
+  assert.match((await mandar("", { tipo: "audio" })).texto, /escribime/);
+  assert.match((await mandar("quien gano el partido de olimpia")).texto, /No encontré eso/);
+});
+
+test("firma falsa, mensaje repetido y reacciones", async () => {
+  assert.equal((await mandar("hola", { firma: "sha256=" + "0".repeat(64) })).estado, 401);
+  assert.equal((await mandar("hola", { firma: "" })).estado, 401);
+  assert.equal(enviados.length, 0);
+  await mandar("hola", { id: "igual" }); await mandar("hola", { id: "igual" });
+  assert.equal(enviados.length, 1);
+  await mandar("", { tipo: "reaction" });
+  assert.equal(enviados.length, 1);
+});
+
+test("topes: 20 por persona por día, botón a las 900, silencio a las 1.000", async () => {
+  for (let i = 0; i < 25; i++) await mandar("hola");
+  assert.equal(enviados.length, 20);
+  assert.match(enviados[19].text.body, /Mañana seguimos/);
+  const estado = async () => (await (await olfita.fetch(new Request("https://o.test/estado"), env, {})).json()).abierto;
+  sqlite.exec("UPDATE uso SET respuestas = 899"); assert.equal(await estado(), true);
+  sqlite.exec("UPDATE uso SET respuestas = 900"); assert.equal(await estado(), false);
+  await mandar("hola", { de: "595971000009" }); assert.equal(enviados.length, 21);
+  sqlite.exec("UPDATE uso SET respuestas = 1000");
+  await mandar("hola", { de: "595971000009" }); assert.equal(enviados.length, 21);
+});
+
+test("si la planilla falla, el registro no se pierde", async () => {
+  await hastaPermiso(); planillaAnda = false;
+  assert.match((await mandar("si, soy marta")).texto, /¡Gracias, Marta!/);
+  assert.equal(registros().length, 0);
+  planillaAnda = true;
+  const t = []; await olfita.scheduled({}, env, { waitUntil: (p) => t.push(p) }); await Promise.all(t);
+  assert.equal(registros().length, 1);
+  assert.equal(sqlite.prepare("SELECT pendiente FROM personas").get().pendiente, null);
+});
+
+test("IA: ayuda si anda, no molesta si se cae, y nunca se muestra lo que dice", async () => {
+  env.MODELO_IA = "m";
+  const pedido = "nesesito una maquina que lave ropa sola";
+  env.AI = { run: async () => ({ response: '{"busca":"lavarropas"}' }) };
+  assert.match((await mandar(pedido)).texto, /Lo más parecido/);
+  env.AI = { run: async () => { throw new Error("se acabó lo gratis"); } };
+  assert.ok((await mandar(pedido)).texto);
+  env.AI = { run: async () => ({ response: "El Samsung sale Gs. 5" }) };
+  assert.doesNotMatch((await mandar(pedido)).texto, /Gs\. 5\b/);
+});
+
+test("tope de cuota", async () => {
+  assert.deepEqual([tope("heladera hasta 150 mil por mes").monto, tope("tv menos de 200.000").por, tope("tv hasta 2.500.000").por, tope("tv de hasta 50 pulgadas")], [150000, "cuota", "contado", null]);
+  const r = await buscar(env.DB, "heladera hasta 150 mil por mes", null);
+  assert.ok(r.filas.length && r.filas.every((f) => +/× Gs\. ([\d.]+)/.exec(f.gancho)[1].replaceAll(".", "") <= 150000));
+  assert.deepEqual(palabras("quiero un iphone15 de 128 gb en 12 cuotas"), ["iphone", "15", "128"]);
+});

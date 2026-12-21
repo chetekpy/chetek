@@ -1,0 +1,136 @@
+// "Escribile a Olfita": programa de Cloudflare que contesta el WhatsApp de Chetek. Solo contesta; nunca escribe primero.
+// No guarda ni registra en logs el texto de los mensajes.
+import { buscar, producto } from "./buscar.js";
+import { responder } from "./charla.js";
+import { interpretar } from "./ia.js";
+
+const DIA = 86400000;
+const hoy = (ahora) => new Date(ahora - 3 * 3600000).toISOString().slice(0, 10); // hora de Paraguay
+
+async function firmaValida(env, cuerpo, firma) {
+  const hex = /^sha256=([0-9a-f]{64})$/.exec(firma || "");
+  if (!hex || !env.META_APP_SECRET) return false;
+  const clave = await crypto.subtle.importKey("raw", new TextEncoder().encode(env.META_APP_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]);
+  return crypto.subtle.verify("HMAC", clave, Uint8Array.from(hex[1].match(/../g), (b) => parseInt(b, 16)), cuerpo);
+}
+
+async function enviar(env, para, texto) {
+  const r = await fetch(`https://graph.facebook.com/${env.META_VERSION}/${env.META_NUMERO_ID}/messages`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.META_TOKEN}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ messaging_product: "whatsapp", to: para, type: "text", text: { body: texto, preview_url: false } }),
+  });
+  if (!r.ok) throw new Error(`Meta respondió ${r.status}`);
+}
+
+// Misma planilla y misma dirección que el formulario de la web. Devuelve true solo si la planilla confirmó.
+async function avisarPlanilla(env, datos) {
+  try {
+    const r = await fetch(env.REGISTRO_URL, { method: "POST", body: new URLSearchParams(datos) });
+    return r.ok && /\bok\b/.test(await r.text());
+  } catch { return false; }
+}
+
+async function mandarPendientes(env, celular, pendientes) {
+  const faltan = [];
+  for (const p of pendientes) if (!(await avisarPlanilla(env, p))) faltan.push(p);
+  if (faltan.length === pendientes.length) return;
+  await env.DB.prepare("UPDATE personas SET pendiente = ? WHERE celular = ?").bind(faltan.length ? JSON.stringify(faltan) : null, celular).run();
+}
+
+async function atender(env, m, ahora) {
+  const db = env.DB, celular = String(m.from || "").replace(/\D/g, "");
+  if (!celular || !m.id) return;
+  // Meta puede mandar dos veces el mismo mensaje.
+  // Va todo en un solo pedido a la base: el plan gratis da 10 ms de proceso por mensaje.
+  const dia = hoy(ahora), mes = dia.slice(0, 7);
+  const [nuevo, rp, ru] = await db.batch([
+    db.prepare("INSERT OR IGNORE INTO mensajes (id, fecha) VALUES (?, ?) RETURNING id").bind(m.id, ahora),
+    db.prepare("SELECT * FROM personas WHERE celular = ?").bind(celular),
+    db.prepare("SELECT respuestas FROM uso WHERE mes = ?").bind(mes),
+  ]);
+  if (!nuevo.results.length) return;
+  const fila = rp.results[0], usadas = ru.results[0]?.respuestas || 0;
+  const delDia = fila?.dia === dia ? fila.respuestas_dia : 0;
+  if (usadas >= +env.TOPE_MES || delDia >= +env.TOPE_PERSONA) return;
+
+  const persona = { celular, registrada: fila?.registrada, estado: fila?.estado ? JSON.parse(fila.estado) : {}, nueva: !fila };
+  const r = delDia === +env.TOPE_PERSONA - 1
+    ? { texto: "Por hoy ya olfateamos un montón 🐾 Mañana seguimos. Mientras, podés mirar en https://chetekcompara.com", estado: persona.estado }
+    : await responder({ tipo: m.type, texto: m.text?.body }, persona, {
+      buscar: (t, conIA) => buscar(db, t, conIA ? (x) => interpretar(env, x) : null),
+      producto: (id) => producto(db, id),
+    });
+
+  const base = { celular, origen: "olfita-whatsapp" };
+  let aviso = null;
+  if (r.registrar) aviso = { ...base, nombre: r.registrar.nombre, producto: r.registrar.producto, alertas: "si", acepto: "si", politica: env.POLITICA, id: m.id.slice(-40) };
+  else if (r.aviso) aviso = { ...base, tipo: "vista", producto: r.aviso, categoria: "aviso" };
+  else if (r.vista && !fila?.baja) aviso = { ...base, tipo: "vista", producto: r.vista.nombre, categoria: r.vista.categoria };
+
+  // El registro se guarda acá antes de contestar: si la planilla falla, se reintenta y no se pierde.
+  const pendientes = fila?.pendiente ? JSON.parse(fila.pendiente) : [];
+  if (aviso) pendientes.push(aviso);
+  const registrada = r.borrar ? null : r.registrar ? ahora : fila?.registrada ?? null;
+  const nombre = r.borrar ? null : r.registrar ? r.registrar.nombre : fila?.nombre ?? null;
+  const baja = r.baja ? 1 : r.registrar ? 0 : fila?.baja ?? 0;
+  await db.batch([
+    db.prepare(`INSERT INTO personas (celular, nombre, registrada, baja, estado, pendiente, dia, respuestas_dia, ultimo) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9)
+      ON CONFLICT(celular) DO UPDATE SET nombre=?2, registrada=?3, baja=?4, estado=?5, pendiente=?6, dia=?7, respuestas_dia=?8, ultimo=?9`)
+      .bind(celular, nombre, registrada, baja, JSON.stringify(r.estado || {}), pendientes.length ? JSON.stringify(pendientes) : null, dia, delDia + 1, ahora),
+    db.prepare(`INSERT INTO uso (mes, respuestas, charlas, registros) VALUES (?1, 1, ?2, ?3)
+      ON CONFLICT(mes) DO UPDATE SET respuestas = respuestas + 1, charlas = charlas + ?2, registros = registros + ?3`)
+      .bind(mes, fila && ahora - fila.ultimo < DIA ? 0 : 1, r.registrar ? 1 : 0),
+  ]);
+  try {
+    await enviar(env, celular, r.texto);
+  } finally {
+    if (pendientes.length) await mandarPendientes(env, celular, pendientes);
+  }
+}
+
+export default {
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url);
+    // La web pregunta si mostrar el botón: se esconde cerca del tope gratis del mes.
+    if (url.pathname === "/estado" && req.method === "GET") {
+      const u = await env.DB.prepare("SELECT respuestas FROM uso WHERE mes = ?").bind(hoy(Date.now()).slice(0, 7)).first();
+      return Response.json({ abierto: (u?.respuestas || 0) < +env.TOPE_BOTON }, { headers: { "Access-Control-Allow-Origin": "https://chetekcompara.com", "Cache-Control": "public, max-age=300" } });
+    }
+    if (url.pathname !== "/whatsapp") return new Response("No encontrado", { status: 404 });
+    if (req.method === "GET") {
+      const q = url.searchParams;
+      const bien = env.META_VERIFICACION && q.get("hub.mode") === "subscribe" && q.get("hub.verify_token") === env.META_VERIFICACION;
+      return bien ? new Response(q.get("hub.challenge")) : new Response("No", { status: 403 });
+    }
+    if (req.method !== "POST") return new Response("No", { status: 405 });
+    const cuerpo = await req.arrayBuffer();
+    if (!(await firmaValida(env, cuerpo, req.headers.get("x-hub-signature-256")))) return new Response("No", { status: 401 });
+    const datos = JSON.parse(new TextDecoder().decode(cuerpo));
+    const mensajes = (datos.entry || []).flatMap((e) => e.changes || [])
+      .filter((c) => c.value?.metadata?.phone_number_id === env.META_NUMERO_ID).flatMap((c) => c.value.messages || [])
+      .filter((m) => !["reaction", "system", "unsupported"].includes(m.type));
+    if (mensajes.length) {
+      ctx.waitUntil((async () => {
+        for (const m of mensajes) {
+          try { await atender(env, m, Date.now()); } catch (err) { console.error("No se pudo contestar:", err.message); }
+        }
+      })());
+    }
+    return new Response("ok");
+  },
+
+  // Una vez por día: reintenta los avisos a la planilla y borra lo viejo.
+  async scheduled(_evento, env, ctx) {
+    ctx.waitUntil((async () => {
+      const ahora = Date.now();
+      const { results } = await env.DB.prepare("SELECT celular, pendiente FROM personas WHERE pendiente IS NOT NULL LIMIT 15").all();
+      for (const p of results) await mandarPendientes(env, p.celular, JSON.parse(p.pendiente));
+      await env.DB.batch([
+        env.DB.prepare("DELETE FROM mensajes WHERE fecha < ?").bind(ahora - 7 * DIA),
+        env.DB.prepare("DELETE FROM personas WHERE registrada IS NULL AND baja = 0 AND pendiente IS NULL AND ultimo < ?").bind(ahora - 30 * DIA),
+        env.DB.prepare("UPDATE personas SET estado = NULL WHERE ultimo < ?").bind(ahora - 30 * DIA),
+      ]);
+    })());
+  },
+};
