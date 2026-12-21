@@ -1,4 +1,4 @@
-"""Páginas por categoría para Google (04/12/2026): /cuotas/<categoria>/, p. ej. "Heladeras en cuotas en Paraguay".
+"""Páginas por categoría para Google (04/12/2026): /precios/<categoria>/ (hasta el 21/12, /cuotas/), p. ej. "Heladeras: precios en Paraguay".
 
 HTML estático (Google lo lee sin JavaScript): título, descripción, la lista de productos con su cuota más baja y
 enlaces a la página de cada producto. La tienda no se nombra por producto (eso queda para quien se registra).
@@ -42,7 +42,7 @@ LARGO_TITULO = 60  # Google corta los títulos más largos (cuenta con " | Chete
 def titulo_categoria(titulo_cat: str, n_tiendas: int) -> str:
     """Título de la página de categoría, sin " | Chetek". En Paraguay se busca "heladera precio paraguay" mucho más que
     "heladera en cuotas" (Google Trends, 19/12). Si no entra en LARGO_TITULO, se quita la cantidad de tiendas."""
-    corto = f"{titulo_cat}: precios y cuotas en Paraguay"
+    corto = f"{titulo_cat}: precios en Paraguay"
     titulo = f"{corto}, {n_tiendas} tiendas"
     return titulo if len(titulo + " | Chetek") <= LARGO_TITULO else corto
 
@@ -64,16 +64,16 @@ def escribir_categorias(datos: Path, items: list[dict], sitio: str) -> list[str]
         cuotas = [x["cuota"][1] for x in lista if x["cuota"]]
         gancho = f"en cuotas desde {_gs(min(cuotas))} por mes" if cuotas else f"desde {_gs(min(min(x['precios']) for x in lista))}"
         titulo = titulo_categoria(NOMBRE_GOOGLE.get(cat, titulo_cat), len(tiendas))
-        desc = (f"{titulo_cat} {gancho}. Compará gratis cuotas y precios de {len(lista)} productos en "
+        desc = (f"{titulo_cat} {gancho}. Compará gratis los precios de {len(lista)} productos en "
                 f"{len(tiendas)} tiendas de Paraguay: {', '.join(tiendas[:8])} y más.")
-        url = f"{sitio}/cuotas/{cat}/"
+        url = f"{sitio}/precios/{cat}/"
         filas = []
         for x in lista[:MAX_PRODUCTOS]:
             g = (f"Cuotas desde <b>{_gs(x['cuota'][1])}</b> por mes ({x['cuota'][0]} cuotas)" if x["cuota"]
                  else f"Desde <b>{_gs(min(x['precios']))}</b> al contado")
             filas.append(f'<a class="prod fila" href="/p/{html.escape(x["slug"])}/"><h3>{html.escape(x["nombre"])}</h3>'
                          f'<div>{g} · en {x["n_tiendas"]} tienda{"s" if x["n_tiendas"] > 1 else ""}</div></a>')
-        otras = " · ".join(f'<a href="/cuotas/{c}/">{CATEGORIAS[c][0]}</a>' for c in hay if c != cat)
+        otras = " · ".join(f'<a href="/precios/{c}/">{CATEGORIAS[c][0]}</a>' for c in hay if c != cat)
         pagina = f"""<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -93,10 +93,10 @@ def escribir_categorias(datos: Path, items: list[dict], sitio: str) -> list[str]
 <body>
 <header class="cab corta"><div class="in">
   <a class="marca" href="/">Chetek<span>.</span></a>
-  <p>¿Dónde está la cuota más baja? Descubrilo gratis: comparamos cuotas y precios de las principales tiendas de Paraguay.</p>
+  <p>¿Dónde está el mejor precio? Descubrilo gratis: comparamos los precios de las principales tiendas de Paraguay.</p>
 </div></header>
 <main class="cont">
-  <h1 class="titcat">{html.escape(NOMBRE_GOOGLE.get(cat, titulo_cat))}: precios y cuotas en Paraguay</h1>
+  <h1 class="titcat">{html.escape(NOMBRE_GOOGLE.get(cat, titulo_cat))}: precios en Paraguay</h1>
   <p class="nota">{html.escape(titulo_cat)} {html.escape(gancho)}. Comparamos {len(lista)} {html.escape(minus)} en {len(tiendas)} tiendas por vos, gratis. Tocá {"una" if todos == "todas las" else "uno"} para ver en qué tienda te conviene.</p>
   <a class="btn" href="/?cat={cat}">Buscar entre {todos} {html.escape(minus)}</a>
   <div class="lista-cat">
@@ -104,7 +104,7 @@ def escribir_categorias(datos: Path, items: list[dict], sitio: str) -> list[str]
   </div>
   <div class="pie">
     Comparamos: {html.escape(", ".join(tiendas))}.<br>
-    En cuotas: {otras}<br>
+    Precios de: {otras}<br>
     Precios tomados de las páginas web de cada tienda. Pueden cambiar: confirmá siempre en la tienda.<br>
     <a href="/privacidad.html">Política de privacidad</a>
   </div>
@@ -112,7 +112,7 @@ def escribir_categorias(datos: Path, items: list[dict], sitio: str) -> list[str]
 </body>
 </html>
 """
-        carpeta = datos / "cuotas" / cat
+        carpeta = datos / "precios" / cat
         carpeta.mkdir(parents=True, exist_ok=True)
         (carpeta / "index.html").write_text(pagina, encoding="utf-8")
         urls.append(url)

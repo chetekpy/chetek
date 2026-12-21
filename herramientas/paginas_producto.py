@@ -62,7 +62,7 @@ def cuota(r: dict) -> tuple[int, int] | None:
 def titulo_google(nombre: str) -> str:
     """<title> de la ficha: lo que se busca en Paraguay es "<modelo> precio paraguay". El de Facebook (og:title) sigue
     con la cuota."""
-    largo = f"{nombre}: precio y cuotas en Paraguay | Chetek"
+    largo = f"{nombre}: precio en Paraguay | Chetek"
     return largo if len(largo) <= 70 else f"{nombre}: precio en Paraguay"
 
 
@@ -97,8 +97,8 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
         desde = gs(min(p["precios"]))
         n_t = len(p["tiendas"])
         # 04/12: en Paraguay importa la cuota; es lo que Facebook muestra debajo de la imagen del enlace.
-        titulo = (f"{nombre} en cuotas desde {gs(p['cuota'][1])} por mes: ¿en qué tienda?"
-                  if p["cuota"] else f"{nombre} desde {desde}: ¿en qué tienda?")
+        titulo = (f"{nombre}: precio desde {gs(p['cuota'][1])} por mes, ¿en qué tienda?"
+                  if p["cuota"] else f"{nombre}: precio desde {desde}, ¿en qué tienda?")
         carpeta = datos / "p" / s
         carpeta.mkdir(parents=True, exist_ok=True)
         gancho = f"Cuotas desde {gs(p['cuota'][1])} por mes" if p["cuota"] else f"Desde {desde} al contado"
@@ -109,13 +109,13 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
             desde=html.escape(desde),
             gancho=html.escape(gancho),
             descripcion=html.escape(f"{nombre}: {gancho[0].lower() + gancho[1:]} en {n_t} tienda{'s' if n_t > 1 else ''} de Paraguay. "
-                                    "Mirá gratis en cuál te conviene, en cuotas y al contado."),
+                                    "Mirá gratis en cuál te conviene, al contado y en cuotas."),
             tiendas=f"{n_t} tienda{'s' if n_t > 1 else ''}",
             og_imagen=html.escape(f"{sitio}/p/{s}/og.jpg"),
             og_url=html.escape(f"{sitio}/p/{s}/"),
             producto_js=_js({"nombre": nombre, "slug": s, "fecha": fecha}),
-            categoria_url=f"/cuotas/{p['categoria']}/",
-            categoria_txt=html.escape("Ver {2} {1} en cuotas".format(*CATEGORIAS.get(p["categoria"], ("", p["categoria"], "todos los")))),
+            categoria_url=f"/precios/{p['categoria']}/",
+            categoria_txt=html.escape("Ver precios de {2} {1}".format(*CATEGORIAS.get(p["categoria"], ("", p["categoria"], "todos los")))),
         ), encoding="utf-8")
         hechos[nombre] = s
         items.append({"nombre": nombre, "slug": s, "categoria": p["categoria"], "cuota": p["cuota"],
