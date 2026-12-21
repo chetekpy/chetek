@@ -9,5 +9,5 @@ window.CHETEK = {
   // Contacto para consultas y para pedir que se borren los datos (se muestra en la política de privacidad).
   CONTACTO: "chetekpy@gmail.com",
   // Dirección pública de la página (para los textos de redes).
-  SITIO_URL: "https://chetek.pages.dev",
+  SITIO_URL: "https://chetekcompara.com",
 };

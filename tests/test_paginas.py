@@ -33,7 +33,7 @@ def test_pagina_con_og_y_precio_de_gancho(tmp_path):
     m = generar_paginas(tmp_path)
     assert m == {"Samsung A17": "samsung-a17"}
     html = (tmp_path / "p" / "samsung-a17" / "index.html").read_text(encoding="utf-8")
-    assert '<meta property="og:image" content="https://chetek.pages.dev/p/samsung-a17/og.jpg">' in html
+    assert '<meta property="og:image" content="https://chetekcompara.com/p/samsung-a17/og.jpg">' in html
     assert "desde Gs. 1.290.000" in html
     assert '<base href="/">' in html
 
@@ -82,11 +82,11 @@ def test_sitemap_y_descripcion_para_google(tmp_path):
     generar_paginas(tmp_path)
     mapa = (tmp_path / "p" / "sitemap.xml").read_text(encoding="utf-8")
     assert mapa.startswith('<?xml version="1.0" encoding="UTF-8"?>')
-    assert "<loc>https://chetek.pages.dev/</loc>" in mapa
-    assert "<loc>https://chetek.pages.dev/p/samsung-a17/</loc><lastmod>2026-12-03</lastmod>" in mapa
+    assert "<loc>https://chetekcompara.com/</loc>" in mapa
+    assert "<loc>https://chetekcompara.com/p/samsung-a17/</loc><lastmod>2026-12-03</lastmod>" in mapa
     html = (tmp_path / "p" / "samsung-a17" / "index.html").read_text(encoding="utf-8")
     assert '<meta name="description" content="Samsung A17: desde Gs. 1.290.000 al contado en 2 tiendas de Paraguay.' in html
-    assert '<link rel="canonical" href="https://chetek.pages.dev/p/samsung-a17/">' in html
+    assert '<link rel="canonical" href="https://chetekcompara.com/p/samsung-a17/">' in html
 
 
 def test_paginas_por_categoria(tmp_path):
@@ -100,6 +100,6 @@ def test_paginas_por_categoria(tmp_path):
     assert 'href="/p/heladera-a/"' in html and "Alex, Olier" in html
     assert 'href="/cuotas/celulares/"' in html  # enlaza a las otras categorías
     mapa = (tmp_path / "p" / "sitemap.xml").read_text(encoding="utf-8")
-    assert "<loc>https://chetek.pages.dev/cuotas/heladeras/</loc>" in mapa
+    assert "<loc>https://chetekcompara.com/cuotas/heladeras/</loc>" in mapa
     prod = (tmp_path / "p" / "heladera-a" / "index.html").read_text(encoding="utf-8")
     assert '<a href="/cuotas/heladeras/">Ver todas las heladeras en cuotas →</a>' in prod

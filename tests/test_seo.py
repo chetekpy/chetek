@@ -45,7 +45,7 @@ def test_pagina_tiene_titulo_corto_y_descripcion(pagina):
 def test_portada_tiene_un_h1_y_canonical():
     html = (WEB / "index.html").read_text(encoding="utf-8")
     assert len(re.findall(r"<h1[\s>]", html)) == 1, "la portada tiene que tener un solo <h1>"
-    assert '<link rel="canonical" href="https://chetek.pages.dev/">' in html
+    assert '<link rel="canonical" href="https://chetekcompara.com/">' in html
 
 
 @pytest.mark.parametrize("cat", list(CATEGORIAS))

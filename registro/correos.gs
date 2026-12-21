@@ -18,7 +18,7 @@ const HOJA_BAJAS = "Bajas";
 const RITMO = [100]; // por día de envío; después del último, sigue con el último valor
 const HORA_DESDE = 8, HORA_HASTA = 20;
 const ASUNTO = "{{NOMBRE}}, Olfita encontró dónde está la cuota más baja";
-const IMAGEN_URL = "https://chetek.pages.dev/img/correo-olfita-lupi.jpg";
+const IMAGEN_URL = "https://chetekcompara.com/img/correo-olfita-lupi.jpg";
 const BAJA = "mailto:chetekpy@gmail.com?subject=BAJA&body=No%20quiero%20recibir%20m%C3%A1s%20correos%20de%20Chetek.";
 const REBOTE_MAX = 0.10;
 
@@ -91,7 +91,7 @@ function llenar(s, r, col) {
 function textoPlano(r, col) {
   return "Hola, " + r[col.NOMBRE] + ":\n\nTe presentamos a Olfita y su lupa Lupi: todas las semanas comparan los precios de las " +
     "principales tiendas de Paraguay y te muestran dónde está la cuota más baja.\n\nVer dónde está más barato: " + r[col.ENLACE] +
-    "\n\nEquipo Chetek\nhttps://chetek.pages.dev · https://www.instagram.com/chetekpy · https://www.facebook.com/chetekpy\n\n" +
+    "\n\nEquipo Chetek\nhttps://chetekcompara.com · https://www.instagram.com/chetekpy · https://www.facebook.com/chetekpy\n\n" +
     "Es un solo correo. Si no querés recibir nada más, respondé BAJA.";
 }
 

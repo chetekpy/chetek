@@ -85,7 +85,7 @@ import redes_auto  # noqa: E402
 
 A17 = {**prod("Samsung A17 128GB", "celulares", tiendas=6, precios=(1394000, 1099000)), "slug": "samsung-a17-128gb",
        "desdeTxt": "Gs. 1.099.000", "categoriaNombre": "Celulares"}
-ENLACE = "https://chetek.pages.dev/p/samsung-a17-128gb/?ref=facebook&v=x"
+ENLACE = "https://chetekcompara.com/p/samsung-a17-128gb/?ref=facebook&v=x"
 
 
 def test_textos_instagram_distintos_toda_la_semana():
@@ -96,7 +96,7 @@ def test_textos_instagram_distintos_toda_la_semana():
     for t in textos:
         assert "Samsung A17 128GB" in t and "Gs. 1.099.000" in t and "{" not in t
         assert "ahorr" not in t.lower() and "Precios de cada tienda al 30/11/2026" in t
-        assert any(x in t for x in ("bio", "perfil", "chetek.pages.dev"))
+        assert any(x in t for x in ("bio", "perfil", "chetekcompara.com"))
 
 
 def test_textos_facebook_llevan_el_enlace_al_principio_y_al_final():
@@ -114,27 +114,27 @@ def test_textos_sin_ahorras_hasta_y_con_aviso():
 
 
 def test_plan_del_dia_con_enlaces_a_la_pagina_del_producto():
-    piezas, estado = redes_auto.planificar(catalogo(), {}, MIER, "chetek.pages.dev", "30/11/2026")
+    piezas, estado = redes_auto.planificar(catalogo(), {}, MIER, "chetekcompara.com", "30/11/2026")
     assert [p["franja"] for p in piezas] == ["10", "13", "17", "20"]
     assert len({p["id"] for p in piezas}) == 4
     p = piezas[0]
-    assert p["enlace"] == f"https://chetek.pages.dev/p/{p['producto']['slug']}/?ref=facebook&v={p['id']}"
+    assert p["enlace"] == f"https://chetekcompara.com/p/{p['producto']['slug']}/?ref=facebook&v={p['id']}"
     assert all(p["estado"] == "pendiente" for p in piezas)
     assert set(estado["usados"]) == {p["producto"]["nombre"] for p in piezas}
     assert all(f == "2026-12-02" for f in estado["usados"].values())
 
 
 def test_plan_del_viernes_suma_carrusel_con_link_en_la_bio():
-    piezas, _ = redes_auto.planificar(catalogo(), {}, VIERNES, "chetek.pages.dev", "30/11/2026")
+    piezas, _ = redes_auto.planificar(catalogo(), {}, VIERNES, "chetekcompara.com", "30/11/2026")
     car = [p for p in piezas if p["formato"] == "carrusel"][0]
     assert car["textos"]["instagram"].startswith("👆 Link en la bio")
     assert len(car["productos"]) == 8
 
 
 def test_repetir_el_mismo_dia_no_cambia_los_productos():
-    _, estado = redes_auto.planificar(catalogo(), {}, MIER, "chetek.pages.dev", "30/11/2026")
-    a, _ = redes_auto.planificar(catalogo(), {}, MIER, "chetek.pages.dev", "30/11/2026")
-    b, _ = redes_auto.planificar(catalogo(), estado, MIER, "chetek.pages.dev", "30/11/2026")
+    _, estado = redes_auto.planificar(catalogo(), {}, MIER, "chetekcompara.com", "30/11/2026")
+    a, _ = redes_auto.planificar(catalogo(), {}, MIER, "chetekcompara.com", "30/11/2026")
+    b, _ = redes_auto.planificar(catalogo(), estado, MIER, "chetekcompara.com", "30/11/2026")
     assert [p["id"] for p in a] == [p["id"] for p in b]
     assert [p.get("producto", {}).get("nombre") for p in a] == [p.get("producto", {}).get("nombre") for p in b]
 
@@ -150,11 +150,11 @@ def hora(h, m=0, dia=3):
 
 
 def test_pagina_marca_lleva_a_la_portada(tmp_path):
-    pieza = {"id": "2026-12-05-15-marca", "enlace": "https://chetek.pages.dev/m/2026-12-05-15-marca/",
+    pieza = {"id": "2026-12-05-15-marca", "enlace": "https://chetekcompara.com/m/2026-12-05-15-marca/",
              "marca": {"titulo": "Comprá inteligente", "sub": "Compará precios <gratis>"}}
-    redes_auto._pagina_marca(tmp_path, pieza, "https://chetek.pages.dev/redes/x/enlace.jpg")
+    redes_auto._pagina_marca(tmp_path, pieza, "https://chetekcompara.com/redes/x/enlace.jpg")
     html = (tmp_path / "m" / "2026-12-05-15-marca" / "index.html").read_text(encoding="utf-8")
-    assert 'og:image" content="https://chetek.pages.dev/redes/x/enlace.jpg"' in html
+    assert 'og:image" content="https://chetekcompara.com/redes/x/enlace.jpg"' in html
     assert 'location.replace("/?ref=facebook&v=2026-12-05-15-marca")' in html
     assert "&lt;gratis&gt;" in html
 
@@ -239,7 +239,7 @@ def _cuentas():
 def test_enlace_hace_scrape_y_feed(monkeypatch):
     g = Graph()
     monkeypatch.setattr(redes_auto, "graph", g)
-    pieza = {"formato": "enlace", "enlace": "https://chetek.pages.dev/p/x/?ref=facebook&v=1",
+    pieza = {"formato": "enlace", "enlace": "https://chetekcompara.com/p/x/?ref=facebook&v=1",
              "textos": {"facebook": "hola"}, "imagenes": [], "video": None}
     hechos, errores = redes_auto.publicar_pieza(pieza, None, _cuentas())
     assert errores == [] and hechos == ["Facebook (enlace)"]
@@ -497,7 +497,7 @@ def test_resumen_de_alcance_con_lo_que_mas_llego(tmp_path):
 def test_planificar_saltea_productos_sin_foto():
     cat = catalogo()
     sin = {p["nombre"] for p in cat[::2]}
-    piezas, _ = redes_auto.planificar_con_foto(cat, {}, MIER, "chetek.pages.dev", "30/11/2026",
+    piezas, _ = redes_auto.planificar_con_foto(cat, {}, MIER, "chetekcompara.com", "30/11/2026",
                                                lambda p: p["nombre"] not in sin)
     usados = redes_auto._productos_de(piezas)
     assert usados and not any(p["nombre"] in sin for p in usados)
