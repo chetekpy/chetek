@@ -111,7 +111,7 @@
     if (s.tipo === "portada") {
       let y = 250 + extra;
       y = texto(ctx, "Los precios de esta semana", 70, y, { size: 104, peso: 800, color: "#fff", ancho: W - 140 });
-      y = texto(ctx, `Comparamos ${N_TIENDAS} tiendas de Paraguay. Encontrá dónde está más barato, al contado y en cuotas.`, 70, y + 40,
+      y = texto(ctx, `Comparamos ${N_TIENDAS} tiendas de Paraguay. Encontrá dónde está más barato.`, 70, y + 40,
         { size: 48, color: "#fff", ancho: W - 140 });
       caja(ctx, 70, y + 50, W - 140, 170, 24, "rgba(255,255,255,.12)");
       texto(ctx, "📱 Celulares   📺 Teles   🧊 Heladeras   🏍️ Motos   🛋️ Muebles", 100, y + 80,
@@ -121,7 +121,7 @@
     } else if (s.tipo === "cierre") {
       let y = 280 + extra;
       y = texto(ctx, "Comprá inteligente", 70, y, { size: 104, peso: 800, color: "#fff", ancho: W - 140 });
-      y = texto(ctx, "¿En qué tienda está más barato? Registrate gratis y miralo, al contado y en cuotas.", 70, y + 30, { size: 48, color: "#fff", ancho: W - 140 });
+      y = texto(ctx, "¿En qué tienda está más barato? Registrate gratis y miralo.", 70, y + 30, { size: 48, color: "#fff", ancho: W - 140 });
       caja(ctx, 70, y + 60, W - 140, 130, 65, AMARILLO);
       texto(ctx, sitio, W / 2, y + 96, { size: 56, peso: 800, color: TINTA, centro: true, ancho: W - 180 });
       texto(ctx, "👆 Link en la bio", W / 2, y + 240, { size: 64, peso: 800, color: "#fff", centro: true, ancho: W - 140 });
@@ -374,7 +374,7 @@
   }
   function llamado(red) {
     const donde = red === "facebook" ? enlace(red) : `${sitio} (link en ${red === "tiktok" ? "el perfil" : "la bio"})`;
-    return `👉 Compará gratis en ${donde}. Registrate con tu nombre y celular y mirá en qué tienda te conviene, al contado y en cuotas.`;
+    return `👉 Compará gratis en ${donde}. Registrate con tu nombre y celular y mirá en qué tienda te conviene.`;
   }
   const aviso = () => `Precios de cada tienda${FECHA ? " al " + FECHA : ""}; pueden cambiar, confirmá antes de comprar.`;
   const NUEVO = { heladeras: "una heladera nueva", congeladores: "un congelador nuevo", cocinas: "una cocina nueva", pequenos: "un electrodoméstico nuevo", lavarropas: "un lavarropas nuevo", televisores: "una tele nueva",
@@ -425,10 +425,10 @@
 
   // Texto corto para compartir a mano en grupos de Facebook, estado de WhatsApp y chats (?ref=grupos mide cuántos registros trae).
   function textoCompartir(ofertas) {
-    return `¿Alguien está por comprar heladera, tele, celular, moto o muebles? 🙌 Chetek compara gratis los precios de ${N_TIENDAS} tiendas de Paraguay, al contado y en cuotas. Esta semana hay ahorros de hasta ${D.gs(ofertas[0].ahorro)} en el mismo producto, solo eligiendo bien la tienda 👉 ${enlace("grupos")}`;
+    return `¿Alguien está por comprar heladera, tele, celular, moto o muebles? 🙌 Chetek compara gratis los precios de ${N_TIENDAS} tiendas de Paraguay. Esta semana hay ahorros de hasta ${D.gs(ofertas[0].ahorro)} en el mismo producto, solo eligiendo bien la tienda 👉 ${enlace("grupos")}`;
   }
   function textoCompartirUna(p) {
-    return `¿Alguien busca ${p.nombre}? 🙌 Está en ${p.ofertas.length} tiendas de Paraguay y eligiendo bien la tienda se ahorra hasta ${D.gs(p.ahorro)}. En Chetek comparás gratis, al contado y en cuotas 👉 ${enlace("grupos")}`;
+    return `¿Alguien busca ${p.nombre}? 🙌 Está en ${p.ofertas.length} tiendas de Paraguay y eligiendo bien la tienda se ahorra hasta ${D.gs(p.ahorro)}. En Chetek comparás gratis 👉 ${enlace("grupos")}`;
   }
 
   async function video() {

@@ -109,7 +109,7 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
             desde=html.escape(desde),
             gancho=html.escape(gancho),
             descripcion=html.escape(f"{nombre}: {gancho[0].lower() + gancho[1:]} en {n_t} tienda{'s' if n_t > 1 else ''} de Paraguay. "
-                                    "Mirá gratis en cuál te conviene, al contado y en cuotas."),
+                                    "Mirá gratis en cuál te conviene."),
             tiendas=f"{n_t} tienda{'s' if n_t > 1 else ''}",
             og_imagen=html.escape(f"{sitio}/p/{s}/og.jpg"),
             og_url=html.escape(f"{sitio}/p/{s}/"),
