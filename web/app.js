@@ -480,7 +480,7 @@
     const viejas = Object.entries(atrasadas).map(([t, f]) => `${D.TIENDAS[t] || t}, el ${D.fechaLinda(f)}`);  // hoy no respondieron
     if (fecha) $("fecha").textContent = ` el ${D.fechaLinda(fecha)}${viejas.length ? ` (${viejas.join("; ")})` : ""}`;
     if (params.get("q")) $("q").value = params.get("q");
-    if (D.CATEGORIAS[params.get("cat")]) cat = params.get("cat");  // viene de una página /cuotas/<categoría>/
+    if (D.CATEGORIAS[params.get("cat")]) cat = params.get("cat");  // viene de una página /precios/<categoría>/
     if (PRODUCTO) {
       FIJO = PRODS.concat(UNICAS).find((p) => p.nombre === PRODUCTO.nombre) || null;
       if (!FIJO) {

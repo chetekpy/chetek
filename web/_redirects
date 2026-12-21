@@ -1,0 +1,2 @@
+# 21/12/2026: las categorías pasaron de /cuotas/ a /precios/.
+/cuotas/* /precios/:splat 301

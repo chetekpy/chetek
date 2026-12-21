@@ -143,6 +143,7 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
 - La portada ya está indexada. El 05/12/2026 se pidió la indexación de cada categoría de `/cuotas/` en "Inspección
   de URLs" (Google permite unas 10 solicitudes por día).
 - El 05/12/2026 Google empezó a mostrar el sitio en sus resultados (aviso de Search Console del 07/12).
+- **21/12/2026 (decisión de Stefan): "precio" y "precios" en todo**, porque así se busca. Las categorías pasaron de `/cuotas/` a `/precios/` (`web/_redirects` lleva las viejas), y los títulos, textos y publicaciones dicen "precio". La cuota se sigue mostrando como dato ("12 cuotas de Gs. ...").
 - 07/12/2026 (PR #72): la portada tiene título corto ("Chetek: compará cuotas y precios en Paraguay"), un `<h1>` y
   `canonical`; los títulos de categorías y productos son más cortos (se ven desde la siguiente recolección).
   `tests/test_seo.py` falla si una página que Google puede leer pierde el título de hasta 60 caracteres o la

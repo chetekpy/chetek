@@ -159,20 +159,20 @@ def _aviso(fecha_linda):
 # 10/12: Meta bloqueó Instagram por antispam y todas las fotos llevaban casi el mismo texto. Una plantilla por día, con
 # otro comienzo, otro orden y otro cierre. Sale una foto de producto por día: ninguna se repite en una semana.
 PLANTILLAS_IG = [
-    "{e} {nombre}, desde {desde}.\n\nEstá en {n} tiendas de Paraguay y no en todas sale lo mismo. "
+    "{e} Precio de {nombre}: desde {desde}.\n\nEstá en {n} tiendas de Paraguay y no en todas sale lo mismo. "
     "¿En cuál te conviene? Miralo gratis en el link de la bio.\n\n{aviso}\n\n#Paraguay {tag}",
-    "¿Tenés en la mira {nombre}? {e}\n\nAntes de decidir, mirá esto: hay desde {desde}. Comparamos {n} tiendas, al "
-    "contado y en cuotas.\n\nEntrá desde nuestro perfil a chetekcompara.com.\n\n{aviso}\n\n{tag} #Chetek",
-    "Desde {desde} 👀\n\nEs lo más bajo que vimos para {nombre}. Olfita ya sabe en qué tienda está, y te lo "
-    "cuenta gratis: link en la bio.\n\n{aviso}\n\n#cuotas {tag}",
-    "{n} tiendas, un mismo producto: {nombre} {e}\n\nEl más bajo arranca en {desde}. Guardá esta publicación y compará "
+    "¿Tenés en la mira {nombre}? {e}\n\nAntes de decidir, mirá esto: hay desde {desde}. Comparamos los precios de {n} "
+    "tiendas.\n\nEntrá desde nuestro perfil a chetekcompara.com.\n\n{aviso}\n\n{tag} #Chetek",
+    "Desde {desde} 👀\n\nEs el precio más bajo que vimos para {nombre}. Olfita ya sabe en qué tienda está, y te lo "
+    "cuenta gratis: link en la bio.\n\n{aviso}\n\n#precios {tag}",
+    "{n} tiendas, un mismo producto: {nombre} {e}\n\nEl precio más bajo arranca en {desde}. Guardá esta publicación y compará "
     "antes de salir a comprar, en chetekcompara.com.\n\n{aviso}\n\n#PreciosParaguay {tag}",
-    "Lupi puso la lupa en {nombre} 🔎\n\nRevisó {n} tiendas y encontró desde {desde}. La tienda, en el link del "
+    "Lupi puso la lupa en {nombre} 🔎\n\nRevisó los precios de {n} tiendas y encontró desde {desde}. La tienda, en el link del "
     "perfil.\n\n¿Qué producto querés que busque?\n\n{aviso}\n\n{tag} #Paraguay",
-    "{e} Dato para quien anda buscando {nombre}: hay desde {desde}.\n\nPasáselo a esa persona. La comparación completa "
+    "{e} Dato para quien anda buscando precio de {nombre}: hay desde {desde}.\n\nPasáselo a esa persona. La comparación completa "
     "es gratis y está en nuestra bio.\n\n{aviso}\n\n#Asuncion {tag}",
     "¿Cuánto pagarías por {nombre}?\n\nEncontramos desde {desde} {e} Contanos en los comentarios si viste "
-    "otro precio.\n\nComparamos {n} tiendas en chetekcompara.com.\n\n{aviso}\n\n{tag} #Chetek #Paraguay",
+    "otro precio.\n\nComparamos los precios de {n} tiendas en chetekcompara.com.\n\n{aviso}\n\n{tag} #Chetek #Paraguay",
 ]
 
 
@@ -185,13 +185,13 @@ def texto_ig(p: dict, fecha_linda: str, k: int) -> str:
 def textos_pieza(p: dict, formato: str, enlace: str, fecha_linda: str, k: int = 0) -> dict:
     e = EMOJI.get(p["categoria"], "🛒")
     gancho = GANCHOS_TXT[k % len(GANCHOS_TXT)]
-    cuerpo = (f"{e} {p['nombre']} desde {_desde(p)}. ¿En qué tienda?\n\n"
-              f"{gancho}: Chetek compara {p['tiendas']} tiendas de Paraguay por vos y te muestra dónde te conviene, "
-              f"al contado y en cuotas.")
+    cuerpo = (f"{e} Precio de {p['nombre']} desde {_desde(p)}. ¿En qué tienda?\n\n"
+              f"{gancho}: Chetek compara los precios de {p['tiendas']} tiendas de Paraguay por vos y te muestra dónde "
+              f"te conviene.")
     cierre = CIERRES_TXT[k % len(CIERRES_TXT)]
     tags = f"#Paraguay {HASHTAG.get(p['categoria'], '')} #Chetek".replace("  ", " ")
     return {
-        "facebook": f"{e} {p['nombre']} desde {_desde(p)} 👉 {enlace}\n\n{cuerpo.split(chr(10), 2)[2]}\n\n{cierre}\n\n"
+        "facebook": f"{e} Precio de {p['nombre']} desde {_desde(p)} 👉 {enlace}\n\n{cuerpo.split(chr(10), 2)[2]}\n\n{cierre}\n\n"
                     f"{_aviso(fecha_linda)}\n\nMiralo gratis 👇\n{enlace}",
         "instagram": texto_ig(p, fecha_linda, k),
         "tiktok": f"{cuerpo}\n\n👆 Link en el perfil: miralo gratis en chetekcompara.com\n\n{_aviso(fecha_linda)}\n\n"
@@ -201,8 +201,8 @@ def textos_pieza(p: dict, formato: str, enlace: str, fecha_linda: str, k: int = 
 
 def textos_carrusel(productos: list[dict], fecha_linda: str) -> dict:
     lista = "\n".join(f"{EMOJI.get(p['categoria'], '🛒')} {p['nombre']}: desde {_desde(p)}" for p in productos)
-    cuerpo = (f"Los precios de esta semana ✅ Comprá inteligente: Chetek compara las principales tiendas de Paraguay "
-              f"por vos.\n\n{lista}\n\n¿En qué tienda está cada uno, al contado y en cuotas? Miralo gratis.")
+    cuerpo = (f"Los precios de esta semana ✅ Comprá inteligente: Chetek compara los precios de las principales "
+              f"tiendas de Paraguay por vos.\n\n{lista}\n\n¿En qué tienda está cada precio? Miralo gratis.")
     return {
         "instagram": f"{BIO}: miralo gratis en chetekcompara.com\n\n{cuerpo}\n\n📌 Guardalo para cuando vayas a comprar."
                      f"\n\n{_aviso(fecha_linda)}\n\n#Paraguay #ofertas #Chetek\n\n{BIO}",
@@ -496,8 +496,8 @@ def mandar_a_telegram(chat, dia, piezas):
             "📤 Para compartir a mano (gratis y es lo que más registros trae): pegalo con el video en 3 a 5 grupos "
             "grandes de compra y venta de Paraguay y en tu estado de WhatsApp.\n\n"
             f"¿Alguien busca {reel['producto']['nombre']}? 🙌 Lo encontré desde "
-            f"{reel['textos']['facebook'].split(' desde ', 1)[1].split(' 👉', 1)[0]} en Chetek, que compara las "
-            f"principales tiendas de Paraguay gratis, al contado y en cuotas 👉 {enlace}"})
+            f"{reel['textos']['facebook'].split(' desde ', 1)[1].split(' 👉', 1)[0]} en Chetek, que compara "
+            f"gratis los precios de las principales tiendas de Paraguay 👉 {enlace}"})
 
 
 # ---------- Publicar ----------
@@ -804,7 +804,7 @@ def aprobar(base):
 # ---------- Pieza de marca: 2 por día, a las 7 y 19 (10/12; antes era cada 3 horas) ----------
 MARCA_ID = "cuota"
 # La del "Psst" es una imagen fija (marca_secreto*.jpg). 10/12: con Olfita; dirección nueva (m/olfita/) para que Facebook no muestre la imagen vieja guardada.
-MARCA_SECRETO = ("olfita", "Psst… solo para cazadores de ofertas", "Contado y cuotas de {n} tiendas, comparados")
+MARCA_SECRETO = ("olfita", "Psst… solo para cazadores de ofertas", "Precios de {n} tiendas, comparados")
 MARCAS = [MARCA_SECRETO[0]]  # 07/12: Stefan pidió que salga solo la del secreto
 SECRETO_IG_HORA = 19  # la del secreto de las 19 h sale también como foto en Instagram
 SECRETO_IG_DIA = 6  # solo los domingos (10/12): es siempre la misma imagen y todos los días parecía spam
@@ -865,9 +865,9 @@ def publicar_marca(base, chat, ahora, publicar_fn=None):
              "textos": {"facebook": f"{titulo} 👉 {enlace}"}}
     if mid != MARCA_ID and turno == SECRETO_IG_HORA and ahora.weekday() == SECRETO_IG_DIA:
         pieza["imagen_ig"] = f"{SITIO}/m/{mid}/ig.jpg"
-        pieza["textos"]["instagram"] = ("🤫 Psst… solo para cazadores de ofertas.\n\nComparamos contado y cuotas de "
+        pieza["textos"]["instagram"] = ("🤫 Psst… solo para cazadores de ofertas.\n\nComparamos los precios de "
                                         "las principales tiendas de Paraguay, gratis.\n\n👉 Entrá a chetekcompara.com "
-                                        "(link en la bio)\n\n#Paraguay #ofertas #cuotas #Asuncion")
+                                        "(link en la bio)\n\n#Paraguay #ofertas #precios #Asuncion")
     hechos, errores = publicar_fn(pieza, base)
     print(f"Marca {hora}: {hechos or errores}")
     if errores:
