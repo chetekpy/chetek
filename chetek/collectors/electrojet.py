@@ -87,12 +87,25 @@ def urls_listado(html: str, base: str) -> list[str]:
 
 def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
     urls: list[str] = []
-    for cat in categorias:
-        for slug in LISTADOS.get(cat, []):
+
+    def leer(slugs: list[str]) -> list[str]:
+        """Suma los productos de cada listado; devuelve los que vinieron vacíos o con error."""
+        vacios = []
+        for slug in slugs:
+            nuevas = []
             try:
-                urls += [u for u in urls_listado(cliente.get(f"{base}/categorias/{slug}"), base) if u not in urls]
+                nuevas = urls_listado(cliente.get(f"{base}/categorias/{slug}"), base)
             except Exception as e:
                 print(f"  [{tienda}] error en la categoría {slug}: {e}")
+            urls.extend(u for u in nuevas if u not in urls)
+            if not nuevas:
+                vacios.append(slug)
+        return vacios
+
+    # El 22/12/2026 el listado de Samsung vino vacío y sin error: los vacíos se leen otra vez al final, minutos después
+    vacios = leer([slug for cat in categorias for slug in LISTADOS.get(cat, [])])
+    for slug in leer(vacios):
+        print(f"  [{tienda}] AVISO: {slug} sin productos en las dos lecturas")
     try:  # el sitemap ya no trae productos, pero si vuelve a traerlos se suman
         urls += [u for u in filtrar_por_categoria(locs(cliente.get(base + "/sitemap.xml")), categorias, _slug)
                  if u not in urls]

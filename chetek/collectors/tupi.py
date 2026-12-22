@@ -54,6 +54,9 @@ CATEGORIAS_TUPI = {
     "muebles": [9, 464],  # Muebles (living, comedor, dormitorio, oficina, jardín) y muebles gamer, 30/11/2026
 }
 
+# Freno por si la paginación no termina nunca. Hasta el 22/12/2026 era 100 y cortaba muebles (12 por página).
+MAX_PAGINAS = 600
+
 _UNIDAD_RE = re.compile(r'<div class="product_unit\b[^>]*data-articulo="([^"]+)"')
 _URL_RE = re.compile(r'<a href="(https?://[^"]+/producto/[^"]+)" rel="tag">\s*(.*?)<span class="prod_verdetalleslink"', re.S)
 _CONTADO_RE = re.compile(r'add_to_cart_button_contado[^>]*>(.*?)</a>', re.S)
@@ -243,7 +246,7 @@ def recolectar_sitio(cliente, tienda: str, base: str, categorias, limite: int | 
         for cid in CATEGORIAS_TUPI.get(cat, []):
             url = f"{base}/buscar_paginacion_v4.php?tipo=categoria&categorias={cid}"
             paginas = 0
-            while url and paginas < 100:
+            while url and paginas < MAX_PAGINAS:
                 paginas += 1
                 try:
                     d = cliente.get_json(url)
@@ -261,3 +264,5 @@ def recolectar_sitio(cliente, tienda: str, base: str, categorias, limite: int | 
                 sig = d.get("next_data_url") if d.get("hay_mas") else None
                 # solo seguir enlaces del mismo sitio
                 url = sig if sig and urlsplit(sig).netloc == host else None
+            if url and paginas >= MAX_PAGINAS:
+                print(f"  [{tienda}] AVISO: la categoría {cid} tiene más de {MAX_PAGINAS} páginas; quedaron productos sin leer")

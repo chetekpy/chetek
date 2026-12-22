@@ -104,6 +104,9 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
 - **Si una tienda no responde**, entra con su última lectura buena (hasta 7 días) y el pie de la web dice de qué fecha es
   (`herramientas/completar_tiendas.py`). Cuenta como fallida una lectura vacía o con menos del 30 % de los productos de la
   anterior. Esos precios viejos no van al historial del día.
+- **Si una tienda pierde de golpe** una categoría (35 % o más) o una marca (la mitad o más), la web se publica igual, pero la
+  corrida termina en rojo en el paso "avisar" y GitHub manda un correo con la lista (`herramientas/avisar_bajas.py`). Puede
+  ser una baja real de la tienda o una falla nuestra: hay que mirar.
 - Redes: cada corrida que revisa las aprobaciones de Telegram anota lo que recibió en `redes/<fecha>/registro.txt`
   (rama `datos`).
 
