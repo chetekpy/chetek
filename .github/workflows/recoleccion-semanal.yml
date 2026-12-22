@@ -49,6 +49,8 @@ jobs:
     needs: recolectar
     if: always()
     runs-on: ubuntu-latest
+    outputs:
+      bajas: ${{ steps.bajas.outputs.bajas }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -112,4 +114,20 @@ jobs:
             git push origin datos && exit 0
             git pull --rebase -X theirs origin datos || { git rebase --abort; exit 1; }
           done
+          exit 1
+      - name: Mirar si una tienda bajó de golpe
+        id: bajas
+        if: ${{ !inputs.rehacer }}
+        run: python herramientas/avisar_bajas.py salida/historial ../datos/historial
+
+  # La web ya quedó publicada: este paso falla a propósito para que GitHub mande el correo de aviso.
+  avisar:
+    needs: publicar
+    if: ${{ !cancelled() && needs.publicar.outputs.bajas != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          BAJAS: ${{ needs.publicar.outputs.bajas }}
+        run: |
+          echo "::error title=Precios publicados, pero revisar bajas::$BAJAS"
           exit 1
