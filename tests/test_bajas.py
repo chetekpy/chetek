@@ -44,3 +44,27 @@ def test_compara_con_la_fecha_anterior(tmp_path):
     _csv(tmp_path / "hoy" / "2026-12-22.csv", OTROS)
     assert m.revisar(tmp_path / "hoy", tmp_path / "hist") == ["electrojet: celulares samsung, de 17 a 0"]
     assert m.revisar(tmp_path / "hoy", tmp_path / "vacia") == []
+
+
+ROPEROS = [("tupi", f"Ropero Henn {i} puertas") for i in range(20)]
+TELES = [("tupi", f"Televisor Samsung {i} pulgadas") for i in range(32, 62)]
+
+
+def test_rehacer_avisa_si_tupi_pierde_los_muebles(tmp_path):
+    """Tupi se lee después de la recolección: al rehacer, se compara con lo que había publicado ese mismo día."""
+    antes, hoy = tmp_path / "antes", tmp_path / "hoy"
+    _csv(antes / "2026-12-25.csv", ROPEROS + TELES)
+    _csv(antes / "2026-12-29.csv", ROPEROS + TELES + SAMSUNG)  # recolección de las 00:01, con el Tupi del viernes
+    _csv(hoy / "2026-12-29.csv", TELES)  # rehecha a la mañana: sin muebles de Tupi (y Electrojet, que acá no se mira)
+    assert m.revisar(hoy, antes, "tupi") == ["tupi: muebles, de 20 a 0"]
+    _csv(antes / "2026-12-29.csv", TELES)  # se rehace otra vez con la misma lectura: no se repite el correo
+    assert m.revisar(hoy, antes, "tupi") == []
+
+
+def test_rehacer_busca_la_ultima_foto_que_tenga_tupi(tmp_path):
+    antes, hoy = tmp_path / "antes", tmp_path / "hoy"
+    _csv(antes / "2026-12-25.csv", ROPEROS + TELES)
+    _csv(antes / "2026-12-29.csv", SAMSUNG)  # el martes a las 00:01 la lectura estaba vencida y Tupi quedó afuera
+    _csv(hoy / "2026-12-29.csv", TELES)
+    assert m.revisar(hoy, antes, "tupi") == ["tupi: muebles, de 20 a 0"]
+    assert m.revisar(hoy, tmp_path / "vacia", "tupi") == []

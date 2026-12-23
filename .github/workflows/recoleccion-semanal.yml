@@ -102,6 +102,7 @@ jobs:
             git -C ../datos switch --orphan datos
           fi
           mkdir -p ../datos/historial ../datos/reporte
+          cp -r ../datos/historial antes  # las fotos como estaban, para el aviso de bajas
           cp salida/historial/*.csv ../datos/historial/
           cp salida/reporte/* ../datos/reporte/
           python herramientas/paginas_producto.py ../datos
@@ -115,10 +116,10 @@ jobs:
             git pull --rebase -X theirs origin datos || { git rebase --abort; exit 1; }
           done
           exit 1
+      # Al rehacer se mira solo Tupi: es la única que trae una lectura nueva (la de la PC)
       - name: Mirar si una tienda bajó de golpe
         id: bajas
-        if: ${{ !inputs.rehacer }}
-        run: python herramientas/avisar_bajas.py salida/historial ../datos/historial
+        run: python herramientas/avisar_bajas.py salida/historial antes ${{ inputs.rehacer && 'tupi' || '' }}
 
   # La web ya quedó publicada: este paso falla a propósito para que GitHub mande el correo de aviso.
   avisar:

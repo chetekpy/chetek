@@ -111,7 +111,8 @@ Al 23/12/2026 hay 29.056 ofertas de 27 tiendas y 2.532 productos que se venden e
   anterior. Esos precios viejos no van al historial del día.
 - **Si una tienda pierde de golpe** una categoría (35 % o más) o una marca (la mitad o más), la web se publica igual, pero la
   corrida termina en rojo en el paso "avisar" y GitHub manda un correo con la lista (`herramientas/avisar_bajas.py`). Puede
-  ser una baja real de la tienda o una falla nuestra: hay que mirar.
+  ser una baja real de la tienda o una falla nuestra: hay que mirar. Al rehacer la página se mira solo Tupi, contra su lectura
+  anterior, y no se repite el aviso si se rehace con la misma.
 - Redes: cada corrida que revisa las aprobaciones de Telegram anota lo que recibió en `redes/<fecha>/registro.txt`
   (rama `datos`).
 
