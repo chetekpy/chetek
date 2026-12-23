@@ -40,7 +40,7 @@ export function leer(p, deAnuncio = false, como = "cuotas") {
       mensaje: `¡Lo encontré! ${p.nombre}.` };
   }
 
-  const k = p.nConStock, comun = { cierre, dato: enCuotas ? datoContado : datoCuota || (m ? "" : "Ninguna tienda publica cuotas.") };
+  const k = p.nConStock, comun = { cierre, dato: enCuotas ? datoContado : datoCuota || (m ? "" : "Sin precio en cuotas.") };
   if (enCuotas) {
     // "Casi la misma" solo si todas dan la misma cantidad de cuotas; si no, se destapa la más baja.
     if (k > 1 && mismas.length === k && difCuota <= PAREJO.gs && g.monto / (g.monto + difCuota) >= 1 - PAREJO.parte) {

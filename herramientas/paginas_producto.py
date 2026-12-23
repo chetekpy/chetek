@@ -20,6 +20,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from paginas_categoria import CATEGORIAS, datos_estructurados, escribir_categorias, migas  # noqa: E402
 
 SITIO = "https://chetekcompara.com"
+PIE_VIEJO = 'Precios tomados de las páginas web de cada tienda<span id="fecha"></span>. Pueden cambiar: confirmá siempre en la tienda.'
+PIE = '<span id="fecha">Los precios pueden cambiar</span>: confirmá siempre en la tienda.'
 PLANTILLA = Path(__file__).resolve().parent / "plantilla_producto.html"
 PORTADA = Path(__file__).resolve().parent.parent / "web" / "index.html"
 
@@ -140,8 +142,15 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
         hechos[nombre] = s
         items.append({"nombre": nombre, "slug": s, "categoria": p["categoria"], "cuota": p["cuota"],
                       "precios": p["precios"], "tiendas": sorted(p["tiendas"]), "n_tiendas": n_t})
+    # Los productos que ya no están en la comparación conservan su página: solo se les pone al día el aviso del pie.
+    al_dia = set(hechos.values())
+    for pag in (datos / "p").glob("*/index.html"):
+        if pag.parent.name not in al_dia:
+            texto = pag.read_text(encoding="utf-8")
+            if PIE_VIEJO in texto:
+                pag.write_text(texto.replace(PIE_VIEJO, PIE), encoding="utf-8")
     ruta_indice.parent.mkdir(parents=True, exist_ok=True)
-    escribir_sitemap(datos, hechos, fecha, sitio, escribir_categorias(datos, items, sitio))
+    escribir_sitemap(datos, hechos, fecha, sitio, escribir_categorias(datos, items, sitio, fecha))
     ruta_indice.write_text(json.dumps(indice, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     return hechos
 
