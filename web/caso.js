@@ -146,6 +146,7 @@ const HTML = `<div class="luz"></div>
 </div>`;
 
 let abierta = null;
+let repone = 0; // reloj que devuelve al navegador el manejo de la posición
 // p: producto. enlace: dirección completa con ?ref=caso. fecha: "22/12/2026". contar(paso). verTiendas(): al cerrar por ese botón.
 // directo: ya está registrada y tocó compartir en la página: va a la imagen, sin revelación. Devuelve false si no hay caso.
 export function abrir({ p, enlace, fecha, deAnuncio, como, contar, verTiendas, directo }) {
@@ -185,6 +186,7 @@ export function abrir({ p, enlace, fecha, deAnuncio, como, contar, verTiendas, d
     clearTimeout(reloj); removeEventListener("resize", ajustar); document.removeEventListener("keydown", tecla, true);
     r.remove(); abierta = null; if (url) URL.revokeObjectURL(url);
     afuera.forEach((e) => { e.inert = false; }); document.documentElement.style.overflow = overflow;
+    repone = setTimeout(() => { history.scrollRestoration = "auto"; }, 500); // cuando el navegador ya terminó de volver
     if (alCerrar) alCerrar(); else if (antes && antes.isConnected && antes.focus) antes.focus({ preventScroll: true });
   }
   function tecla(e) {
@@ -228,6 +230,9 @@ export function abrir({ p, enlace, fecha, deAnuncio, como, contar, verTiendas, d
 
   document.body.append(r); afuera.forEach((e) => { e.inert = true; }); document.documentElement.style.overflow = "hidden";
   abierta = cerrar;
+  // Al volver, el navegador repone por su cuenta la posición que había al abrir, y taparía el salto a la lista de tiendas.
+  // Mientras está abierta se lo pedimos en manual: la página de abajo no se mueve sola.
+  clearTimeout(repone); history.scrollRestoration = "manual";
   history.pushState(null, "", location.href);
   document.addEventListener("keydown", tecla, true); addEventListener("resize", ajustar);
   if (directo) { contar("compartir"); pantalla("caso"); return true; }
