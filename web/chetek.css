@@ -155,6 +155,17 @@ a.bt{display:flex;align-items:center;justify-content:center;text-decoration:none
 .hoja .acepta{font-size:13px;margin-top:12px}
 .hoja .err{color:var(--hilo);font-weight:700}
 .hoja .err:empty{display:none}
+/* Navegador interno de Facebook e Instagram: entra completo, sin bajar. En los demás no cambia nada. */
+.justa{padding:12px 20px 4px}
+.justa>img{height:60px;margin-bottom:2px}
+.justa h2{font-size:24px}
+.justa p{margin-top:6px}
+.justa label{margin-top:9px}
+.justa input{height:46px;margin-top:3px}
+.justa .bt{margin-top:12px}
+.justa .acepta{margin-top:8px}
+.justa .no{margin-top:0}
+@media(max-height:620px){.justa>img{float:left;height:62px;margin:0 12px 0 0}.justa h2{font-size:22px;text-align:left}.justa h2+p{clear:both}}
 .hoja .oculto{position:absolute;left:-9999px;width:1px}
 #google{display:flex;flex-direction:column;align-items:center;margin-top:16px;min-height:44px}
 .hoja .gok{background:var(--menta-cl);color:var(--tinta);border-radius:12px;padding:12px 14px;margin-top:16px}
