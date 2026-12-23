@@ -203,6 +203,13 @@ Lo que sigue describe cómo funcionaba el agente (`redes-agente.yml`), del 05/12
 - **Tres anuncios con Olfita y Lupi:** celular y heladera (video con voz y música original) y lavarropas (imagen). Cada uno abre la página de su producto.
 - **Cómo se mide:** por el origen del registro en la planilla (`ads-celular`, `ads-heladera`, `ads-lavarropas`). La web no tiene píxel de Meta.
 - **Dónde se pierde la gente:** pestaña "Embudo" de la planilla: por día y por origen, cuántos entraron, abrieron el formulario y lo enviaron (sin datos personales; no cuenta a quien ya está registrado). "Entraron" suma solo si la persona toca, desliza o escribe, o tiene la página a la vista 5 segundos; no cuenta robots conocidos. Los números anteriores a este cambio (10/12/2026) incluyen cargas de un instante y no se comparan con los nuevos.
+- **Toques al enlace de cada tienda:** pestaña "Salidas" de la planilla: por día, tienda y categoría, cuántas veces se tocó su
+  enlace y si ahí tenía la cuota o el contado más bajo (una vez por producto y tienda en cada visita; en los productos de una
+  sola tienda, las dos van en "No"). Sin producto, origen ni datos de la persona. Son toques: no personas ni ventas. La planilla
+  solo acepta tiendas y categorías conocidas; al sumar una tienda, agregarla también en `registro/apps-script.gs`. No cuentan
+  las copias de prueba ni los teléfonos del equipo: cada uno se marca una vez abriendo `chetekcompara.com/?equipo=1` (se
+  desmarca con `?equipo=0`). **Resumen por mes y tienda:** descargar esa pestaña como CSV y correr
+  `python herramientas/resumen_salidas.py Salidas.csv 2027-01`.
 - **Registros seguros:** si la planilla no confirma, la página reenvía el registro (hasta 7 días). La columna "ID" evita que se anote dos veces.
 - **Al terminar:** 28 registros o más, seguir; de 14 a 27, cambiar las piezas o el formulario; menos de 14, cortar.
 - **Después de cada recolección:** revisar las tres cuotas. Si una cambió, pausar ese anuncio y corregirlo.
