@@ -37,17 +37,20 @@ def gs(n: int) -> str:
 def _productos(reporte: Path) -> dict[str, dict]:
     prods: dict[str, dict] = {}
     with open(reporte, encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            p = prods.setdefault(r["producto"], {"nombre": r["producto"], "categoria": r["categoria"],
-                                                 "tiendas": set(), "precios": [], "imagen": "", "cuota": None})
-            p["tiendas"].add(r["tienda"])
-            if r.get("en_stock") != "0":
-                p["precios"].append(int(float(r["contado"])))
-                q = cuota(r)
-                if q and (not p["cuota"] or q[::-1] < p["cuota"][::-1]):
-                    p["cuota"] = q
-            if not p["imagen"] and r.get("imagen"):
-                p["imagen"] = r["imagen"]
+        filas = list(csv.DictReader(f))
+    # Outlet y últimas unidades no ganan (Stefan, 21/12), salvo que sea lo único en stock. Igual que web/datos.js.
+    comunes = {r["producto"] for r in filas if r.get("en_stock") != "0" and not r.get("aviso")}
+    for r in filas:
+        p = prods.setdefault(r["producto"], {"nombre": r["producto"], "categoria": r["categoria"],
+                                             "tiendas": set(), "precios": [], "imagen": "", "cuota": None})
+        p["tiendas"].add(r["tienda"])
+        if r.get("en_stock") != "0" and (not r.get("aviso") or r["producto"] not in comunes):
+            p["precios"].append(int(float(r["contado"])))
+            q = cuota(r)
+            if q and (not p["cuota"] or q[::-1] < p["cuota"][::-1]):
+                p["cuota"] = q
+        if not p["imagen"] and r.get("imagen"):
+            p["imagen"] = r["imagen"]
     return prods
 
 

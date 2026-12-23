@@ -38,6 +38,9 @@
     return filas.map((f) => Object.fromEntries(cab.map((k, j) => [k, f[j] ?? ""])));
   }
 
+  // Se muestran con su cartel, pero nunca ganan (Stefan, 21/12): desaparecen en horas.
+  const AVISOS = { outlet: "Outlet", ultimas: "Últimas unidades" };
+
   const num = (s) => (s === "" || s == null ? null : Number(s));
   const gs = (n) => (n == null ? "" : "Gs. " + Math.round(n).toLocaleString("es-PY").replace(/,/g, "."));
   const sinAcentos = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -55,15 +58,19 @@
         total: num(r.total_financiado), recargo: num(r.recargo_pct), url: r.url,
         tieneCuotas: num(r.total_financiado) != null,
         conTarjeta: r.tipo_cuotas === "tarjeta", bancos: r.bancos_cuotas || "", imagen: SIN_FOTO.test(r.imagen || "") ? "" : r.imagen || "",
-        sinStock: r.en_stock === "0",
+        sinStock: r.en_stock === "0", aviso: AVISOS[r.aviso] || "",
       });
     }
     const prods = [];
     for (const g of grupos.values()) {
       // Las tiendas sin stock van al final de la tabla, con su aviso: no ganan ni agrandan la diferencia (23/12). Si la
       // tienda no informa el stock (campo vacío), cuenta como disponible.
-      g.ofertas.sort((a, b) => a.sinStock - b.sinStock || a.contado - b.contado);
-      const conStock = g.ofertas.filter((o) => !o.sinStock);
+      // Outlet y últimas unidades tampoco ganan, salvo que no haya otra en stock.
+      const puesto = (o) => (o.sinStock ? 2 : o.aviso ? 1 : 0);
+      g.ofertas.sort((a, b) => puesto(a) - puesto(b) || a.contado - b.contado);
+      const comunes = g.ofertas.filter((o) => !puesto(o));
+      const conStock = comunes.length ? comunes : g.ofertas.filter((o) => !o.sinStock);
+      for (const o of g.ofertas) o.vale = conStock.includes(o);
       g.conStock = conStock.length > 0;
       const valen = g.conStock ? conStock : g.ofertas;
       const conCuotas = valen.filter((o) => o.tieneCuotas).sort((a, b) => a.total - b.total);

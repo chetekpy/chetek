@@ -18,7 +18,7 @@ def _grupo(**kw):
 def test_csv_termina_con_imagen_y_stock(tmp_path):
     escribir_csv([_grupo(imagen="https://a/1.jpg", en_stock=True)], tmp_path / "c.csv")
     filas = _leer(tmp_path / "c.csv")
-    assert list(filas[0])[-2:] == ["imagen", "en_stock"]
+    assert list(filas[0])[-3:] == ["imagen", "en_stock", "aviso"]
     assert filas[0]["imagen"] == "https://a/1.jpg"
     assert filas[0]["en_stock"] == "1"
 

@@ -37,9 +37,9 @@ class Grupo:
 
     def mejor_por_tienda(self) -> dict[str, Oferta]:
         """Si una tienda tiene varios colores, se queda con el más barato que tenga en stock; a igual contado, el de
-        cuota más baja. Uno agotado solo queda si la tienda no tiene otro."""
+        cuota más baja. Uno agotado, outlet o de últimas unidades solo queda si la tienda no tiene otro."""
         def orden(o: Oferta):
-            return o.en_stock is False, o.precio_contado, o.cuota_minima.monto_cuota if o.cuota_minima else float("inf")
+            return o.en_stock is False, bool(o.aviso), o.precio_contado, o.cuota_minima.monto_cuota if o.cuota_minima else float("inf")
         out: dict[str, Oferta] = {}
         for o in self.ofertas:
             if o.tienda not in out or orden(o) < orden(out[o.tienda]):

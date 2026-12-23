@@ -8,7 +8,7 @@ import pytest
 
 DATOS_JS = Path(__file__).resolve().parent.parent / "web" / "datos.js"
 COLUMNAS = ["grupo", "categoria", "producto", "tienda", "titulo_tienda", "contado", "precio_lista", "plan_cuota_mas_baja",
-            "total_financiado", "recargo_pct", "planes", "url", "tipo_cuotas", "bancos_cuotas", "imagen", "en_stock"]
+            "total_financiado", "recargo_pct", "planes", "url", "tipo_cuotas", "bancos_cuotas", "imagen", "en_stock", "aviso"]
 CORRER = """
 const vm = require("vm"), fs = require("fs");
 const { js, csv } = JSON.parse(fs.readFileSync(0, "utf8"));
@@ -23,14 +23,16 @@ window.ChetekDatos.cargar().then(({ prods }) => console.log(JSON.stringify({
 
 
 def armar(*filas):
-    """filas: (producto, tienda, contado, en_stock) o con (n, monto) de la cuota al final."""
+    """filas: (producto, tienda, contado, en_stock) o con (n, monto) de la cuota al final. en_stock "outlet" o "ultimas"
+    es en stock con ese aviso."""
     if not shutil.which("node"):
         pytest.skip("hace falta Node")
     lineas = [",".join(COLUMNAS)]
     for producto, tienda, contado, stock, *plan in filas:
         n, monto = plan[0] if plan else (0, 0)
         f = dict(grupo=producto, categoria="celulares", producto=producto, tienda=tienda, titulo_tienda=producto, contado=contado,
-                 en_stock=stock, url="https://x/" + tienda)
+                 en_stock="1" if stock in ("outlet", "ultimas") else stock, aviso=stock if stock in ("outlet", "ultimas") else "",
+                 url="https://x/" + tienda)
         if n:
             f |= dict(plan_cuota_mas_baja=f"{n} x Gs. {monto:,}".replace(",", "."), total_financiado=n * monto, tipo_cuotas="propia")
         lineas.append(",".join(str(f.get(c, "")) for c in COLUMNAS))
@@ -65,3 +67,15 @@ def test_portada_cuenta_solo_tiendas_con_stock():
               ("Dos", "alex", 1000, "1"), ("Dos", "tupi", 1500, "1"), ("Dos", "inverfin", 1900, "0"),
               ("Una", "alex", 1000, "1"), ("Una", "tupi", 1900, "0"))
     assert r["ofertas"] == ["Tres", "Dos"]
+
+
+def test_outlet_y_ultimas_unidades_no_ganan():
+    p = armar(("A", "bristol", 80, "outlet", (18, 5)), ("A", "centralshop", 90, "ultimas", (18, 6)),
+              ("A", "tupi", 100, "1", (15, 8)), ("A", "olier", 130, "1"), ("A", "alex", 70, "0"))["prods"]["A"]
+    assert (p["gana"], p["ahorro"], p["cuotas"], p["gancho"]) == ("tupi", 30, "tupi", [15, 8, 120])
+    assert p["orden"] == ["tupi", "olier", "bristol", "centralshop", "alex"]  # se siguen mostrando, con su cartel
+
+
+def test_si_solo_hay_outlet_se_muestra_igual():
+    p = armar(("A", "bristol", 80, "outlet"), ("A", "tupi", 70, "0"))["prods"]["A"]
+    assert (p["gana"], p["conStock"]) == ("bristol", True)

@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS ofertas (
     planes_json TEXT NOT NULL DEFAULT '[]',
     nota_cuotas TEXT,
     visto_por_ultima_vez TEXT NOT NULL,
+    aviso TEXT,
     PRIMARY KEY (tienda, sku_tienda)
 );
 CREATE TABLE IF NOT EXISTS historial_precios (
@@ -39,6 +40,8 @@ CREATE TABLE IF NOT EXISTS historial_precios (
 def conectar(ruta: str = "data/chetek.db") -> sqlite3.Connection:
     con = sqlite3.connect(ruta)
     con.executescript(ESQUEMA)
+    if "aviso" not in {c[1] for c in con.execute("PRAGMA table_info(ofertas)")}:  # lecturas guardadas antes del 23/12/2026
+        con.execute("ALTER TABLE ofertas ADD COLUMN aviso TEXT")
     return con
 
 
@@ -48,16 +51,16 @@ def guardar(con: sqlite3.Connection, ofertas: list[Oferta]) -> None:
     for o in ofertas:
         planes = json.dumps([[p.n_cuotas, p.monto_cuota, p.tipo] for p in o.planes])
         con.execute(
-            """INSERT INTO ofertas VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+            """INSERT INTO ofertas VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
                ON CONFLICT(tienda, sku_tienda) DO UPDATE SET
                  titulo=excluded.titulo, url=excluded.url, marca=excluded.marca,
                  categoria_tienda=excluded.categoria_tienda, ean=excluded.ean, imagen=excluded.imagen,
                  en_stock=excluded.en_stock, precio_contado=excluded.precio_contado,
                  precio_lista=excluded.precio_lista, planes_json=excluded.planes_json,
-                 nota_cuotas=excluded.nota_cuotas, visto_por_ultima_vez=excluded.visto_por_ultima_vez""",
+                 nota_cuotas=excluded.nota_cuotas, visto_por_ultima_vez=excluded.visto_por_ultima_vez, aviso=excluded.aviso""",
             (o.tienda, o.sku_tienda, o.titulo, o.url, o.marca, o.categoria_tienda, o.ean, o.imagen,
              None if o.en_stock is None else int(o.en_stock), o.precio_contado, o.precio_lista,
-             planes, o.nota_cuotas, ahora.isoformat()),
+             planes, o.nota_cuotas, ahora.isoformat(), o.aviso),
         )
         con.execute("INSERT OR REPLACE INTO historial_precios VALUES (?,?,?,?,?)",
                     (o.tienda, o.sku_tienda, hoy, o.precio_contado, planes))
@@ -65,7 +68,7 @@ def guardar(con: sqlite3.Connection, ofertas: list[Oferta]) -> None:
 
 
 def cargar(con: sqlite3.Connection, tiendas: list[str] | None = None) -> list[Oferta]:
-    q = "SELECT tienda, sku_tienda, titulo, url, precio_contado, precio_lista, marca, categoria_tienda, ean, en_stock, imagen, planes_json, nota_cuotas FROM ofertas"
+    q = "SELECT tienda, sku_tienda, titulo, url, precio_contado, precio_lista, marca, categoria_tienda, ean, en_stock, imagen, planes_json, nota_cuotas, aviso FROM ofertas"
     args: list = []
     if tiendas:
         q += f" WHERE tienda IN ({','.join('?' * len(tiendas))})"
@@ -74,5 +77,5 @@ def cargar(con: sqlite3.Connection, tiendas: list[str] | None = None) -> list[Of
     for r in con.execute(q, args):
         planes = [PlanCuotas(n, m, t) for n, m, t in json.loads(r[11])]
         out.append(Oferta(r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8],
-                          None if r[9] is None else bool(r[9]), r[10], planes, r[12]))
+                          None if r[9] is None else bool(r[9]), r[10], planes, r[12], r[13]))
     return out
