@@ -30,6 +30,14 @@ Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez
 - **Shopping China**: solo precio al contado (las cuotas están en una imagen). Celulares, televisores, aires y audio.
 - **Tienda Móvil**: no se suma, porque tiene los mismos productos y precios que Visuar. **Credismart**: no publica precios.
 - **Universo**: no vende motos, y su sección de sommiers ya no existe. En la prueba del 01/12/2026 trajo 237 productos (celulares, televisores, heladeras y lavarropas), todos con cuotas propias.
+- **Mega Electrónicos** (agregada el 23/12/2026; entra cuando la computadora la lea por primera vez): precio al contado por
+  unidad (no el mayorista de "desde 5 un.") y cuotas sin intereses con tarjeta de banco (como Visuar y Nissei; no es crédito de
+  la tienda): 24 con Continental, 18 con Basa o Interfisa, 12 con Atlas o GNB. Se lee el monto que publica cada ficha.
+  Celulares, televisores, audio, aires, ventiladores y electro chicos: 846 productos, 387 se unen con otras tiendas y 123
+  comparaciones son nuevas. Quedan afuera los reacondicionados, las cajas dañadas y lo que anda solo con 110/127 V.
+  **Bloquea a GitHub**, así que la lee la computadora a la par de Tupi (unos 45 minutos, contra 26 de Tupi: la
+  página se rehace cuando terminan las dos). Si bloquea en la mitad,
+  no se sube nada. No se piden la portada ni `/producto/categoria/...` (muestran el desafío de Cloudflare).
 - **Casa Arce**: el sitio estaba "en construcción" (29/11/2026), sin precios. Revisar más adelante.
 
 - **Electrofácil quedó descartada**: su página no cargó y no se encontró su tienda online.
@@ -111,8 +119,8 @@ Al 23/12/2026 hay 29.056 ofertas de 27 tiendas y 2.532 productos que se venden e
   anterior. Esos precios viejos no van al historial del día.
 - **Si una tienda pierde de golpe** una categoría (35 % o más) o una marca (la mitad o más), la web se publica igual, pero la
   corrida termina en rojo en el paso "avisar" y GitHub manda un correo con la lista (`herramientas/avisar_bajas.py`). Puede
-  ser una baja real de la tienda o una falla nuestra: hay que mirar. Al rehacer la página se mira solo Tupi, contra su lectura
-  anterior, y no se repite el aviso si se rehace con la misma.
+  ser una baja real de la tienda o una falla nuestra: hay que mirar. Al rehacer la página se miran solo Tupi y Mega Electrónicos,
+  contra su lectura anterior, y no se repite el aviso si se rehace con la misma.
 - Redes: cada corrida que revisa las aprobaciones de Telegram anota lo que recibió en `redes/<fecha>/registro.txt`
   (rama `datos`).
 
@@ -230,7 +238,7 @@ Hacer la **app para el usuario final**: una aplicación donde cualquier persona 
 - `datos.js` lee las listas de a pedacitos: de un tirón congelaban unos 4 segundos un teléfono económico.
 - **Formulario dentro de Facebook e Instagram:** ahí el navegador deja menos alto. Solo en esos dos, el registro se achica (clase `justa`) para que el botón y "Ahora no" se vean sin deslizar.
 - **Textos sobre los precios:** la fecha y "confirmá siempre en la tienda", sin decir de dónde salen. Si cambia un texto de las páginas de productos o categorías, correr "Recolección semanal" con **rehacer**.
-- **Páginas internas:** los botones para leer Tupi y Chacomer, `/redes`, `/reporte/comparacion`, `/historial/` y `/tupi/` llevan a la portada (`web/_redirects`). Los botones se abren desde la computadora, en `web/tupi-boton.html` y `web/chacomer-boton.html`.
+- **Páginas internas:** los botones para leer Tupi y Chacomer, `/redes`, `/reporte/comparacion`, `/historial/`, `/tupi/` y `/megaelectronicos/` llevan a la portada (`web/_redirects`). Los botones se abren desde la computadora, en `web/tupi-boton.html` y `web/chacomer-boton.html`.
 - **Computadora:** desde 1.000 px la página usa hasta 1.240 px de contenido, con los mismos bordes en todas las secciones (final de `chetek.css`). El celular no pasa por esas reglas. La revelación y el registro siguen chicos a propósito.
 - **¿Cuotas o contado?** Antes de destapar la tienda se pregunta "¿Dónde está más barato?". La revelación y el caso hablan de lo elegido (`leer()` en `caso.js`). Se pregunta siempre que estén las dos, aunque gane la misma tienda. No se guarda en la planilla.
 - **Cada producto se destapa con un toque**, también para quien ya se registró (no se le piden los datos de nuevo). Lo destapado queda abierto y se recuerda solo en el teléfono (`chetek_destapados_v1`), hasta que cambia la fecha de los precios. `seVe(p)` en `app.js` decide si se muestra. Sin stock en ninguna tienda no hay revelación: alcanza con el registro.

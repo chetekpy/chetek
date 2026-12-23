@@ -68,3 +68,13 @@ def test_rehacer_busca_la_ultima_foto_que_tenga_tupi(tmp_path):
     _csv(hoy / "2026-12-29.csv", TELES)
     assert m.revisar(hoy, antes, "tupi") == ["tupi: muebles, de 20 a 0"]
     assert m.revisar(hoy, tmp_path / "vacia", "tupi") == []
+
+
+def test_al_rehacer_mira_varias_tiendas(tmp_path, monkeypatch, capsys):
+    mega = [("megaelectronicos", f) for _, f in TELES]
+    _csv(tmp_path / "antes" / "2026-12-22.csv", ROPEROS + mega)
+    _csv(tmp_path / "hoy" / "2026-12-22.csv", ROPEROS)
+    monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
+    monkeypatch.setattr("sys.argv", ["x", str(tmp_path / "hoy"), str(tmp_path / "antes"), "tupi megaelectronicos"])
+    m.main()
+    assert capsys.readouterr().out.count("::warning") == 1

@@ -74,7 +74,8 @@ def revisar(carpeta_hoy: Path, historial: Path, tienda: str | None = None) -> li
 
 
 def main() -> None:
-    avisos = revisar(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else None)
+    tiendas = " ".join(sys.argv[3:]).split() or [None]  # "tupi megaelectronicos" al rehacer
+    avisos = [a for t in tiendas for a in revisar(Path(sys.argv[1]), Path(sys.argv[2]), t)]
     for a in avisos:
         print(f"::warning title=Baja de golpe::{a}")
     if not avisos:

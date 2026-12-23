@@ -35,6 +35,7 @@ Categorías: celulares, televisores, heladeras, lavarropas, motos, sommiers y mu
 | Reimpex | Porta Agencia Web | catálogo entero de `/get-productos` (256 artículos); quedan las categorías de motos (10 a 14), nombradas por `modelo` para juntar los colores. Existencia siempre 0 = sin dato de stock | propias (30 o 37 cuotas); con "entrega mínima" va solo el contado |
 | Visuar | PrestaShop | listados de categoría `?page=N` (24 por página), sin abrir fichas. Solo lo que está en stock | con tarjeta, sin intereses (la promo del listado) |
 | Shopping China | Rails propio | listados `/electronicos/celulares?page=N`. No vende heladeras, lavarropas ni motos | no publica (solo un banner) |
+| Mega Electrónicos | propio (PHP) | listados `/celular` y `/electroportatiles` con `?page=N` (14 páginas) + la ficha de cada uno (~517) + fichas del sitemap elegidas por el nombre (~355); la ficha trae ld+json y las cuotas por banco. La lee `herramientas/tupi_pc.py` en la PC a la par de Tupi (~45 min): desde GitHub da 403. Sube `megaelectronicos/precios.csv` a la rama `datos`; los precios valen 4 días | con tarjeta de banco, sin intereses (12, 18 y 24; el monto que publica la ficha) |
 | ~~Tienda Móvil~~ | PrestaShop | no se suma: mismos productos y precios que Visuar (10/12/2026) | |
 | ~~Credismart~~ | WordPress | financiera, sin productos ni precios (10/12/2026) | |
 | ~~Casa Arce~~ | | sitio "en construcción" (29/11/2026), sin precios | |

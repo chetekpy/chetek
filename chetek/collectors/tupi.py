@@ -179,16 +179,16 @@ def a_texto(ofertas, fecha: date) -> str:
     return buf.getvalue()
 
 
-def leer_archivo_datos() -> str:
-    """tupi/precios.csv de la rama `datos` del propio repo (vía git). Si no está o no se puede, nada."""
+def leer_archivo_datos(archivo: str = ARCHIVO_DATOS, tienda: str = "tupi") -> str:
+    """tupi/precios.csv (o `archivo`) de la rama `datos` del propio repo (vía git). Si no está o no se puede, nada."""
     def git(*a):
         return subprocess.run(["git", *a], capture_output=True, text=True, encoding="utf-8",
                               timeout=120, check=True).stdout
     try:
         git("fetch", "--quiet", "--depth=1", "origin", "datos")
-        return git("show", f"FETCH_HEAD:{ARCHIVO_DATOS}")
+        return git("show", f"FETCH_HEAD:{archivo}")
     except Exception as e:
-        print(f"  [tupi] sin precios subidos desde la PC ({type(e).__name__})")
+        print(f"  [{tienda}] sin precios subidos desde la PC ({type(e).__name__})")
         return ""
 
 
