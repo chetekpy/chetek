@@ -64,7 +64,9 @@ tipo en el nombre ("Parlante JBL Flip 6") y se compara por marca, tipo y código
 el título de un celular no lo vuelve audio. "Solo en 1 tienda": desde Gs. 100.000 (auriculares, desde Gs. 150.000).
 Micrófonos y audio de auto quedan afuera. Diseño: `docs/superpowers/specs/2026-12-08-categoria-audio-design.md`.
 
-Los aires se comparan por marca, BTU, tipo (split, portátil, piso techo, cassette...) e inverter u on/off.
+Los aires se comparan por marca, BTU, tipo (split, portátil, piso techo, cassette...) e inverter u on/off. Si el título no lo
+dice, se lee del código ("GW-12INVS" es inverter; "GW-36PTGM2", piso techo). LG Artcool y Samsung WindFree van aparte: son
+líneas más caras (23/12/2026).
 
 ## Cómo compara los precios
 
@@ -85,6 +87,9 @@ son la versión 5G y no se mezclan con la común. "S26+" es el S26 Plus.
 
 **Varias ofertas en una misma tienda** (por ejemplo, un color cada una): se muestra la más barata con stock; a igual contado, la de
 cuota más baja. Una agotada solo aparece si la tienda no tiene otra.
+
+**Sin stock** (23/12/2026): una tienda sin stock se muestra al final, con su aviso, pero no gana ni cuenta en la diferencia de
+precio. Si la tienda no informa el stock (campo vacío), se toma como disponible. Al lado de la cuota más baja va el total a pagar.
 
 **Títulos no reconocidos.** `reporte/no-reconocidos.csv` (rama `datos`) lista las ofertas a las que les falta un
 dato para compararlas (marca, almacenamiento, medida o BTU), con la tienda y el título. El 08/12 eran 2.821, casi

@@ -60,17 +60,21 @@
     }
     const prods = [];
     for (const g of grupos.values()) {
-      g.ofertas.sort((a, b) => a.contado - b.contado);
-      const conCuotas = g.ofertas.filter((o) => o.tieneCuotas).sort((a, b) => a.total - b.total);
-      g.mejorContado = g.ofertas[0];
-      g.peorContado = g.ofertas[g.ofertas.length - 1];
-      g.mejorCuotas = conCuotas[0] || null;
-      const empatadas = g.ofertas.filter((o) => o.contado === g.mejorContado.contado).map((o) => o.tiendaNombre);
-      g.dondeContado = empatadas.length > 1 ? empatadas.slice(0, -1).join(", ") + " y " + empatadas[empatadas.length - 1] : empatadas[0];
-      // Precio de gancho: el contado más bajo de una tienda que no informa "sin stock" (se muestra sin decir dónde).
+      // Las tiendas sin stock van al final de la tabla, con su aviso: no ganan ni agrandan la diferencia (23/12). Si la
+      // tienda no informa el stock (campo vacío), cuenta como disponible.
+      g.ofertas.sort((a, b) => a.sinStock - b.sinStock || a.contado - b.contado);
       const conStock = g.ofertas.filter((o) => !o.sinStock);
       g.conStock = conStock.length > 0;
-      g.desde = (conStock[0] || g.mejorContado).contado;
+      const valen = g.conStock ? conStock : g.ofertas;
+      const conCuotas = valen.filter((o) => o.tieneCuotas).sort((a, b) => a.total - b.total);
+      g.mejorContado = g.ofertas[0];
+      g.peorContado = g.conStock ? conStock[conStock.length - 1] : g.mejorContado;
+      g.nConStock = conStock.length;
+      g.mejorCuotas = conCuotas[0] || null;
+      const empatadas = valen.filter((o) => o.contado === g.mejorContado.contado).map((o) => o.tiendaNombre);
+      g.dondeContado = empatadas.length > 1 ? empatadas.slice(0, -1).join(", ") + " y " + empatadas[empatadas.length - 1] : empatadas[0];
+      // Precio de gancho: el contado más bajo de una tienda que no informa "sin stock" (se muestra sin decir dónde).
+      g.desde = g.mejorContado.contado;
       // Gancho en cuotas (04/12: en Paraguay importa la cuota): la cuota mensual más baja con crédito de la tienda
       // (sin tarjeta de banco), en stock. Se muestra sin decir en qué tienda; es la misma que muestran las redes.
       g.cuotaGancho = null;
@@ -79,7 +83,7 @@
         const m = /(\d+)\s*x\s*Gs\.?\s*([\d.]+)/i.exec(o.cuota);
         if (!m) continue;
         const n = +m[1], monto = +m[2].replace(/\./g, "");
-        if (!g.cuotaGancho || monto < g.cuotaGancho.monto || (monto === g.cuotaGancho.monto && n < g.cuotaGancho.n)) g.cuotaGancho = { n, monto, oferta: o };
+        if (!g.cuotaGancho || monto < g.cuotaGancho.monto || (monto === g.cuotaGancho.monto && n < g.cuotaGancho.n)) g.cuotaGancho = { n, monto, total: o.total, oferta: o };
       }
       const delataCuota = (o) => g.cuotaGancho && o.cuota && o.cuota.replace(/\./g, "").includes(String(g.cuotaGancho.monto));
       // Fotos solo de tiendas más caras que el "desde" (y que no sean la de la cuota más baja): la foto de la más
@@ -97,10 +101,10 @@
 
   // Las mejores ofertas de la semana: mayor diferencia en guaraníes entre la tienda más barata y la más cara,
   // sin repetir producto y con un máximo por categoría para que haya variedad.
-  // Primero los que están en 3 o más tiendas (la diferencia es más confiable que entre solo 2).
+  // Primero los que están en 3 o más tiendas (la diferencia es más confiable que entre solo 2). Solo cuentan las que tienen stock.
   function mejoresOfertas(prods, n = 10, maxPorCategoria = 3) {
-    const orden = [...prods].filter((p) => p.ofertas.length >= 2 && p.ahorro > 0 && p.ahorroPct < 0.6)
-      .sort((a, b) => (b.ofertas.length >= 3) - (a.ofertas.length >= 3) || b.ahorro - a.ahorro);
+    const orden = [...prods].filter((p) => p.nConStock >= 2 && p.ahorro > 0 && p.ahorroPct < 0.6)
+      .sort((a, b) => (b.nConStock >= 3) - (a.nConStock >= 3) || b.ahorro - a.ahorro);
     const out = [], porCat = {}, vistos = new Set();
     for (const p of orden) {
       const clave = sinAcentos(p.nombre).replace(/[^a-z0-9]/g, "");
