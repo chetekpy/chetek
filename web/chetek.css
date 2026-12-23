@@ -173,7 +173,11 @@ a.bt{display:flex;align-items:center;justify-content:center;text-decoration:none
 /* ---- la revelación y "Compartir mi caso" (caso.js) ----
    El estado final es el estilo base; .anda solo agrega el movimiento (2,4 segundos). */
 .rev{position:fixed;inset:0;z-index:110;overflow:hidden auto;background:var(--sol);outline:none;overscroll-behavior:contain}
-.rev.anda{cursor:pointer;background:var(--bosque);overflow:hidden}
+/* El verde del comienzo va como imagen: el color de fondo es siempre el amarillo, que es el que toma Safari para sus barras. */
+.rev.anda{cursor:pointer;background:var(--sol) linear-gradient(var(--bosque),var(--bosque));overflow:hidden}
+html.con-rev,.con-rev body{background:var(--sol)}
+html.con-caso,.con-caso body{background:var(--menta-cl)}
+.con-rev body>:not(.rev){visibility:hidden}
 .rev.en-caso{background:var(--menta-cl)}
 .rev.en-caso .luz{display:none}
 .rev .luz{position:fixed;inset:0;background:var(--sol)}

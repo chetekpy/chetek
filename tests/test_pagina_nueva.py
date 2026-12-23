@@ -72,7 +72,7 @@ def test_la_espera_no_delata_la_tienda():
     assert '${"<i></i>".repeat(n)}' in espera  # etiquetas iguales, sin datos
     assert '.sort((a, b) => a.localeCompare(b, "es"))' in espera and "nombres.length > 2" in espera
     assert not re.search(r"monto|contado|cuotaGancho|mejor|url", espera)
-    assert re.search(r"\? 2300 : 850", espera)
+    assert re.search(r"\? 3500 : 2000", espera)
 
 
 def test_la_espera_es_solo_para_quien_pide_y_dice_la_verdad():
@@ -89,3 +89,17 @@ def test_la_pregunta_no_recomienda_no_da_pistas_y_no_se_guarda():
     assert "const sePregunta = (p) => p.conStock && !!p.cuotaGancho && !deAnuncio(p);" in APP  # no mira si gana la misma tienda
     enviado = APP[APP.index("const datos = new URLSearchParams"):APP.index("try {", APP.index("const datos = new URLSearchParams"))]
     assert "ELEGIDO" not in enviado and "ELEGIDO" not in _funcion("anotarVista") and "ELEGIDO" not in _funcion("contarPaso")
+
+
+def test_la_diferencia_aclara_entre_cuales_tiendas():
+    f = _funcion("entreCuales")
+    assert "n === total" in f and "tiendas con stock" in f and "de las ${total} tiendas" in f
+    assert "${entreCuales(p)} hay" in _funcion("etiqueta")
+
+
+def test_detras_de_la_revelacion_no_asoma_la_pagina():
+    css, js = ((WEB / n).read_text(encoding="utf-8") for n in ("chetek.css", "caso.js"))
+    assert "html.con-rev,.con-rev body{background:var(--sol)}" in css
+    assert ".con-rev body>:not(.rev){visibility:hidden}" in css
+    assert re.search(r"\.rev\.anda\{[^}]*background:var\(--sol\) ", css)  # Safari toma el color de fondo para sus barras
+    assert 'raiz.classList.remove("con-rev", "con-caso"); borde.remove();' in js

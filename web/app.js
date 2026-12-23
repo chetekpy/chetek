@@ -280,8 +280,8 @@
     };
     setTimeout(parpadear, 4000);
   }
-  // Cuando la persona pide un producto, Olfita sale a buscarlo: una espera de 2,3 segundos en la primera búsqueda de la
-  // visita y de menos de 1 en las siguientes. Cualquier toque o tecla la saltea. Al llegar de una publicación, un anuncio
+  // Cuando la persona pide un producto, Olfita sale a buscarlo: una espera de 3,5 segundos en la primera búsqueda de la
+  // visita y de 2 en las siguientes. Cualquier toque o tecla la saltea. Al llegar de una publicación, un anuncio
   // o un enlace, el producto se ve de inmediato y Olfita solo pasa por encima.
   const olfateados = new Set();
   let olfateo = null; // lo que corta el movimiento en curso
@@ -319,17 +319,24 @@
   // Las etiquetas son todas iguales y no llevan datos. Los nombres van por orden alfabético, aparte de las etiquetas, para que
   // el freno no señale a ninguna. Con dos tiendas no se nombran: sería casi decir cuál es.
   function esperar(p, consulta = Promise.resolve()) {
-    const DURA = primeraBusqueda() ? 2300 : 850, n = Math.min(p.nConStock, 5), k = Math.max(1, n - 2);
+    const DURA = primeraBusqueda() ? 3500 : 2000, n = Math.min(p.nConStock, 5), k = Math.max(1, n - 2);
     const nombres = [...new Set(p.ofertas.map((o) => o.tiendaNombre))].sort((a, b) => a.localeCompare(b, "es"));
     const { capa, terminar } = capaOlfateo($("cajas"), `<div class="olfateo rastreo" aria-hidden="true"><div class="cuerda">${"<i></i>".repeat(n)}<img src="/img/inspectora-olfatea.svg" alt=""></div>`
       + `<div class="dice"><strong>${loRevisado(p)}</strong><p>${nombres.length > 2 ? nombres.map((x) => `<span>${esc(x)}</span>`).join(" ") : ""}</p></div></div>`);
     document.body.classList.add("olfateando");
     const cuerda = capa.firstElementChild, perra = cuerda.lastElementChild, ancho = perra.offsetWidth;
     const hasta = (i) => { const e = cuerda.children[i]; return e.offsetLeft + e.offsetWidth / 2 - ancho * 0.88; };
-    const pasos = trote(-ancho, hasta(n - 1)).map((x, i) => ({ ...x, offset: (i / 6) * 0.52 })), quieta = { transform: `translate(${Math.round(hasta(k))}px, 0px) rotate(0deg)` };
-    mover(perra, [...pasos, { ...quieta, offset: 0.64 }, { ...quieta, offset: 1 }], { duration: DURA, fill: "both" });
-    capa.querySelectorAll("span").forEach((s, i, l) => mover(s, [{ opacity: 0 }, { opacity: 1 }], { duration: 90, delay: (DURA * 0.5 * i) / l.length, fill: "both" }));
-    mover(cuerda.children[k], [0, 16, -13, 8, -4, 0].map((g) => ({ transform: `rotate(${g}deg)` })), { duration: DURA * 0.3, delay: DURA * 0.65, easing: "ease-in-out" });
+    // Se para a olfatear en cada etiqueta (todas igual), vuelve a la que encontró y se queda quieta: ahí está la prueba.
+    const en = (x, offset, y = 0, giro = 0) => ({ transform: `translate(${Math.round(x)}px, ${y}px) rotate(${giro}deg)`, offset });
+    const ANDA = 0.54, tramo = ANDA / n, pasos = [en(-ancho, 0)];
+    for (let i = 0; i < n; i++) {
+      const x = hasta(i), de = i ? hasta(i - 1) : -ancho, t = tramo * i;
+      pasos.push(en((de + x) / 2, t + tramo * 0.25, -5, 3), en(x, t + tramo * 0.5), en(x, t + tramo * 0.75, 4, 5), en(x, t + tramo));
+      mover(cuerda.children[i], [0, 5, -4, 0].map((g) => ({ transform: `rotate(${g}deg)` })), { duration: DURA * tramo * 0.6, delay: DURA * (t + tramo * 0.5), easing: "ease-in-out" });
+    }
+    mover(perra, [...pasos, en(hasta(k), 0.62), en(hasta(k), 1)], { duration: DURA, fill: "both" });
+    capa.querySelectorAll("span").forEach((s, i, l) => mover(s, [{ opacity: 0 }, { opacity: 1 }], { duration: 120, delay: (DURA * 0.45 * i) / l.length, fill: "both" }));
+    mover(cuerda.children[k], [0, 16, -13, 8, -4, 0].map((g) => ({ transform: `rotate(${g}deg)` })), { duration: DURA * 0.2, delay: DURA * 0.62, easing: "ease-in-out" });
     const saltear = () => { removeEventListener("click", saltear, true); removeEventListener("keydown", saltear, true); terminar(); };
     setTimeout(() => { addEventListener("click", saltear, true); addEventListener("keydown", saltear, true); }); // no el toque que la abrió
     Promise.all([new Promise((listo) => setTimeout(listo, DURA)), consulta]).then(saltear);
@@ -383,10 +390,15 @@
     return todos().filter((p) => (!categoria || p.categoria === categoria) && pal.every((w) => p.texto.includes(w)))
       .sort((a, b) => b.ofertas.length - a.ofertas.length || a.mejorContado.contado - b.mejorContado.contado);
   }
+  // La diferencia no cuenta a las que están sin stock ni las ofertas de outlet: si son menos que las de la ficha, se aclara.
+  function entreCuales(p) {
+    const n = p.nConStock, total = p.ofertas.length;
+    return n === total ? `Entre ${n} tiendas` : p.ofertas.every((o) => o.vale || o.sinStock) ? `Entre las ${n} tiendas con stock` : `Entre ${n} de las ${total} tiendas`;
+  }
   function etiqueta(p) {
     const g = p.cuotaGancho;
     const txt = VISTO && g ? `Cuota más baja<em>${D.gs(g.monto)}</em>${g.n} cuotas, ${enTiendas(p)}`
-      : p.unica ? "En una sola tienda" : p.ahorro > 0 ? `Entre ${p.nConStock} tiendas hay<em>${D.gs(p.ahorro)}</em>de diferencia al contado`
+      : p.unica ? "En una sola tienda" : p.ahorro > 0 ? `${entreCuales(p)} hay<em>${D.gs(p.ahorro)}</em>de diferencia al contado`
       : g ? `Cuota más baja<em>${D.gs(g.monto)}</em>${enTiendas(p)}` : enTiendas(p);
     return `<a class="tag" href="${esc(enlace(p, VISTO ? origen : ""))}" data-id="${esc(p.id)}">${p.imagen ? `<img src="${esc(p.imagen)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<b>${esc(p.nombre)}</b><span>${txt}</span></a>`;
   }

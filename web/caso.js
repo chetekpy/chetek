@@ -162,7 +162,8 @@ export function abrir({ p, enlace, fecha, deAnuncio, como, contar, verTiendas, d
   t("fecha").textContent = fecha ? `Precios del ${fecha}.` : "";
   b("tiendas").textContent = p.ofertas.length > 1 ? `Ver las ${p.ofertas.length} tiendas` : "Ver la tienda";
 
-  const antes = document.activeElement, afuera = [...document.body.children].filter((e) => !e.inert), overflow = document.documentElement.style.overflow;
+  const antes = document.activeElement, afuera = [...document.body.children].filter((e) => !e.inert), raiz = document.documentElement, overflow = raiz.style.overflow;
+  const borde = Object.assign(document.createElement("meta"), { name: "theme-color" });
   let reloj = 0, termino = 0, archivo = null, url = "", alCerrar = null;
   const texto = `${d.mensaje} ${CIERRE} ${enlace}`;
 
@@ -176,8 +177,15 @@ export function abrir({ p, enlace, fecha, deAnuncio, como, contar, verTiendas, d
     h.style.fontSize = "50px"; h.style.fontSize = Math.min(76, (50 * w * 0.94) / s.offsetWidth) + "px";
   }
   const final = () => { clearTimeout(reloj); r.classList.remove("anda"); termino = performance.now(); };
+  // Safari pinta con el color de la página lo que queda detrás de la hora y de su barra: mientras está abierta,
+  // la página de atrás no se ve y su fondo es el mismo de esta pantalla (chetek.css, html.con-rev).
+  function pintar(k) {
+    raiz.classList.add("con-rev"); raiz.classList.toggle("con-caso", k === "caso");
+    borde.content = getComputedStyle(raiz).getPropertyValue(k === "caso" ? "--menta-cl" : "--sol").trim();
+    if (!borde.isConnected) document.head.append(borde);
+  }
   function pantalla(k) {
-    parte("rev").hidden = k !== "rev"; parte("caso").hidden = k !== "caso"; r.classList.toggle("en-caso", k === "caso");
+    parte("rev").hidden = k !== "rev"; parte("caso").hidden = k !== "caso"; r.classList.toggle("en-caso", k === "caso"); pintar(k);
     r.setAttribute("aria-labelledby", k === "caso" ? "rev-caso" : "rev-quien");
     r.scrollTop = 0; r.focus({ preventScroll: true });
     if (k === "rev") ajustar();
@@ -185,7 +193,7 @@ export function abrir({ p, enlace, fecha, deAnuncio, como, contar, verTiendas, d
   function cerrar() { // lo llama el "atrás" del teléfono; los botones van por history.back()
     clearTimeout(reloj); removeEventListener("resize", ajustar); document.removeEventListener("keydown", tecla, true);
     r.remove(); abierta = null; if (url) URL.revokeObjectURL(url);
-    afuera.forEach((e) => { e.inert = false; }); document.documentElement.style.overflow = overflow;
+    afuera.forEach((e) => { e.inert = false; }); raiz.style.overflow = overflow; raiz.classList.remove("con-rev", "con-caso"); borde.remove();
     repone = setTimeout(() => { history.scrollRestoration = "auto"; }, 500); // cuando el navegador ya terminó de volver
     if (alCerrar) alCerrar(); else if (antes && antes.isConnected && antes.focus) antes.focus({ preventScroll: true });
   }
@@ -228,7 +236,7 @@ export function abrir({ p, enlace, fecha, deAnuncio, como, contar, verTiendas, d
     } catch (e) { if (e.name !== "AbortError") aviso("No se pudo mandar la imagen. Mandá el enlace o guardá la imagen."); }
   });
 
-  document.body.append(r); afuera.forEach((e) => { e.inert = true; }); document.documentElement.style.overflow = "hidden";
+  document.body.append(r); afuera.forEach((e) => { e.inert = true; }); raiz.style.overflow = "hidden";
   abierta = cerrar;
   // Al volver, el navegador repone por su cuenta la posición que había al abrir, y taparía el salto a la lista de tiendas.
   // Mientras está abierta se lo pedimos en manual: la página de abajo no se mueve sola.
