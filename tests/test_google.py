@@ -57,7 +57,7 @@ def test_iphone_conserva_la_direccion_de_antes(tmp_path):
     assert generar_paginas(tmp_path) == {"iPhone 16 128GB": "apple-16-128gb"}
     html = _leer(tmp_path, "p", "apple-16-128gb")
     assert "<title>iPhone 16 128GB: precio en Paraguay | Chetek</title>" in html
-    assert '<h1 id="titulo">iPhone 16 128GB</h1>' in html and "Apple" not in html
+    assert '<h1 class="diz" id="nombre"><span class="sobre">iPhone 16 128GB, en 2 tiendas</span>' in html and "Apple" not in html
     assert generar_paginas(tmp_path) == {"iPhone 16 128GB": "apple-16-128gb"}  # la semana siguiente también
 
 
@@ -173,6 +173,7 @@ def test_el_contado_que_pide_registro_no_se_filtra(tmp_path):
     html = _con_cuota(tmp_path, "propia")
     assert "Product" not in _ld(html)
     assert "1290000" not in html and "1.290.000" not in html
+    html = re.sub(r'<p class="pie">Comparamos: .*?</p>', "", html)  # la lista fija de las 27 tiendas, igual en todas las páginas
     assert "alex" not in html.lower() and "olier" not in html.lower()
 
 

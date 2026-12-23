@@ -21,6 +21,12 @@ from paginas_categoria import CATEGORIAS, datos_estructurados, escribir_categori
 
 SITIO = "https://chetekcompara.com"
 PLANTILLA = Path(__file__).resolve().parent / "plantilla_producto.html"
+PORTADA = Path(__file__).resolve().parent.parent / "web" / "index.html"
+
+
+def partes_portada() -> dict[str, str]:
+    """Los pedazos que la página del producto comparte con la portada (<!--fin-->...<!--/fin-->): están en un solo lugar."""
+    return dict(re.findall(r"<!--(\w+)-->\n(.*?)\n<!--/\1-->", PORTADA.read_text(encoding="utf-8"), re.S))
 
 
 def slug(nombre: str) -> str:
@@ -37,17 +43,20 @@ def gs(n: int) -> str:
 def _productos(reporte: Path) -> dict[str, dict]:
     prods: dict[str, dict] = {}
     with open(reporte, encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            p = prods.setdefault(r["producto"], {"nombre": r["producto"], "categoria": r["categoria"],
-                                                 "tiendas": set(), "precios": [], "imagen": "", "cuota": None})
-            p["tiendas"].add(r["tienda"])
-            if r.get("en_stock") != "0":
-                p["precios"].append(int(float(r["contado"])))
-                q = cuota(r)
-                if q and (not p["cuota"] or q[::-1] < p["cuota"][::-1]):
-                    p["cuota"] = q
-            if not p["imagen"] and r.get("imagen"):
-                p["imagen"] = r["imagen"]
+        filas = list(csv.DictReader(f))
+    # Outlet y últimas unidades no ganan (21/12), salvo que sea lo único en stock. Igual que web/datos.js.
+    comunes = {r["producto"] for r in filas if r.get("en_stock") != "0" and not r.get("aviso")}
+    for r in filas:
+        p = prods.setdefault(r["producto"], {"nombre": r["producto"], "categoria": r["categoria"],
+                                             "tiendas": set(), "precios": [], "imagen": "", "cuota": None})
+        p["tiendas"].add(r["tienda"])
+        if r.get("en_stock") != "0" and (not r.get("aviso") or r["producto"] not in comunes):
+            p["precios"].append(int(float(r["contado"])))
+            q = cuota(r)
+            if q and (not p["cuota"] or q[::-1] < p["cuota"][::-1]):
+                p["cuota"] = q
+        if not p["imagen"] and r.get("imagen"):
+            p["imagen"] = r["imagen"]
     return prods
 
 
@@ -80,6 +89,7 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
     indice = json.loads(ruta_indice.read_text(encoding="utf-8")) if ruta_indice.exists() else {}
     por_nombre = {v["nombre"]: k for k, v in indice.items()}
     plantilla = Template(PLANTILLA.read_text(encoding="utf-8"))
+    partes = partes_portada()
     hechos: dict[str, str] = {}
     items: list[dict] = []  # para las páginas por categoría
     for nombre, p in _productos(datos / "reporte" / "comparacion.csv").items():
@@ -110,6 +120,7 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
             datos_google += "\n" + datos_estructurados({"@type": "Product", "name": nombre, "offers": {
                 "@type": "AggregateOffer", "priceCurrency": "PYG", "lowPrice": min(p["precios"])}})
         (carpeta / "index.html").write_text(plantilla.substitute(
+            partes,
             titulo=html.escape(titulo),
             titulo_google=html.escape(titulo_google(nombre)),
             nombre=html.escape(nombre),
@@ -118,7 +129,7 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
             datos_google=datos_google,
             gancho=html.escape(gancho),
             descripcion=html.escape(f"{nombre}: {gancho[0].lower() + gancho[1:]} en {n_t} tienda{'s' if n_t > 1 else ''} de Paraguay. "
-                                    "Mirá gratis en cuál te conviene, al contado y en cuotas."),
+                                    "Mirá gratis en cuál está más barato, al contado y en cuotas."),
             tiendas=f"{n_t} tienda{'s' if n_t > 1 else ''}",
             og_imagen=html.escape(f"{sitio}/p/{s}/og.jpg"),
             og_url=html.escape(f"{sitio}/p/{s}/"),

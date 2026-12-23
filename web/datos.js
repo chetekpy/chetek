@@ -16,27 +16,49 @@
     audio: "Audio",
   };
 
-  function parseCSV(txt) {
-    const filas = [];
-    let fila = [], campo = "", q = false;
-    for (let i = 0; i < txt.length; i++) {
-      const c = txt[i];
-      if (q) {
-        if (c === '"') { if (txt[i + 1] === '"') { campo += '"'; i++; } else q = false; }
-        else campo += c;
-      } else if (c === '"') q = true;
-      else if (c === ",") { fila.push(campo); campo = ""; }
-      else if (c === "\n" || c === "\r") {
-        if (c === "\r" && txt[i + 1] === "\n") i++;
-        fila.push(campo); campo = "";
-        if (fila.length > 1 || fila[0] !== "") filas.push(fila);
-        fila = [];
-      } else campo += c;
+  // Las listas pesan 17 MB: leídas de un tirón congelaban varios segundos un teléfono económico (23/12). Se leen de a
+  // pedacitos de 10 milésimas, para que mientras tanto se pueda tocar, escribir y mirar los movimientos.
+  let turno = performance.now();
+  const cansado = () => performance.now() - turno > 10;
+  const respirar = () => new Promise((sigue) => {
+    const c = new MessageChannel();
+    c.port1.onmessage = () => { c.port1.close(); turno = performance.now(); sigue(); };
+    c.port2.postMessage(0);
+  });
+
+  async function parseCSV(txt) {
+    const filas = [], n = txt.length;
+    let cab = null, i = 0;
+    while (i < n) {
+      if (cansado()) await respirar();
+      const fila = [];
+      for (;;) {
+        if (txt[i] === '"') {
+          let k = txt.indexOf('"', i + 1);
+          while (k >= 0 && txt[k + 1] === '"') k = txt.indexOf('"', k + 2);
+          if (k < 0) k = n;
+          fila.push(txt.slice(i + 1, k).replace(/""/g, '"')); i = k + 1;
+        } else {
+          let k = i;
+          for (; k < n; k++) { const x = txt.charCodeAt(k); if (x === 44 || x === 10 || x === 13) break; }
+          fila.push(txt.slice(i, k)); i = k;
+        }
+        if (txt[i] !== ",") break;
+        i++;
+      }
+      if (txt[i] === "\r") i++;
+      if (txt[i] === "\n") i++;
+      if (fila.length === 1 && fila[0] === "") continue;
+      if (!cab) { cab = fila; continue; }
+      const o = {};
+      for (let j = 0; j < cab.length; j++) o[cab[j]] = fila[j] ?? "";
+      filas.push(o);
     }
-    if (campo !== "" || fila.length) { fila.push(campo); filas.push(fila); }
-    const cab = filas.shift();
-    return filas.map((f) => Object.fromEntries(cab.map((k, j) => [k, f[j] ?? ""])));
+    return filas;
   }
+
+  // Se muestran con su cartel, pero nunca ganan (21/12): desaparecen en horas.
+  const AVISOS = { outlet: "Outlet", ultimas: "Últimas unidades" };
 
   const num = (s) => (s === "" || s == null ? null : Number(s));
   const gs = (n) => (n == null ? "" : "Gs. " + Math.round(n).toLocaleString("es-PY").replace(/,/g, "."));
@@ -49,9 +71,10 @@
   // No son fotos del producto: etiqueta vacía de Universo y logo de Mecal.
   const SIN_FOTO = /universo\.com\.py\/storage\/tags\/|\/logo\.svg/;
 
-  function armarProductos(filas, unica = false) {
+  async function armarProductos(filas, unica = false) {
     const grupos = new Map();
     for (const r of filas) {
+      if (cansado()) await respirar();
       if (!grupos.has(r.grupo)) grupos.set(r.grupo, { id: (unica ? "u" : "") + r.grupo, nombre: r.producto, categoria: r.categoria, unica, ofertas: [] });
       grupos.get(r.grupo).ofertas.push({
         tienda: r.tienda, tiendaNombre: TIENDAS[r.tienda] || r.tienda, titulo: r.titulo_tienda,
@@ -59,22 +82,31 @@
         total: num(r.total_financiado), recargo: num(r.recargo_pct), url: r.url,
         tieneCuotas: num(r.total_financiado) != null,
         conTarjeta: r.tipo_cuotas === "tarjeta", bancos: r.bancos_cuotas || "", imagen: SIN_FOTO.test(r.imagen || "") ? "" : r.imagen || "",
-        sinStock: r.en_stock === "0",
+        sinStock: r.en_stock === "0", aviso: AVISOS[r.aviso] || "",
       });
     }
     const prods = [];
     for (const g of grupos.values()) {
-      g.ofertas.sort((a, b) => a.contado - b.contado);
-      const conCuotas = g.ofertas.filter((o) => o.tieneCuotas).sort((a, b) => a.total - b.total);
+      if (cansado()) await respirar();
+      // Las tiendas sin stock van al final de la tabla, con su aviso: no ganan ni agrandan la diferencia (23/12). Si la
+      // tienda no informa el stock (campo vacío), cuenta como disponible.
+      // Outlet y últimas unidades tampoco ganan, salvo que no haya otra en stock.
+      const puesto = (o) => (o.sinStock ? 2 : o.aviso ? 1 : 0);
+      g.ofertas.sort((a, b) => puesto(a) - puesto(b) || a.contado - b.contado);
+      const comunes = g.ofertas.filter((o) => !puesto(o));
+      const conStock = comunes.length ? comunes : g.ofertas.filter((o) => !o.sinStock);
+      for (const o of g.ofertas) o.vale = conStock.includes(o);
+      g.conStock = conStock.length > 0;
+      const valen = g.conStock ? conStock : g.ofertas;
+      const conCuotas = valen.filter((o) => o.tieneCuotas).sort((a, b) => a.total - b.total);
       g.mejorContado = g.ofertas[0];
-      g.peorContado = g.ofertas[g.ofertas.length - 1];
+      g.peorContado = g.conStock ? conStock[conStock.length - 1] : g.mejorContado;
+      g.nConStock = conStock.length;
       g.mejorCuotas = conCuotas[0] || null;
-      const empatadas = g.ofertas.filter((o) => o.contado === g.mejorContado.contado).map((o) => o.tiendaNombre);
+      const empatadas = valen.filter((o) => o.contado === g.mejorContado.contado).map((o) => o.tiendaNombre);
       g.dondeContado = empatadas.length > 1 ? empatadas.slice(0, -1).join(", ") + " y " + empatadas[empatadas.length - 1] : empatadas[0];
       // Precio de gancho: el contado más bajo de una tienda que no informa "sin stock" (se muestra sin decir dónde).
-      const conStock = g.ofertas.filter((o) => !o.sinStock);
-      g.conStock = conStock.length > 0;
-      g.desde = (conStock[0] || g.mejorContado).contado;
+      g.desde = g.mejorContado.contado;
       // Gancho en cuotas (04/12: en Paraguay importa la cuota): la cuota mensual más baja con crédito de la tienda
       // (sin tarjeta de banco), en stock. Se muestra sin decir en qué tienda; es la misma que muestran las redes.
       g.cuotaGancho = null;
@@ -83,7 +115,7 @@
         const m = /(\d+)\s*x\s*Gs\.?\s*([\d.]+)/i.exec(o.cuota);
         if (!m) continue;
         const n = +m[1], monto = +m[2].replace(/\./g, "");
-        if (!g.cuotaGancho || monto < g.cuotaGancho.monto || (monto === g.cuotaGancho.monto && n < g.cuotaGancho.n)) g.cuotaGancho = { n, monto, oferta: o };
+        if (!g.cuotaGancho || monto < g.cuotaGancho.monto || (monto === g.cuotaGancho.monto && n < g.cuotaGancho.n)) g.cuotaGancho = { n, monto, total: o.total, oferta: o };
       }
       const delataCuota = (o) => g.cuotaGancho && o.cuota && o.cuota.replace(/\./g, "").includes(String(g.cuotaGancho.monto));
       // Fotos solo de tiendas más caras que el "desde" (y que no sean la de la cuota más baja): la foto de la más
@@ -101,10 +133,10 @@
 
   // Las mejores ofertas de la semana: mayor diferencia en guaraníes entre la tienda más barata y la más cara,
   // sin repetir producto y con un máximo por categoría para que haya variedad.
-  // Primero los que están en 3 o más tiendas (la diferencia es más confiable que entre solo 2).
+  // Primero los que están en 3 o más tiendas (la diferencia es más confiable que entre solo 2). Solo cuentan las que tienen stock.
   function mejoresOfertas(prods, n = 10, maxPorCategoria = 3) {
-    const orden = [...prods].filter((p) => p.ofertas.length >= 2 && p.ahorro > 0 && p.ahorroPct < 0.6)
-      .sort((a, b) => (b.ofertas.length >= 3) - (a.ofertas.length >= 3) || b.ahorro - a.ahorro);
+    const orden = [...prods].filter((p) => p.nConStock >= 2 && p.ahorro > 0 && p.ahorroPct < 0.6)
+      .sort((a, b) => (b.nConStock >= 3) - (a.nConStock >= 3) || b.ahorro - a.ahorro);
     const out = [], porCat = {}, vistos = new Set();
     for (const p of orden) {
       const clave = sinAcentos(p.nombre).replace(/[^a-z0-9]/g, "");
@@ -116,6 +148,21 @@
     return out;
   }
 
+  // Portada (23/12): un producto por categoría, el que está en más tiendas con stock, con foto, cuota y precio normal
+  // para su categoría. El primero va grande y los demás abajo. Nadie paga por estar.
+  function portada(prods, n = 12) {
+    const medio = {}, porCat = {};
+    for (const c of Object.keys(CATEGORIAS)) {
+      const v = prods.filter((p) => p.categoria === c).map((p) => p.desde).sort((a, b) => a - b);
+      medio[c] = v[v.length >> 1];
+    }
+    const sirven = prods.filter((p) => p.nConStock >= 4 && p.imagen && p.cuotaGancho && p.ahorroPct >= 0.08 && p.ahorroPct < 0.45 && p.desde <= medio[p.categoria] * 1.3)
+      .sort((a, b) => b.nConStock - a.nConStock || b.ahorro - a.ahorro);
+    for (const p of sirven) porCat[p.categoria] = porCat[p.categoria] || p;
+    const out = Object.values(porCat).sort((a, b) => b.nConStock - a.nConStock || b.ahorro - a.ahorro);
+    return (out.length ? out : mejoresOfertas(prods, n)).slice(0, n);
+  }
+
   async function cargar() {
     const [csv, info] = await Promise.all([
       fetch("reporte/comparacion.csv", { cache: "no-cache" }).then((r) => {
@@ -125,12 +172,13 @@
       }),
       fetch("reporte/info.json", { cache: "no-cache" }).then((r) => (r.ok && (r.headers.get("content-type") || "").includes("json") ? r.json() : {})).catch(() => ({})),
     ]);
+    const primera = parseCSV(csv).then((filas) => armarProductos(filas));
     // Productos que vende una sola tienda (ej. motos Buler de Bristol): sección aparte, sin comparación.
     // Es la lista más pesada: va como promesa, para mostrar las ofertas sin esperarla.
     const unicas = fetch("reporte/exclusivas.csv", { cache: "no-cache" })
       .then((r) => (r.ok && !(r.headers.get("content-type") || "").includes("text/html") ? r.text() : ""))
-      .then((t) => (t.trim() ? armarProductos(parseCSV(t), true) : [])).catch(() => []);
-    const prods = armarProductos(parseCSV(csv));
+      .then(async (t) => { await primera; return t.trim() ? armarProductos(await parseCSV(t), true) : []; }).catch(() => []);
+    const prods = await primera;
     return { prods, unicas, fecha: info.fecha || null, atrasadas: info.atrasadas || {} };
   }
 
@@ -146,5 +194,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { cargar, mejoresOfertas, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { version: "c9e87de9", cargar, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();

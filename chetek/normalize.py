@@ -232,11 +232,22 @@ def _aire_de_casa(tt: str) -> str:
     return "aires"
 
 
+# Lo que el título no dice y el código sí (22/12): Pits escribe "GW-12INVS" o "GW-36PTGM2" sin decir inverter ni piso techo.
+TIPOS_AIRE_CODIGO = (("piso-techo", r"\b(gw|af)-?\d{2}pt"), ("cassette", r"\b(gw|af)-?\d{2}ca"),
+                     ("dusb", r"\bgw-?(\d{2})?dusb"))  # DUSB: línea de Goodweather que vale el doble que el split; va aparte
+INVERTER_AIRE_RE = (r"\binver+ter\b|\binv\.|\d{2}[a-z]{0,4}inv[a-z]{0,2}\b|"  # "AF-12AAINV", "GW-24CAINVSM"
+                    r"\bv[a-z]\d{3}h\d|"        # LG: VM, VR y VX son inverter; los On/Off son "CO122H1"
+                    r"\bar[47]0f\d{2}|\bar\d{2}bse|\bwind-?\s?free\b")  # Samsung
+
+
 def _clase_aire(t: str) -> str:
-    """'split-inverter', 'portatil-on-off', ... Sin decir inverter se toma como on/off (convencional)."""
-    tipo = next((nombre for nombre, pat in TIPOS_AIRE if re.search(pat, t)), "split")
-    inverter = re.search(r"\binverter\b|\d[a-z]{1,3}inv\b", t)  # o en el código: "AF-12AAINV"
-    return f"{tipo}-{'inverter' if inverter else 'on-off'}"
+    """'split-inverter', 'portatil-on-off', ... Sin decir inverter (en el título o en el código) se toma como on/off."""
+    tipo = next((nombre for nombre, pat in TIPOS_AIRE + TIPOS_AIRE_CODIGO if re.search(pat, t)), "split")
+    if tipo == "split" and re.search(r"\bartcool\b|\bvr\d{3}h\d", t):
+        tipo = "split-artcool"  # LG Artcool (frente espejado): otra línea, bastante más cara que el split común
+    if tipo == "split" and re.search(r"\bwind-?\s?free\b|\bar\d{2}bse", t):
+        tipo = "split-windfree"  # Samsung WindFree: ídem
+    return f"{tipo}-{'inverter' if re.search(INVERTER_AIRE_RE, t) else 'on-off'}"
 
 
 def _es_audio(tt: str) -> bool:
@@ -424,6 +435,8 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
     m = limpiar(marca) if marca else None
     tokens = t.split()
     if not m or m not in MARCAS:
+        m = next((tok for tok in tokens if tok in MARCAS), m)
+    if cat == "aires":  # la marca del título manda sobre la que cargó la tienda (Alemania Cell: un Midas como Carrier)
         m = next((tok for tok in tokens if tok in MARCAS), m)
     m = ALIAS_MARCA.get(m, m) if m else None
 

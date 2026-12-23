@@ -1,0 +1,105 @@
+"""Diseño nuevo (23/12/2026): la portada, las páginas de producto y "¿Lo viste en redes?" comparten las mismas partes."""
+import json
+import re
+import sys
+from datetime import datetime
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "herramientas"))
+from paginas_producto import PLANTILLA, partes_portada  # noqa: E402
+
+WEB = RAIZ / "web"
+APP = (WEB / "app.js").read_text(encoding="utf-8")
+
+
+def _ids(html):
+    html = re.sub(r"<svg.*?</svg>", "", html, flags=re.S)  # el dibujo de Olfita solo va en la portada
+    return re.findall(r'\bid="(\w+)"', html)
+
+
+def test_las_partes_que_usa_la_pagina_de_producto_existen():
+    partes = partes_portada()
+    assert set(partes) == {"lema", "cuerpo", "mas", "fin", "registro"}
+    pagina = PLANTILLA.read_text(encoding="utf-8")
+    for nombre, html in partes.items():
+        assert f"${{{nombre}}}" in pagina
+        pagina = pagina.replace(f"${{{nombre}}}", html)
+    portada = (WEB / "index.html").read_text(encoding="utf-8")
+    assert set(_ids(portada)) == set(_ids(pagina))
+    assert len(_ids(pagina)) == len(set(_ids(pagina)))
+
+
+def test_visto_tiene_lo_que_usa_el_registro_y_la_busqueda():
+    html = (WEB / "visto.html").read_text(encoding="utf-8")
+    assert {"q", "sug", "cats", "grilla", "masb", "nota", "titulo", "fecha", "modal", "form"} <= set(_ids(html))
+
+
+def test_registro_celular_trampa_y_aceptacion():
+    form = partes_portada()["registro"]
+    for campo in ("nombre", "celular", "web", "gtoken"):
+        assert f'name="{campo}"' in form
+    assert "Al tocar el botón aceptás" in form and "/privacidad.html" in form and "checkbox" not in form
+
+
+def test_lo_publicado_en_redes_esta_bien_escrito():
+    for x in json.loads((WEB / "visto.json").read_text(encoding="utf-8")):
+        datetime.strptime(x["desde"], "%Y-%m-%dT%H:%M")
+        assert x["productos"] and all(re.fullmatch(r"[a-z0-9-]+", s) for s in x["productos"])
+
+
+def test_chequear_un_precio_es_solo_para_registrados():
+    assert '$("ya").hidden = !ve' in APP and "if (!seVe(P)) return;" in APP
+
+
+def test_olfita_es_la_misma_inspectora_en_todos_lados():
+    portada = (WEB / "index.html").read_text(encoding="utf-8")
+    assert "<h1>Soy Olfita, <span>inspectora de precios</span></h1>" in portada and "¿Qué te busco?" in portada
+    assert "precios en Paraguay" in portada.split("</title>")[0]  # lo que lee Google sigue hablando de precios
+    for texto in (portada, PLANTILLA.read_text(encoding="utf-8"), APP, (WEB / "caso.js").read_text(encoding="utf-8"), (WEB / "visto.html").read_text(encoding="utf-8")):
+        assert "/img/inspectora-" in texto and "/img/olfita-" not in texto
+        for img in re.findall(r"/img/(inspectora-\w+\.svg)", texto):
+            assert (WEB / "img" / img).is_file()
+
+
+def _funcion(nombre):
+    ini = APP.index(f"  function {nombre}(")
+    return APP[ini:APP.index("\n  }\n", ini)]
+
+
+def test_la_espera_no_delata_la_tienda():
+    espera = _funcion("esperar")
+    assert '${"<i></i>".repeat(n)}' in espera  # etiquetas iguales, sin datos
+    assert '.sort((a, b) => a.localeCompare(b, "es"))' in espera and "nombres.length > 2" in espera
+    assert not re.search(r"monto|contado|cuotaGancho|mejor|url", espera)
+    assert re.search(r"\? 3500 : 2000", espera)
+
+
+def test_la_espera_es_solo_para_quien_pide_y_dice_la_verdad():
+    assert APP.count("olfatear(p, true)") == 1 and "olfatear(p, true)" in _funcion("elegir")
+    assert "if (quieto ||" in _funcion("olfatear")
+    dicho = _funcion("loRevisado")
+    assert "tupi" in dicho and "ATRASADAS" in dicho
+    assert not re.search(r"en vivo|tiempo real|ahora mismo|buscando", _funcion("esperar") + dicho, re.I)
+
+
+def test_la_pregunta_no_recomienda_no_da_pistas_y_no_se_guarda():
+    html = (WEB / "index.html").read_text(encoding="utf-8")
+    assert re.findall(r'<button class="bt" type="button" data-como="(\w+)">', html) == ["cuotas", "contado"]
+    assert "const sePregunta = (p) => p.conStock && !!p.cuotaGancho && !deAnuncio(p);" in APP  # no mira si gana la misma tienda
+    enviado = APP[APP.index("const datos = new URLSearchParams"):APP.index("try {", APP.index("const datos = new URLSearchParams"))]
+    assert "ELEGIDO" not in enviado and "ELEGIDO" not in _funcion("anotarVista") and "ELEGIDO" not in _funcion("contarPaso")
+
+
+def test_la_diferencia_aclara_entre_cuales_tiendas():
+    f = _funcion("entreCuales")
+    assert "n === total" in f and "tiendas con stock" in f and "de las ${total} tiendas" in f
+    assert "${entreCuales(p)} hay" in _funcion("etiqueta")
+
+
+def test_detras_de_la_revelacion_no_asoma_la_pagina():
+    css, js = ((WEB / n).read_text(encoding="utf-8") for n in ("chetek.css", "caso.js"))
+    assert "html.con-rev,.con-rev body{background:var(--sol)}" in css
+    assert ".con-rev body>:not(.rev){visibility:hidden}" in css
+    assert re.search(r"\.rev\.anda\{[^}]*background:var\(--sol\) ", css)  # Safari toma el color de fondo para sus barras
+    assert 'raiz.classList.remove("con-rev", "con-caso"); borde.remove();' in js

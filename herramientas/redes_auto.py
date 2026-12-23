@@ -160,7 +160,7 @@ def _aviso(fecha_linda):
 # otro comienzo, otro orden y otro cierre. Sale una foto de producto por día: ninguna se repite en una semana.
 PLANTILLAS_IG = [
     "{e} Precio de {nombre}: desde {desde}.\n\nEstá en {n} tiendas de Paraguay y no en todas sale lo mismo. "
-    "¿En cuál te conviene? Miralo gratis en el link de la bio.\n\n{aviso}\n\n#Paraguay {tag}",
+    "¿En cuál está más barato? Miralo gratis en el link de la bio.\n\n{aviso}\n\n#Paraguay {tag}",
     "¿Tenés en la mira {nombre}? {e}\n\nAntes de decidir, mirá esto: hay desde {desde}. Comparamos los precios de {n} "
     "tiendas.\n\nEntrá desde nuestro perfil a chetekcompara.com.\n\n{aviso}\n\n{tag} #Chetek",
     "Desde {desde} 👀\n\nEs el precio más bajo que vimos para {nombre}. Olfita ya sabe en qué tienda está, y te lo "
@@ -187,7 +187,7 @@ def textos_pieza(p: dict, formato: str, enlace: str, fecha_linda: str, k: int = 
     gancho = GANCHOS_TXT[k % len(GANCHOS_TXT)]
     cuerpo = (f"{e} Precio de {p['nombre']} desde {_desde(p)}. ¿En qué tienda?\n\n"
               f"{gancho}: Chetek compara los precios de {p['tiendas']} tiendas de Paraguay por vos y te muestra dónde "
-              f"te conviene.")
+              f"está más barato.")
     cierre = CIERRES_TXT[k % len(CIERRES_TXT)]
     tags = f"#Paraguay {HASHTAG.get(p['categoria'], '')} #Chetek".replace("  ", " ")
     return {
@@ -199,15 +199,20 @@ def textos_pieza(p: dict, formato: str, enlace: str, fecha_linda: str, k: int = 
     }
 
 
+def enlace_varios(productos: list[dict], ref: str, sitio: str = "chetekcompara.com") -> str:
+    """Página con los productos de una publicación (23/12: quien toca llega a lo que vio, no a la portada)."""
+    return f"https://{sitio}/visto?p={','.join(p['slug'] for p in productos)}&ref={ref}"
+
+
 def textos_carrusel(productos: list[dict], fecha_linda: str) -> dict:
+    enlace = enlace_varios(productos, "facebook")
     lista = "\n".join(f"{EMOJI.get(p['categoria'], '🛒')} {p['nombre']}: desde {_desde(p)}" for p in productos)
     cuerpo = (f"Los precios de esta semana ✅ Comprá inteligente: Chetek compara los precios de las principales "
               f"tiendas de Paraguay por vos.\n\n{lista}\n\n¿En qué tienda está cada precio? Miralo gratis.")
     return {
         "instagram": f"{BIO}: miralo gratis en chetekcompara.com\n\n{cuerpo}\n\n📌 Guardalo para cuando vayas a comprar."
                      f"\n\n{_aviso(fecha_linda)}\n\n#Paraguay #ofertas #Chetek\n\n{BIO}",
-        "facebook": f"Los precios de esta semana 👉 https://chetekcompara.com/?ref=facebook\n\n{cuerpo}\n\n"
-                    f"{_aviso(fecha_linda)}\n\nhttps://chetekcompara.com/?ref=facebook",
+        "facebook": f"Los precios de esta semana 👉 {enlace}\n\n{cuerpo}\n\n{_aviso(fecha_linda)}\n\n{enlace}",
     }
 
 
@@ -238,7 +243,7 @@ def planificar(productos: list[dict], estado: dict, hoy: dt.date, sitio: str, fe
         pid = f"{hoy.isoformat()}-{x['franja']}-{x['formato']}"
         pieza = {**x, "id": pid, "estado": "pendiente"}
         if x["formato"] == "carrusel":
-            pieza["enlace"] = f"https://{sitio}/?ref=instagram"
+            pieza["enlace"] = enlace_varios(x["productos"], "instagram", sitio)
             pieza["textos"] = textos_carrusel(x["productos"], fecha_linda)
         else:
             p = x["producto"]

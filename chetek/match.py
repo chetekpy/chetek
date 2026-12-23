@@ -37,9 +37,9 @@ class Grupo:
 
     def mejor_por_tienda(self) -> dict[str, Oferta]:
         """Si una tienda tiene varios colores, se queda con el más barato que tenga en stock; a igual contado, el de
-        cuota más baja. Uno agotado solo queda si la tienda no tiene otro."""
+        cuota más baja. Uno agotado, outlet o de últimas unidades solo queda si la tienda no tiene otro."""
         def orden(o: Oferta):
-            return o.en_stock is False, o.precio_contado, o.cuota_minima.monto_cuota if o.cuota_minima else float("inf")
+            return o.en_stock is False, bool(o.aviso), o.precio_contado, o.cuota_minima.monto_cuota if o.cuota_minima else float("inf")
         out: dict[str, Oferta] = {}
         for o in self.ofertas:
             if o.tienda not in out or orden(o) < orden(out[o.tienda]):
@@ -150,7 +150,7 @@ def _mismo_aire(a: Atributos, b: Atributos) -> bool:
 
 COMPARADORES = {"cel": _mismo_celular, "tv": _mismo_tv, "electro": _mismo_electro, "congelador": _mismo_congelador, "tokens": _mismo_por_tokens,
                 "aire": _mismo_aire, "audio": _mismo_audio}
-NOMBRE_TIPO_AIRE = {"split": "Split", "piso-techo": "Piso Techo", "cassette": "Cassette", "ducto": "Ducto",
+NOMBRE_TIPO_AIRE = {"split": "Split", "split-artcool": "Split Artcool", "split-windfree": "Split WindFree", "dusb": "DUSB", "piso-techo": "Piso Techo", "cassette": "Cassette", "ducto": "Ducto",
                     "portatil": "Portátil", "ventana": "Ventana", "multi-split": "Multi Split"}
 
 
