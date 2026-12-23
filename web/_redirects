@@ -3,3 +3,24 @@
 # 22/12/2026: con 404.html, /precios/ a secas (y /cuotas/, que redirige ahí) daría error: va a la portada.
 /precios / 302
 /precios/ / 302
+# 23/12/2026: páginas de uso interno. Los archivos siguen en su lugar; desde la web van a la portada.
+/tupi-boton / 302
+/tupi-boton.html / 302
+/chacomer-boton / 302
+/chacomer-boton.html / 302
+/redes / 302
+/redes/ / 302
+/redes.html / 302
+/redes.js / 302
+/redes/estado.json / 302
+/redes/marca.json / 302
+/redes/metricas.json / 302
+/redes/diagnostico.txt / 302
+/redes/:dia/dia.json / 302
+/redes/:dia/registro.txt / 302
+/reporte/comparacion / 302
+/reporte/comparacion.html / 302
+/reporte/chacomer-enlaces.csv / 302
+/reporte/no-reconocidos.csv / 302
+/historial/* / 302
+/tupi/* / 302

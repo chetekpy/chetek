@@ -1,7 +1,4 @@
 User-agent: *
-Disallow: /redes.html
-Disallow: /historial/
-Disallow: /tupi-boton.html
-Disallow: /tupi/
+Disallow:
 
 Sitemap: https://chetekcompara.com/p/sitemap.xml

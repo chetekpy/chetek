@@ -191,3 +191,22 @@ def test_precios_a_secas_no_cae_en_404():
     """/cuotas/ redirige a /precios/, que no tiene página propia."""
     reglas = [l.split() for l in (RAIZ / "web" / "_redirects").read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
     assert ["/precios/", "/", "302"] in reglas and ["/cuotas/*", "/precios/:splat", "301"] in reglas
+
+
+def test_paginas_internas_van_a_la_portada_y_la_web_no_pierde_nada():
+    """Las de uso interno no se abren desde la web, y ninguna regla tapa lo que la página necesita para andar."""
+    import re
+
+    reglas = [l.split() for l in (RAIZ / "web" / "_redirects").read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
+    patrones = [re.compile("".join(".*" if t == "*" else "[^/]+" if t.startswith(":") else re.escape(t)
+                                   for t in re.split(r"(\*|:[a-z]+)", r[0]))) for r in reglas]
+    va = lambda u: any(p.fullmatch(u) for p in patrones)
+    for u in ("/tupi-boton", "/tupi-boton.html", "/chacomer-boton", "/chacomer-boton.html", "/redes", "/redes/", "/redes.html",
+              "/reporte/comparacion", "/reporte/comparacion.html", "/reporte/no-reconocidos.csv", "/reporte/chacomer-enlaces.csv",
+              "/historial/2026-12-22.csv", "/tupi/precios.csv", "/redes/estado.json", "/redes/2026-12-03/dia.json"):
+        assert va(u), u
+    for u in ("/", "/reporte/comparacion.csv", "/reporte/exclusivas.csv", "/reporte/info.json", "/p/indice.json", "/p/samsung-a17/",
+              "/p/sitemap.xml", "/precios/heladeras/", "/visto", "/visto.json", "/privacidad", "/app.js", "/datos.js", "/foto",
+              "/img/lupi.webp", "/m/cuota/og.jpg", "/redes/2026-12-03/10-enlace/ig.jpg", "/robots.txt"):
+        assert not va(u), u
+    assert "tupi" not in (RAIZ / "web" / "robots.txt").read_text(encoding="utf-8")
