@@ -49,7 +49,7 @@ Lo que se busca: piezas **atractivas** (no las más fáciles de armar), con un g
 | B. Video programado (Remotion) | Animaciones más pulidas. | Otra tecnología en el proyecto, más lento de armar. Queda como paso siguiente si A se queda corto. |
 | C. Plantillas de Canva | Diseño lindo y editable a mano. | Poco automatizable, cuenta paga. Descartado. |
 
-Stefan eligió **A** (03/12/2026).
+El responsable eligió **A** (03/12/2026).
 
 ## Cómo funciona (lo decidido)
 

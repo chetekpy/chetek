@@ -1,4 +1,4 @@
-"""Lee los precios de Tupi desde la PC de Stefan y los sube a la rama `datos` (tupi/precios.csv).
+"""Lee los precios de Tupi desde la PC del proyecto y los sube a la rama `datos` (tupi/precios.csv).
 
 Tupi le muestra el desafío de Cloudflare a GitHub, pero no a una PC de casa. Este programa lo corre una tarea de
 Windows ("Chetek - precios Tupi", ver herramientas/instalar_tarea_tupi.ps1) lunes y jueves a las 20:00,

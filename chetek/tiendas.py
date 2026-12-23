@@ -19,7 +19,7 @@ TIENDAS = {
     "wilmar": {"nombre": "Wilmar Center", "base": "https://wilmarcenter.com.py", "recolector": woocommerce.recolectar},
     "rubendario": {"nombre": "Rubén Darío Comercial", "base": "https://www.rubendariocomercial.com.py",
                    "recolector": rubendario.recolectar},
-    # Agregadas el 30/11/2026 (pedido de Stefan): mueblerías
+    # Agregadas el 30/11/2026 (a pedido): mueblerías
     "gohome": {"nombre": "Go Home", "base": "https://gohome.com.py", "recolector": shopify.recolectar},
     "bigcenter": {"nombre": "Big Center", "base": "https://bigcenter.com.py", "recolector": bigcenter.recolectar},
     "mecal": {"nombre": "Mecal", "base": "https://www.mecalmuebles.com.py", "recolector": porta.recolectar_api},

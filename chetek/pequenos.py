@@ -1,4 +1,4 @@
-"""Pequeños electrodomésticos de cocina (Stefan, 18/12/2026): licuadoras, mixers, batidoras, procesadoras, freidoras de
+"""Pequeños electrodomésticos de cocina (18/12/2026): licuadoras, mixers, batidoras, procesadoras, freidoras de
 aire, cafeteras, hervidoras, tostadoras, sandwicheras, ollas eléctricas, exprimidores y similares.
 
 Se comparan como las cocinas (ver cocinas.py), dentro de la misma marca:

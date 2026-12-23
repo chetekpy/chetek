@@ -1,7 +1,7 @@
 # Categoría "Audio" (08/12/2026)
 
 ## Por qué
-Stefan: su señora buscaba un parlante de regalo para su sobrina y Chetek no tenía con qué compararlo. Los parlantes,
+Buscando un parlante de regalo, Chetek no tenía con qué compararlo. Los parlantes,
 minicomponentes, barras de sonido y home theater son una categoría natural para regalo y para compra en cuotas.
 Fecha objetivo: que entre en la recolección del **jueves 10/12/2026, 00:01**.
 
@@ -9,7 +9,7 @@ Fecha objetivo: que entre en la recolección del **jueves 10/12/2026, 00:01**.
 - Una categoría nueva `audio` que entra en la recolección, el reporte, la web (página de categoría) y las redes.
 - Comparar el mismo equipo entre tiendas (por marca + código de modelo).
 - Que aparezcan también los parlantes baratos de regalo (desde ~Gs. 100.000).
-- Auriculares **de marca** como un tipo más (Stefan, 08/12): JBL Tune, Sony WH/WF, Samsung Buds, AirPods, etc.
+- Auriculares **de marca** como un tipo más (08/12): JBL Tune, Sony WH/WF, Samsung Buds, AirPods, etc.
 
 ## Fuera de alcance (por ahora)
 - Filtros por tipo dentro de la página de Audio (se ve después de la primera recolección).
