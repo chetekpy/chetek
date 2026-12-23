@@ -1,8 +1,9 @@
 """Lee los precios de Tupi desde la PC del proyecto y los sube a la rama `datos` (tupi/precios.csv).
 
 Tupi le muestra el desafío de Cloudflare a GitHub, pero no a una PC de casa. Este programa lo corre una tarea de
-Windows ("Chetek - precios Tupi", ver herramientas/instalar_tarea_tupi.ps1) lunes y jueves a las 20:00,
-la noche antes de cada recolección. Si la PC estaba apagada, Windows lo corre apenas se prende.
+Windows ("Chetek - precios Tupi", ver herramientas/instalar_tarea_tupi.ps1) martes y viernes a la mañana
+(05:00). Si la PC estaba apagada, Windows lo corre apenas se prende. Si sale bien, la tarea pide rehacer la página con
+estos precios. La recolección de las 00:01 usa la lectura anterior: la del viernes sirve para el martes.
 
 Lee igual que el recolector de GitHub: mismo robot (ChetekBot), respeta robots.txt y va despacio (~3 s por página).
 No se disfraza ni intenta pasar ningún desafío: si Tupi bloquea, termina con error y queda el botón del navegador.

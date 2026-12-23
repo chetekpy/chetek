@@ -34,7 +34,7 @@ Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez
 
 - **Electrofácil quedó descartada**: su página no cargó y no se encontró su tienda online.
 - **Chacomer**: solo se lee la **primera página** de cada categoría, porque las reglas de su sitio web (el archivo llamado robots.txt) no permiten recorrer las páginas siguientes, y Chetek respeta esas reglas. Para sumar más productos, el responsable copia enlaces con el botón `chacomer-boton.html` y los pega en la planilla "Chetek - enlaces de Chacomer" (357 enlaces al 03/12/2026).
-- **Tupi**: bloquea a GitHub (Cloudflare), pero no a la computadora del proyecto. Una tarea de Windows ("Chetek - precios Tupi") lee Tupi los lunes y jueves a las 20:00 y sube los precios a GitHub. Si la computadora estaba apagada, lo hace apenas se prende. Los precios de Tupi valen 4 días: si no se actualizan, Tupi queda afuera en vez de mostrar precios viejos.
+- **Tupi**: bloquea a GitHub (Cloudflare), pero no a la computadora del proyecto. Una tarea de Windows ("Chetek - precios Tupi") lee Tupi los martes y viernes a la mañana (desde las 05:00; si la computadora estaba apagada, apenas se prende), sube los precios a GitHub y, si salió bien, pide rehacer la página. Tarda unos 30 minutos y no despierta la computadora. A las 00:01 la recolección usa la lectura anterior de Tupi: la del viernes sirve para el martes. Los precios de Tupi valen 4 días, justo lo que hace falta (no bajarlo): si no se actualizan, Tupi queda afuera en vez de mostrar precios viejos.
 
 ## Qué productos compara
 

@@ -15,7 +15,7 @@ robots.txt (29/11/2026) solo tiene reglas para los robots de Google y no prohíb
 PERO (29/11/2026): Cloudflare le muestra el desafío "Just a moment..." (403, cf-mitigated: challenge) a todo pedido
 que llega desde servidores como GitHub Actions, incluso a robots.txt. No se intenta pasarlo.
 Desde la PC del proyecto (03/12/2026) Tupi sí responde, así que una tarea de Windows corre herramientas/tupi_pc.py
-la noche antes de cada recolección: lee las categorías con este mismo recolector y sube los precios a la rama
+martes y viernes a la mañana, después de cada recolección: lee las categorías con este mismo recolector y sube los precios a la rama
 `datos` (tupi/precios.csv). De reserva queda el botón del navegador (web/tupi-boton.html), que pega en la planilla
 "Chetek - precios Tupi". Si el sitio no responde, el recolector lee las dos cosas (solo filas de los últimos días).
 """
@@ -138,7 +138,7 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
 # ID de la planilla (está en su dirección: docs.google.com/spreadsheets/d/<ID>/edit).
 PLANILLA_ID = "12mFZkQs_wDByqBVLF-FK1M2Pipfapa8QCBmI1tIYq5M"
 COLUMNAS = ["fecha", "codigo", "titulo", "enlace", "contado", "antes", "cuotas", "stock", "categoria"]
-# Una fila sirve hasta 4 días: alcanza si la PC corrió la noche anterior (o el fin de semana), y si no, Tupi queda
+# Una fila sirve hasta 4 días: la lectura del viernes a la mañana alcanza justo para el martes 00:01. Si no hubo otra, Tupi queda
 # afuera de esa recolección en vez de mostrar un precio viejo como si fuera de hoy.
 DIAS_VIGENCIA = 4
 _PLAN_RE = re.compile(r"(\d+)\s*x\s*([\d.]+)")
