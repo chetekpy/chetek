@@ -103,3 +103,13 @@ def test_detras_de_la_revelacion_no_asoma_la_pagina():
     assert ".con-rev body>:not(.rev){visibility:hidden}" in css
     assert re.search(r"\.rev\.anda\{[^}]*background:var\(--sol\) ", css)  # Safari toma el color de fondo para sus barras
     assert 'raiz.classList.remove("con-rev", "con-caso"); borde.remove();' in js
+
+
+def test_la_cantidad_de_tiendas_y_sus_nombres_son_los_que_se_leen():
+    from chetek.tiendas import TIENDAS
+    nombres = {t["nombre"] for t in TIENDAS.values()}
+    for pagina in ("index.html", "visto.html"):
+        html = (WEB / pagina).read_text(encoding="utf-8")
+        lista = re.split(r", | y ", re.search(r"Comparamos: (.*?)\.</?", html).group(1))
+        assert set(lista) == nombres and lista == sorted(lista, key=lambda n: n.replace("é", "e").replace("ñ", "n"))
+        assert f"los precios de {len(nombres)} tiendas" in html

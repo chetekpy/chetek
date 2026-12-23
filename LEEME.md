@@ -18,7 +18,7 @@ Es un programa que visita las páginas web de varias tiendas de Paraguay, anota 
 
 ## Las tiendas
 
-**Chetek recolecta 27 tiendas**:
+**Chetek recolecta 28 tiendas**:
 
 Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez Gimenez, Electrojet, Sueñolar, Koala, Nissei, Tupi, Electromax, Wilmar Center, Rubén Darío Comercial, Go Home, Big Center, Mecal, **Universo** (agregada el 01/12/2026), **Pits** (Lambaré, crédito propio de 2 a 16 cuotas; agregada el 10/12/2026, entra desde la recolección del viernes 11/12), **Visuar**, **Shopping China**, **Central Shop** y **Hogar Feliz** (agregadas el 10/12/2026, entran desde la recolección del viernes 11/12), **Alemania Cell** (agregada el 12/12/2026, entra desde la recolección del martes 15/12) y **Reimpex** (agregada el 15/12/2026, entra desde la recolección del viernes 18/12).
 
