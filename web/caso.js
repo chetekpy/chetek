@@ -6,7 +6,7 @@
 export const PAREJO = { parte: 0.03, gs: 50000 };
 // Cierre de la imagen y del mensaje, en todos los casos (visión de Chetek, aprobada por Stefan el 23/12).
 export const CIERRE = "¿Y vos, ya chequeaste con Olfita?";
-const DURA = 2400; // milisegundos que dura la revelación
+const DURA = 2400, CORTA = 1500; // milisegundos que dura la revelación: la primera y las siguientes
 
 const gs = (n) => "Gs.\u00a0" + String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ".");
 const lista = (a) => (a.length > 1 ? a.slice(0, -1).join(", ") + " y " + a[a.length - 1] : a[0] || "");
@@ -148,8 +148,9 @@ const HTML = `<div class="luz"></div>
 let abierta = null;
 let repone = 0; // reloj que devuelve al navegador el manejo de la posición
 // p: producto. enlace: dirección completa con ?ref=caso. fecha: "22/12/2026". contar(paso). verTiendas(): al cerrar por ese botón.
+// corta: ya destapó otro producto antes, la revelación va más rápido.
 // directo: ya está registrada y tocó compartir en la página: va a la imagen, sin revelación. Devuelve false si no hay caso.
-export function abrir({ p, enlace, fecha, deAnuncio, como, contar, verTiendas, directo }) {
+export function abrir({ p, enlace, fecha, deAnuncio, como, contar, verTiendas, directo, corta }) {
   const d = leer(p, deAnuncio, como);
   if (!d || abierta) return false;
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -247,7 +248,11 @@ export function abrir({ p, enlace, fecha, deAnuncio, como, contar, verTiendas, d
   contar("revelacion");
   pantalla("rev");
   if (quieto) final();
-  else { void r.offsetWidth; r.classList.add("anda"); reloj = setTimeout(final, DURA); }
+  else { void r.offsetWidth; r.classList.add("anda");
+    const rapida = corta && r.getAnimations;
+    if (rapida) r.getAnimations({ subtree: true }).forEach((a) => { a.playbackRate = DURA / CORTA; });
+    reloj = setTimeout(final, rapida ? CORTA : DURA);
+  }
   return true;
 }
 // "Atrás": si está abierta, se cierra y la página de abajo queda como estaba.

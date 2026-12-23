@@ -104,7 +104,7 @@ def test_lo_compartido_se_arma_sin_la_tienda():
     js = (WEB / "caso.js").read_text(encoding="utf-8")
     assert "lamina({ nombre: p.nombre, imagen: p.imagen, lam: d.lam, fecha })" in js
     assert 'CIERRE = "¿Y vos, ya chequeaste con Olfita?"' in js and "Adivinás" not in js
-    assert "¡Encontré el|precio más bajo!" in js and "¡Encontré la|cuota más baja!" in js and "const DURA = 2400" in js
+    assert "¡Encontré el|precio más bajo!" in js and "¡Encontré la|cuota más baja!" in js and "const DURA = 2400, CORTA = 1500" in js
 
 
 def test_el_intermediario_de_fotos_solo_sirve_a_las_tiendas():

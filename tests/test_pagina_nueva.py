@@ -49,7 +49,7 @@ def test_lo_publicado_en_redes_esta_bien_escrito():
 
 
 def test_chequear_un_precio_es_solo_para_registrados():
-    assert '$("ya").hidden = !reg' in APP and "if (!registrado()) return;" in APP
+    assert '$("ya").hidden = !ve' in APP and "if (!seVe(P)) return;" in APP
 
 
 def test_olfita_es_la_misma_inspectora_en_todos_lados():

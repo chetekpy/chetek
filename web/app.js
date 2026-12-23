@@ -151,6 +151,22 @@
   const nCuotas = (o) => { const m = /(\d+)\s*x/i.exec(o.cuota || ""); return m ? m[1] : ""; };
   const montoCuota = (o) => { if (o.conTarjeta) return null; const m = /(\d+)\s*x\s*Gs\.?\s*([\d.]+)/i.exec(o.cuota || ""); return m ? +m[2].replace(/\./g, "") : null; };
   const lista = (a) => (a.length > 1 ? a.slice(0, -1).join(", ") + " y " + a[a.length - 1] : a[0] || "");
+  // Olfita destapa la tienda en cada producto (23/12): estar registrada no alcanza, hay que tocar una vez en cada uno.
+  // Lo destapado queda solo en el teléfono, no va a la planilla, y se vuelve a tapar cuando cambian los precios.
+  const CLAVE_DEST = "chetek_destapados_v1", DESTAPADOS = new Map(); // nombre -> lo que eligió ("cuotas", "contado" o "")
+  function traerDestapados() {
+    try {
+      const d = JSON.parse(localStorage.getItem(CLAVE_DEST));
+      if (d && d.f === fechaPrecios) for (const [n, como] of d.l) if (!DESTAPADOS.has(n)) DESTAPADOS.set(n, como);
+    } catch {}
+  }
+  function recordarDestapado(p) {
+    traerDestapados(); // puede haber otros, de otra pestaña
+    DESTAPADOS.set(p.nombre, ELEGIDO.get(p.id) || "");
+    try { localStorage.setItem(CLAVE_DEST, JSON.stringify({ f: fechaPrecios, l: [...DESTAPADOS] })); } catch {}
+  }
+  // ¿Se ve la respuesta? Sin stock en ninguna tienda no hay nada que destapar: con el registro alcanza.
+  const seVe = (p) => registrado() && (!p.conStock || DESTAPADOS.has(p.nombre));
   const enTiendas = (p) => (p.ofertas.length === 1 ? "en una sola tienda" : `en ${p.ofertas.length} tiendas`);
   const enlace = (p, ref) => {
     const s = SLUGS.get(p.nombre);
@@ -172,14 +188,14 @@
   const mismo = (p) => (p.categoria === "celulares" ? "El mismo celular" : MISMO[D.sinAcentos(p.nombre).split(/\s+/)[0]] || "El mismo producto");
 
   // ---- el producto ----
-  // Con registro, el cierre: la que chequeó es ella y Olfita le trae las pruebas (la tabla, con fecha y enlaces).
+  // Ya destapado, el cierre: la que chequeó es ella y Olfita le trae las pruebas (la tabla, con fecha y enlaces).
   function cierre(p) {
     const n = p.ofertas.length;
     return n === 1 ? "Olfita lo encontró en una sola tienda. Esta es la prueba."
       : `Ya chequeaste ${n} tiendas. ${p.conStock ? "" : "Por ahora ninguna lo tiene en stock. "}Estas son las pruebas.`;
   }
   function cabeza(p) {
-    const cerrado = CHEQUEADO && registrado();
+    const cerrado = seVe(p) && (p.conStock || CHEQUEADO);
     $("nombre").innerHTML = `<span class="sobre">${esc(p.nombre)}, ${cerrado && fechaPrecios ? `precios del ${D.fechaLinda(fechaPrecios)}` : enTiendas(p)}</span> ` + (
       cerrado ? cierre(p)
       : p.unica ? "Por ahora lo encontramos en una sola tienda"
@@ -198,12 +214,12 @@
 
   // Sin registro no se ve la tienda ni el contado. Dos excepciones de siempre: quien llega de un anuncio ve la tienda de
   // la cuota prometida, y si ninguna tienda publica cuotas se ve el contado (sin decir dónde).
-  const tapa = (w) => `<span class="tapa" style="width:${w}px" role="img" aria-label="Se ve al registrarte"></span>`;
+  const tapa = (w) => `<span class="tapa" style="width:${w}px" role="img" aria-label="${registrado() ? "Se ve al tocar el botón" : "Se ve al registrarte"}"></span>`;
   function caja(titulo, precio, detalle, donde, clase = "", aparte = "") {
     return `<div class="cj${clase}">${clase ? '<img class="lupi" src="/img/lupi.webp" width="71" height="74" alt="">' : ""}<small>${titulo}</small>${precio ? `<strong>${precio}</strong>` : ""}${detalle ? `<p>${detalle}</p>` : ""}${donde ? `<p class="en">En ${donde}</p>` : ""}${aparte ? `<p class="tj">${aparte}</p>` : ""}</div>`;
   }
   function cajas(p) {
-    const reg = registrado(), g = p.cuotaGancho, c = p.mejorContado, m = p.mejorCuotas;
+    const reg = seVe(p), g = p.cuotaGancho, c = p.mejorContado, m = p.mejorCuotas;
     const donde = (txt) => (reg ? esc(txt) : tapa(120));
     const menos = reg && p.ahorro > 0 ? // sin registro ya lo dice el título
        `${D.gs(p.ahorro)} menos que en la más cara` : "";
@@ -232,7 +248,7 @@
       const aviso = o.sinStock ? "Sin stock" : o.aviso;
       const cuota = o.conTarjeta ? `<small>${nCuotas(o)} cuotas<br>con tarjeta${o.bancos ? " " + esc(D.listaO(o.bancos)) : ""}</small>`
         : montoCuota(o) != null ? marca(o.vale && montoCuota(o) === minC, num(montoCuota(o))) + `<small>${nCuotas(o)} cuotas</small>` : "<small>Sin cuotas</small>";
-      const gana = o.vale && (minC != null && ELEGIDO.get(p.id) !== "contado" ? montoCuota(o) === minC : o.contado === p.mejorContado.contado);
+      const gana = o.vale && (minC != null && eligio(p) !== "contado" ? montoCuota(o) === minC : o.contado === p.mejorContado.contado);
       return `<tr${gana ? ' class="baja"' : ""}><td><a href="${esc(o.url)}" target="_blank" rel="noopener nofollow">${esc(o.tiendaNombre)}</a>${aviso ? `<small><b>${esc(aviso)}</b></small>` : ""}</td>
         <td>${marca(o.vale && o.contado === p.mejorContado.contado, num(o.contado))}</td><td>${cuota}</td></tr>`;
     }).join("");
@@ -243,17 +259,32 @@
   let CASO = null, trayendo = null;
   // "¿Cuotas o contado?" (23/12): se pregunta siempre que estén las dos, aunque gane la misma tienda, para no dar pistas.
   // Quien llega de un anuncio ya ve la tienda de la cuota: a esa persona se le destapa el contado, sin preguntar.
-  // Lo elegido queda solo en la pantalla: no se guarda ni se manda a la planilla.
+  // Lo elegido queda solo en el teléfono: no se manda a la planilla.
   const ELEGIDO = new Map();
+  const eligio = (p) => ELEGIDO.get(p.id) || DESTAPADOS.get(p.nombre) || undefined;
   const deAnuncio = (p) => DESDE_ANUNCIO && p === FIJO && !!p.cuotaGancho;
   const sePregunta = (p) => p.conStock && !!p.cuotaGancho && !deAnuncio(p);
   const traerCaso = () => (trayendo = trayendo || import("/caso.js").then((m) => (CASO = m)).catch(() => (trayendo = null)));
-  function abrirCaso(p, directo) {
+  function abrirCaso(p, directo, corta) {
     return !!CASO && CASO.abrir({
-      p, directo, fecha: fechaPrecios ? D.fechaLinda(fechaPrecios) : "", enlace: (CFG.SITIO_URL || location.origin) + enlace(p, "caso"),
-      deAnuncio: deAnuncio(p), como: ELEGIDO.get(p.id), contar: (paso) => contarPaso(paso, true),
+      p, directo, corta, fecha: fechaPrecios ? D.fechaLinda(fechaPrecios) : "", enlace: (CFG.SITIO_URL || location.origin) + enlace(p, "caso"),
+      deAnuncio: deAnuncio(p), como: eligio(p), contar: (paso) => contarPaso(paso, true),
       verTiendas: () => { $("todas").open = true; irA("todas"); },
     });
+  }
+  // Un toque destapa. La página se dibuja abierta recién con la revelación encima: así no se adelanta la respuesta.
+  let destapando = false;
+  async function destapar(p) {
+    if (destapando) return;
+    destapando = true;
+    anotarVista(p);
+    await Promise.race([traerCaso(), new Promise((listo) => setTimeout(listo, 1500))]);
+    destapando = false;
+    if (P !== p) return;
+    const corta = DESTAPADOS.size > 0; // la primera es la fiesta; las siguientes, más cortas
+    if (p.conStock) recordarDestapado(p);
+    CHEQUEADO = true; dibujar();
+    if (!abrirCaso(p, false, corta)) $("todas").open = true; // después de la revelación, la lista arranca cerrada
   }
   addEventListener("popstate", (e) => { if (CASO && CASO.atras()) e.stopImmediatePropagation(); });
 
@@ -288,7 +319,7 @@
   const trote = (desde, hasta, y = 5) => [0, 1, 2, 3, 4, 5, 6].map((i) => ({ transform: `translate(${Math.round(desde + ((hasta - desde) * i) / 6)}px, ${i % 2 ? -y : 0}px) rotate(${i % 2 ? 3 : 0}deg)` }));
   function olfatear(p, pidio) {
     if (olfateo) olfateo();
-    if (quieto || !$("cajas").animate || p.nConStock < 2 || olfateados.has(p.id)) return alVerse(cuotaBaja(), () => balancear(cuotaBaja()));
+    if (quieto || !$("cajas").animate || p.nConStock < 2 || olfateados.has(p.id) || (pidio && seVe(p))) return alVerse(cuotaBaja(), () => balancear(cuotaBaja()));
     olfateados.add(p.id);
     if (pidio) esperar(p); else pasar();
   }
@@ -351,26 +382,26 @@
   function dibujar() {
     if (!P || !$("caso")) return;
     if (olfateo) olfateo();
-    const reg = registrado(), p = P, n = p.ofertas.length;
+    const reg = registrado(), p = P, n = p.ofertas.length, ve = seVe(p);
     cabeza(p);
     $("cajas").innerHTML = cajas(p);
     if (reg) traerCaso();
     $("wsp").textContent = p.conStock ? "Compartir mi caso" : "Compartir por WhatsApp";
-    const preguntar = sePregunta(p) && !(reg && ELEGIDO.has(p.id));
-    $("elige").hidden = !preguntar; $("pregunta").textContent = reg ? "¿Cómo lo querés ver?" : "¿Dónde está más barato?";
-    $("ver").hidden = reg || preguntar; $("todas").hidden = !reg; $("wsp").hidden = !reg || preguntar;
+    const preguntar = sePregunta(p) && !ve;
+    $("elige").hidden = !preguntar;
+    $("ver").hidden = ve || preguntar; $("todas").hidden = $("wsp").hidden = !ve;
     $("ver").textContent = p.unica ? "Ver en qué tienda y a qué precio" : deAnuncio(p) ? `Ver las ${n} tiendas y el contado` : "Ver en qué tienda está";
     $("tt").textContent = n > 1 ? `Ver las ${n} tiendas` : "Ver la tienda";
-    $("lista").innerHTML = reg ? tabla(p) : ""; // sin registro, los datos ni siquiera están en la página
-    // "¿Ya te dieron un precio?" va solo para registrados: probando números se adivina el contado.
-    $("ya").hidden = !reg || p.unica || !p.conStock;
-    $("cuando").textContent = fechaPrecios ? `Precios del ${corta(fechaPrecios)}.` : "";
+    $("lista").innerHTML = ve ? tabla(p) : ""; // tapado, los datos ni siquiera están en la página
+    // "¿Ya te dieron un precio?" va solo con el producto destapado: probando números se adivina el contado.
+    $("ya").hidden = !ve || p.unica || !p.conStock;
+    $("cuando").textContent = (reg && !ve ? "Ya tenés tu registro: tocá y lo ves al instante. " : "") + (fechaPrecios ? `Precios del ${corta(fechaPrecios)}.` : "");
   }
 
   function mostrar(p) {
     P = p; viejo = "";
     document.querySelectorAll(".viejo").forEach((x) => x.remove());
-    for (const id of ["todas", "ya"]) $(id).open = false;
+    $("ya").open = false; $("todas").open = CHEQUEADO && seVe(p); // al volver a uno ya destapado, está todo
     $("oferta").value = ""; $("resp").hidden = true;
     dibujar(); grilla();
   }
@@ -469,7 +500,7 @@
     $("oferta").addEventListener("input", (e) => { const d = e.target.value.replace(/\D/g, "").slice(0, 9); e.target.value = d ? D.gs(+d) : ""; });
     $("chequeo").addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!registrado()) return;
+      if (!seVe(P)) return;
       const v = +$("oferta").value.replace(/\D/g, ""), r = $("resp"), o = P.ofertas.filter((x) => x.vale), n = o.length;
       const menor = P.mejorContado.contado, mayor = P.peorContado.contado, k = o.filter((x) => x.contado < v).length;
       const raro = !v ? ["Falta el precio", "Escribí cuánto te pidieron al contado."]
@@ -561,15 +592,10 @@
       envio.catch(() => reenviar(datos));
       try { localStorage.setItem(CLAVE, JSON.stringify({ t: Date.now(), cel })); } catch {}
       cerrarRegistro();
-      CHEQUEADO = !!pendiente;
       dibujar();
       const p = pendiente;
       pendiente = null;
-      if (p && $("caso")) {
-        irA("caso"); anotarVista(p);
-        await Promise.race([traerCaso(), new Promise((listo) => setTimeout(listo, 1500))]);
-        if (!abrirCaso(p, false)) $("todas").open = true; // después de la revelación, la lista arranca cerrada
-      }
+      if (p && $("caso")) { irA("caso"); await destapar(p); }
     } catch {
       err.textContent = "No pudimos enviar. Revisá tu conexión e intentá de nuevo.";
     } finally {
@@ -599,18 +625,15 @@
   $("cerrar").addEventListener("click", () => { cerrarRegistro(); pendiente = null; });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("modal").classList.contains("on")) { cerrarRegistro(); pendiente = null; } });
   if ($("caso")) {
-    $("ver").addEventListener("click", () => { if (P) abrirRegistro(P); });
-    $("elige").addEventListener("click", async (e) => {
+    $("ver").addEventListener("click", () => { if (P) (registrado() ? destapar : abrirRegistro)(P); });
+    $("elige").addEventListener("click", (e) => {
       const b = e.target.closest("button"), p = P;
       if (!b || !p) return;
       ELEGIDO.set(p.id, b.dataset.como);
-      if (!registrado()) return abrirRegistro(p);
-      CHEQUEADO = true; dibujar();
-      await Promise.race([traerCaso(), new Promise((listo) => setTimeout(listo, 1500))]);
-      if (P === p && !abrirCaso(p, false)) $("todas").open = true;
+      (registrado() ? destapar : abrirRegistro)(p);
     });
     $("todas").addEventListener("toggle", () => {
-      if (!$("todas").open || !P || !registrado()) return;
+      if (!$("todas").open || !P || !seVe(P)) return;
       anotarVista(P);
       const fila = $("lista").querySelector("tr.baja"); // la más baja en lo que eligió
       if (fila) alVerse(fila, () => fila.querySelectorAll("a, mark").forEach((x) => balancear(x, olfateo ? 2600 : 200)), 1); // uno por vez
@@ -676,7 +699,7 @@
   const slugs = fetch("/p/indice.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
     .then((r) => { SLUGS = new Map(Object.entries(r).map(([s, v]) => [v.nombre, s])); });
   D.cargar().then(async ({ prods, unicas, fecha, atrasadas }) => {
-    PRODS = prods; unicasListas = unicas; fechaPrecios = fecha; ATRASADAS = atrasadas;
+    PRODS = prods; unicasListas = unicas; fechaPrecios = fecha; ATRASADAS = atrasadas; traerDestapados();
     PORTADA = D.portada(prods);
     const viejas = Object.entries(atrasadas).map(([t, f]) => `${D.TIENDAS[t] || t}, el ${D.fechaLinda(f)}`);  // hoy no respondieron
     if (fecha) $("fecha").textContent = ` el ${D.fechaLinda(fecha)}${viejas.length ? ` (${viejas.join("; ")})` : ""}`;
@@ -698,7 +721,8 @@
     if (!P) P = PORTADA[0] || PRODS[0] || null;
     dibujar(); grilla();
     if (directo) olfatear(P); else alVerse(cuotaBaja(), () => balancear(cuotaBaja(), Math.max(0, 2200 - performance.now()))); // después del olfateo
-    if (directo && registrado()) $("todas").open = true;
+    if (directo && seVe(P)) $("todas").open = true;
+    if (directo && registrado()) anotarVista(P);
     slugs.then(grilla); // ya con el enlace propio de cada producto
     // La segunda lista (productos de una sola tienda) es la más pesada: se suma cuando llega, sin cerrar nada.
     if (faltanUnicas) unicas.then((u) => {
