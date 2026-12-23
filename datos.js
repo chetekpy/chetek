@@ -1,4 +1,4 @@
-// Lectura de la comparación semanal (reporte/comparacion.csv) y armado de productos y ofertas.
+// Armado de productos y ofertas.
 (function () {
   const TIENDAS = {
     bristol: "Bristol", gonzalito: "Tienda Gonzalito", alex: "Alex", electroban: "Electroban",
@@ -194,5 +194,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { version: "6f51be3a", cargar, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { version: "16784759", cargar, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();
