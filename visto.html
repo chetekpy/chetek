@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>¿Lo viste en redes? | Chetek</title>
+<meta name="description" content="Los productos de las publicaciones de Chetek: tocá la foto y mirá su precio en cada tienda.">
+<meta property="og:title" content="¿Lo viste en redes? Mirá el precio en cada tienda">
+<meta property="og:description" content="Tocá la foto del producto que viste y mirá la comparación. Gratis.">
+<meta property="og:image" content="https://chetekcompara.com/m/olfita/og.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b7a4b'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='%23ffd23f' font-family='Arial' font-weight='700'>C</text></svg>">
+<link rel="stylesheet" href="chetek.css?v=c9e87de9">
+<script>window.CHETEK_VISTO = true;</script>
+</head>
+<body class="visto">
+<div class="barra"><div class="ancho"><a class="marca" href="/">Chetek<span>.</span></a></div></div>
+<main>
+<section class="mas" id="mas"><div class="ancho"><h1 id="titulo">¿Lo viste en redes?</h1><p id="nota">Tocá la foto y mirá el precio en cada tienda.</p><div class="grilla" id="grilla"></div><button class="bt" id="masb" type="button" hidden></button></div></section>
+<div class="hero" id="hero"><div class="ancho">
+ <p class="otro">¿Buscás otro producto?</p>
+ <div class="busca"><input id="q" type="search" autocomplete="off" placeholder="Heladera, Samsung A17, tele" aria-label="Buscar producto"><div class="sug" id="sug" hidden></div></div>
+ <div class="cats" id="cats" role="group" aria-label="Categorías"></div>
+</div></div>
+</main>
+<footer class="fin"><div class="ancho"><h2>Chetek compara. Y punto.</h2>
+<p>Miramos los precios que publican 27 tiendas y los ponemos uno al lado del otro. Es gratis, el orden no se vende y la decisión es tuya.</p>
+<p>Mejor chequeo con Olfita.</p>
+<p class="pie">Precios tomados de las páginas web de cada tienda<span id="fecha"></span>. Pueden cambiar: confirmá siempre en la tienda.</p>
+<p class="pie">Comparamos: Alemania Cell, Alex, Big Center, Bristol, Central Shop, Chacomer, Electroban, Electrojet, Electromax, Go Home, González Giménez, Hogar Feliz, Inverfin, Koala, Mecal, Nissei, Olier, Pits, Reimpex, Rubén Darío Comercial, Shopping China, Sueñolar, Tienda Gonzalito, Tupi, Universo, Visuar y Wilmar Center.</p>
+<p class="pie cate">Precios de: <a href="/precios/celulares/">Celulares</a> · <a href="/precios/televisores/">Televisores</a> · <a href="/precios/heladeras/">Heladeras</a> · <a href="/precios/congeladores/">Congeladores</a> · <a href="/precios/cocinas/">Cocinas y hornos</a> · <a href="/precios/pequenos/">Pequeños electrodomésticos</a> · <a href="/precios/lavarropas/">Lavarropas</a> · <a href="/precios/aires/">Aires y ventiladores</a> · <a href="/precios/motos/">Motos</a> · <a href="/precios/sommiers/">Sommiers</a> · <a href="/precios/muebles/">Muebles</a> · <a href="/precios/audio/">Audio</a></p>
+<p class="pie"><a href="/visto">¿Lo viste en redes?</a> · <a href="/privacidad.html">Política de privacidad</a></p></div></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtit">
+ <form class="hoja" id="form" novalidate>
+  <img src="/img/inspectora-olfatea.svg" width="738" height="1014" alt="">
+  <h2 id="mtit">¿Te muestro en qué tienda está?</h2>
+  <p>Dejame tu nombre y celular una sola vez. Vas a ver las tiendas y los precios de todos los productos.</p>
+  <div id="google" hidden><div id="gboton"></div><p>o con tu nombre</p></div>
+  <p class="gok" id="gok" hidden></p>
+  <input type="hidden" name="gtoken">
+  <label id="lnombre">Nombre y apellido<input type="text" name="nombre" autocomplete="name" required maxlength="80"></label>
+  <label>Celular<input type="tel" name="celular" placeholder="0981 123 456" autocomplete="tel" inputmode="tel" required maxlength="20"></label>
+  <input class="oculto" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="err" id="err" role="alert"></p>
+  <button class="bt" type="submit" id="enviar">Mostrarme las tiendas</button>
+  <p class="acepta">Al tocar el botón aceptás que Chetek guarde tus datos y los productos que mirás, y que Chetek y su grupo te ofrezcan sus servicios, según la <a href="/privacidad.html" target="_blank">política de privacidad</a>.</p>
+  <button class="no" type="button" id="cerrar">Ahora no</button>
+ </form>
+</div>
+<script src="/config.js?v=c9e87de9"></script>
+<script src="/datos.js?v=c9e87de9"></script>
+<script src="/app.js?v=c9e87de9"></script>
+</body>
+</html>

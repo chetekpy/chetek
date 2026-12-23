@@ -150,7 +150,7 @@
   function cuotaGancho(p) {
     let mejor = null;
     for (const o of p.ofertas) {
-      if (o.sinStock || o.conTarjeta || !o.cuota) continue;
+      if (!o.vale || o.conTarjeta || !o.cuota) continue;
       const m = /(\d+)\s*x\s*Gs\.?\s*([\d.]+)/i.exec(o.cuota);
       if (!m) continue;
       const n = +m[1], monto = +m[2].replace(/\./g, "");
@@ -269,7 +269,7 @@
   const suave = (x) => 1 - Math.pow(1 - lim(x), 3);
   const mezcla = (a, b, k) => a + (b - a) * k;
   function preciosReel(p) {
-    const ps = p.ofertas.filter((o) => !o.sinStock).map((o) => o.contado).sort((a, b) => b - a);
+    const ps = p.ofertas.filter((o) => o.vale).map((o) => o.contado).sort((a, b) => b - a);
     if (ps.length <= 5) return ps;
     return [0, 1, 2, 3].map((i) => ps[Math.round((i * (ps.length - 1)) / 4)]).concat(ps[ps.length - 1]);
   }
@@ -374,7 +374,7 @@
   }
   function llamado(red) {
     const donde = red === "facebook" ? enlace(red) : `${sitio} (link en ${red === "tiktok" ? "el perfil" : "la bio"})`;
-    return `👉 Compará gratis en ${donde}. Registrate con tu nombre y celular y mirá en qué tienda te conviene, al contado y en cuotas.`;
+    return `👉 Compará gratis en ${donde}. Registrate con tu nombre y celular y mirá en qué tienda está más barato, al contado y en cuotas.`;
   }
   const aviso = () => `Precios de cada tienda${FECHA ? " al " + FECHA : ""}; pueden cambiar, confirmá antes de comprar.`;
   const NUEVO = { heladeras: "una heladera nueva", congeladores: "un congelador nuevo", cocinas: "una cocina nueva", pequenos: "un electrodoméstico nuevo", lavarropas: "un lavarropas nuevo", televisores: "una tele nueva",
@@ -508,7 +508,7 @@
       cuota: cuotaGancho(p),
       conStock: p.conStock, slug: slugDe.get(p.nombre) || slugJs(p.nombre),
       imagenes: p.fotos,
-      precios: p.ofertas.filter((o) => !o.sinStock).map((o) => o.contado).sort((a, b) => b - a),
+      precios: p.ofertas.filter((o) => o.vale).map((o) => o.contado).sort((a, b) => b - a),
       categoriaNombre: D.CATEGORIAS[p.categoria] || p.categoria,
     }));
     window.__CHETEK_PIEZA = async (nombre, formato, url) => {
