@@ -210,3 +210,10 @@ Lo que sigue describe cómo funcionaba el agente (`redes-agente.yml`), del 05/12
 ## Siguiente paso
 
 Hacer la **app para el usuario final**: una aplicación donde cualquier persona busque un producto y vea en qué tienda le conviene comprarlo, al contado o en cuotas.
+
+### Página nueva (23/12/2026)
+- Diseño en `web/chetek.css`; portada `web/index.html`, pantalla y registro `web/app.js`. Las páginas por categoría, la política y la de error siguen con `web/estilo.css`.
+- `p/<producto>/` usa las partes de la portada marcadas con `<!--nombre-->`: se tocan una sola vez, en `web/index.html`. Las páginas hechas antes se ponen al día solas al abrirlas.
+- **"¿Lo viste en redes?"** es `/visto`, para el enlace del perfil (`/visto?ref=instagram`). Sale de `web/visto.json`: al programar una pieza, sumar una línea con fecha, hora y productos (el nombre que va en `p/<producto>/`). Antes de esa hora no se muestra.
+- Publicación de un producto: `/p/<producto>/?ref=<red>`. De varios: `/visto?p=<producto>,<producto>&ref=<red>`.
+- "¿Ya te dieron un precio?" se ve solo con registro: probando números se adivina el contado.

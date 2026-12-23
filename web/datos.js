@@ -127,6 +127,21 @@
     return out;
   }
 
+  // Portada (23/12): un producto por categoría, el que está en más tiendas con stock, con foto, cuota y precio normal
+  // para su categoría. El primero va grande y los demás abajo. Nadie paga por estar.
+  function portada(prods, n = 12) {
+    const medio = {}, porCat = {};
+    for (const c of Object.keys(CATEGORIAS)) {
+      const v = prods.filter((p) => p.categoria === c).map((p) => p.desde).sort((a, b) => a - b);
+      medio[c] = v[v.length >> 1];
+    }
+    const sirven = prods.filter((p) => p.nConStock >= 4 && p.imagen && p.cuotaGancho && p.ahorroPct >= 0.08 && p.ahorroPct < 0.45 && p.desde <= medio[p.categoria] * 1.3)
+      .sort((a, b) => b.nConStock - a.nConStock || b.ahorro - a.ahorro);
+    for (const p of sirven) porCat[p.categoria] = porCat[p.categoria] || p;
+    const out = Object.values(porCat).sort((a, b) => b.nConStock - a.nConStock || b.ahorro - a.ahorro);
+    return (out.length ? out : mejoresOfertas(prods, n)).slice(0, n);
+  }
+
   async function cargar() {
     const [csv, info] = await Promise.all([
       fetch("reporte/comparacion.csv", { cache: "no-cache" }).then((r) => {
@@ -157,5 +172,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { cargar, mejoresOfertas, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { cargar, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();

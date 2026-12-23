@@ -21,6 +21,12 @@ from paginas_categoria import CATEGORIAS, datos_estructurados, escribir_categori
 
 SITIO = "https://chetekcompara.com"
 PLANTILLA = Path(__file__).resolve().parent / "plantilla_producto.html"
+PORTADA = Path(__file__).resolve().parent.parent / "web" / "index.html"
+
+
+def partes_portada() -> dict[str, str]:
+    """Los pedazos que la página del producto comparte con la portada (<!--fin-->...<!--/fin-->): están en un solo lugar."""
+    return dict(re.findall(r"<!--(\w+)-->\n(.*?)\n<!--/\1-->", PORTADA.read_text(encoding="utf-8"), re.S))
 
 
 def slug(nombre: str) -> str:
@@ -83,6 +89,7 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
     indice = json.loads(ruta_indice.read_text(encoding="utf-8")) if ruta_indice.exists() else {}
     por_nombre = {v["nombre"]: k for k, v in indice.items()}
     plantilla = Template(PLANTILLA.read_text(encoding="utf-8"))
+    partes = partes_portada()
     hechos: dict[str, str] = {}
     items: list[dict] = []  # para las páginas por categoría
     for nombre, p in _productos(datos / "reporte" / "comparacion.csv").items():
@@ -113,6 +120,7 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
             datos_google += "\n" + datos_estructurados({"@type": "Product", "name": nombre, "offers": {
                 "@type": "AggregateOffer", "priceCurrency": "PYG", "lowPrice": min(p["precios"])}})
         (carpeta / "index.html").write_text(plantilla.substitute(
+            partes,
             titulo=html.escape(titulo),
             titulo_google=html.escape(titulo_google(nombre)),
             nombre=html.escape(nombre),

@@ -1,6 +1,26 @@
-(function () {
-  const D = window.ChetekDatos, CFG = window.CHETEK || {};
+// Portada, páginas de producto (p/<slug>/) y "¿Lo viste en redes?" (visto.html). Diseño nuevo del 23/12/2026.
+(async function () {
   const $ = (id) => document.getElementById(id);
+  // Páginas p/<slug>/ hechas antes del diseño nuevo (las de productos que ya no se comparan no se rehacen): se cambia el
+  // cuerpo por el de la portada, con el producto arriba.
+  if (!$("mas")) {
+    try {
+      const doc = new DOMParser().parseFromString(await (await fetch("/index.html")).text(), "text/html"), de = (id) => doc.getElementById(id);
+      if (!de("caso")) throw new Error("sin portada");
+      const viejo = document.querySelector('link[href$="estilo.css"]');
+      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css" });
+      await new Promise((listo) => { css.onload = css.onerror = listo; document.head.append(css); });
+      if (viejo) viejo.remove();
+      const barra = document.createElement("div"), main = document.createElement("main"), hero = de("hero");
+      barra.className = "barra"; barra.innerHTML = '<div class="ancho"><a class="marca" href="/">Chetek<span>.</span></a></div>';
+      hero.querySelectorAll(".marca,.olfita,h1,.sub").forEach((x) => x.remove());
+      hero.querySelector(".ancho").insertAdjacentHTML("afterbegin", '<p class="otro">¿Buscás otro producto?</p>');
+      main.append(de("caso"), de("lema"), hero, de("mas"));
+      document.body.className = "llegada";
+      document.body.replaceChildren(barra, main, doc.querySelector(".fin"), de("modal"));
+    } catch { return; } // queda la página vieja, con su precio y sus enlaces
+  }
+  const D = window.ChetekDatos, CFG = window.CHETEK || {};
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const CLAVE = "chetek_registro_v1";
   const registrado = () => { try { return !!localStorage.getItem(CLAVE); } catch { return false; } };
@@ -20,15 +40,14 @@
   // 15/12: final del anuncio "¡Ayudala!" (juego en pausa). Acá llega el botón del formulario de Meta ya enviado: se ve a
   // Olfita vencer a Precio Caro y no se vuelven a pedir los datos. El parámetro se borra de la dirección para que, si la
   // persona comparte el enlace, quien lo abra se registre como siempre.
-  if (params.get("final") === "olfita" && $("buscadorcaja")) {
+  if (params.get("final") === "olfita" && $("hero")) {
     try { if (!registrado()) localStorage.setItem(CLAVE, JSON.stringify({ t: Date.now(), cel: "" })); } catch {}
     const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    $("buscadorcaja").insertAdjacentHTML("beforebegin", `<section class="final">
-      <video src="img/final-olfita.mp4" poster="img/final-olfita.webp" width="720" height="480" muted playsinline ${quieto ? "controls" : "autoplay"} aria-label="Olfita vence a Precio Caro"></video>
+    $("hero").insertAdjacentHTML("beforebegin", `<section class="final">
+      <video src="/img/final-olfita.mp4" poster="/img/final-olfita.webp" width="720" height="480" muted playsinline ${quieto ? "controls" : "autoplay"} aria-label="Olfita vence a Precio Caro"></video>
       <h2>¡Salvaste a Olfita!</h2>
       <p>Precio Caro salió corriendo. Ya tenés tu registro: buscá lo que querés comprar y mirá dónde está más barato.</p>
     </section>`);
-    document.body.classList.add("confinal");
     const limpia = new URLSearchParams(location.search);
     limpia.delete("final");
     history.replaceState(null, "", location.pathname + (limpia.toString() ? "?" + limpia : "") + location.hash);
@@ -114,205 +133,220 @@
     reenviar(p.d);
   }
 
-  let PRODS = [], UNICAS = [], faltanUnicas = true, OFERTAS = [], cat = "", pendiente = null, FIJO = null;
   const PRODUCTO = window.CHETEK_PRODUCTO || null; // lo pone la página p/<slug>/index.html
-  const PASO = 100;
-  let limite = PASO;
-
-  // Página de un producto: primero el producto con su cuota y el botón; el buscador, debajo (10/12: quien llega de un
-  // anuncio no veía el botón sin bajar). Si busca algo, vuelve al orden de la portada: buscador y resultados.
-  const buscador = document.querySelector(".buscador"), cajaFijo = document.createElement("div");
-  function ordenar(ficha) {
-    if (document.body.classList.contains("ficha") === ficha) return;
-    document.body.classList.toggle("ficha", ficha);
-    if (ficha) { buscador.before($("titulo"), $("nota"), cajaFijo); return; }
-    cajaFijo.remove(); cajaFijo.innerHTML = "";
-    buscador.after($("titulo"), $("nota"));
-    if (document.activeElement === $("q")) buscador.scrollIntoView({ block: "start" });
-  }
-  if (PRODUCTO) ordenar(true);
-  const buscar = (id) => PRODS.find((x) => x.id === id) || UNICAS.find((x) => x.id === id);
-  // Cantidad de cuotas de una oferta (sin el valor de la cuota): para las de tarjeta de banco.
+  const VISTO = !!window.CHETEK_VISTO;             // lo pone visto.html
+  const PASO = 48, SUGERENCIAS = 7;
+  // P: el producto que se está mostrando. FIJO: el de la página p/<slug>/ a la que se llegó.
+  let PRODS = [], UNICAS = [], faltanUnicas = true, PORTADA = [], P = null, FIJO = null, pendiente = null;
+  let q = "", cat = "", limite = PASO, fechaPrecios = "", viejo = "", SLUGS = new Map();
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const irA = (id) => $(id).scrollIntoView({ block: "start", behavior: quieto ? "auto" : "smooth" });
+  const num = (n) => D.gs(n).replace("Gs. ", "");
+  const corta = (iso) => D.fechaLinda(iso).slice(0, 5);
+  const todos = () => PRODS.concat(UNICAS);
   const nCuotas = (o) => { const m = /(\d+)\s*x/i.exec(o.cuota || ""); return m ? m[1] : ""; };
+  const montoCuota = (o) => { if (o.conTarjeta) return null; const m = /(\d+)\s*x\s*Gs\.?\s*([\d.]+)/i.exec(o.cuota || ""); return m ? +m[2].replace(/\./g, "") : null; };
+  const lista = (a) => (a.length > 1 ? a.slice(0, -1).join(", ") + " y " + a[a.length - 1] : a[0] || "");
+  const enTiendas = (p) => (p.ofertas.length === 1 ? "en una sola tienda" : `en ${p.ofertas.length} tiendas`);
+  const enlace = (p, ref) => {
+    const s = SLUGS.get(p.nombre);
+    return (s ? `/p/${s}/` : `/?q=${encodeURIComponent(p.nombre)}`) + (ref ? (s ? "?" : "&") + "ref=" + encodeURIComponent(ref) : "");
+  };
 
-  // El total de la cuota que gana, en letra menor: la cuota más baja no siempre es la que menos se paga (23/12). No dice
-  // la tienda, así que va también antes del registro.
-  const total = (q) => (q.total ? `<div class="tot">Total: ${D.gs(q.total)}</div>` : "");
+  // "La misma heladera", según cómo empieza el nombre (en celulares el nombre empieza con la marca).
+  const MISMO = {
+    tv: "La misma tele", heladera: "La misma heladera", congelador: "El mismo congelador", horno: "El mismo horno", anafe: "El mismo anafe",
+    cocina: "La misma cocina", microondas: "El mismo microondas", campana: "La misma campana", lavavajillas: "El mismo lavavajillas",
+    licuadora: "La misma licuadora", cafetera: "La misma cafetera", freidora: "La misma freidora", aspiradora: "La misma aspiradora",
+    plancha: "La misma plancha", sandwichera: "La misma sandwichera", batidora: "La misma batidora", hervidora: "La misma hervidora",
+    mixer: "El mismo mixer", lavarropa: "El mismo lavarropas", lavarropas: "El mismo lavarropas", ventilador: "El mismo ventilador",
+    aire: "El mismo aire", climatizador: "El mismo climatizador", moto: "La misma moto", sommier: "El mismo sommier", colchon: "El mismo colchón",
+    silla: "La misma silla", sofa: "El mismo sofá", ropero: "El mismo ropero", mesa: "La misma mesa", escritorio: "El mismo escritorio",
+    parlante: "El mismo parlante", speaker: "El mismo parlante", auricular: "El mismo auricular", barra: "La misma barra de sonido",
+    minicomponente: "El mismo minicomponente",
+  };
+  const mismo = (p) => (p.categoria === "celulares" ? "El mismo celular" : MISMO[D.sinAcentos(p.nombre).split(/\s+/)[0]] || "El mismo producto");
 
-  // Sin registro no se muestra dónde está más barato ni el precio: eso se "compra" con nombre y celular.
-  function cajas(p) {
-    const c = p.mejorContado, q = p.mejorCuotas;
-    if (p.unica) {
-      // Una sola tienda: la tienda y el precio también se ven solo con registro (regla de Chetek).
-      if (!registrado()) {
-        return `<div class="mejores bloq">
-        <div class="caja"><div class="et">Precio al contado</div><div class="pr">Gs. ●.●●●.●●●</div><div class="ti">en 🔒 ●●●●●●</div></div>
-        <div class="caja"><div class="et">Cuota más baja</div><div class="pr">●● × Gs. ●●●.●●●</div><div class="ti">en 🔒 ●●●●●●</div></div>
-      </div>`;
-      }
-      return `<div class="mejores">
-        <div class="caja"><div class="et">Precio al contado</div><div class="pr">${D.gs(c.contado)}</div><div class="ti">en <b>${esc(c.tiendaNombre)}</b></div></div>
-        <div class="caja"><div class="et">Cuota más baja</div>${c.tieneCuotas
-          ? (c.conTarjeta
-            ? `<div class="pr">${nCuotas(c)} cuotas</div><div class="ti">sin intereses con tarjeta de banco</div>`
-            : `<div class="pr">${esc(c.cuota.replace(" x ", " × "))}</div><div class="ti">total ${D.gs(c.total)}</div>`)
-          : `<div class="ti">La tienda no publica cuotas</div>`}</div>
-      </div>`;
-    }
-    if (!registrado() && p.cuotaGancho && DESDE_ANUNCIO && p === FIJO) {
-      return `<div class="mejores bloq">
-        <div class="caja"><div class="et">Cuotas desde</div><div class="pr gancho">${D.gs(p.cuotaGancho.monto)} <small>por mes, ${p.cuotaGancho.n} cuotas</small></div>${total(p.cuotaGancho)}<div class="ti" style="filter:none;color:inherit;user-select:auto">en <b>${esc(p.cuotaGancho.oferta.tiendaNombre)}</b></div></div>
-        <div class="caja"><div class="et">Más barato al contado</div><div class="pr">Gs. ●.●●●.●●●</div><div class="ti">en 🔒 ●●●●●●</div></div>
-      </div>`;
-    }
-    if (!registrado() && p.cuotaGancho) {
-      // 04/12: la cuota más baja a la vista (es lo que prometen las redes); la tienda y el contado, con registro.
-      return `<div class="mejores bloq">
-        <div class="caja"><div class="et">Cuotas desde</div><div class="pr gancho">${D.gs(p.cuotaGancho.monto)} <small>por mes, ${p.cuotaGancho.n} cuotas</small></div>${total(p.cuotaGancho)}<div class="ti">en 🔒 ●●●●●●</div></div>
-        <div class="caja"><div class="et">Más barato al contado</div><div class="pr">Gs. ●.●●●.●●●</div><div class="ti">en 🔒 ●●●●●●</div></div>
-      </div>`;
-    }
-    if (!registrado()) {
-      // Sin cuotas publicadas: el contado de gancho a la vista; la tienda, con registro.
-      return `<div class="mejores bloq">
-        <div class="caja"><div class="et">Desde, al contado</div><div class="pr gancho">${D.gs(p.desde)}</div><div class="ti">en 🔒 ●●●●●●</div></div>
-        <div class="caja"><div class="et">Más barato en cuotas</div><div class="pr">●● × Gs. ●●●.●●●</div><div class="ti">en 🔒 ●●●●●●</div></div>
-      </div>`;
-    }
-    // Registrado: la misma cuota que se prometió antes del registro y en los anuncios, ahora con la tienda (10/12).
-    // Si en total conviene más una con tarjeta de banco, va como dato aparte.
-    const g = p.cuotaGancho;
-    if (g) {
-      return `<div class="mejores">
-        <div class="caja"><div class="et">Cuota más baja</div><div class="pr">${g.n} × ${D.gs(g.monto)}</div>${total(g)}<div class="ti">con crédito de la tienda en <b>${esc(g.oferta.tiendaNombre)}</b></div>${q && q.conTarjeta
-          ? `<div class="ti">Con tarjeta de banco: ${nCuotas(q)} cuotas sin intereses en <b>${esc(q.tiendaNombre)}</b></div>` : ""}</div>
-        <div class="caja"><div class="et">Más barato al contado</div><div class="pr">${D.gs(c.contado)}</div><div class="ti">en <b>${esc(p.dondeContado)}</b></div></div>
-      </div>`;
-    }
-    // Sin cuota de crédito propio en stock: lo más barato en cuotas que haya.
-    return `<div class="mejores">
-        <div class="caja"><div class="et">Más barato en cuotas</div>${q
-          ? (q.conTarjeta
-            ? `<div class="pr">${nCuotas(q)} cuotas</div><div class="ti">sin intereses con tarjeta de banco en <b>${esc(q.tiendaNombre)}</b></div>`
-            : `<div class="pr">${esc(q.cuota.replace(" x ", " × "))}</div><div class="ti">total ${D.gs(q.total)} en <b>${esc(q.tiendaNombre)}</b></div>`)
-          : `<div class="ti">Ninguna tienda publica cuotas</div>`}</div>
-        <div class="caja"><div class="et">Más barato al contado</div><div class="pr">${D.gs(c.contado)}</div><div class="ti">en <b>${esc(p.dondeContado)}</b></div></div>
-      </div>`;
+  // ---- el producto ----
+  function cabeza(p) {
+    $("nombre").innerHTML = `<span class="sobre">${esc(p.nombre)}, ${enTiendas(p)}</span> ` + (
+      p.unica ? "Por ahora lo encontramos en una sola tienda"
+      : !p.conStock ? "Por ahora no hay stock en ninguna tienda"
+      : p.ahorro > 0 ? `${mismo(p)}, <span class="nb">${D.gs(p.ahorro)}</span> de diferencia`
+      : `${mismo(p)}, el mismo precio al contado`);
+    const f = $("foto");
+    f.hidden = !p.imagen; f.onerror = () => { f.hidden = true; };
+    if (p.imagen) f.src = p.imagen; else f.removeAttribute("src");
+    f.alt = p.imagen ? p.nombre : "";
   }
 
-  function tarjeta(p) {
-    const reg = registrado();
-    if (p.unica) {
-      return `<article class="prod" data-id="${esc(p.id)}">
-      <div class="cat">${esc(D.CATEGORIAS[p.categoria] || p.categoria)} · en 1 tienda</div>
-      <h3>${esc(p.nombre)}</h3>
-      ${cajas(p)}
-      <div class="ahorro">Por ahora lo encontramos en una sola de las tiendas que comparamos.</div>
-      <div class="detalle"></div>
-      <button class="btn ver" type="button">${reg ? "Ver detalle" : "¿En qué tienda y a qué precio? Ver gratis"}</button>
-    </article>`;
+  // Sin registro no se ve la tienda ni el contado. Dos excepciones de siempre: quien llega de un anuncio ve la tienda de
+  // la cuota prometida, y si ninguna tienda publica cuotas se ve el contado (sin decir dónde).
+  const tapa = (w) => `<span class="tapa" style="width:${w}px" role="img" aria-label="Se ve al registrarte"></span>`;
+  function caja(titulo, precio, detalle, donde, clase = "", aparte = "") {
+    return `<div class="cj${clase}">${clase ? '<img class="lupi" src="/img/lupi.webp" width="71" height="74" alt="">' : ""}<small>${titulo}</small>${precio ? `<strong>${precio}</strong>` : ""}${detalle ? `<p>${detalle}</p>` : ""}${donde ? `<p class="en">En ${donde}</p>` : ""}${aparte ? `<p class="tj">${aparte}</p>` : ""}</div>`;
+  }
+  function cajas(p) {
+    const reg = registrado(), g = p.cuotaGancho, c = p.mejorContado, m = p.mejorCuotas;
+    const donde = (txt) => (reg ? esc(txt) : tapa(120));
+    const menos = p.ahorro > 0 ? `${D.gs(p.ahorro)} menos que en la más cara` : "";
+    const contado = caja(p.unica ? "Precio al contado" : "Más barato al contado", reg || (!g && !p.unica) ? D.gs(c.contado) : "Gs. " + tapa(130), menos, donde(p.dondeContado));
+    const conTarjeta = (o) => `Con tarjeta de banco: ${nCuotas(o)} cuotas sin intereses`;
+    if (p.unica && !reg) return caja("Cuota más baja", "Gs. " + tapa(130), "", tapa(120), " b") + contado;
+    if (g) {
+      const deAnuncio = DESDE_ANUNCIO && p === FIJO;
+      const iguales = lista(p.ofertas.filter((o) => o.vale && montoCuota(o) === g.monto && +nCuotas(o) === g.n).map((o) => o.tiendaNombre));
+      // Con tarjeta puede haber una con menor total: va como dato aparte, y la tienda solo con registro.
+      const aparte = reg && m && m.conTarjeta ? `${conTarjeta(m)} en ${esc(m.tiendaNombre)}` : "";
+      return caja("Cuota más baja", D.gs(g.monto), `por mes, ${g.n} cuotas. <span class="nb">Total ${D.gs(g.total)}</span><br>Con crédito de la tienda`,
+        deAnuncio && !reg ? esc(g.oferta.tiendaNombre) : donde(iguales || g.oferta.tiendaNombre), " b", aparte) + contado;
     }
-    const fijo = p === FIJO;
-    return `<article class="prod${fijo ? " destacado" : ""}" data-id="${esc(p.id)}">
-      <div class="cat">${esc(D.CATEGORIAS[p.categoria] || p.categoria)} · en ${p.ofertas.length} tiendas</div>
-      ${fijo && p.imagen ? `<img class="foto" src="${esc(p.imagen)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
-      <h3>${esc(p.nombre)}</h3>
-      ${cajas(p)}
-      ${p.conStock ? "" : `<div class="ahorro">Por ahora no hay stock en ninguna tienda.</div>`}
-      ${p.ahorro > 0 ? `<div class="ahorro">Entre tiendas hay hasta <b>${D.gs(p.ahorro)}</b> de diferencia al contado.</div>` : ""}
-      <div class="detalle"></div>
-      <button class="btn ver" type="button">${reg ? `Ver las ${p.ofertas.length} tiendas` : fijo && DESDE_ANUNCIO && p.cuotaGancho ? `Ver las ${p.ofertas.length} tiendas y el contado, gratis` : p.cuotaGancho ? "¿En qué tienda está esa cuota? Ver gratis" : "¿Dónde está más barato? Ver gratis"}</button>
-    </article>`;
+    if (m && m.conTarjeta) return caja("En cuotas", `${nCuotas(m)} cuotas`, "sin intereses, con tarjeta de banco", donde(m.tiendaNombre), " b") + contado;
+    if (m) return caja("Más barato en cuotas", reg ? esc(m.cuota.replace(" x ", " × ")) : "Gs. " + tapa(130), reg ? `Total ${D.gs(m.total)}` : "", donde(m.tiendaNombre), " b") + contado;
+    return contado + caja("En cuotas", "", p.unica ? "La tienda no publica cuotas" : "Ninguna tienda publica cuotas", "");
   }
 
   function tabla(p) {
-    // Solo el crédito propio de la tienda muestra valor de cuota y total, y es lo que se compara (verde).
-    // Las cuotas con tarjeta de banco (Nissei, Visuar) dicen la cantidad de cuotas, sin valor ni total.
-    // 12/12: las tiendas sin stock no ganan el verde (la cuota más baja de arriba es solo en stock) y lo dicen.
-    const credito = p.ofertas.filter((o) => !o.conTarjeta && o.vale);
-    const totales = credito.map((o) => o.total).filter((x) => x);
-    const minT = totales.length ? Math.min(...totales) : null;
-    const montoCuota = (o) => { if (o.conTarjeta) return null; const m = /(\d+)\s*x\s*Gs\.?\s*([\d.]+)/i.exec(o.cuota || ""); return m ? +m[2].replace(/\./g, "") : null; };
+    // Resaltado: el contado y la cuota más bajos. Sin stock, outlet y últimas unidades no ganan, y lo dicen.
     const montos = p.ofertas.filter((o) => o.vale).map(montoCuota).filter((x) => x != null);
     const minC = montos.length ? Math.min(...montos) : null;
-    const filas = p.ofertas.map((o) => {
-      const cuota = o.conTarjeta
-        ? `${nCuotas(o)} cuotas<div class="t">sin intereses, con tarjeta${o.bancos ? " " + esc(D.listaO(o.bancos)) : " de banco"}</div>`
-        : (o.tieneCuotas ? esc(o.cuota.replace(" x ", " × ")) : '<span class="t">Sin cuotas</span>');
-      const total = o.conTarjeta ? "" : `${o.total ? D.gs(o.total) : ""}${o.recargo != null ? `<div class="t">${o.recargo >= 0 ? "+" : ""}${Math.round(o.recargo)}% vs. contado</div>` : ""}`;
-      return `<tr>
-      <td><a href="${esc(o.url)}" target="_blank" rel="noopener nofollow">${esc(o.tiendaNombre)}</a><div class="t">${esc(o.titulo)}</div>${o.sinStock ? '<div class="t"><b>Sin stock</b></div>' : o.aviso ? `<div class="t"><b>${o.aviso}</b></div>` : ""}</td>
-      <td class="${o.vale && o.contado === p.mejorContado.contado ? "best" : ""}">${o.lista && o.lista > o.contado ? `<s>${D.gs(o.lista)}</s><br>` : ""}${D.gs(o.contado)}</td>
-      <td class="${minC != null && o.vale && montoCuota(o) === minC ? "best" : ""}">${cuota}</td>
-      <td class="${!o.conTarjeta && o.vale && o.total && o.total === minT ? "best" : ""}">${total}</td>
-    </tr>`;
+    const marca = (gana, txt) => (gana ? `<mark>${txt}</mark>` : txt);
+    return "<tr><th>Tienda</th><th>Al contado</th><th>Por mes</th></tr>" + p.ofertas.map((o) => {
+      const aviso = o.sinStock ? "Sin stock" : o.aviso;
+      const cuota = o.conTarjeta ? `<small>${nCuotas(o)} cuotas<br>con tarjeta${o.bancos ? " " + esc(D.listaO(o.bancos)) : ""}</small>`
+        : montoCuota(o) != null ? marca(o.vale && montoCuota(o) === minC, num(montoCuota(o))) + `<small>${nCuotas(o)} cuotas</small>` : "<small>Sin cuotas</small>";
+      return `<tr><td><a href="${esc(o.url)}" target="_blank" rel="noopener nofollow">${esc(o.tiendaNombre)}</a>${aviso ? `<small><b>${esc(aviso)}</b></small>` : ""}</td>
+        <td>${marca(o.vale && o.contado === p.mejorContado.contado, num(o.contado))}</td><td>${cuota}</td></tr>`;
     }).join("");
-    return `<table class="tabla"><tr><th>Tienda</th><th>Contado</th><th>Cuota más baja</th><th>Total en cuotas</th></tr>${filas}</table>
-      <div class="nota">Nissei y Visuar: cuotas sin intereses con tarjeta de banco. El resto: crédito propio de la tienda.</div>`;
   }
 
-  // Después de registrarse: compartir el producto por WhatsApp. Lleva la cuota a la vista pero no la tienda, igual que
-  // los anuncios, y ?ref=whatsapp para contar en el embudo cuántas personas trae (10/12).
-  function compartir(p) {
-    const enlace = p === FIJO ? `${location.origin}${location.pathname}?ref=whatsapp`
-      : `${location.origin}/?q=${encodeURIComponent(p.nombre)}&ref=whatsapp`;
+  // Compartir por WhatsApp: la cuota a la vista pero no la tienda, y ?ref=whatsapp para contar cuántas personas trae.
+  function mensaje(p) {
     const precio = !p.unica && p.cuotaGancho ? `: ${p.cuotaGancho.n} cuotas de ${D.gs(p.cuotaGancho.monto)}` : "";
-    const texto = `Mirá lo que encontré en Chetek 👀 ${p.nombre}${precio}. Compara las tiendas y te dice en cuál está más barato, gratis: ${enlace}`;
-    return `<a class="btn wsp" href="https://wa.me/?text=${encodeURIComponent(texto)}" target="_blank" rel="noopener">Compartir por WhatsApp</a>
-      <div class="nota">¿Conocés a alguien que esté por comprar? Pasale el dato.</div>`;
+    return `Mirá lo que encontré en Chetek 👀 ${p.nombre}${precio}. Compara las tiendas y te dice en cuál está más barato, gratis: ${location.origin}${enlace(p, "whatsapp")}`;
   }
 
-  function abrir(art) {
-    const p = buscar(art.dataset.id);
-    const det = art.querySelector(".detalle"), btn = art.querySelector(".ver");
-    if (det.innerHTML) { det.innerHTML = ""; btn.textContent = p.unica ? "Ver detalle" : `Ver las ${p.ofertas.length} tiendas`; return; }
-    det.innerHTML = compartir(p) + tabla(p);
-    btn.textContent = "Ocultar";
-    anotarVista(p);
+  function dibujar() {
+    if (!P || !$("caso")) return;
+    const reg = registrado(), p = P, n = p.ofertas.length;
+    cabeza(p);
+    $("cajas").innerHTML = cajas(p);
+    $("ver").hidden = reg; $("todas").hidden = $("wsp").hidden = !reg;
+    $("ver").textContent = p.unica ? "Ver en qué tienda y a qué precio" : DESDE_ANUNCIO && p === FIJO && p.cuotaGancho ? `Ver las ${n} tiendas y el contado` : "Ver en qué tienda está";
+    $("tt").textContent = n > 1 ? `Ver las ${n} tiendas` : "Ver la tienda";
+    $("lista").innerHTML = reg ? tabla(p) : ""; // sin registro, los datos ni siquiera están en la página
+    // "¿Ya te dieron un precio?" va solo para registrados: probando números se adivina el contado.
+    $("ya").hidden = !reg || p.unica || !p.conStock;
+    $("cuando").textContent = fechaPrecios ? `Precios del ${corta(fechaPrecios)}.` : "";
   }
 
-  function mostrar() {
-    const q = D.sinAcentos($("q").value.trim());
-    let lista;
-    const ficha = !q && !cat && !!FIJO;
-    ordenar(ficha);
-    if (ficha) {
-      // Página propia de un producto (p/<slug>/): ese producto primero y abajo otras ofertas de la semana.
-      cajaFijo.innerHTML = tarjeta(FIJO);
-      lista = OFERTAS.filter((p) => p !== FIJO).slice(0, 6);
-      $("titulo").textContent = FIJO.nombre;
-      // En una sola tienda el precio se ve solo con registro (igual que en la tarjeta).
-      $("nota").textContent = FIJO.unica
-        ? "Por ahora lo encontramos en una sola tienda. " + (registrado() ? "Mirá el precio 👇" : "¿En cuál y a qué precio? Miralo gratis 👇")
-        : (FIJO.cuotaGancho ? `Cuotas desde ${D.gs(FIJO.cuotaGancho.monto)} por mes` : `Desde ${D.gs(FIJO.desde)} al contado`)
-        + `, en ${FIJO.ofertas.length} tiendas. ` +
-        (registrado() ? "Mirá en cuál está más barato, al contado y en cuotas 👇"
-          : DESDE_ANUNCIO && FIJO.cuotaGancho ? `La más baja está en ${FIJO.cuotaGancho.oferta.tiendaNombre} 👇` : "¿En cuál? Miralo gratis 👇");
-    } else if (!q && !cat) {
-      lista = OFERTAS;
-      $("titulo").textContent = "Las mejores ofertas de la semana";
-      $("nota").textContent = "Los productos con más diferencia de precio entre tiendas. Buscá cualquier otro arriba.";
-    } else {
-      const pal = q.split(/\s+/).filter(Boolean);
-      // Todos los productos de la categoría, también los que vende una sola tienda (primero los que están en más tiendas).
-      lista = PRODS.concat(UNICAS).filter((p) => (!cat || p.categoria === cat) && pal.every((w) => p.texto.includes(w)))
-        .sort((a, b) => b.ofertas.length - a.ofertas.length || a.mejorContado.contado - b.mejorContado.contado);
-      $("titulo").textContent = cat && !q ? D.CATEGORIAS[cat] : "Resultados";
-      $("nota").textContent = faltanUnicas ? "Buscando en más productos..." : lista.length ? `${lista.length} producto${lista.length > 1 ? "s" : ""}.` : "";
+  function mostrar(p) {
+    P = p; viejo = "";
+    document.querySelectorAll(".viejo").forEach((x) => x.remove());
+    for (const id of ["todas", "ya"]) $(id).open = false;
+    $("oferta").value = ""; $("resp").hidden = true;
+    dibujar(); grilla();
+  }
+  // Un producto que la persona eligió: queda en la dirección (se puede volver atrás, recargar y compartir).
+  function elegir(p) {
+    q = cat = ""; $("q").value = ""; $("sug").hidden = true; limite = PASO;
+    history.pushState(null, "", enlace(p));
+    chips(); mostrar(p); irA("caso");
+    if (registrado()) anotarVista(p);
+  }
+
+  // ---- búsqueda, categorías y etiquetas ----
+  // Primero los que están en más tiendas. Todas las palabras tienen que estar en el nombre, la categoría o el título de una tienda.
+  function encontrar(texto, categoria) {
+    const pal = D.sinAcentos(texto.trim()).split(/\s+/).filter(Boolean);
+    return todos().filter((p) => (!categoria || p.categoria === categoria) && pal.every((w) => p.texto.includes(w)))
+      .sort((a, b) => b.ofertas.length - a.ofertas.length || a.mejorContado.contado - b.mejorContado.contado);
+  }
+  function etiqueta(p) {
+    const g = p.cuotaGancho;
+    const txt = VISTO && g ? `Cuota más baja<em>${D.gs(g.monto)}</em>${g.n} cuotas, ${enTiendas(p)}`
+      : p.unica ? "En una sola tienda" : p.ahorro > 0 ? `Cambia hasta<em>${D.gs(p.ahorro)}</em>${enTiendas(p)}`
+      : g ? `Cuota más baja<em>${D.gs(g.monto)}</em>${enTiendas(p)}` : enTiendas(p);
+    return `<a class="tag" href="${esc(enlace(p, VISTO ? origen : ""))}" data-id="${esc(p.id)}">${p.imagen ? `<img src="${esc(p.imagen)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<b>${esc(p.nombre)}</b><span>${txt}</span></a>`;
+  }
+  function grilla() {
+    if (VISTO) return;
+    const buscando = !!(q || cat);
+    document.body.classList.toggle("buscando", buscando || !P);
+    let l = PORTADA.filter((p) => p !== P), titulo = "Otros productos", nota = "Tocá uno para compararlo.";
+    if (buscando) {
+      l = encontrar(q, cat);
+      titulo = q ? `Resultados de “${q}”` : D.CATEGORIAS[cat];
+      nota = l.length ? `${l.length} producto${l.length > 1 ? "s" : ""}${faltanUnicas ? ", y estamos buscando más" : ""}. Tocá uno para compararlo.` : "";
     }
-    // Todos los productos, de a 100 con un botón "Ver más" para que la página no se ponga lenta.
-    let html = lista.length ? lista.slice(0, limite).map(tarjeta).join("")
-      : faltanUnicas ? `<div class="cargando"><img src="img/lupi.webp" width="71" height="74" alt=""><br>Lupi está buscando los mejores precios...</div>`
-      : `<div class="vacio"><img src="img/olfita-sorprendida.webp" width="110" height="133" alt="Olfita sorprendida"><br>No encontramos ese producto todavía. Probá con otra palabra (por ejemplo, solo la marca).</div>`;
-    if (lista.length > limite) {
-      html += `<button class="btn sec mas" type="button" id="mas">Ver más (${lista.length - limite} productos más)</button>`;
-    }
-    $("lista").innerHTML = html;
+    $("titulo").textContent = titulo; $("nota").textContent = nota;
+    $("grilla").innerHTML = l.length ? l.slice(0, limite).map(etiqueta).join("")
+      : !buscando ? ""
+      : faltanUnicas ? '<div class="vacio carga"><img src="/img/lupi.webp" width="71" height="74" alt=""><p>Lupi está buscando...</p></div>'
+      : '<div class="vacio"><img src="/img/olfita-sorprendida.webp" width="110" height="133" alt=""><p>No encontramos ese producto todavía. Probá con otra palabra, por ejemplo solo la marca.</p></div>';
+    $("masb").hidden = l.length <= limite;
+    $("masb").textContent = `Ver más (quedan ${l.length - limite})`;
   }
-
   function chips() {
-    const cats = ["", ...Object.keys(D.CATEGORIAS).filter((c) => PRODS.some((p) => p.categoria === c) || UNICAS.some((p) => p.categoria === c))];
-    $("chips").innerHTML = cats.map((c) => `<button type="button" class="chip${c === cat ? " on" : ""}" data-c="${c}">${c ? D.CATEGORIAS[c] : "Todo"}</button>`).join("");
+    const cats = Object.keys(D.CATEGORIAS).filter((c) => todos().some((p) => p.categoria === c));
+    $("cats").innerHTML = cats.map((c) => `<button type="button" data-c="${c}" aria-pressed="${c === cat}">${D.CATEGORIAS[c]}</button>`).join("");
+  }
+  function sugerir() {
+    const texto = $("q").value.trim(), s = $("sug");
+    s.hidden = !texto || !PRODS.length;
+    if (s.hidden) return;
+    const l = encontrar(texto, "");
+    s.innerHTML = l.slice(0, SUGERENCIAS).map((p) => `<a href="${esc(enlace(p))}" data-id="${esc(p.id)}">${esc(p.nombre)}<small>${enTiendas(p)}</small></a>`).join("")
+      + (l.length > SUGERENCIAS ? `<a class="todos" href="/?q=${encodeURIComponent(texto)}" data-todos>Ver los ${l.length} resultados</a>` : "")
+      + (l.length ? "" : `<p>${faltanUnicas ? "Lupi está buscando en más productos..." : "No encontramos ese producto todavía. Probá con otra palabra, por ejemplo solo la marca."}</p>`);
+  }
+  function filtrar(texto, categoria) {
+    if (VISTO) { location.href = "/?" + new URLSearchParams(texto ? { q: texto } : { cat: categoria }); return; }
+    q = texto; cat = categoria; limite = PASO;
+    $("sug").hidden = true; $("q").value = texto; $("q").blur();
+    history.pushState(null, "", texto ? "/?q=" + encodeURIComponent(texto) : categoria ? "/?cat=" + categoria : "/");
+    chips(); grilla(); irA(q || cat ? "mas" : "hero");
+  }
+  const tocada = (e, dentro) => {
+    const a = e.target.closest(dentro);
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || VISTO) return null; // en otra pestaña, o desde visto.html: el enlace común
+    e.preventDefault();
+    return a;
+  };
+  $("sug").addEventListener("click", (e) => {
+    const a = tocada(e, "a");
+    if (!a) return;
+    if ("todos" in a.dataset) return filtrar($("q").value.trim(), "");
+    elegir(todos().find((p) => p.id === a.dataset.id));
+  });
+  $("grilla").addEventListener("click", (e) => { const a = tocada(e, ".tag"); if (a) elegir(todos().find((p) => p.id === a.dataset.id)); });
+  $("cats").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) filtrar("", b.dataset.c === cat ? "" : b.dataset.c); });
+  $("masb").addEventListener("click", () => { limite += PASO; grilla(); });
+  let espera;
+  $("q").addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(sugerir, 150); });
+  $("q").addEventListener("focus", sugerir);
+  $("q").addEventListener("keydown", (e) => {
+    if (e.key === "Escape") $("sug").hidden = true;
+    if (e.key === "Enter") { e.preventDefault(); clearTimeout(espera); const t = $("q").value.trim(); if (t || q) filtrar(t, ""); }
+  });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".busca")) $("sug").hidden = true; });
+
+  // ---- ¿Ya te dieron un precio? ----
+  if ($("chequeo")) {
+    $("oferta").addEventListener("input", (e) => { const d = e.target.value.replace(/\D/g, "").slice(0, 9); e.target.value = d ? D.gs(+d) : ""; });
+    $("chequeo").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!registrado()) return;
+      const v = +$("oferta").value.replace(/\D/g, ""), r = $("resp"), o = P.ofertas.filter((x) => x.vale), n = o.length;
+      const menor = P.mejorContado.contado, mayor = P.peorContado.contado, k = o.filter((x) => x.contado < v).length;
+      const raro = !v ? ["Falta el precio", "Escribí cuánto te pidieron al contado."]
+        : v < menor * 0.4 ? ["Revisá ese número", "Parece el valor de una cuota. Poné el precio al contado."]
+        : v > mayor * 4 ? ["Revisá ese número", "Está muy lejos de lo que vi. Fijate si sobra un cero."] : null;
+      const tiendas = n === 1 ? "la tienda que chequeé" : `las ${n} tiendas que chequeé`;
+      r.innerHTML = raro ? `<div><strong>${raro[0]}</strong><span>${raro[1]}</span></div>`
+        : `<img src="/img/olfita-${k ? "lupa" : "festejando"}.webp" alt=""><div><strong>${k === 0 ? `No encontré un precio más bajo en ${tiendas}` : k === n && n > 1 ? `Las ${n} tiendas que chequeé lo tienen más barato` : `Hay más barato en ${k} de ${n} tienda${n > 1 ? "s" : ""}`}</strong><span>Según los precios del ${corta(fechaPrecios)}. Vos decidís.</span></div>`;
+      r.hidden = false;
+    });
   }
 
   // ---- registro ----
@@ -344,12 +378,7 @@
   }
   // Google no deja entrar desde el navegador interno de Facebook e Instagram: ahí no se ofrece, para no mandar a un error.
   const CON_GOOGLE = !!CFG.GOOGLE_CLIENT_ID && !/FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent);
-  // Las páginas p/<slug>/ (más de mil, ya generadas) no traen el bloque de Google: se agrega acá.
-  if (CON_GOOGLE && !$("google")) {
-    const nombre = $("form").nombre.closest("label");
-    nombre.id = "lnombre";
-    nombre.insertAdjacentHTML("beforebegin", `<div id="google" hidden><div id="gboton"></div><div class="nota o">o con tu nombre</div></div>
-      <div class="nota" id="gok" hidden></div><input type="hidden" name="gtoken">`);
+  if (CON_GOOGLE) {
     const s = document.createElement("script");
     s.src = "https://accounts.google.com/gsi/client"; s.async = true;
     document.head.append(s);
@@ -367,16 +396,6 @@
     googleListo = true;
   }
 
-  // 12/12: sin casilla de aceptación (un paso menos). Tocar el botón es aceptar, y el texto está justo debajo.
-  // No se usa una casilla ya tildada: eso no vale como consentimiento. Corre acá para cubrir también las páginas p/<slug>/.
-  (() => {
-    const f = $("form"), chk = f.acepto;
-    if (!chk) return;
-    const texto = chk.closest("label").querySelector("span").innerHTML.replace(/^Acepto que/, "Al tocar el botón aceptás que").replace(/mis datos/, "tus datos").replace(/que miro/, "que mirás").replace(/me ofrezcan/, "te ofrezcan");
-    chk.closest("label").remove();
-    $("enviar").insertAdjacentHTML("afterend", `<div class="nota acepta">${texto}</div>`);
-  })();
-
   const idRegistro = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
   async function registrar(ev) {
     ev.preventDefault();
@@ -390,11 +409,10 @@
     if (!CFG.REGISTRO_URL) return (err.textContent = "El registro todavía no está habilitado. Volvé a intentar en unos días.");
     const btn = $("enviar");
     btn.disabled = true; btn.textContent = "Enviando...";
-    // gtoken: en el navegador interno de Facebook las páginas p/<slug>/ no tienen "Seguir con Google".
     const datos = new URLSearchParams({
       id: idRegistro,
       nombre, celular: cel, alertas: "si", acepto: "si", gtoken: f.gtoken ? f.gtoken.value : "",
-      producto: pendiente ? (buscar(pendiente.dataset.id) || {}).nombre || "" : "",
+      producto: pendiente ? pendiente.nombre : "",
       origen, politica: "v7-2026-12",
     });
     try {
@@ -409,96 +427,134 @@
       await Promise.race([envio, new Promise((listo) => setTimeout(listo, ESPERA_REGISTRO))]);
       envio.catch(() => reenviar(datos));
       try { localStorage.setItem(CLAVE, JSON.stringify({ t: Date.now(), cel })); } catch {}
-      $("modal").classList.remove("on");
-      const id = pendiente && pendiente.dataset.id;
+      cerrarRegistro();
+      dibujar();
+      if (pendiente && $("caso")) { $("todas").open = true; irA("caso"); }
       pendiente = null;
-      mostrar();
-      const art = id && document.querySelector(`.prod[data-id="${CSS.escape(id)}"]`);
-      if (art) { abrir(art); art.scrollIntoView({ block: "start" }); }
     } catch {
       err.textContent = "No pudimos enviar. Revisá tu conexión e intentá de nuevo.";
     } finally {
-      btn.disabled = false; btn.textContent = "Mostrarme dónde está más barato";
+      btn.disabled = false; btn.textContent = "Mostrarme las tiendas";
     }
   }
 
-  document.querySelector("main").addEventListener("click", (e) => {
-    if (e.target.id === "mas") { limite += PASO; return mostrar(); }
-    const b = e.target.closest(".ver");
-    if (!b) return;
-    const art = b.closest(".prod");
-    if (registrado() || art.querySelector(".detalle").innerHTML) return abrir(art);
-    pendiente = art;
-    $("modal").classList.add("on");
+  // ---- abrir y cerrar el registro ----
+  let volverA = null;
+  function abrirRegistro(p) {
+    pendiente = p || null; volverA = document.activeElement;
+    $("modal").classList.add("on"); document.documentElement.style.overflow = "hidden";
     contarPaso("visita"); // por si el toque no se detectó antes: nadie abre el formulario sin haber entrado
     contarPaso("formulario");
     iniciarGoogle();
     // En celular no se enfoca el nombre: abre el teclado y el navegador agranda la página (Brave/iPhone, 08/12),
     // y tapa el botón de Google.
-    if (!matchMedia("(pointer: coarse)").matches) $("form").nombre.focus();
-  });
-  $("chips").addEventListener("click", (e) => {
-    const b = e.target.closest(".chip");
-    if (!b) return;
-    cat = b.dataset.c; limite = PASO; chips(); mostrar();
-  });
-  let t;
-  $("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { limite = PASO; mostrar(); }, 150); });
+    if (!matchMedia("(pointer: coarse)").matches) ($("lnombre").hidden ? $("form").celular : $("form").nombre).focus();
+  }
+  function cerrarRegistro() {
+    $("modal").classList.remove("on"); document.documentElement.style.overflow = "";
+    if (volverA && volverA.focus) volverA.focus({ preventScroll: true });
+  }
   $("form").addEventListener("submit", registrar);
-  $("cerrar").addEventListener("click", () => { $("modal").classList.remove("on"); pendiente = null; });
+  $("cerrar").addEventListener("click", () => { cerrarRegistro(); pendiente = null; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("modal").classList.contains("on")) { cerrarRegistro(); pendiente = null; } });
+  if ($("caso")) {
+    $("ver").addEventListener("click", () => { if (P) abrirRegistro(P); });
+    $("todas").addEventListener("toggle", () => { if ($("todas").open && P && registrado()) anotarVista(P); });
+    $("wsp").addEventListener("click", () => { $("wsp").href = "https://wa.me/?text=" + encodeURIComponent(mensaje(P)); });
+  }
 
-  // 17/12: llegada desde el correo (?registro=1&n=Nombre&ref=correo-...): se abre el registro con el nombre ya puesto;
-  // la persona solo escribe su celular y toca el botón (la aceptación sigue debajo del botón). El nombre y el aviso se
-  // borran de la dirección, así no quedan a la vista si comparte el enlace.
+  // 17/12: llegada desde el correo (?registro=1&n=Nombre&ref=correo-...): se abre el registro con el nombre ya puesto.
+  // El nombre y el aviso se borran de la dirección, así no quedan a la vista si comparte el enlace.
   if (params.get("registro") === "1" || params.has("n")) {
     const n = (params.get("n") || "").replace(/[^\p{L} .'-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 60);
     if (n) $("form").nombre.value = n;
     if (params.get("registro") === "1" && !registrado()) {
-      $("modal").classList.add("on");
-      contarPaso("visita");
-      contarPaso("formulario");
-      iniciarGoogle();
+      abrirRegistro();
     }
     const limpia = new URLSearchParams(location.search);
     limpia.delete("n"); limpia.delete("registro");
     history.replaceState(null, "", location.pathname + (limpia.toString() ? "?" + limpia : "") + location.hash);
   }
 
-  // Llegó la segunda lista (productos de una sola tienda): se suma sin cerrar lo que la persona tenga abierto.
-  function sumarUnicas(unicas) {
-    UNICAS = unicas; faltanUnicas = false;
-    chips();
-    if (!$("q").value.trim() && !cat) return; // la portada no los muestra
-    const abiertos = [...document.querySelectorAll(".prod")].filter((a) => a.querySelector(".detalle").innerHTML).map((a) => a.dataset.id);
-    mostrar();
-    for (const a of document.querySelectorAll(".prod")) if (abiertos.includes(a.dataset.id)) abrir(a);
+  // ---- ¿Lo viste en redes? ----
+  // visto.json: lo publicado, de lo más nuevo a lo más viejo: [{ "desde": "2026-12-23T19:00", "productos": ["slug", ...] }].
+  // Lo que todavía no salió no se muestra. Con ?p=slug,slug son los productos de una publicación.
+  async function visto() {
+    const pedidos = (params.get("p") || "").split(",").map((s) => s.trim()).filter(Boolean);
+    let slugs = pedidos;
+    if (!pedidos.length) {
+      const l = await fetch("/visto.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => []);
+      const ya = l.filter((x) => new Date(x.desde + ":00-03:00") <= new Date()).sort((a, b) => b.desde.localeCompare(a.desde));
+      slugs = ya.flatMap((x) => x.productos);
+    }
+    const nombres = new Map([...SLUGS].map(([n, s]) => [s, n]));
+    const hallar = () => [...new Set(slugs)].map((s) => nombres.get(s) && todos().find((p) => D.mismoNombre(p.nombre, nombres.get(s)))).filter(Boolean).slice(0, 24);
+    let l = hallar();
+    if (l.length < new Set(slugs).size && faltanUnicas) { UNICAS = await unicasListas; faltanUnicas = false; l = hallar(); }
+    if (pedidos.length && l.length) $("titulo").textContent = "Los productos de la publicación";
+    $("nota").textContent = l.length ? `Tocá la foto y mirá el precio en cada tienda.${fechaPrecios ? ` Precios del ${corta(fechaPrecios)}.` : ""}`
+      : "Buscá abajo el producto que viste.";
+    $("grilla").innerHTML = l.map(etiqueta).join("");
   }
 
+  // Lo que dice la dirección: un producto (p/<slug>/ o ?q=<nombre exacto>), una búsqueda, una categoría o la portada.
+  function segunDireccion() {
+    const d = new URLSearchParams(location.search), s = /^\/p\/([^/]+)/.exec(location.pathname);
+    q = (d.get("q") || "").trim(); cat = D.CATEGORIAS[d.get("cat")] ? d.get("cat") : ""; limite = PASO;
+    const nombre = s ? (PRODUCTO && s[1] === PRODUCTO.slug ? PRODUCTO.nombre : ([...SLUGS].find(([, x]) => x === s[1]) || [])[0]) : q;
+    const p = nombre && todos().find((x) => D.mismoNombre(x.nombre, nombre));
+    if (p) q = cat = "";
+    $("q").value = q;
+    chips();
+    return p || null;
+  }
+
+  let unicasListas = Promise.resolve([]);
   contarVisita();
   reenviarPendiente();
   addEventListener("online", reenviarPendiente);
 
+  const slugs = fetch("/p/indice.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+    .then((r) => { SLUGS = new Map(Object.entries(r).map(([s, v]) => [v.nombre, s])); });
   D.cargar().then(async ({ prods, unicas, fecha, atrasadas }) => {
-    PRODS = prods; OFERTAS = D.mejoresOfertas(prods);
-    // Página de un producto que no está en la primera lista: puede ser de una sola tienda, hay que esperar la segunda.
-    if (PRODUCTO && !PRODS.some((p) => D.mismoNombre(p.nombre, PRODUCTO.nombre))) { UNICAS = await unicas; faltanUnicas = false; }
+    PRODS = prods; unicasListas = unicas; fechaPrecios = fecha;
+    PORTADA = D.portada(prods);
     const viejas = Object.entries(atrasadas).map(([t, f]) => `${D.TIENDAS[t] || t}, el ${D.fechaLinda(f)}`);  // hoy no respondieron
     if (fecha) $("fecha").textContent = ` el ${D.fechaLinda(fecha)}${viejas.length ? ` (${viejas.join("; ")})` : ""}`;
-    if (params.get("q")) $("q").value = params.get("q");
-    if (D.CATEGORIAS[params.get("cat")]) cat = params.get("cat");  // viene de una página /precios/<categoría>/
-    if (PRODUCTO) {
-      FIJO = PRODS.concat(UNICAS).find((p) => D.mismoNombre(p.nombre, PRODUCTO.nombre)) || null;
-      if (!FIJO) {
-        // Publicación vieja: el producto ya no está en la comparación de esta semana.
-        // Busca con las primeras palabras del nombre (marca y modelo), achicando hasta que aparezca algo.
-        const pal = PRODUCTO.nombre.split(/\s+/).slice(0, 3);
-        while (pal.length > 1 && !PRODS.concat(UNICAS).some((p) => pal.every((w) => p.texto.includes(D.sinAcentos(w))))) pal.pop();
-        $("q").value = pal.join(" ");
-        $("lista").insertAdjacentHTML("beforebegin", `<div class="aviso-viejo">El precio que viste era del ${esc(D.fechaLinda(PRODUCTO.fecha))}. Mirá los precios de hoy de productos parecidos:</div>`);
-      }
+    if (VISTO) { await slugs; chips(); return visto(); }
+    // Página de un producto que no está en la primera lista: puede ser de una sola tienda, hay que esperar la segunda.
+    if (PRODUCTO && !PRODS.some((p) => D.mismoNombre(p.nombre, PRODUCTO.nombre))) { UNICAS = await unicas; faltanUnicas = false; }
+    P = segunDireccion();
+    if (PRODUCTO) FIJO = P;
+    if (PRODUCTO && !P && !q && !cat) {
+      // Publicación vieja: el producto ya no está en la comparación de esta semana. Busca con las primeras palabras del
+      // nombre (marca y modelo), achicando hasta que aparezca algo.
+      const pal = PRODUCTO.nombre.split(/\s+/).slice(0, 3);
+      while (pal.length > 1 && !encontrar(pal.join(" "), "").length) pal.pop();
+      q = pal.join(" ");
+      $("mas").querySelector(".ancho").insertAdjacentHTML("afterbegin", `<p class="viejo">El precio que viste era del ${esc(D.fechaLinda(PRODUCTO.fecha))}. Mirá los precios de hoy de productos parecidos:</p>`);
     }
-    chips(); mostrar();
-    if (FIJO && registrado()) { const art = document.querySelector(`.prod[data-id="${CSS.escape(FIJO.id)}"]`); if (art) abrir(art); }
-    if (faltanUnicas) unicas.then(sumarUnicas);
-  }).catch(() => { $("lista").innerHTML = ""; $("nota").textContent = "No pudimos cargar los precios. Probá recargar la página en un rato."; });
+    const directo = !!P;
+    if (!P) P = PORTADA[0] || PRODS[0] || null;
+    dibujar(); grilla();
+    if (directo && registrado()) $("todas").open = true;
+    slugs.then(grilla); // ya con el enlace propio de cada producto
+    // La segunda lista (productos de una sola tienda) es la más pesada: se suma cuando llega, sin cerrar nada.
+    if (faltanUnicas) unicas.then((u) => {
+      UNICAS = u; faltanUnicas = false; chips();
+      if (q && !directo) { const p = todos().find((x) => D.mismoNombre(x.nombre, q)); if (p) { q = ""; $("q").value = ""; mostrar(p); return; } }
+      if (q || cat) grilla();
+      if (!$("sug").hidden) sugerir();
+    });
+    addEventListener("popstate", () => {
+      const p = segunDireccion(), buscando = !!(q || cat);
+      if (!p && !buscando && PRODUCTO) return location.reload(); // de la página de un producto se vuelve a la portada entera
+      mostrar(p || (buscando && P) || PORTADA[0] || P);
+    });
+  }).catch((e) => {
+    console.error(e);
+    if ($("cajas")) $("cajas").innerHTML = "";
+    $("nota").textContent = "No pudimos cargar los precios. Probá recargar la página en un rato.";
+    if ($("nombre") && !PRODUCTO) $("nombre").textContent = "No pudimos cargar los precios. Probá recargar la página en un rato.";
+  });
 })();

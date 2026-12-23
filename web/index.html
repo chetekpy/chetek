@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chetek: compará precios en Paraguay</title>
 <meta name="google-site-verification" content="Ttti1vrIAh_jDyU3LY1mgeej3NGOwVXu_Xyw51FL1zE" />
@@ -11,51 +12,70 @@
 <meta property="og:title" content="Chetek: ¿dónde está más barato?">
 <meta property="og:description" content="Compará precios al contado y en cuotas en las principales tiendas de Paraguay. Gratis.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b7a4b'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='%23ffd23f' font-family='Arial' font-weight='700'>C</text></svg>">
-<link rel="stylesheet" href="estilo.css">
+<link rel="preload" href="/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="chetek.css">
 </head>
 <body>
-<header class="cab"><div class="in">
-  <img class="olfita" src="img/olfita-olfateando.webp" width="265" height="180" alt="Olfita, la perrita de Chetek, olfateando ofertas con su lupa Lupi">
-  <div class="marca">Chetek<span>.</span></div>
-  <p>¿Dónde está el mejor precio? Descubrilo gratis: comparamos los precios de las principales tiendas de Paraguay.</p>
+<!-- Las partes marcadas con (nombre) las usa también herramientas/paginas_producto.py para armar p/<producto>/. -->
+<header class="hero" id="hero"><div class="ancho">
+ <a class="marca" href="/">Chetek<span>.</span></a>
+ <img class="olfita" src="/img/olfita-senalando.webp" width="397" height="560" alt="Olfita, inspectora de precios, con su lupa Lupi">
+ <h1>¿Dónde está más barato?</h1>
+ <p class="sub">Escribí el producto y Olfita, la inspectora de precios, chequea las tiendas.</p>
+ <div class="busca"><input id="q" type="search" autocomplete="off" placeholder="Heladera, Samsung A17, tele" aria-label="Buscar producto"><div class="sug" id="sug" hidden></div></div>
+ <div class="cats" id="cats" role="group" aria-label="Categorías"></div>
 </div></header>
-<main class="cont">
-  <div class="buscador" id="buscadorcaja">
-    <input id="q" type="search" placeholder="Buscá: heladera, Samsung A17, tv 50..." autocomplete="off" aria-label="Buscar producto">
-    <div class="chips" id="chips"></div>
-  </div>
-  <h1 id="titulo">Las mejores ofertas de la semana</h1>
-  <div class="nota" id="nota">Cargando precios...</div>
-  <div id="lista"><div class="cargando"><img src="img/lupi.webp" width="71" height="74" alt=""><br>Lupi está buscando los mejores precios...</div></div>
-  <div class="pie">
-    Precios tomados de las páginas web de cada tienda<span id="fecha"></span>. Pueden cambiar: confirmá siempre en la tienda.<br>
-    Comparamos: Alemania Cell, Alex, Big Center, Bristol, Central Shop, Chacomer, Electroban, Electrojet, Electromax, Go Home, González Giménez, Hogar Feliz, Inverfin, Koala, Mecal, Nissei, Olier, Pits, Reimpex, Rubén Darío Comercial, Shopping China, Sueñolar, Tienda Gonzalito, Tupi, Universo, Visuar y Wilmar Center.<br>
-    Precios de: <a href="/precios/celulares/">Celulares</a> · <a href="/precios/televisores/">Televisores</a> · <a href="/precios/heladeras/">Heladeras</a> · <a href="/precios/congeladores/">Congeladores</a> · <a href="/precios/cocinas/">Cocinas y hornos</a> · <a href="/precios/pequenos/">Pequeños electrodomésticos</a> · <a href="/precios/lavarropas/">Lavarropas</a> · <a href="/precios/aires/">Aires y ventiladores</a> · <a href="/precios/motos/">Motos</a> · <a href="/precios/sommiers/">Sommiers</a> · <a href="/precios/muebles/">Muebles</a> · <a href="/precios/audio/">Audio</a><br>
-    <a href="privacidad.html">Política de privacidad</a>
-  </div>
+<!--lema-->
+<div class="lema" id="lema"><div class="ancho"><b>Chetek compara. Y punto.</b> Nadie paga por aparecer primero.</div></div>
+<!--/lema-->
+<main>
+<section class="ancho caso" id="caso">
+ <div class="cab"><img id="foto" alt="" referrerpolicy="no-referrer"><h2 class="diz" id="nombre"><span class="carga">Cargando precios...</span></h2></div>
+<!--cuerpo-->
+<div class="cajas" id="cajas"></div>
+ <button class="bt" id="ver" type="button" hidden>Ver en qué tienda está</button>
+ <details id="todas" hidden><summary id="tt"></summary><table class="tabla" id="lista"></table><p class="nota2">Tocá una tienda para ver el producto en su página. Las cuotas son con crédito de la tienda, salvo las que dicen "con tarjeta".</p></details>
+ <a class="bt wsp" id="wsp" href="#" target="_blank" rel="noopener" hidden>Compartir por WhatsApp</a>
+ <p class="extra" id="cuando"></p>
+ <details id="ya" hidden><summary>¿Ya te dieron un precio? Chequealo</summary>
+ <form id="chequeo" novalidate><div class="fila"><input id="oferta" inputmode="numeric" autocomplete="off" placeholder="Gs. al contado" aria-label="Precio al contado que te dieron"><button class="bt">Chequear</button></div>
+ <div class="resp" id="resp" aria-live="polite" hidden></div></form></details>
+<!--/cuerpo-->
+</section>
+<!--mas-->
+<section class="mas" id="mas"><div class="ancho"><h2 id="titulo">Otros productos</h2><p id="nota">Tocá uno para compararlo.</p><div class="grilla" id="grilla"></div><button class="bt" id="masb" type="button" hidden></button></div></section>
+<!--/mas-->
 </main>
-
+<!--fin-->
+<footer class="fin"><div class="ancho"><h2>Chetek compara. Y punto.</h2>
+<p>Miramos los precios que publican 27 tiendas y los ponemos uno al lado del otro. Es gratis, el orden no se vende y la decisión es tuya.</p>
+<p>Mejor chequeo con Olfita.</p>
+<p class="pie">Precios tomados de las páginas web de cada tienda<span id="fecha"></span>. Pueden cambiar: confirmá siempre en la tienda.</p>
+<p class="pie">Comparamos: Alemania Cell, Alex, Big Center, Bristol, Central Shop, Chacomer, Electroban, Electrojet, Electromax, Go Home, González Giménez, Hogar Feliz, Inverfin, Koala, Mecal, Nissei, Olier, Pits, Reimpex, Rubén Darío Comercial, Shopping China, Sueñolar, Tienda Gonzalito, Tupi, Universo, Visuar y Wilmar Center.</p>
+<p class="pie cate">Precios de: <a href="/precios/celulares/">Celulares</a> · <a href="/precios/televisores/">Televisores</a> · <a href="/precios/heladeras/">Heladeras</a> · <a href="/precios/congeladores/">Congeladores</a> · <a href="/precios/cocinas/">Cocinas y hornos</a> · <a href="/precios/pequenos/">Pequeños electrodomésticos</a> · <a href="/precios/lavarropas/">Lavarropas</a> · <a href="/precios/aires/">Aires y ventiladores</a> · <a href="/precios/motos/">Motos</a> · <a href="/precios/sommiers/">Sommiers</a> · <a href="/precios/muebles/">Muebles</a> · <a href="/precios/audio/">Audio</a></p>
+<p class="pie"><a href="/visto">¿Lo viste en redes?</a> · <a href="/privacidad.html">Política de privacidad</a></p></div></footer>
+<!--/fin-->
+<!--registro-->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtit">
-  <form class="hoja" id="form" novalidate>
-    <h3 id="mtit">Descubrí dónde está más barato, gratis</h3>
-    <div class="nota">Dejanos tu nombre y celular una sola vez y te mostramos la tienda más barata al contado y en cuotas, con todos los precios, de todos los productos.</div>
-    <div id="google" hidden><div id="gboton"></div><div class="nota o">o con tu nombre</div></div>
-    <div class="nota" id="gok" hidden></div>
-    <input type="hidden" name="gtoken">
-    <label id="lnombre">Nombre y apellido<input type="text" name="nombre" autocomplete="name" required maxlength="80"></label>
-    <label>Celular<input type="tel" name="celular" placeholder="0981 123 456" autocomplete="tel" inputmode="tel" required maxlength="20"></label>
-    <input class="oculto" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label class="check"><input type="checkbox" name="acepto" required>
-      <span>Acepto que Chetek guarde mis datos y los productos que miro, y que Chetek y su grupo me ofrezcan sus servicios, según la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span></label>
-    <div class="err" id="err"></div>
-    <button class="btn" type="submit" id="enviar">Mostrarme dónde está más barato</button>
-    <button class="btn sec" type="button" id="cerrar">Ahora no</button>
-  </form>
+ <form class="hoja" id="form" novalidate>
+  <img src="/img/olfita-lupa.webp" width="430" height="551" alt="">
+  <h2 id="mtit">¿Te muestro en qué tienda está?</h2>
+  <p>Dejame tu nombre y celular una sola vez. Vas a ver las tiendas y los precios de todos los productos.</p>
+  <div id="google" hidden><div id="gboton"></div><p>o con tu nombre</p></div>
+  <p class="gok" id="gok" hidden></p>
+  <input type="hidden" name="gtoken">
+  <label id="lnombre">Nombre y apellido<input type="text" name="nombre" autocomplete="name" required maxlength="80"></label>
+  <label>Celular<input type="tel" name="celular" placeholder="0981 123 456" autocomplete="tel" inputmode="tel" required maxlength="20"></label>
+  <input class="oculto" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="err" id="err" role="alert"></p>
+  <button class="bt" type="submit" id="enviar">Mostrarme las tiendas</button>
+  <p class="acepta">Al tocar el botón aceptás que Chetek guarde tus datos y los productos que mirás, y que Chetek y su grupo te ofrezcan sus servicios, según la <a href="/privacidad.html" target="_blank">política de privacidad</a>.</p>
+  <button class="no" type="button" id="cerrar">Ahora no</button>
+ </form>
 </div>
-
-<script src="https://accounts.google.com/gsi/client" async></script>
-<script src="config.js"></script>
-<script src="datos.js"></script>
-<script src="app.js"></script>
+<script src="/config.js"></script>
+<script src="/datos.js"></script>
+<script src="/app.js"></script>
+<!--/registro-->
 </body>
 </html>
