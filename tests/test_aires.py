@@ -1,4 +1,4 @@
-"""Aires acondicionados (Stefan, 03/12/2026: 'estamos en verano')."""
+"""Aires acondicionados (03/12/2026: 'estamos en verano')."""
 from chetek.match import agrupar
 from chetek.models import Oferta
 from chetek.normalize import atributos, detectar_categoria

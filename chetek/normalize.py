@@ -39,7 +39,7 @@ MARCAS = [
 ]
 ALIAS_MARCA = {"iphone": "apple", "redmi": "xiaomi", "poco": "xiaomi", "motostar": "star", "anker": "soundcore"}
 
-# Audio (Stefan, 08/12/2026): parlantes, minicomponentes, barras de sonido, home theater y auriculares de marca.
+# Audio (08/12/2026): parlantes, minicomponentes, barras de sonido, home theater y auriculares de marca.
 AUDIO_RE = (r"\b(parlantes?|altavoz|altavoces|speaker|torre de sonido|torre de audio|mini ?componentes?|"
             r"micro ?sistema|barra de sonido|soundbar|home theat(er|re))\b|"
             r"\bjbl (flip|charge|go|clip|boombox|partybox|xtreme|pulse|encore)\b|\bpartybox\b|\bxboom\b|"
@@ -55,7 +55,7 @@ NO_AUDIO_RE = (r"\b(microfonos?|para auto|automotriz|autoradio|auto radio|estere
 # Combos que empiezan con otro producto ("TV ... + barra de sonido de regalo") son de ese producto
 OTRO_PRODUCTO_RE = r"(tv|televisor|smart tv|celular|smartphone|notebook|heladera|lavarropas?)\b"
 
-# Palabras de mueble (living, dormitorio, comedor, oficina). Stefan, 30/11/2026.
+# Palabras de mueble (living, dormitorio, comedor, oficina). 30/11/2026.
 MUEBLE_RE = (r"living|sofas?|sofa cama|sillon(es)?|poltronas?|puff|mesas?|mesitas?|sillas?|comedor|aparador|racks?|"
              r"roperos?|placard|guardarropas?|escritorios?|comodas?|cama|camas|cabeceras?|biblioteca|estantes?|estanteria|"
              r"bahiut|modular|banqueta|taburetes?|baul|chaise|esquinero|cristalero|cristalera|botinero|zapateros?|zapateras?|vajillero|"
@@ -202,7 +202,7 @@ def _capacidad(t: str, cat: str) -> Optional[int]:
     return int(float(m.group(1).replace(",", "."))) if m else None
 
 
-# Aires acondicionados (Stefan, 03/12/2026). Sin freidoras "de aire", purificadores, cortinas de aire, climatizadores
+# Aires acondicionados (03/12/2026). Sin freidoras "de aire", purificadores, cortinas de aire, climatizadores
 # evaporativos, colchones inflables ni kits de instalación.
 # "Acondicionador" solo puede ser de pelo: hace falta "de aire" o los BTU.
 AIRE_RE = (r"\b(aires? acondicionados?|acondicionador(es)? de aire|acond\.? (de )?aire|split)\b|"
@@ -224,7 +224,7 @@ def _btu(t: str) -> Optional[int]:
 
 
 def _aire_de_casa(tt: str) -> str:
-    """Solo aires de casa (Stefan, 03/12): los compactos comerciales de 120.000 BTU y 380 V quedaban primeros en la
+    """Solo aires de casa (03/12): los compactos comerciales de 120.000 BTU y 380 V quedaban primeros en la
     portada (40 a 55 millones, "15 millones de diferencia") y no le sirven a quien busca un aire."""
     btu = _btu(tt)
     if re.search(r"\b(compacto|rooftop|chiller|trifasico|380\s*v?|380-415\s*v?)\b", tt) or (btu and btu > 60_000):
@@ -271,7 +271,7 @@ def tipo_audio(t: str) -> str:
     return "Parlante"
 
 
-# Congeladores de casa (Stefan, 16/12/2026). Sin los comerciales para helados (tapa de vidrio curvo), cámaras,
+# Congeladores de casa (16/12/2026). Sin los comerciales para helados (tapa de vidrio curvo), cámaras,
 # repuestos ni combos con heladera. El nombre puede empezar con la marca ("Hisense Congelador ...").
 CONGELADOR_RE = r"(\S+ )?(congelador|freezer)(es)?\b"
 NO_CONGELADOR_RE = (r"^(bolsas?|bandejas?|para|p/|repuesto|combo|con|termometro|exhibidora?)\b|"
@@ -282,7 +282,7 @@ def _es_congelador(tt: str) -> bool:
     return bool(re.match(CONGELADOR_RE, tt)) and not re.search(NO_CONGELADOR_RE, tt)
 
 
-# Cocinas y hornos (Stefan, 18/12/2026): cocinas, anafes, hornos, microondas, campanas y lavavajillas de casa.
+# Cocinas y hornos (18/12/2026): cocinas, anafes, hornos, microondas, campanas y lavavajillas de casa.
 # Sin muebles de cocina, utensilios, repuestos, combos ni equipos industriales.
 TIPOS_COCINA = (("Lavavajillas", r"lava ?vajillas?|lavaplatos"), ("Microondas", r"(horno )?micro ?-?ondas?"),
                 ("Campana", r"campanas?|extractor (de (aire|cocina)|para cocina)|depurador(a|es)?|purificador(?=.*\b(cocina|extractor|[5-9]0 ?cms?)\b)"),
