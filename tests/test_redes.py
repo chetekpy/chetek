@@ -307,7 +307,7 @@ def test_no_se_rearma_un_dia_con_algo_publicado(tmp_path):
 
 
 def test_no_se_rearma_un_dia_aprobado(tmp_path):
-    """03/12: Stefan aprobó todo a las 8:44 y la corrida programada (que GitHub largó tarde) volvió a armar el día,
+    """03/12: el responsable aprobó todo a las 8:44 y la corrida programada (que GitHub largó tarde) volvió a armar el día,
     borró la aprobación y mandó todo de nuevo a Telegram."""
     f = _dia(tmp_path, ["aprobada", "aprobada", "aprobada", "aprobada"])
     assert redes_auto.se_puede_rearmar(f) is False

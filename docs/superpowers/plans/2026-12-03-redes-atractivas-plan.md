@@ -50,8 +50,8 @@
 
 ### Task 0: Preparar el lugar de trabajo
 
-- [ ] **Step 1:** Clonar `https://github.com/chetekpy/chetek` en `C:\Users\Asus\Documents\Ideas de Negocios\Chetek\repo` (Stefan inicia sesión en la ventana de Git si la pide). Rama nueva `redes-atractivas` desde `main`.
-- [ ] **Step 2:** Instalar Python 3.12, ffmpeg y Playwright localmente (con OK de Stefan): `winget install Python.Python.3.12 Gyan.FFmpeg`, luego `pip install -r requirements.txt playwright`.
+- [ ] **Step 1:** Clonar `https://github.com/chetekpy/chetek` en la carpeta `repo` del proyecto (el responsable inicia sesión en la ventana de Git si la pide). Rama nueva `redes-atractivas` desde `main`.
+- [ ] **Step 2:** Instalar Python 3.12, ffmpeg y Playwright localmente (con OK del responsable): `winget install Python.Python.3.12 Gyan.FFmpeg`, luego `pip install -r requirements.txt playwright`.
 - [ ] **Step 3:** Verificar: `python -m pytest -q` → los 46 tests actuales pasan.
 - [ ] **Step 4:** Copiar el diseño y este plan a `docs/superpowers/specs/` y `docs/superpowers/plans/` del repo. Commit: `docs: diseño y plan de redes atractivas`.
 
@@ -160,7 +160,7 @@ def test_franjas(): ...  # 4 elegidos un miércoles → franjas 12,15,19,21; la 
   - 2–9 s: los precios de 3 a 5 tiendas aparecen de a uno (de mayor a menor), nombre de tienda como "Tienda 🔒"; el último, el más bajo, se agranda en verde.
   - 9–15 s: "Desde Gs. X", "¿En qué tienda? Miralo gratis en chetek.pages.dev", flecha "👆 Link en la bio" latiendo.
   - Sin foto: ícono grande de la categoría.
-- [ ] **Step 4:** Verificación: servir `datos` + `web` con fotos de prueba; en el navegador de la app abrir `redes.html` y, por consola, sacar la imagen de enlace, una tarjeta y los cuadros t = 1, 5, 12 de un producto con foto y de uno sin foto. Mostrarlos a Stefan y ajustar con lo que diga.
+- [ ] **Step 4:** Verificación: servir `datos` + `web` con fotos de prueba; en el navegador de la app abrir `redes.html` y, por consola, sacar la imagen de enlace, una tarjeta y los cuadros t = 1, 5, 12 de un producto con foto y de uno sin foto. Mostrarlos al responsable y ajustar con lo que diga.
 - [ ] **Step 5:** Commit `feat(redes): imagen de enlace, tarjetas con foto y Reel animado`.
 
 ### Task 5: Armar las piezas del día y mandarlas a Telegram
@@ -183,8 +183,8 @@ def test_textos_sin_ahorras_hasta_y_con_link_en_bio(): ...
 - [ ] **Step 2:** FAIL. **Step 3:** Implementar `bajar_foto` y `textos_pieza(producto: dict, formato: str, enlace: str, fecha_linda: str) -> dict`.
 - [ ] **Step 4:** `generar(base)`: elige, baja fotos a `base/redes/<fecha>/fotos/` (mismo origen para el canvas), pide imágenes, arma el Reel con cuadros a 30 fps (pedidos de a uno, guardados como JPG) + música al azar de `herramientas/musica/*.mp3` a volumen bajo (`-af volume=0.35`, corta a 15 s); sin música, sale con silencio. Copia la imagen de enlace a `p/<slug>/og.jpg` y `og-<id>.jpg`. Guarda `dia.json` y anota los productos en `usados`.
 - [ ] **Step 5:** Telegram: un álbum con las vistas previas, el Reel como video y un mensaje por pieza con su hora y su texto, con botones `✅ Aprobar` / `❌ Rechazar` (`ok:<id>` / `no:<id>`), más un mensaje final con `✅ Aprobar todas` (`todas:<fecha>`).
-- [ ] **Step 6:** `herramientas/musica/LEEME.txt`: de dónde sale cada tema y su licencia (Stefan elige 3 a 5 temas libres de derechos; hasta entonces, silencio).
-- [ ] **Step 7:** Verificación: `python -m pytest -q` PASS; correr `python herramientas/redes_auto.py generar <copia de datos>` con un bot de Telegram real (chat de Stefan) y revisar que llega todo.
+- [ ] **Step 6:** `herramientas/musica/LEEME.txt`: de dónde sale cada tema y su licencia (el responsable elige 3 a 5 temas libres de derechos; hasta entonces, silencio).
+- [ ] **Step 7:** Verificación: `python -m pytest -q` PASS; correr `python herramientas/redes_auto.py generar <copia de datos>` con un bot de Telegram real (chat del responsable) y revisar que llega todo.
 - [ ] **Step 8:** Commit `feat(redes): piezas del día con fotos y Reel`.
 
 ### Task 6: Publicar por franja horaria
@@ -218,13 +218,13 @@ def test_fin_del_dia_descarta_pendientes(): ...  # corrida de las 21 → pendien
 
 - [ ] **Step 1:** El resumen de los lunes suma registros por `ref` (facebook / instagram / grupos) y por categoría del producto visto, y vistas por pieza. Test: `test_resumen_cuenta_por_ref_y_categoria` con registros de ejemplo.
 - [ ] **Step 2:** `python -m pytest -q` PASS. Revisión final de toda la rama.
-- [ ] **Step 3:** Con OK de Stefan: subir la rama, abrir PR, fusionar. Correr a mano "Publicar página web"; generar las páginas de producto una vez con el reporte actual (agregar `workflow_dispatch` con un paso que corra `paginas_producto.py` sobre la rama `datos`, sin recolectar); y correr "Agente de redes" con `generar`.
-- [ ] **Step 4:** Revisar en Telegram las piezas del primer día con Stefan antes de aprobar.
+- [ ] **Step 3:** Con OK del responsable: subir la rama, abrir PR, fusionar. Correr a mano "Publicar página web"; generar las páginas de producto una vez con el reporte actual (agregar `workflow_dispatch` con un paso que corra `paginas_producto.py` sobre la rama `datos`, sin recolectar); y correr "Agente de redes" con `generar`.
+- [ ] **Step 4:** Revisar en Telegram las piezas del primer día con el responsable antes de aprobar.
 - [ ] **Step 5:** Actualizar las copias locales `codigo` y `datos`, `LEEME.md` y `resumen-redes.md`.
 
-### Task 8: Página de Facebook y bio de Instagram (a mano, con OK de Stefan)
+### Task 8: Página de Facebook y bio de Instagram (a mano, con OK del responsable)
 
-- [ ] **Step 1:** Facebook (navegador de la app, sesión de Stefan): presentación "Comparamos precios de 20 tiendas de Paraguay. Encontrá dónde está más barato, al contado y en cuotas 👉 chetek.pages.dev"; ubicación "Asunción"; sitio web `https://chetek.pages.dev/?ref=facebook`; botón de acción "Más información" a la misma dirección; foto de portada con la dirección grande.
+- [ ] **Step 1:** Facebook (navegador de la app, sesión del responsable): presentación "Comparamos precios de 20 tiendas de Paraguay. Encontrá dónde está más barato, al contado y en cuotas 👉 chetek.pages.dev"; ubicación "Asunción"; sitio web `https://chetek.pages.dev/?ref=facebook`; botón de acción "Más información" a la misma dirección; foto de portada con la dirección grande.
 - [ ] **Step 2:** Publicación fijada: qué es Chetek, cómo usarlo, enlace (`?ref=facebook`).
 - [ ] **Step 3:** Instagram: bio "🔎 ¿Dónde está más barato? / Comparamos 20 tiendas de Paraguay 🇵🇾 / Al contado y en cuotas / 👇 Miralo gratis", enlace `https://chetek.pages.dev/?ref=instagram`.
-- [ ] **Step 4:** Mostrar cada cambio a Stefan antes de guardarlo.
+- [ ] **Step 4:** Mostrar cada cambio al responsable antes de guardarlo.

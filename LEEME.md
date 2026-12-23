@@ -33,32 +33,32 @@ Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez
 - **Casa Arce**: el sitio estaba "en construcción" (29/11/2026), sin precios. Revisar más adelante.
 
 - **Electrofácil quedó descartada**: su página no cargó y no se encontró su tienda online.
-- **Chacomer**: solo se lee la **primera página** de cada categoría, porque las reglas de su sitio web (el archivo llamado robots.txt) no permiten recorrer las páginas siguientes, y Chetek respeta esas reglas. Para sumar más productos, Stefan copia enlaces con el botón `chacomer-boton.html` y los pega en la planilla "Chetek - enlaces de Chacomer" (357 enlaces al 03/12/2026).
-- **Tupi**: bloquea a GitHub (Cloudflare), pero no a la computadora de Stefan. Una tarea de Windows ("Chetek - precios Tupi") lee Tupi los lunes y jueves a las 20:00 y sube los precios a GitHub. Si la computadora estaba apagada, lo hace apenas se prende. Los precios de Tupi valen 4 días: si no se actualizan, Tupi queda afuera en vez de mostrar precios viejos.
+- **Chacomer**: solo se lee la **primera página** de cada categoría, porque las reglas de su sitio web (el archivo llamado robots.txt) no permiten recorrer las páginas siguientes, y Chetek respeta esas reglas. Para sumar más productos, el responsable copia enlaces con el botón `chacomer-boton.html` y los pega en la planilla "Chetek - enlaces de Chacomer" (357 enlaces al 03/12/2026).
+- **Tupi**: bloquea a GitHub (Cloudflare), pero no a la computadora del proyecto. Una tarea de Windows ("Chetek - precios Tupi") lee Tupi los lunes y jueves a las 20:00 y sube los precios a GitHub. Si la computadora estaba apagada, lo hace apenas se prende. Los precios de Tupi valen 4 días: si no se actualizan, Tupi queda afuera en vez de mostrar precios viejos.
 
 ## Qué productos compara
 
 Celulares, televisores, heladeras, **congeladores** (desde el 18/12/2026), **cocinas y hornos** (desde el 18/12/2026), **pequeños electrodomésticos** (desde el 18/12/2026; incluye aspiradoras y planchas), lavarropas, **climatización** (aires desde el 03/12/2026, ventiladores desde el 18/12/2026; código interno `aires`), motos, sommiers, muebles y **audio** (desde el 10/12/2026).
 
-**Congeladores** (pedido de Stefan, 16/12/2026): congeladores y freezers de casa, horizontales y verticales. Quedan afuera los
+**Congeladores** (pedido del 16/12/2026): congeladores y freezers de casa, horizontales y verticales. Quedan afuera los
 de helados con tapa de vidrio curvo, visicoolers, exhibidoras, conservadoras y los combos con heladera. Se comparan por código de
 modelo; una letra distinta al final es otra versión (TCON230DF es común y TCON230DFI es inverter) y no se mezclan.
 
-**Cocinas y hornos** (pedido de Stefan, 18/12/2026): cocinas, anafes, hornos, microondas, campanas y lavavajillas de casa. Quedan
+**Cocinas y hornos** (pedido del 18/12/2026): cocinas, anafes, hornos, microondas, campanas y lavavajillas de casa. Quedan
 afuera los muebles de cocina, utensilios, repuestos, combos y equipos industriales. Se comparan por código de modelo; si una tienda
 no lo publica, por línea ("Moderatto", "Listo Plus") más hornallas, litros o ancho. Ante la duda no se unen. El color no separa.
 Las reglas están en `chetek/cocinas.py`. "Solo en 1 tienda": desde Gs. 100.000.
 
-**Pequeños electrodomésticos** (pedido de Stefan, 18/12/2026): licuadoras, mixers, batidoras, procesadoras, freidoras de aire,
+**Pequeños electrodomésticos** (pedido del 18/12/2026): licuadoras, mixers, batidoras, procesadoras, freidoras de aire,
 cafeteras, hervidoras, tostadoras, sandwicheras, ollas eléctricas, exprimidores y similares. Quedan afuera
 utensilios manuales, repuestos y equipos gastronómicos. Se comparan por código de modelo o, si falta, por línea más litros, tazas o
 watts (`chetek/pequenos.py`). "Solo en 1 tienda": desde Gs. 60.000.
 
-**Aspiradoras y planchas** van en esa misma categoría; los **ventiladores**, en Climatización (pedido de Stefan). Se comparan
+**Aspiradoras y planchas** van en esa misma categoría; los **ventiladores**, en Climatización (a pedido). Se comparan
 igual que los pequeños; en los ventiladores la medida son las pulgadas (40 cm = 16"). Quedan afuera estufas, caloventiladores,
 planchitas de pelo, planchas grill, tablas de planchar, repuestos y combos (`chetek/hogar.py`).
 
-**Audio** (pedido de Stefan, 08/12/2026: un parlante de regalo no se podía comparar): parlantes, minicomponentes, barras de
+**Audio** (pedido del 08/12/2026: un parlante de regalo no se podía comparar): parlantes, minicomponentes, barras de
 sonido, home theater y auriculares **de marca** (JBL, Sony, Samsung, AirPods...; los genéricos no). Cada producto lleva el
 tipo en el nombre ("Parlante JBL Flip 6") y se compara por marca, tipo y código de modelo. Un "+ auricular de regalo" en
 el título de un celular no lo vuelve audio. "Solo en 1 tienda": desde Gs. 100.000 (auriculares, desde Gs. 150.000).
@@ -138,9 +138,9 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
   debajo del botón, sin casilla). `n` y `registro` se borran de la dirección. Imagen del correo:
   `web/img/correo-olfita-lupi.jpg`. Las tandas se arman fuera del repositorio (`Chetek\correo-funcionarios`).
   Se mandan desde chetekpy@gmail.com con `registro/correos.gs` (proyecto de Apps Script "Chetek correos" + planilla
-  "Chetek correos"): 100 por día desde el primero (pedido de Stefan, 17/12), de 8 a 20 h; se pausa solo si más del 10 % son direcciones inexistentes (las casillas llenas no cuentan); para seguir hay que correr `reanudar()`. Brevo (cuenta de
+  "Chetek correos"): 100 por día desde el primero (pedido del 17/12), de 8 a 20 h; se pausa solo si más del 10 % son direcciones inexistentes (las casillas llenas no cuentan); para seguir hay que correr `reanudar()`. Brevo (cuenta de
   Chetek creada el 17/12) no se usa: pide certificar consentimiento previo y Chetek no tiene dominio propio para autenticarlo
-  (`chetek.pages.dev` no servía; desde el 21/12 hay dominio propio, `chetekcompara.com`, todavía sin autenticar para correo). Decisión de Stefan (18/12): los correos a los registrados también salen por Gmail + Apps Script.
+  (`chetek.pages.dev` no servía; desde el 21/12 hay dominio propio, `chetekcompara.com`, todavía sin autenticar para correo). Decisión del 18/12: los correos a los registrados también salen por Gmail + Apps Script.
 - En esta computadora está instalado `gh` (GitHub CLI), conectado con la cuenta chetekpy, para abrir pull requests.
 
 ## Google (Search Console)
@@ -153,7 +153,7 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
 - La portada ya está indexada. El 05/12/2026 se pidió la indexación de cada categoría de `/cuotas/` en "Inspección
   de URLs" (Google permite unas 10 solicitudes por día).
 - El 05/12/2026 Google empezó a mostrar el sitio en sus resultados (aviso de Search Console del 07/12).
-- **21/12/2026 (decisión de Stefan): "precio" y "precios" en todo**, porque así se busca. Las categorías pasaron de `/cuotas/` a `/precios/` (`web/_redirects` lleva las viejas), y los títulos, textos y publicaciones dicen "precio". La cuota se sigue mostrando como dato ("12 cuotas de Gs. ...").
+- **21/12/2026 (decisión): "precio" y "precios" en todo**, porque así se busca. Las categorías pasaron de `/cuotas/` a `/precios/` (`web/_redirects` lleva las viejas), y los títulos, textos y publicaciones dicen "precio". La cuota se sigue mostrando como dato ("12 cuotas de Gs. ...").
 - 07/12/2026 (PR #72): la portada tiene título corto ("Chetek: compará cuotas y precios en Paraguay"), un `<h1>` y
   `canonical`; los títulos de categorías y productos son más cortos (se ven desde la siguiente recolección).
   `tests/test_seo.py` falla si una página que Google puede leer pierde el título de hasta 60 caracteres o la

@@ -1,7 +1,7 @@
 """Baja el catálogo oficial de Tokyo (tokyo.com.py, de NGO, el importador) a chetek/referencias/tokyo.json.
 
 Cada tienda escribe distinto el mismo Tokyo ("TV TOKYO 32 SMART GOOGLE TOKHF32", "Smart TV Tokyo 32" HD Google TV
-Frameless"...). El catálogo oficial da un nombre y un código fijos por modelo: con eso se agrupan (Stefan, 03/12/2026).
+Frameless"...). El catálogo oficial da un nombre y un código fijos por modelo: con eso se agrupan (03/12/2026).
 No trae precios útiles (están en 0): solo sirve de referencia. Correrlo a mano cuando Tokyo saque modelos nuevos:
 
   python herramientas/referencia_tokyo.py

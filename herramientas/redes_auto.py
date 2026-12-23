@@ -97,7 +97,7 @@ def guardar_estado(base, estado):
 
 
 def chat_aprobaciones(base, updates):
-    """Chat de Stefan: el secreto TELEGRAM_CHAT_ID o, si no está, el primero que le mandó /start al bot."""
+    """Chat del responsable: el secreto TELEGRAM_CHAT_ID o, si no está, el primero que le mandó /start al bot."""
     if os.environ.get("TELEGRAM_CHAT_ID"):
         return int(os.environ["TELEGRAM_CHAT_ID"])
     estado = leer_estado(base)
@@ -288,7 +288,7 @@ def generar(base):
 
 def se_puede_rearmar(archivo_dia, programada=False):
     """Un día ya armado se vuelve a armar solo a mano (Run workflow) y solo si nada se aprobó ni se publicó.
-    La corrida programada nunca lo rehace: GitHub a veces la larga horas tarde, cuando Stefan ya aprobó (03/12)."""
+    La corrida programada nunca lo rehace: GitHub a veces la larga horas tarde, cuando el responsable ya aprobó (03/12)."""
     if not archivo_dia.exists():
         return True
     if programada:
@@ -455,7 +455,7 @@ def dibujar_pieza(base, pag, pieza, dia, url_dia):
 
 # Frase grande + frase chica. Se van rotando: que se entienda de una qué hace Chetek y den ganas de tocar.
 FRASES_MARCA = [
-    ("¿Dónde está la cuota más baja?", "Comparamos {n} tiendas por vos, gratis"),  # la elegida por Stefan (04/12)
+    ("¿Dónde está la cuota más baja?", "Comparamos {n} tiendas por vos, gratis"),  # la elegida (04/12)
 ]
 HORA_TXT = {f: f"🕐 {f}:00" for f in FRANJAS}
 DONDE_TXT = {"enlace": "Facebook (enlace), Instagram (foto) e historias a la mañana", "marca": "Facebook (foto con enlace a la web)", "reel": "Reel en Instagram y Facebook",
@@ -761,7 +761,7 @@ def marcar(base, dato):
 
 
 def registrar_toques(base, updates, chat, webhook=None):
-    """Deja en redes/<fecha>/registro.txt qué recibió cada corrida (03/12: unos toques de Stefan nunca llegaron y no
+    """Deja en redes/<fecha>/registro.txt qué recibió cada corrida (03/12: unos toques del responsable nunca llegaron y no
     quedó rastro). Si hay webhook, otro programa se está llevando los toques."""
     if webhook is None:
         try:
@@ -810,10 +810,10 @@ def aprobar(base):
 MARCA_ID = "cuota"
 # La del "Psst" es una imagen fija (marca_secreto*.jpg). 10/12: con Olfita; dirección nueva (m/olfita/) para que Facebook no muestre la imagen vieja guardada.
 MARCA_SECRETO = ("olfita", "Psst… solo para cazadores de ofertas", "Precios de {n} tiendas, comparados")
-MARCAS = [MARCA_SECRETO[0]]  # 07/12: Stefan pidió que salga solo la del secreto
+MARCAS = [MARCA_SECRETO[0]]  # 07/12: se pidió que salga solo la del secreto
 SECRETO_IG_HORA = 19  # la del secreto de las 19 h sale también como foto en Instagram
 SECRETO_IG_DIA = 6  # solo los domingos (10/12): es siempre la misma imagen y todos los días parecía spam
-MARCA_HORAS = (7, 19)  # horas de Paraguay en que sale (Stefan, 10/12: solo dos por día)
+MARCA_HORAS = (7, 19)  # horas de Paraguay en que sale (10/12: solo dos por día)
 MARCA_TOLERANCIA_H = 4  # si GitHub arranca tarde, sale igual hasta 4 horas después (7 a 11 y 19 a 23)
 
 
@@ -913,7 +913,7 @@ def publicar_franjas(base, chat, ahora, publicar_fn=None):
 
 
 # ---------- Resumen semanal con metas ----------
-TAREAS = [  # una tarea gratis por semana para Stefan, que es lo que más hace crecer sin publicidad
+TAREAS = [  # una tarea gratis por semana para el responsable, que es lo que más hace crecer sin publicidad
     "Mandá el mensaje de socios a 50 páginas de Instagram de Paraguay que todavía no le escribiste, unas 7 por día (de todas las ciudades "
     "y rubros: ofertas, compra y venta, hogar, humor, noticias). Las que acepten, pasámelas y las invito solo.",
     "Pegá el texto 📤 de las piezas en 5 grupos grandes de compra y venta de Facebook distintos a los de la semana pasada.",
