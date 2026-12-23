@@ -1,5 +1,5 @@
 """Lee los precios de Tupi y de Mega Electrónicos desde la PC del proyecto y los sube a la rama `datos`
-(tupi/precios.csv y megaelectronicos/precios.csv). Las dos a la vez, para no sumar tiempo.
+(tupi/precios.csv y megaelectronicos/precios.csv). Las dos a la vez: tarda lo que la más larga (Mega, unos 45 min).
 
 Las dos le muestran el desafío de Cloudflare a GitHub, pero no a una PC de casa. Este programa lo corre una tarea de
 Windows ("Chetek - precios Tupi", ver herramientas/instalar_tarea_tupi.ps1) martes y viernes a la mañana
@@ -113,7 +113,7 @@ def main() -> int:
     ap.add_argument("--pausa", type=float, default=3.0)
     args = ap.parse_args()
 
-    # Las dos a la vez: son sitios distintos, así que cada uno recibe los pedidos igual de espaciados y no se suma tiempo
+    # Las dos a la vez: son sitios distintos, así que cada uno recibe los pedidos igual de espaciados y tarda lo que la más larga
     with ThreadPoolExecutor() as hilos:
         listas = {t: hilos.submit(leer_y_subir, t, lector, TIENDAS[t]["base"], lector.ARCHIVO_DATOS, args.pausa, args.sin_subir)
                   for t, lector in (("tupi", tupi), ("megaelectronicos", megaelectronicos))}

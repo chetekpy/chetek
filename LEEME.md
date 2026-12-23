@@ -30,11 +30,13 @@ Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez
 - **Shopping China**: solo precio al contado (las cuotas están en una imagen). Celulares, televisores, aires y audio.
 - **Tienda Móvil**: no se suma, porque tiene los mismos productos y precios que Visuar. **Credismart**: no publica precios.
 - **Universo**: no vende motos, y su sección de sommiers ya no existe. En la prueba del 01/12/2026 trajo 237 productos (celulares, televisores, heladeras y lavarropas), todos con cuotas propias.
-- **Mega Electrónicos** (agregada el 23/12/2026; entra cuando la computadora la lea por primera vez): solo precio al contado,
-  por unidad (no el mayorista de "desde 5 un."). Las cuotas son con tarjeta de banco y no publica el monto por producto.
+- **Mega Electrónicos** (agregada el 23/12/2026; entra cuando la computadora la lea por primera vez): precio al contado por
+  unidad (no el mayorista de "desde 5 un.") y cuotas sin intereses con tarjeta de banco (como Visuar y Nissei; no es crédito de
+  la tienda): 24 con Continental, 18 con Basa o Interfisa, 12 con Atlas o GNB. Se lee el monto que publica cada ficha.
   Celulares, televisores, audio, aires, ventiladores y electro chicos: 846 productos, 387 se unen con otras tiendas y 123
   comparaciones son nuevas. Quedan afuera los reacondicionados, las cajas dañadas y lo que anda solo con 110/127 V.
-  **Bloquea a GitHub**, así que la lee la computadora a la par de Tupi (19 minutos, no suma tiempo). Si bloquea en la mitad,
+  **Bloquea a GitHub**, así que la lee la computadora a la par de Tupi (unos 45 minutos, contra 26 de Tupi: la
+  página se rehace cuando terminan las dos). Si bloquea en la mitad,
   no se sube nada. No se piden la portada ni `/producto/categoria/...` (muestran el desafío de Cloudflare).
 - **Casa Arce**: el sitio estaba "en construcción" (29/11/2026), sin precios. Revisar más adelante.
 
