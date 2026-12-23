@@ -111,10 +111,12 @@ summary{cursor:pointer;font-weight:800;font-size:18px;min-height:30px}
 a{color:inherit}
 .marca{display:inline-block;color:var(--bosque);text-decoration:none}
 .barra{background:var(--sol);padding:12px 0}
-.migas{font-size:14px;color:var(--suave);padding-top:14px}
+.promesa .ancho{position:relative;padding-right:92px}
+.promesa p{font-size:16px;font-weight:700;line-height:1.25;margin-top:2px;max-width:17em}
+.promesa img{position:absolute;right:20px;bottom:-12px;height:80px;width:auto}
+.migas{font-size:14px;color:var(--suave);padding-bottom:18px}
 .migas a{text-underline-offset:3px;display:inline-block;padding:4px 0}
-.llegada .caso{padding-top:14px}
-.llegada .cab{margin-top:10px}
+.llegada .caso{padding-top:14px;padding-bottom:24px}
 .llegada .hero .ancho{padding-top:26px}
 .otro{font-weight:900;font-size:25px;letter-spacing:-.02em;line-height:1.1}
 .sobre{display:block;font-weight:400;letter-spacing:0;line-height:1.35}
@@ -160,3 +162,10 @@ a.bt{display:flex;align-items:center;justify-content:center;text-decoration:none
 .final video{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;background:#8fd6a4}
 .final h2{margin:16px 20px 4px;font-size:28px;color:var(--bosque)}
 .final p{margin:0 20px;padding-bottom:20px}
+
+/* En el celular, el producto y el botón se ven sin bajar (390 × 664, iPhone con la barra del navegador). */
+@media(max-width:759px){
+  #caso .diz{font-size:clamp(20px,6.1vw,24px)}
+  #caso .sobre{font-size:14.5px;text-wrap:wrap}
+  .llegada .caso{padding-top:12px}
+}

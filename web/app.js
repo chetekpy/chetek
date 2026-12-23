@@ -12,7 +12,7 @@
       await new Promise((listo) => { css.onload = css.onerror = listo; document.head.append(css); });
       if (viejo) viejo.remove();
       const barra = document.createElement("div"), main = document.createElement("main"), hero = de("hero");
-      barra.className = "barra"; barra.innerHTML = '<div class="ancho"><a class="marca" href="/">Chetek<span>.</span></a></div>';
+      barra.className = "barra promesa"; barra.innerHTML = '<div class="ancho"><a class="marca" href="/">Chetek<span>.</span></a><p>Olfita sale a buscar los precios y te trae las pruebas.</p><img src="/img/olfita-lupa.webp" width="430" height="551" alt=""></div>';
       hero.querySelectorAll(".marca,.olfita,h1,.sub").forEach((x) => x.remove());
       hero.querySelector(".ancho").insertAdjacentHTML("afterbegin", '<p class="otro">¿Buscás otro producto?</p>');
       main.append(de("caso"), de("lema"), hero, de("mas"));
@@ -137,6 +137,8 @@
   const VISTO = !!window.CHETEK_VISTO;             // lo pone visto.html
   const PASO = 48, SUGERENCIAS = 7;
   // P: el producto que se está mostrando. FIJO: el de la página p/<slug>/ a la que se llegó.
+  // CHEQUEADO: la persona ya registrada eligió este producto (no es el que la portada muestra sola).
+  let CHEQUEADO = false;
   let PRODS = [], UNICAS = [], faltanUnicas = true, PORTADA = [], P = null, FIJO = null, pendiente = null;
   let q = "", cat = "", limite = PASO, fechaPrecios = "", viejo = "", SLUGS = new Map();
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -168,11 +170,19 @@
   const mismo = (p) => (p.categoria === "celulares" ? "El mismo celular" : MISMO[D.sinAcentos(p.nombre).split(/\s+/)[0]] || "El mismo producto");
 
   // ---- el producto ----
+  // Con registro, el cierre: la que chequeó es ella y Olfita le trae las pruebas (la tabla, con fecha y enlaces).
+  function cierre(p) {
+    const n = p.ofertas.length;
+    return n === 1 ? "Olfita lo encontró en una sola tienda. Esta es la prueba."
+      : `Ya chequeaste ${n} tiendas. ${p.conStock ? "" : "Por ahora ninguna lo tiene en stock. "}Estas son las pruebas.`;
+  }
   function cabeza(p) {
-    $("nombre").innerHTML = `<span class="sobre">${esc(p.nombre)}, ${enTiendas(p)}</span> ` + (
-      p.unica ? "Por ahora lo encontramos en una sola tienda"
+    const cerrado = CHEQUEADO && registrado();
+    $("nombre").innerHTML = `<span class="sobre">${esc(p.nombre)}, ${cerrado && fechaPrecios ? `precios del ${D.fechaLinda(fechaPrecios)}` : enTiendas(p)}</span> ` + (
+      cerrado ? cierre(p)
+      : p.unica ? "Por ahora lo encontramos en una sola tienda"
       : !p.conStock ? "Por ahora no hay stock en ninguna tienda"
-      : p.ahorro > 0 ? `${mismo(p)}, <span class="nb">${D.gs(p.ahorro)}</span> de diferencia`
+      : p.ahorro > 0 ? `${mismo(p)}, <span class="nb">${D.gs(p.ahorro)}</span> de diferencia al contado`
       : `${mismo(p)}, el mismo precio al contado`);
     const f = $("foto");
     f.hidden = !p.imagen; f.onerror = () => { f.hidden = true; };
@@ -189,7 +199,8 @@
   function cajas(p) {
     const reg = registrado(), g = p.cuotaGancho, c = p.mejorContado, m = p.mejorCuotas;
     const donde = (txt) => (reg ? esc(txt) : tapa(120));
-    const menos = p.ahorro > 0 ? `${D.gs(p.ahorro)} menos que en la más cara` : "";
+    const menos = reg && p.ahorro > 0 ? // sin registro ya lo dice el título
+       `${D.gs(p.ahorro)} menos que en la más cara` : "";
     const contado = caja(p.unica ? "Precio al contado" : "Más barato al contado", reg || (!g && !p.unica) ? D.gs(c.contado) : "Gs. " + tapa(130), menos, donde(p.dondeContado));
     const conTarjeta = (o) => `Con tarjeta de banco: ${nCuotas(o)} cuotas sin intereses`;
     if (p.unica && !reg) return caja("Cuota más baja", "Gs. " + tapa(130), "", tapa(120), " b") + contado;
@@ -233,7 +244,7 @@
     $("cajas").innerHTML = cajas(p);
     $("ver").hidden = reg; $("todas").hidden = $("wsp").hidden = !reg;
     $("ver").textContent = p.unica ? "Ver en qué tienda y a qué precio" : DESDE_ANUNCIO && p === FIJO && p.cuotaGancho ? `Ver las ${n} tiendas y el contado` : "Ver en qué tienda está";
-    $("tt").textContent = n > 1 ? `Ver las ${n} tiendas` : "Ver la tienda";
+    $("tt").textContent = n > 1 ? `Las pruebas: ${n} tiendas` : "La prueba: 1 tienda";
     $("lista").innerHTML = reg ? tabla(p) : ""; // sin registro, los datos ni siquiera están en la página
     // "¿Ya te dieron un precio?" va solo para registrados: probando números se adivina el contado.
     $("ya").hidden = !reg || p.unica || !p.conStock;
@@ -249,6 +260,7 @@
   }
   // Un producto que la persona eligió: queda en la dirección (se puede volver atrás, recargar y compartir).
   function elegir(p) {
+    CHEQUEADO = true;
     q = cat = ""; $("q").value = ""; $("sug").hidden = true; limite = PASO;
     history.pushState(null, "", enlace(p));
     chips(); mostrar(p); irA("caso");
@@ -265,7 +277,7 @@
   function etiqueta(p) {
     const g = p.cuotaGancho;
     const txt = VISTO && g ? `Cuota más baja<em>${D.gs(g.monto)}</em>${g.n} cuotas, ${enTiendas(p)}`
-      : p.unica ? "En una sola tienda" : p.ahorro > 0 ? `Cambia hasta<em>${D.gs(p.ahorro)}</em>${enTiendas(p)}`
+      : p.unica ? "En una sola tienda" : p.ahorro > 0 ? `Entre ${p.nConStock} tiendas hay<em>${D.gs(p.ahorro)}</em>de diferencia al contado`
       : g ? `Cuota más baja<em>${D.gs(g.monto)}</em>${enTiendas(p)}` : enTiendas(p);
     return `<a class="tag" href="${esc(enlace(p, VISTO ? origen : ""))}" data-id="${esc(p.id)}">${p.imagen ? `<img src="${esc(p.imagen)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<b>${esc(p.nombre)}</b><span>${txt}</span></a>`;
   }
@@ -428,6 +440,7 @@
       envio.catch(() => reenviar(datos));
       try { localStorage.setItem(CLAVE, JSON.stringify({ t: Date.now(), cel })); } catch {}
       cerrarRegistro();
+      CHEQUEADO = !!pendiente;
       dibujar();
       if (pendiente && $("caso")) { $("todas").open = true; irA("caso"); }
       pendiente = null;
@@ -535,6 +548,7 @@
       $("mas").querySelector(".ancho").insertAdjacentHTML("afterbegin", `<p class="viejo">El precio que viste era del ${esc(D.fechaLinda(PRODUCTO.fecha))}. Mirá los precios de hoy de productos parecidos:</p>`);
     }
     const directo = !!P;
+    CHEQUEADO = directo;
     if (!P) P = PORTADA[0] || PRODS[0] || null;
     dibujar(); grilla();
     if (directo && registrado()) $("todas").open = true;
@@ -542,12 +556,13 @@
     // La segunda lista (productos de una sola tienda) es la más pesada: se suma cuando llega, sin cerrar nada.
     if (faltanUnicas) unicas.then((u) => {
       UNICAS = u; faltanUnicas = false; chips();
-      if (q && !directo) { const p = todos().find((x) => D.mismoNombre(x.nombre, q)); if (p) { q = ""; $("q").value = ""; mostrar(p); return; } }
+      if (q && !directo) { const p = todos().find((x) => D.mismoNombre(x.nombre, q)); if (p) { q = ""; $("q").value = ""; CHEQUEADO = true; mostrar(p); return; } }
       if (q || cat) grilla();
       if (!$("sug").hidden) sugerir();
     });
     addEventListener("popstate", () => {
       const p = segunDireccion(), buscando = !!(q || cat);
+      CHEQUEADO = !!p;
       if (!p && !buscando && PRODUCTO) return location.reload(); // de la página de un producto se vuelve a la portada entera
       mostrar(p || (buscando && P) || PORTADA[0] || P);
     });
