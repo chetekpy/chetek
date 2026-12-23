@@ -133,6 +133,7 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
   anotando v6 (`POLITICA_FORM`) hasta que se arme uno nuevo.
 - Desde el 23/12/2026 (política **v8**) explica que el permiso se da al tocar el botón del formulario (ya no hay casilla) y que el
   teléfono recuerda en qué productos ya se vio la tienda. No amplía el uso de los datos: nadie tiene que aceptar de nuevo.
+- Política **v9** (23/12/2026): "Los precios son de referencia y pueden cambiar". Los textos sobre precios dicen la fecha y "confirmá siempre en la tienda" (`tests/test_paginas.py`).
 - **Llegada desde un correo** (17/12/2026): `?registro=1&n=<nombre y apellido>&ref=correo-<tanda>-<código>` abre el
   registro enseguida con el nombre ya escrito; la persona solo pone su celular y toca el botón (la aceptación sigue
   debajo del botón, sin casilla). `n` y `registro` se borran de la dirección. Imagen del correo:

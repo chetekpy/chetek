@@ -74,9 +74,10 @@ def _orden(x: dict):
     return (x["cuota"] is None, -x["n_tiendas"], x["cuota"][1] if x["cuota"] else min(x["precios"]))
 
 
-def escribir_categorias(datos: Path, items: list[dict], sitio: str) -> list[str]:
+def escribir_categorias(datos: Path, items: list[dict], sitio: str, fecha: str = "") -> list[str]:
     """items: {nombre, slug, categoria, cuota (n, monto) | None, precios, tiendas (códigos)}. Devuelve las URL."""
     nombres = tiendas_web()
+    aviso = f"Precios al {'/'.join(reversed(fecha.split('-')))}. Pueden cambiar" if fecha else "Los precios pueden cambiar"
     hay = [c for c in CATEGORIAS if any(x["categoria"] == c for x in items)]
     urls = []
     for cat in hay:
@@ -138,7 +139,7 @@ def escribir_categorias(datos: Path, items: list[dict], sitio: str) -> list[str]
   <div class="pie">
     Comparamos: {html.escape(", ".join(tiendas))}.<br>
     Precios de: {otras}<br>
-    Precios tomados de las páginas web de cada tienda. Pueden cambiar: confirmá siempre en la tienda.<br>
+    {aviso}: confirmá siempre en la tienda.<br>
     <a href="/privacidad.html">Política de privacidad</a>
   </div>
 </main>

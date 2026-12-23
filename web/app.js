@@ -8,7 +8,7 @@
       const doc = new DOMParser().parseFromString(await (await fetch("/index.html")).text(), "text/html"), de = (id) => doc.getElementById(id);
       if (!de("caso")) throw new Error("sin portada");
       const viejo = document.querySelector('link[href$="estilo.css"]');
-      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=6f51be3a" });
+      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=16784759" });
       await new Promise((listo) => { css.onload = css.onerror = listo; document.head.append(css); });
       if (viejo) viejo.remove();
       const barra = document.createElement("div"), main = document.createElement("main"), hero = de("hero");
@@ -21,9 +21,9 @@
     } catch { return; } // queda la página vieja, con su precio y sus enlaces
   }
   // El navegador guarda los archivos 4 horas: en una página p/<slug>/ hecha antes puede venir un datos.js viejo.
-  const VERSION = "6f51be3a"; // la pone herramientas/version_web.py
+  const VERSION = "16784759"; // la pone herramientas/version_web.py
   if (!window.ChetekDatos || ChetekDatos.version !== VERSION) await new Promise((listo) => {
-    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=6f51be3a", onload: listo, onerror: listo }));
+    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=16784759", onload: listo, onerror: listo }));
   });
   const D = window.ChetekDatos, CFG = window.CHETEK || {};
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -218,7 +218,7 @@
   }
 
   // Sin registro no se ve la tienda ni el contado. Dos excepciones de siempre: quien llega de un anuncio ve la tienda de
-  // la cuota prometida, y si ninguna tienda publica cuotas se ve el contado (sin decir dónde).
+  // la cuota prometida, y si no hay cuotas se ve el contado (sin decir dónde).
   const tapa = (w) => `<span class="tapa" style="width:${w}px" role="img" aria-label="${registrado() ? "Se ve al tocar el botón" : "Se ve al registrarte"}"></span>`;
   function caja(titulo, precio, detalle, donde, clase = "", aparte = "") {
     return `<div class="cj${clase}">${clase ? '<img class="lupi" src="/img/lupi.webp" width="71" height="74" alt="">' : ""}<small>${titulo}</small>${precio ? `<strong>${precio}</strong>` : ""}${detalle ? `<p>${detalle}</p>` : ""}${donde ? `<p class="en">En ${donde}</p>` : ""}${aparte ? `<p class="tj">${aparte}</p>` : ""}</div>`;
@@ -241,7 +241,7 @@
     }
     if (m && m.conTarjeta) return caja("En cuotas", `${nCuotas(m)} cuotas`, "sin intereses, con tarjeta de banco", donde(m.tiendaNombre), " b") + contado;
     if (m) return caja("Más barato en cuotas", reg ? esc(m.cuota.replace(" x ", " × ")) : "Gs. " + tapa(130), reg ? `Total ${D.gs(m.total)}` : "", donde(m.tiendaNombre), " b") + contado;
-    return contado + caja("En cuotas", "", p.unica ? "La tienda no publica cuotas" : "Ninguna tienda publica cuotas", "");
+    return contado + caja("En cuotas", "", "Sin precio en cuotas", "");
   }
 
   function tabla(p) {
@@ -269,7 +269,7 @@
   const eligio = (p) => ELEGIDO.get(p.id) || DESTAPADOS.get(p.nombre) || undefined;
   const deAnuncio = (p) => DESDE_ANUNCIO && p === FIJO && !!p.cuotaGancho;
   const sePregunta = (p) => p.conStock && !!p.cuotaGancho && !deAnuncio(p);
-  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=6f51be3a").then((m) => (CASO = m)).catch(() => (trayendo = null)));
+  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=16784759").then((m) => (CASO = m)).catch(() => (trayendo = null)));
   function abrirCaso(p, directo, corta) {
     return !!CASO && CASO.abrir({
       p, directo, corta, fecha: fechaPrecios ? D.fechaLinda(fechaPrecios) : "", enlace: (CFG.SITIO_URL || location.origin) + enlace(p, "caso"),
@@ -344,8 +344,8 @@
     mover(perra, trote(-perra.offsetWidth, caja.offsetWidth), { duration: DURA, fill: "both" });
     setTimeout(terminar, DURA);
   }
-  // Lo que Olfita hizo de verdad. Tupi se lee otro día que las demás, y alguna puede haber quedado con precios de una lectura
-  // anterior: con ellas no se dice que las revisó todas ese día.
+  // Lo que Olfita hizo de verdad. Alguna tienda puede tener precios de otra
+  // fecha: con ellas no se dice que las revisó todas ese día.
   function loRevisado(p) {
     const ese = !p.ofertas.some((o) => o.tienda === "tupi" || ATRASADAS[o.tienda]), n = p.ofertas.length, dia = corta(fechaPrecios);
     return `Olfita revisó ${n} tiendas${!dia ? "" : ese ? ` el ${dia}` : `. Precios al ${dia}`}`;
@@ -584,7 +584,7 @@
       id: idRegistro,
       nombre, celular: cel, alertas: "si", acepto: "si", gtoken: f.gtoken ? f.gtoken.value : "",
       producto: pendiente ? pendiente.nombre : "",
-      origen, politica: "v8-2026-12",
+      origen, politica: "v9-2026-12",
     });
     try {
       // Se espera hasta 4 segundos la confirmación y se muestran los precios igual; el envío sigue de fondo y, si no se
@@ -697,7 +697,7 @@
     return p || null;
   }
 
-  let unicasListas = Promise.resolve([]), ATRASADAS = {}; // ATRASADAS: {tienda: fecha} de las que no respondieron
+  let unicasListas = Promise.resolve([]), ATRASADAS = {}; // ATRASADAS: {tienda: fecha} de las que tienen precios de una fecha anterior
   olfitaViva($("olfita"));
   contarVisita();
   reenviarPendiente();
@@ -708,8 +708,8 @@
   D.cargar().then(async ({ prods, unicas, fecha, atrasadas }) => {
     PRODS = prods; unicasListas = unicas; fechaPrecios = fecha; ATRASADAS = atrasadas; traerDestapados();
     PORTADA = D.portada(prods);
-    const viejas = Object.entries(atrasadas).map(([t, f]) => `${D.TIENDAS[t] || t}, el ${D.fechaLinda(f)}`);  // hoy no respondieron
-    if (fecha) $("fecha").textContent = ` el ${D.fechaLinda(fecha)}${viejas.length ? ` (${viejas.join("; ")})` : ""}`;
+    const viejas = Object.entries(atrasadas).map(([t, f]) => `${D.TIENDAS[t] || t}, al ${D.fechaLinda(f)}`);
+    if (fecha) $("fecha").textContent = `Precios al ${D.fechaLinda(fecha)}${viejas.length ? ` (${viejas.join("; ")})` : ""}. Pueden cambiar`;
     if (VISTO) { await slugs; chips(); return visto(); }
     // Página de un producto que no está en la primera lista: puede ser de una sola tienda, hay que esperar la segunda.
     if (PRODUCTO && !PRODS.some((p) => D.mismoNombre(p.nombre, PRODUCTO.nombre))) { UNICAS = await unicas; faltanUnicas = false; }
