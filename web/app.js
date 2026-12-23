@@ -187,9 +187,13 @@
       : p.ahorro > 0 ? `${mismo(p)}, <span class="nb">${D.gs(p.ahorro)}</span> de diferencia al contado`
       : `${mismo(p)}, el mismo precio al contado`);
     const f = $("foto");
-    f.hidden = !p.imagen; f.onerror = () => { f.hidden = true; };
+    f.hidden = !p.imagen; f.alt = p.imagen ? p.nombre : "";
+    if (f.getAttribute("src") === (p.imagen || null)) return;
+    // La foto anterior sigue a la vista hasta que llega la nueva: se esconde (dejando su lugar) para que no quede con otro nombre.
+    f.style.visibility = "hidden";
+    f.onload = () => { f.style.visibility = ""; };
+    f.onerror = () => { f.hidden = true; };
     if (p.imagen) f.src = p.imagen; else f.removeAttribute("src");
-    f.alt = p.imagen ? p.nombre : "";
   }
 
   // Sin registro no se ve la tienda ni el contado. Dos excepciones de siempre: quien llega de un anuncio ve la tienda de
@@ -228,7 +232,7 @@
       const aviso = o.sinStock ? "Sin stock" : o.aviso;
       const cuota = o.conTarjeta ? `<small>${nCuotas(o)} cuotas<br>con tarjeta${o.bancos ? " " + esc(D.listaO(o.bancos)) : ""}</small>`
         : montoCuota(o) != null ? marca(o.vale && montoCuota(o) === minC, num(montoCuota(o))) + `<small>${nCuotas(o)} cuotas</small>` : "<small>Sin cuotas</small>";
-      const gana = o.vale && (minC != null ? montoCuota(o) === minC : o.contado === p.mejorContado.contado);
+      const gana = o.vale && (minC != null && ELEGIDO.get(p.id) !== "contado" ? montoCuota(o) === minC : o.contado === p.mejorContado.contado);
       return `<tr${gana ? ' class="baja"' : ""}><td><a href="${esc(o.url)}" target="_blank" rel="noopener nofollow">${esc(o.tiendaNombre)}</a>${aviso ? `<small><b>${esc(aviso)}</b></small>` : ""}</td>
         <td>${marca(o.vale && o.contado === p.mejorContado.contado, num(o.contado))}</td><td>${cuota}</td></tr>`;
     }).join("");
@@ -237,11 +241,17 @@
   // La revelación y "Compartir mi caso" están en caso.js: se trae al abrir el registro, o al entrar ya registrada.
   // Si no llega, todo sigue andando: se ven las tiendas y se comparte el enlace por WhatsApp.
   let CASO = null, trayendo = null;
+  // "¿Cuotas o contado?" (23/12): se pregunta siempre que estén las dos, aunque gane la misma tienda, para no dar pistas.
+  // Quien llega de un anuncio ya ve la tienda de la cuota: a esa persona se le destapa el contado, sin preguntar.
+  // Lo elegido queda solo en la pantalla: no se guarda ni se manda a la planilla.
+  const ELEGIDO = new Map();
+  const deAnuncio = (p) => DESDE_ANUNCIO && p === FIJO && !!p.cuotaGancho;
+  const sePregunta = (p) => p.conStock && !!p.cuotaGancho && !deAnuncio(p);
   const traerCaso = () => (trayendo = trayendo || import("/caso.js").then((m) => (CASO = m)).catch(() => (trayendo = null)));
   function abrirCaso(p, directo) {
     return !!CASO && CASO.abrir({
       p, directo, fecha: fechaPrecios ? D.fechaLinda(fechaPrecios) : "", enlace: (CFG.SITIO_URL || location.origin) + enlace(p, "caso"),
-      deAnuncio: DESDE_ANUNCIO && p === FIJO && !!p.cuotaGancho, contar: (paso) => contarPaso(paso, true),
+      deAnuncio: deAnuncio(p), como: ELEGIDO.get(p.id), contar: (paso) => contarPaso(paso, true),
       verTiendas: () => { $("todas").open = true; irA("todas"); },
     });
   }
@@ -339,8 +349,10 @@
     $("cajas").innerHTML = cajas(p);
     if (reg) traerCaso();
     $("wsp").textContent = p.conStock ? "Compartir mi caso" : "Compartir por WhatsApp";
-    $("ver").hidden = reg; $("todas").hidden = $("wsp").hidden = !reg;
-    $("ver").textContent = p.unica ? "Ver en qué tienda y a qué precio" : DESDE_ANUNCIO && p === FIJO && p.cuotaGancho ? `Ver las ${n} tiendas y el contado` : "Ver en qué tienda está";
+    const preguntar = sePregunta(p) && !(reg && ELEGIDO.has(p.id));
+    $("elige").hidden = !preguntar; $("pregunta").textContent = reg ? "¿Cómo lo querés ver?" : "¿Dónde está más barato?";
+    $("ver").hidden = reg || preguntar; $("todas").hidden = !reg; $("wsp").hidden = !reg || preguntar;
+    $("ver").textContent = p.unica ? "Ver en qué tienda y a qué precio" : deAnuncio(p) ? `Ver las ${n} tiendas y el contado` : "Ver en qué tienda está";
     $("tt").textContent = n > 1 ? `Ver las ${n} tiendas` : "Ver la tienda";
     $("lista").innerHTML = reg ? tabla(p) : ""; // sin registro, los datos ni siquiera están en la página
     // "¿Ya te dieron un precio?" va solo para registrados: probando números se adivina el contado.
@@ -394,7 +406,7 @@
       : faltanUnicas ? '<div class="vacio carga"><img src="/img/lupi.webp" width="71" height="74" alt=""><p>Lupi está buscando...</p></div>'
       : '<div class="vacio"><img src="/img/inspectora-sorprendida.svg" width="110" height="161" alt=""><p>No encontramos ese producto todavía. Probá con otra palabra, por ejemplo solo la marca.</p></div>';
     $("masb").hidden = l.length <= limite;
-    $("masb").textContent = `Ver más (quedan ${l.length - limite})`;
+    $("masb").textContent = l.length > limite ? `Ver más (quedan ${l.length - limite})` : "";
   }
   function chips() {
     const cats = Object.keys(D.CATEGORIAS).filter((c) => todos().some((p) => p.categoria === c));
@@ -576,10 +588,19 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("modal").classList.contains("on")) { cerrarRegistro(); pendiente = null; } });
   if ($("caso")) {
     $("ver").addEventListener("click", () => { if (P) abrirRegistro(P); });
+    $("elige").addEventListener("click", async (e) => {
+      const b = e.target.closest("button"), p = P;
+      if (!b || !p) return;
+      ELEGIDO.set(p.id, b.dataset.como);
+      if (!registrado()) return abrirRegistro(p);
+      CHEQUEADO = true; dibujar();
+      await Promise.race([traerCaso(), new Promise((listo) => setTimeout(listo, 1500))]);
+      if (P === p && !abrirCaso(p, false)) $("todas").open = true;
+    });
     $("todas").addEventListener("toggle", () => {
       if (!$("todas").open || !P || !registrado()) return;
       anotarVista(P);
-      const fila = $("lista").querySelector("tr.baja"); // la de la cuota más baja (o la del contado, si no hay cuotas)
+      const fila = $("lista").querySelector("tr.baja"); // la más baja en lo que eligió
       if (fila) alVerse(fila, () => fila.querySelectorAll("a, mark").forEach((x) => balancear(x, olfateo ? 2600 : 200)), 1); // uno por vez
     });
     $("wsp").addEventListener("click", (e) => {

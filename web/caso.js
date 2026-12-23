@@ -1,7 +1,7 @@
 // La revelación (se destapa la tienda) y "Compartir mi caso". La trae app.js cuando hace falta (23/12/2026).
 // La imagen se dibuja en el teléfono y solo recibe lo que arma leer().lam: nunca la tienda ni el precio al contado.
 
-// "Casi lo mismo": hasta 3% y hasta Gs. 50.000 entre la más barata y la más cara al contado, y cuotas también hasta 3%.
+// "Casi lo mismo": hasta 3% y hasta Gs. 50.000 entre la más baja y la más alta, en lo que eligió.
 // Solo el porcentaje no alcanza: en una tele de 55 millones, 3% son más de un millón y medio.
 export const PAREJO = { parte: 0.03, gs: 50000 };
 // Cierre de la imagen y del mensaje, en todos los casos (visión de Chetek, aprobada por Stefan el 23/12).
@@ -14,12 +14,15 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const plan = (o) => { const m = /(\d+)\s*x\s*Gs\.?\s*([\d.]+)/i.exec(o.cuota || ""); return m && !o.conTarjeta ? { n: +m[1], monto: +m[2].replace(/\./g, "") } : null; };
 
 // Todo lo que se dice de un producto. null: ninguna tienda lo tiene en stock, no hay nada que destapar.
+// como: "cuotas" o "contado", lo que eligió. La revelación y el caso hablan de eso; lo otro va aparte, como dato.
 // deAnuncio: ya vio la tienda de la cuota al llegar; se le destapa la del contado.
-export function leer(p, deAnuncio = false) {
+export function leer(p, deAnuncio = false, como = "cuotas") {
   if (!p.conStock) return null;
   const valen = p.ofertas.filter((o) => o.vale), n = p.ofertas.length, enStock = p.ofertas.filter((o) => !o.sinStock).length;
   const g = p.cuotaGancho, m = p.mejorCuotas, c = p.mejorContado, planes = valen.map(plan).filter(Boolean);
-  const montos = planes.map((x) => x.monto), menor = Math.min(...montos), mayor = Math.max(...montos);
+  const enCuotas = !!g && !deAnuncio && como !== "contado";
+  // La cuota solo se compara entre tiendas con la misma cantidad de cuotas y crédito propio.
+  const mismas = g ? planes.filter((x) => x.n === g.n).map((x) => x.monto) : [], difCuota = mismas.length ? Math.max(...mismas) - g.monto : 0;
   const juntar = (t) => (t.length > 3 ? `${t.length} tiendas` : lista(t));
   const cuota = g && { precio: gs(g.monto), detalle: `por mes, ${g.n} cuotas. Total ${gs(g.total)}` };
   const alContado = { precio: gs(c.contado), detalle: "al contado" };
@@ -31,32 +34,33 @@ export function leer(p, deAnuncio = false) {
 
   if (enStock === 1) {
     const solo = n === 1;
-    return { ...(cuota || alContado), antes: solo ? "Por ahora está solo en" : "La única con stock es", quien: c.tiendaNombre, cierre,
-      dato: g ? `Al contado: <b>${gs(c.contado)}</b>.` : "",
+    return { ...(enCuotas ? cuota : alContado), antes: solo ? "Por ahora está solo en" : "La única con stock es", quien: c.tiendaNombre, cierre,
+      dato: enCuotas ? `Al contado: <b>${gs(c.contado)}</b>.` : g ? `En cuotas: <b>${gs(g.monto)}</b> por mes, ${g.n} cuotas.` : "",
       lam: { frase: "¡Lo encontré!", medio: solo ? "Por ahora está en|una sola tienda." : `Chequeé ${n} tiendas y|una sola lo tiene|en stock.` },
       mensaje: `¡Lo encontré! ${p.nombre}.` };
   }
 
-  const contadoParejo = p.ahorro <= PAREJO.gs && p.ahorroPct <= PAREJO.parte;
-  if (p.nConStock > 1 && contadoParejo && (planes.length < 2 || menor / mayor >= 1 - PAREJO.parte)) {
-    const igual = p.ahorro === 0 && (planes.length < 2 || menor === mayor), k = p.nConStock;
-    const todasConCuota = g && planes.length === k; // si no, la cuota no es de todas: se muestra el contado
-    const cuestan = igual ? "cuestan lo mismo" : "cuestan casi lo mismo";
-    return { ...(todasConCuota ? cuota : alContado), antes: `En las ${k} tiendas`, quien: cuestan[0].toUpperCase() + cuestan.slice(1), parejo: true, cierre,
-      dato: todasConCuota ? `Al contado:<br>${p.ahorro ? `de <b>${gs(c.contado)}</b> a <b>${gs(p.peorContado.contado)}</b>` : `<b>${gs(c.contado)}</b>`}.` : datoCuota,
-      lam: { frase: `Chequeé ${k} tiendas|y ${igual ? "cuestan|lo mismo." : "cuestan|casi lo mismo."}`, medio: "" },
-      mensaje: `Chequeé ${k} tiendas y ${cuestan}: ${p.nombre}.` };
+  const k = p.nConStock, comun = { cierre, dato: enCuotas ? datoContado : datoCuota || (m ? "" : "Ninguna tienda publica cuotas.") };
+  if (enCuotas) {
+    // "Casi la misma" solo si todas dan la misma cantidad de cuotas; si no, se destapa la más baja.
+    if (k > 1 && mismas.length === k && difCuota <= PAREJO.gs && g.monto / (g.monto + difCuota) >= 1 - PAREJO.parte) {
+      const es = difCuota ? "casi la misma" : "la misma";
+      return { ...comun, precio: cuota.precio, detalle: difCuota ? `por mes, ${g.n} cuotas, en ${enCuota}` : cuota.detalle, antes: `En las ${k} tiendas`, quien: `La cuota es ${es}`, parejo: true,
+        lam: { frase: `Chequeé ${k} tiendas|y la cuota es|${es}.`, medio: "" }, mensaje: `Chequeé ${k} tiendas y la cuota es ${es}: ${p.nombre}.` };
+    }
+    return { ...comun, ...cuota, antes: "La cuota más baja está en", quien: enCuota,
+      lam: { frase: "¡Encontré la|cuota más baja!", medio: `Chequeé ${n} tiendas${difCuota ? ` y hay|${gs(difCuota)} de diferencia|por mes, en ${g.n} cuotas.` : "."}` },
+      mensaje: `¡Encontré la cuota más baja! ${p.nombre}.` };
   }
-
-  // La diferencia que se cuenta: al contado; si ahí es chica, la de la cuota entre tiendas con la misma cantidad de cuotas.
-  const mismas = g ? planes.filter((x) => x.n === g.n).map((x) => x.monto) : [], difCuota = mismas.length ? Math.max(...mismas) - g.monto : 0;
-  const medio = contadoParejo && difCuota > 0 ? ` y hay|${gs(difCuota)} de diferencia|por mes, en ${g.n} cuotas.`
-    : p.ahorro > 0 ? ` y hay|${gs(p.ahorro)} de diferencia|al contado.` : ".";
-  const comun = { cierre, lam: { frase: "¡Encontré el|precio más bajo!", medio: `Chequeé ${n} tiendas${medio}` },
-    mensaje: `¡Encontré el precio más bajo! ${p.nombre}.` };
-  if (g && !deAnuncio) return { ...comun, ...cuota, antes: "La cuota más baja está en", quien: enCuota, dato: datoContado };
+  if (k > 1 && p.ahorro <= PAREJO.gs && p.ahorroPct <= PAREJO.parte) {
+    const cuestan = p.ahorro ? "cuestan casi lo mismo" : "cuestan lo mismo";
+    return { ...comun, precio: alContado.precio, detalle: p.ahorro ? `al contado, en ${enContado}` : "al contado", antes: `En las ${k} tiendas`, quien: cuestan[0].toUpperCase() + cuestan.slice(1), parejo: true,
+      lam: { frase: `Chequeé ${k} tiendas|y al contado|${cuestan}.`, medio: "" }, mensaje: `Chequeé ${k} tiendas y al contado ${cuestan}: ${p.nombre}.` };
+  }
+  Object.assign(comun, { lam: { frase: "¡Encontré el|precio más bajo!", medio: `Chequeé ${n} tiendas${p.ahorro > 0 ? ` y hay|${gs(p.ahorro)} de diferencia|al contado.` : "."}` },
+    mensaje: `¡Encontré el precio más bajo! ${p.nombre}.` });
   if (!g && m && m.conTarjeta) return { ...comun, precio: `${/(\d+)\s*x/i.exec(m.cuota)[1]} cuotas`, detalle: "sin intereses, con tarjeta de banco", antes: "Está en", quien: m.tiendaNombre, dato: datoContado };
-  return { ...comun, ...alContado, antes: "El precio más bajo está en", quien: enContado, dato: datoCuota || (m ? "" : "Ninguna tienda publica cuotas.") };
+  return { ...comun, ...alContado, antes: "El precio más bajo está en", quien: enContado };
 }
 
 const nombreArchivo = (p) => "caso-" + p.nombre.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60).replace(/^-|-$/g, "") + ".jpg";
@@ -144,8 +148,8 @@ const HTML = `<div class="luz"></div>
 let abierta = null;
 // p: producto. enlace: dirección completa con ?ref=caso. fecha: "22/12/2026". contar(paso). verTiendas(): al cerrar por ese botón.
 // directo: ya está registrada y tocó compartir en la página: va a la imagen, sin revelación. Devuelve false si no hay caso.
-export function abrir({ p, enlace, fecha, deAnuncio, contar, verTiendas, directo }) {
-  const d = leer(p, deAnuncio);
+export function abrir({ p, enlace, fecha, deAnuncio, como, contar, verTiendas, directo }) {
+  const d = leer(p, deAnuncio, como);
   if (!d || abierta) return false;
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const r = document.createElement("section");
