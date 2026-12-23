@@ -8,7 +8,7 @@
       const doc = new DOMParser().parseFromString(await (await fetch("/index.html")).text(), "text/html"), de = (id) => doc.getElementById(id);
       if (!de("caso")) throw new Error("sin portada");
       const viejo = document.querySelector('link[href$="estilo.css"]');
-      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=ef3dc65d" });
+      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=abccf115" });
       await new Promise((listo) => { css.onload = css.onerror = listo; document.head.append(css); });
       if (viejo) viejo.remove();
       const barra = document.createElement("div"), main = document.createElement("main"), hero = de("hero");
@@ -21,9 +21,9 @@
     } catch { return; } // queda la página vieja, con su precio y sus enlaces
   }
   // El navegador guarda los archivos 4 horas: en una página p/<slug>/ hecha antes puede venir un datos.js viejo.
-  const VERSION = "ef3dc65d"; // la pone herramientas/version_web.py
+  const VERSION = "abccf115"; // la pone herramientas/version_web.py
   if (!window.ChetekDatos || ChetekDatos.version !== VERSION) await new Promise((listo) => {
-    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=ef3dc65d", onload: listo, onerror: listo }));
+    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=abccf115", onload: listo, onerror: listo }));
   });
   const D = window.ChetekDatos, CFG = window.CHETEK || {};
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -297,7 +297,7 @@
   const eligio = (p) => ELEGIDO.get(p.id) || DESTAPADOS.get(p.nombre) || undefined;
   const deAnuncio = (p) => DESDE_ANUNCIO && p === FIJO && !!p.cuotaGancho;
   const sePregunta = (p) => p.conStock && !!p.cuotaGancho && !deAnuncio(p);
-  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=ef3dc65d").then((m) => (CASO = m)).catch(() => (trayendo = null)));
+  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=abccf115").then((m) => (CASO = m)).catch(() => (trayendo = null)));
   function abrirCaso(p, directo, corta) {
     return !!CASO && CASO.abrir({
       p, directo, corta, fecha: fechaPrecios ? D.fechaLinda(fechaPrecios) : "", enlace: (CFG.SITIO_URL || location.origin) + enlace(p, "caso"),

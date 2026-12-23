@@ -7,7 +7,7 @@
     tupi: "Tupi", electromax: "Electromax", wilmar: "Wilmar Center", rubendario: "Rubén Darío Comercial",
     gohome: "Go Home", bigcenter: "Big Center", mecal: "Mecal", universo: "Universo", pits: "Pits",
     visuar: "Visuar", shoppingchina: "Shopping China", centralshop: "Central Shop", hogarfeliz: "Hogar Feliz",
-    alemaniacell: "Alemania Cell", reimpex: "Reimpex",
+    alemaniacell: "Alemania Cell", reimpex: "Reimpex", megaelectronicos: "Mega Electrónicos",
   };
   const CATEGORIAS = {
     celulares: "Celulares", televisores: "Televisores", heladeras: "Heladeras", congeladores: "Congeladores",
@@ -194,5 +194,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { version: "ef3dc65d", cargar, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { version: "abccf115", cargar, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();

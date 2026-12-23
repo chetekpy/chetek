@@ -4,7 +4,10 @@ El 22/12/2026 Electrojet entregó vacío el listado de Samsung, sin error, y nad
 de hoy con la anterior de la rama `datos`. Puede ser una baja real de la tienda: es un aviso para mirar, no frena nada.
 Con las fotos del 15, 18 y 22/12/2026 dio 2 avisos la primera vez y 5 la segunda, entre ellos el de Electrojet.
 
-Uso (en GitHub):  python herramientas/avisar_bajas.py salida/historial ../datos/historial
+Al rehacer la página se mira solo Tupi, que la PC lee después de la recolección. Se compara con la foto que había antes de
+pisarla (la del mismo día, si ya tenía a Tupi): sin esto, una lectura mala de Tupi no se notaba nunca.
+
+Uso (en GitHub):  python herramientas/avisar_bajas.py salida/historial antes [tupi]
 """
 from __future__ import annotations
 
@@ -53,19 +56,26 @@ def bajas(antes: Counter, hoy: Counter) -> list[str]:
     return avisos
 
 
-def leer(ruta: Path) -> Counter:
+def leer(ruta: Path, tienda: str | None = None) -> Counter:
     with ruta.open(encoding="utf-8", newline="") as f:
-        return contar((r["tienda"], r["titulo"]) for r in csv.DictReader(f))
+        return contar((r["tienda"], r["titulo"]) for r in csv.DictReader(f) if tienda in (None, r["tienda"]))
 
 
-def revisar(carpeta_hoy: Path, historial: Path) -> list[str]:
+def revisar(carpeta_hoy: Path, historial: Path, tienda: str | None = None) -> list[str]:
+    """Con `tienda` (al rehacer): solo esa, contra la última foto que la tenga, incluida la de esa misma fecha."""
     hoy = max(carpeta_hoy.glob("*.csv"))
+    if tienda:
+        for ruta in sorted((r for r in historial.glob("*.csv") if r.stem <= hoy.stem), reverse=True):
+            if antes := leer(ruta, tienda):
+                return bajas(antes, leer(hoy, tienda))
+        return []
     anteriores = [r for r in historial.glob("*.csv") if r.stem < hoy.stem]
     return bajas(leer(max(anteriores, key=lambda r: r.stem)), leer(hoy)) if anteriores else []
 
 
 def main() -> None:
-    avisos = revisar(Path(sys.argv[1]), Path(sys.argv[2]))
+    tiendas = " ".join(sys.argv[3:]).split() or [None]  # "tupi megaelectronicos" al rehacer
+    avisos = [a for t in tiendas for a in revisar(Path(sys.argv[1]), Path(sys.argv[2]), t)]
     for a in avisos:
         print(f"::warning title=Baja de golpe::{a}")
     if not avisos:
