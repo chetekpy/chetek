@@ -173,7 +173,7 @@ def test_el_contado_que_pide_registro_no_se_filtra(tmp_path):
     html = _con_cuota(tmp_path, "propia")
     assert "Product" not in _ld(html)
     assert "1290000" not in html and "1.290.000" not in html
-    html = re.sub(r'<p class="pie">Comparamos: .*?</p>', "", html)  # la lista fija de las 27 tiendas, igual en todas las páginas
+    html = re.sub(r'<p class="pie">Comparamos: .*?</p>', "", html)  # la lista fija de las tiendas, igual en todas las páginas
     assert "alex" not in html.lower() and "olier" not in html.lower()
 
 
