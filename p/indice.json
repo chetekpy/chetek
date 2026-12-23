@@ -99,6 +99,10 @@
 "fecha": "2026-12-15",
 "nombre": "Aire Enxuta Split 18000 BTU On/Off"
 },
+"aire-fama-cassette-36000-btu-on-off": {
+"fecha": "2026-12-22",
+"nombre": "Aire Fama Cassette 36000 BTU On/Off"
+},
 "aire-fama-cassette-60000-btu-on-off": {
 "fecha": "2026-12-22",
 "nombre": "Aire Fama Cassette 60000 BTU On/Off"
@@ -131,6 +135,10 @@
 "fecha": "2026-12-22",
 "nombre": "Aire Fama Split 24000 BTU On/Off"
 },
+"aire-goodweather-cassette-12000-btu-inverter": {
+"fecha": "2026-12-22",
+"nombre": "Aire Goodweather Cassette 12000 BTU Inverter"
+},
 "aire-goodweather-cassette-12000-btu-on-off": {
 "fecha": "2026-12-22",
 "nombre": "Aire Goodweather Cassette 12000 BTU On/Off"
@@ -142,6 +150,10 @@
 "aire-goodweather-cassette-18000-btu-on-off": {
 "fecha": "2026-12-22",
 "nombre": "Aire Goodweather Cassette 18000 BTU On/Off"
+},
+"aire-goodweather-cassette-24000-btu-inverter": {
+"fecha": "2026-12-22",
+"nombre": "Aire Goodweather Cassette 24000 BTU Inverter"
 },
 "aire-goodweather-cassette-24000-btu-on-off": {
 "fecha": "2026-12-22",
@@ -159,13 +171,29 @@
 "fecha": "2026-12-22",
 "nombre": "Aire Goodweather Cassette 60000 BTU On/Off"
 },
+"aire-goodweather-dusb-60000-btu-on-off": {
+"fecha": "2026-12-22",
+"nombre": "Aire Goodweather DUSB 60000 BTU On/Off"
+},
+"aire-goodweather-piso-techo-36000-btu-inverter": {
+"fecha": "2026-12-22",
+"nombre": "Aire Goodweather Piso Techo 36000 BTU Inverter"
+},
 "aire-goodweather-piso-techo-36000-btu-on-off": {
 "fecha": "2026-12-22",
 "nombre": "Aire Goodweather Piso Techo 36000 BTU On/Off"
 },
+"aire-goodweather-piso-techo-48000-btu-inverter": {
+"fecha": "2026-12-22",
+"nombre": "Aire Goodweather Piso Techo 48000 BTU Inverter"
+},
 "aire-goodweather-piso-techo-48000-btu-on-off": {
 "fecha": "2026-12-22",
 "nombre": "Aire Goodweather Piso Techo 48000 BTU On/Off"
+},
+"aire-goodweather-piso-techo-60000-btu-inverter": {
+"fecha": "2026-12-22",
+"nombre": "Aire Goodweather Piso Techo 60000 BTU Inverter"
 },
 "aire-goodweather-piso-techo-60000-btu-on-off": {
 "fecha": "2026-12-22",
@@ -435,6 +463,10 @@
 "fecha": "2026-12-18",
 "nombre": "Aire LG Split 36000 BTU Inverter"
 },
+"aire-lg-split-artcool-24000-btu-inverter": {
+"fecha": "2026-12-22",
+"nombre": "Aire LG Split Artcool 24000 BTU Inverter"
+},
 "aire-mabe-split-18000-btu-on-off": {
 "fecha": "2026-12-22",
 "nombre": "Aire Mabe Split 18000 BTU On/Off"
@@ -498,6 +530,14 @@
 "aire-samsung-split-24000-btu-inverter": {
 "fecha": "2026-12-22",
 "nombre": "Aire Samsung Split 24000 BTU Inverter"
+},
+"aire-samsung-split-windfree-12000-btu-inverter": {
+"fecha": "2026-12-22",
+"nombre": "Aire Samsung Split WindFree 12000 BTU Inverter"
+},
+"aire-samsung-split-windfree-18000-btu-inverter": {
+"fecha": "2026-12-22",
+"nombre": "Aire Samsung Split WindFree 18000 BTU Inverter"
 },
 "aire-speed-split-12000-btu-inverter": {
 "fecha": "2026-12-22",
