@@ -1,4 +1,8 @@
 {
+"aire-aiwa-split-12000-btu-on-off": {
+"fecha": "2026-12-22",
+"nombre": "Aire Aiwa Split 12000 BTU On/Off"
+},
 "aire-britania-cassette-36000-btu-on-off": {
 "fecha": "2026-12-03",
 "nombre": "Aire Britania Cassette 36000 BTU On/Off"
@@ -254,6 +258,10 @@
 "aire-goodweather-ventana-18000-btu-on-off": {
 "fecha": "2026-12-22",
 "nombre": "Aire Goodweather Ventana 18000 BTU On/Off"
+},
+"aire-gree-split-12000-btu-inverter": {
+"fecha": "2026-12-22",
+"nombre": "Aire Gree Split 12000 BTU Inverter"
 },
 "aire-gree-split-12000-btu-on-off": {
 "fecha": "2026-12-22",
@@ -723,6 +731,18 @@
 "fecha": "2026-12-22",
 "nombre": "Aire Westinghouse Split 24000 BTU On/Off"
 },
+"aire-xiaomi-split-12000-btu-inverter": {
+"fecha": "2026-12-22",
+"nombre": "Aire Xiaomi Split 12000 BTU Inverter"
+},
+"aire-xiaomi-split-18000-btu-inverter": {
+"fecha": "2026-12-22",
+"nombre": "Aire Xiaomi Split 18000 BTU Inverter"
+},
+"aire-xiaomi-split-24000-btu-inverter": {
+"fecha": "2026-12-22",
+"nombre": "Aire Xiaomi Split 24000 BTU Inverter"
+},
 "aire-york-split-24000-btu-on-off": {
 "fecha": "2026-12-22",
 "nombre": "Aire York Split 24000 BTU On/Off"
@@ -875,6 +895,10 @@
 "fecha": "2026-12-22",
 "nombre": "Anafe Itatiaia ESS4 4 hornallas"
 },
+"anafe-itatiaia-essencial-4-hornallas": {
+"fecha": "2026-12-22",
+"nombre": "Anafe Itatiaia Essencial 4 hornallas"
+},
 "anafe-itatiaia-essencial-tc-5-hornallas": {
 "fecha": "2026-12-22",
 "nombre": "Anafe Itatiaia Essencial Tc 5 hornallas"
@@ -922,6 +946,10 @@
 "anafe-midea-mcid351-2-hornallas": {
 "fecha": "2026-12-22",
 "nombre": "Anafe Midea MCID351 2 hornallas"
+},
+"anafe-mox-mokic03-1-hornalla": {
+"fecha": "2026-12-22",
+"nombre": "Anafe Mox MOKIC03 1 hornalla"
 },
 "anafe-mueller-mcg4bk-4-hornallas": {
 "fecha": "2026-12-22",
@@ -1203,6 +1231,14 @@
 "fecha": "2026-12-22",
 "nombre": "Aspiradora Bosch BHN24L"
 },
+"aspiradora-britania-bas1430": {
+"fecha": "2026-12-22",
+"nombre": "Aspiradora Britania BAS1430"
+},
+"aspiradora-britania-bas30-1-5l": {
+"fecha": "2026-12-22",
+"nombre": "Aspiradora Britania BAS30 1,5L"
+},
 "aspiradora-daewoo-davcw9030l-30l": {
 "fecha": "2026-12-22",
 "nombre": "Aspiradora Daewoo DAVCW9030L 30L"
@@ -1331,6 +1367,10 @@
 "fecha": "2026-12-22",
 "nombre": "Aspiradora Lusqtoff LTL208 20L"
 },
+"aspiradora-mega-star-vc1206": {
+"fecha": "2026-12-22",
+"nombre": "Aspiradora Mega Star VC1206"
+},
 "aspiradora-mega-star-vc1802": {
 "fecha": "2026-12-22",
 "nombre": "Aspiradora Mega Star VC1802"
@@ -1447,6 +1487,10 @@
 "fecha": "2026-12-18",
 "nombre": "Aspiradora Samsung VC18M3110VB 2L"
 },
+"aspiradora-satellite-acv1103w": {
+"fecha": "2026-12-22",
+"nombre": "Aspiradora Satellite ACV1103W"
+},
 "aspiradora-smartfy-app01-0-185l": {
 "fecha": "2026-12-22",
 "nombre": "Aspiradora Smartfy APP01 0,185L"
@@ -1491,6 +1535,14 @@
 "fecha": "2026-12-22",
 "nombre": "Aspiradora Xiaomi Vacuum BHR084AEU 0,52L"
 },
+"auricular-aiwa-awk17b": {
+"fecha": "2026-12-22",
+"nombre": "Auricular Aiwa AWK17B"
+},
+"auricular-aiwa-awk17u": {
+"fecha": "2026-12-22",
+"nombre": "Auricular Aiwa AWK17U"
+},
 "auricular-aiwa-awk56": {
 "fecha": "2026-12-18",
 "nombre": "Auricular Aiwa AWK56"
@@ -1498,6 +1550,10 @@
 "auricular-aiwa-awtwsg100w": {
 "fecha": "2026-12-22",
 "nombre": "Auricular Aiwa AWTWSG100W"
+},
+"auricular-aiwa-awtwsg50ancb": {
+"fecha": "2026-12-22",
+"nombre": "Auricular Aiwa AWTWSG50ANCB"
 },
 "auricular-apple-airpods-max-2-mhwl4am-a": {
 "fecha": "2026-12-11",
@@ -1655,6 +1711,10 @@
 "fecha": "2026-12-22",
 "nombre": "Auricular JBL Endurance Run 3"
 },
+"auricular-jbl-endurance-run-3-purpura": {
+"fecha": "2026-12-22",
+"nombre": "Auricular JBL Endurance Run 3 Purpura"
+},
 "auricular-jbl-endurance-zone": {
 "fecha": "2026-12-22",
 "nombre": "Auricular JBL Endurance Zone"
@@ -1698,6 +1758,10 @@
 "auricular-jbl-sense-pro": {
 "fecha": "2026-12-22",
 "nombre": "Auricular JBL Sense Pro"
+},
+"auricular-jbl-soundgear-clips": {
+"fecha": "2026-12-22",
+"nombre": "Auricular JBL Soundgear Clips"
 },
 "auricular-jbl-t110": {
 "fecha": "2026-12-22",
@@ -1767,6 +1831,14 @@
 "fecha": "2026-12-22",
 "nombre": "Auricular JBL Wave Buds 2"
 },
+"auricular-logitech-g321": {
+"fecha": "2026-12-22",
+"nombre": "Auricular Logitech G321"
+},
+"auricular-logitech-g325": {
+"fecha": "2026-12-22",
+"nombre": "Auricular Logitech G325"
+},
 "auricular-logitech-g432": {
 "fecha": "2026-12-22",
 "nombre": "Auricular Logitech G432"
@@ -1799,6 +1871,38 @@
 "fecha": "2026-12-22",
 "nombre": "Auricular Oraimo OTW323"
 },
+"auricular-qcy-bh21ht05a": {
+"fecha": "2026-12-22",
+"nombre": "Auricular Qcy BH21HT05A"
+},
+"auricular-qcy-bh24h3c": {
+"fecha": "2026-12-22",
+"nombre": "Auricular Qcy BH24H3C"
+},
+"auricular-qcy-bh24ht08a": {
+"fecha": "2026-12-22",
+"nombre": "Auricular Qcy BH24HT08A"
+},
+"auricular-qcy-bh24ht15a": {
+"fecha": "2026-12-22",
+"nombre": "Auricular Qcy BH24HT15A"
+},
+"auricular-qcy-bh25ct06a": {
+"fecha": "2026-12-22",
+"nombre": "Auricular Qcy BH25CT06A"
+},
+"auricular-qcy-bh25h2sa": {
+"fecha": "2026-12-22",
+"nombre": "Auricular Qcy BH25H2SA"
+},
+"auricular-qcy-bh26h6neo": {
+"fecha": "2026-12-22",
+"nombre": "Auricular Qcy BH26H6NEO"
+},
+"auricular-qcy-bh26ht22a": {
+"fecha": "2026-12-22",
+"nombre": "Auricular Qcy BH26HT22A"
+},
 "auricular-samsung-buds-4-r540": {
 "fecha": "2026-12-22",
 "nombre": "Auricular Samsung Buds 4 R540"
@@ -1819,6 +1923,14 @@
 "fecha": "2026-12-22",
 "nombre": "Auricular Shokz S661STBLUS"
 },
+"auricular-shokz-s710": {
+"fecha": "2026-12-22",
+"nombre": "Auricular Shokz S710"
+},
+"auricular-shokz-s820": {
+"fecha": "2026-12-22",
+"nombre": "Auricular Shokz S820"
+},
 "auricular-shokz-s820stbkus": {
 "fecha": "2026-12-22",
 "nombre": "Auricular Shokz S820STBKUS"
@@ -1826,6 +1938,10 @@
 "auricular-shokz-s820storus": {
 "fecha": "2026-12-22",
 "nombre": "Auricular Shokz S820STORUS"
+},
+"auricular-shokz-s821": {
+"fecha": "2026-12-22",
+"nombre": "Auricular Shokz S821"
 },
 "auricular-sony-ierex15c": {
 "fecha": "2026-12-22",
@@ -1939,9 +2055,17 @@
 "fecha": "2026-12-22",
 "nombre": "Auricular Xiaomi M2420E1"
 },
+"auricular-xiaomi-m2535e1": {
+"fecha": "2026-12-22",
+"nombre": "Auricular Xiaomi M2535E1"
+},
 "auricular-xiaomi-m2537e1": {
-"fecha": "2026-12-18",
+"fecha": "2026-12-22",
 "nombre": "Auricular Xiaomi M2537E1"
+},
+"auricular-xiaomi-m2540e1": {
+"fecha": "2026-12-22",
+"nombre": "Auricular Xiaomi M2540E1"
 },
 "auricular-xiaomi-m2544e1": {
 "fecha": "2026-12-22",
@@ -1970,6 +2094,10 @@
 "barra-de-sonido-aiwa-awsbh23ww": {
 "fecha": "2026-12-22",
 "nombre": "Barra de sonido Aiwa AWSBH23WW"
+},
+"barra-de-sonido-aiwa-awsbsw02": {
+"fecha": "2026-12-22",
+"nombre": "Barra de sonido Aiwa AWSBSW02"
 },
 "barra-de-sonido-jbl-1300x": {
 "fecha": "2026-12-22",
@@ -2155,6 +2283,10 @@
 "fecha": "2026-12-22",
 "nombre": "Base Koala Premium 160x200"
 },
+"batidora-aiwa-awld5400-5-5l": {
+"fecha": "2026-12-22",
+"nombre": "Batidora Aiwa AWLD5400 5,5L"
+},
 "batidora-ariete-929-924": {
 "fecha": "2026-12-22",
 "nombre": "Batidora Ariete 929-924"
@@ -2291,6 +2423,10 @@
 "fecha": "2026-12-22",
 "nombre": "Batidora Mondial BP03W"
 },
+"batidora-mondial-pratica-b44b": {
+"fecha": "2026-12-22",
+"nombre": "Batidora Mondial Pratica B44B"
+},
 "batidora-mondial-premium-bp02pbti": {
 "fecha": "2026-12-18",
 "nombre": "Batidora Mondial Premium BP02PBTI"
@@ -2350,6 +2486,14 @@
 "cabecera-parana-victoria-160-gris": {
 "fecha": "2026-12-15",
 "nombre": "Cabecera Parana Victoria 160 Gris"
+},
+"cafetera-aiwa-awcd1162": {
+"fecha": "2026-12-22",
+"nombre": "Cafetera Aiwa AWCD1162"
+},
+"cafetera-aiwa-awcd9423-1-25l": {
+"fecha": "2026-12-22",
+"nombre": "Cafetera Aiwa AWCD9423 1,25L"
 },
 "cafetera-ariete-929-696-12-tazas": {
 "fecha": "2026-12-22",
@@ -2446,6 +2590,14 @@
 "cafetera-britania-bcf19a": {
 "fecha": "2026-12-22",
 "nombre": "Cafetera Britania BCF19A"
+},
+"cafetera-britania-bcf32a": {
+"fecha": "2026-12-22",
+"nombre": "Cafetera Britania BCF32A"
+},
+"cafetera-electrobras-quick-latte-ebcm30": {
+"fecha": "2026-12-22",
+"nombre": "Cafetera Electrobras Quick Latte EBCM30"
 },
 "cafetera-electrolux-cmp70": {
 "fecha": "2026-12-18",
@@ -3503,6 +3655,10 @@
 "fecha": "2026-12-08",
 "nombre": "Estante NT1020 Notavel Nogal Trend|Off White"
 },
+"exprimidor-aiwa-awed3001": {
+"fecha": "2026-12-22",
+"nombre": "Exprimidor Aiwa AWED3001"
+},
 "exprimidor-ariete-positano-929-978": {
 "fecha": "2026-12-22",
 "nombre": "Exprimidor Ariete Positano 929-978"
@@ -3531,6 +3687,10 @@
 "fecha": "2026-12-22",
 "nombre": "Exprimidor Molimix MEI300"
 },
+"exprimidor-mondial-e10-1-25l": {
+"fecha": "2026-12-22",
+"nombre": "Exprimidor Mondial E10 1,25L"
+},
 "exprimidor-moulinex-vitapress-pc30-0-6l": {
 "fecha": "2026-12-22",
 "nombre": "Exprimidor Moulinex Vitapress PC30 0,6L"
@@ -3550,6 +3710,14 @@
 "exprimidor-westinghouse-wkjm240bk": {
 "fecha": "2026-12-22",
 "nombre": "Exprimidor Westinghouse WKJM240BK"
+},
+"freidora-aiwa-awfk45-4-5l": {
+"fecha": "2026-12-22",
+"nombre": "Freidora Aiwa AWFK45 4,5L"
+},
+"freidora-aiwa-awft8003-8l": {
+"fecha": "2026-12-22",
+"nombre": "Freidora Aiwa AWFT8003 8L"
 },
 "freidora-aiwa-awhaft3501-3-5l": {
 "fecha": "2026-12-22",
@@ -3611,6 +3779,10 @@
 "fecha": "2026-12-22",
 "nombre": "Freidora Britania BAF16A 16L"
 },
+"freidora-britania-baf80a-8l": {
+"fecha": "2026-12-22",
+"nombre": "Freidora Britania BAF80A 8L"
+},
 "freidora-britania-bafe53-5-5l": {
 "fecha": "2026-12-22",
 "nombre": "Freidora Britania BAFE53 5,5L"
@@ -3631,6 +3803,10 @@
 "fecha": "2026-12-22",
 "nombre": "Freidora Electrobras EBAF10DB 10L"
 },
+"freidora-electrobras-ebaf37-3-7l": {
+"fecha": "2026-12-22",
+"nombre": "Freidora Electrobras EBAF37 3,7L"
+},
 "freidora-electrobras-ebaf65d-6-5l": {
 "fecha": "2026-12-22",
 "nombre": "Freidora Electrobras EBAF65D 6,5L"
@@ -3647,6 +3823,10 @@
 "fecha": "2026-12-22",
 "nombre": "Freidora Electrobras EBAF85D 8,5L"
 },
+"freidora-electrobras-ebaf86d-8-5l": {
+"fecha": "2026-12-22",
+"nombre": "Freidora Electrobras EBAF86D 8,5L"
+},
 "freidora-electrobras-ebgaf12-11l": {
 "fecha": "2026-12-22",
 "nombre": "Freidora Electrobras EBGAF12 11L"
@@ -3658,6 +3838,14 @@
 "freidora-electrobras-pratic-ebaf37-3-7l": {
 "fecha": "2026-12-22",
 "nombre": "Freidora Electrobras Pratic EBAF37 3,7L"
+},
+"freidora-electrobras-top-view-ebaf52tv-5-2l": {
+"fecha": "2026-12-22",
+"nombre": "Freidora Electrobras Top View EBAF52TV 5,2L"
+},
+"freidora-electrobras-top-view-ebaf70tv-7l": {
+"fecha": "2026-12-22",
+"nombre": "Freidora Electrobras Top View EBAF70TV 7L"
 },
 "freidora-electrolux-eaf10-3-2l": {
 "fecha": "2026-12-22",
@@ -3727,6 +3915,10 @@
 "fecha": "2026-12-22",
 "nombre": "Freidora Krab Anlg KBFE45 4,2L"
 },
+"freidora-krab-kbfe10-10l": {
+"fecha": "2026-12-22",
+"nombre": "Freidora Krab KBFE10 10L"
+},
 "freidora-mallory-masterchef-12l": {
 "fecha": "2026-12-22",
 "nombre": "Freidora Mallory Masterchef 12L"
@@ -3771,9 +3963,17 @@
 "fecha": "2026-12-22",
 "nombre": "Freidora Mondial AFDO25LFD 25L"
 },
+"freidora-mondial-afn50bi-5l": {
+"fecha": "2026-12-22",
+"nombre": "Freidora Mondial AFN50BI 5L"
+},
 "freidora-mondial-afon12lab-12l": {
 "fecha": "2026-12-22",
 "nombre": "Freidora Mondial AFON12LAB 12L"
+},
+"freidora-mondial-afon14limt-14l": {
+"fecha": "2026-12-22",
+"nombre": "Freidora Mondial AFON14LIMT 14L"
 },
 "freidora-mondial-family-3-5l": {
 "fecha": "2026-12-22",
@@ -4671,6 +4871,14 @@
 "fecha": "2026-12-22",
 "nombre": "Heladera Whirlpool WRS955FDWX 518L"
 },
+"hervidora-aiwa-awjd1410-1-7l": {
+"fecha": "2026-12-22",
+"nombre": "Hervidora Aiwa AWJD1410 1,7L"
+},
+"hervidora-aiwa-awjd4103-1-5l": {
+"fecha": "2026-12-22",
+"nombre": "Hervidora Aiwa AWJD4103 1,5L"
+},
 "hervidora-ariete-929-885-1-7l": {
 "fecha": "2026-12-22",
 "nombre": "Hervidora Ariete 929-885 1,7L"
@@ -4771,6 +4979,10 @@
 "fecha": "2026-12-22",
 "nombre": "Hervidora Krab KB2L 2L"
 },
+"hervidora-krab-kbt2l-2l": {
+"fecha": "2026-12-22",
+"nombre": "Hervidora Krab KBT2L 2L"
+},
 "hervidora-krab-kbv2l-2l": {
 "fecha": "2026-12-22",
 "nombre": "Hervidora Krab KBV2L 2L"
@@ -4778,6 +4990,10 @@
 "hervidora-mallory-selene-1-7l": {
 "fecha": "2026-12-22",
 "nombre": "Hervidora Mallory Selene 1,7L"
+},
+"hervidora-mega-star-tm9606b-2l": {
+"fecha": "2026-12-22",
+"nombre": "Hervidora Mega Star TM9606B 2L"
 },
 "hervidora-mega-star-tm9806-2l": {
 "fecha": "2026-12-18",
@@ -4802,6 +5018,10 @@
 "hervidora-moulinex-soleil-by320a10-1-7l": {
 "fecha": "2026-12-22",
 "nombre": "Hervidora Moulinex Soleil BY320A10 1,7L"
+},
+"hervidora-mox-moek25-2l": {
+"fecha": "2026-12-22",
+"nombre": "Hervidora Mox MOEK25 2L"
 },
 "hervidora-nappo-luz-nej345-1-8l": {
 "fecha": "2026-12-22",
@@ -4914,6 +5134,14 @@
 "honor-play20a-starry-128gb": {
 "fecha": "2026-12-18",
 "nombre": "Honor PLAY20A STARRY 128GB"
+},
+"honor-play20c-128gb": {
+"fecha": "2026-12-22",
+"nombre": "Honor PLAY20C 128GB"
+},
+"honor-play20c-64gb": {
+"fecha": "2026-12-22",
+"nombre": "Honor PLAY20C 64GB"
 },
 "honor-x5c-128gb": {
 "fecha": "2026-12-22",
@@ -5030,6 +5258,18 @@
 "horno-electrobras-big-chef-ebhe66-66l": {
 "fecha": "2026-12-22",
 "nombre": "Horno Electrobras Big Chef EBHE66 66L"
+},
+"horno-electrobras-chef-ebhe66-66l": {
+"fecha": "2026-12-22",
+"nombre": "Horno Electrobras Chef EBHE66 66L"
+},
+"horno-electrobras-ebhe107-107l": {
+"fecha": "2026-12-22",
+"nombre": "Horno Electrobras EBHE107 107L"
+},
+"horno-electrobras-ebhe52-52l": {
+"fecha": "2026-12-22",
+"nombre": "Horno Electrobras EBHE52 52L"
 },
 "horno-electrobras-le-grand-chef-66l": {
 "fecha": "2026-12-22",
@@ -5291,6 +5531,10 @@
 "fecha": "2026-12-22",
 "nombre": "Horno Quanta QTHE45 45L"
 },
+"horno-quanta-qthe60-60l": {
+"fecha": "2026-12-22",
+"nombre": "Horno Quanta QTHE60 60L"
+},
 "horno-samsung-dual-cook-airfryer-nv7b5645-76l": {
 "fecha": "2026-12-22",
 "nombre": "Horno Samsung Dual Cook Airfryer NV7B5645 76L"
@@ -5378,6 +5622,26 @@
 "horno-whirlpool-woc73ae-73l": {
 "fecha": "2026-12-22",
 "nombre": "Horno Whirlpool WOC73AE 73L"
+},
+"hotwav-a17-pro-max-256gb": {
+"fecha": "2026-12-22",
+"nombre": "Hotwav A17 PRO MAX 256GB"
+},
+"hotwav-a18-pro-max-128gb": {
+"fecha": "2026-12-22",
+"nombre": "Hotwav A18 PRO MAX 128GB"
+},
+"hotwav-a18-pro-max-256gb": {
+"fecha": "2026-12-22",
+"nombre": "Hotwav A18 PRO MAX 256GB"
+},
+"hotwav-cyber-18-256gb": {
+"fecha": "2026-12-22",
+"nombre": "Hotwav CYBER 18 256GB"
+},
+"hotwav-x26-ultra-256gb": {
+"fecha": "2026-12-22",
+"nombre": "Hotwav X26 ULTRA 256GB"
 },
 "juguera-ariete-capri-929-977": {
 "fecha": "2026-12-22",
@@ -6379,6 +6643,10 @@
 "fecha": "2026-12-22",
 "nombre": "Licuadora Britania B1000 3L"
 },
+"licuadora-britania-blq1300": {
+"fecha": "2026-12-22",
+"nombre": "Licuadora Britania BLQ1300"
+},
 "licuadora-britania-blq1300-3l": {
 "fecha": "2026-12-18",
 "nombre": "Licuadora Britania BLQ1300 3L"
@@ -6394,6 +6662,10 @@
 "licuadora-britania-blq14a-2-3l": {
 "fecha": "2026-12-22",
 "nombre": "Licuadora Britania BLQ14A 2,3L"
+},
+"licuadora-britania-blq970p-2-6l": {
+"fecha": "2026-12-22",
+"nombre": "Licuadora Britania BLQ970P 2,6L"
 },
 "licuadora-britania-blqe02a-0-3l": {
 "fecha": "2026-12-22",
@@ -6411,9 +6683,21 @@
 "fecha": "2026-12-22",
 "nombre": "Licuadora Decakila Botones 1,5L"
 },
+"licuadora-electrobras-blender-ebpb350-0-75l": {
+"fecha": "2026-12-22",
+"nombre": "Licuadora Electrobras Blender EBPB350 0,75L"
+},
 "licuadora-electrobras-blender-ebpb600-0-75l": {
 "fecha": "2026-12-22",
 "nombre": "Licuadora Electrobras Blender EBPB600 0,75L"
+},
+"licuadora-electrobras-dual-blend-ebl11-1-75l": {
+"fecha": "2026-12-22",
+"nombre": "Licuadora Electrobras Dual Blend EBL11 1,75L"
+},
+"licuadora-electrobras-ebnb1000-0-75l": {
+"fecha": "2026-12-22",
+"nombre": "Licuadora Electrobras EBNB1000 0,75L"
 },
 "licuadora-electrobras-ebpb350-0-75l": {
 "fecha": "2026-12-22",
@@ -6438,6 +6722,10 @@
 "licuadora-electrobras-travel-blender-ebtb70-0-35l": {
 "fecha": "2026-12-22",
 "nombre": "Licuadora Electrobras Travel Blender EBTB70 0,35L"
+},
+"licuadora-electrobras-travel-blender-ebtb71-0-35l": {
+"fecha": "2026-12-22",
+"nombre": "Licuadora Electrobras Travel Blender EBTB71 0,35L"
 },
 "licuadora-electrolux-ebs20-1-5l": {
 "fecha": "2026-12-22",
@@ -6502,6 +6790,10 @@
 "licuadora-molimix-anetete-ml1200w-3-2l": {
 "fecha": "2026-12-22",
 "nombre": "Licuadora Molimix Anetete ML1200W 3,2L"
+},
+"licuadora-molimix-mbarete-ml900b-1-5l": {
+"fecha": "2026-12-22",
+"nombre": "Licuadora Molimix Mbarete ML900B 1,5L"
 },
 "licuadora-molimix-mli800-1-5l": {
 "fecha": "2026-12-22",
@@ -6570,6 +6862,10 @@
 "licuadora-mondial-turbo-l1200-3l": {
 "fecha": "2026-12-22",
 "nombre": "Licuadora Mondial Turbo L1200 3L"
+},
+"licuadora-mondial-turbo-l99fb-2-2l": {
+"fecha": "2026-12-22",
+"nombre": "Licuadora Mondial Turbo L99FB 2,2L"
 },
 "licuadora-moulinex-blend-up": {
 "fecha": "2026-12-22",
@@ -7067,6 +7363,10 @@
 "fecha": "2026-12-22",
 "nombre": "Microondas Oster BOGKCW30040 30L"
 },
+"microondas-quanta-cookwave-qtmd20-20l": {
+"fecha": "2026-12-22",
+"nombre": "Microondas Quanta Cookwave QTMD20 20L"
+},
 "microondas-quanta-qtmd20-20l": {
 "fecha": "2026-12-22",
 "nombre": "Microondas Quanta QTMD20 20L"
@@ -7191,6 +7491,10 @@
 "fecha": "2026-12-22",
 "nombre": "Minicomponente Sony MHCV73D"
 },
+"mixer-aiwa-awld5010": {
+"fecha": "2026-12-22",
+"nombre": "Mixer Aiwa AWLD5010"
+},
 "mixer-ariete-929-905": {
 "fecha": "2026-12-22",
 "nombre": "Mixer Ariete 929-905"
@@ -7227,6 +7531,10 @@
 "fecha": "2026-12-22",
 "nombre": "Mixer Itatiaia MXITA2ESSA"
 },
+"mixer-krab-kbmx31": {
+"fecha": "2026-12-22",
+"nombre": "Mixer Krab KBMX31"
+},
 "mixer-mallory-multifree": {
 "fecha": "2026-12-22",
 "nombre": "Mixer Mallory Multifree"
@@ -7254,6 +7562,10 @@
 "mixer-mondial-m15w": {
 "fecha": "2026-12-22",
 "nombre": "Mixer Mondial M15W"
+},
+"mixer-mondial-pratic-m15b-0-6l": {
+"fecha": "2026-12-22",
+"nombre": "Mixer Mondial Pratic M15B 0,6L"
 },
 "mixer-nappo-bateria-recargable-nem151": {
 "fecha": "2026-12-22",
@@ -7310,6 +7622,10 @@
 "mixer-tokyo-pie": {
 "fecha": "2026-12-22",
 "nombre": "Mixer Tokyo Pie"
+},
+"molinillo-de-cafe-mondial-dolce-arome-mcf01bi": {
+"fecha": "2026-12-22",
+"nombre": "Molinillo de café Mondial Dolce Arome MCF01BI"
 },
 "moto-kenton-blitz-dlx-110cc": {
 "fecha": "2026-12-22",
@@ -7455,6 +7771,10 @@
 "fecha": "2026-12-22",
 "nombre": "Moto Yamaha YC Z 110cc"
 },
+"motorola-edge-70-fusion-256gb": {
+"fecha": "2026-12-22",
+"nombre": "Motorola EDGE 70 FUSION 256GB"
+},
 "motorola-g06-128gb": {
 "fecha": "2026-12-22",
 "nombre": "Motorola G06 128GB"
@@ -7467,9 +7787,17 @@
 "fecha": "2026-12-22",
 "nombre": "Motorola G17 256GB"
 },
+"motorola-g17-power-256gb": {
+"fecha": "2026-12-22",
+"nombre": "Motorola G17 POWER 256GB"
+},
 "motorola-g32-128gb": {
 "fecha": "2026-12-22",
 "nombre": "Motorola G32 128GB"
+},
+"motorola-g56-5g-256gb": {
+"fecha": "2026-12-22",
+"nombre": "Motorola G56 5G 256GB"
 },
 "motorola-razr-60-512gb": {
 "fecha": "2026-12-22",
@@ -7514,6 +7842,10 @@
 "olla-electrica-tokyo-multifuncion-6l": {
 "fecha": "2026-12-22",
 "nombre": "Olla eléctrica Tokyo Multifuncion 6L"
+},
+"omeletera-mondial-pratic-cp01": {
+"fecha": "2026-12-22",
+"nombre": "Omeletera Mondial Pratic CP01"
 },
 "omeletera-nappo-crepera-neu165": {
 "fecha": "2026-12-18",
@@ -7635,6 +7967,10 @@
 "fecha": "2026-12-18",
 "nombre": "Panificadora Ariete Panexpress 929-737"
 },
+"panificadora-mondial-master-bread-npf53": {
+"fecha": "2026-12-22",
+"nombre": "Panificadora Mondial Master Bread NPF53"
+},
 "panificadora-moulinex-ow240e30": {
 "fecha": "2026-12-22",
 "nombre": "Panificadora Moulinex OW240E30"
@@ -7672,8 +8008,12 @@
 "nombre": "Parlante Aiwa AWPOK68"
 },
 "parlante-aiwa-awq260g": {
-"fecha": "2026-12-18",
+"fecha": "2026-12-22",
 "nombre": "Parlante Aiwa AWQ260G"
+},
+"parlante-aiwa-awq680": {
+"fecha": "2026-12-22",
+"nombre": "Parlante Aiwa AWQ680"
 },
 "parlante-aiwa-aws10bt": {
 "fecha": "2026-12-22",
@@ -7682,6 +8022,10 @@
 "parlante-aiwa-aws244bt": {
 "fecha": "2026-12-22",
 "nombre": "Parlante Aiwa AWS244BT"
+},
+"parlante-aiwa-aws500bt": {
+"fecha": "2026-12-22",
+"nombre": "Parlante Aiwa AWS500BT"
 },
 "parlante-aiwa-aws544bt": {
 "fecha": "2026-12-22",
@@ -7698,6 +8042,10 @@
 "parlante-aiwa-awsj216": {
 "fecha": "2026-12-22",
 "nombre": "Parlante Aiwa AWSJ216"
+},
+"parlante-aiwa-awss40bt": {
+"fecha": "2026-12-22",
+"nombre": "Parlante Aiwa AWSS40BT"
 },
 "parlante-argom-argsp3110bl": {
 "fecha": "2026-12-22",
@@ -7858,6 +8206,10 @@
 "parlante-jbl-flip-7-camuflado": {
 "fecha": "2026-12-22",
 "nombre": "Parlante JBL Flip 7 Camuflado"
+},
+"parlante-jbl-flip-7-purpura": {
+"fecha": "2026-12-22",
+"nombre": "Parlante JBL Flip 7 Purpura"
 },
 "parlante-jbl-flip-7-squad": {
 "fecha": "2026-12-22",
@@ -8299,6 +8651,14 @@
 "fecha": "2026-12-22",
 "nombre": "Parlante Pioneer TSA1678S"
 },
+"parlante-qcy-bh24sp7a": {
+"fecha": "2026-12-22",
+"nombre": "Parlante Qcy BH24SP7A"
+},
+"parlante-quanta-qtspb64": {
+"fecha": "2026-12-22",
+"nombre": "Parlante Quanta QTSPB64"
+},
 "parlante-samsung-hwls50h": {
 "fecha": "2026-12-22",
 "nombre": "Parlante Samsung HWLS50H"
@@ -8448,7 +8808,7 @@
 "nombre": "Parlante Win PB128"
 },
 "parlante-xiaomi-mdz37db": {
-"fecha": "2026-12-11",
+"fecha": "2026-12-22",
 "nombre": "Parlante Xiaomi MDZ37DB"
 },
 "parlante-xiaomi-mdz38db": {
@@ -8615,6 +8975,10 @@
 "fecha": "2026-12-22",
 "nombre": "Plancha Mondial Vapor Pratic F32"
 },
+"plancha-mox-modi15": {
+"fecha": "2026-12-22",
+"nombre": "Plancha Mox MODI15"
+},
 "plancha-nappo-nep203": {
 "fecha": "2026-12-18",
 "nombre": "Plancha Nappo NEP203"
@@ -8747,6 +9111,10 @@
 "fecha": "2026-12-22",
 "nombre": "Pochoclera Ariete Party Time 929-803"
 },
+"pochoclera-mega-star-ps1200": {
+"fecha": "2026-12-22",
+"nombre": "Pochoclera Mega Star PS1200"
+},
 "procesadora-ariete-vintage-929-952": {
 "fecha": "2026-12-22",
 "nombre": "Procesadora Ariete Vintage 929-952"
@@ -8790,6 +9158,10 @@
 "procesadora-kenwood-onetouch": {
 "fecha": "2026-12-22",
 "nombre": "Procesadora Kenwood Onetouch"
+},
+"procesadora-mega-star-ndj203n-0-25l": {
+"fecha": "2026-12-22",
+"nombre": "Procesadora Mega Star NDJ203N 0,25L"
 },
 "procesadora-molimix-chef-mmp750-1l": {
 "fecha": "2026-12-22",
@@ -8855,6 +9227,10 @@
 "fecha": "2026-12-22",
 "nombre": "Procesadora Quanta Nutrichef QTPA31"
 },
+"procesadora-quanta-nutrichef-qtpa31-0-25l": {
+"fecha": "2026-12-22",
+"nombre": "Procesadora Quanta Nutrichef QTPA31 0,25L"
+},
 "procesadora-speed-smp700wn-2-5l": {
 "fecha": "2026-12-22",
 "nombre": "Procesadora Speed SMP700WN 2,5L"
@@ -8898,6 +9274,10 @@
 "rack-politorno-de-tv-hasta-75-cartagena-lamina-miel-blanco-200134": {
 "fecha": "2026-12-22",
 "nombre": "RACK POLITORNO DE TV HASTA 75\" CARTAGENA LAMINA MIEL/BLANCO-200134"
+},
+"realme-c85-pro-256gb": {
+"fecha": "2026-12-22",
+"nombre": "Realme C85 PRO 256GB"
 },
 "realme-note-60x-rmx3938-128gb": {
 "fecha": "2026-12-22",
@@ -8964,7 +9344,7 @@
 "nombre": "Samsung A05 64GB"
 },
 "samsung-a06-128gb": {
-"fecha": "2026-12-11",
+"fecha": "2026-12-22",
 "nombre": "Samsung A06 128GB"
 },
 "samsung-a06-64gb": {
@@ -9163,6 +9543,10 @@
 "fecha": "2026-12-22",
 "nombre": "Samsung S26 ULTRA 256GB"
 },
+"samsung-s26-ultra-512gb": {
+"fecha": "2026-12-22",
+"nombre": "Samsung S26 ULTRA 512GB"
+},
 "samsung-s26-ultra-5g-256gb": {
 "fecha": "2026-12-22",
 "nombre": "Samsung S26 ULTRA 5G 256GB"
@@ -9182,6 +9566,10 @@
 "samsung-z-fold-8-ultra-512gb": {
 "fecha": "2026-12-22",
 "nombre": "Samsung Z FOLD 8 ULTRA 512GB"
+},
+"sandwichera-aiwa-awsd5000": {
+"fecha": "2026-12-22",
+"nombre": "Sandwichera Aiwa AWSD5000"
 },
 "sandwichera-ariete-929-660": {
 "fecha": "2026-12-18",
@@ -9247,6 +9635,10 @@
 "fecha": "2026-12-22",
 "nombre": "Sandwichera Fama SFP15B"
 },
+"sandwichera-itatiaia-grmas2007": {
+"fecha": "2026-12-22",
+"nombre": "Sandwichera Itatiaia GRMAS2007"
+},
 "sandwichera-jam-kj223": {
 "fecha": "2026-12-22",
 "nombre": "Sandwichera Jam KJ223"
@@ -9271,6 +9663,10 @@
 "fecha": "2026-12-22",
 "nombre": "Sandwichera Midas SW1902"
 },
+"sandwichera-mondial-press-pg02": {
+"fecha": "2026-12-22",
+"nombre": "Sandwichera Mondial Press PG02"
+},
 "sandwichera-mondial-s07": {
 "fecha": "2026-12-22",
 "nombre": "Sandwichera Mondial S07"
@@ -9278,6 +9674,14 @@
 "sandwichera-mondial-s12": {
 "fecha": "2026-12-22",
 "nombre": "Sandwichera Mondial S12"
+},
+"sandwichera-mondial-square-sq02fb": {
+"fecha": "2026-12-22",
+"nombre": "Sandwichera Mondial Square SQ02FB"
+},
+"sandwichera-mox-mosm753": {
+"fecha": "2026-12-22",
+"nombre": "Sandwichera Mox MOSM753"
 },
 "sandwichera-nappo-cuadruple-inteligentes-neg351": {
 "fecha": "2026-12-22",
@@ -9667,6 +10071,14 @@
 "fecha": "2026-12-22",
 "nombre": "TOCADOR POLITORNO CAMARÍN CALIFORNIA 190385 BLANCO PARA 6 LUCES 4 CAJONES"
 },
+"tostadora-aiwa-awtd1430": {
+"fecha": "2026-12-22",
+"nombre": "Tostadora Aiwa AWTD1430"
+},
+"tostadora-aiwa-awtd1729a": {
+"fecha": "2026-12-22",
+"nombre": "Tostadora Aiwa AWTD1729A"
+},
 "tostadora-ariete-929-882": {
 "fecha": "2026-12-22",
 "nombre": "Tostadora Ariete 929-882"
@@ -9795,8 +10207,12 @@
 "fecha": "2026-12-22",
 "nombre": "TV Aiwa 32\" AW32B4SM"
 },
+"tv-aiwa-43-aw43b2rk": {
+"fecha": "2026-12-22",
+"nombre": "TV Aiwa 43\" AW43B2RK"
+},
 "tv-aiwa-43-aw43b4smfl": {
-"fecha": "2026-12-11",
+"fecha": "2026-12-22",
 "nombre": "TV Aiwa 43\" AW43B4SMFL"
 },
 "tv-aiwa-50-aw50b4k": {
@@ -9806,6 +10222,22 @@
 "tv-aiwa-55-aw55b4kfl": {
 "fecha": "2026-12-22",
 "nombre": "TV Aiwa 55\" AW55B4KFL"
+},
+"tv-aiwa-58-aw58b2q": {
+"fecha": "2026-12-22",
+"nombre": "TV Aiwa 58\" AW58B2Q"
+},
+"tv-aiwa-65-aw65b4qfg": {
+"fecha": "2026-12-22",
+"nombre": "TV Aiwa 65\" AW65B4QFG"
+},
+"tv-aiwa-86-aw86b2q": {
+"fecha": "2026-12-22",
+"nombre": "TV Aiwa 86\" AW86B2Q"
+},
+"tv-aiwa-98-aw98b4qfg": {
+"fecha": "2026-12-22",
+"nombre": "TV Aiwa 98\" AW98B4QFG"
 },
 "tv-fama-32-tvf32el2": {
 "fecha": "2026-12-22",
@@ -9850,6 +10282,22 @@
 "tv-google-100-tvf100ql1": {
 "fecha": "2026-12-15",
 "nombre": "TV Google 100\" TVF100QL1"
+},
+"tv-google-50-qtgtq350": {
+"fecha": "2026-12-22",
+"nombre": "TV Google 50\" QTGTQ350"
+},
+"tv-google-55-qtgtq355": {
+"fecha": "2026-12-22",
+"nombre": "TV Google 55\" QTGTQ355"
+},
+"tv-google-65-qtgtq365": {
+"fecha": "2026-12-22",
+"nombre": "TV Google 65\" QTGTQ365"
+},
+"tv-google-75-qtgtq375": {
+"fecha": "2026-12-22",
+"nombre": "TV Google 75\" QTGTQ375"
 },
 "tv-haustec-32-hatvg1k32khd": {
 "fecha": "2026-12-22",
@@ -10075,6 +10523,10 @@
 "fecha": "2026-12-22",
 "nombre": "TV Lg 70\" 70NU850B"
 },
+"tv-lg-75-75nano80asa": {
+"fecha": "2026-12-22",
+"nombre": "TV Lg 75\" 75NANO80ASA"
+},
 "tv-lg-75-75nano80tsa": {
 "fecha": "2026-12-22",
 "nombre": "TV Lg 75\" 75NANO80TSA"
@@ -10294,6 +10746,10 @@
 "tv-samsung-55-un55m70hagx": {
 "fecha": "2026-12-22",
 "nombre": "TV Samsung 55\" UN55M70HAGX"
+},
+"tv-samsung-55-un55m80hag": {
+"fecha": "2026-12-22",
+"nombre": "TV Samsung 55\" UN55M80HAG"
 },
 "tv-samsung-55-un55u8000f": {
 "fecha": "2026-12-22",
@@ -10571,9 +11027,21 @@
 "fecha": "2026-12-18",
 "nombre": "TV Xiaomi 43\" L43M7ESA"
 },
+"tv-xiaomi-65-l65mbaph2026": {
+"fecha": "2026-12-22",
+"nombre": "TV Xiaomi 65\" L65MBAPH2026"
+},
+"tv-xiaomi-65-l65mbapph": {
+"fecha": "2026-12-22",
+"nombre": "TV Xiaomi 65\" L65MBAPPH"
+},
 "tv-xiaomi-75-l75mbapph": {
 "fecha": "2026-12-22",
 "nombre": "TV Xiaomi 75\" L75MBAPPH"
+},
+"tv-xiaomi-75-l75mcsph": {
+"fecha": "2026-12-22",
+"nombre": "TV Xiaomi 75\" L75MCSPH"
 },
 "tv-xion-19-xiled19i": {
 "fecha": "2026-12-11",
@@ -10591,6 +11059,10 @@
 "fecha": "2026-12-22",
 "nombre": "TV Xion 50\" XILED50W"
 },
+"ulefone-armor-26-ultra-512gb": {
+"fecha": "2026-12-22",
+"nombre": "Ulefone ARMOR 26 ULTRA 512GB"
+},
 "vaporizador-de-ropa-ariete-vapor-929-855": {
 "fecha": "2026-12-22",
 "nombre": "Vaporizador de ropa Ariete Vapor 929-855"
@@ -10602,6 +11074,10 @@
 "vaporizador-de-ropa-arno-ropas-pure-pop-yellow": {
 "fecha": "2026-12-22",
 "nombre": "Vaporizador de ropa Arno Ropas Pure Pop Yellow"
+},
+"vaporizador-de-ropa-britania-vapor-bvp02v-0-18l": {
+"fecha": "2026-12-22",
+"nombre": "Vaporizador de ropa Britania Vapor BVP02V 0,18L"
 },
 "vaporizador-de-ropa-electrolux-expert-egs20": {
 "fecha": "2026-12-22",
@@ -10640,8 +11116,12 @@
 "nombre": "Vaporizador de ropa Quanta QTPVD120"
 },
 "vaporizador-de-ropa-quanta-steampure-qtpvv200-1-7l": {
-"fecha": "2026-12-18",
+"fecha": "2026-12-22",
 "nombre": "Vaporizador de ropa Quanta Steampure QTPVV200 1,7L"
+},
+"vaporizador-de-ropa-quanta-vapor-qtpvd120-0-24l": {
+"fecha": "2026-12-22",
+"nombre": "Vaporizador de ropa Quanta Vapor QTPVD120 0,24L"
 },
 "ventilador-airboss-axial-ab36": {
 "fecha": "2026-12-22",
@@ -10654,6 +11134,14 @@
 "ventilador-britania-bvt301-12": {
 "fecha": "2026-12-22",
 "nombre": "Ventilador Britania BVT301 12\""
+},
+"ventilador-britania-bvt400-16": {
+"fecha": "2026-12-22",
+"nombre": "Ventilador Britania BVT400 16\""
+},
+"ventilador-britania-bvt500-20": {
+"fecha": "2026-12-22",
+"nombre": "Ventilador Britania BVT500 20\""
 },
 "ventilador-consumer-axial-30": {
 "fecha": "2026-12-22",
@@ -10839,6 +11327,10 @@
 "fecha": "2026-12-22",
 "nombre": "Ventilador de pie Mega Star FAN1816A 18\""
 },
+"ventilador-de-pie-mega-star-fan28-26": {
+"fecha": "2026-12-22",
+"nombre": "Ventilador de pie Mega Star FAN28 26\""
+},
 "ventilador-de-pie-mega-star-humidificador-fan22": {
 "fecha": "2026-12-22",
 "nombre": "Ventilador de pie Mega Star Humidificador FAN22"
@@ -10983,6 +11475,22 @@
 "fecha": "2026-12-22",
 "nombre": "Ventilador Level Humidificador 26\""
 },
+"ventilador-mega-star-fan32-32": {
+"fecha": "2026-12-22",
+"nombre": "Ventilador Mega Star FAN32 32\""
+},
+"ventilador-mega-star-humidificador-fan24-24": {
+"fecha": "2026-12-22",
+"nombre": "Ventilador Mega Star Humidificador FAN24 24\""
+},
+"ventilador-mega-star-humidificador-fan2620-26": {
+"fecha": "2026-12-22",
+"nombre": "Ventilador Mega Star Humidificador FAN2620 26\""
+},
+"ventilador-mega-star-yf302c-9": {
+"fecha": "2026-12-22",
+"nombre": "Ventilador Mega Star YF302C 9\""
+},
 "ventilador-midas-ve1805-18": {
 "fecha": "2026-12-22",
 "nombre": "Ventilador Midas VE1805 18\""
@@ -10992,8 +11500,12 @@
 "nombre": "Ventilador Mondial Coluna Aletas Super Turbo 16\""
 },
 "ventilador-mondial-vsp30b-12": {
-"fecha": "2026-12-18",
+"fecha": "2026-12-22",
 "nombre": "Ventilador Mondial VSP30B 12\""
+},
+"ventilador-mondial-vtx40c8p-16": {
+"fecha": "2026-12-22",
+"nombre": "Ventilador Mondial VTX40C8P 16\""
 },
 "ventilador-nappo-nvp301-20": {
 "fecha": "2026-12-22",
@@ -11031,6 +11543,10 @@
 "fecha": "2026-12-22",
 "nombre": "Waflera Britania BWM01A"
 },
+"waflera-electrobras-ebwf01": {
+"fecha": "2026-12-22",
+"nombre": "Waflera Electrobras EBWF01"
+},
 "waflera-electrobras-smart-ebwf01": {
 "fecha": "2026-12-22",
 "nombre": "Waflera Electrobras Smart EBWF01"
@@ -11051,13 +11567,25 @@
 "fecha": "2026-12-15",
 "nombre": "Xiaomi 17 ULTRA 5G 512GB"
 },
+"xiaomi-17t-512gb": {
+"fecha": "2026-12-22",
+"nombre": "Xiaomi 17T 512GB"
+},
 "xiaomi-17t-5g-512gb": {
 "fecha": "2026-12-18",
 "nombre": "Xiaomi 17T 5G 512GB"
 },
+"xiaomi-17t-pro-512gb": {
+"fecha": "2026-12-22",
+"nombre": "Xiaomi 17T PRO 512GB"
+},
 "xiaomi-17t-pro-5g-512gb": {
 "fecha": "2026-12-22",
 "nombre": "Xiaomi 17T PRO 5G 512GB"
+},
+"xiaomi-18-pro-512gb": {
+"fecha": "2026-12-22",
+"nombre": "Xiaomi 18 PRO 512GB"
 },
 "xiaomi-note-15-pro-256gb": {
 "fecha": "2026-12-22",
@@ -11075,8 +11603,16 @@
 "fecha": "2026-12-22",
 "nombre": "Xiaomi POCO C71 64GB"
 },
+"xiaomi-poco-c81-pro-128gb": {
+"fecha": "2026-12-22",
+"nombre": "Xiaomi POCO C81 PRO 128GB"
+},
+"xiaomi-poco-c81-pro-256gb": {
+"fecha": "2026-12-22",
+"nombre": "Xiaomi POCO C81 PRO 256GB"
+},
 "xiaomi-poco-c85-128gb": {
-"fecha": "2026-12-11",
+"fecha": "2026-12-22",
 "nombre": "Xiaomi POCO C85 128GB"
 },
 "xiaomi-poco-c85-256gb": {
@@ -11087,13 +11623,41 @@
 "fecha": "2026-12-22",
 "nombre": "Xiaomi POCO C95 PRO 128GB"
 },
+"xiaomi-poco-c95-pro-256gb": {
+"fecha": "2026-12-22",
+"nombre": "Xiaomi POCO C95 PRO 256GB"
+},
 "xiaomi-poco-f8-ultra-256gb": {
 "fecha": "2026-12-22",
 "nombre": "Xiaomi POCO F8 ULTRA 256GB"
 },
+"xiaomi-poco-m8-5g-512gb": {
+"fecha": "2026-12-22",
+"nombre": "Xiaomi POCO M8 5G 512GB"
+},
+"xiaomi-poco-m8-pro-5g-256gb": {
+"fecha": "2026-12-22",
+"nombre": "Xiaomi POCO M8 PRO 5G 256GB"
+},
+"xiaomi-poco-m8-pro-5g-512gb": {
+"fecha": "2026-12-22",
+"nombre": "Xiaomi POCO M8 PRO 5G 512GB"
+},
+"xiaomi-poco-x7-pro-512gb": {
+"fecha": "2026-12-22",
+"nombre": "Xiaomi POCO X7 PRO 512GB"
+},
+"xiaomi-poco-x8-256gb": {
+"fecha": "2026-12-22",
+"nombre": "Xiaomi POCO X8 256GB"
+},
 "xiaomi-poco-x8-5g-256gb": {
 "fecha": "2026-12-22",
 "nombre": "Xiaomi POCO X8 5G 256GB"
+},
+"xiaomi-poco-x8-pro-256gb": {
+"fecha": "2026-12-22",
+"nombre": "Xiaomi POCO X8 PRO 256GB"
 },
 "xiaomi-poco-x8-pro-512gb": {
 "fecha": "2026-12-22",
@@ -11148,7 +11712,7 @@
 "nombre": "Xiaomi REDMI A5 128GB"
 },
 "xiaomi-redmi-a5-64gb": {
-"fecha": "2026-12-18",
+"fecha": "2026-12-22",
 "nombre": "Xiaomi REDMI A5 64GB"
 },
 "xiaomi-redmi-a7-pro-128gb": {
@@ -11191,6 +11755,10 @@
 "fecha": "2026-12-22",
 "nombre": "Xiaomi REDMI NOTE 15 PRO 5G 512GB"
 },
+"xiaomi-redmi-note-15-pro-plus-5g-256gb": {
+"fecha": "2026-12-22",
+"nombre": "Xiaomi REDMI NOTE 15 PRO PLUS 5G 256GB"
+},
 "xiaomi-redmi-note-15-pro-plus-5g-512gb": {
 "fecha": "2026-12-22",
 "nombre": "Xiaomi REDMI NOTE 15 PRO PLUS 5G 512GB"
@@ -11210,6 +11778,10 @@
 "xiaomi-redmi-note-17-celestial-256gb": {
 "fecha": "2026-12-22",
 "nombre": "Xiaomi REDMI NOTE 17 CELESTIAL 256GB"
+},
+"xiaomi-redmi-note-17-pro-5g-128gb": {
+"fecha": "2026-12-22",
+"nombre": "Xiaomi REDMI NOTE 17 PRO 5G 128GB"
 },
 "xiaomi-redmi-note-17-pro-5g-256gb": {
 "fecha": "2026-12-22",
