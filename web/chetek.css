@@ -169,3 +169,67 @@ a.bt{display:flex;align-items:center;justify-content:center;text-decoration:none
   #caso .sobre{font-size:14.5px;text-wrap:wrap}
   .llegada .caso{padding-top:12px}
 }
+
+/* ---- la revelación y "Compartir mi caso" (caso.js) ----
+   El estado final es el estilo base; .anda solo agrega el movimiento (2,4 segundos). */
+.rev{position:fixed;inset:0;z-index:110;overflow:hidden auto;background:var(--sol);outline:none;overscroll-behavior:contain}
+.rev.anda{cursor:pointer;background:var(--bosque);overflow:hidden}
+.rev.en-caso{background:var(--menta-cl)}
+.rev.en-caso .luz{display:none}
+.rev .luz{position:fixed;inset:0;background:var(--sol)}
+.rev .ancho{position:relative;max-width:560px;padding-top:12px;padding-bottom:22px}
+.rev .bt{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin-top:12px;border:3px solid var(--bosque);border-radius:14px;font-size:19px;text-decoration:none;text-align:center}
+.rev .bt:hover{border-color:var(--tinta)}
+.rev .bt.cl{background:#fff;color:var(--tinta);border-color:var(--tinta);min-height:52px;font-size:17px}
+.rev .bt.cl:hover{background:var(--menta-cl)}
+.rev .bt:disabled{opacity:.55}
+.rev .olf{position:relative;height:172px;margin-bottom:-14px}
+.rev .olf img{position:absolute;left:50%;bottom:0;height:172px;width:auto;transform:translateX(-50%)}
+.rev .olf .busca-o{opacity:0}
+.prueba{position:relative;background:#fff;border:3px solid var(--tinta);border-radius:20px;padding:14px 18px 16px;text-align:center}
+.prueba .q{font-size:16px;line-height:1.3}
+.prueba .q b{display:block;margin-top:2px;font-weight:900;font-size:34px;letter-spacing:-.03em;line-height:1.1}
+.prueba .q small{display:block;font-size:15px;color:var(--suave)}
+.prueba .esta{margin-top:10px;font-weight:800;font-size:18px}
+.quien{position:relative;margin-top:4px}
+.quien h2{color:var(--bosque);letter-spacing:-.045em;line-height:1.02;font-size:52px;padding:5px 0 8px}
+.quien h2 span{display:inline-block}
+.rev .telon,.rev .pasa{display:none}
+.rev.anda .telon{display:block;position:absolute;inset:0;border-radius:12px;background:var(--tinta)}
+.rev.anda .pasa{display:block;position:absolute;top:50%;width:84px;margin:-44px 0 0 -42px;left:104%;z-index:2}
+.pie3{display:grid;margin-top:16px;text-align:center}
+.pie3>*{grid-area:1/1}
+.intriga{visibility:hidden;color:#fff;font-weight:900;font-size:27px;letter-spacing:-.025em;line-height:1.1}
+.logro h2{font-size:27px;line-height:1.08}
+.logro p{margin-top:5px;font-size:16px}
+.rev.anda .resto{pointer-events:none}
+.rev .dato{margin-top:12px;text-align:center;font-size:16px}
+.rev.anda .prueba{animation:r-sube .42s cubic-bezier(.2,.9,.3,1.15) backwards}
+.rev.anda .olf{animation:r-sube .42s .06s cubic-bezier(.2,.9,.3,1.15) backwards}
+.rev.anda .intriga{animation:r-intriga 1s backwards}
+.rev.anda .busca-o{animation:r-hasta 1.05s step-end backwards}
+.rev.anda .fiesta{animation:r-desde 1.05s step-end backwards,r-salto .4s 1.05s ease-out}
+.rev.anda .pasa{animation:r-pasa .5s .95s cubic-bezier(.45,.05,.4,1) both}
+.rev.anda .telon{animation:r-telon .5s .95s cubic-bezier(.45,.05,.4,1) both}
+.rev.anda .luz{animation:r-luz .5s 1s ease-out backwards}
+.rev.anda .quien h2 span{animation:r-crece .4s 1.35s ease-out}
+.rev.anda .logro{animation:r-entra .3s 1.8s ease-out backwards}
+.rev.anda .resto{animation:r-entra .25s 2.15s ease-out backwards}
+@keyframes r-sube{from{transform:translateY(70vh)}}
+@keyframes r-intriga{0%{visibility:visible;opacity:0}15%,90%{visibility:visible;opacity:1}100%{visibility:visible;opacity:0}}
+@keyframes r-hasta{from{opacity:1}to{opacity:0}}
+@keyframes r-desde{from{opacity:0}to{opacity:1}}
+@keyframes r-salto{40%{transform:translateX(-50%) translateY(-9px)}}
+@keyframes r-pasa{0%{left:-4%;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:104%;opacity:0}}
+@keyframes r-telon{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+@keyframes r-luz{from{clip-path:circle(0 at 50% 300px)}to{clip-path:circle(1800px at 50% 300px)}}
+@keyframes r-crece{45%{transform:scale(1.07)}}
+@keyframes r-entra{from{opacity:0;transform:translateY(10px)}}
+.rev [data-de=caso]{text-align:center;padding-top:16px}
+.rev [data-de=caso] h2{font-size:26px}
+.lamina{display:block;width:auto;height:min(50vh,560px);min-height:300px;aspect-ratio:9/16;margin:12px auto 4px;border:3px solid var(--tinta);border-radius:16px;background:var(--sol)}
+.rev .espera,.rev .aviso{margin-top:10px;font-size:15px;color:var(--suave)}
+.rev .aviso:empty{display:none}
+.rev .volver{min-height:44px;margin-top:6px;border:0;background:none;text-decoration:underline;font-size:16px}
+@media(max-width:374px){.logro h2,.intriga{font-size:24px}.prueba .q small{font-size:13.5px}}
+@media(max-height:760px){.rev .olf,.rev .olf img{height:128px}}

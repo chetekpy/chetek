@@ -72,8 +72,10 @@
   // Robots conocidos (Meta abre los enlaces de los anuncios para revisarlos). Nombres completos y no "bot" a secas:
   // hay celulares marca Cubot.
   const ROBOT = navigator.webdriver || /facebookexternalhit|facebookcatalog|meta-external|googlebot|adsbot|google-inspectiontool|bingbot|yandexbot|applebot|ahrefsbot|semrushbot|bytespider|gptbot|claudebot|headlesschrome|lighthouse/i.test(navigator.userAgent);
-  function contarPaso(paso) {
-    if (!CFG.REGISTRO_URL || ROBOT || registrado()) return;
+  // Los pasos "revelacion" y "compartir" los cuenta también quien ya se registró (siempre). La planilla los ignora hasta que
+  // se le sumen esas dos columnas (ver registro/apps-script.gs).
+  function contarPaso(paso, siempre = false) {
+    if (!CFG.REGISTRO_URL || ROBOT || (registrado() && !siempre)) return;
     try {
       if (sessionStorage.getItem("chetek_paso_" + paso)) return;
       sessionStorage.setItem("chetek_paso_" + paso, "1");
@@ -231,6 +233,19 @@
     }).join("");
   }
 
+  // La revelación y "Compartir mi caso" están en caso.js: se trae al abrir el registro, o al entrar ya registrada.
+  // Si no llega, todo sigue andando: se ven las tiendas y se comparte el enlace por WhatsApp.
+  let CASO = null, trayendo = null;
+  const traerCaso = () => (trayendo = trayendo || import("/caso.js").then((m) => (CASO = m)).catch(() => (trayendo = null)));
+  function abrirCaso(p, directo) {
+    return !!CASO && CASO.abrir({
+      p, directo, fecha: fechaPrecios ? D.fechaLinda(fechaPrecios) : "", enlace: location.origin + enlace(p, "caso"),
+      deAnuncio: DESDE_ANUNCIO && p === FIJO && !!p.cuotaGancho, contar: (paso) => contarPaso(paso, true),
+      verTiendas: () => { $("todas").open = true; irA("todas"); },
+    });
+  }
+  addEventListener("popstate", (e) => { if (CASO && CASO.atras()) e.stopImmediatePropagation(); });
+
   // Compartir por WhatsApp: la cuota a la vista pero no la tienda, y ?ref=whatsapp para contar cuántas personas trae.
   function mensaje(p) {
     const precio = !p.unica && p.cuotaGancho ? `: ${p.cuotaGancho.n} cuotas de ${D.gs(p.cuotaGancho.monto)}` : "";
@@ -242,6 +257,8 @@
     const reg = registrado(), p = P, n = p.ofertas.length;
     cabeza(p);
     $("cajas").innerHTML = cajas(p);
+    if (reg) traerCaso();
+    $("wsp").textContent = p.conStock ? "Compartir mi caso" : "Compartir por WhatsApp";
     $("ver").hidden = reg; $("todas").hidden = $("wsp").hidden = !reg;
     $("ver").textContent = p.unica ? "Ver en qué tienda y a qué precio" : DESDE_ANUNCIO && p === FIJO && p.cuotaGancho ? `Ver las ${n} tiendas y el contado` : "Ver en qué tienda está";
     $("tt").textContent = n > 1 ? `Las pruebas: ${n} tiendas` : "La prueba: 1 tienda";
@@ -442,8 +459,13 @@
       cerrarRegistro();
       CHEQUEADO = !!pendiente;
       dibujar();
-      if (pendiente && $("caso")) { $("todas").open = true; irA("caso"); }
+      const p = pendiente;
       pendiente = null;
+      if (p && $("caso")) {
+        $("todas").open = true; irA("caso");
+        await Promise.race([traerCaso(), new Promise((listo) => setTimeout(listo, 1500))]);
+        abrirCaso(p, false);
+      }
     } catch {
       err.textContent = "No pudimos enviar. Revisá tu conexión e intentá de nuevo.";
     } finally {
@@ -458,6 +480,7 @@
     $("modal").classList.add("on"); document.documentElement.style.overflow = "hidden";
     contarPaso("visita"); // por si el toque no se detectó antes: nadie abre el formulario sin haber entrado
     contarPaso("formulario");
+    if (p) traerCaso();
     iniciarGoogle();
     // En celular no se enfoca el nombre: abre el teclado y el navegador agranda la página (Brave/iPhone, 08/12),
     // y tapa el botón de Google.
@@ -473,7 +496,10 @@
   if ($("caso")) {
     $("ver").addEventListener("click", () => { if (P) abrirRegistro(P); });
     $("todas").addEventListener("toggle", () => { if ($("todas").open && P && registrado()) anotarVista(P); });
-    $("wsp").addEventListener("click", () => { $("wsp").href = "https://wa.me/?text=" + encodeURIComponent(mensaje(P)); });
+    $("wsp").addEventListener("click", (e) => {
+      if (P.conStock && abrirCaso(P, true)) return e.preventDefault();
+      $("wsp").href = "https://wa.me/?text=" + encodeURIComponent(mensaje(P));
+    });
   }
 
   // 17/12: llegada desde el correo (?registro=1&n=Nombre&ref=correo-...): se abre el registro con el nombre ya puesto.

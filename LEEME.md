@@ -217,3 +217,6 @@ Hacer la **app para el usuario final**: una aplicación donde cualquier persona 
 - **"¿Lo viste en redes?"** es `/visto`, para el enlace del perfil (`/visto?ref=instagram`). Sale de `web/visto.json`: al programar una pieza, sumar una línea con fecha, hora y productos (el nombre que va en `p/<producto>/`). Antes de esa hora no se muestra.
 - Publicación de un producto: `/p/<producto>/?ref=<red>`. De varios: `/visto?p=<producto>,<producto>&ref=<red>`.
 - "¿Ya te dieron un precio?" se ve solo con registro: probando números se adivina el contado.
+- **La revelación y "Compartir mi caso"** están en `web/caso.js`. La revelación sale una vez, después del registro (2,4 segundos, se saltea tocando). La imagen se dibuja en el teléfono, sin tienda ni precio al contado; el enlace lleva `?ref=caso`.
+- "Cuestan casi lo mismo": hasta 3% y hasta Gs. 50.000 al contado, con cuotas también parejas (`PAREJO` en `caso.js`).
+- `web/functions/foto.js` trae la foto de la tienda para esa imagen (Cloudflare, plan gratis). Si se suma una tienda, agregar ahí de dónde salen sus fotos; si falta, la imagen sale sin foto.
