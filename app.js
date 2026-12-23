@@ -476,13 +476,13 @@
   D.cargar().then(async ({ prods, unicas, fecha, atrasadas }) => {
     PRODS = prods; OFERTAS = D.mejoresOfertas(prods);
     // Página de un producto que no está en la primera lista: puede ser de una sola tienda, hay que esperar la segunda.
-    if (PRODUCTO && !PRODS.some((p) => p.nombre === PRODUCTO.nombre)) { UNICAS = await unicas; faltanUnicas = false; }
+    if (PRODUCTO && !PRODS.some((p) => D.mismoNombre(p.nombre, PRODUCTO.nombre))) { UNICAS = await unicas; faltanUnicas = false; }
     const viejas = Object.entries(atrasadas).map(([t, f]) => `${D.TIENDAS[t] || t}, el ${D.fechaLinda(f)}`);  // hoy no respondieron
     if (fecha) $("fecha").textContent = ` el ${D.fechaLinda(fecha)}${viejas.length ? ` (${viejas.join("; ")})` : ""}`;
     if (params.get("q")) $("q").value = params.get("q");
     if (D.CATEGORIAS[params.get("cat")]) cat = params.get("cat");  // viene de una página /precios/<categoría>/
     if (PRODUCTO) {
-      FIJO = PRODS.concat(UNICAS).find((p) => p.nombre === PRODUCTO.nombre) || null;
+      FIJO = PRODS.concat(UNICAS).find((p) => D.mismoNombre(p.nombre, PRODUCTO.nombre)) || null;
       if (!FIJO) {
         // Publicación vieja: el producto ya no está en la comparación de esta semana.
         // Busca con las primeras palabras del nombre (marca y modelo), achicando hasta que aparezca algo.
