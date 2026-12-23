@@ -44,7 +44,7 @@ def _productos(reporte: Path) -> dict[str, dict]:
     prods: dict[str, dict] = {}
     with open(reporte, encoding="utf-8") as f:
         filas = list(csv.DictReader(f))
-    # Outlet y últimas unidades no ganan (Stefan, 21/12), salvo que sea lo único en stock. Igual que web/datos.js.
+    # Outlet y últimas unidades no ganan (21/12), salvo que sea lo único en stock. Igual que web/datos.js.
     comunes = {r["producto"] for r in filas if r.get("en_stock") != "0" and not r.get("aviso")}
     for r in filas:
         p = prods.setdefault(r["producto"], {"nombre": r["producto"], "categoria": r["categoria"],

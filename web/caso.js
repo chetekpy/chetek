@@ -4,7 +4,7 @@
 // "Casi lo mismo": hasta 3% y hasta Gs. 50.000 entre la más baja y la más alta, en lo que eligió.
 // Solo el porcentaje no alcanza: en una tele de 55 millones, 3% son más de un millón y medio.
 export const PAREJO = { parte: 0.03, gs: 50000 };
-// Cierre de la imagen y del mensaje, en todos los casos (visión de Chetek, aprobada por Stefan el 23/12).
+// Cierre de la imagen y del mensaje, en todos los casos (visión de Chetek, 23/12).
 export const CIERRE = "¿Y vos, ya chequeaste con Olfita?";
 const DURA = 2400, CORTA = 1500; // milisegundos que dura la revelación: la primera y las siguientes
 

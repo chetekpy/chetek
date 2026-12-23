@@ -1,4 +1,4 @@
-"""Outlet y últimas unidades (Stefan, 21/12/2026): se muestran con su aviso, pero nunca ganan."""
+"""Outlet y últimas unidades (21/12/2026): se muestran con su aviso, pero nunca ganan."""
 import csv
 import sqlite3
 import sys

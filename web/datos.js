@@ -57,7 +57,7 @@
     return filas;
   }
 
-  // Se muestran con su cartel, pero nunca ganan (Stefan, 21/12): desaparecen en horas.
+  // Se muestran con su cartel, pero nunca ganan (21/12): desaparecen en horas.
   const AVISOS = { outlet: "Outlet", ultimas: "Últimas unidades" };
 
   const num = (s) => (s === "" || s == null ? null : Number(s));
@@ -194,5 +194,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { version: "834dd3fe", cargar, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { version: "c9e87de9", cargar, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();

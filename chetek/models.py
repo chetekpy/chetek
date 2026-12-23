@@ -38,7 +38,7 @@ class Oferta:
     imagen: Optional[str] = None
     planes: list[PlanCuotas] = field(default_factory=list)
     nota_cuotas: Optional[str] = None
-    # "outlet" o "ultimas" (últimas unidades): se muestra con su aviso, pero nunca gana (Stefan, 21/12/2026)
+    # "outlet" o "ultimas" (últimas unidades): se muestra con su aviso, pero nunca gana (21/12/2026)
     aviso: Optional[str] = None
 
     def __post_init__(self):
