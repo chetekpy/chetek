@@ -239,7 +239,9 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
         if nombre:
             pass
         elif a.categoria == "celulares":
-            nombre = f"{(a.marca or '').title()} {' '.join(a.modelo_tokens).upper()} {a.almacenamiento_gb}GB".strip()
+            # Los celulares de Apple se buscan como "iPhone 16", no "Apple 16" (22/12). La marca interna sigue siendo apple.
+            marca = "iPhone" if a.marca == "apple" else (a.marca or "").title()
+            nombre = f"{marca} {' '.join(a.modelo_tokens).upper()} {a.almacenamiento_gb}GB".strip()
         elif a.categoria == "televisores":
             cod = _codigo_base(a.codigo_modelo)
             nombre = f"TV {(a.marca or '').title()} {a.pulgadas or ''}\" {cod or ' '.join(a.modelo_tokens)}".strip()

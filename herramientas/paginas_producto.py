@@ -17,7 +17,7 @@ from pathlib import Path
 from string import Template
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from paginas_categoria import CATEGORIAS, escribir_categorias  # noqa: E402
+from paginas_categoria import CATEGORIAS, datos_estructurados, escribir_categorias, migas  # noqa: E402
 
 SITIO = "https://chetekcompara.com"
 PLANTILLA = Path(__file__).resolve().parent / "plantilla_producto.html"
@@ -89,6 +89,9 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
         if not p["precios"]:
             continue  # sin stock en ninguna tienda: no hay precio de gancho que mostrar
         s = por_nombre.get(nombre)
+        if not s and nombre.startswith("iPhone "):
+            # Hasta el 22/12 se llamaban "Apple 16 128GB": conservan su dirección, que ya está en Google y en las redes.
+            s = por_nombre.get("Apple " + nombre.removeprefix("iPhone "))
         if not s:
             base, n = slug(nombre), 1
             s = base
@@ -105,11 +108,17 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
         carpeta = datos / "p" / s
         carpeta.mkdir(parents=True, exist_ok=True)
         gancho = f"Cuotas desde {gs(p['cuota'][1])} por mes" if p["cuota"] else f"Desde {desde} al contado"
+        migas_html, datos_google = migas(sitio, p["categoria"], nombre)
+        if not p["cuota"]:  # el contado ya está a la vista ("Desde Gs. ..."); si hay cuota, pide registro y no se pone
+            datos_google += "\n" + datos_estructurados({"@type": "Product", "name": nombre, "offers": {
+                "@type": "AggregateOffer", "priceCurrency": "PYG", "lowPrice": min(p["precios"])}})
         (carpeta / "index.html").write_text(plantilla.substitute(
             titulo=html.escape(titulo),
             titulo_google=html.escape(titulo_google(nombre)),
             nombre=html.escape(nombre),
             desde=html.escape(desde),
+            migas=migas_html,
+            datos_google=datos_google,
             gancho=html.escape(gancho),
             descripcion=html.escape(f"{nombre}: {gancho[0].lower() + gancho[1:]} en {n_t} tienda{'s' if n_t > 1 else ''} de Paraguay. "
                                     "Mirá gratis en cuál está más barato, al contado y en cuotas."),

@@ -45,6 +45,10 @@
   const gs = (n) => (n == null ? "" : "Gs. " + Math.round(n).toLocaleString("es-PY").replace(/,/g, "."));
   const sinAcentos = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
+  // Hasta el 22/12 los iPhone figuraban como "Apple 16 128GB": se siguen encontrando con el nombre viejo.
+  const nombreViejo = (n) => n.replace(/^iPhone /, "Apple ");
+  const mismoNombre = (a, b) => nombreViejo(a) === nombreViejo(b);
+
   // No son fotos del producto: etiqueta vacía de Universo y logo de Mecal.
   const SIN_FOTO = /universo\.com\.py\/storage\/tags\/|\/logo\.svg/;
 
@@ -100,7 +104,7 @@
       g.imagen = g.fotos[0] || "";
       g.ahorro = g.peorContado.contado - g.mejorContado.contado;
       g.ahorroPct = g.peorContado.contado ? g.ahorro / g.peorContado.contado : 0;
-      g.texto = sinAcentos([g.nombre, CATEGORIAS[g.categoria] || g.categoria, ...g.ofertas.map((o) => o.titulo + " " + o.tiendaNombre)].join(" "));
+      g.texto = sinAcentos([g.nombre, nombreViejo(g.nombre), CATEGORIAS[g.categoria] || g.categoria, ...g.ofertas.map((o) => o.titulo + " " + o.tiendaNombre)].join(" "));
       prods.push(g);
     }
     return prods;
@@ -153,5 +157,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { cargar, mejoresOfertas, gs, listaO, sinAcentos, fechaLinda, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { cargar, mejoresOfertas, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();

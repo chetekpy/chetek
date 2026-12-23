@@ -6,6 +6,7 @@ enlaces a la página de cada producto. La tienda no se nombra por producto (eso 
 from __future__ import annotations
 
 import html
+import json
 import re
 from pathlib import Path
 
@@ -21,7 +22,7 @@ CATEGORIAS = {  # (título, en minúscula, "todos los" / "todas las")
     "audio": ("Audio", "equipos de audio", "todos los"),
 }
 NOMBRE_GOOGLE = {"aires": "Aires acondicionados", "pequenos": "Electrodomésticos"}  # como se busca
-MAX_PRODUCTOS = 80
+MAX_PRODUCTOS = 80  # fichas con cuota; el resto va abajo en una lista corta de enlaces, para que ninguno quede sin enlace (22/12)
 
 
 def tiendas_web() -> dict[str, str]:
@@ -30,6 +31,27 @@ def tiendas_web() -> dict[str, str]:
     bloque = js[js.index("const TIENDAS = {"):]
     bloque = bloque[:bloque.index("};")]
     return dict(re.findall(r'(\w+):\s*"([^"]+)"', bloque))
+
+
+def nombre_visible(cat: str) -> str:
+    """El nombre de la categoría como la gente la busca."""
+    return NOMBRE_GOOGLE.get(cat) or CATEGORIAS.get(cat, (cat.title(),))[0]
+
+
+def datos_estructurados(obj: dict) -> str:
+    """JSON-LD para Google. Solo lo que ya se ve en la página: nunca la tienda ni un precio que pida registro."""
+    texto = json.dumps({"@context": "https://schema.org", **obj}, ensure_ascii=False, separators=(",", ":"))
+    return '<script type="application/ld+json">' + texto.replace("<", "\\u003c") + "</script>"
+
+
+def migas(sitio: str, cat: str, producto: str = "") -> tuple[str, str]:
+    """Migas de pan: (lo que se ve, los datos para Google). La página actual va última y sin enlace."""
+    pasos = [("Inicio", "/"), (nombre_visible(cat), f"/precios/{cat}/")] + ([(producto, "")] if producto else [])
+    items = [{"@type": "ListItem", "position": i, "name": n, **({"item": sitio + u} if i < len(pasos) else {})}
+             for i, (n, u) in enumerate(pasos, 1)]
+    visible = " › ".join([f'<a href="{u}">{html.escape(n)}</a>' for n, u in pasos[:-1]] + [f"<span>{html.escape(pasos[-1][0])}</span>"])
+    return (f'<nav class="migas" aria-label="Estás en">{visible}</nav>',
+            datos_estructurados({"@type": "BreadcrumbList", "itemListElement": items}))
 
 
 def _gs(n: int) -> str:
@@ -58,12 +80,13 @@ def escribir_categorias(datos: Path, items: list[dict], sitio: str) -> list[str]
     hay = [c for c in CATEGORIAS if any(x["categoria"] == c for x in items)]
     urls = []
     for cat in hay:
-        titulo_cat, minus, todos = CATEGORIAS[cat]
+        _, minus, todos = CATEGORIAS[cat]
+        titulo_cat = nombre_visible(cat)
         lista = sorted((x for x in items if x["categoria"] == cat), key=_orden)
         tiendas = sorted({nombres.get(t, t) for x in lista for t in x["tiendas"]})
         cuotas = [x["cuota"][1] for x in lista if x["cuota"]]
         gancho = f"en cuotas desde {_gs(min(cuotas))} por mes" if cuotas else f"desde {_gs(min(min(x['precios']) for x in lista))}"
-        titulo = titulo_categoria(NOMBRE_GOOGLE.get(cat, titulo_cat), len(tiendas))
+        titulo = titulo_categoria(titulo_cat, len(tiendas))
         desc = (f"{titulo_cat} {gancho}. Compará gratis los precios de {len(lista)} productos en "
                 f"{len(tiendas)} tiendas de Paraguay: {', '.join(tiendas[:8])} y más.")
         url = f"{sitio}/precios/{cat}/"
@@ -73,7 +96,14 @@ def escribir_categorias(datos: Path, items: list[dict], sitio: str) -> list[str]
                  else f"Desde <b>{_gs(min(x['precios']))}</b> al contado")
             filas.append(f'<a class="prod fila" href="/p/{html.escape(x["slug"])}/"><h3>{html.escape(x["nombre"])}</h3>'
                          f'<div>{g} · en {x["n_tiendas"]} tienda{"s" if x["n_tiendas"] > 1 else ""}</div></a>')
-        otras = " · ".join(f'<a href="/precios/{c}/">{CATEGORIAS[c][0]}</a>' for c in hay if c != cat)
+        resto = sorted(lista[MAX_PRODUCTOS:], key=lambda x: x["nombre"].lower())
+        mas = "" if not resto else (f'\n  <h2 class="titmas">Más {html.escape(minus)}</h2>\n  <ul class="mas-prod">\n' + chr(10).join(
+            f'<li><a href="/p/{html.escape(x["slug"])}/">{html.escape(x["nombre"])}</a></li>' for x in resto) + "\n  </ul>")
+        migas_html, migas_datos = migas(sitio, cat)
+        lista_datos = datos_estructurados({"@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "url": f"{sitio}/p/{x['slug']}/", "name": x["nombre"]}
+            for i, x in enumerate(lista[:MAX_PRODUCTOS], 1)]})
+        otras = " · ".join(f'<a href="/precios/{c}/">{html.escape(nombre_visible(c))}</a>' for c in hay if c != cat)
         pagina = f"""<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -89,6 +119,8 @@ def escribir_categorias(datos: Path, items: list[dict], sitio: str) -> list[str]
 <meta property="og:image" content="{sitio}/m/cuota/og.jpg">
 <meta property="og:url" content="{url}">
 <link rel="stylesheet" href="/estilo.css">
+{migas_datos}
+{lista_datos}
 </head>
 <body>
 <header class="cab corta"><div class="in">
@@ -96,12 +128,13 @@ def escribir_categorias(datos: Path, items: list[dict], sitio: str) -> list[str]
   <p>¿Dónde está el mejor precio? Descubrilo gratis: comparamos los precios de las principales tiendas de Paraguay.</p>
 </div></header>
 <main class="cont">
-  <h1 class="titcat">{html.escape(NOMBRE_GOOGLE.get(cat, titulo_cat))}: precios en Paraguay</h1>
+  {migas_html}
+  <h1 class="titcat">{html.escape(titulo_cat)}: precios en Paraguay</h1>
   <p class="nota">{html.escape(titulo_cat)} {html.escape(gancho)}. Comparamos {len(lista)} {html.escape(minus)} en {len(tiendas)} tiendas por vos, gratis. Tocá {"una" if todos == "todas las" else "uno"} para ver en qué tienda está más barato.</p>
   <a class="btn" href="/?cat={cat}">Buscar entre {todos} {html.escape(minus)}</a>
   <div class="lista-cat">
 {chr(10).join(filas)}
-  </div>
+  </div>{mas}
   <div class="pie">
     Comparamos: {html.escape(", ".join(tiendas))}.<br>
     Precios de: {otras}<br>
