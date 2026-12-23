@@ -46,6 +46,11 @@ def test_ficha_usa_el_precio_por_unidad():
     assert m.parsear_ficha("<p>nada</p>") is None
 
 
+def test_exclusivo_para_compra_en_tienda_tiene_stock():
+    stock = lambda x: m.parsear_ficha(FICHA.replace("schema.org/InStock", "schema.org/" + x)).en_stock
+    assert stock("InStoreOnly") is True and stock("OutOfStock") is False
+
+
 @pytest.mark.parametrize("original, limpio", [
     ('Celular Samsung Galaxy A17 SM-A175F NFC Dual SIM de 256GB/8GB RAM de 6.7" 50+5+2MP/13MP - Light Blue',
      "Celular Samsung Galaxy A17 Dual SIM 256GB/8GB RAM"),

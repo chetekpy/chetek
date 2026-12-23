@@ -12,6 +12,8 @@
 - Cuotas: solo con tarjeta de banco. La ficha publica el monto por banco, sin intereses ("24x Gs. 84.953 Banco Continental"):
   se lee ese monto, no se calcula, y se guarda como tarjeta (igual que Visuar y Nissei), nunca como crédito de la tienda.
 
+"Exclusivo para compra en tienda" (InStoreOnly) tiene stock: la página dice "En stock" y muestra precio y cuotas.
+
 Queda afuera: reacondicionados (CPO, SWAP), cajas dañadas o abiertas y lo que anda solo con 110/127 V.
 """
 from __future__ import annotations
@@ -124,7 +126,7 @@ def parsear_ficha(pagina: str) -> Oferta | None:
                 continue
             planes, nota = cuotas_banco(pagina)
             return _oferta(str(d.get("sku")), _texto(d.get("name") or ""), of.get("url"), a_entero(float(of.get("price") or 0)),
-                           stock="InStock" in of.get("availability", ""), marca=(d.get("brand") or {}).get("name"),
+                           stock=of.get("availability", "").endswith(("/InStock", "/InStoreOnly")), marca=(d.get("brand") or {}).get("name"),
                            imagen=(d.get("image") or [None])[0], planes=planes, nota=nota)
     return None
 
