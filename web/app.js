@@ -239,7 +239,7 @@
   const traerCaso = () => (trayendo = trayendo || import("/caso.js").then((m) => (CASO = m)).catch(() => (trayendo = null)));
   function abrirCaso(p, directo) {
     return !!CASO && CASO.abrir({
-      p, directo, fecha: fechaPrecios ? D.fechaLinda(fechaPrecios) : "", enlace: location.origin + enlace(p, "caso"),
+      p, directo, fecha: fechaPrecios ? D.fechaLinda(fechaPrecios) : "", enlace: (CFG.SITIO_URL || location.origin) + enlace(p, "caso"),
       deAnuncio: DESDE_ANUNCIO && p === FIJO && !!p.cuotaGancho, contar: (paso) => contarPaso(paso, true),
       verTiendas: () => { $("todas").open = true; irA("todas"); },
     });
@@ -261,7 +261,7 @@
     $("wsp").textContent = p.conStock ? "Compartir mi caso" : "Compartir por WhatsApp";
     $("ver").hidden = reg; $("todas").hidden = $("wsp").hidden = !reg;
     $("ver").textContent = p.unica ? "Ver en qué tienda y a qué precio" : DESDE_ANUNCIO && p === FIJO && p.cuotaGancho ? `Ver las ${n} tiendas y el contado` : "Ver en qué tienda está";
-    $("tt").textContent = n > 1 ? `Las pruebas: ${n} tiendas` : "La prueba: 1 tienda";
+    $("tt").textContent = n > 1 ? `Ver las ${n} tiendas` : "Ver la tienda";
     $("lista").innerHTML = reg ? tabla(p) : ""; // sin registro, los datos ni siquiera están en la página
     // "¿Ya te dieron un precio?" va solo para registrados: probando números se adivina el contado.
     $("ya").hidden = !reg || p.unica || !p.conStock;
@@ -462,9 +462,9 @@
       const p = pendiente;
       pendiente = null;
       if (p && $("caso")) {
-        $("todas").open = true; irA("caso");
+        irA("caso"); anotarVista(p);
         await Promise.race([traerCaso(), new Promise((listo) => setTimeout(listo, 1500))]);
-        abrirCaso(p, false);
+        if (!abrirCaso(p, false)) $("todas").open = true; // después de la revelación, la lista arranca cerrada
       }
     } catch {
       err.textContent = "No pudimos enviar. Revisá tu conexión e intentá de nuevo.";

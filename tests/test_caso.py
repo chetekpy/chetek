@@ -81,6 +81,7 @@ def test_quien_llega_de_un_anuncio_ya_vio_la_cuota_y_descubre_el_contado():
 def test_lo_compartido_se_arma_sin_la_tienda():
     js = (WEB / "caso.js").read_text(encoding="utf-8")
     assert "lamina({ nombre: p.nombre, imagen: p.imagen, lam: d.lam, fecha })" in js
+    assert 'CIERRE = "¿Y vos, ya chequeaste con Olfita?"' in js and "Adivinás" not in js
     assert "¡Encontré el|precio más bajo!" in js and "const DURA = 2400" in js
 
 

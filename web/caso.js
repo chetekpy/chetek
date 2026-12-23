@@ -4,6 +4,8 @@
 // "Casi lo mismo": hasta 3% y hasta Gs. 50.000 entre la más barata y la más cara al contado, y cuotas también hasta 3%.
 // Solo el porcentaje no alcanza: en una tele de 55 millones, 3% son más de un millón y medio.
 export const PAREJO = { parte: 0.03, gs: 50000 };
+// Cierre de la imagen y del mensaje, en todos los casos (visión de Chetek, aprobada por Stefan el 23/12).
+export const CIERRE = "¿Y vos, ya chequeaste con Olfita?";
 const DURA = 2400; // milisegundos que dura la revelación
 
 const gs = (n) => "Gs.\u00a0" + String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ".");
@@ -31,8 +33,8 @@ export function leer(p, deAnuncio = false) {
     const solo = n === 1;
     return { ...(cuota || alContado), antes: solo ? "Por ahora está solo en" : "La única con stock es", quien: c.tiendaNombre, cierre,
       dato: g ? `Al contado: <b>${gs(c.contado)}</b>.` : "",
-      lam: { frase: "¡Lo encontré!", medio: solo ? "Por ahora está en|una sola tienda." : `Chequeé ${n} tiendas y|una sola lo tiene|en stock.`, pregunta: "¿Adivinás cuál es?" },
-      mensaje: `¡Lo encontré! ${p.nombre}. ¿Adivinás en qué tienda está? Miralo acá:` };
+      lam: { frase: "¡Lo encontré!", medio: solo ? "Por ahora está en|una sola tienda." : `Chequeé ${n} tiendas y|una sola lo tiene|en stock.` },
+      mensaje: `¡Lo encontré! ${p.nombre}.` };
   }
 
   const contadoParejo = p.ahorro <= PAREJO.gs && p.ahorroPct <= PAREJO.parte;
@@ -42,16 +44,16 @@ export function leer(p, deAnuncio = false) {
     const cuestan = igual ? "cuestan lo mismo" : "cuestan casi lo mismo";
     return { ...(todasConCuota ? cuota : alContado), antes: `En las ${k} tiendas`, quien: cuestan[0].toUpperCase() + cuestan.slice(1), parejo: true, cierre,
       dato: todasConCuota ? `Al contado:<br>${p.ahorro ? `de <b>${gs(c.contado)}</b> a <b>${gs(p.peorContado.contado)}</b>` : `<b>${gs(c.contado)}</b>`}.` : datoCuota,
-      lam: { frase: `Chequeé ${k} tiendas|y ${igual ? "cuestan|lo mismo." : "cuestan|casi lo mismo."}`, medio: "", pregunta: "Elijo con tranquilidad." },
-      mensaje: `Chequeé ${k} tiendas y ${cuestan}: ${p.nombre}. Miralo acá:` };
+      lam: { frase: `Chequeé ${k} tiendas|y ${igual ? "cuestan|lo mismo." : "cuestan|casi lo mismo."}`, medio: "" },
+      mensaje: `Chequeé ${k} tiendas y ${cuestan}: ${p.nombre}.` };
   }
 
   // La diferencia que se cuenta: al contado; si ahí es chica, la de la cuota entre tiendas con la misma cantidad de cuotas.
   const mismas = g ? planes.filter((x) => x.n === g.n).map((x) => x.monto) : [], difCuota = mismas.length ? Math.max(...mismas) - g.monto : 0;
   const medio = contadoParejo && difCuota > 0 ? ` y hay|${gs(difCuota)} de diferencia|por mes, en ${g.n} cuotas.`
     : p.ahorro > 0 ? ` y hay|${gs(p.ahorro)} de diferencia|al contado.` : ".";
-  const comun = { cierre, lam: { frase: "¡Encontré el|precio más bajo!", medio: `Chequeé ${n} tiendas${medio}`, pregunta: "¿Adivinás en cuál está?" },
-    mensaje: `¡Encontré el precio más bajo! ${p.nombre}. ¿Adivinás en qué tienda está? Miralo acá:` };
+  const comun = { cierre, lam: { frase: "¡Encontré el|precio más bajo!", medio: `Chequeé ${n} tiendas${medio}` },
+    mensaje: `¡Encontré el precio más bajo! ${p.nombre}.` };
   if (g && !deAnuncio) return { ...comun, ...cuota, antes: "La cuota más baja está en", quien: enCuota, dato: datoContado };
   if (!g && m && m.conTarjeta) return { ...comun, precio: `${/(\d+)\s*x/i.exec(m.cuota)[1]} cuotas`, detalle: "sin intereses, con tarjeta de banco", antes: "Está en", quien: m.tiendaNombre, dato: datoContado };
   return { ...comun, ...alContado, antes: "El precio más bajo está en", quien: enContado, dato: datoCuota || (m ? "" : "Ninguna tienda publica cuotas.") };
@@ -97,10 +99,10 @@ export async function lamina({ nombre, imagen, lam, fecha }) {
   // Marca
   x.font = "900 76px Figtree, sans-serif"; x.letterSpacing = "-2px";
   const w1 = x.measureText("Chetek").width, x0 = 540 - (w1 + x.measureText(".").width) / 2;
-  x.fillStyle = B; x.fillText("Chetek", x0, 250); x.fillStyle = "#d81f2a"; x.fillText(".", x0 + w1, 250);
+  x.fillStyle = B; x.fillText("Chetek", x0, 230); x.fillStyle = "#d81f2a"; x.fillText(".", x0 + w1, 230);
   // Frase, tarjeta con el producto, lo que chequeó y la pregunta
-  let y = escribir(lam.frase, 306, 112, 900, T, { ancho: 960, alto: 1.03, renglones: 4 }) + 40;
-  const alto = lam.medio ? 560 : 640;
+  let y = escribir(lam.frase, 282, 112, 900, T, { ancho: 960, alto: 1.03, renglones: 4 }) + 34;
+  const alto = lam.medio ? 500 : 600;
   x.beginPath();
   if (x.roundRect) x.roundRect(80, y, 920, alto, 48); else x.rect(80, y, 920, alto);
   x.fillStyle = "#fff"; x.fill(); x.lineWidth = 8; x.strokeStyle = T; x.stroke();
@@ -108,11 +110,12 @@ export async function lamina({ nombre, imagen, lam, fecha }) {
   if (foto) dibujar(foto, 120, y + 30, 440, hf);
   if (olfita) dibujar(olfita, foto ? 590 : 120, y + 26, foto ? 370 : 840, hf + 8);
   escribir(nombre, y + alto - 122, 50, 900, T, { ancho: 850, renglones: 2, alto: 1.06 });
-  y += alto + 52;
-  if (lam.medio) y = escribir(lam.medio, y, 64, 700, T, { ancho: 930, alto: 1.17 }) + 46;
-  escribir(lam.pregunta, y, 82, 900, B, { renglones: 1 });
-  escribir(`Chequeado con Olfita${fecha ? ` · ${fecha}` : ""}`, 1569, 46, 700, T, { renglones: 1 });
-  escribir("chetekcompara.com", 1637, 56, 900, B);
+  y += alto + 42;
+  if (lam.medio) y = escribir(lam.medio, y, 64, 700, T, { ancho: 930, alto: 1.14 }) + 32;
+  // Se lee también en la vista chica del chat: es lo más grande después de la frase.
+  escribir(CIERRE.replace(" con", "|con"), Math.max(y, 1320), 100, 900, B, { ancho: 980, alto: 1.04, renglones: 2 });
+  if (fecha) escribir(`Precios del ${fecha}`, 1590, 42, 700, T, { renglones: 1 });
+  escribir("chetekcompara.com", 1646, 56, 900, B);
   return new Promise((si, no) => c.toBlob((b) => (b ? si(b) : no(new Error("sin imagen"))), "image/jpeg", 0.9));
 }
 
@@ -154,7 +157,7 @@ export function abrir({ p, enlace, fecha, deAnuncio, contar, verTiendas, directo
 
   const antes = document.activeElement, afuera = [...document.body.children].filter((e) => !e.inert), overflow = document.documentElement.style.overflow;
   let reloj = 0, termino = 0, archivo = null, url = "", alCerrar = null;
-  const texto = `${d.mensaje} ${enlace}`;
+  const texto = `${d.mensaje} ${CIERRE} ${enlace}`;
 
   // La tienda, lo más grande que entre en la tarjeta.
   function ajustar() {
@@ -194,7 +197,7 @@ export function abrir({ p, enlace, fecha, deAnuncio, contar, verTiendas, directo
   lamina({ nombre: p.nombre, imagen: p.imagen, lam: d.lam, fecha }).then((blob) => {
     archivo = new File([blob], nombreArchivo(p), { type: "image/jpeg" });
     url = URL.createObjectURL(blob);
-    t("lamina").src = url; t("lamina").alt = [d.lam.frase, p.nombre + ".", d.lam.medio, d.lam.pregunta].join(" ").replace(/\|/g, " ");
+    t("lamina").src = url; t("lamina").alt = [d.lam.frase, p.nombre + ".", d.lam.medio, CIERRE].join(" ").replace(/\|/g, " ");
     t("espera").hidden = true; b("guardar").href = url; b("guardar").download = archivo.name;
     b("mandar").disabled = false;
     if (!puede()) { // computadora, o el navegador de adentro de Facebook e Instagram
