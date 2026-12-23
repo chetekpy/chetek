@@ -150,7 +150,7 @@ def _mismo_aire(a: Atributos, b: Atributos) -> bool:
 
 COMPARADORES = {"cel": _mismo_celular, "tv": _mismo_tv, "electro": _mismo_electro, "congelador": _mismo_congelador, "tokens": _mismo_por_tokens,
                 "aire": _mismo_aire, "audio": _mismo_audio}
-NOMBRE_TIPO_AIRE = {"split": "Split", "piso-techo": "Piso Techo", "cassette": "Cassette", "ducto": "Ducto",
+NOMBRE_TIPO_AIRE = {"split": "Split", "split-artcool": "Split Artcool", "split-windfree": "Split WindFree", "dusb": "DUSB", "piso-techo": "Piso Techo", "cassette": "Cassette", "ducto": "Ducto",
                     "portatil": "Portátil", "ventana": "Ventana", "multi-split": "Multi Split"}
 
 

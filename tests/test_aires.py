@@ -80,3 +80,58 @@ def test_codigos_distintos_no_se_juntan():
         _o("alex", "Aire Split Samsung 12000 BTU Inverter AR12CVFAMWK", 4_000_000),
     ])
     assert len(gs) == 2
+
+
+def test_inverter_que_solo_figura_en_el_codigo():
+    """Portada del 22/12: el LG Artcool de Nissei (inverter) se comparaba con los On/Off, con "5 millones de diferencia"."""
+    for t, medida in [
+        ("Aire Acondicionado LG VR242H8USRO 24.000 BTU 220v 50/60HZ - Gris", "split-artcool-inverter"),
+        ("Aire Acondicionado LG Artcool 24000 BTU Dual-Inverter C/Wifi Gris", "split-artcool-inverter"),
+        ("Aire Split LG VM182H9 18000BTU", "split-inverter"),
+        ("A.A SPLIT LG 12000 BTU CO122H1", "split-on-off"),
+        ("AIRE GW. GW-12INVS 12000BTU R32 2PZ", "split-inverter"),
+        ("AIRE GW 28000BTU GW-30INVUW R410 2PZ", "split-inverter"),
+        ("AIRE ACONDICIONADO SPLIT HAUSTEC INVERRTER 24000 BTU HASPLIT-24TI", "split-inverter"),
+        ("Carrier Split Inv. de 36.000 BTU.", "split-inverter"),
+        ("AIRE ACONDICIONADO SPLIT SAMSUNG 18.000 BTU CON KIT DE INSTALACION AR40F18C0AM/UG", "split-inverter"),
+        ("Aire Acondicionado Samsung Split Wind-Free 18.000 BTU", "split-windfree-inverter"),
+        ("AIRE ACONDICIONADO SAMSUNG SPLIT 18000 BTU INVERTER FRIO/CALOR 220V AR18BSEAMWK/ZS", "split-windfree-inverter"),
+        ("AIRE FAMA 12000BTU AF-12AL R410A 2PZ", "split-on-off"),
+        ("AIRE ACONDICIONADO SPLIT ELECTROLUX 12000 BTU ON/OFF ELSPLIT-12TC", "split-on-off"),
+    ]:
+        assert atributos(t).medida == medida, t
+
+
+def test_tipo_de_aire_que_solo_figura_en_el_codigo():
+    for t, medida in [
+        ("AIRE GW 36000BTU GW-36PTGM2 R410 2PZ", "piso-techo-on-off"),
+        ("AIRE A. GW.GW-48PTINVSM 48000BTU R410 2PZ", "piso-techo-inverter"),
+        ("AIRE A. FAMA AF-36PTHR 36000BTU 2PZ", "piso-techo-on-off"),
+        ("AIRE GOODWEATHER 60.000 BTU F/C GW-60CASM R410 3PZ", "cassette-on-off"),
+        ("AIRE A.GW. GW-24CAINVSM 24000BTU R410 3PZ", "cassette-inverter"),
+        ("AIRE A. FAMA AF-60CAHR 60000BTU 3PZ", "cassette-on-off"),
+        ("AIRE A.GW-24DUSBINV 24000BTU R410 2PZ", "dusb-inverter"),  # vale el doble que el split: aparte
+        ("AIRE GOODWEATHER 12.000 BTU SPLIT GW-12FO R410A", "split-on-off"),
+    ]:
+        assert atributos(t).medida == medida, t
+
+
+def test_lg_artcool_no_se_junta_con_los_comunes():
+    gs = agrupar([
+        _o("nissei", "Aire Acondicionado LG VR242H8USRO 24.000 BTU 220v 50/60HZ - Gris", 9_823_000),
+        _o("tupi", "AIRE ACONDICIONADO LG SPLIT 24000 BTU INVERTER FRIO/CALOR 220V VR242H8", 6_790_000),
+        _o("visuar", "Aire Acondicionado LG 24000 BTU ON/OFF", 4_470_000),
+        _o("olier", "Aire Split LG VX242H4 24000 BTU Inverter Bst", 5_200_000),
+        _o("hogarfeliz", "Aire LG 24000 BTU Dual-Inverter C/Wifi", 4_895_000),
+    ])
+    assert {g.nombre: sorted(g.tiendas) for g in gs} == {
+        "Aire LG Split Artcool 24000 BTU Inverter": ["nissei", "tupi"],
+        "Aire LG Split 24000 BTU On/Off": ["visuar"],
+        "Aire LG Split 24000 BTU Inverter": ["hogarfeliz", "olier"],
+    }
+
+
+def test_marca_del_titulo_manda_en_aires():
+    """Alemania Cell cargó un Midas con la marca Carrier."""
+    assert atributos("Acondicionador De Aire Split Midas 18000Btu", "CARRIER").marca == "midas"
+    assert atributos("Aire Acondicionado Split 18000 BTU", "Carrier").marca == "carrier"
