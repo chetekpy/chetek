@@ -8,6 +8,7 @@ import pytest
 from chetek.collectors import megaelectronicos as m, tupi
 from chetek.http import BloqueadoError
 from chetek.models import Oferta
+from chetek.report import bancos_cuota_minima
 
 F = Path(__file__).parent / "fixtures"
 LISTADO = (F / "megaelectronicos_listado.html").read_text(encoding="utf-8")
@@ -21,7 +22,19 @@ def test_listado_precio_tachado_y_lo_que_no_entra():
     o = ofertas["1557572"]
     assert (o.titulo, o.precio_contado, o.precio_lista, o.en_stock) == ("Celular realme C85 Dual SIM 256GB/8GB RAM", 1666750, 1695938, True)
     assert o.url.startswith(f"{B}/producto/1557572/") and o.imagen.startswith("https://resource.megaeletronicos.com/uploads/Product/")
-    assert o.planes == []  # no publica cuotas por producto: no se inventan
+    assert o.planes == []  # el listado no trae cuotas: salen de la ficha
+
+
+def test_cuotas_de_banco_como_las_publica():
+    o = m.parsear_ficha(FICHA)
+    assert [(p.n_cuotas, p.monto_cuota, p.tipo) for p in o.planes] == [
+        (12, 75797, "tarjeta"), (18, 50531, "tarjeta"), (24, 37898, "tarjeta")]
+    assert o.nota_cuotas == "Sin intereses con tarjeta: 24 cuotas (Continental); 18 cuotas (Basa, Interfisa); 12 cuotas (Atlas, GNB)"
+    assert bancos_cuota_minima(o) == "Continental"
+    # se lee lo publicado, aunque no dé la división; y con intereses no entra como "sin intereses"
+    assert m.parsear_ficha(FICHA.replace("37.898", "40.000")).planes[-1].monto_cuota == 40000
+    assert m.parsear_ficha(FICHA.replace("Sin intereses (Dinelco)", "Con intereses")).planes[-1].n_cuotas == 18
+    assert m.parsear_ficha(FICHA.replace("Sin intereses", "Con intereses")).nota_cuotas is None
 
 
 def test_ficha_usa_el_precio_por_unidad():
@@ -63,8 +76,8 @@ def test_fichas_solo_lo_que_comparamos():
 
 class _Tienda:
     """Un listado de una página por sección, un sitemap y una ficha."""
-    def __init__(self, bloquea=None):
-        self.bloquea, self.pedidos = bloquea, []
+    def __init__(self, bloquea=None, falla=False):
+        self.bloquea, self.falla, self.pedidos = bloquea, falla, []
 
     def _get_raw(self, url, headers=None):
         self.pedidos.append(url)
@@ -73,6 +86,10 @@ class _Tienda:
         if "sitemap" in url:
             return _mapa("speaker-jbl-charge-6-45-watts").encode()
         if "/producto/" in url:
+            if "1557572" in url:
+                if self.falla:
+                    raise OSError("se cortó")
+                return FICHA.replace("1711127", "1557572").replace("Speaker JBL Charge 6 45 watts RMS con Bluetooth", "Celular realme C85 256GB").encode()
             return FICHA.encode()
         return LISTADO.replace("?page=2", "").encode() if "celular" in url else b""
 
@@ -85,8 +102,16 @@ def test_lee_listados_y_fichas_y_si_bloquea_corta():
         list(m.recolectar_sitio(_Tienda("/producto/"), "megaelectronicos", B, {"celulares", "audio"}))
 
 
+def test_lo_del_listado_toma_las_cuotas_de_su_ficha():
+    leer = lambda t: next(m.recolectar_sitio(t, "megaelectronicos", B, {"celulares"}))
+    o = leer(_Tienda())
+    assert (o.titulo, o.precio_contado, o.precio_lista, len(o.planes)) == ("Celular realme C85 Dual SIM 256GB/8GB RAM", 909563, 1695938, 3)
+    o = leer(_Tienda(falla=True))  # sin la ficha queda el contado del listado
+    assert (o.precio_contado, o.precio_lista, o.planes) == (1666750, 1695938, [])
+
+
 def test_ida_y_vuelta_por_el_archivo_y_vence(monkeypatch):
-    ofertas = m.parsear_listado(LISTADO)
+    ofertas = m.parsear_listado(LISTADO) + [m.parsear_ficha(FICHA)]
     texto = m.a_texto(ofertas, date(2026, 12, 24))
     assert m.desde_texto(texto, "megaelectronicos", date(2026, 12, 28)) == ofertas
     assert m.desde_texto(texto, "megaelectronicos", date(2026, 12, 29)) == []

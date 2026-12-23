@@ -1,7 +1,7 @@
 """Recolector para Mega Electrónicos (megaelectronicos.com.py). Agregada el 23/12/2026.
 
 - /celular y /electroportatiles son listados con nombre, precio, precio tachado y stock en cada tarjeta (45 por página,
-  `?page=N`): 14 páginas en vez de unas 600 fichas.
+  `?page=N`). No traen las cuotas: se abre también la ficha de cada producto.
 - Lo demás (televisores, audio, aires, cocinas) sale de las fichas /producto/<código>/<nombre>, elegidas por el nombre
   que trae la dirección en sitemap.xml. Cada ficha trae el precio por unidad en datos estructurados (ld+json); el
   "Mayorista desde 5 un." no está ahí y no se usa.
@@ -9,7 +9,8 @@
   otra página responde así, se corta la lectura y se avisa: no se intenta pasarlo.
 - La tienda no deja entrar a GitHub (403 hasta en robots.txt, 23/12/2026): la lee la PC a la par de Tupi
   (herramientas/tupi_pc.py) y la sube a la rama `datos`. GitHub solo lee ese archivo; no le golpea la puerta a la tienda.
-- Cuotas: solo con tarjeta de banco y sin monto por producto (/convenios). No se inventa: entra con precio al contado.
+- Cuotas: solo con tarjeta de banco. La ficha publica el monto por banco, sin intereses ("24x Gs. 84.953 Banco Continental"):
+  se lee ese monto, no se calcula, y se guarda como tarjeta (igual que Visuar y Nissei), nunca como crédito de la tienda.
 
 Queda afuera: reacondicionados (CPO, SWAP), cajas dañadas o abiertas y lo que anda solo con 110/127 V.
 """
@@ -25,13 +26,13 @@ from datetime import date, timedelta
 from typing import Iterator
 
 from ..http import BloqueadoError
-from ..models import Oferta
+from ..models import Oferta, PlanCuotas
 from ..normalize import atributos
 from .base import a_entero
 from .tupi import DIAS_VIGENCIA, leer_archivo_datos
 
 ARCHIVO_DATOS = "megaelectronicos/precios.csv"
-COLUMNAS = ["fecha", "codigo", "titulo", "enlace", "contado", "antes", "stock", "marca", "imagen"]
+COLUMNAS = ["fecha", "codigo", "titulo", "enlace", "contado", "antes", "cuotas", "nota_cuotas", "stock", "marca", "imagen"]
 
 LISTADOS = ("celular", "electroportatiles")
 MAX_PAGINAS = 30
@@ -67,11 +68,12 @@ def limpiar_titulo(titulo: str) -> str:
     return re.sub(r"\s+", " ", t).strip(" -")
 
 
-def _oferta(codigo, titulo, url, precio, lista=None, stock=True, marca=None, imagen=None) -> Oferta | None:
+def _oferta(codigo, titulo, url, precio, lista=None, stock=True, marca=None, imagen=None,
+            planes=(), nota=None) -> Oferta | None:
     if not (titulo and precio) or NO_COMPARABLE_RE.search(titulo) or solo_110(titulo):
         return None
     return Oferta(tienda="megaelectronicos", sku_tienda=codigo, titulo=limpiar_titulo(titulo), url=url, precio_contado=precio,
-                  precio_lista=lista if lista and lista > precio else None, marca=marca, en_stock=stock, imagen=imagen, planes=[])
+                  precio_lista=lista if lista and lista > precio else None, marca=marca, en_stock=stock, imagen=imagen, planes=list(planes), nota_cuotas=nota)
 
 
 def parsear_listado(pagina: str) -> list[Oferta]:
@@ -95,6 +97,21 @@ def parsear_listado(pagina: str) -> list[Oferta]:
     return salida
 
 
+def cuotas_banco(pagina: str) -> tuple[list[PlanCuotas], str | None]:
+    """Las cuotas sin intereses que la ficha publica por banco, y la nota con los bancos en el formato de Nissei."""
+    montos: dict[int, int] = {}
+    bancos: dict[int, list[str]] = {}
+    for n, monto, texto in re.findall(r">\s*(\d+)x\s*</span>\s*<span[^>]*>\s*Gs\.\s*([\d.]+)\s*</span>\s*</div>\s*<p[^>]*title=\"([^\"]+)\"", pagina):
+        banco, _, detalle = html.unescape(texto).partition(" · ")
+        n, monto = int(n), a_entero(monto)
+        if n < 2 or not monto or "sin inter" not in detalle.lower() or montos.setdefault(n, monto) != monto:
+            continue
+        bancos.setdefault(n, []).append(re.sub(r"^banco\s+", "", banco.strip(), flags=re.I))
+    planes = [PlanCuotas(n, montos[n], "tarjeta") for n in sorted(bancos)]
+    nota = "; ".join(f"{n} cuotas ({', '.join(bancos[n])})" for n in sorted(bancos, reverse=True))
+    return planes, f"Sin intereses con tarjeta: {nota}" if planes else None
+
+
 def parsear_ficha(pagina: str) -> Oferta | None:
     for bloque in re.findall(r"<script[^>]*ld\+json[^>]*>(.*?)</script>", pagina, re.S):
         try:
@@ -105,9 +122,10 @@ def parsear_ficha(pagina: str) -> Oferta | None:
             of = d.get("offers") if isinstance(d, dict) and d.get("@type") == "Product" else None
             if not isinstance(of, dict) or of.get("priceCurrency") != "PYG" or "NewCondition" not in of.get("itemCondition", "NewCondition"):
                 continue
+            planes, nota = cuotas_banco(pagina)
             return _oferta(str(d.get("sku")), _texto(d.get("name") or ""), of.get("url"), a_entero(float(of.get("price") or 0)),
                            stock="InStock" in of.get("availability", ""), marca=(d.get("brand") or {}).get("name"),
-                           imagen=(d.get("image") or [None])[0])
+                           imagen=(d.get("image") or [None])[0], planes=planes, nota=nota)
     return None
 
 
@@ -131,28 +149,36 @@ def _bajar(cliente, url: str) -> str:
 def recolectar_sitio(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
     """Lee la tienda (desde la PC). Si bloquea, corta con BloqueadoError: una lectura a medias no se sube."""
     vistos: set[str] = set()
-    n = 0
+    pendientes: list[tuple[str, Oferta | None]] = []
     for seccion in LISTADOS:
         for pag in range(1, MAX_PAGINAS + 1):
             pagina = _bajar(cliente, f"{base}/{seccion}" + (f"?page={pag}" if pag > 1 else ""))
             for o in parsear_listado(pagina):
                 if o.sku_tienda in vistos or atributos(o.titulo).categoria not in categorias:
                     continue
-                yield o
-                n += 1
-                if limite and n >= limite:
-                    return
+                pendientes.append((o.url, o))
+                if limite and len(pendientes) >= limite:
+                    break
             vistos.update(re.findall(r"Cód:\s*(\d+)", pagina))
-            if not re.search(rf"[?&;]page={pag + 1}\b", pagina):
+            if limite and len(pendientes) >= limite or not re.search(rf"[?&;]page={pag + 1}\b", pagina):
                 break
-    for url in fichas(_bajar(cliente, f"{base}/sitemap.xml"), categorias, vistos):
+    if not limite or len(pendientes) < limite:
+        pendientes += [(u, None) for u in fichas(_bajar(cliente, f"{base}/sitemap.xml"), categorias, vistos)]
+    n = 0
+    for url, del_listado in pendientes:
         try:
             o = parsear_ficha(_bajar(cliente, url))
         except BloqueadoError:
             raise
         except Exception as e:  # una ficha caída no corta el resto
             print(f"  [{tienda}] error en {url}: {e}")
-            continue
+            o = None
+        if del_listado:  # el precio tachado se toma del listado; si la ficha falló, queda el contado del listado
+            if o:
+                o.titulo = del_listado.titulo  # en la ficha, el nombre viene sin las barras ("256GB 8GB")
+                if (del_listado.precio_lista or 0) > o.precio_contado:
+                    o.precio_lista = del_listado.precio_lista
+            o = o or del_listado
         if o and atributos(o.titulo, o.marca).categoria in categorias:
             yield o
             n += 1
@@ -166,7 +192,7 @@ def a_texto(ofertas, fecha: date) -> str:
     w.writerow(COLUMNAS)
     for o in ofertas:
         w.writerow([fecha.isoformat(), o.sku_tienda, o.titulo, o.url, o.precio_contado, o.precio_lista or "",
-                    "si" if o.en_stock else "", o.marca or "", o.imagen or ""])
+                    " ".join(f"{p.n_cuotas}x{p.monto_cuota}" for p in o.planes), o.nota_cuotas or "", "si" if o.en_stock else "", o.marca or "", o.imagen or ""])
     return buf.getvalue()
 
 
@@ -175,7 +201,9 @@ def desde_texto(texto: str, tienda: str, hoy: date | None = None) -> list[Oferta
     limite = (hoy or date.today()) - timedelta(days=DIAS_VIGENCIA)
     return [Oferta(tienda=tienda, sku_tienda=f["codigo"], titulo=f["titulo"], url=f["enlace"], precio_contado=int(f["contado"]),
                    precio_lista=int(f["antes"]) if f["antes"] else None, marca=f["marca"] or None,
-                   en_stock=f["stock"] == "si", imagen=f["imagen"] or None, planes=[])
+                   en_stock=f["stock"] == "si", imagen=f["imagen"] or None,
+                   planes=[PlanCuotas(int(n), int(m), "tarjeta") for n, m in re.findall(r"(\d+)x(\d+)", f["cuotas"])],
+                   nota_cuotas=f["nota_cuotas"] or None)
             for f in csv.DictReader(io.StringIO(texto)) if date.fromisoformat(f["fecha"]) >= limite]
 
 
