@@ -151,6 +151,14 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
   `canonical`; los títulos de categorías y productos son más cortos (se ven desde la siguiente recolección).
   `tests/test_seo.py` falla si una página que Google puede leer pierde el título de hasta 60 caracteres o la
   descripción, o si la portada pierde el `<h1>` o el `canonical`.
+- **22/12/2026, mejoras para Google:**
+  - Los celulares de Apple se llaman "iPhone 16 128GB" (antes, "Apple 16 128GB"). Las direcciones que ya existían no cambian
+    (`/p/apple-16-128gb/`); un iPhone nuevo estrena la suya con "iphone". El buscador encuentra con los dos nombres.
+  - Cada categoría enlaza a **todos** sus productos: 80 fichas con la cuota y, abajo, una lista corta con el resto.
+    `python herramientas/revisar_enlaces.py CARPETA_DATOS` tiene que dar 0 productos sin enlace.
+  - Una dirección que no existe responde 404 con `web/404.html` (buscador y categorías). `/precios/` a secas va a la portada.
+  - Datos estructurados: migas de pan, lista de productos en las categorías y, en los productos sin cuota propia, el contado
+    "desde" que ya se ve. En los que tienen cuota no se pone el contado, porque pide registro.
 - Pendiente: en la portada y en cada producto la comparación se dibuja con JavaScript, así que Google lee poco de esas
   páginas (las de `/cuotas/` sí son texto fijo). La portada todavía no tiene imagen para compartir (`og:image`).
 

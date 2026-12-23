@@ -1,2 +1,5 @@
 # 21/12/2026: las categorías pasaron de /cuotas/ a /precios/.
 /cuotas/* /precios/:splat 301
+# 22/12/2026: con 404.html, /precios/ a secas (y /cuotas/, que redirige ahí) daría error: va a la portada.
+/precios / 302
+/precios/ / 302
