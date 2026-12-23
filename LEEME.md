@@ -131,6 +131,8 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
   los datos se pasan a una tienda solo si la persona pide comprar o consultar un crédito ahí. **Amplía el uso:** a quien figure
   con v6 o anterior en la planilla hay que pedirle permiso antes de pasar sus datos a una tienda. El formulario de Meta sigue
   anotando v6 (`POLITICA_FORM`) hasta que se arme uno nuevo.
+- Desde el 23/12/2026 (política **v8**) explica que el permiso se da al tocar el botón del formulario (ya no hay casilla) y que el
+  teléfono recuerda en qué productos ya se vio la tienda. No amplía el uso de los datos: nadie tiene que aceptar de nuevo.
 - **Llegada desde un correo** (17/12/2026): `?registro=1&n=<nombre y apellido>&ref=correo-<tanda>-<código>` abre el
   registro enseguida con el nombre ya escrito; la persona solo pone su celular y toca el botón (la aceptación sigue
   debajo del botón, sin casilla). `n` y `registro` se borran de la dirección. Imagen del correo:
@@ -220,9 +222,18 @@ Hacer la **app para el usuario final**: una aplicación donde cualquier persona 
 - **La revelación y "Compartir mi caso"** están en `web/caso.js`. La revelación sale en cada producto (2,4 segundos la primera, 1,5 las siguientes; se saltea tocando). Mientras está abierta, la página de atrás se esconde y toma su color, para que en iPhone no asome detrás de la hora y de la barra de Safari. La imagen se dibuja en el teléfono, sin tienda ni precio al contado; el enlace lleva `?ref=caso`.
 - **Olfita inspectora:** es el títere de las redes pasado a dibujo web con `herramientas/olfita-web/`. La misma en portada, producto, registro, revelación e imagen del caso.
 - **Movimientos** (`app.js`, "movimientos"): olfatea al abrir la portada, sale a buscar cuando la persona elige un producto (3,5 segundos la primera vez de la visita, 2 después; se saltea tocando) y se balancea lo más bajo. Al llegar de una publicación o un anuncio no hay espera: solo pasa por encima. Si algún día se consulta el producto en el momento, la consulta va en `esperar(p, consulta)`. Uno por vez, sin repetirse, y ninguno con movimiento reducido. Las etiquetas no llevan datos.
+- **Al tocar `config.js`, `datos.js`, `app.js`, `caso.js` o `chetek.css`, correr `python herramientas/version_web.py`.** El navegador guarda esos archivos 4 horas; la marca `?v=` hace que todos carguen la versión nueva. `tests/test_version_web.py` avisa si falta.
 - `datos.js` lee las listas de a pedacitos: de un tirón congelaban unos 4 segundos un teléfono económico.
 - **Computadora:** desde 1.000 px la página usa hasta 1.240 px de contenido, con los mismos bordes en todas las secciones (final de `chetek.css`). El celular no pasa por esas reglas. La revelación y el registro siguen chicos a propósito.
 - **¿Cuotas o contado?** Antes de destapar la tienda se pregunta "¿Dónde está más barato?". La revelación y el caso hablan de lo elegido (`leer()` en `caso.js`). Se pregunta siempre que estén las dos, aunque gane la misma tienda. No se guarda en la planilla.
 - **Cada producto se destapa con un toque**, también para quien ya se registró (no se le piden los datos de nuevo). Lo destapado queda abierto y se recuerda solo en el teléfono (`chetek_destapados_v1`), hasta que cambia la fecha de los precios. `seVe(p)` en `app.js` decide si se muestra. Sin stock en ninguna tienda no hay revelación: alcanza con el registro.
 - "Casi lo mismo": hasta 3% y hasta Gs. 50.000, en lo que eligió (`PAREJO` en `caso.js`). En cuotas, solo si todas dan la misma cantidad.
 - `web/functions/foto.js` trae la foto de la tienda para esa imagen (Cloudflare, plan gratis). Si se suma una tienda, agregar ahí de dónde salen sus fotos; si falta, la imagen sale sin foto.
+
+### Volver a la página anterior (la del 23/12/2026 a la mañana)
+1. En una rama nueva desde `main`: `git revert -m 1 <merge de la página nueva>`.
+2. En `web/index.html`, pedir los archivos con una marca nueva, para que nadie use el `app.js` guardado de la página nueva: `config.js?v=vuelta`, `datos.js?v=vuelta`, `app.js?v=vuelta` y `estilo.css?v=vuelta`.
+3. PR y unir. `publicar-web.yml` la publica solo: unos 2 o 3 minutos desde que se une.
+4. Si ya hubo una recolección con el diseño nuevo (la primera es la del 25/12), rehacer también las páginas de producto en la rama `datos`: `python herramientas/paginas_producto.py <carpeta de datos>`. Si no, siguen con el diseño nuevo hasta la recolección siguiente.
+
+Los registros no se tocan: la planilla y la marca del teléfono son las mismas en las dos versiones.
