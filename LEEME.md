@@ -1,6 +1,6 @@
 # Chetek: comparador de precios de Paraguay
 
-Copia del código actualizada el 03/12/2026 (igual a GitHub ese día; los datos de `datos/` son del 01/12). Esta copia no se actualiza sola: para tener los datos nuevos hay que volver a bajarla de GitHub.
+Esta es la única versión de este archivo (al día al 23/12/2026). Las carpetas `codigo` y `datos` de la computadora son copias y no se actualizan solas: lo vigente está en GitHub.
 
 ## ¿Qué es Chetek?
 
@@ -95,7 +95,7 @@ precio. Si la tienda no informa el stock (campo vacío), se toma como disponible
 dato para compararlas (marca, almacenamiento, medida o BTU), con la tienda y el título. El 08/12 eran 2.821, casi
 todas muebles sin marca.
 
-En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el reporte agrupa 355 productos que se venden en 2 o más tiendas.
+Al 23/12/2026 hay 29.056 ofertas de 27 tiendas y 2.532 productos que se venden en 2 o más tiendas.
 
 ## Cuándo se recolectan los precios
 
@@ -168,7 +168,7 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
   - Datos estructurados: migas de pan, lista de productos en las categorías y, en los productos sin cuota propia, el contado
     "desde" que ya se ve. En los que tienen cuota no se pone el contado, porque pide registro.
 - Pendiente: en la portada y en cada producto la comparación se dibuja con JavaScript, así que Google lee poco de esas
-  páginas (las de `/cuotas/` sí son texto fijo). La portada todavía no tiene imagen para compartir (`og:image`).
+  páginas (las de `/precios/` sí son texto fijo). La portada todavía no tiene imagen para compartir (`og:image`).
 
 ## Relación con WorkIN
 
@@ -183,7 +183,9 @@ Chetek y WorkIN son **proyectos separados**. WorkIN solo **lee** los precios de 
 
 ## Redes (Facebook e Instagram)
 
-**Desde el 14/12/2026 el agente de redes está apagado.** Las publicaciones se cargan a mano desde el navegador (Business Suite para Facebook e Instagram, TikTok Studio, YouTube Studio): una pieza por día (memes locales, "¡BAJÓ!" con fecha, listas para guardar), con fotos reales de los productos y Olfita y Lupi como las que buscan ofertas, nunca las que compran. Cada video va a las cuatro redes. Antes de publicar se verifican en vivo los precios que muestra la pieza.
+**Desde el 14/12/2026 el agente de redes está apagado.** Las publicaciones se cargan a mano desde el navegador (Business Suite para Facebook e Instagram, TikTok Studio, YouTube Studio), programadas en cada red. Desde el 21/12 son "Olfita, inspectora de precios". Los videos van a las cuatro redes, salvo las historias marcadas solo para YouTube y TikTok; las imágenes no van a YouTube. Siempre con fotos reales de los productos, nunca outlet ni últimas unidades. Antes de publicar se verifican en vivo los precios que muestra la pieza.
+
+Desde el 23/12/2026 las cuatro redes tienen la misma foto, texto y portada (Olfita inspectora). Las piezas usan esa plantilla desde el 26/12 y cierran con "Buscá Olfita en Google".
 
 Lo que sigue describe cómo funcionaba el agente (`redes-agente.yml`), del 05/12/2026 (PR #64) al 14/12/2026:
 
@@ -217,7 +219,7 @@ Hacer la **app para el usuario final**: una aplicación donde cualquier persona 
 ### Página nueva (23/12/2026)
 - Diseño en `web/chetek.css`; portada `web/index.html`, pantalla y registro `web/app.js`. Las páginas por categoría, la política y la de error siguen con `web/estilo.css`.
 - `p/<producto>/` usa las partes de la portada marcadas con `<!--nombre-->`: se tocan una sola vez, en `web/index.html`. Las páginas hechas antes se ponen al día solas al abrirlas.
-- **"¿Lo viste en redes?"** es `/visto`, para el enlace del perfil (`/visto?ref=instagram`). Sale de `web/visto.json`: al programar una pieza, sumar una línea con fecha, hora y productos (el nombre que va en `p/<producto>/`). Antes de esa hora no se muestra.
+- **"¿Lo viste en redes?"** es `/visto`, para el enlace del perfil (`/visto?ref=instagram`). Sale de `web/visto.json`: al programar una pieza, sumar una línea con fecha, hora y productos (el nombre que va en `p/<producto>/`). Antes de esa hora no se muestra. Aparece sola a esa hora: si la pieza se frena o cambia de producto, corregir también esta lista.
 - Publicación de un producto: `/p/<producto>/?ref=<red>`. De varios: `/visto?p=<producto>,<producto>&ref=<red>`.
 - "¿Ya te dieron un precio?" se ve solo con registro: probando números se adivina el contado.
 - **La revelación y "Compartir mi caso"** están en `web/caso.js`. La revelación sale en cada producto (2,4 segundos la primera, 1,5 las siguientes; se saltea tocando). Mientras está abierta, la página de atrás se esconde y toma su color, para que en iPhone no asome detrás de la hora y de la barra de Safari. La imagen se dibuja en el teléfono, sin tienda ni precio al contado; el enlace lleva `?ref=caso`.
@@ -225,6 +227,9 @@ Hacer la **app para el usuario final**: una aplicación donde cualquier persona 
 - **Movimientos** (`app.js`, "movimientos"): olfatea al abrir la portada, sale a buscar cuando la persona elige un producto (3,5 segundos la primera vez de la visita, 2 después; se saltea tocando) y se balancea lo más bajo. Al llegar de una publicación o un anuncio no hay espera: solo pasa por encima. Si algún día se consulta el producto en el momento, la consulta va en `esperar(p, consulta)`. Uno por vez, sin repetirse, y ninguno con movimiento reducido. Las etiquetas no llevan datos.
 - **Al tocar `config.js`, `datos.js`, `app.js`, `caso.js` o `chetek.css`, correr `python herramientas/version_web.py`.** El navegador guarda esos archivos 4 horas; la marca `?v=` hace que todos carguen la versión nueva. `tests/test_version_web.py` avisa si falta.
 - `datos.js` lee las listas de a pedacitos: de un tirón congelaban unos 4 segundos un teléfono económico.
+- **Formulario dentro de Facebook e Instagram:** ahí el navegador deja menos alto. Solo en esos dos, el registro se achica (clase `justa`) para que el botón y "Ahora no" se vean sin deslizar.
+- **Textos sobre los precios:** la fecha y "confirmá siempre en la tienda", sin decir de dónde salen. Si cambia un texto de las páginas de productos o categorías, correr "Recolección semanal" con **rehacer**.
+- **Páginas internas:** los botones para leer Tupi y Chacomer, `/redes`, `/reporte/comparacion`, `/historial/` y `/tupi/` llevan a la portada (`web/_redirects`). Los botones se abren desde la computadora, en `web/tupi-boton.html` y `web/chacomer-boton.html`.
 - **Computadora:** desde 1.000 px la página usa hasta 1.240 px de contenido, con los mismos bordes en todas las secciones (final de `chetek.css`). El celular no pasa por esas reglas. La revelación y el registro siguen chicos a propósito.
 - **¿Cuotas o contado?** Antes de destapar la tienda se pregunta "¿Dónde está más barato?". La revelación y el caso hablan de lo elegido (`leer()` en `caso.js`). Se pregunta siempre que estén las dos, aunque gane la misma tienda. No se guarda en la planilla.
 - **Cada producto se destapa con un toque**, también para quien ya se registró (no se le piden los datos de nuevo). Lo destapado queda abierto y se recuerda solo en el teléfono (`chetek_destapados_v1`), hasta que cambia la fecha de los precios. `seVe(p)` en `app.js` decide si se muestra. Sin stock en ninguna tienda no hay revelación: alcanza con el registro.
