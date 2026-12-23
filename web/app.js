@@ -8,7 +8,7 @@
       const doc = new DOMParser().parseFromString(await (await fetch("/index.html")).text(), "text/html"), de = (id) => doc.getElementById(id);
       if (!de("caso")) throw new Error("sin portada");
       const viejo = document.querySelector('link[href$="estilo.css"]');
-      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=e28580f4" });
+      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=abccf115" });
       await new Promise((listo) => { css.onload = css.onerror = listo; document.head.append(css); });
       if (viejo) viejo.remove();
       const barra = document.createElement("div"), main = document.createElement("main"), hero = de("hero");
@@ -21,9 +21,9 @@
     } catch { return; } // queda la página vieja, con su precio y sus enlaces
   }
   // El navegador guarda los archivos 4 horas: en una página p/<slug>/ hecha antes puede venir un datos.js viejo.
-  const VERSION = "e28580f4"; // la pone herramientas/version_web.py
+  const VERSION = "abccf115"; // la pone herramientas/version_web.py
   if (!window.ChetekDatos || ChetekDatos.version !== VERSION) await new Promise((listo) => {
-    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=e28580f4", onload: listo, onerror: listo }));
+    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=abccf115", onload: listo, onerror: listo }));
   });
   const D = window.ChetekDatos, CFG = window.CHETEK || {};
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -86,6 +86,28 @@
       sessionStorage.setItem("chetek_paso_" + paso, "1");
     } catch { return; }
     fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams({ tipo: "paso", paso, origen }) }).catch(() => {});
+  }
+
+  // Cuántas veces se tocó el enlace de cada tienda: solo tienda, categoría y si ahí estaba la cuota o el contado más bajo.
+  // Ni producto, ni origen, ni nada de la persona. Una vez por producto y tienda en cada visita.
+  // No cuenta copias de prueba (otra dirección) ni los teléfonos del equipo: se marcan una vez abriendo /?equipo=1, y
+  // /?equipo=0 los desmarca. El parámetro se borra de la dirección, para no pasarlo al compartir.
+  if (/^[01]$/.test(params.get("equipo") || "")) {
+    try { params.get("equipo") === "1" ? localStorage.setItem("chetek_equipo", "1") : localStorage.removeItem("chetek_equipo"); } catch {}
+    const limpia = new URLSearchParams(location.search);
+    limpia.delete("equipo");
+    history.replaceState(null, "", location.pathname + (limpia.toString() ? "?" + limpia : "") + location.hash);
+  }
+  function contarSalida(p, o) {
+    try {
+      if (!CFG.REGISTRO_URL || ROBOT || location.origin !== CFG.SITIO_URL || localStorage.getItem("chetek_equipo")) return;
+      const clave = "chetek_salida_" + p.nombre + "|" + o.tienda;
+      if (sessionStorage.getItem(clave)) return;
+      sessionStorage.setItem(clave, "1");
+      const { cuota, contado } = gana(p, o);
+      fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", keepalive: true,
+        body: new URLSearchParams({ tipo: "salida", tienda: o.tienda, categoria: p.categoria, cuota: cuota ? "si" : "no", contado: contado ? "si" : "no" }) }).catch(() => {});
+    } catch {} // el enlace lo abre el navegador: si esto falla, no se entera nadie
   }
 
   // "Entró" se cuenta cuando la persona toca, desliza o escribe, o tiene la página a la vista 5 segundos seguidos:
@@ -244,17 +266,23 @@
     return contado + caja("En cuotas", "", "Sin precio en cuotas", "");
   }
 
+  // En qué gana esa oferta. Con una sola tienda no hay comparación: no gana nadie.
+  function gana(p, o) {
+    if (p.unica || !o.vale) return { cuota: false, contado: false };
+    return { cuota: !!p.cuotaGancho && montoCuota(o) === p.cuotaGancho.monto, contado: o.contado === p.mejorContado.contado };
+  }
+
   function tabla(p) {
     // Resaltado: el contado y la cuota más bajos. Sin stock, outlet y últimas unidades no ganan, y lo dicen.
     const montos = p.ofertas.filter((o) => o.vale).map(montoCuota).filter((x) => x != null);
     const minC = montos.length ? Math.min(...montos) : null;
     const marca = (gana, txt) => (gana ? `<mark>${txt}</mark>` : txt);
-    return "<tr><th>Tienda</th><th>Al contado</th><th>Por mes</th></tr>" + p.ofertas.map((o) => {
+    return "<tr><th>Tienda</th><th>Al contado</th><th>Por mes</th></tr>" + p.ofertas.map((o, i) => {
       const aviso = o.sinStock ? "Sin stock" : o.aviso;
       const cuota = o.conTarjeta ? `<small>${nCuotas(o)} cuotas<br>con tarjeta${o.bancos ? " " + esc(D.listaO(o.bancos)) : ""}</small>`
         : montoCuota(o) != null ? marca(o.vale && montoCuota(o) === minC, num(montoCuota(o))) + `<small>${nCuotas(o)} cuotas</small>` : "<small>Sin cuotas</small>";
       const gana = o.vale && (minC != null && eligio(p) !== "contado" ? montoCuota(o) === minC : o.contado === p.mejorContado.contado);
-      return `<tr${gana ? ' class="baja"' : ""}><td><a href="${esc(o.url)}" target="_blank" rel="noopener nofollow">${esc(o.tiendaNombre)}</a>${aviso ? `<small><b>${esc(aviso)}</b></small>` : ""}</td>
+      return `<tr${gana ? ' class="baja"' : ""}><td><a href="${esc(o.url)}" data-i="${i}" target="_blank" rel="noopener nofollow">${esc(o.tiendaNombre)}</a>${aviso ? `<small><b>${esc(aviso)}</b></small>` : ""}</td>
         <td>${marca(o.vale && o.contado === p.mejorContado.contado, num(o.contado))}</td><td>${cuota}</td></tr>`;
     }).join("");
   }
@@ -269,7 +297,7 @@
   const eligio = (p) => ELEGIDO.get(p.id) || DESTAPADOS.get(p.nombre) || undefined;
   const deAnuncio = (p) => DESDE_ANUNCIO && p === FIJO && !!p.cuotaGancho;
   const sePregunta = (p) => p.conStock && !!p.cuotaGancho && !deAnuncio(p);
-  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=e28580f4").then((m) => (CASO = m)).catch(() => (trayendo = null)));
+  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=abccf115").then((m) => (CASO = m)).catch(() => (trayendo = null)));
   function abrirCaso(p, directo, corta) {
     return !!CASO && CASO.abrir({
       p, directo, corta, fecha: fechaPrecios ? D.fechaLinda(fechaPrecios) : "", enlace: (CFG.SITIO_URL || location.origin) + enlace(p, "caso"),
@@ -638,6 +666,10 @@
       if (!b || !p) return;
       ELEGIDO.set(p.id, b.dataset.como);
       (registrado() ? destapar : abrirRegistro)(p);
+    });
+    for (const ev of ["click", "auxclick"]) $("lista").addEventListener(ev, (e) => {
+      const a = e.button < 2 && e.target.closest("a[data-i]");
+      if (a && P) contarSalida(P, P.ofertas[a.dataset.i]);
     });
     $("todas").addEventListener("toggle", () => {
       if (!$("todas").open || !P || !seVe(P)) return;

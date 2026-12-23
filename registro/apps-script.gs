@@ -15,6 +15,15 @@ const COLUMNAS = ["Fecha", "Nombre", "Celular", "WhatsApp", "Quiere alertas", "A
 const HOJA_PASOS = "Embudo";
 const COLUMNAS_PASOS = ["Fecha", "Llegó desde", "Entraron", "Abrieron el formulario", "Enviaron el formulario"];
 const PASOS = ["visita", "formulario", "envio"];
+// Toques al enlace de cada tienda, por día. Números, sin datos de personas. Solo tiendas y categorías conocidas: lo demás
+// se ignora. Al sumar una tienda en chetek/tiendas.py, sumarla también acá (una prueba lo controla).
+const HOJA_SALIDAS = "Salidas";
+const COLUMNAS_SALIDAS = ["Fecha", "Tienda", "Categoría", "Era la cuota más baja", "Era el contado más bajo", "Toques al enlace"];
+const TIENDAS_SALIDAS = ["bristol", "gonzalito", "alex", "electroban", "gonzalezgimenez", "olier", "suenolar", "koala", "nissei", "inverfin",
+  "chacomer", "electrojet", "tupi", "electromax", "wilmar", "rubendario", "gohome", "bigcenter", "mecal", "universo", "pits", "visuar",
+  "centralshop", "hogarfeliz", "shoppingchina", "alemaniacell", "reimpex", "megaelectronicos"];
+const CATEGORIAS_SALIDAS = ["celulares", "televisores", "heladeras", "congeladores", "cocinas", "pequenos", "lavarropas", "aires", "motos",
+  "sommiers", "muebles", "audio"];
 // "Seguir con Google": mismo ID de cliente que GOOGLE_CLIENT_ID en web/config.js.
 const GOOGLE_CLIENT_ID = "232041332201-e4pk7iac2i81650v44f000lvv0vj0g8t.apps.googleusercontent.com";
 
@@ -23,6 +32,7 @@ function doPost(e) {
   const cel = String(p.celular || "").replace(/\D/g, "");
   if (p.tipo === "vista") return anotarVista(p, cel);
   if (p.tipo === "paso") return contarPaso(p);
+  if (p.tipo === "salida") return contarSalida(p);
   if (p.web || !/^5959\d{8}$/.test(cel) || p.acepto !== "si") return respuesta("ignorado");
   const id = texto(p.id, 40);
   const correo = correoGoogle(p.gtoken);
@@ -91,6 +101,37 @@ function contarPaso(p) {
       hoja.getRange(n + 2, 1, 1, 5).setValues([[fecha, origen, ...PASOS.map((_, k) => (k === i ? 1 : 0))]]);
     } else {
       const celda = hoja.getRange(j + 2, 3 + i);
+      celda.setValue(Number(celda.getValue()) + 1);
+    }
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+  return respuesta("ok");
+}
+
+// Suma 1 a la fila de hoy de esa tienda y categoría (y si ahí estaba la cuota o el contado más bajo).
+function contarSalida(p) {
+  const sino = { si: "Sí", no: "No" };
+  if (TIENDAS_SALIDAS.indexOf(p.tienda) < 0 || CATEGORIAS_SALIDAS.indexOf(p.categoria) < 0 || !Object.hasOwn(sino, p.cuota) || !Object.hasOwn(sino, p.contado)) return respuesta("ignorado");
+  const fila = [Utilities.formatDate(new Date(), "America/Asuncion", "yyyy-MM-dd"), p.tienda, p.categoria, sino[p.cuota], sino[p.contado]];
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(15000)) return respuesta("ocupado");
+  try {
+    const libro = SpreadsheetApp.openById(PLANILLA_ID);
+    const hoja = libro.getSheetByName(HOJA_SALIDAS) || libro.insertSheet(HOJA_SALIDAS, libro.getNumSheets());
+    if (hoja.getLastRow() === 0) {
+      hoja.getRange("A:E").setNumberFormat("@"); // texto, para que la fecha no cambie de formato
+      hoja.appendRow(COLUMNAS_SALIDAS);
+      hoja.setFrozenRows(1);
+    }
+    const n = hoja.getLastRow() - 1;
+    const filas = n > 0 ? hoja.getRange(2, 1, n, 5).getValues() : [];
+    const j = filas.findIndex((f) => fila.every((v, k) => String(f[k]) === v));
+    if (j < 0) {
+      hoja.getRange(n + 2, 1, 1, 6).setValues([[...fila, 1]]);
+    } else {
+      const celda = hoja.getRange(j + 2, 6);
       celda.setValue(Number(celda.getValue()) + 1);
     }
     SpreadsheetApp.flush();
