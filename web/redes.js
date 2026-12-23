@@ -374,7 +374,7 @@
   }
   function llamado(red) {
     const donde = red === "facebook" ? enlace(red) : `${sitio} (link en ${red === "tiktok" ? "el perfil" : "la bio"})`;
-    return `👉 Compará gratis en ${donde}. Registrate con tu nombre y celular y mirá en qué tienda te conviene, al contado y en cuotas.`;
+    return `👉 Compará gratis en ${donde}. Registrate con tu nombre y celular y mirá en qué tienda está más barato, al contado y en cuotas.`;
   }
   const aviso = () => `Precios de cada tienda${FECHA ? " al " + FECHA : ""}; pueden cambiar, confirmá antes de comprar.`;
   const NUEVO = { heladeras: "una heladera nueva", congeladores: "un congelador nuevo", cocinas: "una cocina nueva", pequenos: "un electrodoméstico nuevo", lavarropas: "un lavarropas nuevo", televisores: "una tele nueva",

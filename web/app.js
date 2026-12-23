@@ -286,7 +286,7 @@
         ? "Por ahora lo encontramos en una sola tienda. " + (registrado() ? "Mirá el precio 👇" : "¿En cuál y a qué precio? Miralo gratis 👇")
         : (FIJO.cuotaGancho ? `Cuotas desde ${D.gs(FIJO.cuotaGancho.monto)} por mes` : `Desde ${D.gs(FIJO.desde)} al contado`)
         + `, en ${FIJO.ofertas.length} tiendas. ` +
-        (registrado() ? "Mirá en cuál te conviene, al contado y en cuotas 👇"
+        (registrado() ? "Mirá en cuál está más barato, al contado y en cuotas 👇"
           : DESDE_ANUNCIO && FIJO.cuotaGancho ? `La más baja está en ${FIJO.cuotaGancho.oferta.tiendaNombre} 👇` : "¿En cuál? Miralo gratis 👇");
     } else if (!q && !cat) {
       lista = OFERTAS;

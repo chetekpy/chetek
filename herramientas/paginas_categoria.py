@@ -97,7 +97,7 @@ def escribir_categorias(datos: Path, items: list[dict], sitio: str) -> list[str]
 </div></header>
 <main class="cont">
   <h1 class="titcat">{html.escape(NOMBRE_GOOGLE.get(cat, titulo_cat))}: precios en Paraguay</h1>
-  <p class="nota">{html.escape(titulo_cat)} {html.escape(gancho)}. Comparamos {len(lista)} {html.escape(minus)} en {len(tiendas)} tiendas por vos, gratis. Tocá {"una" if todos == "todas las" else "uno"} para ver en qué tienda te conviene.</p>
+  <p class="nota">{html.escape(titulo_cat)} {html.escape(gancho)}. Comparamos {len(lista)} {html.escape(minus)} en {len(tiendas)} tiendas por vos, gratis. Tocá {"una" if todos == "todas las" else "uno"} para ver en qué tienda está más barato.</p>
   <a class="btn" href="/?cat={cat}">Buscar entre {todos} {html.escape(minus)}</a>
   <div class="lista-cat">
 {chr(10).join(filas)}
