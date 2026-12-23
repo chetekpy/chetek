@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tienda: [bristol, gonzalito, alex, electroban, gonzalezgimenez, olier, suenolar, koala, nissei, inverfin, chacomer, electrojet, tupi, electromax, wilmar, rubendario, gohome, bigcenter, mecal, universo, pits, visuar, shoppingchina, centralshop, hogarfeliz, alemaniacell, reimpex]
+        tienda: [bristol, gonzalito, alex, electroban, gonzalezgimenez, olier, suenolar, koala, nissei, inverfin, chacomer, electrojet, tupi, electromax, wilmar, rubendario, gohome, bigcenter, mecal, universo, pits, visuar, shoppingchina, centralshop, hogarfeliz, alemaniacell, reimpex, megaelectronicos]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -76,9 +76,11 @@ jobs:
           gh run download "$run" -R "${{ github.repository }}" -p 'db-*' -D bajado
           mkdir -p data && cp bajado/*/*.db data/
           echo "FECHA=$(gh api "repos/${{ github.repository }}/actions/runs/$run" -q .run_started_at | cut -c1-10)" >> "$GITHUB_ENV"
-          # Tupi sale de lo que subió la PC: se vuelve a leer (segundos), por si cambió cómo se lee
-          rm -f data/tupi.db
-          python -m chetek --db data/tupi.db recolectar --tiendas tupi
+          # Tupi y Mega Electrónicos salen de lo que subió la PC: se vuelven a leer (segundos), por si cambió cómo se leen
+          for t in tupi megaelectronicos; do
+            rm -f data/$t.db
+            python -m chetek --db data/$t.db recolectar --tiendas $t
+          done
       # Si una tienda no respondió, entra con su última lectura buena (hasta 7 días) en vez de desaparecer de la web
       - name: Completar las tiendas que no se pudieron leer
         env:
@@ -116,10 +118,10 @@ jobs:
             git pull --rebase -X theirs origin datos || { git rebase --abort; exit 1; }
           done
           exit 1
-      # Al rehacer se mira solo Tupi: es la única que trae una lectura nueva (la de la PC)
+      # Al rehacer se miran solo Tupi y Mega Electrónicos: son las que traen una lectura nueva (la de la PC)
       - name: Mirar si una tienda bajó de golpe
         id: bajas
-        run: python herramientas/avisar_bajas.py salida/historial antes ${{ inputs.rehacer && 'tupi' || '' }}
+        run: python herramientas/avisar_bajas.py salida/historial antes ${{ inputs.rehacer && 'tupi megaelectronicos' || '' }}
 
   # La web ya quedó publicada: este paso falla a propósito para que GitHub mande el correo de aviso.
   avisar:

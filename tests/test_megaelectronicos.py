@@ -1,0 +1,117 @@
+"""Mega Electrónicos (23/12/2026): listados y fichas reales recortados."""
+import importlib.util
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+from chetek.collectors import megaelectronicos as m, tupi
+from chetek.http import BloqueadoError
+from chetek.models import Oferta
+
+F = Path(__file__).parent / "fixtures"
+LISTADO = (F / "megaelectronicos_listado.html").read_text(encoding="utf-8")
+FICHA = (F / "megaelectronicos_ficha.html").read_text(encoding="utf-8")
+B = "https://megaelectronicos.com.py"
+
+
+def test_listado_precio_tachado_y_lo_que_no_entra():
+    ofertas = {o.sku_tienda: o for o in m.parsear_listado(LISTADO)}
+    assert len(ofertas) == 2  # afuera: reacondicionado (CPO), caja fea y 127 V
+    o = ofertas["1557572"]
+    assert (o.titulo, o.precio_contado, o.precio_lista, o.en_stock) == ("Celular realme C85 Dual SIM 256GB/8GB RAM", 1666750, 1695938, True)
+    assert o.url.startswith(f"{B}/producto/1557572/") and o.imagen.startswith("https://resource.megaeletronicos.com/uploads/Product/")
+    assert o.planes == []  # no publica cuotas por producto: no se inventan
+
+
+def test_ficha_usa_el_precio_por_unidad():
+    o = m.parsear_ficha(FICHA)
+    assert (o.sku_tienda, o.titulo, o.precio_contado, o.marca, o.en_stock) == (
+        "1711127", "Speaker JBL Charge 6 45 watts RMS con Bluetooth - Azul Claro", 909563, "Jbl", True)
+    assert m.parsear_ficha(FICHA.replace("NewCondition", "RefurbishedCondition")) is None
+    assert m.parsear_ficha(FICHA.replace('"PYG"', '"USD"')) is None
+    assert m.parsear_ficha("<p>nada</p>") is None
+
+
+@pytest.mark.parametrize("original, limpio", [
+    ('Celular Samsung Galaxy A17 SM-A175F NFC Dual SIM de 256GB/8GB RAM de 6.7" 50+5+2MP/13MP - Light Blue',
+     "Celular Samsung Galaxy A17 Dual SIM 256GB/8GB RAM"),
+    ('Apple iPhone 18 Pro A3714 Nano + eSIM 256GB/12GB RAM de 6.3" 48+48+48MP/18MP - Silver', "Apple iPhone 18 Pro 256GB/12GB RAM"),
+    ("Freidora Eléctrica Electrobras EBAF-37 1.400 watts 3.7 Litros 220-240V ~ 50/60Hz - Negra",
+     "Freidora Eléctrica Electrobras EBAF-37 1.400 watts 3.7 Litros - Negra"),
+])
+def test_titulo_limpio(original, limpio):
+    assert m.limpiar_titulo(original) == limpio
+
+
+def test_solo_110_no_entra_pero_bivolt_si():
+    assert m.solo_110("Cafetera Mondial 800 watts 127V ~ 60Hz")
+    assert not m.solo_110("Plancha Mondial 110-127V / 220V") and not m.solo_110("Batidora Bivolt") and not m.solo_110("Batidora 220V")
+
+
+def _mapa(*nombres):
+    return "".join(f"<loc>{B}/producto/{i}/{n}</loc>" for i, n in enumerate(nombres, 1))
+
+
+def test_fichas_solo_lo_que_comparamos():
+    mapa = _mapa("speaker-jbl-charge-6-45-watts", "perfume-unisex-lattafa", "soporte-para-tv-de-55", "smart-tv-led-55-samsung-4k",
+                 "parlante-para-auto-de-65-pioneer", "ventilador-hye-75-watts-127v-60hz", "aire-acondicionado-gree-12000-btus-220v",
+                 "smart-tv-led-32-aiwa-refurbished") + f"<loc>{B}/producto/categoria/speaker/10608</loc>"
+    urls = m.fichas(mapa, {"audio", "televisores", "aires"}, vistos={"4"})
+    assert [u.split("/")[4] for u in urls] == ["1", "7"]
+
+
+class _Tienda:
+    """Un listado de una página por sección, un sitemap y una ficha."""
+    def __init__(self, bloquea=None):
+        self.bloquea, self.pedidos = bloquea, []
+
+    def _get_raw(self, url, headers=None):
+        self.pedidos.append(url)
+        if self.bloquea and self.bloquea in url:
+            raise BloqueadoError(url)
+        if "sitemap" in url:
+            return _mapa("speaker-jbl-charge-6-45-watts").encode()
+        if "/producto/" in url:
+            return FICHA.encode()
+        return LISTADO.replace("?page=2", "").encode() if "celular" in url else b""
+
+
+def test_lee_listados_y_fichas_y_si_bloquea_corta():
+    t = _Tienda()
+    assert [o.sku_tienda for o in m.recolectar_sitio(t, "megaelectronicos", B, {"celulares", "audio"})] == ["1557572", "1711127"]
+    assert not any("/producto/categoria/" in u or u.rstrip("/") == B for u in t.pedidos)
+    with pytest.raises(BloqueadoError):
+        list(m.recolectar_sitio(_Tienda("/producto/"), "megaelectronicos", B, {"celulares", "audio"}))
+
+
+def test_ida_y_vuelta_por_el_archivo_y_vence(monkeypatch):
+    ofertas = m.parsear_listado(LISTADO)
+    texto = m.a_texto(ofertas, date(2026, 12, 24))
+    assert m.desde_texto(texto, "megaelectronicos", date(2026, 12, 28)) == ofertas
+    assert m.desde_texto(texto, "megaelectronicos", date(2026, 12, 29)) == []
+    assert m.desde_texto("", "megaelectronicos") == []
+
+
+def test_la_pc_sube_cada_tienda_aparte_y_manda_tupi(monkeypatch, tmp_path):
+    spec = importlib.util.spec_from_file_location("tupi_pc", Path(__file__).parent.parent / "herramientas" / "tupi_pc.py")
+    pc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pc)
+    (tmp_path / "data").mkdir()
+    subidas = []
+    monkeypatch.setattr(pc, "RAIZ", tmp_path)
+    monkeypatch.setattr(pc, "LOG", tmp_path / "data" / "l.log")
+    monkeypatch.setattr(pc, "subir", lambda texto, n, destino, nombre: subidas.append((destino, n)))
+    monkeypatch.setattr("sys.argv", ["tupi_pc.py"])
+    una = [Oferta("x", "1", "Celular A", "https://x/1", 1000)]
+
+    def bloqueada(*a):
+        yield una[0]
+        raise BloqueadoError("403")
+    monkeypatch.setattr(tupi, "recolectar_sitio", lambda *a: iter(una))
+    monkeypatch.setattr(m, "recolectar_sitio", bloqueada)
+    assert pc.main() == 0 and subidas == [("tupi/precios.csv", 1)]  # lectura a medias de Mega: no se sube
+    subidas.clear()
+    monkeypatch.setattr(m, "recolectar_sitio", lambda *a: iter(una))
+    monkeypatch.setattr(tupi, "recolectar_sitio", bloqueada)
+    assert pc.main() == 1 and subidas == [("megaelectronicos/precios.csv", 1)]
