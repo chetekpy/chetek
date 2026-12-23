@@ -15,7 +15,7 @@ h1,h2{font-weight:900;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
 .marca{font-weight:900;font-size:27px;letter-spacing:-.03em;color:var(--bosque)}
 .marca span{color:var(--hilo)}
 .hero h1{font-size:clamp(35px,10.4vw,62px);margin-top:22px;max-width:7.2em}
-.hero .olfita{position:absolute;right:4px;top:22px;width:138px}
+.hero .olfita{position:absolute;right:4px;top:13px;width:138px}
 .hero .sub{margin-top:14px;font-size:18px;max-width:30em}
 .busca{position:relative;margin-top:18px;max-width:600px}
 .busca input{width:100%;height:60px;padding:0 18px;border:3px solid var(--tinta);border-radius:14px;background:#fff;font-size:18px}
@@ -233,3 +233,26 @@ a.bt{display:flex;align-items:center;justify-content:center;text-decoration:none
 .rev .volver{min-height:44px;margin-top:6px;border:0;background:none;text-decoration:underline;font-size:16px}
 @media(max-width:374px){.logro h2,.intriga{font-size:24px}.prueba .q small{font-size:13.5px}}
 @media(max-height:760px){.rev .olf,.rev .olf img{height:128px}}
+
+/* ---- Olfita inspectora y sus movimientos (23/12) ----
+   Cada movimiento cuenta algo y pasa una sola vez; solo mueve lo que el teléfono mueve sin esfuerzo (transform y opacity). */
+.o-cerrados{display:none}
+.cierra .o-ojos{visibility:hidden}.cierra .o-cerrados{display:inline}
+.o-cola,.o-cabeza,.o-nariz{transform-box:fill-box;transform-origin:50% 50%}
+.o-cabeza{transform-origin:50% 92%}.o-cola{transform-origin:96% 80%}
+@media(prefers-reduced-motion:no-preference){
+  .olfatea .o-cabeza{animation:o-cabeza 1.4s ease-in-out}
+  .olfatea .o-nariz{animation:o-nariz .28s ease-in-out 5}
+  .olfatea .o-cola{animation:o-cola .35s ease-in-out 4}
+}
+@keyframes o-cabeza{0%,100%{transform:none}20%{transform:rotate(-5deg)}45%{transform:rotate(4deg)}70%{transform:rotate(-3deg)}}
+@keyframes o-nariz{0%,100%{transform:none}50%{transform:translateY(-6px) scale(1.09)}}
+@keyframes o-cola{0%,100%{transform:none}50%{transform:rotate(13deg)}}
+.cj.b strong{width:fit-content;transform-origin:50% 0}
+.tabla .baja a,.tabla .baja mark{display:inline-block;transform-origin:50% 0}
+/* Las etiquetas tapadas que Olfita olfatea: no llevan ningún dato. */
+.olfateo{position:absolute;inset:0;z-index:2;display:flex;justify-content:space-evenly;overflow:hidden;border-radius:15px;background:var(--sol);pointer-events:none}
+.olfateo i{position:relative;width:46px;height:54px;margin-top:20px;border:3px solid var(--tinta);border-radius:9px;background:linear-gradient(var(--tinta),var(--tinta)) 50% 38%/24px 8px no-repeat,linear-gradient(var(--menta),var(--menta)) 50% 74%/28px 6px no-repeat,#fff;transform-origin:50% -20px}
+.olfateo i:before{content:"";position:absolute;left:50%;bottom:100%;width:3px;height:26px;margin-left:-1.5px;background:var(--hilo)}
+.olfateo img{position:absolute;left:0;bottom:-26px;height:92%;width:auto;transform:translateX(-110%)}
+.olfateando .cj>.lupi{opacity:0}

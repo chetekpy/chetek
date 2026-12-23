@@ -14,6 +14,7 @@ APP = (WEB / "app.js").read_text(encoding="utf-8")
 
 
 def _ids(html):
+    html = re.sub(r"<svg.*?</svg>", "", html, flags=re.S)  # el dibujo de Olfita solo va en la portada
     return re.findall(r'\bid="(\w+)"', html)
 
 
@@ -49,3 +50,21 @@ def test_lo_publicado_en_redes_esta_bien_escrito():
 
 def test_chequear_un_precio_es_solo_para_registrados():
     assert '$("ya").hidden = !reg' in APP and "if (!registrado()) return;" in APP
+
+
+def test_olfita_es_la_misma_inspectora_en_todos_lados():
+    portada = (WEB / "index.html").read_text(encoding="utf-8")
+    assert "<h1>Soy Olfita, <span>inspectora de precios</span></h1>" in portada and "¿Qué te busco?" in portada
+    assert "precios en Paraguay" in portada.split("</title>")[0]  # lo que lee Google sigue hablando de precios
+    for texto in (portada, PLANTILLA.read_text(encoding="utf-8"), APP, (WEB / "caso.js").read_text(encoding="utf-8"), (WEB / "visto.html").read_text(encoding="utf-8")):
+        assert "/img/inspectora-" in texto and "/img/olfita-" not in texto
+        for img in re.findall(r"/img/(inspectora-\w+\.svg)", texto):
+            assert (WEB / "img" / img).is_file()
+
+
+def test_las_etiquetas_que_olfatea_no_llevan_ningun_dato():
+    olfatear = APP[APP.index("function olfatear(p)"):APP.index("// Compartir por WhatsApp")]
+    assert '${"<i></i>".repeat(n)}' in olfatear
+    assert not re.search(r"tienda|monto|contado|oferta", olfatear)
+    assert set(re.findall(r"\bp\.(\w+)", olfatear)) == {"cuotaGancho", "nConStock", "id"}
+    assert int(re.search(r"DURA = (\d+)", olfatear)[1]) < 1500

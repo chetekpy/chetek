@@ -13,7 +13,7 @@ CORRER = """
 const vm = require("vm"), fs = require("fs");
 const { js, csv } = JSON.parse(fs.readFileSync(0, "utf8"));
 const window = {}, r = (t, tipo) => ({ ok: true, headers: { get: () => tipo }, text: async () => t, json: async () => ({}) });
-vm.runInNewContext(js, { window, fetch: async (u) => u.endsWith("comparacion.csv") ? r(csv, "text/plain") : r("", "application/json") });
+vm.runInNewContext(js, { window, performance, MessageChannel, fetch: async (u) => u.endsWith("comparacion.csv") ? r(csv, "text/plain") : r("", "application/json") });
 window.ChetekDatos.cargar().then(({ prods }) => console.log(JSON.stringify({
   ofertas: window.ChetekDatos.mejoresOfertas(prods).map((p) => p.nombre),
   prods: Object.fromEntries(prods.map((p) => [p.nombre, { gana: p.mejorContado.tienda, donde: p.dondeContado, desde: p.desde,

@@ -10,8 +10,8 @@ WEB = Path(__file__).resolve().parent.parent / "web"
 CORRER = r"""
 const e = JSON.parse(require("fs").readFileSync(0, "utf8")); global.window = {};
 (0, eval)(e.datos.replace("window.ChetekDatos = {", "window.ChetekDatos = { armarProductos, parseCSV,"));
-import("data:text/javascript;base64," + Buffer.from(e.caso).toString("base64")).then((C) => {
-  const D = window.ChetekDatos, p = D.armarProductos(D.parseCSV(e.csv), e.unica)[0];
+import("data:text/javascript;base64," + Buffer.from(e.caso).toString("base64")).then(async (C) => {
+  const D = window.ChetekDatos, p = (await D.armarProductos(await D.parseCSV(e.csv), e.unica))[0];
   console.log(JSON.stringify(C.leer(p, e.anuncio)));
 });
 """

@@ -12,7 +12,7 @@
       await new Promise((listo) => { css.onload = css.onerror = listo; document.head.append(css); });
       if (viejo) viejo.remove();
       const barra = document.createElement("div"), main = document.createElement("main"), hero = de("hero");
-      barra.className = "barra promesa"; barra.innerHTML = '<div class="ancho"><a class="marca" href="/">Chetek<span>.</span></a><p>Olfita sale a buscar los precios y te trae las pruebas.</p><img src="/img/olfita-lupa.webp" width="430" height="551" alt=""></div>';
+      barra.className = "barra promesa"; barra.innerHTML = '<div class="ancho"><a class="marca" href="/">Chetek<span>.</span></a><p>Olfita sale a buscar los precios y te trae las pruebas.</p><img src="/img/inspectora-olfatea.svg" width="738" height="1014" alt=""></div>';
       hero.querySelectorAll(".marca,.olfita,h1,.sub").forEach((x) => x.remove());
       hero.querySelector(".ancho").insertAdjacentHTML("afterbegin", '<p class="otro">¿Buscás otro producto?</p>');
       main.append(de("caso"), de("lema"), hero, de("mas"));
@@ -228,7 +228,8 @@
       const aviso = o.sinStock ? "Sin stock" : o.aviso;
       const cuota = o.conTarjeta ? `<small>${nCuotas(o)} cuotas<br>con tarjeta${o.bancos ? " " + esc(D.listaO(o.bancos)) : ""}</small>`
         : montoCuota(o) != null ? marca(o.vale && montoCuota(o) === minC, num(montoCuota(o))) + `<small>${nCuotas(o)} cuotas</small>` : "<small>Sin cuotas</small>";
-      return `<tr><td><a href="${esc(o.url)}" target="_blank" rel="noopener nofollow">${esc(o.tiendaNombre)}</a>${aviso ? `<small><b>${esc(aviso)}</b></small>` : ""}</td>
+      const gana = o.vale && (minC != null ? montoCuota(o) === minC : o.contado === p.mejorContado.contado);
+      return `<tr${gana ? ' class="baja"' : ""}><td><a href="${esc(o.url)}" target="_blank" rel="noopener nofollow">${esc(o.tiendaNombre)}</a>${aviso ? `<small><b>${esc(aviso)}</b></small>` : ""}</td>
         <td>${marca(o.vale && o.contado === p.mejorContado.contado, num(o.contado))}</td><td>${cuota}</td></tr>`;
     }).join("");
   }
@@ -245,6 +246,60 @@
     });
   }
   addEventListener("popstate", (e) => { if (CASO && CASO.atras()) e.stopImmediatePropagation(); });
+
+  // ---- movimientos (23/12) ---- Cada uno cuenta algo, uno por vez. Con movimiento reducido no hay ninguno.
+  const mover = (el, pasos, opciones) => (quieto || !el || !el.animate ? null : el.animate(pasos, opciones));
+  // Una etiqueta colgada que se balancea una sola vez: "esta es la más baja".
+  const balancear = (el, delay = 0) => mover(el, [0, 5, -4, 2.5, -1, 0].map((g) => ({ transform: `rotate(${g}deg)` })), { duration: 650, delay, easing: "ease-in-out" });
+  function alVerse(el, hacer, parte = 0.6) {
+    if (!el || quieto) return;
+    if (!window.IntersectionObserver) return hacer();
+    const o = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); hacer(); } }, { threshold: parte });
+    o.observe(el);
+  }
+  const cuotaBaja = () => document.querySelector("#cajas .cj.b strong");
+  // Portada: Olfita olfatea una vez al abrir y después solo parpadea cada tanto, si está a la vista.
+  function olfitaViva(o) {
+    if (!o || quieto) return;
+    setTimeout(() => { o.classList.add("olfatea"); setTimeout(() => o.classList.remove("olfatea"), 1500); }, 400);
+    let seVe = true;
+    if (window.IntersectionObserver) new IntersectionObserver((e) => { seVe = e[e.length - 1].isIntersecting; }).observe(o);
+    const parpadear = () => {
+      if (seVe && !document.hidden) { o.classList.add("cierra"); setTimeout(() => o.classList.remove("cierra"), 140); }
+      setTimeout(parpadear, 4500 + Math.random() * 3500);
+    };
+    setTimeout(parpadear, 4000);
+  }
+  // Al elegir un producto o llegar de una publicación: Olfita recorre etiquetas tapadas y se frena en la más baja (1,4 segundos).
+  // Las etiquetas son todas iguales y no llevan ningún dato: ni precio, ni tienda, ni orden. No tapa el buscador ni el botón.
+  const olfateados = new Set();
+  let olfateo = null; // lo que la corta
+  function olfatear(p) {
+    if (olfateo) olfateo();
+    const caja = document.querySelector("#cajas .cj.b");
+    if (quieto || !caja || !caja.animate || !p.cuotaGancho || p.nConStock < 2 || olfateados.has(p.id)) return alVerse(cuotaBaja(), () => balancear(cuotaBaja()));
+    olfateados.add(p.id);
+    const n = Math.min(p.nConStock, 5), k = Math.max(1, n - 2), DURA = 1400;
+    caja.insertAdjacentHTML("beforeend", `<div class="olfateo" aria-hidden="true">${"<i></i>".repeat(n)}<img src="/img/inspectora-olfatea.svg" alt=""></div>`);
+    const capa = caja.lastElementChild, perra = capa.lastElementChild;
+    document.body.classList.add("olfateando");
+    let reloj, listo = false;
+    const fin = () => { if (listo) return; listo = true; clearTimeout(reloj); capa.remove(); document.body.classList.remove("olfateando"); olfateo = null; };
+    olfateo = fin;
+    const andar = () => {
+      if (listo || reloj2 === null) return;
+      clearTimeout(reloj2); reloj2 = null;
+      const nariz = perra.offsetWidth * 0.88, hasta = (i) => { const e = capa.children[i]; return e.offsetLeft + e.offsetWidth / 2 - nariz; };
+      const x = (v, y = 0, g = 0) => `translate(${Math.round(v)}px, ${y}px) rotate(${g}deg)`, a = -perra.offsetWidth, b = hasta(n - 1);
+      const pasos = [0, 1, 2, 3, 4, 5, 6].map((i) => ({ offset: (i / 6) * 0.46, transform: x(a + ((b - a) * i) / 6, i % 2 ? -5 : 0, i % 2 ? 3 : 0) }));
+      mover(perra, [...pasos, { offset: 0.6, transform: x(hasta(k)) }, { offset: 1, transform: x(hasta(k)) }], { duration: DURA, fill: "both" });
+      mover(capa.children[k], [0, 16, -13, 8, -4, 0].map((g) => ({ transform: `rotate(${g}deg)` })), { duration: 450, delay: DURA * 0.6, easing: "ease-in-out" });
+      mover(capa, [{ opacity: 1 }, { opacity: 0 }], { duration: 110, delay: DURA - 110, fill: "forwards" });
+      reloj = setTimeout(() => { fin(); balancear(cuotaBaja()); }, DURA);
+    };
+    let reloj2 = setTimeout(andar, 600); // si no llega a verse, igual sigue: nunca queda tapada
+    alVerse(caja, andar, 0.5);
+  }
 
   // Compartir por WhatsApp: la cuota a la vista pero no la tienda, y ?ref=whatsapp para contar cuántas personas trae.
   function mensaje(p) {
@@ -280,7 +335,7 @@
     CHEQUEADO = true;
     q = cat = ""; $("q").value = ""; $("sug").hidden = true; limite = PASO;
     history.pushState(null, "", enlace(p));
-    chips(); mostrar(p); irA("caso");
+    chips(); mostrar(p); irA("caso"); olfatear(p);
     if (registrado()) anotarVista(p);
   }
 
@@ -312,7 +367,7 @@
     $("grilla").innerHTML = l.length ? l.slice(0, limite).map(etiqueta).join("")
       : !buscando ? ""
       : faltanUnicas ? '<div class="vacio carga"><img src="/img/lupi.webp" width="71" height="74" alt=""><p>Lupi está buscando...</p></div>'
-      : '<div class="vacio"><img src="/img/olfita-sorprendida.webp" width="110" height="133" alt=""><p>No encontramos ese producto todavía. Probá con otra palabra, por ejemplo solo la marca.</p></div>';
+      : '<div class="vacio"><img src="/img/inspectora-sorprendida.svg" width="110" height="161" alt=""><p>No encontramos ese producto todavía. Probá con otra palabra, por ejemplo solo la marca.</p></div>';
     $("masb").hidden = l.length <= limite;
     $("masb").textContent = `Ver más (quedan ${l.length - limite})`;
   }
@@ -373,7 +428,7 @@
         : v > mayor * 4 ? ["Revisá ese número", "Está muy lejos de lo que vi. Fijate si sobra un cero."] : null;
       const tiendas = n === 1 ? "la tienda que chequeé" : `las ${n} tiendas que chequeé`;
       r.innerHTML = raro ? `<div><strong>${raro[0]}</strong><span>${raro[1]}</span></div>`
-        : `<img src="/img/olfita-${k ? "lupa" : "festejando"}.webp" alt=""><div><strong>${k === 0 ? `No encontré un precio más bajo en ${tiendas}` : k === n && n > 1 ? `Las ${n} tiendas que chequeé lo tienen más barato` : `Hay más barato en ${k} de ${n} tienda${n > 1 ? "s" : ""}`}</strong><span>Según los precios del ${corta(fechaPrecios)}. Vos decidís.</span></div>`;
+        : `<img src="/img/inspectora-${k ? "olfatea" : "festeja"}.svg" alt=""><div><strong>${k === 0 ? `No encontré un precio más bajo en ${tiendas}` : k === n && n > 1 ? `Las ${n} tiendas que chequeé lo tienen más barato` : `Hay más barato en ${k} de ${n} tienda${n > 1 ? "s" : ""}`}</strong><span>Según los precios del ${corta(fechaPrecios)}. Vos decidís.</span></div>`;
       r.hidden = false;
     });
   }
@@ -476,6 +531,7 @@
   // ---- abrir y cerrar el registro ----
   let volverA = null;
   function abrirRegistro(p) {
+    if (olfateo) olfateo();
     pendiente = p || null; volverA = document.activeElement;
     $("modal").classList.add("on"); document.documentElement.style.overflow = "hidden";
     contarPaso("visita"); // por si el toque no se detectó antes: nadie abre el formulario sin haber entrado
@@ -495,7 +551,12 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("modal").classList.contains("on")) { cerrarRegistro(); pendiente = null; } });
   if ($("caso")) {
     $("ver").addEventListener("click", () => { if (P) abrirRegistro(P); });
-    $("todas").addEventListener("toggle", () => { if ($("todas").open && P && registrado()) anotarVista(P); });
+    $("todas").addEventListener("toggle", () => {
+      if (!$("todas").open || !P || !registrado()) return;
+      anotarVista(P);
+      const fila = $("lista").querySelector("tr.baja"); // la de la cuota más baja (o la del contado, si no hay cuotas)
+      if (fila) alVerse(fila, () => fila.querySelectorAll("a, mark").forEach((x) => balancear(x, olfateo ? 2200 : 200)), 1); // uno por vez
+    });
     $("wsp").addEventListener("click", (e) => {
       if (P.conStock && abrirCaso(P, true)) return e.preventDefault();
       $("wsp").href = "https://wa.me/?text=" + encodeURIComponent(mensaje(P));
@@ -549,6 +610,7 @@
   }
 
   let unicasListas = Promise.resolve([]);
+  olfitaViva($("olfita"));
   contarVisita();
   reenviarPendiente();
   addEventListener("online", reenviarPendiente);
@@ -577,12 +639,13 @@
     CHEQUEADO = directo;
     if (!P) P = PORTADA[0] || PRODS[0] || null;
     dibujar(); grilla();
+    if (directo) olfatear(P); else alVerse(cuotaBaja(), () => balancear(cuotaBaja(), Math.max(0, 2200 - performance.now()))); // después del olfateo
     if (directo && registrado()) $("todas").open = true;
     slugs.then(grilla); // ya con el enlace propio de cada producto
     // La segunda lista (productos de una sola tienda) es la más pesada: se suma cuando llega, sin cerrar nada.
     if (faltanUnicas) unicas.then((u) => {
       UNICAS = u; faltanUnicas = false; chips();
-      if (q && !directo) { const p = todos().find((x) => D.mismoNombre(x.nombre, q)); if (p) { q = ""; $("q").value = ""; CHEQUEADO = true; mostrar(p); return; } }
+      if (q && !directo) { const p = todos().find((x) => D.mismoNombre(x.nombre, q)); if (p) { q = ""; $("q").value = ""; CHEQUEADO = true; mostrar(p); olfatear(p); return; } }
       if (q || cat) grilla();
       if (!$("sug").hidden) sugerir();
     });

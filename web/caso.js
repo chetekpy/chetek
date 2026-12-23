@@ -70,7 +70,7 @@ const cargar = (src, espera = 6000) => new Promise((si, no) => {
 });
 export async function lamina({ nombre, imagen, lam, fecha }) {
   const [olfita, foto] = await Promise.all([
-    cargar("/img/olfita-festejando.webp").catch(() => null),
+    cargar("/img/inspectora-festeja.svg").catch(() => null),
     imagen ? cargar("/foto?u=" + encodeURIComponent(imagen)).catch(() => null) : null,
     ...["900 80px Figtree", "700 40px Figtree"].map((f) => document.fonts.load(f).catch(() => null)),
   ]);
@@ -79,7 +79,7 @@ export async function lamina({ nombre, imagen, lam, fecha }) {
   const x = c.getContext("2d");
   x.fillStyle = "#ffd23f"; x.fillRect(0, 0, 1080, 1920);
   // Escribe centrado, en renglones ("|" corta), achicando la letra hasta que entre. Devuelve dónde termina.
-  const escribir = (s, arriba, px, peso, color, { ancho = 940, alto = 1.1, renglones = 9 } = {}) => {
+  const escribir = (s, arriba, px, peso, color, { ancho = 940, alto = 1.1, renglones = 9, centro = 540 } = {}) => {
     let R;
     for (; ; px -= 2) {
       x.font = `${peso} ${px}px Figtree, sans-serif`; x.letterSpacing = peso > 800 ? `${-px * 0.025}px` : "0px";
@@ -92,7 +92,7 @@ export async function lamina({ nombre, imagen, lam, fecha }) {
       if (px <= 26 || (R.length <= renglones && R.every((r) => x.measureText(r).width <= ancho))) break;
     }
     x.fillStyle = color; x.textAlign = "center"; x.textBaseline = "alphabetic";
-    R.forEach((r, i) => x.fillText(r, 540, arriba + px * 0.8 + i * px * alto));
+    R.forEach((r, i) => x.fillText(r, centro, arriba + px * 0.8 + i * px * alto));
     return arriba + px * 0.8 + (R.length - 1) * px * alto + px * 0.22;
   };
   const dibujar = (i, a, b, w, h) => { const e = Math.min(w / i.naturalWidth, h / i.naturalHeight), W = i.naturalWidth * e, H = i.naturalHeight * e; x.drawImage(i, a + (w - W) / 2, b + (h - H) / 2, W, H); };
@@ -106,10 +106,12 @@ export async function lamina({ nombre, imagen, lam, fecha }) {
   x.beginPath();
   if (x.roundRect) x.roundRect(80, y, 920, alto, 48); else x.rect(80, y, 920, alto);
   x.fillStyle = "#fff"; x.fill(); x.lineWidth = 8; x.strokeStyle = T; x.stroke();
-  const hf = alto - 170;
-  if (foto) dibujar(foto, 120, y + 30, 440, hf);
-  if (olfita) dibujar(olfita, foto ? 590 : 120, y + 26, foto ? 370 : 840, hf + 8);
-  escribir(nombre, y + alto - 122, 50, 900, T, { ancho: 850, renglones: 2, alto: 1.06 });
+  // Con foto: el producto y su nombre a la izquierda, Olfita entera a la derecha. Sin foto: Olfita al medio y el nombre abajo.
+  if (foto) {
+    dibujar(foto, 116, y + 30, 480, alto - 196);
+    escribir(nombre, y + alto - 146, 46, 900, T, { ancho: 500, renglones: 3, alto: 1.04, centro: 356 });
+  } else escribir(nombre, y + alto - 122, 50, 900, T, { ancho: 850, renglones: 2, alto: 1.06 });
+  if (olfita) dibujar(olfita, foto ? 630 : 120, y + 22, foto ? 340 : 840, foto ? alto - 44 : alto - 162);
   y += alto + 42;
   if (lam.medio) y = escribir(lam.medio, y, 64, 700, T, { ancho: 930, alto: 1.14 }) + 32;
   // Se lee también en la vista chica del chat: es lo más grande después de la frase.
@@ -122,7 +124,7 @@ export async function lamina({ nombre, imagen, lam, fecha }) {
 // ---- la pantalla ----
 const HTML = `<div class="luz"></div>
 <div class="ancho" data-de="rev">
- <div class="olf"><img class="busca-o" src="/img/olfita-lupa.webp" alt=""><img class="fiesta" src="/img/olfita-festejando.webp" alt="Olfita, inspectora de precios, festeja"></div>
+ <div class="olf"><img class="busca-o" src="/img/inspectora-olfatea.svg" alt=""><img class="fiesta" src="/img/inspectora-festeja.svg" alt="Olfita, inspectora de precios, festeja"></div>
  <div class="prueba"><p class="q"><span data-t="nombre"></span><b data-t="precio"></b><small data-t="detalle"></small></p>
   <p class="esta" data-t="antes"></p>
   <div class="quien"><h2 id="rev-quien"><span data-t="quien"></span></h2><div class="telon"></div><img class="pasa" src="/img/lupi.webp" alt=""></div></div>

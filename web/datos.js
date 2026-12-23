@@ -16,26 +16,45 @@
     audio: "Audio",
   };
 
-  function parseCSV(txt) {
-    const filas = [];
-    let fila = [], campo = "", q = false;
-    for (let i = 0; i < txt.length; i++) {
-      const c = txt[i];
-      if (q) {
-        if (c === '"') { if (txt[i + 1] === '"') { campo += '"'; i++; } else q = false; }
-        else campo += c;
-      } else if (c === '"') q = true;
-      else if (c === ",") { fila.push(campo); campo = ""; }
-      else if (c === "\n" || c === "\r") {
-        if (c === "\r" && txt[i + 1] === "\n") i++;
-        fila.push(campo); campo = "";
-        if (fila.length > 1 || fila[0] !== "") filas.push(fila);
-        fila = [];
-      } else campo += c;
+  // Las listas pesan 17 MB: leídas de un tirón congelaban varios segundos un teléfono económico (23/12). Se leen de a
+  // pedacitos de 10 milésimas, para que mientras tanto se pueda tocar, escribir y mirar los movimientos.
+  let turno = performance.now();
+  const cansado = () => performance.now() - turno > 10;
+  const respirar = () => new Promise((sigue) => {
+    const c = new MessageChannel();
+    c.port1.onmessage = () => { c.port1.close(); turno = performance.now(); sigue(); };
+    c.port2.postMessage(0);
+  });
+
+  async function parseCSV(txt) {
+    const filas = [], n = txt.length;
+    let cab = null, i = 0;
+    while (i < n) {
+      if (cansado()) await respirar();
+      const fila = [];
+      for (;;) {
+        if (txt[i] === '"') {
+          let k = txt.indexOf('"', i + 1);
+          while (k >= 0 && txt[k + 1] === '"') k = txt.indexOf('"', k + 2);
+          if (k < 0) k = n;
+          fila.push(txt.slice(i + 1, k).replace(/""/g, '"')); i = k + 1;
+        } else {
+          let k = i;
+          for (; k < n; k++) { const x = txt.charCodeAt(k); if (x === 44 || x === 10 || x === 13) break; }
+          fila.push(txt.slice(i, k)); i = k;
+        }
+        if (txt[i] !== ",") break;
+        i++;
+      }
+      if (txt[i] === "\r") i++;
+      if (txt[i] === "\n") i++;
+      if (fila.length === 1 && fila[0] === "") continue;
+      if (!cab) { cab = fila; continue; }
+      const o = {};
+      for (let j = 0; j < cab.length; j++) o[cab[j]] = fila[j] ?? "";
+      filas.push(o);
     }
-    if (campo !== "" || fila.length) { fila.push(campo); filas.push(fila); }
-    const cab = filas.shift();
-    return filas.map((f) => Object.fromEntries(cab.map((k, j) => [k, f[j] ?? ""])));
+    return filas;
   }
 
   // Se muestran con su cartel, pero nunca ganan (Stefan, 21/12): desaparecen en horas.
@@ -52,9 +71,10 @@
   // No son fotos del producto: etiqueta vacía de Universo y logo de Mecal.
   const SIN_FOTO = /universo\.com\.py\/storage\/tags\/|\/logo\.svg/;
 
-  function armarProductos(filas, unica = false) {
+  async function armarProductos(filas, unica = false) {
     const grupos = new Map();
     for (const r of filas) {
+      if (cansado()) await respirar();
       if (!grupos.has(r.grupo)) grupos.set(r.grupo, { id: (unica ? "u" : "") + r.grupo, nombre: r.producto, categoria: r.categoria, unica, ofertas: [] });
       grupos.get(r.grupo).ofertas.push({
         tienda: r.tienda, tiendaNombre: TIENDAS[r.tienda] || r.tienda, titulo: r.titulo_tienda,
@@ -67,6 +87,7 @@
     }
     const prods = [];
     for (const g of grupos.values()) {
+      if (cansado()) await respirar();
       // Las tiendas sin stock van al final de la tabla, con su aviso: no ganan ni agrandan la diferencia (23/12). Si la
       // tienda no informa el stock (campo vacío), cuenta como disponible.
       // Outlet y últimas unidades tampoco ganan, salvo que no haya otra en stock.
@@ -151,12 +172,13 @@
       }),
       fetch("reporte/info.json", { cache: "no-cache" }).then((r) => (r.ok && (r.headers.get("content-type") || "").includes("json") ? r.json() : {})).catch(() => ({})),
     ]);
+    const primera = parseCSV(csv).then((filas) => armarProductos(filas));
     // Productos que vende una sola tienda (ej. motos Buler de Bristol): sección aparte, sin comparación.
     // Es la lista más pesada: va como promesa, para mostrar las ofertas sin esperarla.
     const unicas = fetch("reporte/exclusivas.csv", { cache: "no-cache" })
       .then((r) => (r.ok && !(r.headers.get("content-type") || "").includes("text/html") ? r.text() : ""))
-      .then((t) => (t.trim() ? armarProductos(parseCSV(t), true) : [])).catch(() => []);
-    const prods = armarProductos(parseCSV(csv));
+      .then(async (t) => { await primera; return t.trim() ? armarProductos(await parseCSV(t), true) : []; }).catch(() => []);
+    const prods = await primera;
     return { prods, unicas, fecha: info.fecha || null, atrasadas: info.atrasadas || {} };
   }
 
