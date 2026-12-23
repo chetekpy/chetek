@@ -219,7 +219,7 @@ Hacer la **app para el usuario final**: una aplicación donde cualquier persona 
 - "¿Ya te dieron un precio?" se ve solo con registro: probando números se adivina el contado.
 - **La revelación y "Compartir mi caso"** están en `web/caso.js`. La revelación sale una vez, después del registro (2,4 segundos, se saltea tocando). La imagen se dibuja en el teléfono, sin tienda ni precio al contado; el enlace lleva `?ref=caso`.
 - **Olfita inspectora:** es el títere de las redes pasado a dibujo web con `herramientas/olfita-web/`. La misma en portada, producto, registro, revelación e imagen del caso.
-- **Movimientos** (`app.js`, "movimientos"): olfatea al abrir la portada, recorre etiquetas tapadas al llegar a un producto (1,4 segundos) y se balancea lo más bajo. Uno por vez, sin repetirse, y ninguno con movimiento reducido. Las etiquetas no llevan datos.
+- **Movimientos** (`app.js`, "movimientos"): olfatea al abrir la portada, sale a buscar cuando la persona elige un producto (2,3 segundos la primera vez de la visita, menos de 1 después; se saltea tocando) y se balancea lo más bajo. Al llegar de una publicación o un anuncio no hay espera: solo pasa por encima. Si algún día se consulta el producto en el momento, la consulta va en `esperar(p, consulta)`. Uno por vez, sin repetirse, y ninguno con movimiento reducido. Las etiquetas no llevan datos.
 - `datos.js` lee las listas de a pedacitos: de un tirón congelaban unos 4 segundos un teléfono económico.
 - "Cuestan casi lo mismo": hasta 3% y hasta Gs. 50.000 al contado, con cuotas también parejas (`PAREJO` en `caso.js`).
 - `web/functions/foto.js` trae la foto de la tienda para esa imagen (Cloudflare, plan gratis). Si se suma una tienda, agregar ahí de dónde salen sus fotos; si falta, la imagen sale sin foto.

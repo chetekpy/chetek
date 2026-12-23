@@ -250,9 +250,17 @@ a.bt{display:flex;align-items:center;justify-content:center;text-decoration:none
 @keyframes o-cola{0%,100%{transform:none}50%{transform:rotate(13deg)}}
 .cj.b strong{width:fit-content;transform-origin:50% 0}
 .tabla .baja a,.tabla .baja mark{display:inline-block;transform-origin:50% 0}
-/* Las etiquetas tapadas que Olfita olfatea: no llevan ningún dato. */
-.olfateo{position:absolute;inset:0;z-index:2;display:flex;justify-content:space-evenly;overflow:hidden;border-radius:15px;background:var(--sol);pointer-events:none}
-.olfateo i{position:relative;width:46px;height:54px;margin-top:20px;border:3px solid var(--tinta);border-radius:9px;background:linear-gradient(var(--tinta),var(--tinta)) 50% 38%/24px 8px no-repeat,linear-gradient(var(--menta),var(--menta)) 50% 74%/28px 6px no-repeat,#fff;transform-origin:50% -20px}
-.olfateo i:before{content:"";position:absolute;left:50%;bottom:100%;width:3px;height:26px;margin-left:-1.5px;background:var(--hilo)}
+/* Olfita pasa por encima (llegada) o sale a buscar (.rastreo: etiquetas tapadas, sin ningún dato, y las tiendas por orden alfabético). */
+.olfateo{position:absolute;inset:0;z-index:2;overflow:hidden;border-radius:15px;pointer-events:none}
 .olfateo img{position:absolute;left:0;bottom:-26px;height:92%;width:auto;transform:translateX(-110%)}
+.cajas{position:relative}
+.rastreo{display:flex;flex-direction:column;border:3px solid var(--tinta);border-radius:18px;background:var(--sol)}
+.cuerda{position:relative;flex:0 0 132px;display:flex;justify-content:space-evenly;overflow:hidden}
+.cuerda i{position:relative;width:46px;height:54px;margin-top:20px;border:3px solid var(--tinta);border-radius:9px;background:linear-gradient(var(--tinta),var(--tinta)) 50% 38%/24px 8px no-repeat,linear-gradient(var(--menta),var(--menta)) 50% 74%/28px 6px no-repeat,#fff;transform-origin:50% -20px}
+.cuerda i:before{content:"";position:absolute;left:50%;bottom:100%;width:3px;height:26px;margin-left:-1.5px;background:var(--hilo)}
+.dice{flex:1;padding:11px 16px;background:#fff;border-top:3px solid var(--tinta)}
+.dice strong{font-weight:900;font-size:18px;letter-spacing:-.01em;line-height:1.2}
+.dice p{margin-top:5px;font-size:14.5px;line-height:1.4;color:var(--suave)}
+.dice span{white-space:nowrap;margin-right:9px}
 .olfateando .cj>.lupi{opacity:0}
+@media(min-width:760px){.rastreo{flex-direction:row}.cuerda,.dice{flex:1 1 50%}.dice{border-top:0;border-left:3px solid var(--tinta)}}

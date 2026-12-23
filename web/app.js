@@ -270,35 +270,59 @@
     };
     setTimeout(parpadear, 4000);
   }
-  // Al elegir un producto o llegar de una publicación: Olfita recorre etiquetas tapadas y se frena en la más baja (1,4 segundos).
-  // Las etiquetas son todas iguales y no llevan ningún dato: ni precio, ni tienda, ni orden. No tapa el buscador ni el botón.
+  // Cuando la persona pide un producto, Olfita sale a buscarlo: una espera de 2,3 segundos en la primera búsqueda de la
+  // visita y de menos de 1 en las siguientes. Cualquier toque o tecla la saltea. Al llegar de una publicación, un anuncio
+  // o un enlace, el producto se ve de inmediato y Olfita solo pasa por encima.
   const olfateados = new Set();
-  let olfateo = null; // lo que la corta
-  function olfatear(p) {
+  let olfateo = null; // lo que corta el movimiento en curso
+  const trote = (desde, hasta, y = 5) => [0, 1, 2, 3, 4, 5, 6].map((i) => ({ transform: `translate(${Math.round(desde + ((hasta - desde) * i) / 6)}px, ${i % 2 ? -y : 0}px) rotate(${i % 2 ? 3 : 0}deg)` }));
+  function olfatear(p, pidio) {
     if (olfateo) olfateo();
-    const caja = document.querySelector("#cajas .cj.b");
-    if (quieto || !caja || !caja.animate || !p.cuotaGancho || p.nConStock < 2 || olfateados.has(p.id)) return alVerse(cuotaBaja(), () => balancear(cuotaBaja()));
+    if (quieto || !$("cajas").animate || p.nConStock < 2 || olfateados.has(p.id)) return alVerse(cuotaBaja(), () => balancear(cuotaBaja()));
     olfateados.add(p.id);
-    const n = Math.min(p.nConStock, 5), k = Math.max(1, n - 2), DURA = 1400;
-    caja.insertAdjacentHTML("beforeend", `<div class="olfateo" aria-hidden="true">${"<i></i>".repeat(n)}<img src="/img/inspectora-olfatea.svg" alt=""></div>`);
-    const capa = caja.lastElementChild, perra = capa.lastElementChild;
-    document.body.classList.add("olfateando");
-    let reloj, listo = false;
-    const fin = () => { if (listo) return; listo = true; clearTimeout(reloj); capa.remove(); document.body.classList.remove("olfateando"); olfateo = null; };
+    if (pidio) esperar(p); else pasar();
+  }
+  // Pone la capa, y la saca al terminar o si la cortan.
+  function capaOlfateo(donde, html) {
+    donde.insertAdjacentHTML("beforeend", html);
+    const capa = donde.lastElementChild;
+    const fin = () => { if (olfateo !== fin) return false; olfateo = null; capa.remove(); document.body.classList.remove("olfateando"); return true; };
     olfateo = fin;
-    const andar = () => {
-      if (listo || reloj2 === null) return;
-      clearTimeout(reloj2); reloj2 = null;
-      const nariz = perra.offsetWidth * 0.88, hasta = (i) => { const e = capa.children[i]; return e.offsetLeft + e.offsetWidth / 2 - nariz; };
-      const x = (v, y = 0, g = 0) => `translate(${Math.round(v)}px, ${y}px) rotate(${g}deg)`, a = -perra.offsetWidth, b = hasta(n - 1);
-      const pasos = [0, 1, 2, 3, 4, 5, 6].map((i) => ({ offset: (i / 6) * 0.46, transform: x(a + ((b - a) * i) / 6, i % 2 ? -5 : 0, i % 2 ? 3 : 0) }));
-      mover(perra, [...pasos, { offset: 0.6, transform: x(hasta(k)) }, { offset: 1, transform: x(hasta(k)) }], { duration: DURA, fill: "both" });
-      mover(capa.children[k], [0, 16, -13, 8, -4, 0].map((g) => ({ transform: `rotate(${g}deg)` })), { duration: 450, delay: DURA * 0.6, easing: "ease-in-out" });
-      mover(capa, [{ opacity: 1 }, { opacity: 0 }], { duration: 110, delay: DURA - 110, fill: "forwards" });
-      reloj = setTimeout(() => { fin(); balancear(cuotaBaja()); }, DURA);
-    };
-    let reloj2 = setTimeout(andar, 600); // si no llega a verse, igual sigue: nunca queda tapada
-    alVerse(caja, andar, 0.5);
+    return { capa, terminar: () => { if (fin()) balancear(cuotaBaja()); } };
+  }
+  function pasar() {
+    const caja = document.querySelector("#cajas .cj.b");
+    if (!caja) return;
+    const { capa, terminar } = capaOlfateo(caja, '<div class="olfateo" aria-hidden="true"><img src="/img/inspectora-olfatea.svg" alt=""></div>');
+    const perra = capa.firstElementChild, DURA = 1200;
+    mover(perra, trote(-perra.offsetWidth, caja.offsetWidth), { duration: DURA, fill: "both" });
+    setTimeout(terminar, DURA);
+  }
+  // Lo que Olfita hizo de verdad. Tupi se lee otro día que las demás, y alguna puede haber quedado con precios de una lectura
+  // anterior: con ellas no se dice que las revisó todas ese día.
+  function loRevisado(p) {
+    const ese = !p.ofertas.some((o) => o.tienda === "tupi" || ATRASADAS[o.tienda]), n = p.ofertas.length, dia = corta(fechaPrecios);
+    return `Olfita revisó ${n} tiendas${!dia ? "" : ese ? ` el ${dia}` : `. Precios al ${dia}`}`;
+  }
+  const primeraBusqueda = () => { try { const ya = sessionStorage.getItem("chetek_busco"); sessionStorage.setItem("chetek_busco", "1"); return !ya; } catch { return !olfateados.size; } };
+  // `consulta`: hoy los precios ya están. Si algún día se consulta el producto en el momento, va acá y la espera dura lo que tarde.
+  // Las etiquetas son todas iguales y no llevan datos. Los nombres van por orden alfabético, aparte de las etiquetas, para que
+  // el freno no señale a ninguna. Con dos tiendas no se nombran: sería casi decir cuál es.
+  function esperar(p, consulta = Promise.resolve()) {
+    const DURA = primeraBusqueda() ? 2300 : 850, n = Math.min(p.nConStock, 5), k = Math.max(1, n - 2);
+    const nombres = [...new Set(p.ofertas.map((o) => o.tiendaNombre))].sort((a, b) => a.localeCompare(b, "es"));
+    const { capa, terminar } = capaOlfateo($("cajas"), `<div class="olfateo rastreo" aria-hidden="true"><div class="cuerda">${"<i></i>".repeat(n)}<img src="/img/inspectora-olfatea.svg" alt=""></div>`
+      + `<div class="dice"><strong>${loRevisado(p)}</strong><p>${nombres.length > 2 ? nombres.map((x) => `<span>${esc(x)}</span>`).join(" ") : ""}</p></div></div>`);
+    document.body.classList.add("olfateando");
+    const cuerda = capa.firstElementChild, perra = cuerda.lastElementChild, ancho = perra.offsetWidth;
+    const hasta = (i) => { const e = cuerda.children[i]; return e.offsetLeft + e.offsetWidth / 2 - ancho * 0.88; };
+    const pasos = trote(-ancho, hasta(n - 1)).map((x, i) => ({ ...x, offset: (i / 6) * 0.52 })), quieta = { transform: `translate(${Math.round(hasta(k))}px, 0px) rotate(0deg)` };
+    mover(perra, [...pasos, { ...quieta, offset: 0.64 }, { ...quieta, offset: 1 }], { duration: DURA, fill: "both" });
+    capa.querySelectorAll("span").forEach((s, i, l) => mover(s, [{ opacity: 0 }, { opacity: 1 }], { duration: 90, delay: (DURA * 0.5 * i) / l.length, fill: "both" }));
+    mover(cuerda.children[k], [0, 16, -13, 8, -4, 0].map((g) => ({ transform: `rotate(${g}deg)` })), { duration: DURA * 0.3, delay: DURA * 0.65, easing: "ease-in-out" });
+    const saltear = () => { removeEventListener("click", saltear, true); removeEventListener("keydown", saltear, true); terminar(); };
+    setTimeout(() => { addEventListener("click", saltear, true); addEventListener("keydown", saltear, true); }); // no el toque que la abrió
+    Promise.all([new Promise((listo) => setTimeout(listo, DURA)), consulta]).then(saltear);
   }
 
   // Compartir por WhatsApp: la cuota a la vista pero no la tienda, y ?ref=whatsapp para contar cuántas personas trae.
@@ -309,6 +333,7 @@
 
   function dibujar() {
     if (!P || !$("caso")) return;
+    if (olfateo) olfateo();
     const reg = registrado(), p = P, n = p.ofertas.length;
     cabeza(p);
     $("cajas").innerHTML = cajas(p);
@@ -335,7 +360,7 @@
     CHEQUEADO = true;
     q = cat = ""; $("q").value = ""; $("sug").hidden = true; limite = PASO;
     history.pushState(null, "", enlace(p));
-    chips(); mostrar(p); irA("caso"); olfatear(p);
+    chips(); mostrar(p); irA("caso"); olfatear(p, true);
     if (registrado()) anotarVista(p);
   }
 
@@ -555,7 +580,7 @@
       if (!$("todas").open || !P || !registrado()) return;
       anotarVista(P);
       const fila = $("lista").querySelector("tr.baja"); // la de la cuota más baja (o la del contado, si no hay cuotas)
-      if (fila) alVerse(fila, () => fila.querySelectorAll("a, mark").forEach((x) => balancear(x, olfateo ? 2200 : 200)), 1); // uno por vez
+      if (fila) alVerse(fila, () => fila.querySelectorAll("a, mark").forEach((x) => balancear(x, olfateo ? 2600 : 200)), 1); // uno por vez
     });
     $("wsp").addEventListener("click", (e) => {
       if (P.conStock && abrirCaso(P, true)) return e.preventDefault();
@@ -609,7 +634,7 @@
     return p || null;
   }
 
-  let unicasListas = Promise.resolve([]);
+  let unicasListas = Promise.resolve([]), ATRASADAS = {}; // ATRASADAS: {tienda: fecha} de las que no respondieron
   olfitaViva($("olfita"));
   contarVisita();
   reenviarPendiente();
@@ -618,7 +643,7 @@
   const slugs = fetch("/p/indice.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
     .then((r) => { SLUGS = new Map(Object.entries(r).map(([s, v]) => [v.nombre, s])); });
   D.cargar().then(async ({ prods, unicas, fecha, atrasadas }) => {
-    PRODS = prods; unicasListas = unicas; fechaPrecios = fecha;
+    PRODS = prods; unicasListas = unicas; fechaPrecios = fecha; ATRASADAS = atrasadas;
     PORTADA = D.portada(prods);
     const viejas = Object.entries(atrasadas).map(([t, f]) => `${D.TIENDAS[t] || t}, el ${D.fechaLinda(f)}`);  // hoy no respondieron
     if (fecha) $("fecha").textContent = ` el ${D.fechaLinda(fecha)}${viejas.length ? ` (${viejas.join("; ")})` : ""}`;

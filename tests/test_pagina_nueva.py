@@ -62,9 +62,22 @@ def test_olfita_es_la_misma_inspectora_en_todos_lados():
             assert (WEB / "img" / img).is_file()
 
 
-def test_las_etiquetas_que_olfatea_no_llevan_ningun_dato():
-    olfatear = APP[APP.index("function olfatear(p)"):APP.index("// Compartir por WhatsApp")]
-    assert '${"<i></i>".repeat(n)}' in olfatear
-    assert not re.search(r"tienda|monto|contado|oferta", olfatear)
-    assert set(re.findall(r"\bp\.(\w+)", olfatear)) == {"cuotaGancho", "nConStock", "id"}
-    assert int(re.search(r"DURA = (\d+)", olfatear)[1]) < 1500
+def _funcion(nombre):
+    ini = APP.index(f"  function {nombre}(")
+    return APP[ini:APP.index("\n  }\n", ini)]
+
+
+def test_la_espera_no_delata_la_tienda():
+    espera = _funcion("esperar")
+    assert '${"<i></i>".repeat(n)}' in espera  # etiquetas iguales, sin datos
+    assert '.sort((a, b) => a.localeCompare(b, "es"))' in espera and "nombres.length > 2" in espera
+    assert not re.search(r"monto|contado|cuotaGancho|mejor|url", espera)
+    assert re.search(r"\? 2300 : 850", espera)
+
+
+def test_la_espera_es_solo_para_quien_pide_y_dice_la_verdad():
+    assert APP.count("olfatear(p, true)") == 1 and "olfatear(p, true)" in _funcion("elegir")
+    assert "if (quieto ||" in _funcion("olfatear")
+    dicho = _funcion("loRevisado")
+    assert "tupi" in dicho and "ATRASADAS" in dicho
+    assert not re.search(r"en vivo|tiempo real|ahora mismo|buscando", _funcion("esperar") + dicho, re.I)
