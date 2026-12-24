@@ -181,7 +181,7 @@ function correoGoogle(token) {
 // Para encenderlo: ejecutar una vez activarLeadsMeta() desde el editor.
 // ---------------------------------------------------------------------------
 const PAGINA_META = "1443582385510517"; // página de Facebook de Chetek
-const GRAPH_META = "https://graph.facebook.com/v21.0/";
+const GRAPH_META = "https://graph.facebook.com/v27.0/";
 const POLITICA_FORM = "v6-2026-12"; // versión de la política vigente cuando se armó el formulario
 
 function activarLeadsMeta() {
