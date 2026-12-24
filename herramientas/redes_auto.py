@@ -31,7 +31,7 @@ import urllib.request
 import uuid
 from pathlib import Path
 
-GRAPH = "https://graph.facebook.com/v21.0"
+GRAPH = "https://graph.facebook.com/v27.0"
 PY = dt.timezone(dt.timedelta(hours=-3))
 DIAS_GUARDADO = 10
 SEG_REEL, FPS_REEL = 15, 30
