@@ -213,7 +213,8 @@ function traerLeadsMeta() {
     const ids = new Set(n > 0 ? hoja.getRange(2, COLUMNAS.length, n, 1).getValues().map((f) => String(f[0])) : []);
     const nuevas = [];
     formularios.forEach((form) => {
-      let ruta = form.id + "/leads?fields=id,created_time,field_data,ad_name,is_organic&limit=100";
+      const base = form.id + "/leads?fields=id,created_time,field_data,ad_name,is_organic&limit=100";
+      let ruta = base;
       while (ruta) {
         const d = graphMeta(ruta, tokenPagina);
         (d.data || []).forEach((lead) => {
@@ -222,8 +223,9 @@ function traerLeadsMeta() {
           ids.add(id);
           nuevas.push(filaLead(lead, id));
         });
-        const sig = d.paging && d.paging.next;
-        ruta = sig ? sig.replace(GRAPH_META, "").replace(/([?&])access_token=[^&]*&?/, "$1") : "";
+        // Meta entrega de a 100: se pide la parte siguiente con su marcador, sin usar el enlace que manda (puede traer otra versión).
+        const p = d.paging || {};
+        ruta = p.next && p.cursors && p.cursors.after ? base + "&after=" + encodeURIComponent(p.cursors.after) : "";
       }
     });
     nuevas.sort((a, b) => a[0] - b[0]);
