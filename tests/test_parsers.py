@@ -891,3 +891,33 @@ def test_muebles_con_numeros_distintos_no_se_juntan():
     assert not juntos("SILLA GAMER LEVEL PANTHER LVS-165 ROSA", "SILLA GAMER PANTHER LEVEL NEGRA LVS-164")
     assert juntos("Comoda 4 Cajones 1 Puerta Aconchego Henn Blanco | Jequitiba Hp",
                   "COMODA 1 PUERTA 4 CAJONES ACONCHEGO I724 HENN BLANCO/JEQUITIBA")
+
+
+def test_nissei_lee_auriculares_gamer_robots_y_alexa():
+    """25/12/2026: Nissei los pasó a categorías que no se leían y desaparecieron estando a la venta."""
+    from chetek.collectors import magento_graphql as mg
+
+    pedidas = {}
+
+    class Cli:
+        def post_json(self, url, body):
+            cat = body["variables"]["cat"]
+            pedidas[tuple(cat)] = True
+            return {"data": {"products": {"page_info": {"total_pages": 1}, "items": []}}}
+
+    list(mg.recolectar(Cli(), "nissei", "https://nissei.com/py", ["audio", "pequenos"]))
+    audio, pequenos = pedidas
+    assert {"247", "1552"} <= set(audio) and "606" in pequenos
+
+
+def test_nissei_categorias_nuevas_no_cuelan_otras_cosas():
+    for titulo, tienda, esperada in [
+        ("Auricular Gamer Redragon Zeus 2 H510", "audio", "audio"),
+        ("Speaker Amazon Echo Dot Max Alexa Smart Bluetooth - Graphite", "audio", "audio"),
+        ("Aspirador Xiaomi Robot Vacuum 6 BHR08ZTEU 220v - Blanco", "pequenos", "pequenos"),
+        ("Cubierta de Cepillo Xiaomi D106 para Robot Vacuum S20", "pequenos", "accesorios"),
+        ("Robot Limpia Vidrios Xion XI-WROBOT10 220v - Blanco", "pequenos", "otros"),
+        ("Panel de Control Sonoff NSPanel - Negro", "audio", "otros"),
+        ("Panel de Control Sonoff NSPanel Pro", "audio", "otros"),
+    ]:
+        assert atributos(titulo, None, tienda).categoria == esperada, titulo
