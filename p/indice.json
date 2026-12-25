@@ -1487,6 +1487,10 @@
 "fecha": "2026-12-18",
 "nombre": "Aspiradora robot Karcher RCV3"
 },
+"aspiradora-robot-nappo-autovaciante-nlar201": {
+"fecha": "2026-12-25",
+"nombre": "Aspiradora robot Nappo Autovaciante NLAR201"
+},
 "aspiradora-robot-nappo-nlar278": {
 "fecha": "2026-12-25",
 "nombre": "Aspiradora robot Nappo NLAR278"
@@ -1495,6 +1499,10 @@
 "fecha": "2026-12-25",
 "nombre": "Aspiradora robot Nappo NLAR377"
 },
+"aspiradora-robot-wasko-mah-wrv305n": {
+"fecha": "2026-12-25",
+"nombre": "Aspiradora robot Wasko Mah WRV305N"
+},
 "aspiradora-robot-xiaomi-s40c": {
 "fecha": "2026-12-25",
 "nombre": "Aspiradora robot Xiaomi S40C"
@@ -1502,6 +1510,14 @@
 "aspiradora-robot-xiaomi-vacuum-bhr084aeu": {
 "fecha": "2026-12-18",
 "nombre": "Aspiradora robot Xiaomi Vacuum BHR084AEU"
+},
+"aspiradora-robot-xiaomi-vacuum-bhr084aeu-0-52l": {
+"fecha": "2026-12-25",
+"nombre": "Aspiradora robot Xiaomi Vacuum BHR084AEU 0,52L"
+},
+"aspiradora-robot-xiaomi-vacuum-s40c": {
+"fecha": "2026-12-25",
+"nombre": "Aspiradora robot Xiaomi Vacuum S40C"
 },
 "aspiradora-samsung-jetbot-sensor-lidar-vr30t85513w-0-3l": {
 "fecha": "2026-12-25",
@@ -1570,6 +1586,14 @@
 "aspiradora-xiaomi-vacuum-bhr084aeu-0-52l": {
 "fecha": "2026-12-25",
 "nombre": "Aspiradora Xiaomi Vacuum BHR084AEU 0,52L"
+},
+"aspiradora-xiaomi-vacuum-ov31gl": {
+"fecha": "2026-12-25",
+"nombre": "Aspiradora Xiaomi Vacuum OV31GL"
+},
+"aspiradora-xiaomi-vacuum-pro-bhr089r": {
+"fecha": "2026-12-25",
+"nombre": "Aspiradora Xiaomi Vacuum Pro BHR089R"
 },
 "auricular-aiwa-awk17b": {
 "fecha": "2026-12-25",
@@ -1943,6 +1967,30 @@
 "fecha": "2026-12-25",
 "nombre": "Auricular Qcy BH26HT23A"
 },
+"auricular-redragon-h211": {
+"fecha": "2026-12-25",
+"nombre": "Auricular Redragon H211"
+},
+"auricular-redragon-h211w": {
+"fecha": "2026-12-25",
+"nombre": "Auricular Redragon H211W"
+},
+"auricular-redragon-h260": {
+"fecha": "2026-12-25",
+"nombre": "Auricular Redragon H260"
+},
+"auricular-redragon-h320rgb1": {
+"fecha": "2026-12-25",
+"nombre": "Auricular Redragon H320RGB1"
+},
+"auricular-redragon-h510rgb": {
+"fecha": "2026-12-25",
+"nombre": "Auricular Redragon H510RGB"
+},
+"auricular-redragon-h510wrgb": {
+"fecha": "2026-12-25",
+"nombre": "Auricular Redragon H510WRGB"
+},
 "auricular-samsung-buds-4-r540": {
 "fecha": "2026-12-25",
 "nombre": "Auricular Samsung Buds 4 R540"
@@ -1986,6 +2034,10 @@
 "auricular-sony-ierex15c": {
 "fecha": "2026-12-25",
 "nombre": "Auricular Sony IEREX15C"
+},
+"auricular-sony-ierg900": {
+"fecha": "2026-12-25",
+"nombre": "Auricular Sony IERG900"
 },
 "auricular-sony-mdr-e9lp": {
 "fecha": "2026-12-25",
@@ -10076,7 +10128,7 @@
 "nombre": "Sommier Nogal Calma 160x200"
 },
 "sommier-nogal-pacific-140x190": {
-"fecha": "2026-12-22",
+"fecha": "2026-12-25",
 "nombre": "Sommier Nogal Pacific 140x190"
 },
 "sommier-parana-caprice-160x200": {
