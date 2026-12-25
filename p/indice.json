@@ -1420,7 +1420,7 @@
 "nombre": "Aspiradora Mondial Turbo AP15 1L"
 },
 "aspiradora-mondial-turbo-ap41gi": {
-"fecha": "2026-12-18",
+"fecha": "2026-12-25",
 "nombre": "Aspiradora Mondial Turbo AP41GI"
 },
 "aspiradora-mondial-turbo-ap41gi-1-8l": {
@@ -1450,6 +1450,10 @@
 "aspiradora-nappo-nlah181": {
 "fecha": "2026-12-25",
 "nombre": "Aspiradora Nappo NLAH181"
+},
+"aspiradora-nappo-nlah181-0-8l": {
+"fecha": "2026-12-25",
+"nombre": "Aspiradora Nappo NLAH181 0,8L"
 },
 "aspiradora-nappo-nlah275": {
 "fecha": "2026-12-25",
@@ -1508,7 +1512,7 @@
 "nombre": "Aspiradora robot Xiaomi S40C"
 },
 "aspiradora-robot-xiaomi-vacuum-bhr084aeu": {
-"fecha": "2026-12-18",
+"fecha": "2026-12-25",
 "nombre": "Aspiradora robot Xiaomi Vacuum BHR084AEU"
 },
 "aspiradora-robot-xiaomi-vacuum-bhr084aeu-0-52l": {
@@ -1524,7 +1528,7 @@
 "nombre": "Aspiradora Samsung Jetbot Sensor Lidar VR30T85513W 0,3L"
 },
 "aspiradora-samsung-stick-bespoke-jet-vs20a95923b": {
-"fecha": "2026-12-18",
+"fecha": "2026-12-25",
 "nombre": "Aspiradora Samsung Stick Bespoke Jet VS20A95923B"
 },
 "aspiradora-samsung-vc18m3110-2l": {
@@ -1604,7 +1608,7 @@
 "nombre": "Auricular Aiwa AWK17U"
 },
 "auricular-aiwa-awk56": {
-"fecha": "2026-12-18",
+"fecha": "2026-12-25",
 "nombre": "Auricular Aiwa AWK56"
 },
 "auricular-aiwa-awtwsg100w": {
@@ -2292,7 +2296,7 @@
 "nombre": "Barra de sonido Samsung HWB450F"
 },
 "barra-de-sonido-samsung-hwb650f": {
-"fecha": "2026-12-11",
+"fecha": "2026-12-25",
 "nombre": "Barra de sonido Samsung HWB650F"
 },
 "barra-de-sonido-samsung-hwb750d": {
@@ -2438,6 +2442,10 @@
 "batidora-beko-hmm81504bx": {
 "fecha": "2026-12-25",
 "nombre": "Batidora Beko HMM81504BX"
+},
+"batidora-black-decker-pvc-mx900cl-3l": {
+"fecha": "2026-12-25",
+"nombre": "Batidora Black+Decker Pvc MX900CL 3L"
 },
 "batidora-bosch-cocina-mums2ew00": {
 "fecha": "2026-12-25",
@@ -2815,9 +2823,17 @@
 "fecha": "2026-12-25",
 "nombre": "Cafetera Nappo Multicapsulas NEC183"
 },
+"cafetera-nappo-multicapsulas-nec183-0-85l": {
+"fecha": "2026-12-25",
+"nombre": "Cafetera Nappo Multicapsulas NEC183 0,85L"
+},
 "cafetera-nappo-multicapsulas-nec215": {
 "fecha": "2026-12-25",
 "nombre": "Cafetera Nappo Multicapsulas NEC215"
+},
+"cafetera-nappo-multicapsulas-nec215-0-7l": {
+"fecha": "2026-12-25",
+"nombre": "Cafetera Nappo Multicapsulas NEC215 0,7L"
 },
 "cafetera-nappo-nec127-0-24l": {
 "fecha": "2026-12-25",
@@ -3887,6 +3903,10 @@
 "fecha": "2026-12-25",
 "nombre": "Freidora Ariete 929-921 9L"
 },
+"freidora-ariete-dual-929-891-8l": {
+"fecha": "2026-12-25",
+"nombre": "Freidora Ariete Dual 929-891 8L"
+},
 "freidora-arno-ey1158b2-4-2l": {
 "fecha": "2026-12-25",
 "nombre": "Freidora Arno EY1158B2 4,2L"
@@ -4300,8 +4320,12 @@
 "nombre": "Freidora Oster Perform OFRT510220 4,5L"
 },
 "freidora-peabody-peafg01ix-6l": {
-"fecha": "2026-12-22",
+"fecha": "2026-12-25",
 "nombre": "Freidora Peabody PEAFG01IX 6L"
+},
+"freidora-peabody-peafg90n-9l": {
+"fecha": "2026-12-25",
+"nombre": "Freidora Peabody PEAFG90N 9L"
 },
 "freidora-philips-hd9270-6-2l": {
 "fecha": "2026-12-25",
@@ -5211,6 +5235,10 @@
 "fecha": "2026-12-25",
 "nombre": "Hervidora Mox MOEK25 2L"
 },
+"hervidora-nappo-luz-nej123-1-8l": {
+"fecha": "2026-12-25",
+"nombre": "Hervidora Nappo Luz NEJ123 1,8L"
+},
 "hervidora-nappo-luz-nej345-1-8l": {
 "fecha": "2026-12-25",
 "nombre": "Hervidora Nappo Luz NEJ345 1,8L"
@@ -5464,7 +5492,7 @@
 "nombre": "Horno Electrobras EBHE107 107L"
 },
 "horno-electrobras-ebhe52-52l": {
-"fecha": "2026-12-22",
+"fecha": "2026-12-25",
 "nombre": "Horno Electrobras EBHE52 52L"
 },
 "horno-electrobras-family-ebhe52-52l": {
@@ -6316,7 +6344,7 @@
 "nombre": "Lavarropa Midas ADELA 8kg"
 },
 "lavarropa-midas-mdhwdpanambi85-8kg": {
-"fecha": "2026-12-18",
+"fecha": "2026-12-25",
 "nombre": "Lavarropa Midas MDHWDPANAMBI85 8kg"
 },
 "lavarropa-midas-panambi-10-7kg": {
@@ -7264,7 +7292,7 @@
 "nombre": "Licuadora Oster BLSTPYG1311NBG053 1,5L"
 },
 "licuadora-oster-blstpyg1312xbg053": {
-"fecha": "2026-12-18",
+"fecha": "2026-12-25",
 "nombre": "Licuadora Oster BLSTPYG1312XBG053"
 },
 "licuadora-oster-gomax-blstgfpb20000-0-59l": {
@@ -7312,7 +7340,7 @@
 "nombre": "Licuadora Philips HR2263 2L"
 },
 "licuadora-philips-hr2291-2l": {
-"fecha": "2026-12-18",
+"fecha": "2026-12-25",
 "nombre": "Licuadora Philips HR2291 2L"
 },
 "licuadora-philips-hr2604-0-6l": {
@@ -8154,6 +8182,10 @@
 "oukitel-c17-plus-256gb": {
 "fecha": "2026-12-25",
 "nombre": "Oukitel C17 PLUS 256GB"
+},
+"oukitel-c18-128gb": {
+"fecha": "2026-12-25",
+"nombre": "Oukitel C18 128GB"
 },
 "oukitel-c18-pro-max-256gb": {
 "fecha": "2026-12-25",
@@ -9159,6 +9191,10 @@
 "fecha": "2026-12-25",
 "nombre": "Plancha Black+Decker Vapor True Glide IRBD204CL"
 },
+"plancha-bosch-tcg4104": {
+"fecha": "2026-12-25",
+"nombre": "Plancha Bosch TCG4104"
+},
 "plancha-britania-bfe1000az": {
 "fecha": "2026-12-25",
 "nombre": "Plancha Britania BFE1000AZ"
@@ -9751,6 +9787,10 @@
 "fecha": "2026-12-18",
 "nombre": "Samsung S25 ULTRA S938B 256GB"
 },
+"samsung-s26-256gb": {
+"fecha": "2026-12-25",
+"nombre": "Samsung S26 256GB"
+},
 "samsung-s26-512gb": {
 "fecha": "2026-12-18",
 "nombre": "Samsung S26 512GB"
@@ -9863,6 +9903,10 @@
 "fecha": "2026-12-25",
 "nombre": "Sandwichera Ariete Easy 929-660"
 },
+"sandwichera-ariete-lomitera-929-851": {
+"fecha": "2026-12-25",
+"nombre": "Sandwichera Ariete Lomitera 929-851"
+},
 "sandwichera-arno-ggra-xl-premium": {
 "fecha": "2026-12-25",
 "nombre": "Sandwichera Arno Ggra Xl Premium"
@@ -9899,9 +9943,17 @@
 "fecha": "2026-12-25",
 "nombre": "Sandwichera Britania Press BGR27I"
 },
+"sandwichera-electrobras-ebgr50": {
+"fecha": "2026-12-25",
+"nombre": "Sandwichera Electrobras EBGR50"
+},
 "sandwichera-electrobras-ebgs04": {
 "fecha": "2026-12-25",
 "nombre": "Sandwichera Electrobras EBGS04"
+},
+"sandwichera-electrobras-ebpg02": {
+"fecha": "2026-12-25",
+"nombre": "Sandwichera Electrobras EBPG02"
 },
 "sandwichera-electrobras-ebpg03": {
 "fecha": "2026-12-25",
@@ -9955,6 +10007,18 @@
 "fecha": "2026-12-25",
 "nombre": "Sandwichera Midas SW1902"
 },
+"sandwichera-mondial-fast-s12": {
+"fecha": "2026-12-25",
+"nombre": "Sandwichera Mondial Fast S12"
+},
+"sandwichera-mondial-grand-steak-ch08bi": {
+"fecha": "2026-12-25",
+"nombre": "Sandwichera Mondial Grand Steak CH08BI"
+},
+"sandwichera-mondial-grand-steak-ch09bi": {
+"fecha": "2026-12-25",
+"nombre": "Sandwichera Mondial Grand Steak CH09BI"
+},
 "sandwichera-mondial-press-pg02": {
 "fecha": "2026-12-25",
 "nombre": "Sandwichera Mondial Press PG02"
@@ -9967,6 +10031,14 @@
 "fecha": "2026-12-25",
 "nombre": "Sandwichera Mondial S12"
 },
+"sandwichera-mondial-sq01": {
+"fecha": "2026-12-25",
+"nombre": "Sandwichera Mondial SQ01"
+},
+"sandwichera-mondial-sq02": {
+"fecha": "2026-12-25",
+"nombre": "Sandwichera Mondial SQ02"
+},
 "sandwichera-mondial-square-sq02fb": {
 "fecha": "2026-12-25",
 "nombre": "Sandwichera Mondial Square SQ02FB"
@@ -9978,6 +10050,10 @@
 "sandwichera-nappo-cuadruple-inteligentes-neg351": {
 "fecha": "2026-12-22",
 "nombre": "Sandwichera Nappo Cuadruple Inteligentes NEG351"
+},
+"sandwichera-nappo-cuadruple-neg351": {
+"fecha": "2026-12-25",
+"nombre": "Sandwichera Nappo Cuadruple NEG351"
 },
 "sandwichera-nappo-neg162": {
 "fecha": "2026-12-25",
@@ -10002,6 +10078,10 @@
 "sandwichera-oster-compacta-platos-hondos-ckstsm4000532": {
 "fecha": "2026-12-25",
 "nombre": "Sandwichera Oster Compacta Platos Hondos CKSTSM4000532"
+},
+"sandwichera-peabody-pes6191": {
+"fecha": "2026-12-25",
+"nombre": "Sandwichera Peabody PES6191"
 },
 "sandwichera-peabody-pesw6141": {
 "fecha": "2026-12-25",
@@ -10158,6 +10238,10 @@
 "sommier-parana-elegante-180x200": {
 "fecha": "2026-12-25",
 "nombre": "Sommier Parana Elegante 180x200"
+},
+"sommier-parana-emotion-100x190": {
+"fecha": "2026-12-25",
+"nombre": "Sommier Parana Emotion 100x190"
 },
 "sommier-parana-emotion-120x190": {
 "fecha": "2026-12-25",
@@ -10526,6 +10610,10 @@
 "tv-aiwa-65-aw65b4qfg": {
 "fecha": "2026-12-25",
 "nombre": "TV Aiwa 65\" AW65B4QFG"
+},
+"tv-aiwa-70-aw70b4qfg": {
+"fecha": "2026-12-25",
+"nombre": "TV Aiwa 70\" AW70B4QFG"
 },
 "tv-aiwa-86-aw86b2q": {
 "fecha": "2026-12-25",
