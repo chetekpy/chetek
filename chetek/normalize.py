@@ -63,7 +63,7 @@ MUEBLE_RE = (r"living|sofas?|sofa cama|sillon(es)?|poltronas?|puff|mesas?|mesita
              r"muebles?|cajonera|cuna|futon|recibidor|butacas?|mecedora|divan|camarote|cucheta|repisa|alacena|"
              r"panel|bajo mesada|tocador|chiffonier|chifonier|jgo|juego de (?:comedor|living|dormitorio)")
 # Lo que lleva esas palabras pero no es un mueble
-NO_MUEBLE_RE = (r"\b(de|para) (planchar|pesas)\b|\bsilla (de|para) (auto|comer|bebe)\b|\bcama elastica\b|"
+NO_MUEBLE_RE = (r"^panel de control\b|\b(de|para) (planchar|pesas)\b|\bsilla (de|para) (auto|comer|bebe)\b|\bcama elastica\b|"
                 r"\b(anafe|horno|hornito|cocina|ventilador|lampara|velador|parrilla|reloj) de mesa\b|"
                 r"\bjuego de mesa\b(?!.*(silla|\dsil|\bsil\b))|"
                 r"\bmesa (de )?(ping|pool|billar)|\bkit de cocina\b|\bpara (living|comedor|mesa)\b|"
