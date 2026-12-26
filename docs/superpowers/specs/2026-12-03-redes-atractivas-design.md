@@ -31,7 +31,7 @@ Lo que se busca: piezas **atractivas** (no las más fáciles de armar), con un g
 - La persona toca la imagen y no encuentra el producto que vio.
 - El precio de gancho no coincide con lo que dice la web, o es de un producto sin stock.
 - Las piezas se ven automáticas y repetidas (mismo producto, misma categoría seguidas).
-- Se rompe la carga de precios de WorkIN (lee `historial/*.csv` de la rama `datos`: ese formato no se toca).
+- Se rompe otra carga interna de precios (lee `historial/*.csv` de la rama `datos`: ese formato no se toca).
 
 ## Restricciones
 
@@ -54,7 +54,7 @@ El responsable eligió **A** (03/12/2026).
 ## Cómo funciona (lo decidido)
 
 ### 1. Datos: foto del producto en el reporte
-- El recolector ya guarda la foto de cada producto (`imagen` en la base). Se agrega una columna `imagen` al final de `reporte/comparacion.csv` (no a `historial/*.csv`, que lee WorkIN).
+- El recolector ya guarda la foto de cada producto (`imagen` en la base). Se agrega una columna `imagen` al final de `reporte/comparacion.csv` (no a `historial/*.csv`, que lee otro proceso interno).
 - Para cada producto se usa la primera foto disponible entre sus tiendas.
 - También se agrega una columna `en_stock` (ya está en la base). *Decisión de Claude: hace falta para no usar de gancho un precio sin stock.*
 
