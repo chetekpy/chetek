@@ -8,8 +8,9 @@ const PLANILLA_ID = "1HAkb_BosQvp-OCPOpgdyID3aGUQwX_G3ajhU0AzrS_c"; // planilla 
 const HOJA = "Registros";
 const HOJA_VISTAS = "Productos vistos";
 const COLUMNAS_VISTAS = ["Fecha", "Celular", "WhatsApp", "Producto", "Categoría", "Llegó desde"];
-// Clave para que el agente de redes lea el resumen semanal (solo fechas y origen, nunca nombres ni celulares).
-const CLAVE_RESUMEN = "duWAKitRUKq8rdIQY50QgEt9";
+// Huella (SHA-256) de la clave con la que el agente de redes lee el resumen semanal (solo fechas y origen, nunca nombres ni
+// celulares). La clave no va acá: está en el secreto CLAVE_RESUMEN de GitHub. Con la huella no se puede averiguar la clave.
+const HUELLA_RESUMEN = "42dc61e6c2251145cfed21d2a0effb54af3815aa4a2b3754b8bc8bd4f23cec7a";
 const COLUMNAS = ["Fecha", "Nombre", "Celular", "WhatsApp", "Quiere alertas", "Aceptó política", "Producto que miraba", "Llegó desde", "Versión política", "Correo (Google)", "ID"];
 // Cuántas personas llegan a cada paso, por día y por origen. Sin datos personales.
 const HOJA_PASOS = "Embudo";
@@ -69,7 +70,7 @@ function doPost(e) {
 // Resumen para el agente de redes: fecha, "Llegó desde" y producto que miraba, de cada registro. Sin datos personales.
 function doGet(e) {
   const p = (e && e.parameter) || {};
-  if (p.clave !== CLAVE_RESUMEN) return respuesta("ignorado");
+  if (huella(p.clave) !== HUELLA_RESUMEN) return respuesta("ignorado");
   const hoja = SpreadsheetApp.openById(PLANILLA_ID).getSheetByName(HOJA);
   const n = hoja ? hoja.getLastRow() - 1 : 0;
   const filas = n > 0 ? hoja.getRange(2, 1, n, 8).getValues() : [];
@@ -274,6 +275,12 @@ function filaLead(lead, id) {
 // Evita que un texto empiece con =, +, - o @ (la planilla lo tomaría como fórmula).
 function texto(s, max) {
   return String(s || "").replace(/[\r\n\t]+/g, " ").trim().slice(0, max).replace(/^[=+\-@]/, "'$&");
+}
+
+// SHA-256 en hexadecimal.
+function huella(s) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(s || ""), Utilities.Charset.UTF_8)
+    .map((b) => ("0" + (b & 255).toString(16)).slice(-2)).join("");
 }
 
 function respuesta(estado) {
