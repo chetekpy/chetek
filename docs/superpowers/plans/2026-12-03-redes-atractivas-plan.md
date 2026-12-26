@@ -13,7 +13,7 @@
 ## Global Constraints
 
 - Precio de gancho = precio al contado más bajo **con stock** del producto. Nunca se muestra en qué tienda está sin registro (ni en piezas ni en la web).
-- No se toca el formato de `historial/*.csv` (lo lee WorkIN). Las columnas nuevas van **al final** de `reporte/comparacion.csv` y `reporte/exclusivas.csv`.
+- No se toca el formato de `historial/*.csv` (lo lee otro proceso interno). Las columnas nuevas van **al final** de `reporte/comparacion.csv` y `reporte/exclusivas.csv`.
 - Textos en voseo. Frases guía: "Comprá inteligente", "Encontralo más barato", "Mirá dónde te conviene, al contado y en cuotas". Prohibido "ahorrás hasta".
 - Aviso al pie de cada texto: `Precios de las webs de cada tienda al <fecha>; pueden cambiar, confirmá antes de comprar.`
 - Instagram: "👆 Link en la bio" al principio y al final de la descripción; 2 o 3 hashtags. Facebook: enlace del producto en la primera línea y al final; sin hashtags.
