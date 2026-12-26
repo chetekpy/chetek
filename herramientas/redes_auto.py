@@ -40,7 +40,7 @@ sys.path.insert(0, str(AQUI))
 from paginas_producto import SITIO, generar_paginas, gs  # noqa: E402
 from redes_eleccion import FRANJAS, elegir_carrusel, elegir_del_dia, franjas_del_dia  # noqa: E402
 
-CLAVE_RESUMEN = "duWAKitRUKq8rdIQY50QgEt9"  # la misma que registro/apps-script.gs
+CLAVE_RESUMEN = os.environ.get("CLAVE_RESUMEN", "")  # secreto de GitHub; registro/apps-script.gs guarda solo su huella
 
 
 # ---------- HTTP ----------

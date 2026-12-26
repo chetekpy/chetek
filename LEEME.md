@@ -134,7 +134,7 @@ Al 23/12/2026 hay 29.056 ofertas de 27 tiendas y 2.532 productos que se venden e
 - Desde el 03/12/2026 (política **v4**) ya no hay casilla aparte para WhatsApp: los avisos por WhatsApp quedan dentro
   de esa aceptación y se explican en `privacidad.html`. Quien se registró con la v3 y no marcó avisos ("Quiere
   alertas: No" en la planilla) **no** recibe WhatsApp.
-- Desde el 07/12/2026 (política **v5**, PR #72) la web no nombra a Workin: la política dice "Chetek y los demás
+- Desde el 07/12/2026 (política **v5**, PR #72) la política dice "Chetek y los demás
   servicios del grupo". No cambia el uso de los datos, así que nadie tiene que aceptar de nuevo.
 - Desde el 20/12/2026 (política **v7**) dice que otros servicios del grupo pueden tener acuerdos comerciales con tiendas, y que
   los datos se pasan a una tienda solo si la persona pide comprar o consultar un crédito ahí. **Amplía el uso:** a quien figure
@@ -179,9 +179,9 @@ Al 23/12/2026 hay 29.056 ofertas de 27 tiendas y 2.532 productos que se venden e
 - Pendiente: en la portada y en cada producto la comparación se dibuja con JavaScript, así que Google lee poco de esas
   páginas (las de `/precios/` sí son texto fijo). La portada todavía no tiene imagen para compartir (`og:image`).
 
-## Relación con WorkIN
+## Quién más usa el historial
 
-Chetek y WorkIN son **proyectos separados**. WorkIN solo **lee** los precios de Chetek como referencia interna: el script `WorkIN\vps\precios-mercado.sh` baja la última semana de la rama `datos` y la guarda en la tabla `precios_mercado` (migración 043). WorkIN nunca muestra esos precios a los aliados ni nombra a Chetek. Si cambia el formato del historial (`historial/*.csv`), hay que avisar a WorkIN.
+Otro proceso interno lee `historial/*.csv` de la rama `datos`, solo como referencia. Si cambia ese formato, hay que avisar antes al responsable.
 
 ## Prensa (medios)
 
