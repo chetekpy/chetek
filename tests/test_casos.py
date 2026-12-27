@@ -12,13 +12,13 @@ HTML = (WEB / "casos.html").read_text(encoding="utf-8")
 
 
 def _caso(codigo, **kw):
-    return {"id": f"caso-{codigo}", "celular": "595981000000", "acepto": "si", "producto": f"CASO {codigo} · nombre no · Heladera", "origen": "casos-instagram", **kw}
+    return {"id": f"caso-{codigo}", "celular": "595981000000", "acepto": "si", "producto": f"CASO {codigo} · Heladera", "origen": "casos-instagram", **kw}
 
 
 def test_la_planilla_de_hoy_anota_los_casos_en_una_sola_lista_y_no_los_repite():
     d = planilla(_caso("K7Q4MA", nombre="Ana"), _caso("K7Q4MA", nombre="Ana"), _caso("ACDEFG"))
     assert d["estados"] == ["ok"] * 3 and list(d["hojas"]) == ["Registros"]
-    assert [f[6] for f in d["hojas"]["Registros"][1:]] == ["CASO K7Q4MA · nombre no · Heladera", "CASO ACDEFG · nombre no · Heladera"]
+    assert [f[6] for f in d["hojas"]["Registros"][1:]] == ["CASO K7Q4MA · Heladera", "CASO ACDEFG · Heladera"]
 
 
 def test_lo_publicado_no_lleva_datos_de_la_persona():
@@ -28,8 +28,8 @@ def test_lo_publicado_no_lleva_datos_de_la_persona():
         assert re.fullmatch(r"[A-Z0-9]{6}", codigo) and set(c) == {"producto", "video"}
 
 
-def test_permiso_del_nombre_sin_marcar_y_aceptacion_a_la_vista():
-    assert re.search(r'<input type="checkbox" name="permiso">', HTML)
+def test_avisa_que_va_el_nombre_de_pila_y_aceptacion_a_la_vista():
+    assert "solo con tu nombre de pila" in HTML and "checkbox" not in HTML and "permiso.checked" not in JS
     assert "Al tocar el botón aceptás" in HTML and "/privacidad.html" in HTML and 'name="web"' in HTML
 
 
