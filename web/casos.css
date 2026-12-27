@@ -13,16 +13,23 @@
 .sug button:hover,.sug button:focus{background:var(--menta-cl)}
 .sug small{display:block;color:var(--suave)}
 .pide .para{margin-top:6px;font-size:13px;line-height:1.35}
-.pide .permiso{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px;line-height:1.35;background:var(--menta-cl);border-radius:12px;padding:12px}
-.pide .permiso input{width:26px;height:26px;margin:0;flex:none;accent-color:var(--bosque)}
-.pide .permiso small{display:block;color:var(--suave);font-size:14px}
 .pide .cupo{text-align:center;color:var(--tinta);font-weight:700}
 .pide #listo{text-align:center}
 .pide #listo .bt{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:12px}
 .pide #listo p{font-size:17px;color:var(--tinta)}
 .pide .sello{display:inline-block;margin:0;padding:6px 16px;border:3px solid var(--hilo);border-radius:10px;color:var(--hilo)!important;font-weight:900;text-transform:uppercase;transform:rotate(-3deg)}
 .pide #listo h2{margin-top:14px;font-size:30px}
-.pide #listo .siga{margin-top:18px;font-size:15px}
+.pide .regla{margin:16px 0 0;padding:12px 14px;border:3px solid var(--sol);border-radius:12px;font-size:16px;line-height:1.4;color:var(--tinta)}
+.pide .regla p{margin:0 0 10px}
+.pide .regla .libre{margin:0;font-size:14px;color:var(--suave)}
+.pide .seguir{margin:16px 0;padding:14px;border:3px solid var(--sol);border-radius:14px;text-align:center}
+.pide .seguir p,.pide #listo .seguir p{margin:0;font-size:16px;line-height:1.35;color:var(--tinta)}
+.pide .seguir b{display:block;font-size:19px;letter-spacing:-.01em}
+.pide .redes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pide .redes.una{grid-template-columns:1fr}
+.pide .redes a{display:grid;place-items:center;min-height:50px;border-radius:12px;background:var(--sol);color:var(--tinta);font-weight:900;font-size:17px;text-decoration:none}
+.pide .redes a[hidden]{display:none}
+.pide .seguir .no{margin:6px auto 0}
 .pide video{display:block;width:100%;max-width:320px;margin:16px auto 0;border:3px solid var(--tinta);border-radius:16px;background:#000;aspect-ratio:9/16}
 .como{padding:34px 0 40px}
 .como .ancho{max-width:560px}
