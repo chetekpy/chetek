@@ -26,12 +26,15 @@
 
  <form class="hoja" id="form" novalidate>
   <label for="producto">¿Qué producto querés que investigue?</label>
-  <div class="busca"><input id="producto" name="producto" type="text" autocomplete="off" maxlength="80" placeholder="Ej.: Samsung A07 128GB" required><div class="sug" id="sug" hidden></div></div>
+  <div class="busca"><input id="producto" name="producto" type="text" autocomplete="off" maxlength="80" placeholder="Ej.: Samsung A07 128GB" aria-describedby="exacto" required><div class="sug" id="sug" hidden></div></div>
+  <p class="para" id="exacto">Con marca, modelo y tamaño (litros, BTU, pulgadas o memoria) lo encuentra más rápido.</p>
   <div id="datos">
    <label>Nombre<input type="text" name="nombre" autocomplete="given-name" maxlength="80"></label>
    <label>Celular<input type="tel" name="celular" placeholder="0981 123 456" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="para"></label>
    <p class="para" id="para">Es para poder avisarte de ofertas y bajas de precio, y ofrecerte servicios de Chetek y su grupo. No se lo pasamos a las tiendas sin tu permiso. Pedinos que lo borremos cuando quieras.</p>
   </div>
+  <label>Tu usuario de Instagram (opcional)<input type="text" name="usuario" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="Ej.: @ana.perez" aria-describedby="etiqueta"></label>
+  <p class="para" id="etiqueta">Es para etiquetarte cuando salga tu video. Si nos seguís en Facebook, comentá el video y te etiquetamos ahí.</p>
   <div class="regla">
    <p><b>Para conseguir tu caso, seguí a Olfita</b> en la red donde la viste. Al anotarlo te mostramos el botón.</p>
    <p><b>¿Qué pasa después?</b> Recibís un enlace. Si Olfita elige tu caso, tu video aparece ahí y en nuestras redes, solo con tu nombre de pila. No tenés que mandar nada más.</p>
@@ -80,6 +83,6 @@
 <p class="pie cate">Precios de: <a href="/precios/celulares/">Celulares</a> · <a href="/precios/televisores/">Televisores</a> · <a href="/precios/heladeras/">Heladeras</a> · <a href="/precios/congeladores/">Congeladores</a> · <a href="/precios/cocinas/">Cocinas y hornos</a> · <a href="/precios/pequenos/">Pequeños electrodomésticos</a> · <a href="/precios/lavarropas/">Lavarropas</a> · <a href="/precios/aires/">Aires y ventiladores</a> · <a href="/precios/motos/">Motos</a> · <a href="/precios/sommiers/">Sommiers</a> · <a href="/precios/muebles/">Muebles</a> · <a href="/precios/audio/">Audio</a></p>
 <p class="pie"><a href="/visto">¿Lo viste en redes?</a> · <a href="/privacidad.html">Política de privacidad</a></p></div></footer>
 <script src="/config.js?v=abccf115"></script>
-<script src="/casos.js?c=4b5b716a"></script>
+<script src="/casos.js?c=83e665a6"></script>
 </body>
 </html>
