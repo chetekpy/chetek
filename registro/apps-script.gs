@@ -12,6 +12,9 @@ const COLUMNAS_VISTAS = ["Fecha", "Celular", "WhatsApp", "Producto", "Categoría
 // celulares). La clave no va acá: está en el secreto CLAVE_RESUMEN de GitHub. Con la huella no se puede averiguar la clave.
 const HUELLA_RESUMEN = "42dc61e6c2251145cfed21d2a0effb54af3815aa4a2b3754b8bc8bd4f23cec7a";
 const COLUMNAS = ["Fecha", "Nombre", "Celular", "WhatsApp", "Quiere alertas", "Aceptó política", "Producto que miraba", "Llegó desde", "Versión política", "Correo (Google)", "ID"];
+// Usuario de Instagram que la persona deja para que la etiqueten en la publicación de su caso (28/12/2026). Va en su propia
+// columna, después del ID (el ID tiene que seguir en COLUMNAS.length): así no entra en el resumen que lee el agente de redes.
+const COLUMNA_USUARIO = COLUMNAS.length + 1;
 // Cuántas personas llegan a cada paso, por día y por origen. Sin datos personales.
 const HOJA_PASOS = "Embudo";
 const COLUMNAS_PASOS = ["Fecha", "Llegó desde", "Entraron", "Abrieron el formulario", "Enviaron el formulario"];
@@ -59,7 +62,9 @@ function doPost(e) {
       texto(p.politica, 20),
       correo,
       id,
+      usuario(p.usuario),
     ]);
+    titularUsuario(hoja);
     SpreadsheetApp.flush();
   } finally {
     lock.releaseLock();
@@ -183,7 +188,8 @@ function correoGoogle(token) {
 // ---------------------------------------------------------------------------
 const PAGINA_META = "1443582385510517"; // página de Facebook de Chetek
 const GRAPH_META = "https://graph.facebook.com/v27.0/";
-const POLITICA_FORM = "v6-2026-12"; // versión de la política vigente cuando se armó el formulario
+// Versión de la política con que se armó cada formulario: los que preguntan el usuario de Instagram son desde la 12.
+const POLITICA_FORM = "v6-2026-12", POLITICA_FORM_USUARIO = "v12-2026-12";
 
 function activarLeadsMeta() {
   ScriptApp.getProjectTriggers().filter((t) => t.getHandlerFunction() === "traerLeadsMeta").forEach((t) => ScriptApp.deleteTrigger(t));
@@ -230,7 +236,8 @@ function traerLeadsMeta() {
       }
     });
     nuevas.sort((a, b) => a[0] - b[0]);
-    if (nuevas.length) hoja.getRange(hoja.getLastRow() + 1, 1, nuevas.length, COLUMNAS.length).setValues(nuevas);
+    if (nuevas.length) hoja.getRange(hoja.getLastRow() + 1, 1, nuevas.length, COLUMNA_USUARIO).setValues(nuevas);
+    titularUsuario(hoja);
     SpreadsheetApp.flush();
   } finally {
     lock.releaseLock();
@@ -245,15 +252,16 @@ function filaLead(lead, id) {
   const campos = {};
   (lead.field_data || []).forEach((c) => { campos[sinTilde(c.name)] = (c.values || []).join(", "); });
   const clave = (re) => Object.keys(campos).find((k) => re.test(k));
-  const kNombre = clave(/full_name|nombre/);
+  const kNombre = clave(/full_name|nombre(?!.*usuario)/);
   const kCel = clave(/phone|telefono|celular/);
   const kCorreo = clave(/email|correo/);
   const kOrigen = clave(/^origen$|^ref$/);
+  const kUsuario = clave(/usuario/);
   let cel = String(campos[kCel] || "").replace(/\D/g, "");
   if (/^09\d{8}$/.test(cel)) cel = "595" + cel.slice(1);
   if (/^9\d{8}$/.test(cel)) cel = "595" + cel;
   const valido = /^5959\d{8}$/.test(cel);
-  const producto = Object.keys(campos).filter((k) => [kNombre, kCel, kCorreo, kOrigen].indexOf(k) < 0).map((k) => campos[k]).join(", ");
+  const producto = Object.keys(campos).filter((k) => [kNombre, kCel, kCorreo, kOrigen, kUsuario].indexOf(k) < 0).map((k) => campos[k]).filter(Boolean).join(", ");
   const anuncio = sinTilde(lead.ad_name || "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const base = campos[kOrigen] || "ads-form";
   const origen = lead.is_organic ? base + "-organico" : base + (anuncio ? "-" + anuncio.replace(/^form-/, "") : "");
@@ -266,15 +274,27 @@ function filaLead(lead, id) {
     "Sí", // el formulario se envía aceptando la política de privacidad
     texto(producto, 120),
     origen,
-    POLITICA_FORM,
+    kUsuario ? POLITICA_FORM_USUARIO : POLITICA_FORM,
     texto(campos[kCorreo], 120),
     id,
+    usuario(campos[kUsuario]),
   ];
 }
 
 // Evita que un texto empiece con =, +, - o @ (la planilla lo tomaría como fórmula).
 function texto(s, max) {
   return String(s || "").replace(/[\r\n\t]+/g, " ").trim().slice(0, max).replace(/^[=+\-@]/, "'$&");
+}
+
+// "@ana.perez", "instagram.com/ana.perez/" y "ana.perez" quedan igual: ana.perez.
+function usuario(s) {
+  return texto(String(s || "").trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, "").replace(/^@+\s*/, "").split("?")[0].replace(/\/+$/, ""), 60);
+}
+
+// Pone el título de la columna la primera vez.
+function titularUsuario(hoja) {
+  const t = hoja.getRange(1, COLUMNA_USUARIO);
+  if (!t.getValue()) t.setValue("Usuario de redes");
 }
 
 // SHA-256 en hexadecimal.
