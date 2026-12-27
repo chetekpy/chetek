@@ -24,11 +24,11 @@ const fetch = (u) => {
   }
   return { getContentText: () => JSON.stringify(r) };
 };
-const hoja = { getLastRow: () => 1 + filas.length, getRange: () => ({ getValues: () => filas, setValues: (v) => nuevas.push(...v) }) };
+const hoja = { getLastRow: () => 1 + filas.length, getRange: () => ({ getValues: () => filas, setValues: (v) => nuevas.push(...v), getValue: () => "Usuario de redes" }) };
 const c = { UrlFetchApp: { fetch }, PropertiesService: { getScriptProperties: () => ({ getProperty: () => "T" }) },
   LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) }, SpreadsheetApp: { openById: () => ({ getSheetByName: () => hoja }), flush() {} } };
 vm.createContext(c); vm.runInContext(gs, c); c.traerLeadsMeta();
-console.log(JSON.stringify(nuevas.map((f) => f[f.length - 1])));
+console.log(JSON.stringify(nuevas.map((f) => f[10])));
 """
 
 
@@ -39,3 +39,34 @@ def test_trae_todos_los_registros_sin_repetir(total, ya):
     p = subprocess.run(["node", "-e", META], input=json.dumps({"gs": GS, "total": total, "ya": ya}), capture_output=True, text=True, encoding="utf-8")
     assert p.returncode == 0, p.stderr
     assert sorted(json.loads(p.stdout)) == sorted(f"meta-{i}" for i in range(ya, total))
+
+
+FILA = """
+const vm = require("vm"), { gs, campos, organico } = JSON.parse(require("fs").readFileSync(0, "utf8")), c = {};
+vm.createContext(c); vm.runInContext(gs, c);
+const lead = { id: "1", created_time: "2026-12-28T12:00:00+0000", ad_name: "Form heladera video", is_organic: organico,
+  field_data: [...campos, ["nombre_completo", "Ana Prueba"], ["número_de_teléfono", "+595981123456"], ["origen", "casos-form"]].map(([name, v]) => ({ name, values: v ? [v] : [] })) };
+console.log(JSON.stringify(c.filaLead(lead, "meta-1")));
+"""
+QUE, MODELO, USUARIO = "¿qué_querés_comprar?", "¿qué_marca,_modelo_y_tamaño?_ej.:_midea_12.000_btu,_tokyo_207_litros", "¿tu_usuario_de_instagram?_es_para_etiquetarte_cuando_salga_tu_video"
+
+
+def fila(*campos, organico=False):
+    if not shutil.which("node"):
+        pytest.skip("hace falta Node")
+    p = subprocess.run(["node", "-e", FILA], input=json.dumps({"gs": GS, "campos": campos, "organico": organico}), capture_output=True, text=True, encoding="utf-8")
+    assert p.returncode == 0, p.stderr
+    return json.loads(p.stdout)
+
+
+@pytest.mark.parametrize("escrito", ["@ana.perez", "ana.perez", " @ana.perez ", "https://www.instagram.com/ana.perez/?hl=es", "instagram.com/ana.perez"])
+def test_el_usuario_va_en_su_columna_y_no_se_confunde(escrito):
+    f = fila([QUE, "aire_acondicionado"], [MODELO, "Midea 12.000 BTU"], [USUARIO, escrito])
+    assert f[1:3] == ["Ana Prueba", "'0981123456"] and f[6:9] == ["aire_acondicionado, Midea 12.000 BTU", "casos-form-heladera-video", "v12-2026-12"]
+    assert f[10:] == ["meta-1", "ana.perez"]
+
+
+def test_sin_usuario_ni_modelo_y_el_formulario_viejo():
+    assert fila([QUE, "tele"], [MODELO, ""], [USUARIO, ""])[6::5] == ["tele", ""]
+    f = fila([QUE, "heladera"], ["¿qué_marca_o_modelo?", "Tokyo"])
+    assert f[6] == "heladera, Tokyo" and f[8] == "v6-2026-12" and f[11] == ""

@@ -46,3 +46,10 @@ def test_los_archivos_propios_llevan_su_marca():
 def test_a_los_casos_se_llega_solo_desde_las_redes():
     for n in ("index.html", "visto.html", "app.js"):
         assert "/casos" not in (WEB / n).read_text(encoding="utf-8"), n
+
+
+def test_el_usuario_de_instagram_va_en_su_columna():
+    d = planilla(_caso("K7Q4MA", nombre="Ana", usuario="@ana.perez"), _caso("ACDEFG"))
+    h = d["hojas"]["Registros"]
+    assert h[0][10:] == ["ID", "Usuario de redes"] and [f[10:] for f in h[1:]] == [["caso-K7Q4MA", "ana.perez"], ["caso-ACDEFG", ""]]
+    assert 'name="usuario"' in HTML and "(opcional)" in HTML and "etiquetarte" in HTML
