@@ -1,5 +1,5 @@
 // "Pedile un caso a Olfita" (casos.html). El pedido viaja por el registro de siempre, sin tocar la planilla: todos quedan en la
-// hoja "Registros", con "CASO K7Q4MA · nombre sí · Samsung A07 128GB" en la columna del producto. Quien ya estaba registrado suma
+// hoja "Registros", con "CASO K7Q4MA · Samsung A07 128GB" en la columna del producto. Quien ya estaba registrado suma
 // una fila sin nombre y con el mismo celular (las personas se cuentan por celular). casos.json dice cuántos casos se eligen y
 // cuándo salen (texto libre) y qué videos ya salieron.
 (async function () {
@@ -91,6 +91,15 @@
       if ((await r.json()).estado !== "ok") throw new Error("sin confirmar");
     } finally { clearTimeout(t); }
   }
+  // ---- Seguir es condición para conseguir un caso (no para ver precios). El botón va después de anotar el pedido, para no cortarlo. Si se sabe de qué red viene, queda solo ese botón ----
+  const red = (/instagram|facebook|tiktok|youtube/.exec(origen) || [])[0];
+  function unaRed(sola) {
+    $("redes").classList.toggle("una", sola); $("otrared").hidden = !sola;
+    for (const a of $("redes").children) { a.hidden = sola && a.dataset.red !== red; a.textContent = (sola ? "Seguir en " : "") + { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", youtube: "YouTube" }[a.dataset.red]; }
+  }
+  unaRed(!!red);
+  $("otrared").addEventListener("click", () => unaRed(false));
+
   let codigo = nuevoCodigo();
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
@@ -101,8 +110,8 @@
     if (producto.length < 3) { err.textContent = "Escribí qué producto querés que investigue."; return form.producto.focus(); }
     if (!ya && nombre.length < 2) { err.textContent = "Escribí tu nombre."; return form.nombre.focus(); }
     if (!cel) { err.textContent = "Revisá el celular: tiene que ser un número de Paraguay, por ejemplo 0981 123 456."; return form.celular.focus(); }
-    const texto = `CASO ${codigo} · nombre ${form.permiso.checked ? "sí" : "no"} · ${producto}`;
-    const datos = { id: "caso-" + codigo, nombre: ya ? "" : nombre, celular: cel, alertas: "si", acepto: "si", gtoken: "", producto: texto, origen, politica: "v10-2026-12" };
+    const texto = `CASO ${codigo} · ${producto}`;
+    const datos = { id: "caso-" + codigo, nombre: ya ? "" : nombre, celular: cel, alertas: "si", acepto: "si", gtoken: "", producto: texto, origen, politica: "v11-2026-12" };
     const b = $("enviar");
     b.disabled = true; b.textContent = "Anotando tu caso...";
     try {
@@ -126,8 +135,8 @@
     $("sello").textContent = c ? "Caso resuelto" : "Pedido anotado";
     $("titulo").textContent = c ? "Tu video está listo" : "Olfita recibió tu pedido";
     $("ltit").textContent = p || "Tu caso";
-    $("ltxt").textContent = c ? "Estas son las pruebas que encontró Olfita. Compartilo con quien quieras." : `Los videos salen ${estado.cuando}. Entrá con tu enlace y fijate si salió el tuyo. Si todavía no te tocó, tu pedido sigue en la lista.`;
-    $("video").hidden = !c; $("compartir").hidden = !c; $("guardar").hidden = !!c;
+    $("ltxt").textContent = c ? "Estas son las pruebas que encontró Olfita. Compartilo con quien quieras." : `Tu pedido ya está en la lista. Si Olfita lo elige, tu video aparece en tu enlace y en nuestras redes. Los videos salen ${estado.cuando}.`;
+    $("video").hidden = !c; $("compartir").hidden = !c; $("seguir").hidden = !!c; $("guardar").hidden = !!c;
     if (c) $("video").src = c.video;
     $("guardar").href = "https://wa.me/?text=" + encodeURIComponent(`Mi caso con Olfita${p ? " (" + p + ")" : ""}. Acá me fijo si salió mi video: ${enlace}`);
     $("precios").href = p ? "/?q=" + encodeURIComponent(p) : "/";
