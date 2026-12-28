@@ -17,8 +17,8 @@ export async function leerWeb(carpeta) {
       text: async () => txt, json: async () => JSON.parse(txt),
     };
   };
-  const window = {};
-  vm.runInNewContext(readFileSync(new URL("../web/datos.js", import.meta.url), "utf8"), { window, fetch: leer });
+  const window = {}; // desde el 23/12, datos.js lee de a pedacitos y usa performance y MessageChannel
+  vm.runInNewContext(readFileSync(new URL("../web/datos.js", import.meta.url), "utf8"), { window, fetch: leer, performance, MessageChannel, setTimeout });
   const { prods, unicas, fecha } = await window.ChetekDatos.cargar();
   const solas = await unicas;
   if (prods.length < 500 || !solas.length || !fecha) {
@@ -32,6 +32,7 @@ const nCuotas = (o) => (/(\d+)\s*x/i.exec(o.cuota || "") || [])[1] || "";
 // Lo que se ve sin registro, igual que en la web: nunca la tienda; si la vende una sola, tampoco el precio.
 export function gancho(p) {
   if (p.unica) return "";
+  if (!p.conStock) return "sin stock por ahora";
   return p.cuotaGancho ? `desde ${p.cuotaGancho.n} × ${gs(p.cuotaGancho.monto)}` : `desde ${gs(p.desde)} al contado`;
 }
 
@@ -40,13 +41,18 @@ export function detalle(p, D, fecha) {
   const linea = (o, i, conEnlace) => {
     const cuota = o.conTarjeta ? `${nCuotas(o)} cuotas sin intereses con tarjeta${o.bancos ? " " + D.listaO(o.bancos) : " de banco"}`
       : o.tieneCuotas ? o.cuota.replace(" x ", " × ") : "sin cuotas";
-    return `${i + 1}. *${o.tiendaNombre}*${o.sinStock ? " (sin stock)" : ""}: ${gs(o.contado)} contado · ${cuota}${conEnlace && o.url ? "\n" + o.url : ""}`;
+    return `${i + 1}. *${o.tiendaNombre}*${o.sinStock ? " (sin stock)" : o.aviso ? ` (${o.aviso.toLowerCase()})` : ""}: ${gs(o.contado)} contado · ${cuota}${conEnlace && o.url ? "\n" + o.url : ""}`;
   };
   const arriba = [`*${p.nombre}*`];
   if (!p.unica && p.cuotaGancho) {
-    arriba.push(`Cuota más baja: ${p.cuotaGancho.n} × ${gs(p.cuotaGancho.monto)} en ${p.cuotaGancho.oferta.tiendaNombre}`);
+    // Si empatan varias tiendas, van todas, como en la web.
+    const g = p.cuotaGancho, igual = `${g.n} x ${gs(g.monto)}`;
+    const cuales = [...new Set(p.ofertas.filter((o) => o.vale && !o.conTarjeta && o.cuota === igual).map((o) => o.tiendaNombre))];
+    const donde = cuales.length > 1 ? cuales.slice(0, -1).join(", ") + " y " + cuales.at(-1) : g.oferta.tiendaNombre;
+    arriba.push(`Cuota más baja: ${g.n} × ${gs(g.monto)} en ${donde}`);
   }
-  if (!p.unica) arriba.push(`Más barato al contado: ${gs(p.mejorContado.contado)} en ${p.dondeContado}`);
+  if (!p.unica && !p.conStock) arriba.push("Por ahora no hay stock en ninguna tienda.");
+  else if (!p.unica) arriba.push(`Más barato al contado: ${gs(p.mejorContado.contado)} en ${p.dondeContado}`);
   const abajo = `Precios del ${D.fechaLinda(fecha).slice(0, 5)}. Confirmalos en la tienda antes de comprar.`;
   const armar = (enlaces) => [arriba.join("\n"), p.ofertas.map((o, i) => linea(o, i, enlaces)).join("\n"), abajo].join("\n\n");
   const completo = armar(true);

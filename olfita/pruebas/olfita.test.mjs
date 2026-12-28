@@ -67,7 +67,7 @@ test("cada comparación tiene las mismas tiendas, precios y orden que la web", (
     const lineas = detalle.split("\n").filter((l) => /^\d+\. \*/.test(l));
     assert.equal(lineas.length, p.ofertas.length, p.nombre);
     p.ofertas.forEach((o, i) => {
-      assert.ok(lineas[i].startsWith(`${i + 1}. *${o.tiendaNombre}*${o.sinStock ? " (sin stock)" : ""}: Gs. `), `${p.nombre}: ${lineas[i]}`);
+      assert.ok(lineas[i].startsWith(`${i + 1}. *${o.tiendaNombre}*${o.sinStock ? " (sin stock)" : o.aviso ? ` (${o.aviso.toLowerCase()})` : ""}: Gs. `), `${p.nombre}: ${lineas[i]}`);
       assert.equal(+/Gs\. ([\d.]+) contado/.exec(lineas[i])[1].replaceAll(".", ""), Math.round(o.contado));
       if (!o.conTarjeta && o.tieneCuotas) assert.ok(lineas[i].includes(o.cuota.replace(" x ", " × ")));
     });
@@ -155,7 +155,7 @@ test("baja, borrar datos, persona, robot, audio y otros temas", async () => {
   assert.match((await mandar("quiero que borren mis datos")).texto, /borré tus datos/);
   assert.deepEqual({ ...sqlite.prepare("SELECT nombre, registrada FROM personas").get() }, { nombre: null, registrada: null });
   assert.match((await mandar("quiero hablar con una persona")).texto, /chetekpy@gmail.com/);
-  assert.match((await mandar("sos un robot?")).texto, /Contesto sola/);
+  assert.match((await mandar("sos un robot?")).texto, /No soy una persona.*automáticas/);
   assert.match((await mandar("", { tipo: "audio" })).texto, /escribime/);
   assert.match((await mandar("quien gano el partido de olimpia")).texto, /No encontré eso/);
 });
@@ -208,4 +208,55 @@ test("tope de cuota", async () => {
   const r = await buscar(env.DB, "heladera hasta 150 mil por mes", null);
   assert.ok(r.filas.length && r.filas.every((f) => +/× Gs\. ([\d.]+)/.exec(f.gancho)[1].replaceAll(".", "") <= 150000));
   assert.deepEqual(palabras("quiero un iphone15 de 128 gb en 12 cuotas"), ["iphone", "15", "128"]);
+});
+
+test("preguntas difíciles: contesta la verdad y no busca un producto", async () => {
+  for (const t of ["de donde sacan los precios?", "¿Cómo consiguen esos precios?"]) assert.match((await mandar(t)).texto, /Son precios publicados/, t);
+  for (const t of ["ustedes tienen acuerdo con las tiendas?", "son parte de otra empresa?", "ustedes son de Fulano?", "quien esta detras de chetek"]) assert.match((await mandar(t)).texto, /parte de un grupo.*comisión/, t);
+  for (const t of ["es gratis?", "tiene costo?"]) assert.match((await mandar(t)).texto, /Es gratis/, t);
+  for (const t of ["no quiero que me escriban más", "dejen de escribirme por favor", "Stop"]) assert.match((await mandar(t, { de: "595971000005" })).texto, /no te van a contactar más/, t);
+  assert.doesNotMatch((await mandar("cuanto cuesta la heladera")).texto, /Es gratis/);
+});
+
+test("que la contacten: solo si lo pide, con un sí aparte, y apagado hasta definir quién llama", async () => {
+  await hastaPermiso(); await mandar("si, soy marta");
+  assert.match((await mandar("quiero comprarlo")).texto, /no vendo. Tocá el enlace/);
+  env.CONTACTO = "si";
+  assert.match((await mandar("quiero comprarlo")).texto, /¿Le paso tu nombre/);
+  const antes = planilla.length;
+  assert.match((await mandar("no")).texto, /no le paso nada/);
+  assert.equal(planilla.length, antes);
+  await mandar("quiero que me llamen");
+  assert.match((await mandar("si")).texto, /le paso tu pedido/);
+  assert.match(planilla.at(-1).producto, /PIDE QUE LO CONTACTEN/);
+});
+
+test("lo que falló en el ensayo del 26/12: Rosa es un nombre, y un número o un no sueltos no son una búsqueda", async () => {
+  await hastaPermiso();
+  assert.match((await mandar("2")).texto, /me falta tu nombre y tu permiso/);
+  assert.match((await mandar("dale, rosa")).texto, /¡Gracias, Rosa!/);
+  await hastaPermiso("595971000007");
+  assert.doesNotMatch((await mandar("si, samsung", { de: "595971000007" })).texto, /Gracias/);
+  assert.equal(registros().length, 1);
+  await mandar("heladeras", { de: "595971000008" });
+  assert.match((await mandar("no gracias", { de: "595971000008" })).texto, /Está bien/);
+  assert.match((await mandar("cuanto es el envio a encarnacion?", { de: "595971000008" })).texto, /Eso no lo sé/);
+});
+
+test("BAJA desde el primer mensaje: contesta, la anota y no la deshace una búsqueda", async () => {
+  let i = 0;
+  for (const t of ["BAJA", "Baja.", "baja!!", "Baja por favor", "quiero darme de baja", " BAJA "]) {
+    const de = `59597100002${i++}`;
+    assert.match((await mandar(t, { de })).texto, /no te van a contactar más/, t);
+    assert.match(planilla.at(-1).producto, /PIDIÓ BAJA/, t);
+    assert.equal(planilla.at(-1).celular, de);
+    await mandar("samsung a17 128gb", { de });
+    assert.equal(sqlite.prepare("SELECT baja FROM personas WHERE celular = ?").get(de).baja, 1, t);
+  }
+  planillaAnda = false;
+  await mandar("BAJA", { de: "595971000030" });
+  assert.ok(sqlite.prepare("SELECT pendiente FROM personas WHERE celular = '595971000030'").get().pendiente);
+  planillaAnda = true;
+  const t = []; await olfita.scheduled({}, env, { waitUntil: (p) => t.push(p) }); await Promise.all(t);
+  assert.match(planilla.at(-1).producto, /PIDIÓ BAJA/);
 });

@@ -60,6 +60,7 @@ async function atender(env, m, ahora) {
     : await responder({ tipo: m.type, texto: m.text?.body }, persona, {
       buscar: (t, conIA) => buscar(db, t, conIA ? (x) => interpretar(env, x) : null),
       producto: (id) => producto(db, id),
+      contacto: env.CONTACTO === "si",
     });
 
   const base = { celular, origen: "olfita-whatsapp" };
