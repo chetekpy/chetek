@@ -38,9 +38,11 @@ CATEGORIAS_NISSEI = {"celulares": "287", "televisores": "258", "heladeras": "106
                     "cocinas": ["722", "720", "708", "719", "938", "921"],
                     # cafeteras, licuadoras y mixers, batidoras, sandwicheras, jarras, otros procesadores, air fryer (18/12/2026)
                     # también aspiradoras y planchas; los ventiladores van en "aires" (18/12/2026)
-                    "pequenos": ["926", "1176"] + ["707", "602", "709", "922", "711", "1511", "966"],
-                    "muebles": "182",
-                    "audio": ["146", "155", "150"]}  # auriculares, speakers, micro/minisystems (08/12/2026)  # muebles: sillas gamer (Nissei no vende otros muebles)
+                    "pequenos": ["926", "1176"] + ["707", "602", "709", "922", "711", "1511", "966"]
+                    + ["606"],  # aspiradoras robot (25/12/2026: Nissei las sacó de las otras categorías)
+                    "muebles": "182",  # sillas gamer (Nissei no vende otros muebles)
+                    "audio": ["146", "155", "150",  # auriculares, speakers, micro/minisystems (08/12/2026)
+                              "247", "1552"]}  # auriculares gamer y parlantes Alexa (25/12/2026)
 
 
 def promo_bancaria(pagina: str) -> list[tuple[int, list[str]]]:

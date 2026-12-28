@@ -1,0 +1,55 @@
+"""Pedile un caso a Olfita (casos.html): qué manda la página y que no se escape ningún dato."""
+import hashlib
+import json
+import re
+from pathlib import Path
+
+from test_salidas import planilla
+
+WEB = Path(__file__).resolve().parent.parent / "web"
+JS = (WEB / "casos.js").read_text(encoding="utf-8")
+HTML = (WEB / "casos.html").read_text(encoding="utf-8")
+
+
+def _caso(codigo, **kw):
+    return {"id": f"caso-{codigo}", "celular": "595981000000", "acepto": "si", "producto": f"CASO {codigo} · Heladera", "origen": "casos-instagram", **kw}
+
+
+def test_la_planilla_de_hoy_anota_los_casos_en_una_sola_lista_y_no_los_repite():
+    d = planilla(_caso("K7Q4MA", nombre="Ana"), _caso("K7Q4MA", nombre="Ana"), _caso("ACDEFG"))
+    assert d["estados"] == ["ok"] * 3 and list(d["hojas"]) == ["Registros"]
+    assert [f[6] for f in d["hojas"]["Registros"][1:]] == ["CASO K7Q4MA · Heladera", "CASO ACDEFG · Heladera"]
+
+
+def test_lo_publicado_no_lleva_datos_de_la_persona():
+    j = json.loads((WEB / "casos.json").read_text(encoding="utf-8"))
+    assert set(j) == {"cupo", "cuando", "casos"}
+    for codigo, c in j["casos"].items():
+        assert re.fullmatch(r"[A-Z0-9]{6}", codigo) and set(c) == {"producto", "video"}
+
+
+def test_avisa_que_va_el_nombre_de_pila_y_aceptacion_a_la_vista():
+    assert "solo con tu nombre de pila" in HTML and "checkbox" not in HTML and "permiso.checked" not in JS
+    assert "Al tocar el botón aceptás" in HTML and "/privacidad.html" in HTML and 'name="web"' in HTML
+
+
+def test_una_copia_de_prueba_no_escribe_en_la_planilla():
+    assert "if (PRUEBA) return;" in JS and "location.origin !== CFG.SITIO_URL" in JS
+
+
+def test_los_archivos_propios_llevan_su_marca():
+    """casos.js y casos.css no entran en version_web.py: así, tocarlos no cambia la portada ni las fichas."""
+    for n in ("casos.js", "casos.css"):
+        assert f"{n}?c={hashlib.sha256((WEB / n).read_bytes()).hexdigest()[:8]}" in HTML, f"poner la marca nueva de {n} en casos.html"
+
+
+def test_a_los_casos_se_llega_solo_desde_las_redes():
+    for n in ("index.html", "visto.html", "app.js"):
+        assert "/casos" not in (WEB / n).read_text(encoding="utf-8"), n
+
+
+def test_el_usuario_de_instagram_va_en_su_columna():
+    d = planilla(_caso("K7Q4MA", nombre="Ana", usuario="@ana.perez"), _caso("ACDEFG"))
+    h = d["hojas"]["Registros"]
+    assert h[0][10:] == ["ID", "Usuario de redes"] and [f[10:] for f in h[1:]] == [["caso-K7Q4MA", "ana.perez"], ["caso-ACDEFG", ""]]
+    assert 'name="usuario"' in HTML and "(opcional)" in HTML and "etiquetarte" in HTML

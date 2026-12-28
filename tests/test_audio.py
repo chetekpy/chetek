@@ -1,4 +1,4 @@
-"""Categoría Audio (Stefan, 08/12/2026): parlantes, minicomponentes, barras de sonido, home theater y auriculares de marca."""
+"""Categoría Audio (08/12/2026): parlantes, minicomponentes, barras de sonido, home theater y auriculares de marca."""
 from chetek.normalize import atributos, detectar_categoria
 
 SI = [("Parlante JBL Flip 6 Bluetooth Negro", "Parlante"), ("PARLANTE PORTATIL SONY SRS-XB100", "Parlante"),

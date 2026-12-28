@@ -8,13 +8,26 @@ const PLANILLA_ID = "1HAkb_BosQvp-OCPOpgdyID3aGUQwX_G3ajhU0AzrS_c"; // planilla 
 const HOJA = "Registros";
 const HOJA_VISTAS = "Productos vistos";
 const COLUMNAS_VISTAS = ["Fecha", "Celular", "WhatsApp", "Producto", "Categoría", "Llegó desde"];
-// Clave para que el agente de redes lea el resumen semanal (solo fechas y origen, nunca nombres ni celulares).
-const CLAVE_RESUMEN = "duWAKitRUKq8rdIQY50QgEt9";
+// Huella (SHA-256) de la clave con la que el agente de redes lee el resumen semanal (solo fechas y origen, nunca nombres ni
+// celulares). La clave no va acá: está en el secreto CLAVE_RESUMEN de GitHub. Con la huella no se puede averiguar la clave.
+const HUELLA_RESUMEN = "42dc61e6c2251145cfed21d2a0effb54af3815aa4a2b3754b8bc8bd4f23cec7a";
 const COLUMNAS = ["Fecha", "Nombre", "Celular", "WhatsApp", "Quiere alertas", "Aceptó política", "Producto que miraba", "Llegó desde", "Versión política", "Correo (Google)", "ID"];
+// Usuario de Instagram que la persona deja para que la etiqueten en la publicación de su caso (28/12/2026). Va en su propia
+// columna, después del ID (el ID tiene que seguir en COLUMNAS.length): así no entra en el resumen que lee el agente de redes.
+const COLUMNA_USUARIO = COLUMNAS.length + 1;
 // Cuántas personas llegan a cada paso, por día y por origen. Sin datos personales.
 const HOJA_PASOS = "Embudo";
 const COLUMNAS_PASOS = ["Fecha", "Llegó desde", "Entraron", "Abrieron el formulario", "Enviaron el formulario"];
 const PASOS = ["visita", "formulario", "envio"];
+// Toques al enlace de cada tienda, por día. Números, sin datos de personas. Solo tiendas y categorías conocidas: lo demás
+// se ignora. Al sumar una tienda en chetek/tiendas.py, sumarla también acá (una prueba lo controla).
+const HOJA_SALIDAS = "Salidas";
+const COLUMNAS_SALIDAS = ["Fecha", "Tienda", "Categoría", "Era la cuota más baja", "Era el contado más bajo", "Toques al enlace"];
+const TIENDAS_SALIDAS = ["bristol", "gonzalito", "alex", "electroban", "gonzalezgimenez", "olier", "suenolar", "koala", "nissei", "inverfin",
+  "chacomer", "electrojet", "tupi", "electromax", "wilmar", "rubendario", "gohome", "bigcenter", "mecal", "universo", "pits", "visuar",
+  "centralshop", "hogarfeliz", "shoppingchina", "alemaniacell", "reimpex", "megaelectronicos"];
+const CATEGORIAS_SALIDAS = ["celulares", "televisores", "heladeras", "congeladores", "cocinas", "pequenos", "lavarropas", "aires", "motos",
+  "sommiers", "muebles", "audio"];
 // "Seguir con Google": mismo ID de cliente que GOOGLE_CLIENT_ID en web/config.js.
 const GOOGLE_CLIENT_ID = "232041332201-e4pk7iac2i81650v44f000lvv0vj0g8t.apps.googleusercontent.com";
 
@@ -23,6 +36,7 @@ function doPost(e) {
   const cel = String(p.celular || "").replace(/\D/g, "");
   if (p.tipo === "vista") return anotarVista(p, cel);
   if (p.tipo === "paso") return contarPaso(p);
+  if (p.tipo === "salida") return contarSalida(p);
   if (p.web || !/^5959\d{8}$/.test(cel) || p.acepto !== "si") return respuesta("ignorado");
   const id = texto(p.id, 40);
   const correo = correoGoogle(p.gtoken);
@@ -48,7 +62,9 @@ function doPost(e) {
       texto(p.politica, 20),
       correo,
       id,
+      usuario(p.usuario),
     ]);
+    titularUsuario(hoja);
     SpreadsheetApp.flush();
   } finally {
     lock.releaseLock();
@@ -59,7 +75,7 @@ function doPost(e) {
 // Resumen para el agente de redes: fecha, "Llegó desde" y producto que miraba, de cada registro. Sin datos personales.
 function doGet(e) {
   const p = (e && e.parameter) || {};
-  if (p.clave !== CLAVE_RESUMEN) return respuesta("ignorado");
+  if (huella(p.clave) !== HUELLA_RESUMEN) return respuesta("ignorado");
   const hoja = SpreadsheetApp.openById(PLANILLA_ID).getSheetByName(HOJA);
   const n = hoja ? hoja.getLastRow() - 1 : 0;
   const filas = n > 0 ? hoja.getRange(2, 1, n, 8).getValues() : [];
@@ -91,6 +107,37 @@ function contarPaso(p) {
       hoja.getRange(n + 2, 1, 1, 5).setValues([[fecha, origen, ...PASOS.map((_, k) => (k === i ? 1 : 0))]]);
     } else {
       const celda = hoja.getRange(j + 2, 3 + i);
+      celda.setValue(Number(celda.getValue()) + 1);
+    }
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+  return respuesta("ok");
+}
+
+// Suma 1 a la fila de hoy de esa tienda y categoría (y si ahí estaba la cuota o el contado más bajo).
+function contarSalida(p) {
+  const sino = { si: "Sí", no: "No" };
+  if (TIENDAS_SALIDAS.indexOf(p.tienda) < 0 || CATEGORIAS_SALIDAS.indexOf(p.categoria) < 0 || !Object.hasOwn(sino, p.cuota) || !Object.hasOwn(sino, p.contado)) return respuesta("ignorado");
+  const fila = [Utilities.formatDate(new Date(), "America/Asuncion", "yyyy-MM-dd"), p.tienda, p.categoria, sino[p.cuota], sino[p.contado]];
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(15000)) return respuesta("ocupado");
+  try {
+    const libro = SpreadsheetApp.openById(PLANILLA_ID);
+    const hoja = libro.getSheetByName(HOJA_SALIDAS) || libro.insertSheet(HOJA_SALIDAS, libro.getNumSheets());
+    if (hoja.getLastRow() === 0) {
+      hoja.getRange("A:E").setNumberFormat("@"); // texto, para que la fecha no cambie de formato
+      hoja.appendRow(COLUMNAS_SALIDAS);
+      hoja.setFrozenRows(1);
+    }
+    const n = hoja.getLastRow() - 1;
+    const filas = n > 0 ? hoja.getRange(2, 1, n, 5).getValues() : [];
+    const j = filas.findIndex((f) => fila.every((v, k) => String(f[k]) === v));
+    if (j < 0) {
+      hoja.getRange(n + 2, 1, 1, 6).setValues([[...fila, 1]]);
+    } else {
+      const celda = hoja.getRange(j + 2, 6);
       celda.setValue(Number(celda.getValue()) + 1);
     }
     SpreadsheetApp.flush();
@@ -140,8 +187,9 @@ function correoGoogle(token) {
 // Para encenderlo: ejecutar una vez activarLeadsMeta() desde el editor.
 // ---------------------------------------------------------------------------
 const PAGINA_META = "1443582385510517"; // página de Facebook de Chetek
-const GRAPH_META = "https://graph.facebook.com/v21.0/";
-const POLITICA_FORM = "v6-2026-12"; // versión de la política vigente cuando se armó el formulario
+const GRAPH_META = "https://graph.facebook.com/v27.0/";
+// Versión de la política con que se armó cada formulario: los que preguntan el usuario de Instagram son desde la 12.
+const POLITICA_FORM = "v6-2026-12", POLITICA_FORM_USUARIO = "v12-2026-12";
 
 function activarLeadsMeta() {
   ScriptApp.getProjectTriggers().filter((t) => t.getHandlerFunction() === "traerLeadsMeta").forEach((t) => ScriptApp.deleteTrigger(t));
@@ -172,7 +220,8 @@ function traerLeadsMeta() {
     const ids = new Set(n > 0 ? hoja.getRange(2, COLUMNAS.length, n, 1).getValues().map((f) => String(f[0])) : []);
     const nuevas = [];
     formularios.forEach((form) => {
-      let ruta = form.id + "/leads?fields=id,created_time,field_data,ad_name,is_organic&limit=100";
+      const base = form.id + "/leads?fields=id,created_time,field_data,ad_name,is_organic&limit=100";
+      let ruta = base;
       while (ruta) {
         const d = graphMeta(ruta, tokenPagina);
         (d.data || []).forEach((lead) => {
@@ -181,12 +230,14 @@ function traerLeadsMeta() {
           ids.add(id);
           nuevas.push(filaLead(lead, id));
         });
-        const sig = d.paging && d.paging.next;
-        ruta = sig ? sig.replace(GRAPH_META, "").replace(/([?&])access_token=[^&]*&?/, "$1") : "";
+        // Meta entrega de a 100: se pide la parte siguiente con su marcador, sin usar el enlace que manda (puede traer otra versión).
+        const p = d.paging || {};
+        ruta = p.next && p.cursors && p.cursors.after ? base + "&after=" + encodeURIComponent(p.cursors.after) : "";
       }
     });
     nuevas.sort((a, b) => a[0] - b[0]);
-    if (nuevas.length) hoja.getRange(hoja.getLastRow() + 1, 1, nuevas.length, COLUMNAS.length).setValues(nuevas);
+    if (nuevas.length) hoja.getRange(hoja.getLastRow() + 1, 1, nuevas.length, COLUMNA_USUARIO).setValues(nuevas);
+    titularUsuario(hoja);
     SpreadsheetApp.flush();
   } finally {
     lock.releaseLock();
@@ -201,15 +252,16 @@ function filaLead(lead, id) {
   const campos = {};
   (lead.field_data || []).forEach((c) => { campos[sinTilde(c.name)] = (c.values || []).join(", "); });
   const clave = (re) => Object.keys(campos).find((k) => re.test(k));
-  const kNombre = clave(/full_name|nombre/);
+  const kNombre = clave(/full_name|nombre(?!.*usuario)/);
   const kCel = clave(/phone|telefono|celular/);
   const kCorreo = clave(/email|correo/);
   const kOrigen = clave(/^origen$|^ref$/);
+  const kUsuario = clave(/usuario/);
   let cel = String(campos[kCel] || "").replace(/\D/g, "");
   if (/^09\d{8}$/.test(cel)) cel = "595" + cel.slice(1);
   if (/^9\d{8}$/.test(cel)) cel = "595" + cel;
   const valido = /^5959\d{8}$/.test(cel);
-  const producto = Object.keys(campos).filter((k) => [kNombre, kCel, kCorreo, kOrigen].indexOf(k) < 0).map((k) => campos[k]).join(", ");
+  const producto = Object.keys(campos).filter((k) => [kNombre, kCel, kCorreo, kOrigen, kUsuario].indexOf(k) < 0).map((k) => campos[k]).filter(Boolean).join(", ");
   const anuncio = sinTilde(lead.ad_name || "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const base = campos[kOrigen] || "ads-form";
   const origen = lead.is_organic ? base + "-organico" : base + (anuncio ? "-" + anuncio.replace(/^form-/, "") : "");
@@ -222,15 +274,33 @@ function filaLead(lead, id) {
     "Sí", // el formulario se envía aceptando la política de privacidad
     texto(producto, 120),
     origen,
-    POLITICA_FORM,
+    kUsuario ? POLITICA_FORM_USUARIO : POLITICA_FORM,
     texto(campos[kCorreo], 120),
     id,
+    usuario(campos[kUsuario]),
   ];
 }
 
 // Evita que un texto empiece con =, +, - o @ (la planilla lo tomaría como fórmula).
 function texto(s, max) {
   return String(s || "").replace(/[\r\n\t]+/g, " ").trim().slice(0, max).replace(/^[=+\-@]/, "'$&");
+}
+
+// "@ana.perez", "instagram.com/ana.perez/" y "ana.perez" quedan igual: ana.perez.
+function usuario(s) {
+  return texto(String(s || "").trim().replace(/^(https?:\/\/)?(www\.)?instagram\.com\//i, "").replace(/^@+\s*/, "").split("?")[0].replace(/\/+$/, ""), 60);
+}
+
+// Pone el título de la columna la primera vez.
+function titularUsuario(hoja) {
+  const t = hoja.getRange(1, COLUMNA_USUARIO);
+  if (!t.getValue()) t.setValue("Usuario de redes");
+}
+
+// SHA-256 en hexadecimal.
+function huella(s) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(s || ""), Utilities.Charset.UTF_8)
+    .map((b) => ("0" + (b & 255).toString(16)).slice(-2)).join("");
 }
 
 function respuesta(estado) {

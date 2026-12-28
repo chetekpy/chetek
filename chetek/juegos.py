@@ -70,5 +70,6 @@ def armar_juegos(ofertas: list[Oferta]) -> list[Oferta]:
             hechos.add((linea, pt, med))
             out.append(Oferta(tienda, PREFIJO + "+".join(p.sku_tienda for p in piezas), titulo, c.url,
                               sum(p.precio_contado for p in piezas), marca=c.marca, categoria_tienda="sommiers",
-                              en_stock=_estado(piezas), imagen=c.imagen))
+                              en_stock=_estado(piezas), imagen=c.imagen,
+                              aviso=next((p.aviso for p in piezas if p.aviso), None)))
     return out

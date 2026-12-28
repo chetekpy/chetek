@@ -1,5 +1,5 @@
 // Botón "Guardar precios Tupi" (marcador del navegador). Lee SOLO los productos que ya se ven en la página
-// de categoría de tupi.com.py que Stefan tiene abierta, y los copia para pegarlos en la planilla de Google.
+// de categoría de tupi.com.py que el responsable tiene abierta, y los copia para pegarlos en la planilla de Google.
 // No pide páginas por su cuenta ni toca nada del sitio.
 (function () {
   var CATS = { 443: "celulares", 461: "televisores", 209: "heladeras", 206: "congeladores", 36: "cocinas", 183: "cocinas", 184: "cocinas", 202: "cocinas", 194: "cocinas", 39: "pequenos", 182: "aires", 186: "pequenos", 190: "pequenos", 191: "lavarropas", 192: "lavarropas",

@@ -1,8 +1,13 @@
 """Modelos de datos comunes a todos los recolectores."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field, asdict
 from typing import Optional
+
+
+_OUTLET_RE = re.compile(r"\b(outlet|exhibici[oó]n)\b", re.I)
+_ULTIMAS_RE = re.compile(r"\b[uú]ltimas?\s+unidad(es)?\b", re.I)
 
 
 @dataclass
@@ -33,6 +38,12 @@ class Oferta:
     imagen: Optional[str] = None
     planes: list[PlanCuotas] = field(default_factory=list)
     nota_cuotas: Optional[str] = None
+    # "outlet" o "ultimas" (últimas unidades): se muestra con su aviso, pero nunca gana (21/12/2026)
+    aviso: Optional[str] = None
+
+    def __post_init__(self):
+        if not self.aviso:  # hay tiendas que lo ponen en el nombre ("SILLA FIJA ... OUTLET")
+            self.aviso = "outlet" if _OUTLET_RE.search(self.titulo or "") else "ultimas" if _ULTIMAS_RE.search(self.titulo or "") else None
 
     def plan(self, n: int) -> Optional[PlanCuotas]:
         return next((p for p in self.planes if p.n_cuotas == n), None)

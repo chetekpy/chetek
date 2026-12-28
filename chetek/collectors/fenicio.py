@@ -53,6 +53,7 @@ def parsear_articulo(html: str, tienda: str, url: str) -> Oferta | None:
         en_stock=var.get("tieneStock"),
         imagen=("https:" + img) if img and img.startswith("//") else img,
         planes=sorted(planes.values(), key=lambda p: p.n_cuotas),
+        aviso="outlet" if d.get("outlet") is True else None,  # solo el del producto: los "relacionados" traen el suyo
     )
 
 

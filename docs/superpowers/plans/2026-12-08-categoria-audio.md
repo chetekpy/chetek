@@ -16,7 +16,7 @@
 - `PRECIO_MINIMO_UNICA["audio"] = 100_000`; auriculares solos en 1 tienda: mínimo `150_000`.
 - Auriculares solo de marca conocida: JBL, Sony, Samsung, Apple, Xiaomi, Huawei, Motorola, Philips, Panasonic, LG, Skullcandy, Beats, Bose, Sennheiser, Edifier, Soundcore/Anker, HyperX, Logitech, Redragon, Havit, Lenovo, Honor, Realme, Oppo.
 - Fuera: micrófonos, audio de auto ("para auto", "automotriz", "estéreo", "autoradio"), cables, soportes, fundas, consolas/amplificadores profesionales.
-- Respetar robots.txt de cada tienda y la pausa de 3 s. No cambiar el formato de `historial/*.csv` (lo lee WorkIN).
+- Respetar robots.txt de cada tienda y la pausa de 3 s. No cambiar el formato de `historial/*.csv` (lo lee otro proceso interno).
 - Tests con `.venv/Scripts/python.exe -m pytest -q`.
 
 ## Review Focus

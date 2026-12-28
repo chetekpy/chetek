@@ -1,4 +1,4 @@
-"""Ventiladores (con los aires, en "Climatización"), aspiradoras y planchas (con los pequeños). Stefan, 18/12/2026.
+"""Ventiladores (con los aires, en "Climatización"), aspiradoras y planchas (con los pequeños). 18/12/2026.
 
 Acá están los tipos y qué entra. La comparación es la de pequenos.py (código de modelo o, si falta,
 misma línea y misma medida). En los ventiladores la medida son las pulgadas: 40 cm y 16" son lo mismo.

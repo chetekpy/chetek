@@ -9,7 +9,7 @@ las fichas de Chacomer que aparecieron en las fotos semanales anteriores (rama `
 historial/*.csv). Así, un producto que alguna vez salió en la primera página sigue en la comparación
 aunque Chacomer lo haya movido a la página 2. Las fichas de producto (.html) sí están permitidas.
 
-Además, Stefan pega a mano enlaces de productos en una planilla de Google ("Chetek - enlaces de
+Además, el responsable pega a mano enlaces de productos en una planilla de Google ("Chetek - enlaces de
 Chacomer", compartida como "cualquier persona con el enlace puede ver"). Cada recolección (martes y viernes) se leen esas
 fichas y se publica reporte/chacomer-enlaces.csv con el estado de cada enlace, que la planilla
 muestra en su columna B (para avisar si un enlace dejó de funcionar).
@@ -139,7 +139,7 @@ def _leer_historial(semanas: int = SEMANAS_HISTORIAL) -> list[str]:
         return []
 
 
-# ID de la planilla de Stefan (está en su dirección: docs.google.com/spreadsheets/d/<ID>/edit).
+# ID de la planilla manual (está en su dirección: docs.google.com/spreadsheets/d/<ID>/edit).
 PLANILLA_ID = "1dEDQ8bGvxXUczBZv_Qa7iUhi6TGGa91rsZjKOIEEj8M"
 
 
@@ -163,7 +163,7 @@ def normalizar_enlace(texto: str) -> str | None:
 
 
 def enlaces_de_planilla(texto_csv: str) -> list[str]:
-    """Columna A de la planilla (desde la fila 2), tal como la pegó Stefan."""
+    """Columna A de la planilla (desde la fila 2), tal como la pegó el responsable."""
     filas = list(csv.reader(io.StringIO(texto_csv)))
     return [f[0].strip() for f in filas[1:] if f and f[0].strip()]
 
@@ -182,7 +182,7 @@ def leer_planilla() -> list[str]:
 
 
 def estado_enlaces(enlaces: list[str], ofertas) -> list[tuple[str, str]]:
-    """(enlace como lo pegó Stefan, estado) para mostrar en la planilla."""
+    """(enlace como lo pegó el responsable, estado) para mostrar en la planilla."""
     vistas = {o.url: o for o in ofertas if o.tienda == "chacomer"}
     out = []
     for e in enlaces:
@@ -225,7 +225,7 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
     previas = urls_de_historial(_leer_historial() if historial is None else historial, tienda)
     urls |= set(filtrar_por_categoria(previas, categorias, _slug))
     antes = len(urls)
-    # Los enlaces que Stefan eligió a mano entran sin filtrar por categoría.
+    # Los enlaces que el responsable eligió a mano entran sin filtrar por categoría.
     urls |= {u for u in map(normalizar_enlace, leer_planilla() if planilla is None else planilla) if u}
     print(f"  [{tienda}] {nuevas} productos en primeras páginas + {antes - nuevas} de semanas anteriores"
           f" + {len(urls) - antes} de la planilla")

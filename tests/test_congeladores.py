@@ -1,4 +1,4 @@
-"""Categoría Congeladores (Stefan, 16/12/2026): congeladores y freezers de casa, horizontales y verticales."""
+"""Categoría Congeladores (16/12/2026): congeladores y freezers de casa, horizontales y verticales."""
 from chetek.collectors.base import SLUG_CATEGORIAS
 from chetek.match import agrupar
 from chetek.models import Oferta

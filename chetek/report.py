@@ -41,12 +41,12 @@ def comparables(grupos: list[Grupo]) -> list[Grupo]:
     return sorted(gs_, key=lambda g: (CATEGORIAS.index(g.categoria), -len(g.tiendas), g.nombre))
 
 
-# Precio mínimo para no mostrar repuestos o accesorios como si fueran el producto (Stefan, 29/11: mostrar todo,
+# Precio mínimo para no mostrar repuestos o accesorios como si fueran el producto (29/11: mostrar todo,
 # aunque lo venda una sola tienda, en todas las categorías).
 PRECIO_MINIMO_UNICA = {"celulares": 300_000, "televisores": 500_000, "heladeras": 800_000, "congeladores": 600_000, "cocinas": 100_000, "pequenos": 60_000, "lavarropas": 800_000, "aires": 1_000_000,
                        "motos": 2_000_000, "sommiers": 400_000, "muebles": 150_000, "audio": 100_000}
 PRECIO_MINIMO_VENTILADOR = 80_000  # van con los aires (18/12/2026)
-PRECIO_MINIMO_AURICULAR = 150_000  # auriculares solo de marca y desde Gs. 150.000 (Stefan, 08/12/2026)
+PRECIO_MINIMO_AURICULAR = 150_000  # auriculares solo de marca y desde Gs. 150.000 (08/12/2026)
 
 
 def exclusivas(grupos: list[Grupo]) -> list[Grupo]:
@@ -95,7 +95,7 @@ def escribir_csv(grupos: list[Grupo], ruta: str) -> None:
         w = csv.writer(f)
         w.writerow(["grupo", "categoria", "producto", "tienda", "titulo_tienda", "contado", "precio_lista",
                     "plan_cuota_mas_baja", "total_financiado", "recargo_pct", "planes", "url",
-                    "tipo_cuotas", "bancos_cuotas", "imagen", "en_stock"])
+                    "tipo_cuotas", "bancos_cuotas", "imagen", "en_stock", "aviso"])
         for g in grupos:
             for o in sorted(g.mejor_por_tienda().values(), key=lambda o: o.precio_contado):
                 txt, total, rec = _resumen_cuotas(o)
@@ -103,7 +103,7 @@ def escribir_csv(grupos: list[Grupo], ruta: str) -> None:
                             txt, total or "", f"{rec * 100:.1f}" if rec is not None else "",
                             " | ".join(f"{p.n_cuotas}x{p.monto_cuota}" for p in o.planes), o.url,
                             o.cuota_minima.tipo if o.cuota_minima else "", bancos_cuota_minima(o), o.imagen or "",
-                            {True: "1", False: "0"}.get(o.en_stock, "")])
+                            {True: "1", False: "0"}.get(o.en_stock, ""), o.aviso or ""])
 
 
 def escribir_html(grupos: list[Grupo], ruta: str, resumen: dict) -> None:

@@ -215,6 +215,28 @@ def test_tupi_recorre_paginas():
     assert len(c.pedidos) == 2 and len(os_) == 2
 
 
+def test_tupi_no_corta_en_100_paginas(monkeypatch, capsys):
+    """Muebles tiene más de 135 páginas y se cortaba en la 100 (visto el 22/12/2026)."""
+    from chetek.collectors import tupi
+
+    class Falso:
+        def __init__(self, paginas):
+            self.n, self.paginas = 0, paginas
+
+        def get_json(self, url):
+            self.n += 1
+            return {"hay_mas": self.n < self.paginas, "response": "",
+                    "next_data_url": f"https://www.tupi.com.py/buscar_paginacion_v4.php?page={self.n + 1}"}
+
+    c = Falso(150)
+    list(tupi.recolectar_sitio(c, "tupi", "https://www.tupi.com.py", ["celulares"]))
+    assert c.n == 150 and "AVISO" not in capsys.readouterr().out
+    monkeypatch.setattr(tupi, "MAX_PAGINAS", 5)
+    c = Falso(150)
+    list(tupi.recolectar_sitio(c, "tupi", "https://www.tupi.com.py", ["celulares"]))
+    assert c.n == 5 and "quedaron productos sin leer" in capsys.readouterr().out
+
+
 def test_chacomer_planilla_de_enlaces():
     from chetek.collectors import chacomer
     from chetek.models import Oferta
@@ -313,6 +335,29 @@ def test_electrojet_recorre_listados():
     os_ = list(electrojet.recolectar(c, "electrojet", base, ["heladeras"]))
     assert len(os_) == 3
     assert f"{base}/categorias/heladeras" in c.pedidos
+
+
+def test_electrojet_relee_el_listado_vacio(capsys):
+    """El 22/12/2026 el listado de Samsung vino vacío y sin error, y faltaron 12 celulares."""
+    from chetek.collectors import electrojet
+    lst = (FX / "electrojet_listado.html").read_text(encoding="utf-8")
+    ficha = (FX / "electrojet_producto.html").read_text(encoding="utf-8")
+
+    class Falso:
+        def __init__(self):
+            self.pedidos = []
+
+        def get(self, url):
+            self.pedidos.append(url)
+            if url.endswith("/categorias/samsung"):
+                return lst if self.pedidos.count(url) == 2 else "<html></html>"
+            return ficha if "/producto/" in url else "<html></html>"
+
+    c = Falso()
+    assert len(list(electrojet.recolectar(c, "electrojet", "https://electrojet.com.py", ["celulares"]))) == 3
+    assert c.pedidos.count("https://electrojet.com.py/categorias/nokia") == 2  # vacío de verdad: dos lecturas y listo
+    salida = capsys.readouterr().out
+    assert "nokia sin productos" in salida and "samsung sin productos" not in salida
 
 
 def test_wilmar_woocommerce():
@@ -846,3 +891,33 @@ def test_muebles_con_numeros_distintos_no_se_juntan():
     assert not juntos("SILLA GAMER LEVEL PANTHER LVS-165 ROSA", "SILLA GAMER PANTHER LEVEL NEGRA LVS-164")
     assert juntos("Comoda 4 Cajones 1 Puerta Aconchego Henn Blanco | Jequitiba Hp",
                   "COMODA 1 PUERTA 4 CAJONES ACONCHEGO I724 HENN BLANCO/JEQUITIBA")
+
+
+def test_nissei_lee_auriculares_gamer_robots_y_alexa():
+    """25/12/2026: Nissei los pasó a categorías que no se leían y desaparecieron estando a la venta."""
+    from chetek.collectors import magento_graphql as mg
+
+    pedidas = {}
+
+    class Cli:
+        def post_json(self, url, body):
+            cat = body["variables"]["cat"]
+            pedidas[tuple(cat)] = True
+            return {"data": {"products": {"page_info": {"total_pages": 1}, "items": []}}}
+
+    list(mg.recolectar(Cli(), "nissei", "https://nissei.com/py", ["audio", "pequenos"]))
+    audio, pequenos = pedidas
+    assert {"247", "1552"} <= set(audio) and "606" in pequenos
+
+
+def test_nissei_categorias_nuevas_no_cuelan_otras_cosas():
+    for titulo, tienda, esperada in [
+        ("Auricular Gamer Redragon Zeus 2 H510", "audio", "audio"),
+        ("Speaker Amazon Echo Dot Max Alexa Smart Bluetooth - Graphite", "audio", "audio"),
+        ("Aspirador Xiaomi Robot Vacuum 6 BHR08ZTEU 220v - Blanco", "pequenos", "pequenos"),
+        ("Cubierta de Cepillo Xiaomi D106 para Robot Vacuum S20", "pequenos", "accesorios"),
+        ("Robot Limpia Vidrios Xion XI-WROBOT10 220v - Blanco", "pequenos", "otros"),
+        ("Panel de Control Sonoff NSPanel - Negro", "audio", "otros"),
+        ("Panel de Control Sonoff NSPanel Pro", "audio", "otros"),
+    ]:
+        assert atributos(titulo, None, tienda).categoria == esperada, titulo

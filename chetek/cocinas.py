@@ -1,4 +1,4 @@
-"""Cocinas y hornos (Stefan, 18/12/2026): cocinas, anafes, hornos, microondas, campanas y lavavajillas.
+"""Cocinas y hornos (18/12/2026): cocinas, anafes, hornos, microondas, campanas y lavavajillas.
 
 Cada tienda escribe el mismo producto de otra forma ("COC GAS MUELLER MODERATTO BLANCO 4H", "Cocina a Gas Mueller
 Moderatto MFI4BA 4 Hornallas - Negro"). Reglas, de más a menos seguras, siempre dentro de la misma marca y tipo:

@@ -17,10 +17,18 @@ from pathlib import Path
 from string import Template
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from paginas_categoria import CATEGORIAS, escribir_categorias  # noqa: E402
+from paginas_categoria import CATEGORIAS, datos_estructurados, escribir_categorias, migas  # noqa: E402
 
 SITIO = "https://chetekcompara.com"
+PIE_VIEJO = 'Precios tomados de las páginas web de cada tienda<span id="fecha"></span>. Pueden cambiar: confirmá siempre en la tienda.'
+PIE = '<span id="fecha">Los precios pueden cambiar</span>: confirmá siempre en la tienda.'
 PLANTILLA = Path(__file__).resolve().parent / "plantilla_producto.html"
+PORTADA = Path(__file__).resolve().parent.parent / "web" / "index.html"
+
+
+def partes_portada() -> dict[str, str]:
+    """Los pedazos que la página del producto comparte con la portada (<!--fin-->...<!--/fin-->): están en un solo lugar."""
+    return dict(re.findall(r"<!--(\w+)-->\n(.*?)\n<!--/\1-->", PORTADA.read_text(encoding="utf-8"), re.S))
 
 
 def slug(nombre: str) -> str:
@@ -37,17 +45,20 @@ def gs(n: int) -> str:
 def _productos(reporte: Path) -> dict[str, dict]:
     prods: dict[str, dict] = {}
     with open(reporte, encoding="utf-8") as f:
-        for r in csv.DictReader(f):
-            p = prods.setdefault(r["producto"], {"nombre": r["producto"], "categoria": r["categoria"],
-                                                 "tiendas": set(), "precios": [], "imagen": "", "cuota": None})
-            p["tiendas"].add(r["tienda"])
-            if r.get("en_stock") != "0":
-                p["precios"].append(int(float(r["contado"])))
-                q = cuota(r)
-                if q and (not p["cuota"] or q[::-1] < p["cuota"][::-1]):
-                    p["cuota"] = q
-            if not p["imagen"] and r.get("imagen"):
-                p["imagen"] = r["imagen"]
+        filas = list(csv.DictReader(f))
+    # Outlet y últimas unidades no ganan (21/12), salvo que sea lo único en stock. Igual que web/datos.js.
+    comunes = {r["producto"] for r in filas if r.get("en_stock") != "0" and not r.get("aviso")}
+    for r in filas:
+        p = prods.setdefault(r["producto"], {"nombre": r["producto"], "categoria": r["categoria"],
+                                             "tiendas": set(), "precios": [], "imagen": "", "cuota": None})
+        p["tiendas"].add(r["tienda"])
+        if r.get("en_stock") != "0" and (not r.get("aviso") or r["producto"] not in comunes):
+            p["precios"].append(int(float(r["contado"])))
+            q = cuota(r)
+            if q and (not p["cuota"] or q[::-1] < p["cuota"][::-1]):
+                p["cuota"] = q
+        if not p["imagen"] and r.get("imagen"):
+            p["imagen"] = r["imagen"]
     return prods
 
 
@@ -80,12 +91,16 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
     indice = json.loads(ruta_indice.read_text(encoding="utf-8")) if ruta_indice.exists() else {}
     por_nombre = {v["nombre"]: k for k, v in indice.items()}
     plantilla = Template(PLANTILLA.read_text(encoding="utf-8"))
+    partes = partes_portada()
     hechos: dict[str, str] = {}
     items: list[dict] = []  # para las páginas por categoría
     for nombre, p in _productos(datos / "reporte" / "comparacion.csv").items():
         if not p["precios"]:
             continue  # sin stock en ninguna tienda: no hay precio de gancho que mostrar
         s = por_nombre.get(nombre)
+        if not s and nombre.startswith("iPhone "):
+            # Hasta el 22/12 se llamaban "Apple 16 128GB": conservan su dirección, que ya está en Google y en las redes.
+            s = por_nombre.get("Apple " + nombre.removeprefix("iPhone "))
         if not s:
             base, n = slug(nombre), 1
             s = base
@@ -102,14 +117,21 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
         carpeta = datos / "p" / s
         carpeta.mkdir(parents=True, exist_ok=True)
         gancho = f"Cuotas desde {gs(p['cuota'][1])} por mes" if p["cuota"] else f"Desde {desde} al contado"
+        migas_html, datos_google = migas(sitio, p["categoria"], nombre)
+        if not p["cuota"]:  # el contado ya está a la vista ("Desde Gs. ..."); si hay cuota, pide registro y no se pone
+            datos_google += "\n" + datos_estructurados({"@type": "Product", "name": nombre, "offers": {
+                "@type": "AggregateOffer", "priceCurrency": "PYG", "lowPrice": min(p["precios"])}})
         (carpeta / "index.html").write_text(plantilla.substitute(
+            partes,
             titulo=html.escape(titulo),
             titulo_google=html.escape(titulo_google(nombre)),
             nombre=html.escape(nombre),
             desde=html.escape(desde),
+            migas=migas_html,
+            datos_google=datos_google,
             gancho=html.escape(gancho),
             descripcion=html.escape(f"{nombre}: {gancho[0].lower() + gancho[1:]} en {n_t} tienda{'s' if n_t > 1 else ''} de Paraguay. "
-                                    "Mirá gratis en cuál te conviene, al contado y en cuotas."),
+                                    "Mirá gratis en cuál está más barato, al contado y en cuotas."),
             tiendas=f"{n_t} tienda{'s' if n_t > 1 else ''}",
             og_imagen=html.escape(f"{sitio}/p/{s}/og.jpg"),
             og_url=html.escape(f"{sitio}/p/{s}/"),
@@ -120,8 +142,15 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
         hechos[nombre] = s
         items.append({"nombre": nombre, "slug": s, "categoria": p["categoria"], "cuota": p["cuota"],
                       "precios": p["precios"], "tiendas": sorted(p["tiendas"]), "n_tiendas": n_t})
+    # Los productos que ya no están en la comparación conservan su página: solo se les pone al día el aviso del pie.
+    al_dia = set(hechos.values())
+    for pag in (datos / "p").glob("*/index.html"):
+        if pag.parent.name not in al_dia:
+            texto = pag.read_text(encoding="utf-8")
+            if PIE_VIEJO in texto:
+                pag.write_text(texto.replace(PIE_VIEJO, PIE), encoding="utf-8")
     ruta_indice.parent.mkdir(parents=True, exist_ok=True)
-    escribir_sitemap(datos, hechos, fecha, sitio, escribir_categorias(datos, items, sitio))
+    escribir_sitemap(datos, hechos, fecha, sitio, escribir_categorias(datos, items, sitio, fecha))
     ruta_indice.write_text(json.dumps(indice, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     return hechos
 

@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "herramientas"))
+import paginas_producto  # noqa: E402
 from paginas_producto import generar_paginas, slug  # noqa: E402
 
 CAB = ["grupo", "categoria", "producto", "tienda", "titulo_tienda", "contado", "precio_lista", "plan_cuota_mas_baja",
@@ -103,3 +104,27 @@ def test_paginas_por_categoria(tmp_path):
     assert "<loc>https://chetekcompara.com/precios/heladeras/</loc>" in mapa
     prod = (tmp_path / "p" / "heladera-a" / "index.html").read_text(encoding="utf-8")
     assert '<a href="/precios/heladeras/">Ver precios de todas las heladeras →</a>' in prod
+
+
+def test_textos_sobre_los_precios(tmp_path):
+    """Todas las páginas usan el aviso vigente, con la fecha de los precios."""
+    import re
+
+    (tmp_path / "reporte").mkdir()
+    (tmp_path / "reporte" / "info.json").write_text('{"fecha": "2026-12-22"}', encoding="utf-8")
+    (tmp_path / "reporte" / "comparacion.csv").write_text(
+        "grupo,producto,categoria,tienda,titulo_tienda,contado,precio_lista,plan_cuota_mas_baja,total_financiado,recargo_pct,url,tipo_cuotas,bancos_cuotas,imagen,en_stock,aviso\n"
+        "1,Samsung A17,celulares,alex,x,1000000,,12 x Gs. 100000,1200000,,https://x.test/1,propia,,,1,\n"
+        "1,Samsung A17,celulares,bristol,x,1100000,,,,,https://x.test/2,,,,1,\n", encoding="utf-8")
+    vieja = tmp_path / "p" / "producto-que-ya-no-esta" / "index.html"
+    vieja.parent.mkdir(parents=True)
+    vieja.write_text(f"<p>{paginas_producto.PIE_VIEJO}</p>", encoding="utf-8")
+    paginas_producto.generar_paginas(tmp_path)
+    web = Path(paginas_producto.__file__).resolve().parent.parent / "web"
+    paginas = [web / n for n in ("index.html", "visto.html", "privacidad.html", "404.html", "app.js", "caso.js", "datos.js")]
+    paginas += list((tmp_path / "p").glob("*/index.html")) + list((tmp_path / "precios").glob("*/index.html"))
+    assert len(paginas) == 10
+    for p in paginas:
+        assert not re.search(r"precios tomados|páginas? web (pública )?de|que publican|publica cuotas|se toman de|dos veces por semana",
+                             p.read_text(encoding="utf-8"), re.I), p
+    assert "Precios al 22/12/2026. Pueden cambiar: confirmá siempre" in (tmp_path / "precios" / "celulares" / "index.html").read_text(encoding="utf-8")

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedile un caso a Olfita | Chetek</title>
+<meta name="description" content="Decile a Olfita qué producto querés comprar. Ella investiga dónde está más barato y puede hacerte un video con las pruebas. Gratis.">
+<link rel="canonical" href="https://chetekcompara.com/casos">
+<meta property="og:url" content="https://chetekcompara.com/casos">
+<meta property="og:title" content="Pedile un caso a Olfita">
+<meta property="og:description" content="Decile qué querés comprar: investiga dónde está más barato y puede hacerte un video con las pruebas. Gratis.">
+<meta property="og:image" content="https://chetekcompara.com/m/olfita/og.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b7a4b'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='%23ffd23f' font-family='Arial' font-weight='700'>C</text></svg>">
+<link rel="preload" href="/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="chetek.css?v=abccf115">
+<link rel="stylesheet" href="casos.css?c=3a964c47">
+</head>
+<body class="casos">
+<div class="barra"><div class="ancho"><a class="marca" href="/">Chetek<span>.</span></a></div></div>
+<main>
+<section class="pide"><div class="ancho">
+ <img class="ella" src="/img/inspectora-olfatea.svg" width="738" height="1014" alt="Olfita, inspectora de precios, con su lupa">
+ <h1 id="titulo">Pedile un caso a Olfita</h1>
+ <p class="sub" id="sub">Ella investiga dónde está más barato y puede hacerte <b>un video con las pruebas</b>. Es gratis.</p>
+
+ <form class="hoja" id="form" novalidate>
+  <label for="producto">¿Qué producto querés que investigue?</label>
+  <div class="busca"><input id="producto" name="producto" type="text" autocomplete="off" maxlength="80" placeholder="Ej.: Samsung A07 128GB" aria-describedby="exacto" required><div class="sug" id="sug" hidden></div></div>
+  <p class="para" id="exacto">Con marca, modelo y tamaño (litros, BTU, pulgadas o memoria) lo encuentra más rápido.</p>
+  <div id="datos">
+   <label>Nombre<input type="text" name="nombre" autocomplete="given-name" maxlength="80"></label>
+   <label>Celular<input type="tel" name="celular" placeholder="0981 123 456" autocomplete="tel" inputmode="tel" maxlength="20" aria-describedby="para"></label>
+   <p class="para" id="para">Es para poder avisarte de ofertas y bajas de precio, y ofrecerte servicios de Chetek y su grupo. No se lo pasamos a las tiendas sin tu permiso. Pedinos que lo borremos cuando quieras.</p>
+  </div>
+  <label>Tu usuario de Instagram (opcional)<input type="text" name="usuario" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="Ej.: @ana.perez" aria-describedby="etiqueta"></label>
+  <p class="para" id="etiqueta">Es para etiquetarte cuando salga tu video. Si nos seguís en Facebook, comentá el video y te etiquetamos ahí.</p>
+  <div class="regla">
+   <p><b>Para conseguir tu caso, seguí a Olfita</b> en la red donde la viste. Al anotarlo te mostramos el botón.</p>
+   <p><b>¿Qué pasa después?</b> Recibís un enlace. Si Olfita elige tu caso, tu video aparece ahí y en nuestras redes, solo con tu nombre de pila. No tenés que mandar nada más.</p>
+   <p class="libre">Para ver los precios no hace falta seguir a nadie: <a href="/">están acá</a>.</p>
+  </div>
+  <input class="oculto" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="err" id="err" role="alert"></p>
+  <button class="bt" type="submit" id="enviar">Pedir mi caso</button>
+  <p class="cupo" id="cupo"></p>
+  <p class="acepta" id="acepta">Al tocar el botón aceptás que Chetek guarde tus datos y los productos que mirás, y que Chetek y su grupo te ofrezcan sus servicios, según la <a href="/privacidad.html" target="_blank">política de privacidad</a>.</p>
+ </form>
+
+ <div class="hoja" id="listo" tabindex="-1" hidden>
+  <p class="sello" id="sello">Pedido anotado</p>
+  <h2 id="ltit"></h2>
+  <p id="ltxt"></p>
+  <video id="video" controls playsinline preload="metadata" hidden></video>
+  <button class="bt" type="button" id="compartir" hidden>Compartir mi video</button>
+  <div class="seguir" id="seguir">
+   <p><b>Último paso: seguí a Olfita</b> en la red donde la viste. Ella elige los casos entre quienes la siguen.</p>
+   <div class="redes" id="redes">
+    <a data-red="instagram" href="https://www.instagram.com/chetekpy/" target="_blank" rel="noopener">Instagram</a>
+    <a data-red="facebook" href="https://www.facebook.com/1443582385510517" target="_blank" rel="noopener">Facebook</a>
+    <a data-red="tiktok" href="https://www.tiktok.com/@chetekpy" target="_blank" rel="noopener">TikTok</a>
+    <a data-red="youtube" href="https://www.youtube.com/@chetekpy" target="_blank" rel="noopener">YouTube</a>
+   </div>
+   <button class="no" type="button" id="otrared" hidden>La vi en otra red</button>
+  </div>
+  <a class="bt" id="guardar" href="#" target="_blank" rel="noopener">Guardarlo en mi WhatsApp</a>
+  <a class="bt sol" id="precios" href="/">Ver los precios ahora</a>
+   <button class="no" type="button" id="otro">Pedir otro caso</button>
+ </div>
+</div></section>
+<section class="como"><div class="ancho"><h2>Así funciona</h2><ol>
+ <li><b>Decís qué querés comprar.</b> El modelo exacto ayuda.</li>
+ <li><b>Seguís a Olfita.</b> En la red donde la viste. Compartir es opcional.</li>
+ <li><b>Olfita investiga.</b> Elige entre quienes la siguen, productos que están en dos tiendas o más.</li>
+ <li><b>Sale tu video.</b> Si elige tu caso, lo ves en tu enlace y en nuestras redes.</li>
+</ol></div></section>
+</main>
+<footer class="fin"><div class="ancho"><h2>Chetek compara. Y punto.</h2>
+<p>Comparamos los precios de 28 tiendas y los ponemos uno al lado del otro. Es gratis, el orden no se vende y la decisión es tuya.</p>
+<p>Mejor chequeo con Olfita.</p>
+<p class="pie">Los precios pueden cambiar: confirmá siempre en la tienda.</p>
+<p class="pie">Comparamos: Alemania Cell, Alex, Big Center, Bristol, Central Shop, Chacomer, Electroban, Electrojet, Electromax, Go Home, González Giménez, Hogar Feliz, Inverfin, Koala, Mecal, Mega Electrónicos, Nissei, Olier, Pits, Reimpex, Rubén Darío Comercial, Shopping China, Sueñolar, Tienda Gonzalito, Tupi, Universo, Visuar y Wilmar Center.</p>
+<p class="pie cate">Precios de: <a href="/precios/celulares/">Celulares</a> · <a href="/precios/televisores/">Televisores</a> · <a href="/precios/heladeras/">Heladeras</a> · <a href="/precios/congeladores/">Congeladores</a> · <a href="/precios/cocinas/">Cocinas y hornos</a> · <a href="/precios/pequenos/">Pequeños electrodomésticos</a> · <a href="/precios/lavarropas/">Lavarropas</a> · <a href="/precios/aires/">Aires y ventiladores</a> · <a href="/precios/motos/">Motos</a> · <a href="/precios/sommiers/">Sommiers</a> · <a href="/precios/muebles/">Muebles</a> · <a href="/precios/audio/">Audio</a></p>
+<p class="pie"><a href="/visto">¿Lo viste en redes?</a> · <a href="/privacidad.html">Política de privacidad</a></p></div></footer>
+<script src="/config.js?v=abccf115"></script>
+<script src="/casos.js?c=83e665a6"></script>
+</body>
+</html>

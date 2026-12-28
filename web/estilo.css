@@ -63,6 +63,7 @@ h1#titulo::before{content:"";width:30px;height:31px;flex:none;background:url(img
 .bloq .pr:not(.gancho),.bloq .ti{filter:blur(1.5px);color:#7a8580;user-select:none}
 .bloq .pr.gancho{color:var(--verde-osc)}
 .pr small{display:block;font-size:.5em;font-weight:700;margin-top:2px}
+.caja .tot{font-size:13px;color:var(--gris);margin-top:2px}
 .prod.destacado{border:2px solid var(--verde);box-shadow:0 4px 18px rgba(11,122,75,.15)}
 .prod .foto{display:block;max-width:180px;max-height:180px;margin:6px auto 10px;object-fit:contain}
 .aviso-viejo{background:#fff7d6;border:1px solid #f0d77a;border-radius:10px;padding:10px 12px;margin:8px 0}
@@ -73,6 +74,12 @@ a.marca{color:inherit;text-decoration:none}
 .prod.fila h3{margin:0 0 4px;color:var(--verde-osc)}
 .prod.fila div{font-size:14px;color:var(--gris)}
 .prod.fila b{color:var(--verde-osc);font-size:16px}
+.migas{font-size:13px;color:var(--gris);margin:12px 0 4px}
+.migas a{color:var(--verde-osc)}
+.titmas{font-size:18px;margin:24px 0 4px}
+.mas-prod{list-style:none;margin:0;padding:0;columns:280px 2;column-gap:24px}
+.mas-prod li{break-inside:avoid}
+.mas-prod a{display:block;padding:10px 0;font-size:15px;color:var(--verde-osc);text-decoration:none;border-bottom:1px solid var(--borde)}
 .vercat{text-align:center;margin:14px 0}
 .vercat a{color:var(--verde-osc);font-weight:600}
 .cab.corta{padding-bottom:22px}
@@ -99,3 +106,4 @@ a.marca{color:inherit;text-decoration:none}
 .confinal .buscador{margin-top:14px}
 .confinal .olfita{display:none}
 .confinal .cab p{display:none}
+.titcat~.buscador{margin-top:12px}

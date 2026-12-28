@@ -19,6 +19,10 @@ from .base import SLUG_CATEGORIAS, a_entero, locs
 SIN_CATEGORIA = {"motos"}
 
 
+# Cartel al lado de la marca, justo antes del nombre del producto
+_ULTIMAS_RE = re.compile(r">\s*Últimas unidades\s*(</span>\s*)+<h1\b", re.I)
+
+
 def _producto_ld(pagina: str) -> dict | None:
     for bloque in re.findall(r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>", pagina, re.S):
         try:
@@ -57,6 +61,7 @@ def parsear_producto(pagina: str, tienda: str, url: str, categoria: str | None =
         en_stock=str(of.get("availability", "")).endswith("InStock") if of.get("availability") else None,
         imagen=(img[0] if isinstance(img, list) and img else img) or None,
         planes=sorted(planes.values(), key=lambda p: p.n_cuotas),
+        aviso="ultimas" if _ULTIMAS_RE.search(pagina) else None,
     )
 
 

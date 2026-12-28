@@ -1,4 +1,4 @@
-"""Catálogos oficiales de marca: llevan los títulos de cada tienda a un mismo modelo (Stefan, 03/12/2026).
+"""Catálogos oficiales de marca: llevan los títulos de cada tienda a un mismo modelo (03/12/2026).
 
 Tokyo (catálogo de tokyo.com.py, de NGO, el importador; se baja con herramientas/referencia_tokyo.py): cada tienda
 escribe distinto el mismo televisor ("TV TOKYO 32SMART TOKHF32 GOOGLE C/CROMEC", "Smart TV Tokyo 32" HD Google TV

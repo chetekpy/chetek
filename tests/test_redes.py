@@ -129,6 +129,11 @@ def test_plan_del_viernes_suma_carrusel_con_link_en_la_bio():
     car = [p for p in piezas if p["formato"] == "carrusel"][0]
     assert car["textos"]["instagram"].startswith("👆 Link en la bio")
     assert len(car["productos"]) == 8
+    # 23/12: quien toca llega a esos productos, no a la portada, y se sigue contando de qué red vino
+    slugs = ",".join(p["slug"] for p in car["productos"])
+    assert car["enlace"] == f"https://chetekcompara.com/visto?p={slugs}&ref=instagram"
+    assert f"https://chetekcompara.com/visto?p={slugs}&ref=facebook" in car["textos"]["facebook"]
+    assert "chetekcompara.com/?ref=" not in car["textos"]["facebook"]
 
 
 def test_repetir_el_mismo_dia_no_cambia_los_productos():
@@ -302,7 +307,7 @@ def test_no_se_rearma_un_dia_con_algo_publicado(tmp_path):
 
 
 def test_no_se_rearma_un_dia_aprobado(tmp_path):
-    """03/12: Stefan aprobó todo a las 8:44 y la corrida programada (que GitHub largó tarde) volvió a armar el día,
+    """03/12: el responsable aprobó todo a las 8:44 y la corrida programada (que GitHub largó tarde) volvió a armar el día,
     borró la aprobación y mandó todo de nuevo a Telegram."""
     f = _dia(tmp_path, ["aprobada", "aprobada", "aprobada", "aprobada"])
     assert redes_auto.se_puede_rearmar(f) is False

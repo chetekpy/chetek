@@ -5,7 +5,7 @@
 #   página del producto; Instagram: foto y historia; carrusel a las 13 los viernes). La pieza de marca sale 2 veces por día (7 y 19).
 #   Se programa 30 min antes porque GitHub suele arrancar tarde. Si cambiás estos horarios, actualizá FRANJA_HORA
 #   en herramientas/redes_auto.py y FRANJAS en herramientas/redes_eleccion.py.
-# Secretos: TELEGRAM_TOKEN, META_TOKEN y, opcional, TELEGRAM_CHAT_ID.
+# Secretos: TELEGRAM_TOKEN, META_TOKEN, CLAVE_RESUMEN (la del resumen de registros) y, opcional, TELEGRAM_CHAT_ID.
 name: Agente de redes
 
 on:
@@ -35,6 +35,7 @@ jobs:
       TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       META_TOKEN: ${{ secrets.META_TOKEN }}
+      CLAVE_RESUMEN: ${{ secrets.CLAVE_RESUMEN }}
       ACCION: ${{ github.event_name == 'workflow_dispatch' && inputs.accion || (github.event.schedule == '45 10 * * *' && 'generar' || 'aprobar') }}
     steps:
       - uses: actions/checkout@v4

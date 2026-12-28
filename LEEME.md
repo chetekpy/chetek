@@ -1,6 +1,6 @@
 # Chetek: comparador de precios de Paraguay
 
-Copia del código actualizada el 03/12/2026 (igual a GitHub ese día; los datos de `datos/` son del 01/12). Esta copia no se actualiza sola: para tener los datos nuevos hay que volver a bajarla de GitHub.
+Esta es la única versión de este archivo (al día al 23/12/2026). Las carpetas `codigo` y `datos` de la computadora son copias y no se actualizan solas: lo vigente está en GitHub.
 
 ## ¿Qué es Chetek?
 
@@ -18,7 +18,7 @@ Es un programa que visita las páginas web de varias tiendas de Paraguay, anota 
 
 ## Las tiendas
 
-**Chetek recolecta 27 tiendas**:
+**Chetek recolecta 28 tiendas**:
 
 Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez Gimenez, Electrojet, Sueñolar, Koala, Nissei, Tupi, Electromax, Wilmar Center, Rubén Darío Comercial, Go Home, Big Center, Mecal, **Universo** (agregada el 01/12/2026), **Pits** (Lambaré, crédito propio de 2 a 16 cuotas; agregada el 10/12/2026, entra desde la recolección del viernes 11/12), **Visuar**, **Shopping China**, **Central Shop** y **Hogar Feliz** (agregadas el 10/12/2026, entran desde la recolección del viernes 11/12), **Alemania Cell** (agregada el 12/12/2026, entra desde la recolección del martes 15/12) y **Reimpex** (agregada el 15/12/2026, entra desde la recolección del viernes 18/12).
 
@@ -30,41 +30,51 @@ Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez
 - **Shopping China**: solo precio al contado (las cuotas están en una imagen). Celulares, televisores, aires y audio.
 - **Tienda Móvil**: no se suma, porque tiene los mismos productos y precios que Visuar. **Credismart**: no publica precios.
 - **Universo**: no vende motos, y su sección de sommiers ya no existe. En la prueba del 01/12/2026 trajo 237 productos (celulares, televisores, heladeras y lavarropas), todos con cuotas propias.
+- **Mega Electrónicos** (agregada el 23/12/2026; entra cuando la computadora la lea por primera vez): precio al contado por
+  unidad (no el mayorista de "desde 5 un.") y cuotas sin intereses con tarjeta de banco (como Visuar y Nissei; no es crédito de
+  la tienda): 24 con Continental, 18 con Basa o Interfisa, 12 con Atlas o GNB. Se lee el monto que publica cada ficha.
+  Celulares, televisores, audio, aires, ventiladores y electro chicos: 846 productos, 387 se unen con otras tiendas y 123
+  comparaciones son nuevas. Quedan afuera los reacondicionados, las cajas dañadas y lo que anda solo con 110/127 V.
+  **Bloquea a GitHub**, así que la lee la computadora a la par de Tupi (unos 45 minutos, contra 26 de Tupi: la
+  página se rehace cuando terminan las dos). Si bloquea en la mitad,
+  no se sube nada. No se piden la portada ni `/producto/categoria/...` (muestran el desafío de Cloudflare).
 - **Casa Arce**: el sitio estaba "en construcción" (29/11/2026), sin precios. Revisar más adelante.
 
 - **Electrofácil quedó descartada**: su página no cargó y no se encontró su tienda online.
-- **Chacomer**: solo se lee la **primera página** de cada categoría, porque las reglas de su sitio web (el archivo llamado robots.txt) no permiten recorrer las páginas siguientes, y Chetek respeta esas reglas. Para sumar más productos, Stefan copia enlaces con el botón `chacomer-boton.html` y los pega en la planilla "Chetek - enlaces de Chacomer" (357 enlaces al 03/12/2026).
-- **Tupi**: bloquea a GitHub (Cloudflare), pero no a la computadora de Stefan. Una tarea de Windows ("Chetek - precios Tupi") lee Tupi los lunes y jueves a las 20:00 y sube los precios a GitHub. Si la computadora estaba apagada, lo hace apenas se prende. Los precios de Tupi valen 4 días: si no se actualizan, Tupi queda afuera en vez de mostrar precios viejos.
+- **Chacomer**: solo se lee la **primera página** de cada categoría, porque las reglas de su sitio web (el archivo llamado robots.txt) no permiten recorrer las páginas siguientes, y Chetek respeta esas reglas. Para sumar más productos, el responsable copia enlaces con el botón `chacomer-boton.html` y los pega en la planilla "Chetek - enlaces de Chacomer" (357 enlaces al 03/12/2026).
+- **Tupi**: bloquea a GitHub (Cloudflare), pero no a la computadora del proyecto. Una tarea de Windows ("Chetek - precios Tupi") lee Tupi los martes y viernes a la mañana (desde las 05:00; si la computadora estaba apagada, apenas se prende), sube los precios a GitHub y, si salió bien, pide rehacer la página. Tarda unos 30 minutos y no despierta la computadora. A las 00:01 la recolección usa la lectura anterior de Tupi: la del viernes sirve para el martes. Los precios de Tupi valen 4 días, justo lo que hace falta (no bajarlo): si no se actualizan, Tupi queda afuera en vez de mostrar precios viejos.
 
 ## Qué productos compara
 
 Celulares, televisores, heladeras, **congeladores** (desde el 18/12/2026), **cocinas y hornos** (desde el 18/12/2026), **pequeños electrodomésticos** (desde el 18/12/2026; incluye aspiradoras y planchas), lavarropas, **climatización** (aires desde el 03/12/2026, ventiladores desde el 18/12/2026; código interno `aires`), motos, sommiers, muebles y **audio** (desde el 10/12/2026).
 
-**Congeladores** (pedido de Stefan, 16/12/2026): congeladores y freezers de casa, horizontales y verticales. Quedan afuera los
+**Congeladores** (pedido del 16/12/2026): congeladores y freezers de casa, horizontales y verticales. Quedan afuera los
 de helados con tapa de vidrio curvo, visicoolers, exhibidoras, conservadoras y los combos con heladera. Se comparan por código de
 modelo; una letra distinta al final es otra versión (TCON230DF es común y TCON230DFI es inverter) y no se mezclan.
 
-**Cocinas y hornos** (pedido de Stefan, 18/12/2026): cocinas, anafes, hornos, microondas, campanas y lavavajillas de casa. Quedan
+**Cocinas y hornos** (pedido del 18/12/2026): cocinas, anafes, hornos, microondas, campanas y lavavajillas de casa. Quedan
 afuera los muebles de cocina, utensilios, repuestos, combos y equipos industriales. Se comparan por código de modelo; si una tienda
 no lo publica, por línea ("Moderatto", "Listo Plus") más hornallas, litros o ancho. Ante la duda no se unen. El color no separa.
 Las reglas están en `chetek/cocinas.py`. "Solo en 1 tienda": desde Gs. 100.000.
 
-**Pequeños electrodomésticos** (pedido de Stefan, 18/12/2026): licuadoras, mixers, batidoras, procesadoras, freidoras de aire,
+**Pequeños electrodomésticos** (pedido del 18/12/2026): licuadoras, mixers, batidoras, procesadoras, freidoras de aire,
 cafeteras, hervidoras, tostadoras, sandwicheras, ollas eléctricas, exprimidores y similares. Quedan afuera
 utensilios manuales, repuestos y equipos gastronómicos. Se comparan por código de modelo o, si falta, por línea más litros, tazas o
 watts (`chetek/pequenos.py`). "Solo en 1 tienda": desde Gs. 60.000.
 
-**Aspiradoras y planchas** van en esa misma categoría; los **ventiladores**, en Climatización (pedido de Stefan). Se comparan
+**Aspiradoras y planchas** van en esa misma categoría; los **ventiladores**, en Climatización (a pedido). Se comparan
 igual que los pequeños; en los ventiladores la medida son las pulgadas (40 cm = 16"). Quedan afuera estufas, caloventiladores,
 planchitas de pelo, planchas grill, tablas de planchar, repuestos y combos (`chetek/hogar.py`).
 
-**Audio** (pedido de Stefan, 08/12/2026: un parlante de regalo no se podía comparar): parlantes, minicomponentes, barras de
+**Audio** (pedido del 08/12/2026: un parlante de regalo no se podía comparar): parlantes, minicomponentes, barras de
 sonido, home theater y auriculares **de marca** (JBL, Sony, Samsung, AirPods...; los genéricos no). Cada producto lleva el
 tipo en el nombre ("Parlante JBL Flip 6") y se compara por marca, tipo y código de modelo. Un "+ auricular de regalo" en
 el título de un celular no lo vuelve audio. "Solo en 1 tienda": desde Gs. 100.000 (auriculares, desde Gs. 150.000).
 Micrófonos y audio de auto quedan afuera. Diseño: `docs/superpowers/specs/2026-12-08-categoria-audio-design.md`.
 
-Los aires se comparan por marca, BTU, tipo (split, portátil, piso techo, cassette...) e inverter u on/off.
+Los aires se comparan por marca, BTU, tipo (split, portátil, piso techo, cassette...) e inverter u on/off. Si el título no lo
+dice, se lee del código ("GW-12INVS" es inverter; "GW-36PTGM2", piso techo). LG Artcool y Samsung WindFree van aparte: son
+líneas más caras (23/12/2026).
 
 ## Cómo compara los precios
 
@@ -86,11 +96,14 @@ son la versión 5G y no se mezclan con la común. "S26+" es el S26 Plus.
 **Varias ofertas en una misma tienda** (por ejemplo, un color cada una): se muestra la más barata con stock; a igual contado, la de
 cuota más baja. Una agotada solo aparece si la tienda no tiene otra.
 
+**Sin stock** (23/12/2026): una tienda sin stock se muestra al final, con su aviso, pero no gana ni cuenta en la diferencia de
+precio. Si la tienda no informa el stock (campo vacío), se toma como disponible. Al lado de la cuota más baja va el total a pagar.
+
 **Títulos no reconocidos.** `reporte/no-reconocidos.csv` (rama `datos`) lista las ofertas a las que les falta un
 dato para compararlas (marca, almacenamiento, medida o BTU), con la tienda y el título. El 08/12 eran 2.821, casi
 todas muebles sin marca.
 
-En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el reporte agrupa 355 productos que se venden en 2 o más tiendas.
+Al 23/12/2026 hay 29.056 ofertas de 27 tiendas y 2.532 productos que se venden en 2 o más tiendas.
 
 ## Cuándo se recolectan los precios
 
@@ -104,6 +117,10 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
 - **Si una tienda no responde**, entra con su última lectura buena (hasta 7 días) y el pie de la web dice de qué fecha es
   (`herramientas/completar_tiendas.py`). Cuenta como fallida una lectura vacía o con menos del 30 % de los productos de la
   anterior. Esos precios viejos no van al historial del día.
+- **Si una tienda pierde de golpe** una categoría (35 % o más) o una marca (la mitad o más), la web se publica igual, pero la
+  corrida termina en rojo en el paso "avisar" y GitHub manda un correo con la lista (`herramientas/avisar_bajas.py`). Puede
+  ser una baja real de la tienda o una falla nuestra: hay que mirar. Al rehacer la página se miran solo Tupi y Mega Electrónicos,
+  contra su lectura anterior, y no se repite el aviso si se rehace con la misma.
 - Redes: cada corrida que revisa las aprobaciones de Telegram anota lo que recibió en `redes/<fecha>/registro.txt`
   (rama `datos`).
 
@@ -117,20 +134,23 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
 - Desde el 03/12/2026 (política **v4**) ya no hay casilla aparte para WhatsApp: los avisos por WhatsApp quedan dentro
   de esa aceptación y se explican en `privacidad.html`. Quien se registró con la v3 y no marcó avisos ("Quiere
   alertas: No" en la planilla) **no** recibe WhatsApp.
-- Desde el 07/12/2026 (política **v5**, PR #72) la web no nombra a Workin: la política dice "Chetek y los demás
+- Desde el 07/12/2026 (política **v5**, PR #72) la política dice "Chetek y los demás
   servicios del grupo". No cambia el uso de los datos, así que nadie tiene que aceptar de nuevo.
 - Desde el 20/12/2026 (política **v7**) dice que otros servicios del grupo pueden tener acuerdos comerciales con tiendas, y que
   los datos se pasan a una tienda solo si la persona pide comprar o consultar un crédito ahí. **Amplía el uso:** a quien figure
   con v6 o anterior en la planilla hay que pedirle permiso antes de pasar sus datos a una tienda. El formulario de Meta sigue
   anotando v6 (`POLITICA_FORM`) hasta que se arme uno nuevo.
+- Desde el 23/12/2026 (política **v8**) explica que el permiso se da al tocar el botón del formulario (ya no hay casilla) y que el
+  teléfono recuerda en qué productos ya se vio la tienda. No amplía el uso de los datos: nadie tiene que aceptar de nuevo.
+- Política **v9** (23/12/2026): "Los precios son de referencia y pueden cambiar". Los textos sobre precios dicen la fecha y "confirmá siempre en la tienda" (`tests/test_paginas.py`).
 - **Llegada desde un correo** (17/12/2026): `?registro=1&n=<nombre y apellido>&ref=correo-<tanda>-<código>` abre el
   registro enseguida con el nombre ya escrito; la persona solo pone su celular y toca el botón (la aceptación sigue
   debajo del botón, sin casilla). `n` y `registro` se borran de la dirección. Imagen del correo:
   `web/img/correo-olfita-lupi.jpg`. Las tandas se arman fuera del repositorio (`Chetek\correo-funcionarios`).
   Se mandan desde chetekpy@gmail.com con `registro/correos.gs` (proyecto de Apps Script "Chetek correos" + planilla
-  "Chetek correos"): 100 por día desde el primero (pedido de Stefan, 17/12), de 8 a 20 h; se pausa solo si más del 10 % son direcciones inexistentes (las casillas llenas no cuentan); para seguir hay que correr `reanudar()`. Brevo (cuenta de
+  "Chetek correos"): 100 por día desde el primero (pedido del 17/12), de 8 a 20 h; se pausa solo si más del 10 % son direcciones inexistentes (las casillas llenas no cuentan); para seguir hay que correr `reanudar()`. Brevo (cuenta de
   Chetek creada el 17/12) no se usa: pide certificar consentimiento previo y Chetek no tiene dominio propio para autenticarlo
-  (`chetek.pages.dev` no servía; desde el 21/12 hay dominio propio, `chetekcompara.com`, todavía sin autenticar para correo). Decisión de Stefan (18/12): los correos a los registrados también salen por Gmail + Apps Script.
+  (`chetek.pages.dev` no servía; desde el 21/12 hay dominio propio, `chetekcompara.com`, todavía sin autenticar para correo). Decisión del 18/12: los correos a los registrados también salen por Gmail + Apps Script.
 - En esta computadora está instalado `gh` (GitHub CLI), conectado con la cuenta chetekpy, para abrir pull requests.
 
 ## Escribile a Olfita (WhatsApp)
@@ -149,17 +169,25 @@ En la foto más reciente (30/11/2026) hay 9.936 precios de 18 tiendas; el report
 - La portada ya está indexada. El 05/12/2026 se pidió la indexación de cada categoría de `/cuotas/` en "Inspección
   de URLs" (Google permite unas 10 solicitudes por día).
 - El 05/12/2026 Google empezó a mostrar el sitio en sus resultados (aviso de Search Console del 07/12).
-- **21/12/2026 (decisión de Stefan): "precio" y "precios" en todo**, porque así se busca. Las categorías pasaron de `/cuotas/` a `/precios/` (`web/_redirects` lleva las viejas), y los títulos, textos y publicaciones dicen "precio". La cuota se sigue mostrando como dato ("12 cuotas de Gs. ...").
+- **21/12/2026 (decisión): "precio" y "precios" en todo**, porque así se busca. Las categorías pasaron de `/cuotas/` a `/precios/` (`web/_redirects` lleva las viejas), y los títulos, textos y publicaciones dicen "precio". La cuota se sigue mostrando como dato ("12 cuotas de Gs. ...").
 - 07/12/2026 (PR #72): la portada tiene título corto ("Chetek: compará cuotas y precios en Paraguay"), un `<h1>` y
   `canonical`; los títulos de categorías y productos son más cortos (se ven desde la siguiente recolección).
   `tests/test_seo.py` falla si una página que Google puede leer pierde el título de hasta 60 caracteres o la
   descripción, o si la portada pierde el `<h1>` o el `canonical`.
+- **22/12/2026, mejoras para Google:**
+  - Los celulares de Apple se llaman "iPhone 16 128GB" (antes, "Apple 16 128GB"). Las direcciones que ya existían no cambian
+    (`/p/apple-16-128gb/`); un iPhone nuevo estrena la suya con "iphone". El buscador encuentra con los dos nombres.
+  - Cada categoría enlaza a **todos** sus productos: 80 fichas con la cuota y, abajo, una lista corta con el resto.
+    `python herramientas/revisar_enlaces.py CARPETA_DATOS` tiene que dar 0 productos sin enlace.
+  - Una dirección que no existe responde 404 con `web/404.html` (buscador y categorías). `/precios/` a secas va a la portada.
+  - Datos estructurados: migas de pan, lista de productos en las categorías y, en los productos sin cuota propia, el contado
+    "desde" que ya se ve. En los que tienen cuota no se pone el contado, porque pide registro.
 - Pendiente: en la portada y en cada producto la comparación se dibuja con JavaScript, así que Google lee poco de esas
-  páginas (las de `/cuotas/` sí son texto fijo). La portada todavía no tiene imagen para compartir (`og:image`).
+  páginas (las de `/precios/` sí son texto fijo). La portada todavía no tiene imagen para compartir (`og:image`).
 
-## Relación con WorkIN
+## Quién más usa el historial
 
-Chetek y WorkIN son **proyectos separados**. WorkIN solo **lee** los precios de Chetek como referencia interna: el script `WorkIN\vps\precios-mercado.sh` baja la última semana de la rama `datos` y la guarda en la tabla `precios_mercado` (migración 043). WorkIN nunca muestra esos precios a los aliados ni nombra a Chetek. Si cambia el formato del historial (`historial/*.csv`), hay que avisar a WorkIN.
+Otro proceso interno lee `historial/*.csv` de la rama `datos`, solo como referencia. Si cambia ese formato, hay que avisar antes al responsable.
 
 ## Prensa (medios)
 
@@ -170,7 +198,9 @@ Chetek y WorkIN son **proyectos separados**. WorkIN solo **lee** los precios de 
 
 ## Redes (Facebook e Instagram)
 
-**Desde el 14/12/2026 el agente de redes está apagado.** Las publicaciones se cargan a mano desde el navegador (Business Suite para Facebook e Instagram, TikTok Studio, YouTube Studio): una pieza por día (memes locales, "¡BAJÓ!" con fecha, listas para guardar), con fotos reales de los productos y Olfita y Lupi como las que buscan ofertas, nunca las que compran. Cada video va a las cuatro redes. Antes de publicar se verifican en vivo los precios que muestra la pieza.
+**Desde el 14/12/2026 el agente de redes está apagado.** Las publicaciones se cargan a mano desde el navegador (Business Suite para Facebook e Instagram, TikTok Studio, YouTube Studio), programadas en cada red. Desde el 21/12 son "Olfita, inspectora de precios". Los videos van a las cuatro redes, salvo las historias marcadas solo para YouTube y TikTok; las imágenes no van a YouTube. Siempre con fotos reales de los productos, nunca outlet ni últimas unidades. Antes de publicar se verifican en vivo los precios que muestra la pieza.
+
+Desde el 23/12/2026 las cuatro redes tienen la misma foto, texto y portada (Olfita inspectora). Las piezas usan esa plantilla desde el 26/12 y cierran con "Buscá Olfita en Google".
 
 Lo que sigue describe cómo funcionaba el agente (`redes-agente.yml`), del 05/12/2026 (PR #64) al 14/12/2026:
 
@@ -190,13 +220,48 @@ Lo que sigue describe cómo funcionaba el agente (`redes-agente.yml`), del 05/12
 - **Tres anuncios con Olfita y Lupi:** celular y heladera (video con voz y música original) y lavarropas (imagen). Cada uno abre la página de su producto.
 - **Cómo se mide:** por el origen del registro en la planilla (`ads-celular`, `ads-heladera`, `ads-lavarropas`). La web no tiene píxel de Meta.
 - **Dónde se pierde la gente:** pestaña "Embudo" de la planilla: por día y por origen, cuántos entraron, abrieron el formulario y lo enviaron (sin datos personales; no cuenta a quien ya está registrado). "Entraron" suma solo si la persona toca, desliza o escribe, o tiene la página a la vista 5 segundos; no cuenta robots conocidos. Los números anteriores a este cambio (10/12/2026) incluyen cargas de un instante y no se comparan con los nuevos.
+- **Toques al enlace de cada tienda:** pestaña "Salidas" de la planilla: por día, tienda y categoría, cuántas veces se tocó su
+  enlace y si ahí tenía la cuota o el contado más bajo (una vez por producto y tienda en cada visita; en los productos de una
+  sola tienda, las dos van en "No"). Sin producto, origen ni datos de la persona. Son toques: no personas ni ventas. La planilla
+  solo acepta tiendas y categorías conocidas; al sumar una tienda, agregarla también en `registro/apps-script.gs`. No cuentan
+  las copias de prueba ni los teléfonos del equipo: cada uno se marca una vez abriendo `chetekcompara.com/?equipo=1` (se
+  desmarca con `?equipo=0`). **Resumen por mes y tienda:** descargar esa pestaña como CSV y correr
+  `python herramientas/resumen_salidas.py Salidas.csv 2027-01`.
 - **Registros seguros:** si la planilla no confirma, la página reenvía el registro (hasta 7 días). La columna "ID" evita que se anote dos veces.
 - **Al terminar:** 28 registros o más, seguir; de 14 a 27, cambiar las piezas o el formulario; menos de 14, cortar.
 - **Después de cada recolección:** revisar las tres cuotas. Si una cambió, pausar ese anuncio y corregirlo.
 - En la web, después de registrarse, se destaca la misma cuota que promete el anuncio (la más baja con crédito de la tienda, en stock). Las cuotas con tarjeta de banco van debajo.
-- **Segunda campaña, "Chetek registro dic 2026" (desde el 14/12/2026 hasta el 24/12):** formulario instantáneo de Meta (nombre y celular ya cargados del perfil, un toque), USD 3 por día, mujeres de 25 a 55 en Paraguay. Tres anuncios: meme de chat (la misma heladera con Gs. 2.088.000 de diferencia), "¡BAJÓ!" del lavarropas y la lista de celulares de menos de Gs. 100.000 por mes. Los contactos pasan solos a la planilla cada 15 minutos (`traerLeadsMeta()` en `registro/apps-script.gs`, PR #118), con origen `ads-form-<anuncio>`. Cada anuncio tiene una versión para cada ubicación: todo en 9:16 con el contenido en la franja central (el feed lo recorta a 4:5 sin perder nada) y, para Estados de WhatsApp, videos de 14-15 s asignados solo ahí con "personalizar contenido → ubicaciones" (los largos se cortaban). Primer día (14/12): 7 registros, ~USD 1,90.
+- **Segunda campaña, "Chetek registro dic 2026" (desde el 14/12/2026 hasta el 24/12):** formulario instantáneo de Meta (nombre y celular ya cargados del perfil, un toque), USD 3 por día, mujeres de 25 a 55 en Paraguay. Tres anuncios: meme de chat (la misma heladera con Gs. 2.088.000 de diferencia), "¡BAJÓ!" del lavarropas y la lista de celulares de menos de Gs. 100.000 por mes. Los contactos pasan solos a la planilla cada 15 minutos (`traerLeadsMeta()` en `registro/apps-script.gs`, PR #118; desde el 24/12 también cuando un formulario pasa de 100), con origen `ads-form-<anuncio>`. Cada anuncio tiene una versión para cada ubicación: todo en 9:16 con el contenido en la franja central (el feed lo recorta a 4:5 sin perder nada) y, para Estados de WhatsApp, videos de 14-15 s asignados solo ahí con "personalizar contenido → ubicaciones" (los largos se cortaban). Primer día (14/12): 7 registros, ~USD 1,90.
 - **Cuarto anuncio, "Form pausa" (desde el 15/12/2026, mismo presupuesto):** Olfita queda al borde del barranco frente a Precio Caro, en pausa de videojuego. Tiene formulario propio y su botón final abre `/?ref=ads-form-pausa&final=olfita`: la web muestra a Olfita ganando y no vuelve a pedir los datos en ese teléfono (PR #123). Los contactos llegan como `ads-form-pausa`. Desde ese día quedan encendidos solo este y la lista de celulares (13 registros a USD 0,16); el meme y el lavarropas están pausados (4 y 5, a USD 0,28).
 
 ## Siguiente paso
 
 Hacer la **app para el usuario final**: una aplicación donde cualquier persona busque un producto y vea en qué tienda le conviene comprarlo, al contado o en cuotas.
+
+### Página nueva (23/12/2026)
+- Diseño en `web/chetek.css`; portada `web/index.html`, pantalla y registro `web/app.js`. Las páginas por categoría, la política y la de error siguen con `web/estilo.css`.
+- `p/<producto>/` usa las partes de la portada marcadas con `<!--nombre-->`: se tocan una sola vez, en `web/index.html`. Las páginas hechas antes se ponen al día solas al abrirlas.
+- **"¿Lo viste en redes?"** es `/visto`, para el enlace del perfil (`/visto?ref=instagram`). Sale de `web/visto.json`: al programar una pieza, sumar una línea con fecha, hora y productos (el nombre que va en `p/<producto>/`). Antes de esa hora no se muestra. Aparece sola a esa hora: si la pieza se frena o cambia de producto, corregir también esta lista.
+- Publicación de un producto: `/p/<producto>/?ref=<red>`. De varios: `/visto?p=<producto>,<producto>&ref=<red>`.
+- "¿Ya te dieron un precio?" se ve solo con registro: probando números se adivina el contado.
+- **La revelación y "Compartir mi caso"** están en `web/caso.js`. La revelación sale en cada producto (2,4 segundos la primera, 1,5 las siguientes; se saltea tocando). Mientras está abierta, la página de atrás se esconde y toma su color, para que en iPhone no asome detrás de la hora y de la barra de Safari. La imagen se dibuja en el teléfono, sin tienda ni precio al contado; el enlace lleva `?ref=caso`.
+- **Olfita inspectora:** es el títere de las redes pasado a dibujo web con `herramientas/olfita-web/`. La misma en portada, producto, registro, revelación e imagen del caso.
+- **Movimientos** (`app.js`, "movimientos"): olfatea al abrir la portada, sale a buscar cuando la persona elige un producto (3,5 segundos la primera vez de la visita, 2 después; se saltea tocando) y se balancea lo más bajo. Al llegar de una publicación o un anuncio no hay espera: solo pasa por encima. Si algún día se consulta el producto en el momento, la consulta va en `esperar(p, consulta)`. Uno por vez, sin repetirse, y ninguno con movimiento reducido. Las etiquetas no llevan datos.
+- **Al tocar `config.js`, `datos.js`, `app.js`, `caso.js` o `chetek.css`, correr `python herramientas/version_web.py`.** El navegador guarda esos archivos 4 horas; la marca `?v=` hace que todos carguen la versión nueva. `tests/test_version_web.py` avisa si falta.
+- `datos.js` lee las listas de a pedacitos: de un tirón congelaban unos 4 segundos un teléfono económico.
+- **Formulario dentro de Facebook e Instagram:** ahí el navegador deja menos alto. Solo en esos dos, el registro se achica (clase `justa`) para que el botón y "Ahora no" se vean sin deslizar.
+- **Textos sobre los precios:** la fecha y "confirmá siempre en la tienda", sin decir de dónde salen. Si cambia un texto de las páginas de productos o categorías, correr "Recolección semanal" con **rehacer**.
+- **Páginas internas:** los botones para leer Tupi y Chacomer, `/redes`, `/reporte/comparacion`, `/historial/`, `/tupi/` y `/megaelectronicos/` llevan a la portada (`web/_redirects`). Los botones se abren desde la computadora, en `web/tupi-boton.html` y `web/chacomer-boton.html`.
+- **Computadora:** desde 1.000 px la página usa hasta 1.240 px de contenido, con los mismos bordes en todas las secciones (final de `chetek.css`). El celular no pasa por esas reglas. La revelación y el registro siguen chicos a propósito.
+- **¿Cuotas o contado?** Antes de destapar la tienda se pregunta "¿Dónde está más barato?". La revelación y el caso hablan de lo elegido (`leer()` en `caso.js`). Se pregunta siempre que estén las dos, aunque gane la misma tienda. No se guarda en la planilla.
+- **Cada producto se destapa con un toque**, también para quien ya se registró (no se le piden los datos de nuevo). Lo destapado queda abierto y se recuerda solo en el teléfono (`chetek_destapados_v1`), hasta que cambia la fecha de los precios. `seVe(p)` en `app.js` decide si se muestra. Sin stock en ninguna tienda no hay revelación: alcanza con el registro.
+- "Casi lo mismo": hasta 3% y hasta Gs. 50.000, en lo que eligió (`PAREJO` en `caso.js`). En cuotas, solo si todas dan la misma cantidad.
+- `web/functions/foto.js` trae la foto de la tienda para esa imagen (Cloudflare, plan gratis). Si se suma una tienda, agregar ahí de dónde salen sus fotos; si falta, la imagen sale sin foto.
+
+### Volver a la página anterior (la del 23/12/2026 a la mañana)
+1. En una rama nueva desde `main`: `git revert -m 1 <merge de la página nueva>`.
+2. En `web/index.html`, pedir los archivos con una marca nueva, para que nadie use el `app.js` guardado de la página nueva: `config.js?v=vuelta`, `datos.js?v=vuelta`, `app.js?v=vuelta` y `estilo.css?v=vuelta`.
+3. PR y unir. `publicar-web.yml` la publica solo: unos 2 o 3 minutos desde que se une.
+4. Si ya hubo una recolección con el diseño nuevo (la primera es la del 25/12), rehacer también las páginas de producto en la rama `datos`: `python herramientas/paginas_producto.py <carpeta de datos>`. Si no, siguen con el diseño nuevo hasta la recolección siguiente.
+
+Los registros no se tocan: la planilla y la marca del teléfono son las mismas en las dos versiones.

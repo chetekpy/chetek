@@ -1,5 +1,5 @@
 // Botón "Copiar enlaces Chacomer" (marcador del navegador). Copia los enlaces de los productos que ya se ven en la
-// página de chacomer.com.py que Stefan tiene abierta (categoría, búsqueda, página 2, etc.), uno por renglón, para
+// página de chacomer.com.py que el responsable tiene abierta (categoría, búsqueda, página 2, etc.), uno por renglón, para
 // pegarlos en la columna A de la planilla "Chetek - enlaces de Chacomer". En una ficha de producto copia esa ficha.
 // No pide páginas por su cuenta ni toca nada del sitio. El recolector después solo visita las fichas (.html),
 // que el robots.txt de Chacomer sí permite.

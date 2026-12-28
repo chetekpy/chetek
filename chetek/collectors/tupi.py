@@ -14,8 +14,8 @@ robots.txt (29/11/2026) solo tiene reglas para los robots de Google y no prohíb
 
 PERO (29/11/2026): Cloudflare le muestra el desafío "Just a moment..." (403, cf-mitigated: challenge) a todo pedido
 que llega desde servidores como GitHub Actions, incluso a robots.txt. No se intenta pasarlo.
-Desde la PC de Stefan (03/12/2026) Tupi sí responde, así que una tarea de Windows corre herramientas/tupi_pc.py
-la noche antes de cada recolección: lee las categorías con este mismo recolector y sube los precios a la rama
+Desde la PC del proyecto (03/12/2026) Tupi sí responde, así que una tarea de Windows corre herramientas/tupi_pc.py
+martes y viernes a la mañana, después de cada recolección: lee las categorías con este mismo recolector y sube los precios a la rama
 `datos` (tupi/precios.csv). De reserva queda el botón del navegador (web/tupi-boton.html), que pega en la planilla
 "Chetek - precios Tupi". Si el sitio no responde, el recolector lee las dos cosas (solo filas de los últimos días).
 """
@@ -53,6 +53,9 @@ CATEGORIAS_TUPI = {
     "audio": [439, 440, 441, 459],  # Auriculares, Equipos de sonido, Parlantes, Barras de sonido (08/12/2026)
     "muebles": [9, 464],  # Muebles (living, comedor, dormitorio, oficina, jardín) y muebles gamer, 30/11/2026
 }
+
+# Freno por si la paginación no termina nunca. Hasta el 22/12/2026 era 100 y cortaba muebles (12 por página).
+MAX_PAGINAS = 600
 
 _UNIDAD_RE = re.compile(r'<div class="product_unit\b[^>]*data-articulo="([^"]+)"')
 _URL_RE = re.compile(r'<a href="(https?://[^"]+/producto/[^"]+)" rel="tag">\s*(.*?)<span class="prod_verdetalleslink"', re.S)
@@ -116,7 +119,7 @@ def parsear_listado(html: str, tienda: str, categoria: str | None = None) -> lis
 
 
 def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
-    """Primero el sitio; si no entrega nada (bloqueo de Cloudflare), la planilla que llena Stefan."""
+    """Primero el sitio; si no entrega nada (bloqueo de Cloudflare), la planilla que llena el responsable."""
     n = 0
     for o in recolectar_sitio(cliente, tienda, base, categorias, limite):
         n += 1
@@ -127,15 +130,15 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
         # filas de la planilla más viejas que lo de la PC sobran: productos que Tupi ya no tiene o precios viejos
         fechas = [f for f in (_fecha(l.split(",", 1)[0].strip()) for l in pc.splitlines()) if f]
         filas = desde_planilla(pc + "\n" + leer_planilla(), tienda, categorias, desde=max(fechas, default=None))
-        print(f"  [{tienda}] el sitio no respondió; {len(filas)} productos de la PC y de la planilla de Stefan")
+        print(f"  [{tienda}] el sitio no respondió; {len(filas)} productos de la PC y de la planilla manual")
         yield from filas[:limite]
 
 
-# --- Planilla "Chetek - precios Tupi" (la llena Stefan con el botón de web/tupi-boton.html) ---
+# --- Planilla "Chetek - precios Tupi" (la llena el responsable con el botón de web/tupi-boton.html) ---
 # ID de la planilla (está en su dirección: docs.google.com/spreadsheets/d/<ID>/edit).
 PLANILLA_ID = "12mFZkQs_wDByqBVLF-FK1M2Pipfapa8QCBmI1tIYq5M"
 COLUMNAS = ["fecha", "codigo", "titulo", "enlace", "contado", "antes", "cuotas", "stock", "categoria"]
-# Una fila sirve hasta 4 días: alcanza si la PC corrió la noche anterior (o el fin de semana), y si no, Tupi queda
+# Una fila sirve hasta 4 días: la lectura del viernes a la mañana alcanza justo para el martes 00:01. Si no hubo otra, Tupi queda
 # afuera de esa recolección en vez de mostrar un precio viejo como si fuera de hoy.
 DIAS_VIGENCIA = 4
 _PLAN_RE = re.compile(r"(\d+)\s*x\s*([\d.]+)")
@@ -160,7 +163,7 @@ def leer_planilla() -> str:
         return ""
 
 
-# --- Precios que sube la PC de Stefan (herramientas/tupi_pc.py) a la rama `datos` ---
+# --- Precios que sube la PC del proyecto (herramientas/tupi_pc.py) a la rama `datos` ---
 ARCHIVO_DATOS = "tupi/precios.csv"
 
 
@@ -176,16 +179,16 @@ def a_texto(ofertas, fecha: date) -> str:
     return buf.getvalue()
 
 
-def leer_archivo_datos() -> str:
-    """tupi/precios.csv de la rama `datos` del propio repo (vía git). Si no está o no se puede, nada."""
+def leer_archivo_datos(archivo: str = ARCHIVO_DATOS, tienda: str = "tupi") -> str:
+    """tupi/precios.csv (o `archivo`) de la rama `datos` del propio repo (vía git). Si no está o no se puede, nada."""
     def git(*a):
         return subprocess.run(["git", *a], capture_output=True, text=True, encoding="utf-8",
                               timeout=120, check=True).stdout
     try:
         git("fetch", "--quiet", "--depth=1", "origin", "datos")
-        return git("show", f"FETCH_HEAD:{ARCHIVO_DATOS}")
+        return git("show", f"FETCH_HEAD:{archivo}")
     except Exception as e:
-        print(f"  [tupi] sin precios subidos desde la PC ({type(e).__name__})")
+        print(f"  [{tienda}] sin precios subidos desde la PC ({type(e).__name__})")
         return ""
 
 
@@ -203,7 +206,7 @@ def _fecha(t: str) -> date | None:
 
 def desde_planilla(texto_csv: str, tienda: str, categorias, hoy: date | None = None,
                    desde: date | None = None) -> list[Oferta]:
-    """Filas pegadas por Stefan -> Ofertas. Ignora encabezados repetidos, filas viejas (o anteriores a `desde`)
+    """Filas pegadas por el responsable -> Ofertas. Ignora encabezados repetidos, filas viejas (o anteriores a `desde`)
     o rotas; si un producto aparece varias veces, gana la fila más nueva."""
     hoy = hoy or date.today()
     limite = max(hoy - timedelta(days=DIAS_VIGENCIA), desde or date.min)
@@ -215,7 +218,7 @@ def desde_planilla(texto_csv: str, tienda: str, categorias, hoy: date | None = N
         fecha = _fecha(d["fecha"])
         if not fecha:
             continue
-        # sin categoría (Stefan copió desde una búsqueda o un filtro): se deduce del nombre del producto
+        # sin categoría (el responsable copió desde una búsqueda o un filtro): se deduce del nombre del producto
         cat = d.get("categoria") or detectar_categoria(d.get("titulo", ""), None)
         if fecha < limite or fecha > hoy + timedelta(days=1) or cat not in categorias:
             continue
@@ -243,7 +246,7 @@ def recolectar_sitio(cliente, tienda: str, base: str, categorias, limite: int | 
         for cid in CATEGORIAS_TUPI.get(cat, []):
             url = f"{base}/buscar_paginacion_v4.php?tipo=categoria&categorias={cid}"
             paginas = 0
-            while url and paginas < 100:
+            while url and paginas < MAX_PAGINAS:
                 paginas += 1
                 try:
                     d = cliente.get_json(url)
@@ -261,3 +264,5 @@ def recolectar_sitio(cliente, tienda: str, base: str, categorias, limite: int | 
                 sig = d.get("next_data_url") if d.get("hay_mas") else None
                 # solo seguir enlaces del mismo sitio
                 url = sig if sig and urlsplit(sig).netloc == host else None
+            if url and paginas >= MAX_PAGINAS:
+                print(f"  [{tienda}] AVISO: la categoría {cid} tiene más de {MAX_PAGINAS} páginas; quedaron productos sin leer")
