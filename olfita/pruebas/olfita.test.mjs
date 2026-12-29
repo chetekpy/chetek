@@ -152,7 +152,7 @@ test("sin permiso no se registra: ni con el nombre del caso ni con un no", async
   assert.match((await mandar("si")).texto, /¡Gracias, Marta!/);
   assert.equal(registros().length, 1);
   await hastaPermiso("595971000001");
-  assert.match((await mandar("no gracias", { de: "595971000001" })).texto, /no guardo nada/);
+  assert.match((await mandar("no gracias", { de: "595971000001" })).texto, /no te registro/);
   assert.doesNotMatch(sqlite.prepare("SELECT estado FROM personas WHERE celular = '595971000001'").get().estado || "", /Marta/);
   await hastaPermiso("595971000002");
   assert.match((await mandar("si, soy pedro", { de: "595971000002" })).texto, /¡Gracias, Pedro!/);
@@ -595,8 +595,25 @@ test("escribe bien las siglas y no da un número de pistas", async () => {
 });
 
 test("a la pregunta de tamaño o cuota se puede contestar con el número del renglón", async () => {
-  await mandar("Hola Olfita, vengo del anuncio de la lista de celulares"); await mandar("Ana"); const r = await mandar("1");
+  await mandar("Hola Olfita, vengo del anuncio de la lista de celulares, busco celular"); await mandar("Ana"); const r = await mandar("1");
   assert.match(r.texto, /pistas/); assert.doesNotMatch(r.texto, /no encontré/);
   for (const [, n] of r.texto.matchAll(/× Gs\. ([\d.]+)/g)) assert.ok(+n.replaceAll(".", "") <= 100000, n);
   assert.equal(sqlite.prepare("SELECT origen FROM personas WHERE celular = ?").get(YO).origen, "anuncio-lista");
+});
+
+test("del anuncio de la lista: dos mensajes, los cinco celulares y sus tiendas", async () => {
+  const texto = "Hola Olfita, vengo del anuncio de la lista de celulares.", usadas = () => sqlite.prepare("SELECT SUM(respuestas) AS n FROM uso").get().n || 0;
+  const uno = await mandar(texto, { perfil: "Rosa 🌷" });
+  assert.equal((uno.texto.match(/^\d\. \*.+\*: 18 × Gs\. [\d.]+$/gm) || []).length, 5, uno.texto);
+  assert.match(uno.texto, /crédito de la tienda/); assert.match(uno.texto, /privacidad$/); assert.doesNotMatch(uno.texto, / en \*|González|Bristol/); assert.ok(uno.texto.length <= 1024);
+  assert.equal(registros().length, 0);
+  const dos = await tocar(/^Sí/); assert.equal(usadas(), 2);
+  assert.equal((dos.texto.match(/^18 × Gs\. [\d.]+ en \*.+\*$/gm) || []).length, 5, dos.texto); assert.match(dos.texto, /Gracias, Rosa/);
+  assert.equal(registros().length, 1); assert.equal(registros()[0].nombre, "Rosa"); assert.equal(registros()[0].origen, "olfita-whatsapp-anuncio-lista"); assert.equal(registros()[0].producto, "Lista de celulares del anuncio");
+  await mandar("1"); assert.match(cuerpos().map((c) => JSON.stringify(c)).join(), /A07/);
+  const otra = await mandar(texto); assert.match(otra.texto, / en \*/); assert.equal(registros().length, 1);
+  // Sin nombre en el perfil: un mensaje más. "No": no se registra.
+  const b = "595971000081"; await mandar(texto, { de: b, perfil: "🌷" }); assert.match((await mandar("si", { de: b })).texto, /nombre de quién/); assert.match((await mandar("Pedro", { de: b })).texto, /Gracias, Pedro[\s\S]* en \*/);
+  const c = "595971000082"; await mandar(texto, { de: c, perfil: "Luz" }); assert.match((await mandar("no", { de: c })).texto, /no te registro/); assert.equal(registros().length, 2);
+  const d = "595971000083"; await mandar(texto, { de: d, perfil: "Luz" }); assert.match((await mandar("motorola g06", { de: d })).texto, /Motorola|G06/i);
 });

@@ -4,6 +4,7 @@ import { buscar, corregir, palabras, producto } from "./buscar.js";
 import { responder } from "./charla.js";
 import { anotar, borrarCharlas, limpiarCharlas } from "./guardar.js";
 import { interpretar } from "./ia.js";
+import { leerLista, pideLista } from "./lista.js";
 import { leerOrigen } from "./origen.js";
 import { cargarPrecios } from "./precios.js";
 import { normal, siglas } from "./texto.js";
@@ -107,6 +108,7 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
   const persona = { celular, registrada: fila?.registrada, estado: fila?.estado && fila.estado !== BORRADO ? JSON.parse(fila.estado) : {}, nombre: fila?.registrada ? fila.nombre : undefined, perfil, nueva: !fila, otraCharla, turno: delDia };
   const msg = leerMensaje(m), dicho = msg.texto, llega = msg.tipo === "text" && !msg.tocado ? leerOrigen(dicho) : {};
   if (llega.origen) msg.texto = llega.texto;
+  msg.lista = pideLista(llega.origen, normal(msg.texto));
   const origen = fila?.origen || llega.origen || null; // vale el primero: de dónde conoció a Olfita
   if (persona.estado.hasta > ahora && msg.tipo === "text" && DE_PASO.test(normal(msg.texto))) return anotar(env, celular, [{ id: m.id, fecha: ahora, quien: "persona", msg: { ...msg, texto: dicho } }]);
   const leido = escribiendo(env, m.id);
@@ -115,6 +117,7 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
     : await responder(msg, persona, {
       buscar: (t, conIA, rango) => buscar(db, t, conIA ? (x) => interpretar(env, x) : null, rango),
       producto: (id) => producto(db, id),
+      lista: () => leerLista(db),
       contacto: env.CONTACTO === "si",
     });
 
