@@ -19,12 +19,12 @@ export async function leerWeb(carpeta) {
   };
   const window = {}; // desde el 23/12, datos.js lee de a pedacitos y usa performance y MessageChannel
   vm.runInNewContext(readFileSync(new URL("../web/datos.js", import.meta.url), "utf8"), { window, fetch: leer, performance, MessageChannel, setTimeout });
-  const { prods, unicas, fecha } = await window.ChetekDatos.cargar();
+  const { prods, unicas, fecha, atrasadas } = await window.ChetekDatos.cargar();
   const solas = await unicas;
   if (prods.length < 500 || !solas.length || !fecha) {
     throw new Error(`Datos incompletos: ${prods.length} comparables, ${solas.length} de una tienda, fecha ${fecha}`);
   }
-  return { D: window.ChetekDatos, productos: [...prods, ...solas], fecha };
+  return { D: window.ChetekDatos, productos: [...prods, ...solas], fecha, atrasadas: atrasadas || {} };
 }
 
 const nCuotas = (o) => (/(\d+)\s*x/i.exec(o.cuota || "") || [])[1] || "";
@@ -32,28 +32,32 @@ const nCuotas = (o) => (/(\d+)\s*x/i.exec(o.cuota || "") || [])[1] || "";
 // Lo que se ve sin registro, igual que en la web: nunca la tienda; si la vende una sola, tampoco el precio.
 export function gancho(p) {
   if (p.unica) return "";
-  if (!p.conStock) return "sin stock por ahora";
+  // Si la única disponible publica solo cuotas (Tigo), hay cuota aunque no haya contado.
+  if (!p.conStock && !p.cuotaGancho) return "sin stock por ahora";
   return p.cuotaGancho ? `desde ${p.cuotaGancho.n} × ${gs(p.cuotaGancho.monto)}` : `desde ${gs(p.desde)} al contado`;
 }
 
 // La comparación completa, ya escrita: solo se manda a quien se registró.
-export function detalle(p, D, fecha) {
+export function detalle(p, D, fecha, atrasadas = {}) {
   const linea = (o, i, conEnlace) => {
     const cuota = o.conTarjeta ? `${nCuotas(o)} cuotas sin intereses con tarjeta${o.bancos ? " " + D.listaO(o.bancos) : " de banco"}`
       : o.tieneCuotas ? o.cuota.replace(" x ", " × ") : "sin cuotas";
-    return `${i + 1}. *${o.tiendaNombre}*${o.sinStock ? " (sin stock)" : o.aviso ? ` (${o.aviso.toLowerCase()})` : ""}: ${gs(o.contado)} contado · ${cuota}${conEnlace && o.url ? "\n" + o.url : ""}`;
+    return `${i + 1}. *${o.tiendaNombre}*${o.sinStock ? " (sin stock)" : o.aviso ? ` (${o.aviso.toLowerCase()})` : ""}: ${o.sinContado ? "no publica el contado" : `${gs(o.contado)} contado`} · ${cuota}${conEnlace && o.url ? "\n" + o.url : ""}`;
   };
   const arriba = [`*${p.nombre}*`];
   if (!p.unica && p.cuotaGancho) {
     // Si empatan varias tiendas, van todas, como en la web.
     const g = p.cuotaGancho, igual = `${g.n} x ${gs(g.monto)}`;
-    const cuales = [...new Set(p.ofertas.filter((o) => o.vale && !o.conTarjeta && o.cuota === igual).map((o) => o.tiendaNombre))];
+    const cuales = [...new Set(p.ofertas.filter((o) => o.valeCuota && !o.conTarjeta && o.cuota === igual).map((o) => o.tiendaNombre))];
     const donde = cuales.length > 1 ? cuales.slice(0, -1).join(", ") + " y " + cuales.at(-1) : g.oferta.tiendaNombre;
     arriba.push(`Cuota más baja: ${g.n} × ${gs(g.monto)} en ${donde}`);
   }
-  if (!p.unica && !p.conStock) arriba.push("Por ahora no hay stock en ninguna tienda.");
-  else if (!p.unica) arriba.push(`Más barato al contado: ${gs(p.mejorContado.contado)} en ${p.dondeContado}`);
-  const abajo = `Precios del ${D.fechaLinda(fecha).slice(0, 5)}. Confirmalos en la tienda antes de comprar.`;
+  if (!p.unica && !p.conStock && !p.cuotaGancho) arriba.push("Por ahora no hay stock en ninguna tienda.");
+  else if (!p.unica && p.conStock) arriba.push(`Más barato al contado: ${gs(p.mejorContado.contado)} en ${p.dondeContado}`);
+  // Como en la web: la tienda que quedó con precios de otro día, o cargada a mano, lleva su fecha.
+  const otroDia = [...new Map(p.ofertas.filter((o) => atrasadas[o.tienda]).map((o) => [o.tiendaNombre, atrasadas[o.tienda]]))]
+    .map(([t, f]) => ` ${t}, al ${D.fechaLinda(f).slice(0, 5)}.`).join("");
+  const abajo = `Precios del ${D.fechaLinda(fecha).slice(0, 5)}.${otroDia} Confirmalos en la tienda antes de comprar.`;
   const armar = (enlaces) => [arriba.join("\n"), p.ofertas.map((o, i) => linea(o, i, enlaces)).join("\n"), abajo].join("\n\n");
   const completo = armar(true);
   if (completo.length <= LARGO_MAX) return completo;
@@ -62,13 +66,13 @@ export function detalle(p, D, fecha) {
   return corto;
 }
 
-export function armarSQL({ D, productos, fecha }) {
+export function armarSQL({ D, productos, fecha, atrasadas }) {
   const t = (s) => "'" + String(s).replace(/'/g, "''") + "'";
   const palabras = (s) => ` ${sinUnidades(normal(s).split(" ")).join(" ")} `;
   const filas = productos.map((p) => "(" + [
-    t(p.id), t(p.nombre), t(p.categoria), p.ofertas.length, p.mejorContado.contado,
+    t(p.id), t(p.nombre), t(p.categoria), p.ofertas.length, p.mejorContado.contado ?? "NULL",
     p.cuotaGancho && !p.unica ? p.cuotaGancho.monto : "NULL",
-    t(gancho(p)), t(detalle(p, D, fecha)), t(palabras(p.nombre)), t(palabras(p.texto)),
+    t(gancho(p)), t(detalle(p, D, fecha, atrasadas)), t(palabras(p.nombre)), t(palabras(p.texto)),
   ].join(",") + ")");
   const sql = [
     "DROP TABLE IF EXISTS productos_nuevos;",

@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import { leerWeb, armarSQL } from "../armar_indice.mjs";
+import { leerWeb, armarSQL, detalle, gancho } from "../armar_indice.mjs";
 import { buscar, palabras, tope } from "../src/buscar.js";
 import { leerPermiso } from "../src/charla.js";
 import olfita from "../src/index.js";
@@ -67,8 +67,9 @@ test("cada comparación tiene las mismas tiendas, precios y orden que la web", (
     const lineas = detalle.split("\n").filter((l) => /^\d+\. \*/.test(l));
     assert.equal(lineas.length, p.ofertas.length, p.nombre);
     p.ofertas.forEach((o, i) => {
-      assert.ok(lineas[i].startsWith(`${i + 1}. *${o.tiendaNombre}*${o.sinStock ? " (sin stock)" : o.aviso ? ` (${o.aviso.toLowerCase()})` : ""}: Gs. `), `${p.nombre}: ${lineas[i]}`);
-      assert.equal(+/Gs\. ([\d.]+) contado/.exec(lineas[i])[1].replaceAll(".", ""), Math.round(o.contado));
+      assert.ok(lineas[i].startsWith(`${i + 1}. *${o.tiendaNombre}*${o.sinStock ? " (sin stock)" : o.aviso ? ` (${o.aviso.toLowerCase()})` : ""}: `), `${p.nombre}: ${lineas[i]}`);
+      if (o.contado == null) { assert.match(lineas[i], /: no publica el contado · /, p.nombre); assert.doesNotMatch(lineas[i], /contado · sin cuotas|Gs\. 0/); }
+      else assert.equal(+/Gs\. ([\d.]+) contado/.exec(lineas[i])[1].replaceAll(".", ""), Math.round(o.contado));
       if (!o.conTarjeta && o.tieneCuotas) assert.ok(lineas[i].includes(o.cuota.replace(" x ", " × ")));
     });
     assert.ok(detalle.length <= 3800);
@@ -237,6 +238,8 @@ test("lo que falló en el ensayo del 26/12: Rosa es un nombre, y un número o un
   assert.match((await mandar("dale, rosa")).texto, /¡Gracias, Rosa!/);
   await hastaPermiso("595971000007");
   assert.doesNotMatch((await mandar("si, samsung", { de: "595971000007" })).texto, /Gracias/);
+  await hastaPermiso("595971000009");
+  assert.doesNotMatch((await mandar("planchas", { de: "595971000009" })).texto, /¡Hola, Planchas/);
   assert.equal(registros().length, 1);
   await mandar("heladeras", { de: "595971000008" });
   assert.match((await mandar("no gracias", { de: "595971000008" })).texto, /Está bien/);
@@ -259,4 +262,22 @@ test("BAJA desde el primer mensaje: contesta, la anota y no la deshace una búsq
   planillaAnda = true;
   const t = []; await olfita.scheduled({}, env, { waitUntil: (p) => t.push(p) }); await Promise.all(t);
   assert.match(planilla.at(-1).producto, /PIDIÓ BAJA/);
+});
+
+test("la tienda que publica solo cuotas: nunca un contado inventado, compite por la cuota y lleva su fecha", () => {
+  const { D } = web, o = (x) => ({ tieneCuotas: true, url: "", aviso: "", ...x });
+  const tigo = o({ tienda: "tigo", tiendaNombre: "Tigo", contado: null, sinContado: true, cuota: "24 x Gs. 50.000", valeCuota: true, vale: false });
+  const otra = o({ tienda: "alex", tiendaNombre: "Alex", contado: 900000, cuota: "24 x Gs. 50.000", valeCuota: true, vale: true });
+  const p = { id: "gx", nombre: "Prueba X", categoria: "celulares", texto: "prueba x", conStock: true, ofertas: [otra, tigo], mejorContado: otra, dondeContado: "Alex", desde: 900000, cuotaGancho: { n: 24, monto: 50000, oferta: otra } };
+  const t = detalle(p, D, "2026-12-29", { tigo: "2026-12-28" });
+  assert.match(t, /Cuota más baja: 24 × Gs\. 50\.000 en Alex y Tigo/);
+  assert.match(t, /2\. \*Tigo\*: no publica el contado · 24 × Gs\. 50\.000/);
+  assert.match(t, /Precios del 29\/12\. Tigo, al 28\/12\./);
+  // La única disponible es la que no publica contado.
+  const sola = { ...p, id: "gy", conStock: false, ofertas: [tigo], mejorContado: tigo, desde: null, cuotaGancho: { n: 24, monto: 50000, oferta: tigo } };
+  assert.equal(gancho(sola), "desde 24 × Gs. 50.000");
+  assert.doesNotMatch(detalle(sola, D, "2026-12-29"), /Más barato al contado|no hay stock|Gs\. 0/);
+  const db = new DatabaseSync(":memory:");
+  db.exec(armarSQL({ D, productos: [sola], fecha: "2026-12-29", atrasadas: {} }));
+  assert.equal(db.prepare("SELECT contado FROM productos").get().contado, null);
 });

@@ -95,10 +95,12 @@ export async function responder(msg, persona, deps) {
     if (r.no) return di(`Está bien, no guardo nada. Si después querés, podés mirar en ${WEB} 🐾`, {});
     if (r.si || r.nombre) {
       // Algo que parece un nombre puede ser otra búsqueda ("samsung"): se mira antes de tomarlo como nombre.
-      // Es una marca o un tipo de producto si está entre las dos primeras palabras ("TV Samsung"); "Rosa" es un color y va al final.
+      // Es una marca o un tipo de producto si está entre las dos primeras palabras ("TV Samsung") de la mayoría de
+      // lo encontrado; "Rosa" es un color: aparece ahí en alguna plancha suelta, no en la mayoría.
       const otra = r.nombre && !r.presenta ? await deps.buscar(r.nombre, false) : null;
-      const primeras = otra?.exacto ? otra.filas.flatMap((f) => normal(f.nombre).split(" ").slice(0, 2)) : [];
-      if (!normal(r.nombre).split(" ").some((x) => x && primeras.includes(x))) {
+      const primeras = otra?.exacto ? otra.filas.map((f) => normal(f.nombre).split(" ").slice(0, 2)) : [];
+      const esProducto = (x) => primeras.filter((dos) => dos.includes(x) || dos.includes(x.replace(/e?s$/, "")) || dos.includes(x.replace(/s$/, ""))).length * 2 > primeras.length;
+      if (!normal(r.nombre).split(" ").some((x) => x && esProducto(x))) {
         if (si && nombre) {
           const p = await deps.producto(e.producto);
           const cuerpo = p ? `${p.detalle}\n\n¿Buscamos otra cosa?` : "Ya está. Escribime de nuevo qué producto buscás y te muestro las tiendas.";
