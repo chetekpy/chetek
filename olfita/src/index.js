@@ -108,6 +108,7 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
   const persona = { celular, registrada: fila?.registrada, estado: fila?.estado && fila.estado !== BORRADO ? JSON.parse(fila.estado) : {}, nombre: fila?.registrada ? fila.nombre : undefined, perfil, nueva: !fila, otraCharla, turno: delDia };
   const msg = leerMensaje(m), dicho = msg.texto, llega = msg.tipo === "text" && !msg.tocado ? leerOrigen(dicho) : {};
   if (llega.origen) msg.texto = llega.texto;
+  msg.llega = !!llega.origen;
   msg.lista = pideLista(llega.origen, normal(msg.texto));
   const origen = fila?.origen || llega.origen || null; // vale el primero: de dónde conoció a Olfita
   if (persona.estado.hasta > ahora && msg.tipo === "text" && DE_PASO.test(normal(msg.texto))) return anotar(env, celular, [{ id: m.id, fecha: ahora, quien: "persona", msg: { ...msg, texto: dicho } }]);

@@ -398,7 +398,7 @@ test("indaga: pregunta el tamaño, entiende lo tocado y lo escrito, y no se olvi
   assert.match(r.texto, /asignado a \*Marta\*[\s\S]*De qué tamaño/);
   assert.equal(r.i.type, "list");
   r = await tocar(/Mediana/);
-  assert.match(cuerpos().at(-2), /Me voy a olfatear/);
+  assert.match(cuerpos().at(-2), /me voy a olfatear/i);
   const litros = (t) => t.split("\n").filter((l) => /^\d\. /.test(l)).map((l) => { assert.match(l, /Heladera/); return +/([\d.]+) ?L\b/.exec(l)[1]; });
   assert.ok(litros(r.texto).length === 5 && litros(r.texto).every((l) => l >= 251 && l <= 350), r.texto);
   assert.ok((await mandar("samsung")).texto.split("\n").filter((l) => /^\d\. /.test(l)).every((l) => /Heladera Samsung/.test(l)));
@@ -421,25 +421,23 @@ test("indaga: pregunta el tamaño, entiende lo tocado y lo escrito, y no se olvi
   assert.match((await mandar("BAJA", { de: "595972000012" })).texto, /no te van a contactar más/);
 });
 
-test("el botón de la página ya trae el permiso: con nombre en el perfil registra solo; sin nombre, lo pregunta", async () => {
+test("el botón de la página sigue el libreto: pregunta el nombre, sale a olfatear y no vuelve a pedir el permiso", async () => {
   const texto = "Hola Olfita, busco Samsung A17 128GB. Acepto la política de privacidad: chetekcompara.com/privacidad";
-  await mandar(texto, { perfil: "Marta Gómez 🌸" });
-  assert.match(cuerpos()[0], /Caso asignado a \*Marta Gómez\*/);
-  assert.match(cuerpos()[1], /¡Gracias, Marta![\s\S]*A17/);
+  assert.match((await mandar(texto, { perfil: "Marta Gómez 🌸" })).texto, /Soy Olfita[\s\S]*Caso abierto[\s\S]*A nombre de quién/);
+  assert.equal(registros().length, 0);
+  await mandar("Marta");
+  assert.match(cuerpos()[1], /\*Marta\*.*olfatear/); assert.match(cuerpos()[2], /¡Gracias, Marta![\s\S]*A17/); assert.equal(enviados.length, 3);
+  assert.equal(registros().length, 1); assert.equal(registros()[0].nombre, "Marta");
+  // Ya registrada, desde el botón otra vez: la saluda por su nombre, sale a olfatear y vuelve con las tiendas.
+  await mandar(texto.replace("Samsung A17", "Samsung A07"));
+  assert.match(cuerpos()[3], /Marta.*olfatear/); assert.match(cuerpos()[4], /A07/); assert.equal(registros().length, 1);
+  // Sin la frase no cuenta como permiso.
+  const de = "595971000032"; await mandar("Hola Olfita, busco Samsung A17 128GB", { de }); assert.match((await mandar("Beto", { de })).texto, /Te muestro dónde/);
   assert.equal(registros().length, 1);
-  assert.equal(registros()[0].nombre, "Marta Gómez");
-  const de = "595971000031";
-  assert.match((await mandar(texto, { de, perfil: "🌸🌸" })).texto, /A nombre de quién/);
-  assert.equal(registros().length, 1);
-  await mandar("Beto", { de });
-  assert.equal(registros().length, 2);
-  // Sin la frase, el nombre del perfil no se usa ni cuenta como permiso.
-  assert.match((await mandar("Hola Olfita, busco Samsung A17 128GB", { de: "595971000032", perfil: "Marta" })).texto, /A nombre de quién/);
-  assert.equal(registros().length, 2);
 });
 
 test("TODAS lleva una lista para ir a cada tienda, y si WhatsApp rechaza los botones va como texto", async () => {
-  await mandar("Hola Olfita, busco Samsung A17 128GB. Acepto la política de privacidad", { perfil: "Marta" });
+  await mandar("Hola Olfita, busco Samsung A17 128GB. Acepto la política de privacidad"); await mandar("Marta");
   let r = await mandar("todas");
   const filas = r.i.action.sections[0].rows;
   assert.ok(filas.length <= 10 && filas.every((f) => f.title.length <= 24));
@@ -512,9 +510,9 @@ test("espera antes del resultado: lo que se dice de paso no la corta y un pedido
 
 test("quien viene del botón de la página queda registrado una sola vez aunque escriba en la espera", async () => {
   env.PAUSA = "200";
-  const a = mandar("Hola Olfita, busco Samsung A17 128GB. Acepto la política de privacidad: chetekcompara.com/privacidad", { perfil: "Marta" });
+  await mandar("Hola Olfita, busco Samsung A17 128GB. Acepto la política de privacidad: chetekcompara.com/privacidad"); const a = mandar("Marta");
   await new Promise((ok) => setTimeout(ok, 60)); await mandar("hola"); await a;
-  assert.equal(registros().length, 1); assert.equal(enviados.length, 2); assert.match(cuerpos()[1], /Marta[\s\S]*A17/);
+  assert.equal(registros().length, 1); assert.equal(enviados.length, 3); assert.match(cuerpos()[2], /Marta[\s\S]*A17/);
 });
 
 const charlas = () => sqlite.prepare("SELECT * FROM charlas ORDER BY fecha, id").all();
@@ -566,7 +564,7 @@ test("de qué red vino queda en la base y en la planilla", async () => {
   await mandar("samsung a17 128gb"); await mandar("Ana"); await mandar("si");
   assert.equal(origen(YO), "instagram"); assert.equal(registros()[0].origen, "olfita-whatsapp-instagram");
   const de = "595971000061";
-  await mandar(`Hola Olfita, busco Samsung A17 128GB. ${politica}?ref=tiktok`, { de, perfil: "Beto" });
+  await mandar(`Hola Olfita, busco Samsung A17 128GB. ${politica}?ref=tiktok`, { de }); await mandar("Beto", { de });
   assert.equal(registros()[1].origen, "olfita-whatsapp-pagina-tiktok"); assert.match(cuerpos().at(-1), /A17/);
   await mandar("Hola Olfita, vengo de Facebook", { de }); assert.equal(origen(de), "pagina-tiktok");
   await mandar("borrar mis datos", { de }); assert.equal(origen(de), null);
@@ -606,38 +604,44 @@ test("a la pregunta de tamaño o cuota se puede contestar con el número del ren
   assert.equal(sqlite.prepare("SELECT origen FROM personas WHERE celular = ?").get(YO).origen, "anuncio-lista");
 });
 
-test("del anuncio de la lista: dos mensajes, los cinco celulares y sus tiendas", async () => {
-  const texto = "Hola Olfita, vengo del anuncio de la lista de celulares.", usadas = () => sqlite.prepare("SELECT SUM(respuestas) AS n FROM uso").get().n || 0;
-  const uno = await mandar(texto, { perfil: "Rosa 🌷" });
-  assert.equal((uno.texto.match(/^\d\. \*.+\*: 18 × Gs\. [\d.]+$/gm) || []).length, 5, uno.texto);
-  assert.match(uno.texto, /crédito de la tienda/); assert.match(uno.texto, /privacidad$/); assert.doesNotMatch(uno.texto, / en \*|González|Bristol/); assert.ok(uno.texto.length <= 1024);
-  assert.equal(registros().length, 0);
-  const dos = await tocar(/^Sí/); assert.equal(usadas(), 2);
-  assert.equal((dos.texto.match(/^18 × Gs\. [\d.]+ en \*.+\*$/gm) || []).length, 5, dos.texto); assert.match(dos.texto, /Gracias, Rosa/);
-  assert.equal(registros().length, 1); assert.equal(registros()[0].nombre, "Rosa"); assert.equal(registros()[0].origen, "olfita-whatsapp-anuncio-lista"); assert.equal(registros()[0].producto, "Lista de celulares del anuncio");
-  await mandar("1"); assert.match(cuerpos().map((c) => JSON.stringify(c)).join(), /A07/);
-  const otra = await mandar(texto); assert.match(otra.texto, / en \*/); assert.equal(registros().length, 1);
-  // Sin nombre en el perfil: un mensaje más. "No": no se registra.
-  const b = "595971000081"; await mandar(texto, { de: b, perfil: "🌷" }); assert.match((await mandar("si", { de: b })).texto, /nombre de quién/); assert.match((await mandar("Pedro", { de: b })).texto, /Gracias, Pedro[\s\S]* en \*/);
-  const c = "595971000082"; await mandar(texto, { de: c, perfil: "Luz" }); assert.match((await mandar("no", { de: c })).texto, /no te registro/); assert.equal(registros().length, 2);
-  const d = "595971000083"; await mandar(texto, { de: d, perfil: "Luz" }); assert.match((await mandar("motorola g06", { de: d })).texto, /Motorola|G06/i);
+test("desde el anuncio de la lista también va el libreto, con los cinco o con el que eligió", async () => {
+  const texto = "Hola Olfita, vengo del anuncio de la lista de celulares";
+  assert.match((await mandar(texto)).texto, /Soy Olfita[\s\S]*A nombre de quién/);
+  const r = await mandar("Rosa"); assert.match(cuerpos().at(-2), /\*Rosa\*.*olfatear/);
+  assert.equal((r.texto.match(/^\d\. .+ · en \d+ tiendas · desde 18 × Gs\. [\d.]+$/gm) || []).length, 5); assert.match(r.texto, /crédito de la tienda/);
+  assert.match((await tocar(/A07/)).texto, /A07[\s\S]*Te muestro dónde/); await tocar(/^Sí/);
+  assert.equal(registros()[0].origen, "olfita-whatsapp-anuncio-lista"); assert.match(registros()[0].producto, /A07/);
+  let k = 90;
+  for (const [pedido, nombre] of [["Samsung A07 128GB"], ["Honor X5C 128GB"], ["Xiaomi Redmi 15C 128GB", "Xiaomi REDMI 15C 128GB"], ["Samsung A17 128GB"], ["Xiaomi Redmi 15C 256GB", "Xiaomi REDMI 15C 256GB"]]) {
+    const de = `5959710000${k++}`, producto = `*${nombre || pedido}*`;
+    const uno = await mandar(`${texto}. Me interesa el ${pedido}`, { de }); assert.match(uno.texto, /A nombre de quién/);
+    const dos = await mandar("Rosa", { de }); assert.ok(dos.texto.includes(producto)); assert.match(dos.texto, /privacidad$/);
+    await tocar(/^Sí/, { de }); assert.equal(`*${registros().at(-1).producto}*`, producto);
+  }
 });
 
-test("del anuncio, con un celular ya elegido: dos mensajes y ese producto en la planilla", async () => {
-  const usadas = () => sqlite.prepare("SELECT SUM(respuestas) AS n FROM uso").get().n || 0; let k = 90;
-  for (const [pedido, nombre] of [["Samsung A07 128GB"], ["Honor X5C 128GB"], ["Xiaomi Redmi 15C 128GB", "Xiaomi REDMI 15C 128GB"], ["Samsung A17 128GB"], ["Xiaomi Redmi 15C 256GB", "Xiaomi REDMI 15C 256GB"]]) {
-    const de = `5959710000${k++}`, producto = nombre || pedido, antes = usadas(), texto = `Hola Olfita, vengo del anuncio de la lista de celulares. Me interesa el ${pedido}`;
-    const uno = await mandar(texto, { de, perfil: "Rosa" });
-    assert.ok(uno.texto.includes(`*${producto}*`), uno.texto); assert.match(uno.texto, /18 × Gs\. [\d.]+\* con crédito de la tienda/); assert.match(uno.texto, /privacidad$/);
-    const dos = await tocar(/^Sí/, { de }); assert.equal(usadas() - antes, 2);
-    assert.ok(dos.texto.includes(`*${producto}*`), dos.texto); assert.match(dos.texto, /Cuota más baja[^\n]+ en \*/); assert.match(dos.texto, /Más barato al contado[^\n]+ en \*/); assert.match(dos.texto, /Precios del/);
-    assert.equal(registros().at(-1).producto, producto); assert.equal(registros().at(-1).origen, "olfita-whatsapp-anuncio-lista");
-    const lista = dos.i.action.sections[0].rows; assert.ok(lista.length > 1 && lista.length <= 10);
-    const barata = /Cuota más baja[^\n]+ en \*(.+?)(?:,| [ye] |\*)/.exec(dos.texto)[1]; assert.equal(lista[0].title, barata); // la de la cuota, primera
-    assert.doesNotMatch(dos.texto, / y \*?I/);
-    assert.match((await tocar(new RegExp(lista[0].title.replace(/[.*+?()]/g, "\\$&")), { de })).texto, /Gs\./);
-    assert.match((await mandar("todas", { de })).texto, /1\. \*/);
-    assert.match((await mandar(texto, { de })).texto, /Acá están las tiendas/);
+test("charla sin perder el hilo ni salir a buscar cualquier cosa", async () => {
+  await mandar("Hola Olfita, vengo de Instagram");
+  assert.match((await mandar("hola como estas?")).texto, /Qué producto investigamos/); assert.match((await mandar("👍")).texto, /Qué producto/);
+  await mandar("samsung a17 128gb");
+  for (const t of ["jajaja", "como estas", "😂"]) assert.match((await mandar(t)).texto, /A nombre de quién/, t);
+  await mandar("Ana"); assert.match((await mandar("jaja")).texto, /Te muestro las tiendas/);
+  await tocar(/^Sí/); assert.equal(registros().length, 1);
+});
+
+test("la espera está en todas las entradas, para quien es nuevo y para quien ya se registró", async () => {
+  const politica = "Acepto la política de privacidad: chetekcompara.com/privacidad", lugares = ["Instagram", "una historia de Instagram", "Facebook", "una historia de Facebook", "un grupo de Facebook", "TikTok", "YouTube"];
+  const entradas = [[`Hola Olfita, busco Samsung A17 128GB. ${politica}?ref=instagram`], ["Hola Olfita, vengo del anuncio de la lista de celulares"], ["Hola Olfita, vengo del anuncio de la lista de celulares. Me interesa el Samsung A07 128GB"], ["samsung a17 128gb"], ...lugares.map((l) => [`Hola Olfita, vengo de ${l}`, "samsung a17 128gb"])];
+  let k = 10;
+  for (const mensajes of entradas) {
+    const de = `5959710005${k++}`;
+    const conEspera = async (textos) => {
+      env.PAUSA = "0"; for (const t of textos.slice(0, -1)) await mandar(t, { de });
+      env.PAUSA = "60"; const antes = enviados.length, t0 = performance.now(); await mandar(textos.at(-1), { de });
+      assert.ok(performance.now() - t0 >= 59, `sin espera: ${textos.at(-1)}`); assert.match(cuerpos()[antes], /olfatear/, textos.at(-1)); assert.ok(enviados.length >= antes + 2);
+    };
+    await conEspera([...mensajes, "Ana"]);
+    sqlite.prepare("UPDATE personas SET registrada = 1, nombre = 'Ana', estado = NULL WHERE celular = ?").run(de);
+    await conEspera(mensajes);
   }
-  const de = "595971000099"; assert.match((await mandar("Hola Olfita, vengo del anuncio de la lista de celulares. Me interesa el Motorola G06", { de, perfil: "Rosa" })).texto, /nombre de quién/);
 });

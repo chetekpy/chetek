@@ -59,7 +59,6 @@ const SIN_NOMBRE = ["🐾 Uy, sin nombre no me dejan abrir el caso: cada uno tie
   "Lupi ya está lista 🔍 Solo falta un nombre o un apodo para abrir el caso.", "El caso sigue en el cajón 📁 Con un nombre o un apodo lo abro y salgo a olfatear."];
 const sinNombre = (veces) => SIN_NOMBRE[veces < 2 ? veces : 2 + (veces % 2)];
 
-const LISTA = "Lista de celulares del anuncio";
 const SI_NO = [{ id: "sí", t: "Sí, mostrame" }, { id: "no", t: "No, gracias" }];
 
 const preguntar = (categoria) => {
@@ -82,10 +81,9 @@ export async function responder(msg, persona, deps) {
   const e = persona.estado || {}, saludo = persona.nueva ? "¡Hola! Soy Olfita 🐾, la inspectora de precios de Chetek.\n\n" : "";
   // El botón de la página manda esta frase, con el enlace a la política: ese mensaje ya es el permiso.
   const ACEPTO = /\.?\s*acepto la pol[ií]tica de privacidad\b.*$/is;
-  const acepta = msg.tipo === "text" && !persona.registrada && ACEPTO.test(msg.texto || "");
-  if (acepta) msg = { ...msg, texto: msg.texto.replace(ACEPTO, "") };
-  const perfil = acepta && leerNombre(persona.perfil || "").nombre;
-  const quien = { nombre: e.nombre || perfil || undefined, ...(acepta || e.acepto ? { acepto: true } : {}) }; // el nombre del caso: pasa a la planilla recién con el permiso
+  const frase = msg.tipo === "text" && ACEPTO.test(msg.texto || ""), acepta = frase && !persona.registrada;
+  if (frase) msg = { ...msg, texto: msg.texto.replace(ACEPTO, "") };
+  const quien = { nombre: e.nombre || undefined, ...(acepta || e.acepto ? { acepto: true } : {}) }; // el nombre del caso: pasa a la planilla recién con el permiso
   const di = (texto, estado = e, mas = {}) => ({ texto: saludo + texto, estado, ...mas });
   if (msg.tipo !== "text") return di("Tengo buen olfato, pero por ahora solo puedo leer. Escribime qué producto buscás y salgo a investigar.");
   const crudo = String(msg.texto || "").trim().slice(0, 500), n = normal(crudo);
@@ -101,6 +99,10 @@ export async function responder(msg, persona, deps) {
     if (sinNumero) return di(`Listo, borré tus datos de este chat. ${porCorreo} y borramos el resto. Tarda como máximo 10 días hábiles.`, {}, { borrar: true });
     return di("Listo, borré tus datos de este chat y le avisé a Chetek para que borre el resto. Tarda como máximo 10 días hábiles.", {}, { borrar: true, aviso: "PIDIÓ BORRAR SUS DATOS" });
   }
+  // Saludos y risas: contesta y vuelve al caso, sin salir a buscar "estás" entre las estanterías.
+  const sigue = e.caso && !persona.registrada ? "¿A nombre de quién lo anoto?" : e.espera && !persona.registrada ? "¿Te muestro las tiendas? Respondé *SÍ* o *NO*." : e.opciones ? "¿Cuál investigo?" : "¿Qué producto investigamos?";
+  if (/^(hola |buenas |buen dia |hey )?(olfita )?(como (estas|andas|te va|va|va todo|estas hoy)|que tal( estas| andas| todo)?|todo bien|que haces)( olfita| vos| hoy| todo bien)*$/.test(n)) return di(`¡Muy bien, con la nariz lista! 🐾 ${sigue}`);
+  if (/^((ja|je|ji){2,}j?|jaj+a*|lol|xd)$/.test(n) || (crudo && !n && /\p{Extended_Pictographic}/u.test(crudo))) return di(`🐾 ${sigue}`);
   if (/\b(hablar|comunicarme|contactar(me)?) con (una |un |alguna |algun )?(persona|humano|alguien|asesor|encargado)\b|^(persona|humano|asesor)$/.test(n)) {
     return di(`Escribile a mi equipo a ${CORREO} y te contesta una persona. Si querés comparar un precio, acá estoy.`);
   }
@@ -162,43 +164,8 @@ export async function responder(msg, persona, deps) {
       { resultado: "encontrado", lista: { boton: "Elegir", filas: caso.filas.map((f, i) => ({ id: `p:${f.id}`, t: titulo(f.nombre, i), d: `${enTiendas(f.tiendas)}${f.gancho ? " · " + f.gancho : ""}` })) } });
   };
 
-  // Viene del anuncio de la lista: un mensaje con las cuotas y el permiso, y otro con las tiendas.
-  const celular = /^5959\d{8}$/.test(persona.celular);
-  const conTiendas = (filas, encabezado, mas = {}) => di(`${encabezado}\n\n${filas.map((f, i) => `${i + 1}. *${f.nombre}*\n${f.cuota} en *${f.donde}*`).join("\n\n")}\n\nCuotas con crédito de la tienda.${filas[0].dia ? ` Precios del ${filas[0].dia}.` : ""} Confirmalos en la tienda antes de comprar.\n\nTocá *Ver tiendas* para comparar un celular en todas, o escribime qué otro producto buscás.`,
-    { opciones: filas.map((f) => f.id) }, { resultado: "tiendas mostradas", lista: { boton: "Ver tiendas", filas: filas.map((f, i) => ({ id: `p:${f.id}`, t: titulo(f.nombre, i), d: enTiendas(f.tiendas) })) }, ...mas });
-  // Tocó un solo celular: sus tiendas en un mensaje, con la lista para ir a cada una.
-  const unCelular = async (id, encabezado, mas = {}) => {
-    const p = await deps.producto(id), cuota = /Cuota más baja[^\n]* en ([^\n]+)/.exec(p.detalle)?.[1] || "";
-    // Entran 10 tiendas: primero las de la cuota más baja, que es lo que prometió el anuncio.
-    const filas = p.enlaces.map(([t, d, url], i) => url && { id: `t:${i + 1}`, t: t.slice(0, 24), d }).filter(Boolean).sort((a, b) => cuota.includes(b.t) - cuota.includes(a.t)).slice(0, 10);
-    return di(`${encabezado}\n\n${p.resumen.map((x) => x.texto).join("\n\n")}\n\nPara ir a una tienda, tocá el botón.`, { ultimo: p.nombre, id: p.id }, { resultado: "tiendas mostradas", pedido: p.nombre, lista: { boton: "Ir a una tienda", filas }, ...(mas.registrar ? mas : { vista: p }) });
-  };
-  if (msg.lista) {
-    const solo = msg.lista === true ? undefined : msg.lista, filas = await deps.lista(solo);
-    if (filas.length && persona.registrada) return solo ? unCelular(filas[0].id, "Acá están las tiendas 🔍") : conTiendas(filas, "Acá está la tienda de cada celular de la lista 🔍");
-    if (filas.length) {
-      const deEllos = leerNombre(persona.perfil || "").nombre || quien.nombre, lista = filas.map((f, i) => `${i + 1}. *${f.nombre}*: ${f.cuota}`).join("\n");
-      const texto = solo ? `¡Buen ojo${con(deEllos)}! El *${solo}* está ${enTiendas(filas[0].tiendas)}, desde *${filas[0].cuota}* con crédito de la tienda.\n\n`
-        : `Estos son los celulares de la lista, con la cuota más baja que encontré:\n\n${lista}\n\nCuotas con crédito de la tienda. `;
-      if (!celular) return di(`${texto}${sinNumero ? "Tu WhatsApp no me muestra tu número, así que para ver las tiendas, gratis, entrá a" : "Por ahora muestro las tiendas solo a celulares de Paraguay. También podés mirar en"} ${WEB}`, {});
-      return di(`${texto}${solo ? "¿Te muestro dónde?" : "¿Te muestro en qué tienda está cada uno?"} Es gratis.\n\nPolítica de privacidad: ${WEB}/privacidad`, { nombre: deEllos, espera: true, lista: msg.lista }, { botones: SI_NO, resultado: "encontrado", pedido: solo || LISTA });
-    }
-  }
-  if (e.lista && e.espera && !persona.registrada) {
-    const r = leerPermiso(crudo), nombre = r.nombre || e.nombre, solo = e.lista === true ? undefined : e.lista;
-    if ((r.si || (e.si && r.nombre)) && !(r.nombre && !r.presenta && await esBusqueda(r.nombre))) {
-      if (!nombre) return di("¡Genial! ¿A nombre de quién lo anoto?", { ...e, si: true });
-      const filas = await deps.lista(solo), registro = { registrar: { nombre, producto: solo || LISTA } };
-      if (!filas.length) return di(`¡Gracias${con(nombre)}! Se actualizaron los precios mientras charlábamos. Escribime qué celular buscás y te muestro las tiendas.`, {}, registro);
-      return solo ? unCelular(filas[0].id, `¡Gracias${con(nombre)}! Acá están las tiendas 🔍`, registro) : conTiendas(filas, `¡Gracias${con(nombre)}! Acá está la tienda de cada uno 🔍`, registro);
-    }
-    // "1", "el tercero": eligió uno antes de decir que sí. Se le pide el permiso para ese.
-    const i = !solo && /^(?:el )?([1-5])$/.exec(n)?.[1], uno = i && (await deps.lista())[i - 1];
-    if (uno && e.nombre) return mostrar(uno.id, { nombre: e.nombre });
-  }
-
   // Contesta a "¿A nombre de quién lo anoto?". El caso queda guardado: con un nombre se abre cuando quiera.
-  if (e.caso && !persona.registrada) {
+  if (e.caso && !persona.registrada && !msg.llega) {
     const esperar = (texto) => di(texto, { ...quien, caso: { ...e.caso, veces: (e.caso.veces || 0) + 1 } });
     const r = leerNombre(crudo);
     if (r.nombre && (r.presenta || !(await esBusqueda(r.nombre)))) {
@@ -308,6 +275,10 @@ export async function responder(msg, persona, deps) {
     if (!r && !palabras(crudo).length) r = await deps.buscar(`${e.tema.pal.split(" ").find((w) => CATEGORIA[w])} ${crudo}`, false);
   }
   const seguido = !!r;
+  if (msg.lista) {
+    const filas = await deps.lista(msg.lista === true ? undefined : msg.lista);
+    r = filas.length ? { filas, total: filas.length, exacto: true } : null;
+  }
   r = r || await deps.buscar(junto?.[2] || crudo, true);
   if (r.noCompara) return di("Ese producto todavía no lo investigo 🐾 Sigo el rastro de celulares, televisores, electrodomésticos, muebles, sommiers, parlantes y motos. ¿Buscás alguno de esos?", e, { resultado: "no lo comparamos" });
   if (r.vacio) {
@@ -329,6 +300,6 @@ export async function responder(msg, persona, deps) {
   }
   if (r.amplio && !seguido) return di(`Para olfatear mejor, contame:\n\n*${PREGUNTAS[r.amplio].pregunta}*`, { ...quien, pregunta: { amplio: r.amplio, pal: r.pal }, tema: { pal: r.pal } }, { lista: preguntar(r.amplio) });
   const res = directo ? await mostrar(directo) : listar({ titulo: encabezado, hayMas, filas: r.filas, tema: r.tema });
-  if (perfil) return { ...res, previo: `${saludo}Caso asignado a *${perfil}* 🔎 Me voy a olfatear las tiendas, ya vuelvo…` };
-  return persona.otraCharla ? { ...res, previo: `${saludo}${anuncio(persona, persona.nombre || quien.nombre)}` } : res;
+  // Cada caso nuevo sale a olfatear, con su espera (Stefan, 29/12/2026). Si sigue con lo mismo ("hasta 200 mil"), contesta enseguida.
+  return persona.otraCharla || msg.llega || !seguido ? { ...res, previo: `${saludo}${anuncio(persona, persona.nombre || quien.nombre)}` } : res;
 }
