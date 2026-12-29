@@ -93,7 +93,7 @@ export async function responder(msg, persona, deps) {
 
   if (/^(por favor )?(baja|stop|dar(me)? de baja|dame de baja|quiero (la |darme de )?baja|(ya )?no (quiero que )?me (escriban|escribas|contacten|contactes|llamen|manden|mandes)( mas| mas mensajes| mensajes)?|(dejen|deja) de (escribirme|contactarme|llamarme|mandarme mensajes))( por favor| gracias)?$/.test(n)) {
     if (sinNumero) return di(`${porCorreo} y no te contactamos más.`, {}, { baja: true });
-    return di("Listo: Chetek y su grupo no te van a contactar más. Gracias por avisarme 🐾\n\nSi un día querés comparar un precio, escribime vos y te ayudo.", {}, { baja: true, aviso: "PIDIÓ BAJA: no contactar más" });
+    return di("Listo: Chetek no te va a contactar más. Gracias por avisarme 🐾\n\nSi un día querés comparar un precio, escribime vos y te ayudo.", {}, { baja: true, aviso: "PIDIÓ BAJA: no contactar más" });
   }
   if (/\b(borr(ar|en|a|ame|enme)|elimin(ar|en|a)) (todos )?(mis|los) datos\b/.test(n)) {
     if (sinNumero) return di(`Listo, borré tus datos de este chat. ${porCorreo} y borramos el resto. Tarda como máximo 10 días hábiles.`, {}, { borrar: true });
@@ -112,19 +112,19 @@ export async function responder(msg, persona, deps) {
   if (/\b(de donde|como|donde) (sacas|sacan|salen|consiguen|conseguis|obtienen|sabes|saben)\b.*\b(precios?|datos|esto|eso|informacion)\b/.test(n)) {
     return di("Son precios publicados, y siempre te digo de qué fecha son. Pueden cambiar: confirmá en la tienda antes de comprar.");
   }
-  // No se niega ni se esquiva: es lo mismo que cuenta la política de privacidad.
-  if (/^(y |che )?(ustedes |chetek |olfita |vos )?(son|es|sos) de \w+( \w+)?$|\b(quien|quienes) (esta|estan|son|es)\b.*\b(detras|duenos?|chetek|ustedes)\b|\b(trabajan|tienen (acuerdo|acuerdos|relacion|convenio)|cobran comision|ganan comision|les pagan?|son parte)\b/.test(n)) {
-    return di(`Chetek es parte de un grupo. Otros servicios del grupo pueden tener acuerdos con algunas tiendas y cobrar una comisión por ventas. Eso no cambia los precios que te muestro ni el orden. Está en ${WEB}/privacidad y, si querés saber más, escribí a ${CORREO}.`);
+  // Lo del grupo se cuenta solo en la política (Stefan, 29/12/2026). Si preguntan, no se niega: va el enlace.
+  if (/^(y |che )?(ustedes |chetek |olfita |vos )?(son|es|sos) de \w+( \w+)?$|\b(quien|quienes) (esta|estan|son|es)\b.*\b(detras|duenos?|chetek|ustedes)\b|\b(empresas?|servicios?) (relacionadas?|relacionados?|vinculadas?|asociadas?|hermanas?|del grupo)\b|\b(que|cual|su|otra|otras|un|de una) (empresas?|grupo)\b.*\b(chetek|ustedes|pertenecen?|son|es|detras)\b|^(chetek|olfita|ustedes)\b.*\b(empresas?|grupo)\b|\b(trabajan|tienen (acuerdo|acuerdos|relacion|convenio)|cobran comision|ganan comision|les pagan?|son parte)\b/.test(n)) {
+    return di(`Cómo trabaja Chetek, y su relación con otras empresas y con las tiendas, está contado acá: ${WEB}/privacidad\n\nEso no cambia los precios que te muestro ni el orden. Si querés saber más, escribí a ${CORREO}.`);
   }
   if (/^(y )?(es|esto es|sale|cuesta|tiene costo|hay que pagar|cobran)( algo| gratis| gratuito)?( esto| el servicio)?$/.test(n) && /gratis|gratuito|costo|pagar|cobran|algo/.test(n)) {
     return di("Es gratis. Yo investigo los precios y vos decidís. ¿Qué producto buscás?");
   }
 
-  // Solo si la persona lo pide. El contacto de una empresa del grupo se ofrece recién cuando haya quien llame (CONTACTO=si).
+  // Solo si la persona lo pide. El contacto de otra empresa se ofrece recién cuando haya quien llame (CONTACTO=si).
   if (/^(si )?(lo quiero|me interesa|(quiero|quisiera|como hago para|puedo) comprar(lo|la)?|(quiero|quisiera) que me (llamen|contacten)|que me (llamen|contacten)|llamenme|contactenme)( por favor)?$/.test(n)) {
     if (!persona.registrada || !e.ultimo) return di("Yo comparo precios, no vendo. Decime qué producto buscás y te muestro las tiendas.");
     if (!deps.contacto) return di("Yo comparo precios, no vendo. Tocá el enlace de la tienda que te guste y consultá ahí. ¿Buscamos otra cosa?");
-    return di(`Yo comparo precios, no vendo. Si querés, te contacta una empresa de nuestro grupo, que trabaja con algunas de las tiendas, para ayudarte con la compra de ${e.ultimo}. ¿Le paso tu nombre, tu número y ese producto? Respondé "Sí" o "No".`, { ultimo: e.ultimo, contacto: true });
+    return di(`Yo comparo precios, no vendo. Si querés, te contacta otra empresa, que trabaja con algunas de las tiendas, para ayudarte con la compra de ${e.ultimo}. ¿Le paso tu nombre, tu número y ese producto? Respondé "Sí" o "No".`, { ultimo: e.ultimo, contacto: true });
   }
   if (e.contacto) {
     const r = leerPermiso(crudo);

@@ -174,7 +174,7 @@ test("sin nombre no hay caso: lo explica, no repite la frase, no se traba y se r
   assert.match((await mandar("si")).texto, /¡Gracias, Flaca!/);
   const de = "595971000011";
   await mandar("samsung a17 128gb", { de });
-  assert.match((await mandar("BAJA", { de })).texto, /no te van a contactar más/);
+  assert.match((await mandar("BAJA", { de })).texto, /no te va a contactar más/);
   const otro = "595971000012";
   await mandar("samsung a17 128gb", { de: otro });
   assert.match((await mandar("heladera whirlpool", { de: otro })).texto, /Cambio el caso[\s\S]*A nombre de quién/);
@@ -210,10 +210,10 @@ test("con nombre de usuario de WhatsApp (sin número): contesta igual, no pide d
 
 test("baja, borrar datos, persona, robot, audio y otros temas", async () => {
   await hastaPermiso(); await mandar("si, soy marta");
-  assert.match((await mandar("BAJA")).texto, /no te van a contactar más/);
+  assert.match((await mandar("BAJA")).texto, /no te va a contactar más/);
   assert.match(planilla.at(-1).producto, /BAJA/);
   assert.equal(sqlite.prepare("SELECT baja FROM personas").get().baja, 1);
-  assert.doesNotMatch((await mandar("avisame si baja el precio de la heladera")).texto, /no te van a contactar/);
+  assert.doesNotMatch((await mandar("avisame si baja el precio de la heladera")).texto, /no te va a contactar/);
   assert.match((await mandar("quiero que borren mis datos")).texto, /borré tus datos/);
   assert.deepEqual({ ...sqlite.prepare("SELECT nombre, registrada FROM personas").get() }, { nombre: null, registrada: null });
   assert.match((await mandar("quiero hablar con una persona")).texto, /chetekpy@gmail.com/);
@@ -275,9 +275,9 @@ test("tope de cuota", async () => {
 
 test("preguntas difíciles: contesta la verdad y no busca un producto", async () => {
   for (const t of ["de donde sacan los precios?", "¿Cómo consiguen esos precios?"]) assert.match((await mandar(t)).texto, /Son precios publicados/, t);
-  for (const t of ["ustedes tienen acuerdo con las tiendas?", "son parte de otra empresa?", "ustedes son de Fulano?", "quien esta detras de chetek"]) assert.match((await mandar(t)).texto, /parte de un grupo.*comisión/, t);
+  for (const t of ["ustedes tienen acuerdo con las tiendas?", "son parte de otra empresa?", "ustedes son de Fulano?", "quien esta detras de chetek", "tienen empresas relacionadas?", "a que grupo pertenecen", "que empresa es chetek", "chetek y su grupo quienes son", "trabajan con otras empresas"]) assert.match((await mandar(t)).texto, /relación con otras empresas y con las tiendas[\s\S]*privacidad/, t);
   for (const t of ["es gratis?", "tiene costo?"]) assert.match((await mandar(t)).texto, /Es gratis/, t);
-  for (const t of ["no quiero que me escriban más", "dejen de escribirme por favor", "Stop"]) assert.match((await mandar(t, { de: "595971000005" })).texto, /no te van a contactar más/, t);
+  for (const t of ["no quiero que me escriban más", "dejen de escribirme por favor", "Stop"]) assert.match((await mandar(t, { de: "595971000005" })).texto, /no te va a contactar más/, t);
   assert.doesNotMatch((await mandar("cuanto cuesta la heladera")).texto, /Es gratis/);
 });
 
@@ -312,7 +312,7 @@ test("BAJA desde el primer mensaje: contesta, la anota y no la deshace una búsq
   let i = 0;
   for (const t of ["BAJA", "Baja.", "baja!!", "Baja por favor", "quiero darme de baja", " BAJA "]) {
     const de = `59597100002${i++}`;
-    assert.match((await mandar(t, { de })).texto, /no te van a contactar más/, t);
+    assert.match((await mandar(t, { de })).texto, /no te va a contactar más/, t);
     assert.match(planilla.at(-1).producto, /PIDIÓ BAJA/, t);
     assert.equal(planilla.at(-1).celular, de);
     await mandar("samsung a17 128gb", { de });
@@ -418,7 +418,7 @@ test("indaga: pregunta el tamaño, entiende lo tocado y lo escrito, y no se olvi
   await pregunta("595972000011");
   assert.match((await mandar("mejor un televisor", { de: "595972000011" })).texto, /pulgadas/);
   await pregunta("595972000012");
-  assert.match((await mandar("BAJA", { de: "595972000012" })).texto, /no te van a contactar más/);
+  assert.match((await mandar("BAJA", { de: "595972000012" })).texto, /no te va a contactar más/);
 });
 
 test("el botón de la página sigue el libreto: pregunta el nombre, sale a olfatear y no vuelve a pedir el permiso", async () => {
@@ -505,7 +505,7 @@ test("espera antes del resultado: lo que se dice de paso no la corta y un pedido
   assert.equal(enviados.length, 3); assert.match(cuerpos()[2], /kilos de ropa/);
   // La baja durante la espera también corta el resultado.
   await mandar("BAJA"); const antes = enviados.length;
-  assert.match(cuerpos()[antes - 1], /no te van a contactar/);
+  assert.match(cuerpos()[antes - 1], /no te va a contactar/);
 });
 
 test("quien viene del botón de la página queda registrado una sola vez aunque escriba en la espera", async () => {
@@ -620,8 +620,18 @@ test("desde el anuncio de la lista también va el libreto, con los cinco o con e
   }
 });
 
+test("lo del grupo se cuenta solo en la política: ningún mensaje lo dice, y la baja sigue valiendo para todo", async () => {
+  await mandar("samsung a17 128gb"); await mandar("Ana"); await tocar(/^Sí/); await mandar("lo quiero");
+  for (const t of ["tienen empresas relacionadas?", "quien esta detras de chetek", "borrar mis datos", "baja"]) await mandar(t);
+  assert.match(cuerpos().at(-1), /^Listo: Chetek no te va a contactar más\. Gracias por avisarme/);
+  assert.doesNotMatch(cuerpos().join("\n"), /grupo/i);
+  // Estos no preguntan por la empresa.
+  for (const t of ["heladera para mi empresa", "celular samsung", "una tele que otras no tienen"]) assert.doesNotMatch((await mandar(t, { de: "595971000077" })).texto, /relación con otras empresas/, t);
+});
+
 test("charla sin perder el hilo ni salir a buscar cualquier cosa", async () => {
   await mandar("Hola Olfita, vengo de Instagram");
+  assert.doesNotMatch(cuerpos().join(" "), /grupo/);
   assert.match((await mandar("hola como estas?")).texto, /Qué producto investigamos/); assert.match((await mandar("👍")).texto, /Qué producto/);
   await mandar("samsung a17 128gb");
   for (const t of ["jajaja", "como estas", "😂"]) assert.match((await mandar(t)).texto, /A nombre de quién/, t);
