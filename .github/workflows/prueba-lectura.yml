@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tienda: [sada, lemirson, acuotitas, mercadodigital, zulia, sanrafael, perezramirez, grandshop, tecnoboutique]
+        tienda: [personal, claro, tigo]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
