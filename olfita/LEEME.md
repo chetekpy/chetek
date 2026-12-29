@@ -33,3 +33,9 @@ Meta separa la cuenta de WhatsApp (el número) de la "cuenta de mensajes": el us
 ## Falta (cada paso, con aprobación)
 1. Mirar el tiempo de proceso con mensajes reales (límite gratis: 10 ms).
 2. Política que cuente las charlas guardadas y, recién ahí, prenderlo.
+
+## Electroban
+
+Quien nombra o elige un producto de Electroban va al WhatsApp de ventas de esa tienda, sin caso ni permiso: no se pasa ningún dato.
+La lista (código, nombre y qué productos nuestros son) está en `web/electroban.js`, la misma que usa la página. Se prende con
+`ELECTROBAN_WSP` acá y en `web/config.js`; vacío, su enlace abre la tienda. Agotados y productos fuera de la lista, el enlace de siempre.

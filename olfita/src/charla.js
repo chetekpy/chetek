@@ -135,7 +135,7 @@ export async function responder(msg, persona, deps) {
   // Electroban: quien lo nombra va directo a su WhatsApp, sin caso ni permiso, porque no se pasa ningún dato.
   // Si ya está mirando las tiendas de un producto, "Electroban" es una de esas y se contesta más abajo.
   if (deps.ventas) {
-    const toco = /^v:(\d+)$/.exec(crudo) || (e.ventas?.ids && /^([1-9]|10)$/.test(n) && [0, e.ventas.ids[n - 1]]);
+    const toco = /^v:(EB-\d+)$/.exec(crudo) || (e.ventas?.ids && /^([1-9]|10)$/.test(n) && [0, e.ventas.ids[n - 1]]);
     const pasar = async (id) => {
       const x = deps.ventas.pasar(id);
       if (x && await deps.ventas.agotado(id)) return di(`*${deps.ventas.nombre(id)}* está agotado en Electroban por ahora. ¿Buscamos otro?`, { ...e, ventas: {} });
@@ -157,6 +157,8 @@ export async function responder(msg, persona, deps) {
           { lista: { boton: "Elegir", filas: van.map((id, i) => ({ id: `v:${id}`, t: titulo(deps.ventas.nombre(id), i), d: deps.ventas.nombre(id) })) } });
       }
       if (lo && !pedido.length) return di("¿Qué producto de Electroban te interesa?", { ...e, ventas: {} });
+      // No lo tiene: se compara como cualquier otro, sin que "Electroban" pase por un nombre de persona.
+      if (lo) return responder({ ...msg, texto: crudo.replace(/\s*\b(?:(?:de|en|del|por) )?electroban\b/gi, " ") }, { ...persona, estado: { ...e, ventas: undefined } }, deps);
     }
     if (e.ventas) { const { ventas, ...resto } = e; return responder(msg, { ...persona, estado: resto }, deps); }
   }
