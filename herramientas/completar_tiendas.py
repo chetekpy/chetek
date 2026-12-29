@@ -20,6 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from chetek import db  # noqa: E402
+from chetek.collectors import a_mano  # noqa: E402
 from chetek.tiendas import TIENDAS  # noqa: E402
 
 MINIMO = 0.3
@@ -60,6 +61,8 @@ def completar(data: Path, previas: Path, tiendas, artefactos=artefactos, bajar=b
     """Deja en `previas` la última lectura buena de cada tienda fallida. Devuelve {tienda: fecha de esa lectura}."""
     usadas = {}
     for t in tiendas:
+        if a_mano.fecha(t):  # si está vencida tiene que desaparecer, no volver con la copia vieja
+            continue
         actual = contar(data / f"{t}.db")
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             try:

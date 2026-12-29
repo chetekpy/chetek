@@ -47,6 +47,9 @@ Categorías: celulares, televisores, heladeras, lavarropas, motos, sommiers y mu
 | Sada, Lemirson, A Cuotitas, Mercado Digital, Zulia, Comercial San Rafael | propios | ver `chetek/collectors/chicas.py` (Sada abre ~610 fichas, unos 35 min) | A Cuotitas y Zulia, propias; Mercado Digital, con tarjeta; las demás no publican el monto |
 | Pérez Ramírez | Fenicio | sitemap + ficha, como Bristol | no publica el monto |
 | GrandShop, Tecno Boutique | WordPress + WooCommerce | catálogo entero de la API pública, como Pirámide | no publican el monto |
+| Personal | VTEX | API pública de catálogo, sin "Teléfono + Plan" | no se guarda |
+| Claro | propio | listados + ficha de cada celular (memoria) | no publica |
+| Tigo | a mano | `chetek/a_mano/tigo.json` (bloquea lectores) | propias |
 | ~~Tienda Móvil~~ | PrestaShop | no se suma: mismos productos y precios que Visuar (10/12/2026) | |
 | ~~Credismart~~ | WordPress | financiera, sin productos ni precios (10/12/2026) | |
 | ~~Casa Arce~~ | | sitio "en construcción" (29/11/2026), sin precios | |
