@@ -1,6 +1,6 @@
 // "Escribile a Olfita": programa de Cloudflare que contesta el WhatsApp de Chetek. Solo contesta; nunca escribe primero.
 // No guarda ni registra en logs el texto de los mensajes.
-import { buscar, palabras, producto } from "./buscar.js";
+import { buscar, corregir, palabras, producto } from "./buscar.js";
 import { responder } from "./charla.js";
 import { interpretar } from "./ia.js";
 import { cargarPrecios } from "./precios.js";
@@ -9,7 +9,7 @@ import { cargarPrecios } from "./precios.js";
 // al arrancar el programa, que tiene su propio límite. No usa internet ni la base.
 const nada = async () => ({ vacio: true });
 for (const [texto, estado] of [["heladera Whirlpool hasta 100 mil por mes", {}], ["Sí, soy Marta", { espera: true }], ["BAJA", {}]]) {
-  palabras(texto);
+  corregir(palabras(texto));
   responder({ tipo: "text", texto }, { celular: "", estado, nueva: true }, { buscar: nada, producto: async () => null });
 }
 
@@ -40,7 +40,7 @@ function interactivo({ texto, enlace, botones, lista }) {
   const body = { text: texto };
   if (lista) return texto.length > 4096 ? null : { type: "list", body, action: { button: lista.boton, sections: [{ rows: lista.filas.map(({ id, t, d }) => ({ id, title: t, ...(d ? { description: d.slice(0, 72) } : {}) })) }] } };
   if (texto.length > 1024) return null;
-  if (enlace) return { type: "cta_url", body, action: { name: "cta_url", parameters: { display_text: enlace.t, url: enlace.url } } };
+  if (enlace) return { type: "cta_url", body, action: { name: "cta_url", parameters: { display_text: enlace.t, url: enlace.url.trim().replace(/\s/g, "%20") } } };
   if (botones) return { type: "button", body, action: { buttons: botones.map(({ id, t }) => ({ type: "reply", reply: { id, title: t } })) } };
   return null;
 }

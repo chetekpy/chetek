@@ -40,7 +40,7 @@ const enTiendas = (n) => (n === 1 ? "en 1 tienda" : `en ${n} tiendas`);
 // Olfita es la inspectora de precios y Lupi, su lupa. Las frases rotan para que no suene siempre igual.
 const rotar = (persona, frases) => frases[(persona.turno || 0) % frases.length];
 const con = (nombre) => (nombre ? `, ${nombre.split(" ")[0]}` : "");
-const encontre = (p, persona, nombre) => `${rotar(persona, [`¡Lo encontré${con(nombre)}! 🔍`, `¡Encontré el rastro${con(nombre)}! 🔍`, `Lupi dio con una pista${con(nombre)} 🔍`])}\n*${p.nombre}* está ${enTiendas(p.tiendas)}${p.gancho ? `, *${p.gancho}* con crédito de la tienda` : ""}.`;
+const encontre = (p, persona, nombre) => `${rotar(persona, [`¡Lo encontré${con(nombre)}! 🔍`, `¡Encontré el rastro${con(nombre)}! 🔍`, `Lupi dio con una pista${con(nombre)} 🔍`])}\n*${p.nombre}* está ${enTiendas(p.tiendas)}${p.gancho ? (p.gancho.includes("×") ? `, *${p.gancho}* con crédito de la tienda` : `, *${p.gancho}*`) : ""}.`;
 // Los renglones de una lista de WhatsApp llevan hasta 24 letras: se saca el tipo de producto, que ya está en el texto.
 const titulo = (nombre, i) => {
   const corto = nombre.length > 21 ? nombre.replace(/^\S+ /, "") : nombre;
@@ -147,7 +147,7 @@ export async function responder(msg, persona, deps) {
   // lo encontrado; "Rosa" es un color: aparece ahí en alguna plancha suelta, no en la mayoría.
   const esBusqueda = async (nombre) => {
     const otra = await deps.buscar(nombre, false);
-    const primeras = otra?.exacto ? otra.filas.map((f) => normal(f.nombre).split(" ").slice(0, 2)) : [];
+    const primeras = otra?.exacto && !otra.corregido ? otra.filas.map((f) => normal(f.nombre).split(" ").slice(0, 2)) : [];
     const esProducto = (x) => primeras.filter((dos) => dos.includes(x) || dos.includes(x.replace(/e?s$/, "")) || dos.includes(x.replace(/s$/, ""))).length * 2 > primeras.length;
     return normal(nombre).split(" ").some((x) => x && esProducto(x));
   };
@@ -166,7 +166,7 @@ export async function responder(msg, persona, deps) {
     if (r.nombre && (r.presenta || !(await esBusqueda(r.nombre)))) {
       const q = { ...quien, nombre: r.nombre }, previo = `Caso asignado a *${r.nombre}* 🔎 Me voy a olfatear las tiendas, ya vuelvo…`;
       if (e.caso.amplio) {
-        return di(`Caso asignado a *${r.nombre}* 🔎 Antes de salir a olfatear, contame:\n\n*${PREGUNTAS[e.caso.amplio].pregunta}*`, { ...q, pregunta: e.caso }, { lista: preguntar(e.caso.amplio) });
+        return di(`Caso asignado a *${r.nombre}* 🔎 Antes de salir a olfatear, contame:\n\n*${PREGUNTAS[e.caso.amplio].pregunta}*`, { ...q, pregunta: e.caso, tema: { pal: e.caso.pal } }, { lista: preguntar(e.caso.amplio) });
       }
       if (e.caso.id) return { ...await mostrar(e.caso.id, q), previo };
       // Se leen de nuevo: entre la pregunta y el nombre pudieron cambiar los precios.
@@ -206,7 +206,9 @@ export async function responder(msg, persona, deps) {
   const tienda = /^t:(\d{1,2})$/.exec(crudo) || (e.todas && /^(\d{1,2})$/.exec(n));
   if (persona.registrada && e.id && (tienda || e.todas)) {
     const p = await deps.producto(e.id), [nombre, precio, url] = (tienda ? p?.enlaces[tienda[1] - 1] : p?.enlaces.find(([t]) => normal(t) === n)) || [];
-    if (url) return di(`*${nombre}*\n${p.nombre}\n${precio}`, e, { enlace: { t: `Ver en ${nombre}`.length <= 20 ? `Ver en ${nombre}` : "Ir a la tienda", url } });
+    // "precio a confirmar", "bloqueado a su red": está en la comparación, al lado de la tienda.
+    const aviso = url && p.detalle.split("\n").map((l) => /^\d+\. \*(.+?)\* \((.+?)\): /.exec(l)).find((x) => x?.[1] === nombre && x[2] !== "sin stock")?.[2];
+    if (url) return di(`*${nombre}*${aviso ? ` (${aviso})` : ""}\n${p.nombre}\n${precio}`, e, { enlace: { t: `Ver en ${nombre}`.length <= 20 ? `Ver en ${nombre}` : "Ir a la tienda", url } });
   }
   const elegido = /^p:(\S+)$/.exec(crudo);
   if (elegido && (persona.registrada || quien.nombre)) return mostrar(elegido[1]);
@@ -250,6 +252,12 @@ export async function responder(msg, persona, deps) {
   const junto = !persona.registrada && /^(?:(?:hola|buenas|buen d[ií]a|buenas tardes|buenas noches)[\s,.!]*)?(?:soy|me llamo|mi nombre es)\s+(.+?)(?:\s*[,.;]\s*|\s+)(?:y\s+)?((?:busco|estoy buscando|ando buscando|quiero|quisiera|necesito)\s.+)$/iu.exec(crudo);
   if (junto && esNombre(junto[1])) quien.nombre = linda(junto[1]); else if (junto) junto.length = 0;
 
+  // "Hola, soy Marta" sin pedir nada: se la saluda y queda el nombre para su caso.
+  const soy = !junto && /^(?:(?:hola|buenas|buen d[ií]a|buenas tardes|buenas noches)(?: olfita)?[\s,.!]*)?(?:soy|me llamo|mi nombre es)\s+(.+?)[\s.!]*$/iu.exec(crudo);
+  if (soy && esNombre(soy[1]) && !(await esBusqueda(soy[1]))) {
+    return di(`¡Un gusto, ${linda(soy[1]).split(" ")[0]}! ¿Qué producto investigamos?`, { ...e, nombre: persona.registrada ? e.nombre : linda(soy[1]) });
+  }
+
   // Después de "heladera", "Samsung" o "hasta 200 mil" siguen hablando de heladeras, salvo que nombre otra cosa.
   let r = null;
   if (e.tema && !palabras(crudo).some((w) => CATEGORIA[w]) && (palabras(crudo).length || tope(crudo))) {
@@ -263,6 +271,7 @@ export async function responder(msg, persona, deps) {
   }
   const seguido = !!r;
   r = r || await deps.buscar(junto?.[2] || crudo, true);
+  if (r.noCompara) return di("Ese producto todavía no lo investigo 🐾 Sigo el rastro de celulares, televisores, electrodomésticos, muebles, sommiers, parlantes y motos. ¿Buscás alguno de esos?");
   if (r.vacio) {
     return di(persona.nueva ? "Contame qué querés comprar y salgo a olfatear las tiendas con Lupi, mi lupa."
       : '¿Qué investigamos hoy? Contame qué producto buscás, por ejemplo: "heladera Whirlpool" o "celular hasta 100 mil por mes".');
@@ -280,7 +289,7 @@ export async function responder(msg, persona, deps) {
   if (!persona.registrada && !quien.nombre) {
     return di(`🐾 ${e.caso ? "Cambio el caso por este otro." : "¡Caso abierto!"} ¿A nombre de quién lo anoto?`, { ...quien, caso: directo ? { id: directo } : r.amplio ? { amplio: r.amplio, pal: r.pal } : { titulo: encabezado, hayMas, opciones: r.filas.map((f) => f.id) } });
   }
-  if (r.amplio && !seguido) return di(`Para olfatear mejor, contame:\n\n*${PREGUNTAS[r.amplio].pregunta}*`, { ...quien, pregunta: { amplio: r.amplio, pal: r.pal } }, { lista: preguntar(r.amplio) });
+  if (r.amplio && !seguido) return di(`Para olfatear mejor, contame:\n\n*${PREGUNTAS[r.amplio].pregunta}*`, { ...quien, pregunta: { amplio: r.amplio, pal: r.pal }, tema: { pal: r.pal } }, { lista: preguntar(r.amplio) });
   const res = directo ? await mostrar(directo) : listar({ titulo: encabezado, hayMas, filas: r.filas, tema: r.tema });
   if (perfil) return { ...res, previo: `${saludo}Caso asignado a *${perfil}* 🔎 Me voy a olfatear las tiendas, ya vuelvo…` };
   return persona.otraCharla ? { ...res, previo: `${saludo}${anuncio(persona, persona.nombre || quien.nombre)}` } : res;

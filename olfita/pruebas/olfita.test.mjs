@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { leerWeb, armarFilas, armarSQL, detalle, gancho } from "../armar_indice.mjs";
 import { lotes } from "../subir_precios.mjs";
-import { buscar, palabras, tope } from "../src/buscar.js";
+import { buscar, corregir, palabras, tope } from "../src/buscar.js";
 import { leerPermiso, leerNombre } from "../src/charla.js";
 import olfita from "../src/index.js";
 import { PEDIDOS } from "./pedidos.mjs";
@@ -453,4 +453,35 @@ test("lo que se manda respeta los límites de WhatsApp", async () => {
     if (i.action.button) assert.ok(i.action.button.length <= 20, i.action.button);
     for (const b of i.action.buttons || []) assert.ok(b.reply.title.length <= 20);
   }
+});
+
+test("errores de tipeo, lo que no se compara y saludos con nombre", async () => {
+  assert.equal(corregir(["wirlpol", "electrolus", "lavaropas", "marciano", "a17"]).join(" "), "whirlpool electrolux lavarropas marciano a17");
+  await mandar("eladera wirlpol"); // Mabel se parece a Mabe, pero es un nombre
+  assert.match((await mandar("Mabel")).texto, /Caso asignado a \*Mabel\*[\s\S]*tamaño/);
+  assert.match((await mandar("no se")).texto, /1\. Heladera Whirlpool/);
+  const de = "595971000041";
+  assert.match((await mandar("quiero una notebook", { de })).texto, /todavía no lo investigo/);
+  assert.match((await mandar("hola, soy Mabel", { de })).texto, /Un gusto, Mabel/);
+  assert.match((await mandar("mesa", { de })).texto, /1\. mesa/i);
+});
+
+test("si no hay nada por ese monto, sigue en el mismo tipo de producto", async () => {
+  for (const t of ["lavarropas electrolux", "Juan"]) await mandar(t);
+  assert.match((await mandar("hasta 100 mil")).texto, /1\. Lavarropa/);
+});
+
+test("lo que está solo al contado o sin stock no dice crédito, y el aviso de la tienda no se pierde", async () => {
+  for (const { nombre } of sqlite.prepare("SELECT nombre FROM productos WHERE gancho LIKE '%contado' ORDER BY tiendas DESC LIMIT 3").all()) {
+    sqlite.exec("DELETE FROM personas");
+    await mandar(nombre); await mandar("Ana");
+    const t = enviados.at(-1).interactive.type === "list" ? (await mandar("1")).texto : cuerpos().at(-1);
+    assert.match(t, /al contado\*\./, t);
+  }
+  const con = sqlite.prepare("SELECT id, detalle FROM productos WHERE tiendas > 1 AND detalle LIKE '%(precio a confirmar)%' LIMIT 1").get();
+  if (!con) return;
+  const linea = /^(\d+)\. \*.+?\* \(precio a confirmar\)/m.exec(con.detalle)[1];
+  sqlite.exec("DELETE FROM personas"); await mandar("hola soy Ana"); await mandar("", { toca: { list_reply: { id: "p:" + con.id, title: "x" } } });
+  await mandar("si"); await mandar("todas");
+  assert.match((await mandar(linea)).texto, /\(precio a confirmar\)/);
 });
