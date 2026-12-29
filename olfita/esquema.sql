@@ -1,8 +1,8 @@
 -- Base de "Escribile a Olfita" (Cloudflare D1). La tabla productos la rehace armar_indice.mjs en cada recolección.
 CREATE TABLE IF NOT EXISTS personas (
   celular TEXT PRIMARY KEY,
-  nombre TEXT,                 -- solo si lo dijo en el chat y aceptó
-  registrada INTEGER,          -- fecha (ms) en que dijo que sí
+  nombre TEXT,                 -- el que dijo en el chat o, si no, el de su WhatsApp
+  registrada INTEGER,          -- fecha (ms) en que dijo que sí; vacío = sin permiso: no mandarle ofertas
   baja INTEGER NOT NULL DEFAULT 0,
   estado TEXT,                 -- JSON: en qué quedó la charla y el nombre del caso, sin el texto de los mensajes; se borra a los 30 días
   pendiente TEXT,              -- JSON: avisos que la planilla todavía no confirmó
@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS uso (
   charlas INTEGER NOT NULL DEFAULT 0,
   registros INTEGER NOT NULL DEFAULT 0
 );
--- Las charlas (src/guardar.js). Se borran a los 12 meses, con "borrar mis datos", y a los 30 sin uso si no se registró.
+-- Las charlas (src/guardar.js). Se borran a los 12 meses o con "borrar mis datos". El contacto de personas queda hasta que pida borrarlo.
 CREATE TABLE IF NOT EXISTS charlas (
   id TEXT PRIMARY KEY,         -- el de WhatsApp; las respuestas de Olfita llevan :1, :2…
   celular TEXT NOT NULL,

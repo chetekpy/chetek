@@ -24,6 +24,6 @@ export const borrarCharlas = (env, celular) => {
   return borrar().catch(borrar).catch(() => console.error("No se pudo borrar la charla"));
 };
 
-// Una vez por día: lo de más de 12 meses y lo de quien ya se borró de personas (sin registro, a los 30 días sin uso).
+// Una vez por día: lo de más de 12 meses y lo de quien ya se borró de personas (pidió borrar sus datos, o escribió con una política anterior a la 15 y no aceptó).
 export const limpiarCharlas = (env, ahora) => env.DB.prepare("DELETE FROM charlas WHERE fecha < ? OR celular NOT IN (SELECT celular FROM personas)")
   .bind(ahora - DIAS_CHARLAS * DIA).run().catch(() => console.error("No se pudieron limpiar las charlas"));

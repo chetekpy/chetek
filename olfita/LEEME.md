@@ -21,7 +21,7 @@ Gasto de las 1.000 respuestas gratis por mes: unas 3 por charla si viene del bot
 WhatsApp no dice la red ni el usuario de la red. Cada enlace lleva su mensaje escrito ("Hola Olfita, vengo de Instagram", "... de una historia de Facebook", "... de un grupo de Facebook") y el botón de la página, `?ref=` en el enlace a la política. `src/origen.js` lo lee; queda en `personas.origen` y en la planilla como `olfita-whatsapp-<origen>`.
 
 ## Charlas guardadas
-`src/guardar.js`, tabla `charlas`: lo que escribe la persona, lo que toca y lo que contesta Olfita. Apagado hasta que la política publicada lo cuente (`GUARDAR_CHARLAS = "si"` lo prende). Se borran a los 12 meses, con "borrar mis datos", y a los 30 días sin uso si no se registró. Respaldo: Time Travel de D1, automático, 7 días, dentro de la misma cuenta privada.
+`src/guardar.js`, tabla `charlas`: lo que escribe la persona, lo que toca y lo que contesta Olfita. Apagado hasta que la política publicada lo cuente (`GUARDAR_CHARLAS = "si"` lo prende). Se borran a los 12 meses o con "borrar mis datos". El contacto (número y nombre) queda hasta que la persona pida borrarlo; quien no aceptó tiene `registrada` vacío y no se le mandan ofertas. Respaldo: Time Travel de D1, automático, 7 días, dentro de la misma cuenta privada.
 
 ## Precios
 `precios-olfita.yml` corre después de cada "Recolección semanal" y le manda a Olfita los precios publicados (`subir_precios.mjs`). No usa claves: GitHub firma el pedido y `src/precios.js` comprueba que venga de ese programa, en este repositorio y en `main`. Si llega a medias, quedan los anteriores.

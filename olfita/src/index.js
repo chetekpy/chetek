@@ -104,7 +104,7 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
   if (usadas >= +env.TOPE_MES || delDia >= +env.TOPE_PERSONA) return;
 
   const otraCharla = !fila || ahora - fila.ultimo >= DIA;
-  const persona = { celular, registrada: fila?.registrada, estado: fila?.estado ? JSON.parse(fila.estado) : {}, nombre: fila?.nombre, perfil, nueva: !fila, otraCharla, turno: delDia };
+  const persona = { celular, registrada: fila?.registrada, estado: fila?.estado ? JSON.parse(fila.estado) : {}, nombre: fila?.registrada ? fila.nombre : undefined, perfil, nueva: !fila, otraCharla, turno: delDia };
   const msg = leerMensaje(m), dicho = msg.texto, llega = msg.tipo === "text" && !msg.tocado ? leerOrigen(dicho) : {};
   if (llega.origen) msg.texto = llega.texto;
   const origen = fila?.origen || llega.origen || null; // vale el primero: de dónde conoció a Olfita
@@ -138,7 +138,8 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
   const pendientes = fila?.pendiente ? JSON.parse(fila.pendiente) : [];
   if (aviso) pendientes.push(aviso);
   const registrada = r.borrar ? null : r.registrar ? ahora : fila?.registrada ?? null;
-  const nombre = r.borrar ? null : r.registrar ? r.registrar.nombre : fila?.nombre ?? null;
+  // El contacto queda hasta que la persona pida borrarlo (Stefan, 29/12/2026). Sin fecha en "registrada" no dio permiso: no mandarle ofertas.
+  const nombre = r.borrar ? null : r.registrar ? r.registrar.nombre : fila?.registrada ? fila.nombre : r.estado?.nombre || fila?.nombre || (perfil || "").slice(0, 60) || null;
   const baja = r.baja ? 1 : r.registrar ? 0 : fila?.baja ?? 0;
   await db.batch([
     db.prepare(`INSERT INTO personas (celular, nombre, registrada, baja, estado, pendiente, dia, respuestas_dia, ultimo, origen) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)
@@ -175,6 +176,9 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
     if (!r.borrar && salidas.length) await anotar(env, celular, salidas);
   }
 }
+
+// Quien escribió por última vez con una política anterior y no aceptó: se borra a los 30 días, como le decía esa política.
+const POLITICA_15 = Date.UTC(2026, 11, 30, 3); // medianoche de Paraguay del día en que se publicó
 
 export default {
   async fetch(req, env, ctx) {
@@ -216,7 +220,7 @@ export default {
       for (const p of results) await mandarPendientes(env, p.celular, JSON.parse(p.pendiente));
       await env.DB.batch([
         env.DB.prepare("DELETE FROM mensajes WHERE fecha < ?").bind(ahora - 7 * DIA),
-        env.DB.prepare("DELETE FROM personas WHERE registrada IS NULL AND baja = 0 AND pendiente IS NULL AND ultimo < ?").bind(ahora - 30 * DIA),
+        env.DB.prepare("DELETE FROM personas WHERE registrada IS NULL AND baja = 0 AND pendiente IS NULL AND ultimo < ?").bind(Math.min(ahora - 30 * DIA, POLITICA_15)),
         env.DB.prepare("UPDATE personas SET estado = NULL WHERE ultimo < ?").bind(ahora - 30 * DIA),
       ]);
       await limpiarCharlas(env, ahora);

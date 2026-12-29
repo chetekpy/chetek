@@ -567,3 +567,18 @@ test("de qué red vino queda en la base y en la planilla", async () => {
   await mandar("borrar mis datos", { de }); assert.equal(origen(de), null);
   await mandar("samsung a17 128gb", { de: "595971000062" }); assert.equal(origen("595971000062"), null);
 });
+
+test("el contacto queda aunque no acepte, marcado sin permiso, hasta que pida borrarlo", async () => {
+  const cron = async () => { const t = []; await olfita.scheduled({}, env, { waitUntil: (p) => t.push(p) }); await Promise.all(t); };
+  const fila = (c) => sqlite.prepare("SELECT nombre, registrada FROM personas WHERE celular = ?").get(c);
+  const con = "595971000071", viejo = "595971000072", perfil = "595971000073";
+  for (const de of [con, viejo]) { await mandar("samsung a17 128gb", { de, perfil: "Perfil" }); await mandar("Marta", { de, perfil: "Perfil" }); }
+  await mandar("hola", { de: perfil, perfil: "Carla" });
+  assert.deepEqual({ ...fila(con) }, { nombre: "Marta", registrada: null }); assert.equal(fila(perfil).nombre, "Carla");
+  assert.equal(registros().length, 0);
+  const real = Date.now, futuro = Date.UTC(2028, 0, 1);
+  sqlite.prepare("UPDATE personas SET ultimo = ?").run(Date.UTC(2027, 0, 2)); sqlite.prepare("UPDATE personas SET ultimo = ? WHERE celular = ?").run(Date.UTC(2026, 11, 29, 12), viejo);
+  Date.now = () => futuro; try { await cron(); } finally { Date.now = real; }
+  assert.equal(fila(con).nombre, "Marta"); assert.equal(fila(perfil).nombre, "Carla"); assert.equal(fila(viejo), undefined);
+  await mandar("borrar mis datos", { de: con }); assert.equal(fila(con).nombre, null);
+});
