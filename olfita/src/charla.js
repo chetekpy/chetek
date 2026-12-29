@@ -134,12 +134,12 @@ export async function responder(msg, persona, deps) {
   const mostrar = async (id, q = quien) => {
     const p = await deps.producto(id);
     if (!p) return di("Se actualizaron los precios mientras charlábamos. Escribime de nuevo qué producto buscás.", {});
-    if (persona.registrada) return di(`${rotar(persona, PRUEBAS)}\n\n${pruebas(p).texto}`, { ultimo: p.nombre, id: p.id }, { vista: p, ...pruebas(p).mas });
+    if (persona.registrada) return di(`${rotar(persona, PRUEBAS)}\n\n${pruebas(p).texto}`, { ultimo: p.nombre, id: p.id }, { vista: p, resultado: "tiendas mostradas", ...pruebas(p).mas });
     // La planilla solo acepta celulares de Paraguay, igual que el formulario de la web.
     if (q.acepto && q.nombre && !sinNumero && /^5959\d{8}$/.test(persona.celular)) return registrar(p, q.nombre);
     if (sinNumero) return di(`${encontre(p, persona, q.nombre)} Tu WhatsApp no me muestra tu número, así que para ver las tiendas, gratis, entrá a ${WEB}`, q);
     if (!/^5959\d{8}$/.test(persona.celular)) return di(`${encontre(p, persona, q.nombre)} Por ahora muestro las tiendas solo a celulares de Paraguay.`, q);
-    return di(pedirPermiso(p, persona, q.nombre), { ...q, espera: true, producto: p.id }, { botones: SI_NO });
+    return di(pedirPermiso(p, persona, q.nombre), { ...q, espera: true, producto: p.id }, { botones: SI_NO, resultado: "encontrado", pedido: p.nombre });
   };
 
   // Algo que parece un nombre puede ser otra búsqueda ("samsung"): se mira antes de tomarlo como nombre.
@@ -156,7 +156,7 @@ export async function responder(msg, persona, deps) {
     const lista = caso.filas.map((f, i) => `${i + 1}. ${f.nombre} · ${enTiendas(f.tiendas)}${f.gancho ? " · " + f.gancho : ""}`).join("\n");
     return di(`${caso.titulo}\n\n${lista}\n\nLas cuotas son con crédito de la tienda. ¿Cuál investigo? Tocá *Elegir* o respondé con el número${caso.hayMas ? ". También podés decirme la marca o cuánto querés pagar por mes" : ""}.`,
       { ...q, ultimo: e.ultimo, id: e.id, opciones: caso.filas.map((f) => f.id), tema: caso.tema },
-      { lista: { boton: "Elegir", filas: caso.filas.map((f, i) => ({ id: `p:${f.id}`, t: titulo(f.nombre, i), d: `${enTiendas(f.tiendas)}${f.gancho ? " · " + f.gancho : ""}` })) } });
+      { resultado: "encontrado", lista: { boton: "Elegir", filas: caso.filas.map((f, i) => ({ id: `p:${f.id}`, t: titulo(f.nombre, i), d: `${enTiendas(f.tiendas)}${f.gancho ? " · " + f.gancho : ""}` })) } });
   };
 
   // Contesta a "¿A nombre de quién lo anoto?". El caso queda guardado: con un nombre se abre cuando quiera.
@@ -271,7 +271,7 @@ export async function responder(msg, persona, deps) {
   }
   const seguido = !!r;
   r = r || await deps.buscar(junto?.[2] || crudo, true);
-  if (r.noCompara) return di("Ese producto todavía no lo investigo 🐾 Sigo el rastro de celulares, televisores, electrodomésticos, muebles, sommiers, parlantes y motos. ¿Buscás alguno de esos?");
+  if (r.noCompara) return di("Ese producto todavía no lo investigo 🐾 Sigo el rastro de celulares, televisores, electrodomésticos, muebles, sommiers, parlantes y motos. ¿Buscás alguno de esos?", e, { resultado: "no lo comparamos" });
   if (r.vacio) {
     return di(persona.nueva ? "Contame qué querés comprar y salgo a olfatear las tiendas con Lupi, mi lupa."
       : '¿Qué investigamos hoy? Contame qué producto buscás, por ejemplo: "heladera Whirlpool" o "celular hasta 100 mil por mes".');
@@ -279,7 +279,7 @@ export async function responder(msg, persona, deps) {
   if (!r.filas.length) {
     if (/\b(envios?|enviar|delivery|flete|garantia|sucursal(es)?|horarios?)\b/.test(n)) return di("Eso no lo sé: yo solo comparo precios. Preguntale a la tienda antes de comprar. ¿Qué producto buscás?");
     return di(r.tope ? `No encontré el rastro por ${gs(r.tope.monto)}${r.tope.por === "cuota" ? " por mes" : " al contado"}. ¿Probamos con un poco más, o con otra marca?`
-      : 'Esta vez no encontré el rastro 🐾 Yo investigo precios de celulares, electrodomésticos, muebles, sommiers y motos. Probá con la marca o el modelo, por ejemplo: "Samsung A17".');
+      : 'Esta vez no encontré el rastro 🐾 Yo investigo precios de celulares, electrodomésticos, muebles, sommiers y motos. Probá con la marca o el modelo, por ejemplo: "Samsung A17".', e, { resultado: "sin resultado" });
   }
   const directo = r.filas.length === 1 && r.exacto ? r.filas[0].id : null;
   const hayMas = r.total > r.filas.length;

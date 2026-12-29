@@ -9,6 +9,7 @@ import { leerWeb, armarFilas, armarSQL, detalle, gancho } from "../armar_indice.
 import { lotes } from "../subir_precios.mjs";
 import { buscar, corregir, palabras, tope } from "../src/buscar.js";
 import { leerPermiso, leerNombre } from "../src/charla.js";
+import { leerOrigen } from "../src/origen.js";
 import olfita from "../src/index.js";
 import { PEDIDOS } from "./pedidos.mjs";
 
@@ -37,7 +38,7 @@ before(async () => {
 });
 
 beforeEach(() => {
-  sqlite.exec("DELETE FROM personas; DELETE FROM mensajes; DELETE FROM uso;");
+  sqlite.exec("DELETE FROM personas; DELETE FROM mensajes; DELETE FROM uso; DELETE FROM charlas;");
   enviados = []; planilla = []; planillaAnda = true;
   env = { DB: comoD1(sqlite), META_APP_SECRET: SECRETO, META_TOKEN: "x", META_VERIFICACION: "v", META_NUMERO_ID: "1", META_VERSION: "v27.0", REGISTRO_URL: "https://planilla.test/", POLITICA: "v8", TOPE_MES: "1000", TOPE_BOTON: "900", TOPE_PERSONA: "20", PAUSA: "0" };
   globalThis.fetch = async (url, op) => {
@@ -509,4 +510,60 @@ test("quien viene del botón de la página queda registrado una sola vez aunque 
   const a = mandar("Hola Olfita, busco Samsung A17 128GB. Acepto la política de privacidad: chetekcompara.com/privacidad", { perfil: "Marta" });
   await new Promise((ok) => setTimeout(ok, 60)); await mandar("hola"); await a;
   assert.equal(registros().length, 1); assert.equal(enviados.length, 2); assert.match(cuerpos()[1], /Marta[\s\S]*A17/);
+});
+
+const charlas = () => sqlite.prepare("SELECT * FROM charlas ORDER BY fecha, id").all();
+
+test("las charlas no se guardan hasta prenderlo; prendido, queda todo lo que se dijo, una sola vez", async () => {
+  await mandar("heladera whirlpool 403"); assert.equal(charlas().length, 0);
+  sqlite.exec("DELETE FROM personas"); enviados.length = 0; env.GUARDAR_CHARLAS = "si";
+  await mandar("heladera whirlpool 403", { id: "x1" }); await mandar("heladera whirlpool 403", { id: "x1" });
+  await mandar("Ana"); await mandar("1"); await tocar(/^Sí/); await mandar("notebook"); await mandar("", { tipo: "audio" });
+  await mandar("mi tarjeta es 4111 1111 1111 1111"); await mandar("BAJA");
+  const c = charlas(), yo = c.filter((x) => x.quien === "persona"), ella = c.filter((x) => x.quien === "olfita");
+  assert.equal(yo.length, 8); assert.ok(c.every((x) => x.celular === YO && x.fecha > 0));
+  // Cada mensaje que salió, completo y con su texto.
+  assert.deepEqual(ella.map((x) => x.texto).sort(), cuerpos().sort());
+  const de = (t) => yo.find((x) => x.texto === t || x.tocado === t);
+  assert.equal(de("Ana").resultado, "encontrado"); assert.match(de("1").producto, /403L/);
+  assert.equal(de("Sí, mostrame").resultado, "registro"); assert.match(de("Sí, mostrame").producto, /403L/);
+  assert.equal(de("notebook").resultado, "no lo comparamos"); assert.equal(de("BAJA").resultado, "baja");
+  assert.ok(de("(audio)")); assert.ok(de("mi tarjeta es [número]"));
+});
+
+test("si guardar la charla falla, igual contesta; borrar mis datos y los plazos la borran", async () => {
+  env.GUARDAR_CHARLAS = "si";
+  const db = env.DB, callado = console.error; console.error = () => {};
+  env.DB = { ...db, prepare: (q) => { if (/INTO charlas/.test(q)) throw new Error("caída"); return db.prepare(q); } };
+  assert.match((await mandar("heladera")).texto, /A nombre de quién/); console.error = callado; env.DB = db;
+  const otro = "595971000055";
+  await mandar("heladera", { de: otro }); await mandar("Ana"); assert.ok(charlas().some((x) => x.celular === YO));
+  // En plena espera: el resultado que venía tampoco vuelve a dejar datos.
+  await mandar("no se"); await mandar("1"); await mandar("si"); sqlite.prepare("UPDATE personas SET ultimo = 1 WHERE celular = ?").run(YO); env.PAUSA = "150";
+  const a = mandar("lavarropas arno"); await new Promise((ok) => setTimeout(ok, 50));
+  await mandar("borrar mis datos"); await a;
+  assert.equal(charlas().filter((x) => x.celular === YO).length, 0); assert.ok(charlas().some((x) => x.celular === otro));
+  sqlite.prepare("INSERT INTO charlas (id, celular, fecha, quien, texto) VALUES ('v', ?, ?, 'persona', 'vieja')").run(otro, Date.now() - 91 * 86400000);
+  sqlite.exec("INSERT INTO charlas (id, celular, fecha, quien, texto) VALUES ('h', '595971999999', 9999999999999, 'persona', 'sin dueño')");
+  const t = []; await olfita.scheduled({}, env, { waitUntil: (p) => t.push(p) }); await Promise.all(t);
+  assert.ok(charlas().length && charlas().every((x) => !["v", "h"].includes(x.id)));
+});
+
+test("de qué red vino queda en la base y en la planilla", async () => {
+  const politica = "Acepto la política de privacidad: chetekcompara.com/privacidad";
+  for (const [t, o, resto] of [["Hola Olfita, vengo de Instagram", "instagram", "Hola Olfita"], ["Hola Olfita, vengo de una historia de Facebook", "facebook-historia", "Hola Olfita"],
+    ["Hola Olfita, vengo de un grupo de Facebook. Busco heladera", "facebook-grupo", "Hola Olfita Busco heladera"], ["vengo de TikTok", "tiktok", ""], ["Hola Olfita, vengo de YouTube", "youtube", "Hola Olfita"],
+    [`busco A17. ${politica}`, "pagina"], [`busco A17. ${politica}?ref=instagram`, "pagina-instagram"], ["vengo de lejos", undefined, "vengo de lejos"]]) {
+    const r = leerOrigen(t); assert.equal(r.origen, o, t); if (resto !== undefined) assert.equal(r.texto, resto);
+  }
+  const origen = (c) => sqlite.prepare("SELECT origen FROM personas WHERE celular = ?").get(c).origen;
+  assert.match((await mandar("Hola Olfita, vengo de Instagram")).texto, /Soy Olfita[\s\S]*qué querés comprar/);
+  await mandar("samsung a17 128gb"); await mandar("Ana"); await mandar("si");
+  assert.equal(origen(YO), "instagram"); assert.equal(registros()[0].origen, "olfita-whatsapp-instagram");
+  const de = "595971000061";
+  await mandar(`Hola Olfita, busco Samsung A17 128GB. ${politica}?ref=tiktok`, { de, perfil: "Beto" });
+  assert.equal(registros()[1].origen, "olfita-whatsapp-pagina-tiktok"); assert.match(cuerpos().at(-1), /A17/);
+  await mandar("Hola Olfita, vengo de Facebook", { de }); assert.equal(origen(de), "pagina-tiktok");
+  await mandar("borrar mis datos", { de }); assert.equal(origen(de), null);
+  await mandar("samsung a17 128gb", { de: "595971000062" }); assert.equal(origen("595971000062"), null);
 });

@@ -7,7 +7,7 @@ Copiar `comparacion.csv`, `exclusivas.csv` e `info.json` de la rama `datos` (`re
 
 ## Archivos
 - `armar_indice.mjs`: de los CSV a `indice.sql`, con cada comparación ya escrita.
-- `esquema.sql`: tablas de personas, mensajes y uso.
+- `esquema.sql`: tablas de personas, mensajes, uso y charlas.
 - `src/buscar.js` busca, `src/charla.js` decide qué contestar, `src/ia.js` ayuda a entender el pedido, `src/index.js` recibe y envía.
 
 ## La charla
@@ -17,13 +17,19 @@ WhatsApp acepta un solo botón con enlace por mensaje: por eso el resultado son 
 
 Gasto de las 1.000 respuestas gratis por mes: unas 3 por charla si viene del botón, unas 7 si Olfita tiene que indagar.
 
+## De dónde vino
+WhatsApp no dice la red ni el usuario de la red. Cada enlace lleva su mensaje escrito ("Hola Olfita, vengo de Instagram", "... de una historia de Facebook", "... de un grupo de Facebook") y el botón de la página, `?ref=` en el enlace a la política. `src/origen.js` lo lee; queda en `personas.origen` y en la planilla como `olfita-whatsapp-<origen>`.
+
+## Charlas guardadas
+`src/guardar.js`, tabla `charlas`: lo que escribe la persona, lo que toca y lo que contesta Olfita. Apagado hasta que la política publicada lo cuente (`GUARDAR_CHARLAS = "si"` lo prende). Se borran a los 90 días, con "borrar mis datos", y a los 30 días sin uso si no se registró. Respaldo: Time Travel de D1, automático, 7 días, dentro de la misma cuenta privada.
+
 ## Precios
 `precios-olfita.yml` corre después de cada "Recolección semanal" y le manda a Olfita los precios publicados (`subir_precios.mjs`). No usa claves: GitHub firma el pedido y `src/precios.js` comprueba que venga de ese programa, en este repositorio y en `main`. Si llega a medias, quedan los anteriores.
 
 ## Estado (29/12/2026)
-Funcionando en Cloudflare con el WhatsApp de Chetek, sin anunciar. Claves con `wrangler secret put`; los `FALTA` de `wrangler.toml` se completan en un archivo local que no va a GitHub.
+Funcionando en Cloudflare con el WhatsApp de Chetek, con su botón en la página. Claves con `wrangler secret put`; los `FALTA` de `wrangler.toml` se completan en un archivo local que no va a GitHub.
 Meta separa la cuenta de WhatsApp (el número) de la "cuenta de mensajes": el usuario del sistema necesita permiso en las dos, y la app se suscribe a la segunda.
 
 ## Falta (cada paso, con aprobación)
 1. Mirar el tiempo de proceso con mensajes reales (límite gratis: 10 ms).
-2. Botón en la web y política de privacidad.
+2. Política que cuente las charlas guardadas y, recién ahí, prenderlo.

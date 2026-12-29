@@ -1,8 +1,10 @@
 // "Escribile a Olfita": programa de Cloudflare que contesta el WhatsApp de Chetek. Solo contesta; nunca escribe primero.
-// No guarda ni registra en logs el texto de los mensajes.
+// El texto de las charlas se guarda solo si GUARDAR_CHARLAS = "si" (hace falta que la política publicada lo diga). Nunca va a los logs.
 import { buscar, corregir, palabras, producto } from "./buscar.js";
 import { responder } from "./charla.js";
+import { anotar, borrarCharlas, limpiarCharlas } from "./guardar.js";
 import { interpretar } from "./ia.js";
+import { leerOrigen } from "./origen.js";
 import { cargarPrecios } from "./precios.js";
 import { normal } from "./texto.js";
 
@@ -79,7 +81,7 @@ async function mandarPendientes(env, celular, pendientes) {
 // Un botón o un renglón tocado llega con el id que le pusimos: se lee como si la persona lo hubiera escrito.
 function leerMensaje(m) {
   const tocado = m.interactive?.button_reply || m.interactive?.list_reply;
-  return tocado ? { tipo: "text", texto: tocado.id } : { tipo: m.type, texto: m.text?.body };
+  return tocado ? { tipo: "text", texto: tocado.id, tocado: tocado.title } : { tipo: m.type, texto: m.text?.body };
 }
 
 // Lo que se escribe mientras Olfita "olfatea" y no pide nada: no se contesta, el resultado ya está por llegar.
@@ -103,8 +105,10 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
 
   const otraCharla = !fila || ahora - fila.ultimo >= DIA;
   const persona = { celular, registrada: fila?.registrada, estado: fila?.estado ? JSON.parse(fila.estado) : {}, nombre: fila?.nombre, perfil, nueva: !fila, otraCharla, turno: delDia };
-  const msg = leerMensaje(m);
-  if (persona.estado.hasta > ahora && msg.tipo === "text" && DE_PASO.test(normal(msg.texto))) return;
+  const msg = leerMensaje(m), dicho = msg.texto, llega = msg.tipo === "text" && !msg.tocado ? leerOrigen(dicho) : {};
+  if (llega.origen) msg.texto = llega.texto;
+  const origen = fila?.origen || llega.origen || null; // vale el primero: de dónde conoció a Olfita
+  if (persona.estado.hasta > ahora && msg.tipo === "text" && DE_PASO.test(normal(msg.texto))) return anotar(env, celular, [{ id: m.id, fecha: ahora, quien: "persona", msg: { ...msg, texto: dicho } }]);
   const leido = escribiendo(env, m.id);
   const r = delDia === +env.TOPE_PERSONA - 1
     ? { texto: "Por hoy ya olfateamos un montón 🐾 Mañana seguimos. Mientras, podés mirar en https://chetekcompara.com", estado: persona.estado }
@@ -122,7 +126,7 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
   const pausa = previo && ultimo ? +(env.PAUSA ?? 12000) : 0;
   if (previo) r.estado = { ...r.estado, hasta: ahora + pausa };
 
-  const base = { celular, origen: "olfita-whatsapp" };
+  const base = { celular, origen: "olfita-whatsapp" + (origen ? "-" + origen : "") };
   let aviso = null;
   if (r.registrar) aviso = { ...base, nombre: r.registrar.nombre, producto: r.registrar.producto, alertas: "si", acepto: "si", politica: env.POLITICA, id: m.id.slice(-40) };
   else if (r.aviso) aviso = { ...base, tipo: "vista", producto: r.aviso, categoria: "aviso" };
@@ -137,29 +141,38 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
   const nombre = r.borrar ? null : r.registrar ? r.registrar.nombre : fila?.nombre ?? null;
   const baja = r.baja ? 1 : r.registrar ? 0 : fila?.baja ?? 0;
   await db.batch([
-    db.prepare(`INSERT INTO personas (celular, nombre, registrada, baja, estado, pendiente, dia, respuestas_dia, ultimo) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9)
-      ON CONFLICT(celular) DO UPDATE SET nombre=?2, registrada=?3, baja=?4, estado=?5, pendiente=?6, dia=?7, respuestas_dia=?8, ultimo=?9`)
-      .bind(celular, nombre, registrada, baja, JSON.stringify(r.estado || {}), pendientes.length ? JSON.stringify(pendientes) : null, dia, delDia + respuestas, ahora),
+    db.prepare(`INSERT INTO personas (celular, nombre, registrada, baja, estado, pendiente, dia, respuestas_dia, ultimo, origen) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)
+      ON CONFLICT(celular) DO UPDATE SET nombre=?2, registrada=?3, baja=?4, estado=?5, pendiente=?6, dia=?7, respuestas_dia=?8, ultimo=?9, origen=?10`)
+      .bind(celular, nombre, registrada, baja, JSON.stringify(r.estado || {}), pendientes.length ? JSON.stringify(pendientes) : null, dia, delDia + respuestas, ahora, r.borrar ? null : origen),
     db.prepare(`INSERT INTO uso (mes, respuestas, charlas, registros) VALUES (?1, ?4, ?2, ?3)
       ON CONFLICT(mes) DO UPDATE SET respuestas = respuestas + ?4, charlas = charlas + ?2, registros = registros + ?3`)
       .bind(mes, otraCharla ? 1 : 0, r.registrar ? 1 : 0, respuestas),
   ]);
+  const queFue = r.borrar ? "borrar datos" : r.baja ? "baja" : r.registrar ? "registro" : r.resultado;
+  const dePersona = r.borrar ? borrarCharlas(env, celular) : anotar(env, celular, [{ id: m.id, fecha: ahora, quien: "persona", msg: { ...msg, texto: dicho }, producto: r.registrar?.producto || r.vista?.nombre || r.pedido, resultado: queFue }]);
+  let salidas = [], van = 0;
+  const mandar = async (x) => { await enviar(env, celular, x); salidas.push({ id: `${m.id}:${++van}`, fecha: Date.now(), quien: "olfita", msg: { tipo: "text", texto: x.texto } }); };
   // La planilla se anota durante la espera, así entra todo en el tiempo que da Cloudflare.
   const anotado = pendientes.length ? mandarPendientes(env, celular, pendientes).catch(() => {}) : null;
   try {
     await leido;
     if (previo) {
-      await enviar(env, celular, { texto: previo }).catch(() => {});
+      await mandar({ texto: previo }).catch(() => {});
+      // Se anota antes de esperar: si en la espera pide borrar sus datos, después no queda nada por escribir.
+      if (salidas.length) await anotar(env, celular, salidas);
+      salidas = [];
       await escribiendo(env, m.id);
       await new Promise((ok) => setTimeout(ok, pausa));
       // Si en la espera pidió otra cosa, ya se le contestó eso: el resultado viejo no se cruza.
       const sigue = await db.prepare("SELECT json_extract(estado, '$.hasta') AS hasta FROM personas WHERE celular = ?").bind(celular).first().catch(() => null);
       if (sigue && sigue.hasta !== ahora + pausa) return;
     }
-    await enviar(env, celular, { ...r, texto: previo ? r.texto.replace(/^¡Hola!.*\n\n/, "") : r.texto });
-    for (const s of siguen) await enviar(env, celular, s);
+    await mandar({ ...r, texto: previo ? r.texto.replace(/^¡Hola!.*\n\n/, "") : r.texto });
+    for (const s of siguen) await mandar(s);
   } finally {
     await anotado;
+    await dePersona;
+    if (!r.borrar && salidas.length) await anotar(env, celular, salidas);
   }
 }
 
@@ -206,6 +219,7 @@ export default {
         env.DB.prepare("DELETE FROM personas WHERE registrada IS NULL AND baja = 0 AND pendiente IS NULL AND ultimo < ?").bind(ahora - 30 * DIA),
         env.DB.prepare("UPDATE personas SET estado = NULL WHERE ultimo < ?").bind(ahora - 30 * DIA),
       ]);
+      await limpiarCharlas(env, ahora);
     })());
   },
 };
