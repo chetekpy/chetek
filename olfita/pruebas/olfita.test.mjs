@@ -553,7 +553,7 @@ test("de qué red vino queda en la base y en la planilla", async () => {
   const politica = "Acepto la política de privacidad: chetekcompara.com/privacidad";
   for (const [t, o, resto] of [["Hola Olfita, vengo de Instagram", "instagram", "Hola Olfita"], ["Hola Olfita, vengo de una historia de Facebook", "facebook-historia", "Hola Olfita"],
     ["Hola Olfita, vengo de un grupo de Facebook. Busco heladera", "facebook-grupo", "Hola Olfita Busco heladera"], ["vengo de TikTok", "tiktok", ""], ["Hola Olfita, vengo de YouTube", "youtube", "Hola Olfita"],
-    [`busco A17. ${politica}`, "pagina"], [`busco A17. ${politica}?ref=instagram`, "pagina-instagram"], ["vengo de lejos", undefined, "vengo de lejos"]]) {
+    [`busco A17. ${politica}`, "pagina"], [`busco A17. ${politica}?ref=instagram`, "pagina-instagram"], ["vengo de lejos", undefined, "vengo de lejos"], ["Hola Olfita, vengo del anuncio de la lista de celulares.", "anuncio-lista", "Hola Olfita celulares."], ["Hola, vengo del anuncio", "anuncio", "Hola"]]) {
     const r = leerOrigen(t); assert.equal(r.origen, o, t); if (resto !== undefined) assert.equal(r.texto, resto);
   }
   const origen = (c) => sqlite.prepare("SELECT origen FROM personas WHERE celular = ?").get(c).origen;
@@ -592,4 +592,11 @@ test("el contacto queda aunque no acepte, marcado sin permiso, hasta que pida bo
 test("escribe bien las siglas y no da un número de pistas", async () => {
   await mandar("tele 55"); const r = await mandar("Ana");
   assert.match(r.texto, /Encontré muchas pistas/); assert.match(r.texto, /TV LG 55"/); assert.doesNotMatch(JSON.stringify(cuerpos().at(-1)), /\bLg\b/);
+});
+
+test("a la pregunta de tamaño o cuota se puede contestar con el número del renglón", async () => {
+  await mandar("Hola Olfita, vengo del anuncio de la lista de celulares"); await mandar("Ana"); const r = await mandar("1");
+  assert.match(r.texto, /pistas/); assert.doesNotMatch(r.texto, /no encontré/);
+  for (const [, n] of r.texto.matchAll(/× Gs\. ([\d.]+)/g)) assert.ok(+n.replaceAll(".", "") <= 100000, n);
+  assert.equal(sqlite.prepare("SELECT origen FROM personas WHERE celular = ?").get(YO).origen, "anuncio-lista");
 });

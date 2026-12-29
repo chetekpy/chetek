@@ -229,7 +229,7 @@ export async function responder(msg, persona, deps) {
         const todo = nada ? await deps.buscar(pal, false) : res;
         const vuelve = `${persona.registrada || !quien.nombre ? "" : `Gracias, ${quien.nombre.split(" ")[0]}. `}Me voy a olfatear las tiendas, ya vuelvo… 🐾`;
         if (todo.filas.length) {
-          return { ...listar({ titulo: nada ? "De ese tamaño no encontré, pero mirá estas pistas:" : todo.total > todo.filas.length ? MUCHAS(todo.total) : "Encontré estas pistas:", hayMas: todo.total > todo.filas.length, filas: todo.filas, tema: todo.tema }), previo: vuelve };
+          return { ...listar({ titulo: nada ? `De ${PREGUNTAS[amplio].por === "cuota" ? "esa cuota" : "ese tamaño"} no encontré, pero mirá estas pistas:` : todo.total > todo.filas.length ? MUCHAS(todo.total) : "Encontré estas pistas:", hayMas: todo.total > todo.filas.length, filas: todo.filas, tema: todo.tema }), previo: vuelve };
         }
       }
     }

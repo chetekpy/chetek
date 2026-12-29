@@ -43,6 +43,8 @@ export function leerRespuesta(crudo, n, categoria) {
   const solo = /^(?:de |unos |unas |como |mas o menos )*(\d[\d.,]*)( mil)?( (?:litros?|lts?|l|pulgadas?|kg|kilos?|btu|cc|cm|metros?|m))?$/.exec(String(crudo).trim().toLowerCase().replace(/["”]$/, ""));
   if (!solo) return { agrega: crudo };
   let v = +solo[1].replace(/[.,](?=\d{3}\b)/g, "").replace(",", ".") * (solo[2] ? 1000 : 1);
+  // "2" es el segundo renglón de la lista. En kilos y en ancho no: hay lavarropas de 4 kg y sommiers de 2 metros.
+  if (!solo[2] && !solo[3] && Number.isInteger(v) && v > 0 && v <= p.rangos.length + 1 && !["kg", "cm"].includes(p.unidad)) return v > p.rangos.length ? { todo: true } : { rango: p.rangos[v - 1] };
   if (categoria === "sommiers" && v < 3) v = Math.round(v * 100);
   if (p.por === "cuota") return { rango: [0, v < 1000 ? v * 1000 : v] };
   if (categoria === "aires" && v < 100) v *= 1000;
