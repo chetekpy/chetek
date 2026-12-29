@@ -1,7 +1,7 @@
 // "Escribile a Olfita": programa de Cloudflare que contesta el WhatsApp de Chetek. Solo contesta; nunca escribe primero.
 // No guarda ni registra en logs el texto de los mensajes.
 import { buscar, palabras, producto } from "./buscar.js";
-import { anuncio, responder } from "./charla.js";
+import { responder } from "./charla.js";
 import { interpretar } from "./ia.js";
 import { cargarPrecios } from "./precios.js";
 
@@ -72,7 +72,8 @@ async function atender(env, m, ahora) {
   const delDia = fila?.dia === dia ? fila.respuestas_dia : 0;
   if (usadas >= +env.TOPE_MES || delDia >= +env.TOPE_PERSONA) return;
 
-  const persona = { celular, registrada: fila?.registrada, estado: fila?.estado ? JSON.parse(fila.estado) : {}, nueva: !fila, turno: delDia };
+  const otraCharla = !fila || ahora - fila.ultimo >= DIA;
+  const persona = { celular, registrada: fila?.registrada, estado: fila?.estado ? JSON.parse(fila.estado) : {}, nombre: fila?.nombre, nueva: !fila, otraCharla, turno: delDia };
   const leido = escribiendo(env, m.id);
   const r = delDia === +env.TOPE_PERSONA - 1
     ? { texto: "Por hoy ya olfateamos un montón 🐾 Mañana seguimos. Mientras, podés mirar en https://chetekcompara.com", estado: persona.estado }
@@ -82,9 +83,8 @@ async function atender(env, m, ahora) {
       contacto: env.CONTACTO === "si",
     });
 
-  // "Ya salgo a olfatear…" va antes del resultado, solo en la primera búsqueda de cada charla.
-  const otraCharla = !fila || ahora - fila.ultimo >= DIA;
-  const previo = r.busco && otraCharla && usadas + 2 <= +env.TOPE_MES ? anuncio(persona) : "";
+  // "Ya salgo a olfatear…" va antes del resultado, si queda lugar en los topes.
+  const previo = r.previo && usadas + 2 <= +env.TOPE_MES && delDia + 2 < +env.TOPE_PERSONA ? r.previo : "";
 
   const base = { celular, origen: "olfita-whatsapp" };
   let aviso = null;

@@ -2,7 +2,7 @@ import { normal, gs } from "./texto.js";
 
 const CORREO = "chetekpy@gmail.com", WEB = "https://chetekcompara.com";
 const NOMBRE = "[\\p{L}'´. ]{2,40}";
-const NO_ES_NOMBRE = /\b(que|como|donde|cuanto|cual|tienen|tenes|tiene|hay|quiero|busco|pero|gracias|precio|ver|baja|y|por|si|no|para|acepto|aceptar|mandame|pasame|mostrame|decime|dale|ok|bueno|una|un|favor|porfa)\b/;
+const NO_ES_NOMBRE = /\b(que|como|donde|cuanto|cual|tienen|tenes|tiene|hay|quiero|busco|pero|gracias|precio|ver|baja|y|por|si|no|para|acepto|aceptar|mandame|pasame|mostrame|decime|dale|ok|bueno|una|un|favor|porfa|hola|buenas|buen|buenos|dia|dias|tarde|tardes|noche|noches|nadie|anonimo|anonima|nada|ninguno|quien|nombre|mio|chau|chao|adios|despues|luego|olfita)\b/;
 
 const NO_EMPIEZA = /^(el|la|los|las|lo|de|del|en|con|a|al|mi|se|ya|yo|ese|esa|eso|este|esta|esto|otro|otra|solo|todo|todos|mas|muy|tambien)\b/;
 
@@ -25,30 +25,45 @@ export function leerPermiso(texto) {
   return nombre && esNombre(nombre) ? { si, nombre: linda(nombre), presenta: !!presenta } : {};
 }
 
+// "¿A nombre de quién lo anoto?": "Marta", "soy Marta", "a nombre de Marta Gómez", "Marta, gracias".
+export function leerNombre(texto) {
+  const resto = String(texto).replace(/[\p{Extended_Pictographic}\u200d\ufe0f\u{1f3fb}-\u{1f3ff}]/gu, "").trim().replace(/^(hola|buenas|buen d[ií]a)[\s,.!]+(?=\S)/i, "")
+    .replace(/[\s,;]*\+?\d[\d\s-]{6,}$/, "").replace(/[\s,]*(muchas gracias|gracias|por favor|porfa|nom[aá]s)?[\s.!👍🙏]*$/iu, "");
+  const seguro = /^(?:soy|me llamo|mi nombre es|(?:anot[aá](?:lo|me)? )?a nombre de|anot[aá](?:lo|me) como)\s+(.+)$/i.exec(resto);
+  const nombre = seguro ? seguro[1] : resto.replace(/^(?:es |para |de )+/i, "");
+  return nombre && esNombre(nombre) ? { nombre: linda(nombre), presenta: !!seguro } : {};
+}
+
 const enTiendas = (n) => (n === 1 ? "en 1 tienda" : `en ${n} tiendas`);
 // Olfita es la inspectora de precios y Lupi, su lupa. Las frases rotan para que no suene siempre igual.
 const rotar = (persona, frases) => frases[(persona.turno || 0) % frases.length];
-const encontre = (p, persona) => `${rotar(persona, ["¡Encontré el rastro! 🔍", "¡Lo tengo! 🔍", "Lupi dio con una pista 🔍"])}\n*${p.nombre}* está ${enTiendas(p.tiendas)}${p.gancho ? `, *${p.gancho}*` : ""}.`;
+const con = (nombre) => (nombre ? `, ${nombre.split(" ")[0]}` : "");
+const encontre = (p, persona, nombre) => `${rotar(persona, [`¡Lo encontré${con(nombre)}! 🔍`, `¡Encontré el rastro${con(nombre)}! 🔍`, `Lupi dio con una pista${con(nombre)} 🔍`])}\n*${p.nombre}* está ${enTiendas(p.tiendas)}${p.gancho ? `, *${p.gancho}* con crédito de la tienda` : ""}.`;
 const PRUEBAS = ["Acá están las pruebas 🔍", "Caso resuelto. Las pruebas 🔍", "Esto es lo que encontré 🔍"];
 
 // Sale antes del resultado, solo en la primera búsqueda de cada charla: cada mensaje gasta del tope gratis del mes.
-export const anuncio = (persona) => (persona.nueva
-  ? "¡Hola! Soy Olfita 🐾, la inspectora de precios de Chetek. Ya salgo a olfatear las tiendas con Lupi, mi lupa…"
-  : rotar(persona, ["¡Un caso nuevo! Ya salgo a olfatear las tiendas con Lupi… 🐾", "¡Qué bueno verte de nuevo! Agarro a Lupi y salgo a olfatear… 🐾", "Nariz lista, lupa lista. Salgo a olfatear las tiendas… 🐾"]));
+const anuncio = (persona, nombre) => rotar(persona, [`¡Un caso nuevo${con(nombre)}! Ya salgo a olfatear las tiendas con Lupi… 🐾`, `¡Qué bueno verte de nuevo${con(nombre)}! Agarro a Lupi y salgo a olfatear… 🐾`, `Nariz lista, lupa lista${con(nombre)}. Salgo a olfatear las tiendas… 🐾`]);
 
-const pedirPermiso = (p, persona) => `${encontre(p, persona)}
+// Sin nombre no se abre el caso (decisión del dueño, 29/12/2026). Nunca dos veces seguidas la misma frase.
+const SIN_NOMBRE = ["🐾 Uy, sin nombre no me dejan abrir el caso: cada uno tiene que estar asignado a alguien. Con tu nombre de pila alcanza. ¿Cómo te anoto?",
+  "Te guardo el caso en el cajón 📁 Cuando quieras que lo abra, escribime un nombre o un apodo, por ejemplo: *Soy Marta*",
+  "Lupi ya está lista 🔍 Solo falta un nombre o un apodo para abrir el caso.", "El caso sigue en el cajón 📁 Con un nombre o un apodo lo abro y salgo a olfatear."];
+const sinNombre = (veces) => SIN_NOMBRE[veces < 2 ? veces : 2 + (veces % 2)];
 
-${p.tiendas > 1 ? "¿Te cuento en cuáles?" : "¿Te cuento en cuál y a qué precio?"} Es gratis. Decime cómo te llamás, por ejemplo: *Sí, soy Marta*
+const pedirPermiso = (p, persona, nombre) => `${encontre(p, persona, nombre)}
+
+${p.tiendas > 1 ? "¿Te muestro dónde?" : "¿Te muestro dónde y a qué precio?"} Es gratis: respondé *SÍ*
 
 _Con tu sí, Chetek guarda tu nombre, tu número y lo que mirás, y Chetek y su grupo pueden ofrecerte sus servicios a este número. Lo frenás cuando quieras con BAJA. ${WEB}/privacidad_`;
 
 /**
  * Decide qué contestar.
- * msg: { tipo, texto }. persona: { celular, registrada, estado, nueva }. deps: { buscar(texto, conIA), producto(id) }.
- * persona.turno: cuántas respuestas lleva en el día. Devuelve { texto, estado, busco } (busco: fue una búsqueda) y, según el caso: registrar {nombre, producto}, vista (producto), aviso (para la planilla), borrar, baja.
+ * msg: { tipo, texto }. persona: { celular, registrada, nombre, estado, nueva, otraCharla }. deps: { buscar(texto, conIA), producto(id) }.
+ * persona.turno: cuántas respuestas lleva en el día. Devuelve { texto, estado, previo } (previo: un mensaje que sale antes) y, según el caso: registrar {nombre, producto}, vista (producto), aviso (para la planilla), borrar, baja.
  */
 export async function responder(msg, persona, deps) {
   const e = persona.estado || {}, saludo = persona.nueva ? "¡Hola! Soy Olfita 🐾, la inspectora de precios de Chetek.\n\n" : "";
+  const quien = { nombre: e.nombre }; // el nombre del caso: queda solo en el chat hasta que dé permiso
   const di = (texto, estado = e, mas = {}) => ({ texto: saludo + texto, estado, ...mas });
   if (msg.tipo !== "text") return di("Tengo buen olfato, pero por ahora solo puedo leer. Escribime qué producto buscás y salgo a investigar.");
   const crudo = String(msg.texto || "").trim().slice(0, 500), n = normal(crudo);
@@ -93,34 +108,62 @@ export async function responder(msg, persona, deps) {
     if (r.si && !r.nombre) return di("Listo, le paso tu pedido. ¿Buscamos otra cosa?", { ultimo: e.ultimo }, { aviso: `PIDE QUE LO CONTACTEN: ${e.ultimo}` });
   }
 
-  const mostrar = async (id) => {
+  const mostrar = async (id, q = quien) => {
     const p = await deps.producto(id);
     if (!p) return di("Se actualizaron los precios mientras charlábamos. Escribime de nuevo qué producto buscás.", {});
     if (persona.registrada) return di(`${rotar(persona, PRUEBAS)}\n\n${p.resumen}`, { ultimo: p.nombre, id: p.id }, { vista: p });
     // La planilla solo acepta celulares de Paraguay, igual que el formulario de la web.
-    if (sinNumero) return di(`${encontre(p, persona)} Tu WhatsApp no me muestra tu número, así que para ver las tiendas, gratis, entrá a ${WEB}`, {});
-    if (!/^5959\d{8}$/.test(persona.celular)) return di(`${encontre(p, persona)} Por ahora muestro las tiendas solo a celulares de Paraguay.`, {});
-    return di(pedirPermiso(p, persona), { espera: true, producto: p.id });
+    if (sinNumero) return di(`${encontre(p, persona, q.nombre)} Tu WhatsApp no me muestra tu número, así que para ver las tiendas, gratis, entrá a ${WEB}`, q);
+    if (!/^5959\d{8}$/.test(persona.celular)) return di(`${encontre(p, persona, q.nombre)} Por ahora muestro las tiendas solo a celulares de Paraguay.`, q);
+    return di(pedirPermiso(p, persona, q.nombre), { ...q, espera: true, producto: p.id });
   };
 
+  // Algo que parece un nombre puede ser otra búsqueda ("samsung"): se mira antes de tomarlo como nombre.
+  // Es una marca o un tipo de producto si está entre las dos primeras palabras ("TV Samsung") de la mayoría de
+  // lo encontrado; "Rosa" es un color: aparece ahí en alguna plancha suelta, no en la mayoría.
+  const esBusqueda = async (nombre) => {
+    const otra = await deps.buscar(nombre, false);
+    const primeras = otra?.exacto ? otra.filas.map((f) => normal(f.nombre).split(" ").slice(0, 2)) : [];
+    const esProducto = (x) => primeras.filter((dos) => dos.includes(x) || dos.includes(x.replace(/e?s$/, "")) || dos.includes(x.replace(/s$/, ""))).length * 2 > primeras.length;
+    return normal(nombre).split(" ").some((x) => x && esProducto(x));
+  };
+
+  const listar = (caso, q = quien) => {
+    const lista = caso.filas.map((f, i) => `${i + 1}. ${f.nombre} · ${enTiendas(f.tiendas)}${f.gancho ? " · " + f.gancho : ""}`).join("\n");
+    return di(`${caso.titulo}\n\n${lista}\n\nLas cuotas son con crédito de la tienda. ¿Cuál investigo? Respondé con el número${caso.hayMas ? ", o decime la marca, el tamaño o cuánto querés pagar por mes" : ""}.`,
+      { ...q, ultimo: e.ultimo, id: e.id, opciones: caso.filas.map((f) => f.id) });
+  };
+
+  // Contesta a "¿A nombre de quién lo anoto?". El caso queda guardado: con un nombre se abre cuando quiera.
+  if (e.caso && !persona.registrada) {
+    const esperar = (texto) => di(texto, { caso: { ...e.caso, veces: (e.caso.veces || 0) + 1 } });
+    const r = leerNombre(crudo);
+    if (r.nombre && (r.presenta || !(await esBusqueda(r.nombre)))) {
+      const q = { nombre: r.nombre }, previo = `Caso asignado a *${r.nombre}* 🔎 Me voy a olfatear las tiendas, ya vuelvo…`;
+      if (e.caso.id) return { ...await mostrar(e.caso.id, q), previo };
+      // Se leen de nuevo: entre la pregunta y el nombre pudieron cambiar los precios.
+      const filas = (await Promise.all(e.caso.opciones.map((id) => deps.producto(id)))).filter(Boolean);
+      return filas.length ? { ...listar({ ...e.caso, filas }, q), previo } : di("Se actualizaron los precios mientras charlábamos. Escribime de nuevo qué producto buscás.", q);
+    }
+    if (/\b(para|por) que\b|\bporque\b/.test(n) && !e.caso.explicado) {
+      return di("Cada caso va a nombre de quien lo pide, así sé a quién contarle lo que encontré. Alcanza con tu nombre de pila o un apodo, y queda solo en este chat. ¿A nombre de quién lo anoto?", { caso: { ...e.caso, explicado: true } });
+    }
+    if (/^(si+|dale|ok|okey|bueno|claro|hola|buenas|buen dia|buenos dias|buenas tardes|buenas noches|mio|a mi nombre|el mio)( olfita)?$/.test(n) && !e.caso.veces) return esperar("¿Y cómo te llamás? Con tu nombre de pila o un apodo abro el caso 📁");
+    const otra = /^\d{1,2}$|^no\b|^(nadie|anonimo|anonima|ninguno)$/.test(n) ? null : await deps.buscar(crudo, false);
+    if (!otra?.exacto || !otra.filas.length) return esperar(sinNombre(e.caso.veces || 0));
+  }
+
   if (e.espera && !persona.registrada) {
-    const r = leerPermiso(crudo), nombre = r.nombre || e.nombre, si = r.si || e.si;
+    const r = leerPermiso(crudo), nombre = r.nombre || e.nombre;
     if (r.no) return di(`Está bien, no guardo nada. Si después querés, podés mirar en ${WEB} 🐾`, {});
     if (r.si || r.nombre) {
-      // Algo que parece un nombre puede ser otra búsqueda ("samsung"): se mira antes de tomarlo como nombre.
-      // Es una marca o un tipo de producto si está entre las dos primeras palabras ("TV Samsung") de la mayoría de
-      // lo encontrado; "Rosa" es un color: aparece ahí en alguna plancha suelta, no en la mayoría.
-      const otra = r.nombre && !r.presenta ? await deps.buscar(r.nombre, false) : null;
-      const primeras = otra?.exacto ? otra.filas.map((f) => normal(f.nombre).split(" ").slice(0, 2)) : [];
-      const esProducto = (x) => primeras.filter((dos) => dos.includes(x) || dos.includes(x.replace(/e?s$/, "")) || dos.includes(x.replace(/s$/, ""))).length * 2 > primeras.length;
-      if (!normal(r.nombre).split(" ").some((x) => x && esProducto(x))) {
-        if (si && nombre) {
+      if (!r.nombre || r.presenta || !(await esBusqueda(r.nombre))) {
+        if (r.si) {
           const p = await deps.producto(e.producto);
           const cuerpo = p ? p.resumen : "Ya está. Escribime de nuevo qué producto buscás y te muestro las tiendas.";
-          return di(`¡Gracias, ${nombre}! ${p ? "Acá están las pruebas 🔍" : ""}\n\n${cuerpo}`, p ? { ultimo: p.nombre, id: p.id } : {}, { registrar: { nombre, producto: p ? p.nombre : "" } });
+          return di(`¡Gracias${con(nombre)}! ${p ? "Acá están las pruebas 🔍" : ""}\n\n${cuerpo}`, p ? { ultimo: p.nombre, id: p.id } : {}, { registrar: { nombre, producto: p ? p.nombre : "" } });
         }
-        if (si) return di("¡Gracias! ¿Cómo te llamás?", { ...e, si: true });
-        return di(`¡Hola, ${nombre}! Me falta tu permiso para guardar tus datos y mostrarte las tiendas. ¿Aceptás? Respondé "Sí" o "No".`, { ...e, nombre });
+        return di(`¡Hola${con(nombre)}! Me falta tu permiso para guardar tus datos y mostrarte las tiendas. ¿Aceptás? Respondé "Sí" o "No".`, { ...e, nombre });
       }
     }
   }
@@ -137,7 +180,7 @@ export async function responder(msg, persona, deps) {
   }
   // Un número suelto o un "no" sin nada que elegir no es una búsqueda.
   if (/^\d{1,2}$/.test(n)) {
-    return e.espera && !persona.registrada ? di('Para mostrarte las tiendas me falta tu nombre y tu permiso. Respondé, por ejemplo: "Sí, soy Marta". O escribime otro producto.')
+    return e.espera && !persona.registrada ? di("Para mostrarte las tiendas me falta tu permiso. Respondé *SÍ*, o escribime otro producto.")
       : di("Contame qué producto buscás y salgo a olfatear las tiendas.");
   }
   if (/^no( no)*( gracias| por ahora| muchas gracias| ninguna| ninguno| nada| nada mas)*$/.test(n)) return di("Está bien. Cuando tengas otro caso, escribime 🐾");
@@ -145,7 +188,11 @@ export async function responder(msg, persona, deps) {
     return di(rotar(persona, ["¡De nada! Si ves otro precio sospechoso, escribime 🐾", "¡Para eso está mi nariz! Cuando tengas otro caso, escribime 🐾"]));
   }
 
-  const r = await deps.buscar(crudo, true);
+  // "Hola, soy Marta y busco una heladera": ya dio el nombre, no se le pregunta.
+  const junto = !persona.registrada && /^(?:(?:hola|buenas|buen d[ií]a|buenas tardes|buenas noches)[\s,.!]*)?(?:soy|me llamo|mi nombre es)\s+(.+?)(?:\s*[,.;]\s*|\s+)(?:y\s+)?((?:busco|estoy buscando|ando buscando|quiero|quisiera|necesito)\s.+)$/iu.exec(crudo);
+  if (junto && esNombre(junto[1])) quien.nombre = linda(junto[1]); else if (junto) junto.length = 0;
+
+  const r = await deps.buscar(junto?.[2] || crudo, true);
   if (r.vacio) {
     return di(persona.nueva ? "Contame qué querés comprar y salgo a olfatear las tiendas con Lupi, mi lupa."
       : '¿Qué investigamos hoy? Contame qué producto buscás, por ejemplo: "heladera Whirlpool" o "celular hasta 100 mil por mes".');
@@ -155,9 +202,14 @@ export async function responder(msg, persona, deps) {
     return di(r.tope ? `No encontré el rastro por ${gs(r.tope.monto)}${r.tope.por === "cuota" ? " por mes" : " al contado"}. ¿Probamos con un poco más, o con otra marca?`
       : 'Esta vez no encontré el rastro 🐾 Yo investigo precios de celulares, electrodomésticos, muebles, sommiers y motos. Probá con la marca o el modelo, por ejemplo: "Samsung A17".');
   }
-  if (r.filas.length === 1 && r.exacto) return { ...(await mostrar(r.filas[0].id)), busco: true };
-  const lista = r.filas.map((f, i) => `${i + 1}. ${f.nombre} · ${enTiendas(f.tiendas)}${f.gancho ? " · " + f.gancho : ""}`).join("\n");
+  const directo = r.filas.length === 1 && r.exacto ? r.filas[0].id : null;
   const hayMas = r.total > r.filas.length;
   const titulo = r.exacto ? (hayMas ? `Encontré ${r.total} pistas. Empiezo por estas:` : "Encontré estas pistas:") : "Justo eso no lo encontré, pero seguí el rastro y di con esto:";
-  return di(`${titulo}\n\n${lista}\n\n¿Cuál investigo? Respondé con el número${hayMas ? ", o decime la marca, el tamaño o cuánto querés pagar por mes" : ""}.`, { ultimo: e.ultimo, id: e.id, opciones: r.filas.map((f) => f.id) }, { busco: true });
+
+  // Primero, a nombre de quién va el caso.
+  if (!persona.registrada && !quien.nombre) {
+    return di(`🐾 ${e.caso ? "Cambio el caso por este otro." : "¡Caso abierto!"} ¿A nombre de quién lo anoto?`, { caso: directo ? { id: directo } : { titulo, hayMas, opciones: r.filas.map((f) => f.id) } });
+  }
+  const res = directo ? await mostrar(directo) : listar({ titulo, hayMas, filas: r.filas });
+  return persona.otraCharla ? { ...res, previo: `${saludo}${anuncio(persona, persona.nombre || quien.nombre)}` } : res;
 }

@@ -10,6 +10,9 @@ Copiar `comparacion.csv`, `exclusivas.csv` e `info.json` de la rama `datos` (`re
 - `esquema.sql`: tablas de personas, mensajes y uso.
 - `src/buscar.js` busca, `src/charla.js` decide qué contestar, `src/ia.js` ayuda a entender el pedido, `src/index.js` recibe y envía.
 
+## La charla
+Producto, nombre ("¿A nombre de quién lo anoto?"), aviso de que sale a olfatear, precio sin la tienda, "sí" al permiso, tiendas. Sin nombre o apodo no se abre el caso; queda guardado y se retoma con el nombre. El nombre pasa a la planilla recién con el "sí". Una charla completa gasta de 4 a 5 de las 1.000 respuestas gratis por mes.
+
 ## Precios
 `precios-olfita.yml` corre después de cada "Recolección semanal" y le manda a Olfita los precios publicados (`subir_precios.mjs`). No usa claves: GitHub firma el pedido y `src/precios.js` comprueba que venga de ese programa, en este repositorio y en `main`. Si llega a medias, quedan los anteriores.
 

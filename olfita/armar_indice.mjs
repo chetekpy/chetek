@@ -66,8 +66,8 @@ export function resumen(p, D, fecha, atrasadas = {}) {
   // Van juntas solo si es la misma tienda y ninguna otra empata en la cuota ni en el contado.
   const juntas = g.oferta === c && dondeCuota(p) === c.tiendaNombre && p.dondeContado === c.tiendaNombre;
   const partes = [`*${p.nombre}*`];
-  if (juntas) partes.push(bloque(`Cuota más baja: *${g.n} × ${gs(g.monto)}*\nY más barato al contado: *${gs(c.contado)}*`, c.tiendaNombre, c));
-  else partes.push(bloque(`Cuota más baja: *${g.n} × ${gs(g.monto)}*`, dondeCuota(p), g.oferta), bloque(`Más barato al contado: *${gs(c.contado)}*`, p.dondeContado, c));
+  if (juntas) partes.push(bloque(`Cuota más baja, con crédito de la tienda: *${g.n} × ${gs(g.monto)}*\nY más barato al contado: *${gs(c.contado)}*`, c.tiendaNombre, c));
+  else partes.push(bloque(`Cuota más baja, con crédito de la tienda: *${g.n} × ${gs(g.monto)}*`, dondeCuota(p), g.oferta), bloque(`Más barato al contado: *${gs(c.contado)}*`, p.dondeContado, c));
   const otras = p.ofertas.filter((o) => o !== g.oferta && o !== c && !o.sinStock).slice(0, 3);
   if (otras.length) partes.push("También:\n" + otras.map((o) => `• ${renglon(o, D)}`).join("\n"));
   const faltan = p.ofertas.length - otras.length - (g.oferta === c ? 1 : 2);
@@ -81,7 +81,7 @@ export function detalle(p, D, fecha, atrasadas = {}) {
   const linea = (o, i, conEnlace) => `${i + 1}. ${renglon(o, D)}${conEnlace && o.url ? "\n" + o.url : ""}`;
   const arriba = [`*${p.nombre}*`];
   if (!p.unica && p.cuotaGancho) {
-    arriba.push(`Cuota más baja: ${p.cuotaGancho.n} × ${gs(p.cuotaGancho.monto)} en ${dondeCuota(p)}`);
+    arriba.push(`Cuota más baja, con crédito de la tienda: ${p.cuotaGancho.n} × ${gs(p.cuotaGancho.monto)} en ${dondeCuota(p)}`);
   }
   if (!p.unica && !p.conStock && !p.cuotaGancho) arriba.push("Por ahora no hay stock en ninguna tienda.");
   else if (!p.unica && p.conStock) arriba.push(`Más barato al contado: ${gs(p.mejorContado.contado)} en ${p.dondeContado}`);

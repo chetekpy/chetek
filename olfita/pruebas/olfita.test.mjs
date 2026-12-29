@@ -8,7 +8,7 @@ import { DatabaseSync } from "node:sqlite";
 import { leerWeb, armarFilas, armarSQL, detalle, gancho } from "../armar_indice.mjs";
 import { lotes } from "../subir_precios.mjs";
 import { buscar, palabras, tope } from "../src/buscar.js";
-import { leerPermiso } from "../src/charla.js";
+import { leerPermiso, leerNombre } from "../src/charla.js";
 import olfita from "../src/index.js";
 import { PEDIDOS } from "./pedidos.mjs";
 
@@ -93,18 +93,21 @@ test("30 pedidos reales encuentran lo que corresponde, sin IA", async () => {
 test("una charla completa: muestra la cuota sin la tienda, pide permiso, registra y compara", async () => {
   const p = web.productos.find((x) => !x.unica && x.cuotaGancho && x.ofertas.length >= 5);
   let r = await mandar(`Hola Olfita, busco ${p.nombre}`);
-  assert.equal(enviados.length, 2); // avisa que sale a olfatear y después trae el resultado
-  assert.match(enviados[0].text.body, /^¡Hola! Soy Olfita 🐾.*olfatear/);
-  assert.doesNotMatch(r.texto, /¡Hola!/);
-  assert.equal(sqlite.prepare("SELECT respuestas FROM uso").get().respuestas, 2);
+  assert.equal(enviados.length, 1);
+  assert.match(r.texto, /^¡Hola! Soy Olfita 🐾[\s\S]*¿A nombre de quién lo anoto\?$/);
+  r = await mandar("Marta");
+  assert.equal(enviados.length, 3); // avisa que sale a olfatear y después trae el resultado
+  assert.match(enviados[1].text.body, /^Caso asignado a \*Marta\*.*olfatear/);
+  assert.equal(registros().length, 0);
+  assert.equal(sqlite.prepare("SELECT respuestas FROM uso").get().respuestas, 3);
   assert.doesNotMatch(r.texto, /asistente|virtual/i);
   if (/Respondé con el número/.test(r.texto)) r = await mandar("1");
   assert.match(r.texto, /Es gratis[\s\S]*guarda tu nombre, tu número y lo que mirás[\s\S]*Chetek y su grupo[\s\S]*BAJA[\s\S]*privacidad/);
   for (const t of TIENDAS()) assert.ok(!r.texto.includes(t), `Mostró la tienda ${t} sin registro`);
   assert.equal(registros().length, 0);
   r = await mandar("si, soy marta gómez");
-  assert.match(r.texto, /^¡Gracias, Marta Gómez!/);
-  assert.match(r.texto, /Cuota más baja: \*.*\nY? ?|Más barato al contado: \*/);
+  assert.match(r.texto, /^¡Gracias, Marta!/);
+  assert.match(r.texto, /Cuota más baja, con crédito de la tienda: \*.*\nY? ?|Más barato al contado: \*/);
   assert.ok(r.texto.length < 900, `Resumen largo: ${r.texto.length}`);
   assert.match(r.texto, /\*TODAS\*/);
   const todas = (await mandar("Todas")).texto;
@@ -126,11 +129,12 @@ test("solo un sí claro es permiso", () => {
 async function hastaPermiso(de = YO) {
   const p = web.productos.find((x) => !x.unica && x.cuotaGancho && x.ofertas.length >= 5);
   let r = await mandar(`busco ${p.nombre}`, { de });
+  if (/A nombre de quién/.test(r.texto)) r = await mandar("Marta", { de });
   if (/Respondé con el número/.test(r.texto)) r = await mandar("1", { de });
   return r;
 }
 
-test("sin permiso no se registra: no, nombre solo, sí sin nombre", async () => {
+test("sin permiso no se registra: ni con el nombre del caso ni con un no", async () => {
   await hastaPermiso();
   assert.match((await mandar("Marta")).texto, /Me falta tu permiso/);
   assert.equal(registros().length, 0);
@@ -138,11 +142,39 @@ test("sin permiso no se registra: no, nombre solo, sí sin nombre", async () => 
   assert.equal(registros().length, 1);
   await hastaPermiso("595971000001");
   assert.match((await mandar("no gracias", { de: "595971000001" })).texto, /no guardo nada/);
+  assert.doesNotMatch(sqlite.prepare("SELECT estado FROM personas WHERE celular = '595971000001'").get().estado || "", /Marta/);
   await hastaPermiso("595971000002");
-  assert.match((await mandar("si", { de: "595971000002" })).texto, /¿Cómo te llamás\?/);
-  assert.equal(registros().length, 1);
-  assert.match((await mandar("pedro", { de: "595971000002" })).texto, /¡Gracias, Pedro!/);
+  assert.match((await mandar("si, soy pedro", { de: "595971000002" })).texto, /¡Gracias, Pedro!/);
   assert.equal(registros().length, 2);
+});
+
+test("sin nombre no hay caso: lo explica, no repite la frase, no se traba y se retoma con el nombre", async () => {
+  await mandar("samsung a17 128gb");
+  const dichas = [];
+  for (const t of ["no", "no quiero decir mi nombre", "anonimo", "para que?", "2", "no", "hola"]) {
+    const { texto } = await mandar(t);
+    assert.match(texto, /nombre|apodo/, t);
+    assert.doesNotMatch(texto, /Gs\./, t);
+    assert.notEqual(texto, dichas.at(-1), t);
+    dichas.push(texto);
+  }
+  assert.match(dichas[0], /sin nombre no me dejan abrir el caso/);
+  assert.match((await mandar("flaca")).texto, /A17/);
+  assert.match((await mandar("si")).texto, /¡Gracias, Flaca!/);
+  const de = "595971000011";
+  await mandar("samsung a17 128gb", { de });
+  assert.match((await mandar("BAJA", { de })).texto, /no te van a contactar más/);
+  const otro = "595971000012";
+  await mandar("samsung a17 128gb", { de: otro });
+  assert.match((await mandar("heladera whirlpool", { de: otro })).texto, /Cambio el caso[\s\S]*A nombre de quién/);
+  assert.match((await mandar("a nombre de Rosa, gracias", { de: otro })).texto, /Heladera Whirlpool/);
+  const r = await mandar("Hola, soy Marta y busco samsung a17 128gb", { de: "595971000013" });
+  assert.match(r.texto, /Marta[\s\S]*A17[\s\S]*respondé \*SÍ\*/);
+});
+
+test("qué cuenta como nombre", () => {
+  for (const [t, n] of [["Marta", "Marta"], ["soy marta", "Marta"], ["a nombre de Marta Gómez", "Marta Gómez"], ["Marta, gracias", "Marta"], ["hola, me llamo Ana María", "Ana María"], ["es para Titi", "Titi"], ["Ña Chola", "Ña Chola"], ["Marta 😊", "Marta"]]) assert.equal(leerNombre(t).nombre, n, t);
+  for (const t of ["hola", "buenas tardes", "baja", "no", "nadie", "chau", "2", "¿para qué?", "cuanto sale"]) assert.equal(leerNombre(t).nombre, undefined, t);
 });
 
 test("en vez del permiso, otra búsqueda", async () => {
@@ -215,7 +247,8 @@ test("IA: ayuda si anda, no molesta si se cae, y nunca se muestra lo que dice", 
   env.MODELO_IA = "m";
   const pedido = "nesesito una maquina que lave ropa sola";
   env.AI = { run: async () => ({ response: '{"busca":"lavarropas"}' }) };
-  assert.match((await mandar(pedido)).texto, /di con esto/);
+  await mandar(pedido);
+  assert.match((await mandar("Marta")).texto, /di con esto/);
   env.AI = { run: async () => { throw new Error("se acabó lo gratis"); } };
   assert.ok((await mandar(pedido)).texto);
   env.AI = { run: async () => ({ response: "El Samsung sale Gs. 5" }) };
@@ -252,14 +285,14 @@ test("que la contacten: solo si lo pide, con un sí aparte, y apagado hasta defi
 
 test("lo que falló en el ensayo del 26/12: Rosa es un nombre, y un número o un no sueltos no son una búsqueda", async () => {
   await hastaPermiso();
-  assert.match((await mandar("2")).texto, /me falta tu nombre y tu permiso/);
+  assert.match((await mandar("2")).texto, /me falta tu permiso/);
   assert.match((await mandar("dale, rosa")).texto, /¡Gracias, Rosa!/);
   await hastaPermiso("595971000007");
   assert.doesNotMatch((await mandar("si, samsung", { de: "595971000007" })).texto, /Gracias/);
   await hastaPermiso("595971000009");
   assert.doesNotMatch((await mandar("planchas", { de: "595971000009" })).texto, /¡Hola, Planchas/);
   assert.equal(registros().length, 1);
-  await mandar("heladeras", { de: "595971000008" });
+  await mandar("heladeras", { de: "595971000008" }); await mandar("Ana", { de: "595971000008" });
   assert.match((await mandar("no gracias", { de: "595971000008" })).texto, /Está bien/);
   assert.match((await mandar("cuanto es el envio a encarnacion?", { de: "595971000008" })).texto, /Eso no lo sé/);
 });
@@ -288,7 +321,7 @@ test("la tienda que publica solo cuotas: nunca un contado inventado, compite por
   const otra = o({ tienda: "alex", tiendaNombre: "Alex", contado: 900000, cuota: "24 x Gs. 50.000", valeCuota: true, vale: true });
   const p = { id: "gx", nombre: "Prueba X", categoria: "celulares", texto: "prueba x", conStock: true, ofertas: [otra, tigo], mejorContado: otra, dondeContado: "Alex", desde: 900000, cuotaGancho: { n: 24, monto: 50000, oferta: otra } };
   const t = detalle(p, D, "2026-12-29", { tigo: "2026-12-28" });
-  assert.match(t, /Cuota más baja: 24 × Gs\. 50\.000 en Alex y Tigo/);
+  assert.match(t, /Cuota más baja, con crédito de la tienda: 24 × Gs\. 50\.000 en Alex y Tigo/);
   assert.match(t, /2\. \*Tigo\*: no publica el contado · 24 × Gs\. 50\.000/);
   assert.match(t, /Precios del 29\/12\. Tigo, al 28\/12\./);
   // La única disponible es la que no publica contado.
