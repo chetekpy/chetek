@@ -54,3 +54,14 @@ def test_error_no_frena(tmp_path):
         raise RuntimeError("sin red")
     (tmp_path / "data").mkdir()
     assert m.completar(tmp_path / "data", tmp_path / "previas", ["wilmar"], falla) == {}
+
+
+def test_artefactos_va_de_la_lectura_mas_nueva_a_la_mas_vieja(monkeypatch):
+    import json
+    from datetime import datetime, timedelta, timezone
+    from types import SimpleNamespace
+    from herramientas import completar_tiendas as c
+    hora = lambda h: (datetime.now(timezone.utc) - timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    lista = [{"id": 9, "expired": False, "created_at": hora(3)}, {"id": 5, "expired": False, "created_at": hora(1)}]
+    monkeypatch.setattr(c.subprocess, "run", lambda *a, **k: SimpleNamespace(stdout=json.dumps({"artifacts": lista})))
+    assert [a["id"] for a in c.artefactos("claro")] == [5, 9]

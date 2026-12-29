@@ -43,7 +43,9 @@ def artefactos(tienda: str) -> list[dict]:
     r = subprocess.run(["gh", "api", f"repos/{REPO}/actions/artifacts?name=db-{tienda}&per_page=8"],
                        capture_output=True, check=True, timeout=60)
     desde = (datetime.now(timezone.utc) - timedelta(days=DIAS)).isoformat()
-    return [a for a in json.loads(r.stdout)["artifacts"] if not a["expired"] and a["created_at"] >= desde]
+    hay = [a for a in json.loads(r.stdout)["artifacts"] if not a["expired"] and a["created_at"] >= desde]
+    # GitHub los ordena por número, que no siempre sigue la hora: con Claro quedó primero la lectura vieja (29/12/2026)
+    return sorted(hay, key=lambda a: a["created_at"], reverse=True)
 
 
 def bajar(artefacto: dict, tienda: str, carpeta: Path) -> Path:
