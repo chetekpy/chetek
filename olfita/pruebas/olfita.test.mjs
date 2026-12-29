@@ -102,7 +102,7 @@ test("una charla completa: muestra la cuota sin la tienda, pide permiso, registr
   assert.equal(sqlite.prepare("SELECT respuestas FROM uso").get().respuestas, 3);
   assert.doesNotMatch(r.texto, /asistente|virtual/i);
   if (/Respondé con el número/.test(r.texto)) r = await mandar("1");
-  assert.match(r.texto, /Es gratis[\s\S]*guarda tu nombre, tu número y lo que mirás[\s\S]*Chetek y su grupo[\s\S]*BAJA[\s\S]*privacidad/);
+  assert.match(r.texto, /Es gratis[\s\S]*aceptás la política de privacidad y que Chetek y su grupo te ofrezcan sus servicios: \S*privacidad/);
   for (const t of TIENDAS()) assert.ok(!r.texto.includes(t), `Mostró la tienda ${t} sin registro`);
   assert.equal(registros().length, 0);
   r = await mandar("si, soy marta gómez");

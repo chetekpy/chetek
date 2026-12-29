@@ -54,7 +54,7 @@ const pedirPermiso = (p, persona, nombre) => `${encontre(p, persona, nombre)}
 
 ${p.tiendas > 1 ? "¿Te muestro dónde?" : "¿Te muestro dónde y a qué precio?"} Es gratis: respondé *SÍ*
 
-_Con tu sí, Chetek guarda tu nombre, tu número y lo que mirás, y Chetek y su grupo pueden ofrecerte sus servicios a este número. Lo frenás cuando quieras con BAJA. ${WEB}/privacidad_`;
+_Con tu sí aceptás la política de privacidad y que Chetek y su grupo te ofrezcan sus servicios: ${WEB}/privacidad_`;
 
 /**
  * Decide qué contestar.
