@@ -2,10 +2,11 @@
 // Antes: copiar comparacion.csv, exclusivas.csv e info.json de la rama datos (reporte/) a datos-prueba/.
 import { test, before, beforeEach } from "node:test";
 import assert from "node:assert/strict";
-import { createHmac } from "node:crypto";
+import { createHmac, createSign, generateKeyPairSync } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import { leerWeb, armarSQL, detalle, gancho } from "../armar_indice.mjs";
+import { leerWeb, armarFilas, armarSQL, detalle, gancho } from "../armar_indice.mjs";
+import { lotes } from "../subir_precios.mjs";
 import { buscar, palabras, tope } from "../src/buscar.js";
 import { leerPermiso } from "../src/charla.js";
 import olfita from "../src/index.js";
@@ -290,4 +291,29 @@ test("la tienda que publica solo cuotas: nunca un contado inventado, compite por
   const db = new DatabaseSync(":memory:");
   db.exec(armarSQL({ D, productos: [sola], fecha: "2026-12-29", atrasadas: {} }));
   assert.equal(db.prepare("SELECT contado FROM productos").get().contado, null);
+});
+
+test("carga automática de precios: solo desde nuestro GitHub, completa o nada", async () => {
+  const { privateKey, publicKey } = generateKeyPairSync("rsa", { modulusLength: 2048 }), otra = generateKeyPairSync("rsa", { modulusLength: 2048 }).privateKey;
+  const b = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+  const bueno = { iss: "https://token.actions.githubusercontent.com", aud: "olfita", repository: "chetekpy/chetek", ref: "refs/heads/main",
+    workflow_ref: "chetekpy/chetek/.github/workflows/precios-olfita.yml@refs/heads/main", nbf: Date.now() / 1000 - 5, exp: Date.now() / 1000 + 300 };
+  const firmar = (mas = {}, clave = privateKey) => { const c = `${b({ alg: "RS256", kid: "k1" })}.${b({ ...bueno, ...mas })}`; return `${c}.${createSign("RSA-SHA256").update(c).sign(clave, "base64url")}`; };
+  globalThis.fetch = async () => Response.json({ keys: [{ ...publicKey.export({ format: "jwk" }), kid: "k1" }] });
+  const pedir = async (consulta, body, token = firmar()) => {
+    const r = await olfita.fetch(new Request(`https://o.test/precios?${consulta}`, { method: "POST", body, headers: token ? { authorization: `Bearer ${token}` } : {} }), env, {});
+    return { estado: r.status, texto: await r.text() };
+  };
+  for (const malo of [null, "a.b.c", firmar({}, otra), firmar({ aud: "x" }), firmar({ repository: "otro/chetek" }), firmar({ ref: "refs/heads/x" }), firmar({ exp: 1 }), firmar({ workflow_ref: "chetekpy/chetek/.github/workflows/x.yml@refs/heads/main" })]) {
+    assert.equal((await pedir("paso=inicio", undefined, malo)).estado, 401);
+  }
+  const antes = sqlite.prepare("SELECT * FROM productos ORDER BY id").all(), filas = armarFilas(web), partes = lotes(filas);
+  assert.ok(partes.length > 1);
+  await pedir("paso=inicio"); await pedir("paso=lote", partes[0]);
+  assert.equal((await pedir(`paso=fin&filas=${filas.length}`)).estado, 409);
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM productos").get().n, antes.length);
+  await pedir("paso=inicio");
+  for (const l of partes) assert.equal((await pedir("paso=lote", l)).estado, 200);
+  assert.match((await pedir(`paso=fin&filas=${filas.length}`)).texto, new RegExp(`^${filas.length} productos$`));
+  assert.deepEqual(sqlite.prepare("SELECT * FROM productos ORDER BY id").all(), antes);
 });

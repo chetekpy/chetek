@@ -10,9 +10,13 @@ Copiar `comparacion.csv`, `exclusivas.csv` e `info.json` de la rama `datos` (`re
 - `esquema.sql`: tablas de personas, mensajes y uso.
 - `src/buscar.js` busca, `src/charla.js` decide qué contestar, `src/ia.js` ayuda a entender el pedido, `src/index.js` recibe y envía.
 
-## Falta para ponerlo en marcha (cada paso, con aprobación)
-1. Crear la base y el programa en Cloudflare; completar los `FALTA` de `wrangler.toml`.
-2. Cuenta de WhatsApp de Chetek en Meta, con el chip nuevo. Claves con `wrangler secret put`.
-3. Recargar los precios después de cada recolección (paso nuevo en `recoleccion-semanal.yml`, con una clave de Cloudflare en los secretos de GitHub).
-4. Volver a mirar el tiempo de proceso con WhatsApp real: el 21/12, en `olfita-prueba`, 2 ms normal y 6 a 9 ms el primer mensaje después de un rato sin uso (límite gratis: 10).
-5. Botón en la web y política de privacidad, versión 8.
+## Precios
+`precios-olfita.yml` corre después de cada "Recolección semanal" y le manda a Olfita los precios publicados (`subir_precios.mjs`). No usa claves: GitHub firma el pedido y `src/precios.js` comprueba que venga de ese programa, en este repositorio y en `main`. Si llega a medias, quedan los anteriores.
+
+## Estado (29/12/2026)
+Funcionando en Cloudflare con el WhatsApp de Chetek, sin anunciar. Claves con `wrangler secret put`; los `FALTA` de `wrangler.toml` se completan en un archivo local que no va a GitHub.
+Meta separa la cuenta de WhatsApp (el número) de la "cuenta de mensajes": el usuario del sistema necesita permiso en las dos, y la app se suscribe a la segunda.
+
+## Falta (cada paso, con aprobación)
+1. Mirar el tiempo de proceso con mensajes reales (límite gratis: 10 ms).
+2. Botón en la web y política de privacidad.

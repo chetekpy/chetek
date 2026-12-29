@@ -66,14 +66,18 @@ export function detalle(p, D, fecha, atrasadas = {}) {
   return corto;
 }
 
-export function armarSQL({ D, productos, fecha, atrasadas }) {
-  const t = (s) => "'" + String(s).replace(/'/g, "''") + "'";
-  const palabras = (s) => ` ${sinUnidades(normal(s).split(" ")).join(" ")} `;
-  const filas = productos.map((p) => "(" + [
-    t(p.id), t(p.nombre), t(p.categoria), p.ofertas.length, p.mejorContado.contado ?? "NULL",
-    p.cuotaGancho && !p.unica ? p.cuotaGancho.monto : "NULL",
-    t(gancho(p)), t(detalle(p, D, fecha, atrasadas)), t(palabras(p.nombre)), t(palabras(p.texto)),
-  ].join(",") + ")");
+const palabras = (s) => ` ${sinUnidades(normal(s).split(" ")).join(" ")} `;
+
+// Una fila por producto, en el orden de las columnas de la tabla productos.
+export const armarFilas = ({ D, productos, fecha, atrasadas }) => productos.map((p) => [
+  p.id, p.nombre, p.categoria, p.ofertas.length, p.mejorContado.contado ?? null,
+  p.cuotaGancho && !p.unica ? p.cuotaGancho.monto : null,
+  gancho(p), detalle(p, D, fecha, atrasadas), palabras(p.nombre), palabras(p.texto),
+]);
+
+export function armarSQL(datos) {
+  const t = (v) => (v === null ? "NULL" : typeof v === "number" ? v : "'" + String(v).replace(/'/g, "''") + "'");
+  const filas = armarFilas(datos).map((f) => `(${f.map(t).join(",")})`);
   const sql = [
     "DROP TABLE IF EXISTS productos_nuevos;",
     "CREATE TABLE productos_nuevos (id TEXT PRIMARY KEY, nombre TEXT, categoria TEXT, tiendas INTEGER, contado INTEGER, cuota INTEGER, gancho TEXT, detalle TEXT, pal_nombre TEXT, pal_texto TEXT) WITHOUT ROWID;",

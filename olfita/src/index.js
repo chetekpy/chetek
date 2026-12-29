@@ -3,6 +3,7 @@
 import { buscar, producto } from "./buscar.js";
 import { responder } from "./charla.js";
 import { interpretar } from "./ia.js";
+import { cargarPrecios } from "./precios.js";
 
 const DIA = 86400000;
 const hoy = (ahora) => new Date(ahora - 3 * 3600000).toISOString().slice(0, 10); // hora de Paraguay
@@ -103,6 +104,7 @@ export default {
       const u = await env.DB.prepare("SELECT respuestas FROM uso WHERE mes = ?").bind(hoy(Date.now()).slice(0, 7)).first();
       return Response.json({ abierto: (u?.respuestas || 0) < +env.TOPE_BOTON }, { headers: { "Access-Control-Allow-Origin": "https://chetekcompara.com", "Cache-Control": "public, max-age=300" } });
     }
+    if (url.pathname === "/precios" && req.method === "POST") return cargarPrecios(env, req, url);
     if (url.pathname !== "/whatsapp") return new Response("No encontrado", { status: 404 });
     if (req.method === "GET") {
       const q = url.searchParams;
