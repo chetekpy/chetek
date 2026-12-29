@@ -79,6 +79,7 @@ COLORES = {
     "starlight", "lavanda", "lavender", "mint", "cream", "graphite", "navy", "ocean", "icyblue",
     "cloud", "sky", "light", "dark", "oscuro", "claro", "morado", "cyan", "coral", "aqua", "jade",
     "obsidian", "glacier", "aurora", "ice", "sand", "beige", "marron", "cobre",
+    "burgundy", "glaciar", "mist", "olive", "pistacho", "purpura", "ultramar", "cielo", "night",  # 29/12/2026 (TecnoStore)
     "blanca", "negra", "roja", "amarilla", "plateada", "dorada", "rojo/negro", "gris/verde",
 }
 RUIDO = {

@@ -30,7 +30,8 @@ const HOJA_SALIDAS = "Salidas";
 const COLUMNAS_SALIDAS = ["Fecha", "Tienda", "Categoría", "Era la cuota más baja", "Era el contado más bajo", "Toques al enlace"];
 const TIENDAS_SALIDAS = ["bristol", "gonzalito", "alex", "electroban", "gonzalezgimenez", "olier", "suenolar", "koala", "nissei", "inverfin",
   "chacomer", "electrojet", "tupi", "electromax", "wilmar", "rubendario", "gohome", "bigcenter", "mecal", "universo", "pits", "visuar",
-  "centralshop", "hogarfeliz", "shoppingchina", "alemaniacell", "reimpex", "megaelectronicos"];
+  "centralshop", "hogarfeliz", "shoppingchina", "alemaniacell", "reimpex", "megaelectronicos",
+  "electrostock", "tecnostore"];
 const CATEGORIAS_SALIDAS = ["celulares", "televisores", "heladeras", "congeladores", "cocinas", "pequenos", "lavarropas", "aires", "motos",
   "sommiers", "muebles", "audio"];
 // "Seguir con Google": mismo ID de cliente que GOOGLE_CLIENT_ID en web/config.js.

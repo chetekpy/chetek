@@ -28,6 +28,8 @@ Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez
 - **Reimpex**: solo motos (Leopard, Maruti, QJMotor y Royal Enfield), en 30 o 37 cuotas propias. No informa stock. Las Royal Enfield piden una entrega mínima (de Gs. 5 a 20 millones) además de las cuotas: se guarda solo el contado, para no mostrar una cuota que no se puede comparar. Al 15/12/2026, ninguna otra tienda de Chetek vende estas marcas, así que salen en "Solo en 1 tienda".
 - **Visuar**: cuotas sin intereses con tarjeta de banco (como Nissei). Se guarda solo lo que está en stock.
 - **Shopping China**: solo precio al contado (las cuotas están en una imagen). Celulares, televisores, aires y audio.
+- **ElectroStock**: crédito propio, de 2 a 18 cuotas. Casi todas las categorías, menos motos. No informa stock.
+- **TecnoStore**: solo precio al contado (dice "hasta 24 cuotas", sin el monto). Celulares, televisores y audio; los seminuevos no se guardan.
 - **Tienda Móvil**: no se suma, porque tiene los mismos productos y precios que Visuar. **Credismart**: no publica precios.
 - **Universo**: no vende motos, y su sección de sommiers ya no existe. En la prueba del 01/12/2026 trajo 237 productos (celulares, televisores, heladeras y lavarropas), todos con cuotas propias.
 - **Mega Electrónicos** (agregada el 23/12/2026; entra cuando la computadora la lea por primera vez): precio al contado por

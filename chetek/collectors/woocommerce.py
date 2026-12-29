@@ -10,6 +10,13 @@ Wilmar Center (29/11/2026):
   más bajo que la ficha NO muestra (oferta programada), por eso no se usa.
 - No publica cuotas en la web (la compra es por pedido de WhatsApp): solo precio contado.
 - No vende motos ni sommiers, y los celulares están ocultos en la tienda online.
+
+TecnoStore (29/12/2026, la tienda está en /v2):
+- robots.txt permite leerla a los buscadores en general y prohíbe una lista de robots que entrenan inteligencia
+  artificial; ChetekBot no está en esa lista ni entrena nada.
+- Sus nombres no dicen el tipo ("SAMSUNG A17 128GB/4 NEGRO", "JBL GO 5"): se confía en la categoría de la tienda y se
+  sacan los accesorios. Los iPhone SEMINUEVO no se guardan: Chetek compara productos nuevos.
+- No publica el monto de las cuotas ("hasta 24 cuotas" con solicitud de crédito): solo contado.
 """
 from __future__ import annotations
 
@@ -35,13 +42,66 @@ CATEGORIAS_WOO = {
         "audio": [52, 653, 344, 570],  # parlantes y minicomponentes, auriculares, barras, portátiles (08/12/2026)
         "muebles": [22],  # Muebles (living, comedor, dormitorio, cocina), 30/11/2026
     },
+    "tecnostore": {  # 29/12/2026
+        "celulares": [424],
+        "televisores": [432, 554],
+        "pequenos": [578, 604],  # freidoras y aspiradoras
+        "aires": [613],
+        "audio": [436],
+    },
 }
 
 POR_PAGINA = 100
 
+# Usados: no se comparan con el producto nuevo
+USADO_RE = re.compile(r"\b(semi-?nuev[oa]|usad[oa]|reacondicionad[oa]|refurbished|swap|cpo|outlet)\b", re.I)
+_AUDIO = r"auricular(es)?|soundbar|parlantes?|buds"
+# Tiendas cuyo nombre no empieza con el tipo de producto: qué se saca de cada categoría
+SIN_TIPO = {
+    "tecnostore": {
+        "celulares": re.compile(rf"\b({_AUDIO}|fundas?|cargador(es)?|cables?|laminas?|smart ?watch|tablet|pad)\b", re.I),
+        "audio": re.compile(r"\b(microfonos?|cables?|fundas?|estuche|soporte|adaptador|echo show|pads?|ear ?pads?)\b", re.I),
+        "pequenos": re.compile(r"\b(balanzas?|cepillo|filtro|repuesto|accesorios?)\b", re.I),
+        "aires": re.compile(r"\b(soporte|control|kit)\b", re.I),
+    },
+}
+
+
+def _entra(p: dict, tienda: str, cat: str) -> bool:
+    """¿Es de verdad un producto de esa categoría? (las tiendas mezclan soportes, fundas, etc.)"""
+    slug, nombre = p.get("slug") or "", _texto(p.get("name", ""))
+    if slug.endswith("__trashed"):  # borrado en la tienda, pero la API lo sigue dando
+        return False
+    fuera = SIN_TIPO.get(tienda, {}).get(cat)
+    if fuera:
+        return not fuera.search(nombre) and not USADO_RE.search(nombre)
+    return bool(SLUG_CATEGORIAS[cat].match(slug))
+
 
 def _texto(s: str) -> str:
     return re.sub(r"\s+", " ", htmlmod.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
+
+
+_AURICULAR_JBL = re.compile(r"\b(tune|live|wave|endurance|sense|vibe|quantum|soundgear|beam|jr\d+\w*|t\d{3}\w*|airpods|solo \d)\b", re.I)
+_PARLANTE_JBL = re.compile(r"\b(party ?box|grip|flip|charge|xtreme|boombox|clip|pulse|go|play lamp)\b", re.I)
+
+
+def titulo_tecnostore(nombre: str, cat: str | None, slugs: set[str]) -> str:
+    """TecnoStore escribe a su manera; se deja como lo escriben las demás para poder comparar."""
+    t = re.sub(r"\*", "", nombre)
+    if cat == "celulares":
+        t = re.sub(r"\b(\d{2,4}GB)/(\d{1,2})\b", r"\2/\1", t)  # "128GB/4" -> "4/128GB"
+        # "homologado" es la garantía local; "c/chip+eSIM" es el modelo común (el que es solo eSIM dice "ESIM")
+        t = re.sub(r"\s*\bHOMOLOGADO\b|\s*\bC/CHIP ?\+ ?ESIM\b", "", t, flags=re.I)
+        t = re.sub(r"^PHONE\b", "IPHONE", t)
+    elif cat == "audio":
+        t = re.sub(r"\bPARTY BOX\b", "PARTYBOX", t, flags=re.I)
+        t = re.sub(r"\bJBL T(\d{3})", r"JBL TUNE \1", t, flags=re.I)
+        if not re.search(rf"\b({_AUDIO}|speaker|audifonos?|lentes)\b", t, re.I):
+            es_auricular = bool(_AURICULAR_JBL.search(t)) or not _PARLANTE_JBL.search(t) and "auriculares" in slugs
+            if es_auricular or "parlantes" in slugs or _PARLANTE_JBL.search(t):
+                t = ("AURICULAR " if es_auricular else "PARLANTE ") + t
+    return re.sub(r"\s+", " ", t).strip()
 
 
 def producto_a_oferta(p: dict, tienda: str, categoria: str | None = None) -> Oferta | None:
@@ -58,10 +118,13 @@ def producto_a_oferta(p: dict, tienda: str, categoria: str | None = None) -> Ofe
     marcas = p.get("brands") or []
     imgs = p.get("images") or []
     cats = p.get("categories") or []
+    titulo = _texto(p.get("name", ""))
+    if tienda == "tecnostore":
+        titulo = titulo_tecnostore(titulo, categoria, {c.get("slug") for c in cats})
     return Oferta(
         tienda=tienda,
         sku_tienda=str(p.get("sku") or p.get("id")),
-        titulo=_texto(p.get("name", "")),
+        titulo=titulo,
         url=p.get("permalink") or "",
         precio_contado=precio,
         precio_lista=regular if regular > precio else None,
@@ -90,10 +153,9 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
                 for p in lote:
                     if p.get("id") in vistos:
                         continue
-                    vistos.add(p.get("id"))
-                    # las categorías mezclan congeladores, soportes, etc.: filtrar por el nombre del producto
-                    if not SLUG_CATEGORIAS[cat].match(p.get("slug") or ""):
+                    if not _entra(p, tienda, cat):
                         continue
+                    vistos.add(p.get("id"))
                     o = producto_a_oferta(p, tienda, cat)
                     if o:
                         yield o

@@ -36,6 +36,8 @@ Categorías: celulares, televisores, heladeras, lavarropas, motos, sommiers y mu
 | Visuar | PrestaShop | listados de categoría `?page=N` (24 por página), sin abrir fichas. Solo lo que está en stock | con tarjeta, sin intereses (la promo del listado) |
 | Shopping China | Rails propio | listados `/electronicos/celulares?page=N`. No vende heladeras, lavarropas ni motos | no publica (solo un banner) |
 | Mega Electrónicos | propio (PHP) | listados `/celular` y `/electroportatiles` con `?page=N` (14 páginas) + la ficha de cada uno (~517) + fichas del sitemap elegidas por el nombre (~355); la ficha trae ld+json y las cuotas por banco. La lee `herramientas/tupi_pc.py` en la PC a la par de Tupi (~45 min): desde GitHub da 403. Sube `megaelectronicos/precios.csv` a la rama `datos`; los precios valen 4 días | con tarjeta de banco, sin intereses (12, 18 y 24; el monto que publica la ficha) |
+| ElectroStock | propio (PHP) | sitemap + ficha de cada producto de nuestras categorías (~800 fichas, unos 50 min; el listado de categoría sigue por `/ajax_categoria_scroll.php`, que robots.txt prohíbe). No informa stock | propias (2 a 18 cuotas) |
+| TecnoStore | WordPress + WooCommerce | API pública de la tienda `/v2/wp-json/wc/store/v1/products` por categoría (celulares, teles, audio; ~250 productos). Los seminuevos no se guardan. robots.txt permite buscadores y prohíbe robots que entrenan inteligencia artificial | no publica el monto ("hasta 24 cuotas" con solicitud) |
 | ~~Tienda Móvil~~ | PrestaShop | no se suma: mismos productos y precios que Visuar (10/12/2026) | |
 | ~~Credismart~~ | WordPress | financiera, sin productos ni precios (10/12/2026) | |
 | ~~Casa Arce~~ | | sitio "en construcción" (29/11/2026), sin precios | |
