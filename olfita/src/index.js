@@ -117,7 +117,7 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
     : await responder(msg, persona, {
       buscar: (t, conIA, rango) => buscar(db, t, conIA ? (x) => interpretar(env, x) : null, rango),
       producto: (id) => producto(db, id),
-      lista: () => leerLista(db),
+      lista: (solo) => leerLista(db, solo),
       contacto: env.CONTACTO === "si",
     });
 

@@ -13,4 +13,4 @@ export const sinUnidades = (palabras) => palabras.map((p) => (CON_UNIDAD.exec(p)
 export const gs = (n) => "Gs. " + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
 // Las siglas, en mayúscula: la lista de precios trae "TV Lg", "Tcl". Solo para lo que se lee, no para lo que se busca.
-export const siglas = (t) => t.replace(/\b(Lg|Tcl|Jvc|Jbl|Hp|Aoc|Qcy|Vcp|Ftx|Msi|Led|Tv|Usb)\b/g, (x) => x.toUpperCase());
+export const siglas = (t) => t.replace(/\b(Lg|Tcl|Jvc|Jbl|Hp|Aoc|Qcy|Vcp|Ftx|Msi|Led|Tv|Usb)\b/g, (x) => x.toUpperCase()).replace(/ y (?=\*?(?:I|Hi))/g, " e ");

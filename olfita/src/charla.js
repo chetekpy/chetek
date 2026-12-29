@@ -166,25 +166,34 @@ export async function responder(msg, persona, deps) {
   const celular = /^5959\d{8}$/.test(persona.celular);
   const conTiendas = (filas, encabezado, mas = {}) => di(`${encabezado}\n\n${filas.map((f, i) => `${i + 1}. *${f.nombre}*\n${f.cuota} en *${f.donde}*`).join("\n\n")}\n\nCuotas con crédito de la tienda.${filas[0].dia ? ` Precios del ${filas[0].dia}.` : ""} Confirmalos en la tienda antes de comprar.\n\nTocá *Ver tiendas* para comparar un celular en todas, o escribime qué otro producto buscás.`,
     { opciones: filas.map((f) => f.id) }, { resultado: "tiendas mostradas", lista: { boton: "Ver tiendas", filas: filas.map((f, i) => ({ id: `p:${f.id}`, t: titulo(f.nombre, i), d: enTiendas(f.tiendas) })) }, ...mas });
+  // Tocó un solo celular: sus tiendas en un mensaje, con la lista para ir a cada una.
+  const unCelular = async (id, encabezado, mas = {}) => {
+    const p = await deps.producto(id), cuota = /Cuota más baja[^\n]* en ([^\n]+)/.exec(p.detalle)?.[1] || "";
+    // Entran 10 tiendas: primero las de la cuota más baja, que es lo que prometió el anuncio.
+    const filas = p.enlaces.map(([t, d, url], i) => url && { id: `t:${i + 1}`, t: t.slice(0, 24), d }).filter(Boolean).sort((a, b) => cuota.includes(b.t) - cuota.includes(a.t)).slice(0, 10);
+    return di(`${encabezado}\n\n${p.resumen.map((x) => x.texto).join("\n\n")}\n\nPara ir a una tienda, tocá el botón.`, { ultimo: p.nombre, id: p.id }, { resultado: "tiendas mostradas", pedido: p.nombre, lista: { boton: "Ir a una tienda", filas }, ...(mas.registrar ? mas : { vista: p }) });
+  };
   if (msg.lista) {
-    const filas = await deps.lista();
-    if (filas.length && persona.registrada) return conTiendas(filas, "Acá está la tienda de cada celular de la lista 🔍");
+    const solo = msg.lista === true ? undefined : msg.lista, filas = await deps.lista(solo);
+    if (filas.length && persona.registrada) return solo ? unCelular(filas[0].id, "Acá están las tiendas 🔍") : conTiendas(filas, "Acá está la tienda de cada celular de la lista 🔍");
     if (filas.length) {
       const deEllos = leerNombre(persona.perfil || "").nombre || quien.nombre, lista = filas.map((f, i) => `${i + 1}. *${f.nombre}*: ${f.cuota}`).join("\n");
-      const texto = `Estos son los celulares de la lista, con la cuota más baja que encontré:\n\n${lista}\n\nCuotas con crédito de la tienda. `;
+      const texto = solo ? `¡Buen ojo${con(deEllos)}! El *${solo}* está ${enTiendas(filas[0].tiendas)}, desde *${filas[0].cuota}* con crédito de la tienda.\n\n`
+        : `Estos son los celulares de la lista, con la cuota más baja que encontré:\n\n${lista}\n\nCuotas con crédito de la tienda. `;
       if (!celular) return di(`${texto}${sinNumero ? "Tu WhatsApp no me muestra tu número, así que para ver las tiendas, gratis, entrá a" : "Por ahora muestro las tiendas solo a celulares de Paraguay. También podés mirar en"} ${WEB}`, {});
-      return di(`${texto}¿Te muestro en qué tienda está cada uno? Es gratis.\n\nPolítica de privacidad: ${WEB}/privacidad`, { nombre: deEllos, espera: true, lista: true }, { botones: SI_NO, resultado: "encontrado", pedido: LISTA });
+      return di(`${texto}${solo ? "¿Te muestro dónde?" : "¿Te muestro en qué tienda está cada uno?"} Es gratis.\n\nPolítica de privacidad: ${WEB}/privacidad`, { nombre: deEllos, espera: true, lista: msg.lista }, { botones: SI_NO, resultado: "encontrado", pedido: solo || LISTA });
     }
   }
   if (e.lista && e.espera && !persona.registrada) {
-    const r = leerPermiso(crudo), nombre = r.nombre || e.nombre;
+    const r = leerPermiso(crudo), nombre = r.nombre || e.nombre, solo = e.lista === true ? undefined : e.lista;
     if ((r.si || (e.si && r.nombre)) && !(r.nombre && !r.presenta && await esBusqueda(r.nombre))) {
       if (!nombre) return di("¡Genial! ¿A nombre de quién lo anoto?", { ...e, si: true });
-      const filas = await deps.lista(), registro = { registrar: { nombre, producto: LISTA } };
-      return filas.length ? conTiendas(filas, `¡Gracias${con(nombre)}! Acá está la tienda de cada uno 🔍`, registro) : di(`¡Gracias${con(nombre)}! Se actualizaron los precios mientras charlábamos. Escribime qué celular buscás y te muestro las tiendas.`, {}, registro);
+      const filas = await deps.lista(solo), registro = { registrar: { nombre, producto: solo || LISTA } };
+      if (!filas.length) return di(`¡Gracias${con(nombre)}! Se actualizaron los precios mientras charlábamos. Escribime qué celular buscás y te muestro las tiendas.`, {}, registro);
+      return solo ? unCelular(filas[0].id, `¡Gracias${con(nombre)}! Acá están las tiendas 🔍`, registro) : conTiendas(filas, `¡Gracias${con(nombre)}! Acá está la tienda de cada uno 🔍`, registro);
     }
     // "1", "el tercero": eligió uno antes de decir que sí. Se le pide el permiso para ese.
-    const i = /^(?:el )?([1-5])$/.exec(n)?.[1], uno = i && (await deps.lista())[i - 1];
+    const i = !solo && /^(?:el )?([1-5])$/.exec(n)?.[1], uno = i && (await deps.lista())[i - 1];
     if (uno && e.nombre) return mostrar(uno.id, { nombre: e.nombre });
   }
 

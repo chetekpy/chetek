@@ -622,3 +622,22 @@ test("del anuncio de la lista: dos mensajes, los cinco celulares y sus tiendas",
   const c = "595971000082"; await mandar(texto, { de: c, perfil: "Luz" }); assert.match((await mandar("no", { de: c })).texto, /no te registro/); assert.equal(registros().length, 2);
   const d = "595971000083"; await mandar(texto, { de: d, perfil: "Luz" }); assert.match((await mandar("motorola g06", { de: d })).texto, /Motorola|G06/i);
 });
+
+test("del anuncio, con un celular ya elegido: dos mensajes y ese producto en la planilla", async () => {
+  const usadas = () => sqlite.prepare("SELECT SUM(respuestas) AS n FROM uso").get().n || 0; let k = 90;
+  for (const [pedido, nombre] of [["Samsung A07 128GB"], ["Honor X5C 128GB"], ["Xiaomi Redmi 15C 128GB", "Xiaomi REDMI 15C 128GB"], ["Samsung A17 128GB"], ["Xiaomi Redmi 15C 256GB", "Xiaomi REDMI 15C 256GB"]]) {
+    const de = `5959710000${k++}`, producto = nombre || pedido, antes = usadas(), texto = `Hola Olfita, vengo del anuncio de la lista de celulares. Me interesa el ${pedido}`;
+    const uno = await mandar(texto, { de, perfil: "Rosa" });
+    assert.ok(uno.texto.includes(`*${producto}*`), uno.texto); assert.match(uno.texto, /18 × Gs\. [\d.]+\* con crédito de la tienda/); assert.match(uno.texto, /privacidad$/);
+    const dos = await tocar(/^Sí/, { de }); assert.equal(usadas() - antes, 2);
+    assert.ok(dos.texto.includes(`*${producto}*`), dos.texto); assert.match(dos.texto, /Cuota más baja[^\n]+ en \*/); assert.match(dos.texto, /Más barato al contado[^\n]+ en \*/); assert.match(dos.texto, /Precios del/);
+    assert.equal(registros().at(-1).producto, producto); assert.equal(registros().at(-1).origen, "olfita-whatsapp-anuncio-lista");
+    const lista = dos.i.action.sections[0].rows; assert.ok(lista.length > 1 && lista.length <= 10);
+    const barata = /Cuota más baja[^\n]+ en \*(.+?)(?:,| [ye] |\*)/.exec(dos.texto)[1]; assert.equal(lista[0].title, barata); // la de la cuota, primera
+    assert.doesNotMatch(dos.texto, / y \*?I/);
+    assert.match((await tocar(new RegExp(lista[0].title.replace(/[.*+?()]/g, "\\$&")), { de })).texto, /Gs\./);
+    assert.match((await mandar("todas", { de })).texto, /1\. \*/);
+    assert.match((await mandar(texto, { de })).texto, /Acá están las tiendas/);
+  }
+  const de = "595971000099"; assert.match((await mandar("Hola Olfita, vengo del anuncio de la lista de celulares. Me interesa el Motorola G06", { de, perfil: "Rosa" })).texto, /nombre de quién/);
+});
