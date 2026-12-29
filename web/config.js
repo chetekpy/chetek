@@ -10,4 +10,7 @@ window.CHETEK = {
   CONTACTO: "chetekpy@gmail.com",
   // Dirección pública de la página (para los textos de redes).
   SITIO_URL: "https://chetekcompara.com",
+  // WhatsApp de Olfita: número con 595 y dirección de su programa. Con alguno vacío, el botón no aparece.
+  OLFITA_WSP: "595975616160",
+  OLFITA_URL: "https://olfita.chetekpy.workers.dev",
 };

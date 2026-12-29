@@ -119,3 +119,17 @@ def test_la_cantidad_de_tiendas_y_sus_nombres_son_los_que_se_leen():
         html = f.read_text(encoding="utf-8")
         assert con_tiendas(html, list(nombres)) == html, f"{f.name}: correr herramientas/version_web.py"
     assert con_tiendas("Comparamos 28 tiendas de Paraguay", ["A", "B"]) == "Comparamos 2 tiendas de Paraguay"
+
+
+def test_el_boton_de_olfita_sale_solo_si_contesta():
+    """Escondido de fábrica: lo muestra app.js si el programa dice que está abierto. El mensaje es el permiso que lee olfita/."""
+    html = (WEB / "index.html").read_text(encoding="utf-8")
+    assert re.search(r'id="olf"[^>]*hidden', html) and re.search(r'id="olfa"[^>]*hidden', html)
+    assert "let OLFITA = false;" in APP and "OLFITA = d.abierto === true" in APP
+    assert "Acepto la política de privacidad: chetekcompara.com/privacidad" in APP
+    cfg = (WEB / "config.js").read_text(encoding="utf-8")
+    assert re.search(r'OLFITA_WSP: "(5959\d{8})?"', cfg)
+    # La versión que se anota con cada registro es la que está publicada.
+    v = re.search(r"Versión (\d+)", (WEB / "privacidad.html").read_text(encoding="utf-8"))[1]
+    for f in ("app.js", "casos.js"):
+        assert f'politica: "v{v}-' in (WEB / f).read_text(encoding="utf-8"), f
