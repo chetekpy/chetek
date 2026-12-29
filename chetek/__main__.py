@@ -75,6 +75,10 @@ def escribir_info(ruta: str, ofertas, comp, fecha: str | None = None, atrasadas:
     if atrasadas and os.path.exists(atrasadas):  # tiendas que hoy no respondieron: {tienda: fecha de sus precios}
         with open(atrasadas, encoding="utf-8") as f:
             info["atrasadas"] = json.load(f)
+    from .collectors import a_mano
+    for t in info["tiendas"]:  # cargadas a mano: la fecha de la copia queda a la vista
+        if a_mano.fecha(t):
+            info.setdefault("atrasadas", {})[t] = a_mano.fecha(t)
     with open(ruta, "w", encoding="utf-8") as f:
         json.dump(info, f, ensure_ascii=False)
 

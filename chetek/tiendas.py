@@ -1,5 +1,5 @@
 """Configuración de tiendas: qué recolector usa cada una y su URL base."""
-from .collectors import bigcenter, centralshop, chacomer, chicas, electrojet, electromax, electrostock, essenziale, fenicio, hogarfeliz, magento_graphql, matalon, megaelectronicos, pits, porta, prestashop, rubendario, shoppingchina, shopify, tupi, universo, vtex, woocommerce
+from .collectors import bigcenter, centralshop, chacomer, a_mano, chicas, claro, electrojet, electromax, electrostock, essenziale, fenicio, hogarfeliz, magento_graphql, matalon, megaelectronicos, pits, porta, prestashop, rubendario, shoppingchina, shopify, tupi, universo, vtex, woocommerce
 
 TIENDAS = {
     "bristol": {"nombre": "Bristol", "base": "https://www.bristol.com.py", "recolector": fenicio.recolectar},
@@ -59,6 +59,10 @@ TIENDAS = {
     "perezramirez": {"nombre": "Pérez Ramírez", "base": "https://www.perezramirez.com.py", "recolector": fenicio.recolectar},
     "grandshop": {"nombre": "GrandShop", "base": "https://grandshop.com.py", "recolector": woocommerce.recolectar},
     "tecnoboutique": {"nombre": "Tecno Boutique", "base": "https://tecnoboutique.com.py", "recolector": woocommerce.recolectar},
+    "personal": {"nombre": "Personal", "base": "https://tienda.personal.com.py", "recolector": vtex.recolectar},
+    "claro": {"nombre": "Claro", "base": "https://tienda.claro.com.py", "recolector": claro.recolectar},
+    # Bloquea a los lectores: precios copiados de capturas, se retira sola a los 7 días
+    "tigo": {"nombre": "Tigo", "base": "https://www.tigo.com.py", "recolector": a_mano.recolectar},
     # Casa Arce (casaarce.com.py): sitio "en construcción" el 29/11/2026, sin catálogo ni precios. Revisar más adelante.
     # Electrofácil: descartada (el sitio no responde, 28/11/2026).
 }

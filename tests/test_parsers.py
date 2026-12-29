@@ -1096,3 +1096,37 @@ def test_tecno_boutique_no_trae_insumos_ni_iphone_usados():
     assert t("Samsung Galaxy A06 64GB 4GB RAM – Smartphone Android") == "Celular Samsung Galaxy A06 64GB 4GB RAM"
     assert t("Samsung Galaxy Watch 8 44MM") == "Samsung Galaxy Watch 8 44MM"
     assert t("Apple iPhone 17 256GB – Black", "grandshop") == "Celular Apple iPhone 17 256GB"
+
+
+def test_claro_lee_el_listado_y_la_memoria_de_la_ficha():
+    from chetek.collectors import claro
+    prods = claro.listado((FX / "claro_celulares.html").read_text(encoding="utf-8"))
+    assert [(p["name"], round(float(p["price"]))) for p in prods] == [("Samsung A18", 2_250_000), ("Motorola G47", 2_376_000)]
+    assert all(p["ruta"].startswith("/pdp/") and p["imagen"].startswith("https://") for p in prods)
+    assert claro.memoria("<p>Memoria</p> : <b>128 GB</b> <i>128 GB</i> Código: 7") == "128GB"
+    assert claro.memoria("Memoria : 128 GB 256 GB Código: 7") is None
+
+
+def test_personal_limpia_el_nombre_y_no_trae_planes_ni_pruebas():
+    from chetek.collectors import vtex
+    def p(i, n, cat="/Equipos/"):
+        return {"productId": i, "productName": n, "categories": [cat], "link": "u",
+                "items": [{"sellers": [{"commertialOffer": {"IsAvailable": True, "Price": 1000000}}]}]}
+    lote = [p(1, "Samsung Galaxy Zflip 8 Gris - 256GB"), p(2, "PRUEBA (NO COMPRAR) EQ"), p(3, "Honor x7d Negro - 256GB + Plan de 70GB"),
+            p(4, "Samsung Galaxy S26 Negro- 256GB")]
+
+    class Falso:
+        def get_json(self, url):
+            return lote if "C:/1/" in url else []
+    os_ = [o.titulo for o in vtex.recolectar(Falso(), "personal", "https://x", ["celulares"])]
+    assert os_ == ["Celular Samsung Galaxy Z Flip 8 256GB", "Celular Samsung Galaxy S26 256GB"]
+
+
+def test_tienda_cargada_a_mano_se_retira_sola():
+    from datetime import date
+    from chetek.collectors import a_mano
+    # copia del martes 29/12: sigue el viernes 1/1 (el martes 5/1 cumple 7 días) y ese martes ya no entra
+    assert a_mano.vigente("2026-12-29", date(2026, 12, 29)) and a_mano.vigente("2026-12-29", date(2027, 1, 1))
+    assert not a_mano.vigente("2026-12-29", date(2027, 1, 5))
+    assert a_mano.fecha("tigo") and a_mano.fecha("bristol") is None
+    assert all(p["contado"] > 0 and "GB" in p["titulo"] for p in a_mano.cargar("tigo")["productos"])

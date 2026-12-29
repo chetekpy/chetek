@@ -12,7 +12,8 @@ from typing import Iterator
 from ..models import Oferta
 from .base import a_entero
 
-CATEGORIAS = {"unicentro": ["90/147", "90/148", "90/149", "90/150", "90/151/505", "90/151/506", "90/151/508", "90/151/512", "37/79"]}
+CATEGORIAS = {"unicentro": ["90/147", "90/148", "90/149", "90/150", "90/151/505", "90/151/506", "90/151/508", "90/151/512", "37/79"],
+              "personal": ["1", "3", "4"]}  # 16 es "Teléfono + Plan": ese precio no es el del equipo solo
 POR_PAGINA = 50
 MAXIMO = 2500  # tope de la API
 
@@ -42,6 +43,16 @@ def producto_a_oferta(p: dict, tienda: str) -> Oferta | None:
     )
 
 
+def titulo_personal(p: dict) -> str:
+    """"Samsung Galaxy Zflip 8 Gris - 256GB" -> "Celular Samsung Galaxy Z Flip 8 256GB"."""
+    from .shopify import titulo_shopify
+    t = p.get("productName") or ""
+    if "/Equipos/" not in " ".join(p.get("categories") or []):
+        return t
+    t = re.sub(r"\b(Negro|Gris( Oscuro)?|Gold|Silver|Verde|Azul|Blanco|Arandano)\b", " ", re.sub(r"\bZflip\b", "Z Flip", t), flags=re.I)
+    return titulo_shopify(re.sub(r"\s*-\s*(?=\d+ ?[GT]B)", " ", t).strip(), "celulares")
+
+
 def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
     from ..normalize import detectar_categoria
     vistos, n = set(), 0
@@ -57,6 +68,10 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
                 if p.get("productId") in vistos:
                     continue
                 vistos.add(p.get("productId"))
+                if re.search(r"\bprueba\b|\+ ?plan\b", p.get("productName") or "", re.I):
+                    continue
+                if tienda == "personal":
+                    p = {**p, "productName": titulo_personal(p)}
                 o = producto_a_oferta(p, tienda)
                 if not o:
                     continue
