@@ -985,3 +985,62 @@ def test_colores_que_no_son_otro_modelo():
     assert juntos("Samsung Galaxy S26 5G Dual 256 GB - Azul Cielo", "SAMSUNG S26 5G 12/256GB NEGRO")
     assert juntos("Apple iPhone 18 Pro eSIM 256GB", "IPHONE 18 PRO 256GB BURGUNDY ESIM")
     assert not juntos("Apple iPhone 18 Pro eSIM 256GB", "IPHONE 18 PRO MAX 256GB AZUL GLACIAR ESIM")
+
+
+class _Paginas:
+    """Cliente falso: devuelve siempre el mismo listado y anota lo pedido."""
+    def __init__(self, texto):
+        self.texto, self.pedidos = texto, []
+
+    def get(self, url):
+        self.pedidos.append(url)
+        return self.texto
+
+    def get_json(self, url):
+        import json
+        return json.loads(self.get(url))
+
+
+def test_matalon():
+    from chetek.collectors import matalon
+    c = _Paginas((FX / "matalon_heladeras.html").read_text(encoding="utf-8"))
+    o, = matalon.recolectar(c, "matalon", "https://www.matalon.com.py", ["heladeras"])  # sin las de los carruseles
+    assert (o.titulo, o.precio_contado, o.precio_lista) == ("Heladera Whirlpool WRM25AKDUW 260L Frio Seco Inverter Silver", 2_689_000, 3_164_000)
+    assert o.plan(16).monto_cuota == 286_000 and o.planes[0].tipo == "propia" and o.categoria_tienda == "heladeras"
+    assert not [u for u in c.pedidos if re.search(r"order=|[?&]q=", u)]  # robots.txt no permite ordenar ni filtrar
+
+
+def test_essenziale():
+    from chetek.collectors import essenziale
+    c = _Paginas((FX / "essenziale_heladeras.html").read_text(encoding="utf-8"))
+    o, = essenziale.recolectar(c, "essenziale", "https://www.essenziale.com.py", ["heladeras"])
+    assert (o.marca, o.precio_contado, o.plan(18).monto_cuota) == ("TOKYO", 1_772_000, 182_000)
+    assert o.url == "https://www.essenziale.com.py/producto/tokyo-heladera-tokyo-280-inox-1puerta-frio-humedo-c-disp"
+
+
+def test_unicentro_solo_lo_disponible():
+    from chetek.collectors import vtex
+    c = _Paginas((FX / "unicentro_heladeras.json").read_text(encoding="utf-8"))
+    o, = vtex.recolectar(c, "unicentro", "https://www.unicentro.com.py", ["heladeras"])
+    assert (o.titulo, o.precio_contado, o.planes) == ("Heladera Midea 400l 2p Frio Seco C/ Dispenser Inox", 4_129_000, [])
+
+
+def test_xmarket():
+    from chetek.collectors import shopify
+    c = _Paginas((FX / "xmarket_celulares.json").read_text(encoding="utf-8"))
+    os_ = {o.titulo: o.precio_contado for o in shopify.recolectar(c, "xmarket", "https://xmarket.com.py", ["celulares"])}
+    # sin usados ("Swap") ni el que junta dos memorias; de los colores, el más barato
+    assert os_ == {"Celular Hotwav X100 SE 4/64GB": 718_000, "Celular Samsung Galaxy A17 4/128GB": 1_301_000, "Celular iPhone 16 128GB": 5_662_000}
+    assert shopify.titulo_shopify("Samsung A17 4/128GB SM-A175F/DS Negro", "celulares-samsung") == "Celular Samsung A17 4/128GB Negro"
+    assert shopify.titulo_shopify('Celular iPhone 18 Pro 256GB A3472 - eSIM (Black)', "celulares") == "Celular iPhone 18 Pro 256GB - eSIM"
+    assert shopify.titulo_shopify('Parlante JBL Go 4 4.2" (Red)', "parlantes") == 'Parlante JBL Go 4 4.2" (Red)'
+
+
+def test_piramide_lee_el_catalogo_y_clasifica_por_el_nombre():
+    import json
+    from chetek.collectors import woocommerce
+    def p(i, n):
+        return {"id": i, "name": n, "permalink": f"u{i}", "is_in_stock": True, "prices": {"price": "2290000", "currency_minor_unit": 0}}
+    c = _Paginas(json.dumps([p(1, "HELADERA MIDEA 300L 2P BLANCO FRIO SECO"), p(2, "JUEGO DE OLLAS SELETTA 7 PIEZAS")]))
+    o, = woocommerce.recolectar(c, "piramide", "https://piramide.com.py", ["heladeras"])
+    assert (o.sku_tienda, o.precio_contado) == ("1", 2_290_000)
