@@ -22,7 +22,7 @@ def test_enlace_de_ventas():
         pytest.skip("hace falta Node")
     d = json.loads(subprocess.run(["node", "--input-type=module", "-e", PRUEBA], cwd=WEB.parent, capture_output=True, text=True, encoding="utf-8", check=True).stdout)
     assert d["otros"] == [None] * 5
-    assert d["con"] == "Hola, vengo de Chetek. Me interesa Teléfono Celular Xiaomi 8/256GB & funda (ABC-1), en 12 cuotas"
+    assert d["con"] == "Hola, vengo de Chetek. Me interesa Teléfono Celular Xiaomi 8/256GB & funda (ABC-1) en 12 cuotas"
     assert d["sin"] == "Hola, vengo de Chetek. Me interesa Teléfono Celular Xiaomi 8/256GB & funda (ABC-1)"
     for id_, (nombre, codigo) in d["lista"]:
         assert id_.isdigit() and nombre.strip() == nombre and nombre and str(codigo).strip(), id_
