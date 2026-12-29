@@ -34,6 +34,12 @@ def memoria(ficha: str) -> str | None:
     return hay.pop() if len(hay) == 1 else None
 
 
+def precios_contradictorios(ficha: str) -> bool:
+    """El mismo celular con precios muy distintos según el color (G06 verde 525.600, negro 1.332.000, 29/12/2026)."""
+    hay = [float(x) for x in re.findall(r'"offer_price":\{"amount":([\d.]+)', ficha)]
+    return bool(hay) and max(hay) > 1.3 * min(hay)
+
+
 def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
     vistos, n = set(), 0
     for lista, cat in LISTADOS.items():
@@ -48,10 +54,11 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
             if p["id"] in vistos:
                 continue
             vistos.add(p["id"])
-            titulo = p["name"]
+            titulo, aviso = p["name"], None
             if cat == "celulares":
                 try:
-                    gb = memoria(cliente.get(base + p["ruta"]))
+                    ficha = cliente.get(base + p["ruta"])
+                    gb, aviso = memoria(ficha), "confirmar" if precios_contradictorios(ficha) else None
                 except Exception as e:
                     print(f"  [{tienda}] error en {p['ruta']}: {e}")
                     continue
@@ -63,7 +70,7 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
             elif lista == "parlantes":
                 titulo = "Parlante " + re.sub(r"\b(Par|Parlante|Bt)\b", "", titulo)
             yield Oferta(tienda=tienda, sku_tienda=p["id"], titulo=re.sub(r"\s+", " ", titulo).strip(), url=base + p["ruta"],
-                         precio_contado=a_entero(round(float(p["price"]))), marca=p.get("brand"), imagen=p["imagen"], categoria_tienda=cat)
+                         precio_contado=a_entero(round(float(p["price"]))), marca=p.get("brand"), imagen=p["imagen"], categoria_tienda=cat, aviso=aviso)
             n += 1
             if limite and n >= limite:
                 return
