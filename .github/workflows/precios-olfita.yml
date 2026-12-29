@@ -7,6 +7,9 @@ on:
     workflows: ["Recolección semanal"]
     types: [completed]
   workflow_dispatch: {}
+  push:  # solo para la prueba del 29/12: sacar antes de unir
+    branches: [escribile-a-olfita]
+    paths: [".github/workflows/precios-olfita.yml"]
 
 permissions:
   contents: read
