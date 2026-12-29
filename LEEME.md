@@ -30,6 +30,10 @@ Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez
 - **Shopping China**: solo precio al contado (las cuotas están en una imagen). Celulares, televisores, aires y audio.
 - **ElectroStock**: crédito propio, de 2 a 18 cuotas. Casi todas las categorías, menos motos. No informa stock.
 - **TecnoStore**: solo precio al contado (dice "hasta 24 cuotas", sin el monto). Celulares, televisores y audio; los seminuevos no se guardan.
+- **Matalon**: crédito propio, de 3 a 16 cuotas. Casi todas las categorías, menos motos.
+- **XMarket**: por ahora solo el precio al contado (las cuotas están en la ficha de cada producto y no se leen). Fuerte en celulares y audio.
+- **Artaza Hermanos**: solo precio al contado (no muestra el monto de las cuotas).
+- **Essenziale**: crédito propio, hasta 18 cuotas. Unos 300 productos de casi todas las categorías.
 - **Tienda Móvil**: no se suma, porque tiene los mismos productos y precios que Visuar. **Credismart**: no publica precios.
 - **Universo**: no vende motos, y su sección de sommiers ya no existe. En la prueba del 01/12/2026 trajo 237 productos (celulares, televisores, heladeras y lavarropas), todos con cuotas propias.
 - **Mega Electrónicos** (agregada el 23/12/2026; entra cuando la computadora la lea por primera vez): precio al contado por

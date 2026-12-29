@@ -1044,3 +1044,16 @@ def test_piramide_lee_el_catalogo_y_clasifica_por_el_nombre():
     c = _Paginas(json.dumps([p(1, "HELADERA MIDEA 300L 2P BLANCO FRIO SECO"), p(2, "JUEGO DE OLLAS SELETTA 7 PIEZAS")]))
     o, = woocommerce.recolectar(c, "piramide", "https://piramide.com.py", ["heladeras"])
     assert (o.sku_tienda, o.precio_contado) == ("1", 2_290_000)
+
+
+def test_tokyo_magna_300_y_360_no_se_juntan():
+    from chetek.referencias import modelo_oficial
+    a = modelo_oficial("HELADERA TOKYO MAGNA HETOKMAGNA300 205L 2P BL F/H", "tokyo", "heladeras")
+    b = modelo_oficial("Heladera 2 Puertas Tokyo Magna 360L HETOKMAGNA360 Frio Humedo Blanca", "tokyo", "heladeras")
+    assert a and b and a != b
+
+
+def test_evaporador_suelto_no_es_un_aire():
+    from chetek.normalize import detectar_categoria
+    assert detectar_categoria("Evaporador + Panel Tokyo Split Cassette Slim Round Flow 24.000 BTU - Blanco", "aires") == "accesorios"
+    assert detectar_categoria("Aire Acondicionado Split Cassette Tokyo 24000 BTU Slim Round Flow", "aires") == "aires"

@@ -108,9 +108,11 @@ def catalogo(marca: str) -> tuple[Modelo, ...]:
             codigo = re.sub(r"[^A-Z0-9]", "", p["sku"].upper())
             modelos.append(Modelo(codigo, cat, _tamano(p["nombre"], cat), rasgos(p["nombre"]), codigo, p["nombre"]))
     # El mismo modelo en otro color (CECIINV6B / CECIINV6G): una sola clave
+    # En heladeras el número del código es el modelo (HETOKMAGNA300 y HETOKMAGNA360 son dos): no se juntan.
     primero: dict[tuple, str] = {}
     for m in modelos:
-        m.clave = primero.setdefault((m.categoria, m.tamano, m.rasgos), m.clave)
+        numero = tuple(re.findall(r"\d+", m.codigo)) if m.categoria == "heladeras" else ()
+        m.clave = primero.setdefault((m.categoria, m.tamano, m.rasgos, numero), m.clave)
     # El sitio repite algunos televisores con menos detalle ("Televisor LED 32″ HD Smart | Google Tv", T3560): si
     # caben en un solo modelo más detallado del mismo tamaño, son ese.
     for m in modelos:
