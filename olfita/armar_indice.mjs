@@ -37,27 +37,55 @@ export function gancho(p) {
   return p.cuotaGancho ? `desde ${p.cuotaGancho.n} × ${gs(p.cuotaGancho.monto)}` : `desde ${gs(p.desde)} al contado`;
 }
 
+const renglon = (o, D) => {
+  const cuota = o.conTarjeta ? `${nCuotas(o)} cuotas sin intereses con tarjeta${o.bancos ? " " + D.listaO(o.bancos) : " de banco"}`
+    : o.tieneCuotas ? o.cuota.replace(" x ", " × ") : "sin cuotas";
+  return `*${o.tiendaNombre}*${o.sinStock ? " (sin stock)" : o.aviso ? ` (${o.aviso.toLowerCase()})` : ""}: ${o.sinContado ? "no publica el contado" : `${gs(o.contado)} contado`} · ${cuota}`;
+};
+
+// Si empatan varias tiendas, van todas, como en la web.
+function dondeCuota(p) {
+  const g = p.cuotaGancho, igual = `${g.n} x ${gs(g.monto)}`;
+  const cuales = [...new Set(p.ofertas.filter((o) => o.valeCuota && !o.conTarjeta && o.cuota === igual).map((o) => o.tiendaNombre))];
+  return cuales.length > 1 ? cuales.slice(0, -1).join(", ") + " y " + cuales.at(-1) : g.oferta.tiendaNombre;
+}
+
+// Como en la web: la tienda que quedó con precios de otro día, o cargada a mano, lleva su fecha.
+function pie(ofertas, D, fecha, atrasadas) {
+  const otroDia = [...new Map(ofertas.filter((o) => atrasadas[o.tienda]).map((o) => [o.tiendaNombre, atrasadas[o.tienda]]))]
+    .map(([t, f]) => ` ${t}, al ${D.fechaLinda(f).slice(0, 5)}.`).join("");
+  return `Precios del ${D.fechaLinda(fecha).slice(0, 5)}.${otroDia} Confirmalos en la tienda antes de comprar.`;
+}
+
+// Lo primero que ve quien se registró: la cuota más baja y el contado más barato, con enlace, y tres tiendas más.
+// WhatsApp corta los mensajes largos con "Leer más"; el resto se pide con TODAS.
+export function resumen(p, D, fecha, atrasadas = {}) {
+  if (p.ofertas.length <= 3 || !p.conStock || !p.cuotaGancho) return detalle(p, D, fecha, atrasadas);
+  const g = p.cuotaGancho, c = p.mejorContado, aviso = (o) => (o.aviso ? ` (${o.aviso.toLowerCase()})` : "");
+  const bloque = (titulo, donde, o) => `${titulo}\n*${donde}*${aviso(o)}${o.url ? "\n" + (donde === o.tiendaNombre ? "" : `${o.tiendaNombre}: `) + o.url : ""}`;
+  // Van juntas solo si es la misma tienda y ninguna otra empata en la cuota ni en el contado.
+  const juntas = g.oferta === c && dondeCuota(p) === c.tiendaNombre && p.dondeContado === c.tiendaNombre;
+  const partes = [`*${p.nombre}*`];
+  if (juntas) partes.push(bloque(`Cuota más baja: *${g.n} × ${gs(g.monto)}*\nY más barato al contado: *${gs(c.contado)}*`, c.tiendaNombre, c));
+  else partes.push(bloque(`Cuota más baja: *${g.n} × ${gs(g.monto)}*`, dondeCuota(p), g.oferta), bloque(`Más barato al contado: *${gs(c.contado)}*`, p.dondeContado, c));
+  const otras = p.ofertas.filter((o) => o !== g.oferta && o !== c && !o.sinStock).slice(0, 3);
+  if (otras.length) partes.push("También:\n" + otras.map((o) => `• ${renglon(o, D)}`).join("\n"));
+  const faltan = p.ofertas.length - otras.length - (g.oferta === c ? 1 : 2);
+  if (faltan > 0) partes.push(`Para ver las ${p.ofertas.length} con sus enlaces, respondé *TODAS*.`);
+  partes.push(pie([g.oferta, c, ...otras], D, fecha, atrasadas));
+  return partes.join("\n\n");
+}
+
 // La comparación completa, ya escrita: solo se manda a quien se registró.
 export function detalle(p, D, fecha, atrasadas = {}) {
-  const linea = (o, i, conEnlace) => {
-    const cuota = o.conTarjeta ? `${nCuotas(o)} cuotas sin intereses con tarjeta${o.bancos ? " " + D.listaO(o.bancos) : " de banco"}`
-      : o.tieneCuotas ? o.cuota.replace(" x ", " × ") : "sin cuotas";
-    return `${i + 1}. *${o.tiendaNombre}*${o.sinStock ? " (sin stock)" : o.aviso ? ` (${o.aviso.toLowerCase()})` : ""}: ${o.sinContado ? "no publica el contado" : `${gs(o.contado)} contado`} · ${cuota}${conEnlace && o.url ? "\n" + o.url : ""}`;
-  };
+  const linea = (o, i, conEnlace) => `${i + 1}. ${renglon(o, D)}${conEnlace && o.url ? "\n" + o.url : ""}`;
   const arriba = [`*${p.nombre}*`];
   if (!p.unica && p.cuotaGancho) {
-    // Si empatan varias tiendas, van todas, como en la web.
-    const g = p.cuotaGancho, igual = `${g.n} x ${gs(g.monto)}`;
-    const cuales = [...new Set(p.ofertas.filter((o) => o.valeCuota && !o.conTarjeta && o.cuota === igual).map((o) => o.tiendaNombre))];
-    const donde = cuales.length > 1 ? cuales.slice(0, -1).join(", ") + " y " + cuales.at(-1) : g.oferta.tiendaNombre;
-    arriba.push(`Cuota más baja: ${g.n} × ${gs(g.monto)} en ${donde}`);
+    arriba.push(`Cuota más baja: ${p.cuotaGancho.n} × ${gs(p.cuotaGancho.monto)} en ${dondeCuota(p)}`);
   }
   if (!p.unica && !p.conStock && !p.cuotaGancho) arriba.push("Por ahora no hay stock en ninguna tienda.");
   else if (!p.unica && p.conStock) arriba.push(`Más barato al contado: ${gs(p.mejorContado.contado)} en ${p.dondeContado}`);
-  // Como en la web: la tienda que quedó con precios de otro día, o cargada a mano, lleva su fecha.
-  const otroDia = [...new Map(p.ofertas.filter((o) => atrasadas[o.tienda]).map((o) => [o.tiendaNombre, atrasadas[o.tienda]]))]
-    .map(([t, f]) => ` ${t}, al ${D.fechaLinda(f).slice(0, 5)}.`).join("");
-  const abajo = `Precios del ${D.fechaLinda(fecha).slice(0, 5)}.${otroDia} Confirmalos en la tienda antes de comprar.`;
+  const abajo = pie(p.ofertas, D, fecha, atrasadas);
   const armar = (enlaces) => [arriba.join("\n"), p.ofertas.map((o, i) => linea(o, i, enlaces)).join("\n"), abajo].join("\n\n");
   const completo = armar(true);
   if (completo.length <= LARGO_MAX) return completo;
@@ -68,11 +96,14 @@ export function detalle(p, D, fecha, atrasadas = {}) {
 
 const palabras = (s) => ` ${sinUnidades(normal(s).split(" ")).join(" ")} `;
 
+// WhatsApp toma "3.138.000" por un teléfono y lo pinta de verde: un separador invisible después del primer punto lo evita.
+const sinTelefono = (s) => s.replace(/(Gs\. \d+\.)(?=\d{3}\.\d{3})/g, "$1\u2060");
+
 // Una fila por producto, en el orden de las columnas de la tabla productos.
 export const armarFilas = ({ D, productos, fecha, atrasadas }) => productos.map((p) => [
   p.id, p.nombre, p.categoria, p.ofertas.length, p.mejorContado.contado ?? null,
   p.cuotaGancho && !p.unica ? p.cuotaGancho.monto : null,
-  gancho(p), detalle(p, D, fecha, atrasadas), palabras(p.nombre), palabras(p.texto),
+  gancho(p), sinTelefono(resumen(p, D, fecha, atrasadas)), sinTelefono(detalle(p, D, fecha, atrasadas)), palabras(p.nombre), palabras(p.texto),
 ]);
 
 export function armarSQL(datos) {
@@ -80,7 +111,7 @@ export function armarSQL(datos) {
   const filas = armarFilas(datos).map((f) => `(${f.map(t).join(",")})`);
   const sql = [
     "DROP TABLE IF EXISTS productos_nuevos;",
-    "CREATE TABLE productos_nuevos (id TEXT PRIMARY KEY, nombre TEXT, categoria TEXT, tiendas INTEGER, contado INTEGER, cuota INTEGER, gancho TEXT, detalle TEXT, pal_nombre TEXT, pal_texto TEXT) WITHOUT ROWID;",
+    "CREATE TABLE productos_nuevos (id TEXT PRIMARY KEY, nombre TEXT, categoria TEXT, tiendas INTEGER, contado INTEGER, cuota INTEGER, gancho TEXT, resumen TEXT, detalle TEXT, pal_nombre TEXT, pal_texto TEXT) WITHOUT ROWID;",
   ];
   // D1 acepta hasta 100 KB por instrucción.
   let lote = [], largo = 0;

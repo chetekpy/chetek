@@ -1,9 +1,17 @@
 // "Escribile a Olfita": programa de Cloudflare que contesta el WhatsApp de Chetek. Solo contesta; nunca escribe primero.
 // No guarda ni registra en logs el texto de los mensajes.
-import { buscar, producto } from "./buscar.js";
-import { responder } from "./charla.js";
+import { buscar, palabras, producto } from "./buscar.js";
+import { anuncio, responder } from "./charla.js";
 import { interpretar } from "./ia.js";
 import { cargarPrecios } from "./precios.js";
+
+// El plan gratis da 10 ms de proceso por mensaje. Preparar las búsquedas de texto la primera vez lleva unos 5: se hace acá,
+// al arrancar el programa, que tiene su propio límite. No usa internet ni la base.
+const nada = async () => ({ vacio: true });
+for (const [texto, estado] of [["heladera Whirlpool hasta 100 mil por mes", {}], ["Sí, soy Marta", { espera: true }], ["BAJA", {}]]) {
+  palabras(texto);
+  responder({ tipo: "text", texto }, { celular: "", estado, nueva: true }, { buscar: nada, producto: async () => null });
+}
 
 const DIA = 86400000;
 const hoy = (ahora) => new Date(ahora - 3 * 3600000).toISOString().slice(0, 10); // hora de Paraguay
@@ -18,11 +26,17 @@ async function firmaValida(env, cuerpo, firma) {
 // Quien usa nombre de usuario en WhatsApp puede llegar sin número: Meta manda un identificador como "PY.123abc".
 const sinNumero = (id) => id.includes(".");
 
+const aMeta = (env, cuerpo) => fetch(`https://graph.facebook.com/${env.META_VERSION}/${env.META_NUMERO_ID}/messages`, {
+  method: "POST",
+  headers: { Authorization: `Bearer ${env.META_TOKEN}`, "Content-Type": "application/json" },
+  body: JSON.stringify({ messaging_product: "whatsapp", ...cuerpo }),
+});
+
+// Tildes azules y "escribiendo…": gratis, no cuenta como mensaje. Si falla, no importa.
+const escribiendo = (env, id) => aMeta(env, { status: "read", message_id: id, typing_indicator: { type: "text" } }).catch(() => {});
+
 async function enviar(env, para, texto) {
-  const r = await fetch(`https://graph.facebook.com/${env.META_VERSION}/${env.META_NUMERO_ID}/messages`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${env.META_TOKEN}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ messaging_product: "whatsapp", ...(sinNumero(para) ? { recipient_type: "individual", recipient: para } : { to: para }), type: "text", text: { body: texto, preview_url: false } }),
+  const r = await aMeta(env, { ...(sinNumero(para) ? { recipient_type: "individual", recipient: para } : { to: para }), type: "text", text: { body: texto, preview_url: false },
   });
   if (!r.ok) throw new Error(`Meta respondió ${r.status}`);
 }
@@ -58,7 +72,8 @@ async function atender(env, m, ahora) {
   const delDia = fila?.dia === dia ? fila.respuestas_dia : 0;
   if (usadas >= +env.TOPE_MES || delDia >= +env.TOPE_PERSONA) return;
 
-  const persona = { celular, registrada: fila?.registrada, estado: fila?.estado ? JSON.parse(fila.estado) : {}, nueva: !fila };
+  const persona = { celular, registrada: fila?.registrada, estado: fila?.estado ? JSON.parse(fila.estado) : {}, nueva: !fila, turno: delDia };
+  const leido = escribiendo(env, m.id);
   const r = delDia === +env.TOPE_PERSONA - 1
     ? { texto: "Por hoy ya olfateamos un montón 🐾 Mañana seguimos. Mientras, podés mirar en https://chetekcompara.com", estado: persona.estado }
     : await responder({ tipo: m.type, texto: m.text?.body }, persona, {
@@ -66,6 +81,10 @@ async function atender(env, m, ahora) {
       producto: (id) => producto(db, id),
       contacto: env.CONTACTO === "si",
     });
+
+  // "Ya salgo a olfatear…" va antes del resultado, solo en la primera búsqueda de cada charla.
+  const otraCharla = !fila || ahora - fila.ultimo >= DIA;
+  const previo = r.busco && otraCharla && usadas + 2 <= +env.TOPE_MES ? anuncio(persona) : "";
 
   const base = { celular, origen: "olfita-whatsapp" };
   let aviso = null;
@@ -84,13 +103,19 @@ async function atender(env, m, ahora) {
   await db.batch([
     db.prepare(`INSERT INTO personas (celular, nombre, registrada, baja, estado, pendiente, dia, respuestas_dia, ultimo) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9)
       ON CONFLICT(celular) DO UPDATE SET nombre=?2, registrada=?3, baja=?4, estado=?5, pendiente=?6, dia=?7, respuestas_dia=?8, ultimo=?9`)
-      .bind(celular, nombre, registrada, baja, JSON.stringify(r.estado || {}), pendientes.length ? JSON.stringify(pendientes) : null, dia, delDia + 1, ahora),
-    db.prepare(`INSERT INTO uso (mes, respuestas, charlas, registros) VALUES (?1, 1, ?2, ?3)
-      ON CONFLICT(mes) DO UPDATE SET respuestas = respuestas + 1, charlas = charlas + ?2, registros = registros + ?3`)
-      .bind(mes, fila && ahora - fila.ultimo < DIA ? 0 : 1, r.registrar ? 1 : 0),
+      .bind(celular, nombre, registrada, baja, JSON.stringify(r.estado || {}), pendientes.length ? JSON.stringify(pendientes) : null, dia, delDia + (previo ? 2 : 1), ahora),
+    db.prepare(`INSERT INTO uso (mes, respuestas, charlas, registros) VALUES (?1, ?4, ?2, ?3)
+      ON CONFLICT(mes) DO UPDATE SET respuestas = respuestas + ?4, charlas = charlas + ?2, registros = registros + ?3`)
+      .bind(mes, otraCharla ? 1 : 0, r.registrar ? 1 : 0, previo ? 2 : 1),
   ]);
   try {
-    await enviar(env, celular, r.texto);
+    await leido;
+    if (previo) {
+      await enviar(env, celular, previo).catch(() => {});
+      await escribiendo(env, m.id);
+      await new Promise((ok) => setTimeout(ok, +(env.PAUSA ?? 1500)));
+    }
+    await enviar(env, celular, previo ? r.texto.replace(/^¡Hola!.*\n\n/, "") : r.texto);
   } finally {
     if (pendientes.length) await mandarPendientes(env, celular, pendientes);
   }

@@ -2,8 +2,8 @@
 import { fileURLToPath } from "node:url";
 import { armarFilas, leerWeb } from "./armar_indice.mjs";
 
-// Lotes de hasta 700 KB: la base gratis acepta 2 MB por valor.
-export function lotes(filas, tope = 700000) {
+// Lotes de hasta 350 KB: con 700, la firma y la carga llegaban al límite gratis de 10 ms.
+export function lotes(filas, tope = 350000) {
   const salida = [];
   let lote = [], largo = 0;
   for (const f of filas) {

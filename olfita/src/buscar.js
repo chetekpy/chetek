@@ -107,4 +107,4 @@ export async function buscar(db, texto, interpretar) {
   return { filas: [], total: 0, tope: lim };
 }
 
-export const producto = (db, id) => db.prepare("SELECT id, nombre, categoria, tiendas, gancho, detalle FROM productos WHERE id = ?").bind(id).first();
+export const producto = (db, id) => db.prepare("SELECT id, nombre, categoria, tiendas, gancho, resumen, detalle FROM productos WHERE id = ?").bind(id).first();

@@ -39,9 +39,9 @@ before(async () => {
 beforeEach(() => {
   sqlite.exec("DELETE FROM personas; DELETE FROM mensajes; DELETE FROM uso;");
   enviados = []; planilla = []; planillaAnda = true;
-  env = { DB: comoD1(sqlite), META_APP_SECRET: SECRETO, META_TOKEN: "x", META_VERIFICACION: "v", META_NUMERO_ID: "1", META_VERSION: "v27.0", REGISTRO_URL: "https://planilla.test/", POLITICA: "v8", TOPE_MES: "1000", TOPE_BOTON: "900", TOPE_PERSONA: "20" };
+  env = { DB: comoD1(sqlite), META_APP_SECRET: SECRETO, META_TOKEN: "x", META_VERIFICACION: "v", META_NUMERO_ID: "1", META_VERSION: "v27.0", REGISTRO_URL: "https://planilla.test/", POLITICA: "v8", TOPE_MES: "1000", TOPE_BOTON: "900", TOPE_PERSONA: "20", PAUSA: "0" };
   globalThis.fetch = async (url, op) => {
-    if (String(url).startsWith("https://graph.facebook.com/")) { enviados.push(JSON.parse(op.body)); return new Response("{}"); }
+    if (String(url).startsWith("https://graph.facebook.com/")) { const c = JSON.parse(op.body); if (!c.status) enviados.push(c); return new Response("{}"); }
     if (url === env.REGISTRO_URL) {
       if (!planillaAnda) return new Response("caída", { status: 500 });
       planilla.push(Object.fromEntries(op.body)); return new Response("ok");
@@ -61,7 +61,7 @@ const registros = () => planilla.filter((p) => p.acepto === "si");
 const TIENDAS = () => Object.values(web.D.TIENDAS);
 
 test("cada comparación tiene las mismas tiendas, precios y orden que la web", () => {
-  const filas = new Map(sqlite.prepare("SELECT id, detalle, gancho FROM productos").all().map((f) => [f.id, f]));
+  const filas = new Map(sqlite.prepare("SELECT id, detalle, gancho FROM productos").all().map((f) => [f.id, { ...f, detalle: f.detalle.replaceAll("\u2060", "") }]));
   assert.equal(filas.size, web.productos.length);
   for (const p of web.productos) {
     const { detalle, gancho } = filas.get(p.id);
@@ -93,15 +93,22 @@ test("30 pedidos reales encuentran lo que corresponde, sin IA", async () => {
 test("una charla completa: muestra la cuota sin la tienda, pide permiso, registra y compara", async () => {
   const p = web.productos.find((x) => !x.unica && x.cuotaGancho && x.ofertas.length >= 5);
   let r = await mandar(`Hola Olfita, busco ${p.nombre}`);
-  assert.match(r.texto, /^¡Hola! Soy Olfita 🐾/);
+  assert.equal(enviados.length, 2); // avisa que sale a olfatear y después trae el resultado
+  assert.match(enviados[0].text.body, /^¡Hola! Soy Olfita 🐾.*olfatear/);
+  assert.doesNotMatch(r.texto, /¡Hola!/);
+  assert.equal(sqlite.prepare("SELECT respuestas FROM uso").get().respuestas, 2);
   assert.doesNotMatch(r.texto, /asistente|virtual/i);
   if (/Respondé con el número/.test(r.texto)) r = await mandar("1");
-  assert.match(r.texto, /0981 123 456/);
+  assert.match(r.texto, /Es gratis[\s\S]*guarda tu nombre, tu número y lo que mirás[\s\S]*Chetek y su grupo[\s\S]*BAJA[\s\S]*privacidad/);
   for (const t of TIENDAS()) assert.ok(!r.texto.includes(t), `Mostró la tienda ${t} sin registro`);
   assert.equal(registros().length, 0);
   r = await mandar("si, soy marta gómez");
   assert.match(r.texto, /^¡Gracias, Marta Gómez!/);
-  assert.match(r.texto, /1\. \*/);
+  assert.match(r.texto, /Cuota más baja: \*.*\nY? ?|Más barato al contado: \*/);
+  assert.ok(r.texto.length < 900, `Resumen largo: ${r.texto.length}`);
+  assert.match(r.texto, /\*TODAS\*/);
+  const todas = (await mandar("Todas")).texto;
+  assert.equal(todas.split("\n").filter((l) => /^\d+\. \*/.test(l)).length, p.ofertas.length);
   assert.equal(registros().length, 1);
   assert.deepEqual({ ...registros()[0], id: 0, producto: 0 }, { celular: YO, origen: "olfita-whatsapp", nombre: "Marta Gómez", producto: 0, alertas: "si", acepto: "si", politica: "v8", id: 0 });
   r = await mandar(`${p.nombre}`);
@@ -168,8 +175,8 @@ test("baja, borrar datos, persona, robot, audio y otros temas", async () => {
   assert.deepEqual({ ...sqlite.prepare("SELECT nombre, registrada FROM personas").get() }, { nombre: null, registrada: null });
   assert.match((await mandar("quiero hablar con una persona")).texto, /chetekpy@gmail.com/);
   assert.match((await mandar("sos un robot?")).texto, /No soy una persona.*automáticas/);
-  assert.match((await mandar("", { tipo: "audio" })).texto, /escribime/);
-  assert.match((await mandar("quien gano el partido de olimpia")).texto, /No encontré eso/);
+  assert.match((await mandar("", { tipo: "audio" })).texto, /Escribime/);
+  assert.match((await mandar("quien gano el partido de olimpia")).texto, /no encontré el rastro/);
 });
 
 test("firma falsa, mensaje repetido y reacciones", async () => {
@@ -208,7 +215,7 @@ test("IA: ayuda si anda, no molesta si se cae, y nunca se muestra lo que dice", 
   env.MODELO_IA = "m";
   const pedido = "nesesito una maquina que lave ropa sola";
   env.AI = { run: async () => ({ response: '{"busca":"lavarropas"}' }) };
-  assert.match((await mandar(pedido)).texto, /Lo más parecido/);
+  assert.match((await mandar(pedido)).texto, /di con esto/);
   env.AI = { run: async () => { throw new Error("se acabó lo gratis"); } };
   assert.ok((await mandar(pedido)).texto);
   env.AI = { run: async () => ({ response: "El Samsung sale Gs. 5" }) };
@@ -316,4 +323,18 @@ test("carga automática de precios: solo desde nuestro GitHub, completa o nada",
   for (const l of partes) assert.equal((await pedir("paso=lote", l)).estado, 200);
   assert.match((await pedir(`paso=fin&filas=${filas.length}`)).texto, new RegExp(`^${filas.length} productos$`));
   assert.deepEqual(sqlite.prepare("SELECT * FROM productos ORDER BY id").all(), antes);
+});
+
+test("el resumen: datos de la web, corto, y ningún contado que WhatsApp tome por teléfono", () => {
+  const limpio = (t) => t.replaceAll("\u2060", "");
+  for (const f of armarFilas(web)) {
+    assert.doesNotMatch(f[7] + f[8], /Gs\. \d+\.\d{3}\.\d{3}/, f[1]);
+    const p = web.productos.find((x) => x.id === f[0]), r = limpio(f[7]);
+    if (p.ofertas.length <= 3 || !p.conStock || !p.cuotaGancho) { assert.equal(r, limpio(f[8])); continue; }
+    assert.ok(r.includes(`*${p.cuotaGancho.n} × Gs. `) && r.includes(p.cuotaGancho.oferta.tiendaNombre), r);
+    // La tienda que va debajo del contado más barato es la del contado más barato, aunque otra empate en la cuota.
+    assert.ok(r.split("\n")[r.split("\n").findIndex((l) => /barato al contado/.test(l)) + 1].startsWith(`*${p.dondeContado}*`), r);
+    if (p.mejorContado.url) assert.ok(r.includes(p.mejorContado.url), r);
+    assert.ok(r.length <= 1300, `${f[1]}: ${r.length}`);
+  }
 });
