@@ -30,3 +30,5 @@ CREATE TABLE IF NOT EXISTS charlas (
   resultado TEXT               -- encontrado, sin resultado, no lo comparamos, tiendas mostradas, registro, baja
 ) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS charlas_celular ON charlas (celular, fecha);
+-- La última carga de precios (src/precios.js): para no repetir la misma ni pasarse de las escrituras gratis del día.
+CREATE TABLE IF NOT EXISTS cargas (id INTEGER PRIMARY KEY, dia TEXT NOT NULL, veces INTEGER NOT NULL, huella TEXT);

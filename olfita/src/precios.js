@@ -20,13 +20,23 @@ export async function vieneDeGitHub(env, autorizacion, ahora = Date.now()) {
 }
 
 export const COLUMNAS = "id TEXT PRIMARY KEY, nombre TEXT, categoria TEXT, tiendas INTEGER, contado INTEGER, cuota INTEGER, gancho TEXT, resumen TEXT, detalle TEXT, enlaces TEXT, medida REAL, pal_nombre TEXT, pal_texto TEXT";
+// Sin esto cada búsqueda lee la tabla entera, y el plan gratis da 5 millones de lecturas por día.
+export const INDICE = "CREATE INDEX productos_categoria ON productos (categoria)";
+// Cada carga escribe unas 42.000 filas (la mitad, por el índice) y el plan da 100.000 por día, que también usan las charlas.
+const CARGAS_POR_DIA = 2;
 
 // inicio: tabla vacía. lote: filas en JSON, las reparte la base. fin: se cambia todo junto, solo si llegó completo.
 export async function cargarPrecios(env, req, url) {
   if (!(await vieneDeGitHub(env, req.headers.get("authorization")))) return new Response("No", { status: 401 });
   const db = env.DB, paso = url.searchParams.get("paso");
   if (paso === "inicio") {
-    await db.batch([db.prepare("DROP TABLE IF EXISTS productos_nuevos"), db.prepare(`CREATE TABLE productos_nuevos (${COLUMNAS}) WITHOUT ROWID`)]);
+    // El día de Cloudflare empieza a las 21:00 de Paraguay. "igual": estos precios ya están cargados.
+    const huella = url.searchParams.get("huella") || "", dia = new Date().toISOString().slice(0, 10);
+    const u = await db.prepare("SELECT dia, veces, huella FROM cargas WHERE id = 1").first();
+    if (huella && u?.huella === huella) return new Response("igual");
+    const veces = u?.dia === dia ? u.veces : 0;
+    if (veces >= CARGAS_POR_DIA) return new Response(`Ya hubo ${veces} cargas hoy. Se puede de nuevo desde las 21:00 de Paraguay.`, { status: 429 });
+    await db.batch([db.prepare("INSERT OR REPLACE INTO cargas (id, dia, veces, huella) VALUES (1, ?, ?, NULL)").bind(dia, veces + 1), db.prepare("DROP TABLE IF EXISTS productos_nuevos"), db.prepare(`CREATE TABLE productos_nuevos (${COLUMNAS}) WITHOUT ROWID`)]);
   } else if (paso === "lote") {
     const campos = Array.from({ length: COLUMNAS.split(",").length }, (_, i) => `json_extract(value, '$[${i}]')`).join(", ");
     await db.prepare(`INSERT OR REPLACE INTO productos_nuevos SELECT ${campos} FROM json_each(?)`).bind(await req.text()).run();
@@ -35,7 +45,8 @@ export async function cargarPrecios(env, req, url) {
     const n = await db.prepare("SELECT (SELECT COUNT(*) FROM productos_nuevos) AS nuevas, (SELECT COUNT(*) FROM productos) AS viejas").first();
     // Una carga a medias o que perdió más de un tercio de los productos no reemplaza a la anterior.
     if (n.nuevas !== esperadas || n.nuevas < n.viejas * 0.66) return new Response(`No se cambió: llegaron ${n.nuevas} de ${esperadas}, había ${n.viejas}`, { status: 409 });
-    await db.batch([db.prepare("DROP TABLE productos"), db.prepare("ALTER TABLE productos_nuevos RENAME TO productos")]);
+    await db.batch([db.prepare("DROP TABLE productos"), db.prepare("ALTER TABLE productos_nuevos RENAME TO productos"), db.prepare(INDICE),
+      db.prepare("UPDATE cargas SET huella = ? WHERE id = 1").bind(url.searchParams.get("huella"))]);
     return new Response(`${n.nuevas} productos`);
   } else return new Response("No", { status: 400 });
   return new Response("ok");

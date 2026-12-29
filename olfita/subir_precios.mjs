@@ -1,4 +1,5 @@
 // Manda los precios nuevos a Olfita desde GitHub Actions. Uso: node olfita/subir_precios.mjs <carpeta con los CSV> <dirección de Olfita>
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { armarFilas, leerWeb } from "./armar_indice.mjs";
 
@@ -27,7 +28,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (!r.ok) throw new Error(`${consulta}: ${r.status} ${texto.slice(0, 200)}`);
     return texto;
   };
-  await mandar("paso=inicio");
-  for (const l of lotes(filas)) await mandar("paso=lote", l);
-  console.log(`${await mandar(`paso=fin&filas=${filas.length}`)}, precios del ${datos.fecha}`);
+  const partes = lotes(filas), huella = createHash("sha256").update(partes.join()).digest("hex").slice(0, 16);
+  if ((await mandar(`paso=inicio&huella=${huella}`)) === "igual") console.log("Olfita ya tiene estos precios.");
+  else {
+    for (const l of partes) await mandar("paso=lote", l);
+    console.log(`${await mandar(`paso=fin&filas=${filas.length}&huella=${huella}`)}, precios del ${datos.fecha}`);
+  }
 }

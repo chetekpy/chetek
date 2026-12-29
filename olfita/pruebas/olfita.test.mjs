@@ -38,7 +38,7 @@ before(async () => {
 });
 
 beforeEach(() => {
-  sqlite.exec("DELETE FROM personas; DELETE FROM mensajes; DELETE FROM uso; DELETE FROM charlas;");
+  sqlite.exec("DELETE FROM personas; DELETE FROM mensajes; DELETE FROM uso; DELETE FROM charlas; DELETE FROM cargas;");
   enviados = []; planilla = []; planillaAnda = true;
   env = { DB: comoD1(sqlite), META_APP_SECRET: SECRETO, META_TOKEN: "x", META_VERIFICACION: "v", META_NUMERO_ID: "1", META_VERSION: "v27.0", REGISTRO_URL: "https://planilla.test/", POLITICA: "v8", TOPE_MES: "1000", TOPE_BOTON: "900", TOPE_PERSONA: "20", PAUSA: "0" };
   globalThis.fetch = async (url, op) => {
@@ -363,10 +363,15 @@ test("carga automática de precios: solo desde nuestro GitHub, completa o nada",
   await pedir("paso=inicio"); await pedir("paso=lote", partes[0]);
   assert.equal((await pedir(`paso=fin&filas=${filas.length}`)).estado, 409);
   assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM productos").get().n, antes.length);
-  await pedir("paso=inicio");
+  assert.equal((await pedir("paso=inicio&huella=abc")).texto, "ok");
   for (const l of partes) assert.equal((await pedir("paso=lote", l)).estado, 200);
-  assert.match((await pedir(`paso=fin&filas=${filas.length}`)).texto, new RegExp(`^${filas.length} productos$`));
+  assert.match((await pedir(`paso=fin&filas=${filas.length}&huella=abc`)).texto, new RegExp(`^${filas.length} productos$`));
   assert.deepEqual(sqlite.prepare("SELECT * FROM productos ORDER BY id").all(), antes);
+  // Las mismas no se repiten, y hay un tope por día para no gastar las escrituras de las charlas.
+  assert.equal((await pedir("paso=inicio&huella=abc")).texto, "igual"); assert.equal((await pedir("paso=inicio&huella=otra")).estado, 429);
+  sqlite.exec("UPDATE cargas SET dia = '2026-01-01'"); assert.equal((await pedir("paso=inicio&huella=otra")).texto, "ok");
+  // La lista del anuncio y las búsquedas de una categoría no leen la tabla entera.
+  assert.match(sqlite.prepare("EXPLAIN QUERY PLAN SELECT id FROM productos WHERE categoria = 'celulares' AND nombre IN ('a','b')").get().detail, /productos_categoria/);
 });
 
 test("el resultado: uno o dos mensajes con su botón, datos de la web, y ningún contado que WhatsApp tome por teléfono", () => {

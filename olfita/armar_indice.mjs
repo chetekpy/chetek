@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
-import { COLUMNAS } from "./src/precios.js";
+import { COLUMNAS, INDICE } from "./src/precios.js";
 import { medida } from "./src/preguntas.js";
 import { normal, sinUnidades, gs } from "./src/texto.js";
 
@@ -130,7 +130,7 @@ export function armarSQL(datos) {
   }
   soltar();
   // Se cambia todo junto al final: mientras carga, Olfita sigue contestando con los precios anteriores.
-  sql.push("DROP TABLE IF EXISTS productos;", "ALTER TABLE productos_nuevos RENAME TO productos;");
+  sql.push("DROP TABLE IF EXISTS productos;", "ALTER TABLE productos_nuevos RENAME TO productos;", INDICE + ";");
   return sql.join("\n") + "\n";
 }
 

@@ -7,7 +7,7 @@ export const CELULARES = ["Samsung A07 128GB", "Honor X5C 128GB", "Xiaomi REDMI 
 export const pideLista = (origen, n) => origen === ANUNCIO && /^(hola |buenas )?(olfita )?celulares$/.test(n);
 
 export async function leerLista(db) {
-  const { results } = await db.prepare(`SELECT id, nombre, tiendas, detalle, resumen FROM productos WHERE nombre IN (${CELULARES.map(() => "?").join(",")})`).bind(...CELULARES).all();
+  const { results } = await db.prepare(`SELECT id, nombre, tiendas, detalle, resumen FROM productos WHERE categoria = 'celulares' AND nombre IN (${CELULARES.map(() => "?").join(",")})`).bind(...CELULARES).all();
   return CELULARES.map((nombre) => {
     const p = results.find((x) => x.nombre === nombre), c = p && /Cuota más baja[^:]*: (\d+ × Gs\. [\d.\u2060]+) en ([^\n]+)/.exec(p.detalle);
     return c && { id: p.id, nombre, tiendas: p.tiendas, cuota: c[1], donde: c[2].replace(/ y (?=h?i)/i, " e "), dia: /Precios del ([\d/]+)/.exec(p.resumen)?.[1] };
