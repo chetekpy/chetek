@@ -1,5 +1,6 @@
 // "Escribile a Olfita": programa de Cloudflare que contesta el WhatsApp de Chetek. Solo contesta; nunca escribe primero.
 // El texto de las charlas se guarda solo si GUARDAR_CHARLAS = "si" (hace falta que la política publicada lo diga). Nunca va a los logs.
+import { ventas } from "./ventas.js";
 import { buscar, exacta, corregir, palabras, producto } from "./buscar.js";
 import { responder } from "./charla.js";
 import { anotar, borrarCharlas, limpiarCharlas } from "./guardar.js";
@@ -112,7 +113,7 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
   msg.lista = pideLista(llega.origen, normal(msg.texto));
   const origen = fila?.origen || llega.origen || null; // vale el primero: de dónde conoció a Olfita
   if (persona.estado.hasta > ahora && msg.tipo === "text" && DE_PASO.test(normal(msg.texto))) return anotar(env, celular, [{ id: m.id, fecha: ahora, quien: "persona", msg: { ...msg, texto: dicho } }]);
-  const leido = escribiendo(env, m.id);
+  const leido = escribiendo(env, m.id), eb = ventas(env.ELECTROBAN_WSP);
   const r = delDia === +env.TOPE_PERSONA - 1
     ? { texto: "Por hoy ya olfateamos un montón 🐾 Mañana seguimos. Mientras, podés mirar en https://chetekcompara.com", estado: persona.estado }
     : await responder(msg, persona, {
@@ -121,6 +122,7 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
       producto: (id) => producto(db, id),
       lista: (solo) => leerLista(db, solo),
       contacto: env.CONTACTO === "si",
+      ventas: eb,
     });
 
   // "Me voy a olfatear…" va antes del resultado, si queda lugar en los topes.
@@ -157,7 +159,7 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
   const queFue = r.borrar ? "borrar datos" : r.baja ? "baja" : r.registrar ? "registro" : r.resultado;
   const dePersona = r.borrar ? borrarCharlas(env, celular) : anotar(env, celular, [{ id: m.id, fecha: ahora, quien: "persona", msg: { ...msg, texto: dicho }, producto: r.registrar?.producto || r.vista?.nombre || r.pedido, resultado: queFue }]);
   let salidas = [], van = 0;
-  const mandar = async (y) => { const x = { ...y, texto: siglas(y.texto), ...(y.lista ? { lista: { ...y.lista, filas: y.lista.filas.map((f) => ({ ...f, t: siglas(f.t) })) } } : {}) }; await enviar(env, celular, x); salidas.push({ id: `${m.id}:${++van}`, fecha: Date.now(), quien: "olfita", msg: { tipo: "text", texto: x.texto } }); };
+  const mandar = async (z) => { const y = eb ? eb.cambiar(z) : z, x = { ...y, texto: siglas(y.texto), ...(y.lista ? { lista: { ...y.lista, filas: y.lista.filas.map((f) => ({ ...f, t: siglas(f.t) })) } } : {}) }; await enviar(env, celular, x); salidas.push({ id: `${m.id}:${++van}`, fecha: Date.now(), quien: "olfita", msg: { tipo: "text", texto: x.texto } }); };
   // La planilla se anota durante la espera, así entra todo en el tiempo que da Cloudflare.
   const anotado = pendientes.length ? mandarPendientes(env, celular, pendientes).catch(() => {}) : null;
   try {

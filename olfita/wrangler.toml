@@ -11,6 +11,7 @@ MODELO_IA = "@cf/meta/llama-3.1-8b-instruct-fp8-fast"
 REGISTRO_URL = "FALTA"
 POLITICA = "FALTA"
 CONTACTO = "no"  # "si" recién cuando esté definido quién llama a la persona que lo pide
+ELECTROBAN_WSP = ""  # WhatsApp de ventas de Electroban, con 595. Vacío: su enlace abre la tienda, como las demás
 GUARDAR_CHARLAS = "no"  # "si" recién con la política que lo cuenta ya publicada
 TOPE_MES = "1000"
 TOPE_BOTON = "900"

@@ -11,6 +11,7 @@ import { buscar, corregir, palabras, tope } from "../src/buscar.js";
 import { leerPermiso, leerNombre } from "../src/charla.js";
 import { leerOrigen } from "../src/origen.js";
 import olfita from "../src/index.js";
+import { PRODUCTOS } from "../../web/electroban.js";
 import { PEDIDOS } from "./pedidos.mjs";
 
 // La misma forma de uso que D1, sobre SQLite.
@@ -654,4 +655,41 @@ test("la espera está en todas las entradas, para quien es nuevo y para quien ya
     sqlite.prepare("UPDATE personas SET registrada = 1, nombre = 'Ana', estado = NULL WHERE celular = ?").run(de);
     await conEspera(mensajes);
   }
+});
+
+test("Electroban prendido: quien lo pide o lo elige va a ventas en una línea; apagado, nada cambia", async () => {
+  const LISTA = { 20693: ["TELEFONO CELULAR XIAOMI REDMI 15C 8/256GB", "C-1"], 90001: ["Heladera Tokyo 207 Litros Blanca", "H-1"], 90002: ["Heladera Midea 330 Litros", "H-2"], 90003: ["TV Led 43 Smart HD Play", "T-1"] };
+  const link = (r) => r.i?.type === "cta_url" ? decodeURIComponent(r.i.action.parameters.url) : "";
+  const wa = (c) => `https://wa.me/595900000000?text=Hola, vengo de Chetek. Me interesa ${LISTA[c][0]} (${LISTA[c][1]})`;
+  const antes = { ...PRODUCTOS };
+  for (const id of Object.keys(PRODUCTOS)) delete PRODUCTOS[id];
+  Object.assign(PRODUCTOS, LISTA);
+  try {
+    // Apagado: el libreto de siempre y el enlace de la tienda.
+    assert.match((await mandar("tele 43 hd play electroban", { de: "595971000900" })).texto, /A nombre de quién/);
+    env.ELECTROBAN_WSP = "595900000000";
+    // Lo pide sin haberse registrado: directo, sin caso, sin permiso y sin mandar nada a la planilla.
+    let r = await mandar("tienen la tele hd play de 43 de electroban?", { de: "595971000901" });
+    assert.match(r.texto, /Te paso con ventas de Electroban/); assert.doesNotMatch(r.texto, /privacidad|grupo|WorkIN|vendedor/i); assert.equal(link(r), wa(90003)); assert.equal(planilla.length, 0);
+    // Varios: elige con el botón, con el número o diciendo la marca.
+    for (const elegir of [(o) => tocar(/Midea/, o), (o) => mandar("2", o), (o) => mandar("la midea", o)]) {
+      const o = { de: `5959710009${10 + n % 80}` };
+      assert.match((await mandar("heladeras electroban", o)).texto, /¿Cuál te interesa\?[\s\S]*1\. Heladera Tokyo[\s\S]*2\. Heladera Midea/);
+      assert.equal(link(await elegir(o)), wa(90002));
+    }
+    // Solo el nombre de la tienda, y después el producto.
+    const o = { de: "595971000995" };
+    assert.match((await mandar("quiero comprar en electroban", o)).texto, /Qué producto de Electroban/); assert.equal(link(await mandar("tele 43", o)), wa(90003));
+    // Si después habla de otra cosa, vuelve el libreto.
+    await mandar("electroban", o); assert.match((await mandar("lavarropas samsung", o)).texto, /A nombre de quién/);
+    // Ya registrada: en la lista de todas las tiendas, la que toca. Las demás no cambian ni de lugar ni de enlace.
+    await mandar("Xiaomi redmi 15c 256gb"); await mandar("Ana"); await tocar(/^Sí/);
+    r = await mandar("todas"); assert.match(r.texto, /Electroban/); assert.ok(r.texto.indexOf("Bristol") < r.texto.indexOf("Electroban"));
+    r = await tocar(/Electroban/); assert.match(r.texto, /Te paso con ventas de Electroban/); assert.equal(link(r), wa(20693));
+    await mandar("todas"); r = await tocar(/Bristol/); assert.match(link(r), /bristol\.com\.py/); assert.doesNotMatch(r.texto, /Te paso/);
+    assert.equal(link(await mandar("electroban")), wa(20693));
+    // Un producto de esa tienda que ventas no atiende sigue con el enlace de la tienda.
+    delete PRODUCTOS[20693]; assert.match(link(await mandar("electroban")), /electroban\.com\.py\/producto\/20693/);
+    assert.match((await mandar("baja")).texto, /no te va a contactar/);
+  } finally { for (const id of Object.keys(PRODUCTOS)) delete PRODUCTOS[id]; Object.assign(PRODUCTOS, antes); }
 });

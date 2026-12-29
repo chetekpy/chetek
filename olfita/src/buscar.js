@@ -8,7 +8,7 @@ const RELLENO = new Set((
   "sale salen saber se ser si sobre su sus tal tarde tardes noche noches te tenes tener tienda tiendas tiene tienen tienes tipo un una unas uno unos vale valen ver vos y ya yo costo costos economica economico economicos economicas acondicionado marca modelo foto fotos jugar juegos estudiar trabajar regalo regalar casa"
 ).split(" "));
 
-const SINONIMOS = {
+export const SINONIMOS = {
   tv: "televisor", tele: "televisor", teles: "televisor", television: "televisor", televisiones: "televisor", smart: "televisor", smartv: "televisor", smarttv: "televisor",
   celu: "celular", celus: "celular", cel: "celular", telefono: "celular", telefonos: "celular", smartphone: "celular", selular: "celular",
   eladera: "heladera", eladeras: "heladera", refrigerador: "heladera", refrigeradora: "heladera", refri: "heladera",

@@ -132,6 +132,30 @@ export async function responder(msg, persona, deps) {
     if (r.si && !r.nombre) return di("Listo, le paso tu pedido. ¿Buscamos otra cosa?", { ultimo: e.ultimo }, { aviso: `PIDE QUE LO CONTACTEN: ${e.ultimo}` });
   }
 
+  // Electroban: quien lo nombra va directo a su WhatsApp, sin caso ni permiso, porque no se pasa ningún dato.
+  // Si ya está mirando las tiendas de un producto, "Electroban" es una de esas y se contesta más abajo.
+  if (deps.ventas) {
+    const toco = /^v:(\d+)$/.exec(crudo) || (e.ventas?.ids && /^([1-9]|10)$/.test(n) && [0, e.ventas.ids[n - 1]]);
+    const pasar = (id) => { const x = deps.ventas.pasar(id); return x && di(x.texto, { ...e, ventas: undefined }, { enlace: x.enlace, resultado: "a ventas de Electroban", pedido: deps.ventas.nombre(id) }); };
+    if (toco && pasar(toco[1])) return pasar(toco[1]);
+    const lo = /\belectroban\b/.test(n);
+    if (lo || e.ventas) {
+      const { pedido, ids } = deps.ventas.buscar(lo || !e.ventas.q ? crudo : `${e.ventas.q} ${crudo}`);
+      if (lo && !pedido.length && persona.registrada && e.id) {
+        const p = await deps.producto(e.id), suya = p?.enlaces.find(([t, , url]) => t === "Electroban" && url);
+        if (suya) return di(`*Electroban*\n${p.nombre}\n${suya[1]}`, e, { enlace: { t: "Ver en Electroban", url: suya[2] }, pedido: p.nombre });
+      }
+      if (ids.length === 1) return pasar(ids[0]);
+      if (ids.length) {
+        const van = ids.slice(0, 10);
+        return di(`Esto tiene Electroban. ¿Cuál te interesa?${ids.length > 10 ? " También podés decirme la marca o el modelo." : ""}\n\n${van.map((id, i) => `${i + 1}. ${deps.ventas.nombre(id)}`).join("\n")}`, { ...e, ventas: { q: pedido.join(" "), ids: van } },
+          { lista: { boton: "Elegir", filas: van.map((id, i) => ({ id: `v:${id}`, t: titulo(deps.ventas.nombre(id), i), d: deps.ventas.nombre(id) })) } });
+      }
+      if (lo && !pedido.length) return di("¿Qué producto de Electroban te interesa?", { ...e, ventas: {} });
+    }
+    if (e.ventas) { const { ventas, ...resto } = e; return responder(msg, { ...persona, estado: resto }, deps); }
+  }
+
   const pruebas = (p) => ({ texto: p.resumen[0].texto, mas: { enlace: p.resumen[0].enlace, siguen: p.resumen.slice(1) } });
 
   const registrar = (p, nombre) => di(`¡Gracias${con(nombre)}! Acá están las pruebas 🔍\n\n${pruebas(p).texto}`, { ultimo: p.nombre, id: p.id }, { registrar: { nombre, producto: p.nombre }, ...pruebas(p).mas });
