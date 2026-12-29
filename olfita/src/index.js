@@ -2,7 +2,6 @@
 // No guarda ni registra en logs el texto de los mensajes.
 import { buscar, palabras, producto } from "./buscar.js";
 import { responder } from "./charla.js";
-import { ponerFoto } from "./foto.js";
 import { interpretar } from "./ia.js";
 import { cargarPrecios } from "./precios.js";
 
@@ -184,7 +183,6 @@ export default {
 
   // Una vez por día: reintenta los avisos a la planilla y borra lo viejo.
   async scheduled(_evento, env, ctx) {
-    ctx.waitUntil(ponerFoto(env).then((r) => console.log("Foto:", r), (e) => console.error("Foto:", e.message)));
     ctx.waitUntil((async () => {
       const ahora = Date.now();
       const { results } = await env.DB.prepare("SELECT celular, pendiente FROM personas WHERE pendiente IS NOT NULL LIMIT 15").all();
