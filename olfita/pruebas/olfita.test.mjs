@@ -50,7 +50,7 @@ beforeEach(() => {
 });
 
 async function mandar(texto, { de = YO, id = `m${++n}`, tipo = "text", firma } = {}) {
-  const cuerpo = JSON.stringify({ entry: [{ changes: [{ value: { metadata: { phone_number_id: "1" }, messages: [{ from: de, id, type: tipo, ...(tipo === "text" ? { text: { body: texto } } : {}) }] } }] }] });
+  const cuerpo = JSON.stringify({ entry: [{ changes: [{ value: { metadata: { phone_number_id: "1" }, messages: [{ ...(de.includes(".") ? { from_user_id: de } : { from: de }), id, type: tipo, ...(tipo === "text" ? { text: { body: texto } } : {}) }] } }] }] });
   const tareas = [];
   const r = await olfita.fetch(new Request("https://o.test/whatsapp", { method: "POST", body: cuerpo, headers: { "x-hub-signature-256": firma ?? "sha256=" + createHmac("sha256", SECRETO).update(cuerpo).digest("hex") } }), env, { waitUntil: (p) => tareas.push(p) });
   await Promise.all(tareas);
@@ -145,6 +145,16 @@ test("en vez del permiso, otra búsqueda", async () => {
 
 test("celular de otro país: muestra la cuota, no pide datos", async () => {
   assert.match((await hastaPermiso("5491122223333")).texto, /solo a celulares de Paraguay/);
+});
+
+test("con nombre de usuario de WhatsApp (sin número): contesta igual, no pide datos ni anota", async () => {
+  const id = "PY.13491208655302741918";
+  assert.match((await hastaPermiso(id)).texto, /no me muestra tu número/);
+  assert.equal(enviados.at(-1).recipient, id);
+  assert.equal(enviados.at(-1).to, undefined);
+  assert.match((await mandar("BAJA", { de: id })).texto, /chetekpy@gmail\.com con el celular que usaste/);
+  assert.match((await mandar("borrar mis datos", { de: id })).texto, /borré tus datos de este chat/);
+  assert.equal(planilla.length, 0);
 });
 
 test("baja, borrar datos, persona, robot, audio y otros temas", async () => {

@@ -14,11 +14,14 @@ async function firmaValida(env, cuerpo, firma) {
   return crypto.subtle.verify("HMAC", clave, Uint8Array.from(hex[1].match(/../g), (b) => parseInt(b, 16)), cuerpo);
 }
 
+// Quien usa nombre de usuario en WhatsApp puede llegar sin número: Meta manda un identificador como "PY.123abc".
+const sinNumero = (id) => id.includes(".");
+
 async function enviar(env, para, texto) {
   const r = await fetch(`https://graph.facebook.com/${env.META_VERSION}/${env.META_NUMERO_ID}/messages`, {
     method: "POST",
     headers: { Authorization: `Bearer ${env.META_TOKEN}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ messaging_product: "whatsapp", to: para, type: "text", text: { body: texto, preview_url: false } }),
+    body: JSON.stringify({ messaging_product: "whatsapp", ...(sinNumero(para) ? { recipient_type: "individual", recipient: para } : { to: para }), type: "text", text: { body: texto, preview_url: false } }),
   });
   if (!r.ok) throw new Error(`Meta respondió ${r.status}`);
 }
@@ -39,7 +42,7 @@ async function mandarPendientes(env, celular, pendientes) {
 }
 
 async function atender(env, m, ahora) {
-  const db = env.DB, celular = String(m.from || "").replace(/\D/g, "");
+  const db = env.DB, celular = String(m.from || "").replace(/\D/g, "") || (/^[A-Z]{2}\.[\w.]{1,140}$/.test(m.from_user_id) ? m.from_user_id : "");
   if (!celular || !m.id) return;
   // Meta puede mandar dos veces el mismo mensaje.
   // Va todo en un solo pedido a la base: el plan gratis da 10 ms de proceso por mensaje.
@@ -68,6 +71,8 @@ async function atender(env, m, ahora) {
   if (r.registrar) aviso = { ...base, nombre: r.registrar.nombre, producto: r.registrar.producto, alertas: "si", acepto: "si", politica: env.POLITICA, id: m.id.slice(-40) };
   else if (r.aviso) aviso = { ...base, tipo: "vista", producto: r.aviso, categoria: "aviso" };
   else if (r.vista && !fila?.baja) aviso = { ...base, tipo: "vista", producto: r.vista.nombre, categoria: r.vista.categoria };
+
+  if (sinNumero(celular)) aviso = null; // la planilla anota por celular
 
   // El registro se guarda acá antes de contestar: si la planilla falla, se reintenta y no se pierde.
   const pendientes = fila?.pendiente ? JSON.parse(fila.pendiente) : [];

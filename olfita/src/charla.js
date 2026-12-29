@@ -45,11 +45,16 @@ export async function responder(msg, persona, deps) {
   const di = (texto, estado = e, mas = {}) => ({ texto: saludo + texto, estado, ...mas });
   if (msg.tipo !== "text") return di("Por ahora solo puedo leer: escribime qué producto buscás y con Lupi te comparamos los precios.");
   const crudo = String(msg.texto || "").trim().slice(0, 500), n = normal(crudo);
+  // Con nombre de usuario, WhatsApp no pasa el número: no se puede ubicar su registro en la planilla.
+  const sinNumero = String(persona.celular).includes(".");
+  const porCorreo = `Tu WhatsApp no me muestra tu número. Si te registraste en Chetek, escribí a ${CORREO} con el celular que usaste`;
 
   if (/^(por favor )?(baja|stop|dar(me)? de baja|dame de baja|quiero (la |darme de )?baja|(ya )?no (quiero que )?me (escriban|escribas|contacten|contactes|llamen|manden|mandes)( mas| mas mensajes| mensajes)?|(dejen|deja) de (escribirme|contactarme|llamarme|mandarme mensajes))( por favor| gracias)?$/.test(n)) {
+    if (sinNumero) return di(`${porCorreo} y no te contactamos más.`, {}, { baja: true });
     return di("Listo: Chetek y su grupo no te van a contactar más. Si querés comparar un precio, escribime cuando quieras.", {}, { baja: true, aviso: "PIDIÓ BAJA: no contactar más" });
   }
   if (/\b(borr(ar|en|a|ame|enme)|elimin(ar|en|a)) (todos )?(mis|los) datos\b/.test(n)) {
+    if (sinNumero) return di(`Listo, borré tus datos de este chat. ${porCorreo} y borramos el resto. Tarda como máximo 10 días hábiles.`, {}, { borrar: true });
     return di("Listo, borré tus datos de este chat y le avisé a Chetek para que borre el resto. Tarda como máximo 10 días hábiles.", {}, { borrar: true, aviso: "PIDIÓ BORRAR SUS DATOS" });
   }
   if (/\b(hablar|comunicarme|contactar(me)?) con (una |un |alguna |algun )?(persona|humano|alguien|asesor|encargado)\b|^(persona|humano|asesor)$/.test(n)) {
@@ -86,6 +91,7 @@ export async function responder(msg, persona, deps) {
     if (!p) return di("Se actualizaron los precios mientras charlábamos. Escribime de nuevo qué producto buscás.", {});
     if (persona.registrada) return di(`${p.detalle}\n\n¿Buscamos otra cosa?`, { ultimo: p.nombre }, { vista: p });
     // La planilla solo acepta celulares de Paraguay, igual que el formulario de la web.
+    if (sinNumero) return di(`${encontre(p)} Tu WhatsApp no me muestra tu número, así que para ver las tiendas, gratis, entrá a ${WEB}`, {});
     if (!/^5959\d{8}$/.test(persona.celular)) return di(`${encontre(p)} Por ahora muestro las tiendas solo a celulares de Paraguay.`, {});
     return di(pedirPermiso(p, persona.celular), { espera: true, producto: p.id });
   };
