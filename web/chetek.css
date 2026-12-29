@@ -280,6 +280,13 @@ html.con-caso,.con-caso body{background:var(--menta-cl)}
 .olfateando .cj>.lupi{opacity:0}
 @media(min-width:760px){.rastreo{flex-direction:row}.cuerda,.dice{flex:1 1 50%}.dice{border-top:0;border-left:3px solid var(--tinta)}}
 
+/* ---- Escribile a Olfita ---- */
+a.olf{width:100%;margin-top:14px}
+a.olf[hidden]{display:none}
+.olfa{margin:8px 0 0;font-size:13px;line-height:1.4;text-align:center}
+#ver.seg{width:100%;min-height:44px;margin-top:4px;background:none;color:var(--tinta);font-size:16px;text-decoration:underline}
+@media(min-width:760px){a.olf,.olfa,#ver.seg{max-width:470px}}
+
 /* ---- ¿Cuotas o contado? ---- Dos botones iguales: ninguno se recomienda. */
 .elige{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;margin-top:12px}
 .elige p{grid-column:1/-1;font-weight:900;font-size:19px;line-height:1.2;letter-spacing:-.01em}
