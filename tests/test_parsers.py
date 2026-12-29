@@ -1057,3 +1057,42 @@ def test_evaporador_suelto_no_es_un_aire():
     from chetek.normalize import detectar_categoria
     assert detectar_categoria("Evaporador + Panel Tokyo Split Cassette Slim Round Flow 24.000 BTU - Blanco", "aires") == "accesorios"
     assert detectar_categoria("Aire Acondicionado Split Cassette Tokyo 24000 BTU Slim Round Flow", "aires") == "aires"
+
+
+def test_tiendas_chicas_leen_nombre_contado_y_cuotas():
+    from chetek.collectors import chicas as c
+    r = lambda n: (FX / n).read_text(encoding="utf-8")
+    o = c.sada_ficha(r("sada_ficha.html"), "sada", "https://sada.com.py/producto/?id=1161")
+    assert (o.sku_tienda, o.precio_contado, o.en_stock) == ("1161", 220_000, True) and o.titulo.startswith("ADAPTADOR APPLE")
+    casos = [(c.lemirson_ofertas, "lemirson.html"), (c.acuotitas_ofertas, "acuotitas.html"), (c.mercadodigital_ofertas, "mercadodigital.html"),
+             (c.zulia_ofertas, "zulia.html"), (c.sanrafael_ofertas, "sanrafael.html")]
+    leidas = {n: f(r(n), "x", "https://tienda") for f, n in casos}
+    for n, ofertas in leidas.items():
+        assert len(ofertas) == 2, n
+        assert all(o.titulo and o.url.startswith("https://") and o.imagen.startswith("https://") and o.precio_contado > 10_000 for o in ofertas), n
+    jam = next(o for o in leidas["acuotitas.html"] if "JAMS-290B" in o.titulo)
+    assert jam.precio_contado == 2_025_000 and [(p.n_cuotas, p.monto_cuota, p.tipo) for p in jam.planes] == [(12, 269_000, "propia")]
+    assert all(p.tipo == "tarjeta" for o in leidas["mercadodigital.html"] for p in o.planes)
+
+
+def test_tiendas_chicas_paran_en_la_ultima_pagina_y_no_repiten():
+    from chetek.collectors import chicas as c
+    html = (FX / "sanrafael.html").read_text(encoding="utf-8")
+    pedidas = []
+
+    class Falso:
+        def get(self, url):
+            pedidas.append(url)
+            return html  # pasada la última página, repite la misma
+    ofertas = list(c.recolectar(Falso(), "sanrafael", "https://x", __import__("chetek.collectors.base", fromlist=["TODAS"]).TODAS))
+    assert len(pedidas) == 2 and len({o.sku_tienda for o in ofertas}) == len(ofertas) > 0
+
+
+def test_tecno_boutique_no_trae_insumos_ni_iphone_usados():
+    from chetek.collectors.woocommerce import titulo_catalogo
+    t = lambda n, tienda="tecnoboutique": titulo_catalogo({"name": n}, tienda)
+    assert t("iPhone 13 128GB Americano Libre – Pantalla 5G") is None
+    assert t("Alicate YAXUN YX-109 para Cortar Blindajes de Placas de Celulares") is None
+    assert t("Samsung Galaxy A06 64GB 4GB RAM – Smartphone Android") == "Celular Samsung Galaxy A06 64GB 4GB RAM"
+    assert t("Samsung Galaxy Watch 8 44MM") == "Samsung Galaxy Watch 8 44MM"
+    assert t("Apple iPhone 17 256GB – Black", "grandshop") == "Celular Apple iPhone 17 256GB"

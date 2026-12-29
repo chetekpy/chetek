@@ -1,5 +1,5 @@
 """Configuración de tiendas: qué recolector usa cada una y su URL base."""
-from .collectors import bigcenter, centralshop, chacomer, electrojet, electromax, electrostock, essenziale, fenicio, hogarfeliz, magento_graphql, matalon, megaelectronicos, pits, porta, prestashop, rubendario, shoppingchina, shopify, tupi, universo, vtex, woocommerce
+from .collectors import bigcenter, centralshop, chacomer, chicas, electrojet, electromax, electrostock, essenziale, fenicio, hogarfeliz, magento_graphql, matalon, megaelectronicos, pits, porta, prestashop, rubendario, shoppingchina, shopify, tupi, universo, vtex, woocommerce
 
 TIENDAS = {
     "bristol": {"nombre": "Bristol", "base": "https://www.bristol.com.py", "recolector": fenicio.recolectar},
@@ -49,6 +49,16 @@ TIENDAS = {
     "essenziale": {"nombre": "Essenziale", "base": "https://www.essenziale.com.py", "recolector": essenziale.recolectar},
     "unicentro": {"nombre": "Unicentro", "base": "https://www.unicentro.com.py", "recolector": vtex.recolectar},
     "piramide": {"nombre": "Pirámide", "base": "https://piramide.com.py", "recolector": woocommerce.recolectar},
+    # Tiendas chicas, 29/12/2026
+    "sada": {"nombre": "Sada", "base": "https://sada.com.py", "recolector": chicas.recolectar},
+    "lemirson": {"nombre": "Lemirson", "base": "https://www.lemirson.com", "recolector": chicas.recolectar},
+    "acuotitas": {"nombre": "A Cuotitas", "base": "https://www.acuotitas.com.py", "recolector": chicas.recolectar},
+    "mercadodigital": {"nombre": "Mercado Digital", "base": "https://mercadodigital.com.py", "recolector": chicas.recolectar},
+    "zulia": {"nombre": "Zulia", "base": "https://zuliasa.com.py", "recolector": chicas.recolectar},
+    "sanrafael": {"nombre": "Comercial San Rafael", "base": "https://www.comercialsanrafael.com.py", "recolector": chicas.recolectar},
+    "perezramirez": {"nombre": "Pérez Ramírez", "base": "https://www.perezramirez.com.py", "recolector": fenicio.recolectar},
+    "grandshop": {"nombre": "GrandShop", "base": "https://grandshop.com.py", "recolector": woocommerce.recolectar},
+    "tecnoboutique": {"nombre": "Tecno Boutique", "base": "https://tecnoboutique.com.py", "recolector": woocommerce.recolectar},
     # Casa Arce (casaarce.com.py): sitio "en construcción" el 29/11/2026, sin catálogo ni precios. Revisar más adelante.
     # Electrofácil: descartada (el sitio no responde, 28/11/2026).
 }

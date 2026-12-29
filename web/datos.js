@@ -10,6 +10,8 @@
     alemaniacell: "Alemania Cell", reimpex: "Reimpex", megaelectronicos: "Mega Electrónicos",
     electrostock: "ElectroStock", tecnostore: "TecnoStore",
     matalon: "Matalon", xmarket: "XMarket", artaza: "Artaza Hermanos", essenziale: "Essenziale", unicentro: "Unicentro", piramide: "Pirámide",
+    sada: "Sada", lemirson: "Lemirson", acuotitas: "A Cuotitas", mercadodigital: "Mercado Digital", zulia: "Zulia",
+    sanrafael: "Comercial San Rafael", perezramirez: "Pérez Ramírez", grandshop: "GrandShop", tecnoboutique: "Tecno Boutique",
   };
   const CATEGORIAS = {
     celulares: "Celulares", televisores: "Televisores", heladeras: "Heladeras", congeladores: "Congeladores",
@@ -196,5 +198,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { version: "e79f2614", cargar, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { version: "15151348", cargar, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();

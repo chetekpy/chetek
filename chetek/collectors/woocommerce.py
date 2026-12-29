@@ -19,6 +19,7 @@ TecnoStore (29/12/2026, la tienda está en /v2):
 - No publica el monto de las cuotas ("hasta 24 cuotas" con solicitud de crédito): solo contado.
 
 Pirámide (29/12/2026): catálogo chico (unos 250 productos), se lee entero y se clasifica por el nombre. Solo contado.
+GrandShop y Tecno Boutique (29/12/2026): igual que Pirámide. GrandShop publica el precio en efectivo o transferencia.
 """
 from __future__ import annotations
 
@@ -172,7 +173,29 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
                 pagina += 1
 
 
-CATALOGO_COMPLETO = {"piramide"}
+CATALOGO_COMPLETO = {"piramide", "grandshop", "tecnoboutique"}
+# Tecno Boutique vende insumos "para reparación de celulares": no son celulares
+DE_TALLER_RE = re.compile(r"reparaci[oó]n|servicio t[eé]cnico|repuesto|desmontaje|apertura de pantalla", re.I)
+
+
+def titulo_catalogo(p: dict, tienda: str) -> str | None:
+    """El nombre para comparar, o None si no va. GrandShop y Tecno Boutique agregan texto después de " – " (el color o una
+    frase de venta) y códigos en los celulares."""
+    from .shopify import titulo_shopify
+    nombre = _texto(p.get("name", ""))
+    if tienda == "piramide":
+        return nombre
+    nombre = re.split(r"\s+[–—]\s+", nombre)[0].replace("″", '"').replace("»", '"')
+    if tienda == "tecnoboutique":
+        # Es también un taller: mucho repuesto y herramienta. Sus iPhone son usados o "americanos" aunque no siempre lo
+        # diga el nombre, y ganarían a los nuevos: no van.
+        if re.search(r"iphone", nombre, re.I) or re.match(r"(plancha separador|ficha|base con|lavadora ultra|chromecast|mi tv stick)", nombre, re.I):
+            return None
+        if re.search(r"celular", nombre, re.I) and not re.match(r"celular\b", nombre, re.I):
+            return None
+    if re.search(r"\b(watch|ipad|tab|tablet|pad|mac\w*|buds|airpods|pencil|cargador|cable|adaptador|funda|case|capa|magsafe|airtag|smart ?band|band)\b", nombre, re.I):
+        return nombre
+    return titulo_shopify(nombre, "celulares")
 
 
 def recolectar_catalogo(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
@@ -181,11 +204,11 @@ def recolectar_catalogo(cliente, tienda: str, base: str, categorias, limite: int
     for pagina in range(1, 31):
         lote = cliente.get_json(f"{base}/wp-json/wc/store/v1/products?per_page={POR_PAGINA}&page={pagina}")
         for p in lote:
-            nombre = _texto(p.get("name", ""))
-            cat = detectar_categoria(nombre, None)
-            if cat not in categorias or USADO_RE.search(nombre):
+            nombre = titulo_catalogo(p, tienda)
+            cat = detectar_categoria(nombre, None) if nombre else None
+            if cat not in categorias or USADO_RE.search(nombre) or DE_TALLER_RE.search(nombre):
                 continue
-            o = producto_a_oferta(p, tienda, cat)
+            o = producto_a_oferta({**p, "name": nombre}, tienda, cat)
             if o:
                 yield o
                 n += 1
