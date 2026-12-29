@@ -6,7 +6,7 @@ import { anotar, borrarCharlas, limpiarCharlas } from "./guardar.js";
 import { interpretar } from "./ia.js";
 import { leerOrigen } from "./origen.js";
 import { cargarPrecios } from "./precios.js";
-import { normal } from "./texto.js";
+import { normal, siglas } from "./texto.js";
 
 // El plan gratis da 10 ms de proceso por mensaje. Preparar las búsquedas de texto la primera vez lleva unos 5: se hace acá,
 // al arrancar el programa, que tiene su propio límite. No usa internet ni la base.
@@ -152,7 +152,7 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
   const queFue = r.borrar ? "borrar datos" : r.baja ? "baja" : r.registrar ? "registro" : r.resultado;
   const dePersona = r.borrar ? borrarCharlas(env, celular) : anotar(env, celular, [{ id: m.id, fecha: ahora, quien: "persona", msg: { ...msg, texto: dicho }, producto: r.registrar?.producto || r.vista?.nombre || r.pedido, resultado: queFue }]);
   let salidas = [], van = 0;
-  const mandar = async (x) => { await enviar(env, celular, x); salidas.push({ id: `${m.id}:${++van}`, fecha: Date.now(), quien: "olfita", msg: { tipo: "text", texto: x.texto } }); };
+  const mandar = async (y) => { const x = { ...y, texto: siglas(y.texto), ...(y.lista ? { lista: { ...y.lista, filas: y.lista.filas.map((f) => ({ ...f, t: siglas(f.t) })) } } : {}) }; await enviar(env, celular, x); salidas.push({ id: `${m.id}:${++van}`, fecha: Date.now(), quien: "olfita", msg: { tipo: "text", texto: x.texto } }); };
   // La planilla se anota durante la espera, así entra todo en el tiempo que da Cloudflare.
   const anotado = pendientes.length ? mandarPendientes(env, celular, pendientes).catch(() => {}) : null;
   try {

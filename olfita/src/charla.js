@@ -40,6 +40,8 @@ const enTiendas = (n) => (n === 1 ? "en 1 tienda" : `en ${n} tiendas`);
 // Olfita es la inspectora de precios y Lupi, su lupa. Las frases rotan para que no suene siempre igual.
 const rotar = (persona, frases) => frases[(persona.turno || 0) % frases.length];
 const con = (nombre) => (nombre ? `, ${nombre.split(" ")[0]}` : "");
+// Sin el número: una tienda puede escribir el mismo modelo de otra forma y se contaría dos veces.
+const MUCHAS = (n) => `Encontré ${n > 20 ? "muchas" : "varias"} pistas. Empiezo por estas:`;
 const encontre = (p, persona, nombre) => `${rotar(persona, [`¡Lo encontré${con(nombre)}! 🔍`, `¡Encontré el rastro${con(nombre)}! 🔍`, `Lupi dio con una pista${con(nombre)} 🔍`])}\n*${p.nombre}* está ${enTiendas(p.tiendas)}${p.gancho ? (p.gancho.includes("×") ? `, *${p.gancho}* con crédito de la tienda` : `, *${p.gancho}*`) : ""}.`;
 // Los renglones de una lista de WhatsApp llevan hasta 24 letras: se saca el tipo de producto, que ya está en el texto.
 const titulo = (nombre, i) => {
@@ -227,7 +229,7 @@ export async function responder(msg, persona, deps) {
         const todo = nada ? await deps.buscar(pal, false) : res;
         const vuelve = `${persona.registrada || !quien.nombre ? "" : `Gracias, ${quien.nombre.split(" ")[0]}. `}Me voy a olfatear las tiendas, ya vuelvo… 🐾`;
         if (todo.filas.length) {
-          return { ...listar({ titulo: nada ? "De ese tamaño no encontré, pero mirá estas pistas:" : todo.total > todo.filas.length ? `Encontré ${todo.total} pistas. Empiezo por estas:` : "Encontré estas pistas:", hayMas: todo.total > todo.filas.length, filas: todo.filas, tema: todo.tema }), previo: vuelve };
+          return { ...listar({ titulo: nada ? "De ese tamaño no encontré, pero mirá estas pistas:" : todo.total > todo.filas.length ? MUCHAS(todo.total) : "Encontré estas pistas:", hayMas: todo.total > todo.filas.length, filas: todo.filas, tema: todo.tema }), previo: vuelve };
         }
       }
     }
@@ -283,7 +285,7 @@ export async function responder(msg, persona, deps) {
   }
   const directo = r.filas.length === 1 && r.exacto ? r.filas[0].id : null;
   const hayMas = r.total > r.filas.length;
-  const encabezado = r.exacto ? (hayMas ? `Encontré ${r.total} pistas. Empiezo por estas:` : "Encontré estas pistas:") : "Justo eso no lo encontré, pero seguí el rastro y di con esto:";
+  const encabezado = r.exacto ? (hayMas ? MUCHAS(r.total) : "Encontré estas pistas:") : "Justo eso no lo encontré, pero seguí el rastro y di con esto:";
 
   // Primero, a nombre de quién va el caso.
   if (!persona.registrada && !quien.nombre) {

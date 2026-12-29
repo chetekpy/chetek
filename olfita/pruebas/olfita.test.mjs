@@ -588,3 +588,8 @@ test("el contacto queda aunque no acepte, marcado sin permiso, hasta que pida bo
   assert.equal(fila(con), undefined); assert.equal(fila(perfil).nombre, "Carla");
   assert.equal(sqlite.prepare("SELECT baja FROM personas WHERE celular = ?").get(baja)?.baja, 1);
 });
+
+test("escribe bien las siglas y no da un número de pistas", async () => {
+  await mandar("tele 55"); const r = await mandar("Ana");
+  assert.match(r.texto, /Encontré muchas pistas/); assert.match(r.texto, /TV LG 55"/); assert.doesNotMatch(JSON.stringify(cuerpos().at(-1)), /\bLg\b/);
+});
