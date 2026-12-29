@@ -8,7 +8,7 @@
       const doc = new DOMParser().parseFromString(await (await fetch("/index.html")).text(), "text/html"), de = (id) => doc.getElementById(id);
       if (!de("caso")) throw new Error("sin portada");
       const viejo = document.querySelector('link[href$="estilo.css"]');
-      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=e4e29646" });
+      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=50ed903e" });
       await new Promise((listo) => { css.onload = css.onerror = listo; document.head.append(css); });
       if (viejo) viejo.remove();
       const barra = document.createElement("div"), main = document.createElement("main"), hero = de("hero");
@@ -21,9 +21,9 @@
     } catch { return; } // queda la página vieja, con su precio y sus enlaces
   }
   // El navegador guarda los archivos 4 horas: en una página p/<slug>/ hecha antes puede venir un datos.js viejo.
-  const VERSION = "e4e29646"; // la pone herramientas/version_web.py
+  const VERSION = "50ed903e"; // la pone herramientas/version_web.py
   if (!window.ChetekDatos || ChetekDatos.version !== VERSION) await new Promise((listo) => {
-    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=e4e29646", onload: listo, onerror: listo }));
+    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=50ed903e", onload: listo, onerror: listo }));
   });
   const D = window.ChetekDatos, CFG = window.CHETEK || {};
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -284,9 +284,18 @@
       const cuota = o.conTarjeta ? `<small>${nCuotas(o)} cuotas<br>con tarjeta${o.bancos ? " " + esc(D.listaO(o.bancos)) : ""}</small>`
         : montoCuota(o) != null ? marca(o.valeCuota && montoCuota(o) === minC, num(montoCuota(o))) + `<small>${nCuotas(o)} cuotas</small>` : "<small>Sin cuotas</small>";
       const gana = minC != null && eligio(p) !== "contado" ? o.valeCuota && montoCuota(o) === minC : o.vale && o.contado === p.mejorContado.contado;
-      return `<tr${gana ? ' class="baja"' : ""}><td><a href="${esc(o.url)}" data-i="${i}" target="_blank" rel="noopener nofollow">${esc(o.tiendaNombre)}</a>${aviso ? `<small><b>${esc(aviso)}</b></small>` : ""}</td>
+      return `<tr${gana ? ' class="baja"' : ""}><td><a href="${esc(aDonde(p, o))}" data-i="${i}" target="_blank" rel="noopener nofollow">${esc(o.tiendaNombre)}</a>${aviso ? `<small><b>${esc(aviso)}</b></small>` : ""}</td>
         <td>${marca(o.vale && o.contado === p.mejorContado.contado, o.sinContado ? "<small>No publica</small>" : num(o.contado))}</td><td>${cuota}</td></tr>`;
     }).join("");
+  }
+
+  // Ventas de Electroban: el enlace de esa tienda abre su WhatsApp con el producto escrito y, si eligió cuotas, el plazo.
+  // Si la lista no llega o el producto no está, queda el enlace de siempre. El orden de las tiendas no cambia.
+  let VENTAS = null;
+  if (CFG.ELECTROBAN_WSP) import("/electroban.js?v=50ed903e").then((m) => { VENTAS = m; dibujar(); }).catch(() => {});
+  function aDonde(p, o) {
+    const v = VENTAS && VENTAS.deVentas(o.url);
+    return v ? VENTAS.chat(CFG.ELECTROBAN_WSP, v, eligio(p) === "cuotas" && !o.conTarjeta && nCuotas(o)) : o.url;
   }
 
   // WhatsApp de Olfita: el botón sale solo si su programa contesta que está abierto. Si falla, la página queda como siempre.
@@ -304,7 +313,7 @@
   const eligio = (p) => ELEGIDO.get(p.id) || DESTAPADOS.get(p.nombre) || undefined;
   const deAnuncio = (p) => DESDE_ANUNCIO && p === FIJO && !!p.cuotaGancho;
   const sePregunta = (p) => p.conStock && !!p.cuotaGancho && !deAnuncio(p);
-  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=e4e29646").then((m) => (CASO = m)).catch(() => (trayendo = null)));
+  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=50ed903e").then((m) => (CASO = m)).catch(() => (trayendo = null)));
   function abrirCaso(p, directo, corta) {
     return !!CASO && CASO.abrir({
       p, directo, corta, fecha: fechaPrecios ? D.fechaLinda(fechaPrecios) : "", enlace: (CFG.SITIO_URL || location.origin) + enlace(p, "caso"),

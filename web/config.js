@@ -13,4 +13,7 @@ window.CHETEK = {
   // WhatsApp de Olfita: número con 595 y dirección de su programa. Con alguno vacío, el botón no aparece.
   OLFITA_WSP: "595975616160",
   OLFITA_URL: "https://olfita.chetekpy.workers.dev",
+  // WhatsApp de ventas de Electroban, con 595. Vacío: el enlace de esa tienda abre su página, como las demás.
+  // Los productos que atiende están en electroban.js.
+  ELECTROBAN_WSP: "",
 };
