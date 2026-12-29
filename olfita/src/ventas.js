@@ -28,7 +28,9 @@ export function ventas(numero, db) {
     // Según la última lectura de precios de Chetek: un producto agotado no se deriva.
     agotado: async (codigo) => {
       const id = Object.keys(ENLACES).find((x) => ENLACES[x] === codigo);
-      return !!id && !!(await db.prepare("SELECT 1 AS si FROM productos WHERE enlaces LIKE ? LIMIT 1").bind(`%"Sin stock","https://www.electroban.com.py/producto/${id}/%`).first());
+      if (!id) return false;
+      // instr y no LIKE: D1 acepta patrones de hasta 50 letras. Si la consulta falla, se deriva igual.
+      return !!(await db.prepare("SELECT 1 AS si FROM productos WHERE instr(enlaces, ?) > 0 LIMIT 1").bind(`"Sin stock","https://www.electroban.com.py/producto/${id}/`).first().catch(() => null));
     },
     nombre: (id) => PRODUCTOS[id],
     // El botón de una comparación que va a esa tienda: mismo mensaje, con la línea al final.

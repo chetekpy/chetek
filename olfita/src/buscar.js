@@ -79,7 +79,7 @@ export function palabras(texto) {
     .replace(/\b([a-z]{4,})(\d+)\b/g, "$1 $2")       // iphone15 -> iphone 15
     .replace(/\b([a-z]) (\d{1,3})\b/g, "$1$2");      // a 17 -> a17
   const lista = sinUnidades(t.split(/\s+/).filter(Boolean))
-    .map((p) => SINONIMOS[p] || p).filter((p) => !RELLENO.has(p)).map(singular).map((p) => SINONIMOS[p] || p);
+    .map((p) => (SINONIMOS[p] || p).slice(0, 40)).filter((p) => !RELLENO.has(p)) /* D1 no acepta patrones de más de 50 letras */.map(singular).map((p) => SINONIMOS[p] || p);
   return [...new Set(lista)].slice(0, 8);
 }
 

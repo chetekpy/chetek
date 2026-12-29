@@ -17,12 +17,16 @@ import { PEDIDOS } from "./pedidos.mjs";
 // La misma forma de uso que D1, sobre SQLite.
 function comoD1(sqlite) {
   const prepare = (sql) => {
-    const con = (v) => ({
+    const con = (v) => {
+      // El límite de D1 que SQLite no tiene.
+      if (/GLOB|LIKE/.test(sql) && v.some((x) => /[*%]/.test(x) && Buffer.byteLength(String(x)) > 50)) throw new Error("LIKE or GLOB pattern too complex");
+      return {
       bind: (...x) => con(x),
       all: async () => ({ results: sqlite.prepare(sql).all(...v) }),
       first: async () => sqlite.prepare(sql).get(...v) ?? null,
       run: async () => ({ meta: { changes: Number(sqlite.prepare(sql).run(...v).changes) } }),
-    });
+      };
+    };
     return con([]);
   };
   return { prepare, batch: async (l) => { const r = []; for (const s of l) r.push(await s.all()); return r; } };
@@ -702,4 +706,8 @@ test("Electroban prendido: quien lo pide o lo elige va a ventas en una línea; a
     try { assert.match(link(await mandar("electroban")), /electroban\.com\.py\/producto\/20693/); } finally { ENLACES[20693] = eb; }
     assert.match((await mandar("baja")).texto, /no te va a contactar/);
   } finally { delete env.ELECTROBAN_WSP; }
+});
+
+test("una palabra larguísima no corta la charla", async () => {
+  assert.ok((await mandar("busco " + "a1b2".repeat(30))).texto); assert.ok((await mandar("heladera " + "x".repeat(200) + " electroban")).texto);
 });
