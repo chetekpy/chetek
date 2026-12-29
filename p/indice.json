@@ -468,7 +468,7 @@
 "nombre": "Aire LG Split 18000 BTU On/Off"
 },
 "aire-lg-split-24000-btu-inverter": {
-"fecha": "2026-12-25",
+"fecha": "2026-12-29",
 "nombre": "Aire LG Split 24000 BTU Inverter"
 },
 "aire-lg-split-24000-btu-on-off": {
@@ -1275,6 +1275,10 @@
 "fecha": "2026-12-29",
 "nombre": "Aspiradora Britania BAS30 1,5L"
 },
+"aspiradora-consumer-ciclon": {
+"fecha": "2026-12-29",
+"nombre": "Aspiradora Consumer Ciclon"
+},
 "aspiradora-daewoo-davcw9030l-30l": {
 "fecha": "2026-12-29",
 "nombre": "Aspiradora Daewoo DAVCW9030L 30L"
@@ -1583,6 +1587,10 @@
 "fecha": "2026-12-29",
 "nombre": "Aspiradora WAP Extractora Tapizados Spot Cleaner"
 },
+"aspiradora-wasko-aeroplus-10l": {
+"fecha": "2026-12-29",
+"nombre": "Aspiradora Wasko Aeroplus 10L"
+},
 "aspiradora-wasko-duster-25l": {
 "fecha": "2026-12-29",
 "nombre": "Aspiradora Wasko Duster 25L"
@@ -1614,6 +1622,10 @@
 "aspiradora-xiaomi-vacuum-pro-bhr089r": {
 "fecha": "2026-12-25",
 "nombre": "Aspiradora Xiaomi Vacuum Pro BHR089R"
+},
+"aspiradora-xion-smart-xivcrobot80": {
+"fecha": "2026-12-29",
+"nombre": "Aspiradora Xion Smart XIVCROBOT80"
 },
 "auricular-aiwa-awk17b": {
 "fecha": "2026-12-29",
@@ -1648,12 +1660,20 @@
 "nombre": "Auricular Apple Airpods Max 2 Mhwn4Am A Orange"
 },
 "auricular-apple-airpods-max-2-mhwp4am-a": {
-"fecha": "2026-12-22",
+"fecha": "2026-12-29",
 "nombre": "Auricular Apple Airpods Max 2 Mhwp4Am A"
 },
 "auricular-apple-airpods-pro-3-mfhp4ll-a": {
 "fecha": "2026-12-18",
 "nombre": "Auricular Apple Airpods Pro 3 Mfhp4Ll A"
+},
+"auricular-apple-earpods-c": {
+"fecha": "2026-12-29",
+"nombre": "Auricular Apple Earpods C"
+},
+"auricular-apple-earpods-lightning": {
+"fecha": "2026-12-29",
+"nombre": "Auricular Apple Earpods Lightning"
 },
 "auricular-apple-earpods-lightning-mwty3am-a": {
 "fecha": "2026-12-29",
@@ -1674,6 +1694,10 @@
 "auricular-beats-muw43ll": {
 "fecha": "2026-12-29",
 "nombre": "Auricular Beats MUW43LL"
+},
+"auricular-beats-solo-4": {
+"fecha": "2026-12-29",
+"nombre": "Auricular Beats Solo 4"
 },
 "auricular-bose-quietcomfort-884367-1200-chilled-lilac": {
 "fecha": "2026-12-29",
@@ -1839,6 +1863,10 @@
 "fecha": "2026-12-29",
 "nombre": "Auricular JBL Sense Pro"
 },
+"auricular-jbl-soundgear-clip": {
+"fecha": "2026-12-29",
+"nombre": "Auricular JBL Soundgear Clip"
+},
 "auricular-jbl-soundgear-clips": {
 "fecha": "2026-12-29",
 "nombre": "Auricular JBL Soundgear Clips"
@@ -1902,6 +1930,14 @@
 "auricular-jbl-tune-flex-2": {
 "fecha": "2026-12-29",
 "nombre": "Auricular JBL Tune Flex 2"
+},
+"auricular-jbl-tune-flex-2-ghost-edition": {
+"fecha": "2026-12-29",
+"nombre": "Auricular JBL Tune Flex 2 Ghost Edition"
+},
+"auricular-jbl-vibe-buds-2": {
+"fecha": "2026-12-29",
+"nombre": "Auricular JBL Vibe Buds 2"
 },
 "auricular-jbl-wave-beam-2": {
 "fecha": "2026-12-29",
@@ -1996,7 +2032,7 @@
 "nombre": "Auricular Redragon H211W"
 },
 "auricular-redragon-h260": {
-"fecha": "2026-12-25",
+"fecha": "2026-12-29",
 "nombre": "Auricular Redragon H260"
 },
 "auricular-redragon-h320rgb1": {
@@ -2011,6 +2047,14 @@
 "fecha": "2026-12-29",
 "nombre": "Auricular Redragon H510WRGB"
 },
+"auricular-redragon-h610": {
+"fecha": "2026-12-29",
+"nombre": "Auricular Redragon H610"
+},
+"auricular-redragon-h848": {
+"fecha": "2026-12-29",
+"nombre": "Auricular Redragon H848"
+},
 "auricular-samsung-buds-4-r540": {
 "fecha": "2026-12-29",
 "nombre": "Auricular Samsung Buds 4 R540"
@@ -2022,6 +2066,10 @@
 "auricular-samsung-smr420": {
 "fecha": "2026-12-22",
 "nombre": "Auricular Samsung SMR420"
+},
+"auricular-samsung-smr640nz": {
+"fecha": "2026-12-29",
+"nombre": "Auricular Samsung SMR640NZ"
 },
 "auricular-samsung-smr640nzk": {
 "fecha": "2026-12-29",
@@ -2163,6 +2211,14 @@
 "fecha": "2026-12-29",
 "nombre": "Auricular Xiaomi Buds 8 Lite"
 },
+"auricular-xiaomi-m2344e1": {
+"fecha": "2026-12-29",
+"nombre": "Auricular Xiaomi M2344E1"
+},
+"auricular-xiaomi-m2413e1": {
+"fecha": "2026-12-29",
+"nombre": "Auricular Xiaomi M2413E1"
+},
 "auricular-xiaomi-m2420e1": {
 "fecha": "2026-12-29",
 "nombre": "Auricular Xiaomi M2420E1"
@@ -2198,6 +2254,10 @@
 "barra-de-sonido-aiwa-awsbh15": {
 "fecha": "2026-12-29",
 "nombre": "Barra de sonido Aiwa AWSBH15"
+},
+"barra-de-sonido-aiwa-awsbh21ww": {
+"fecha": "2026-12-29",
+"nombre": "Barra de sonido Aiwa AWSBH21WW"
 },
 "barra-de-sonido-aiwa-awsbh22": {
 "fecha": "2026-12-29",
@@ -2280,7 +2340,7 @@
 "nombre": "Barra de sonido LG S40TR"
 },
 "barra-de-sonido-lg-s60tr": {
-"fecha": "2026-12-18",
+"fecha": "2026-12-29",
 "nombre": "Barra de sonido LG S60TR"
 },
 "barra-de-sonido-lg-s70ty": {
@@ -2898,6 +2958,10 @@
 "cafetera-oster-xpert-perfect-brew-bvstem73000572": {
 "fecha": "2026-12-18",
 "nombre": "Cafetera Oster Xpert Perfect Brew BVSTEM73000572"
+},
+"cafetera-peabody-pece5003-1-25l": {
+"fecha": "2026-12-29",
+"nombre": "Cafetera Peabody PECE5003 1,25L"
 },
 "cafetera-peabody-pece5007ixn": {
 "fecha": "2026-12-29",
@@ -3731,6 +3795,10 @@
 "fecha": "2026-12-29",
 "nombre": "Congelador Midas MDCHI240 240L"
 },
+"congelador-midas-mdmf349-299l": {
+"fecha": "2026-12-29",
+"nombre": "Congelador Midas MDMF349 299L"
+},
 "congelador-midea-mdrc206fzg01-142l": {
 "fecha": "2026-12-29",
 "nombre": "Congelador Midea MDRC206FZG01 142L"
@@ -3903,6 +3971,14 @@
 "fecha": "2026-12-29",
 "nombre": "Freidora Aiwa AWFK45 4,5L"
 },
+"freidora-aiwa-awfk60-6l": {
+"fecha": "2026-12-29",
+"nombre": "Freidora Aiwa AWFK60 6L"
+},
+"freidora-aiwa-awft5017-5l": {
+"fecha": "2026-12-29",
+"nombre": "Freidora Aiwa AWFT5017 5L"
+},
 "freidora-aiwa-awft8003-8l": {
 "fecha": "2026-12-29",
 "nombre": "Freidora Aiwa AWFT8003 8L"
@@ -3998,6 +4074,10 @@
 "freidora-cadence-pratic-3l": {
 "fecha": "2026-12-29",
 "nombre": "Freidora Cadence Pratic 3L"
+},
+"freidora-consumer-tanque-6l": {
+"fecha": "2026-12-29",
+"nombre": "Freidora Consumer Tanque 6L"
 },
 "freidora-electrobras-big-fry-ebfr35-3-5l": {
 "fecha": "2026-12-29",
@@ -4127,6 +4207,10 @@
 "fecha": "2026-12-29",
 "nombre": "Freidora Haustec HAAIRF5SMN 5,5L"
 },
+"freidora-hdplay-grados-6-5l": {
+"fecha": "2026-12-29",
+"nombre": "Freidora Hdplay Grados 6,5L"
+},
 "freidora-itatiaia-afita2002-5l": {
 "fecha": "2026-12-29",
 "nombre": "Freidora Itatiaia AFITA2002 5L"
@@ -4160,7 +4244,7 @@
 "nombre": "Freidora Mega Star HAR260 4L"
 },
 "freidora-midas-dual-elite-8l": {
-"fecha": "2026-12-25",
+"fecha": "2026-12-29",
 "nombre": "Freidora Midas Dual Elite 8L"
 },
 "freidora-midas-kamba-pro-5-5l": {
@@ -4362,6 +4446,10 @@
 "freidora-peabody-peafg90n-9l": {
 "fecha": "2026-12-29",
 "nombre": "Freidora Peabody PEAFG90N 9L"
+},
+"freidora-peabody-peafo140n-14l": {
+"fecha": "2026-12-29",
+"nombre": "Freidora Peabody PEAFO140N 14L"
 },
 "freidora-philips-hd9270-6-2l": {
 "fecha": "2026-12-29",
@@ -4915,6 +5003,10 @@
 "fecha": "2026-12-18",
 "nombre": "Heladera Midas MDMHX475 430L"
 },
+"heladera-midas-mdrh350-350l": {
+"fecha": "2026-12-29",
+"nombre": "Heladera Midas MDRH350 350L"
+},
 "heladera-midas-mdth350-350l": {
 "fecha": "2026-12-29",
 "nombre": "Heladera Midas MDTH350 350L"
@@ -5447,6 +5539,10 @@
 "fecha": "2026-12-29",
 "nombre": "Honor X7E 256GB"
 },
+"horno-aiwa-freidora-aceite-awot12-12l": {
+"fecha": "2026-12-29",
+"nombre": "Horno Aiwa Freidora Aceite AWOT12 12L"
+},
 "horno-ariete-vintage-18l": {
 "fecha": "2026-12-29",
 "nombre": "Horno Ariete Vintage 18L"
@@ -5695,6 +5791,10 @@
 "fecha": "2026-12-29",
 "nombre": "Horno Jam Rml DN60ERML 60L"
 },
+"horno-midas-he32sc-32l": {
+"fecha": "2026-12-29",
+"nombre": "Horno Midas HE32SC 32L"
+},
 "horno-midas-he46sc-46l": {
 "fecha": "2026-12-29",
 "nombre": "Horno Midas HE46SC 46L"
@@ -5722,6 +5822,10 @@
 "horno-mueller-air-mfb35g-35l": {
 "fecha": "2026-12-29",
 "nombre": "Horno Mueller Air MFB35G 35L"
+},
+"horno-mueller-decorato-mfe50k-50l": {
+"fecha": "2026-12-29",
+"nombre": "Horno Mueller Decorato MFE50K 50L"
 },
 "horno-mueller-delicci-44l": {
 "fecha": "2026-12-29",
@@ -5943,9 +6047,37 @@
 "fecha": "2026-12-29",
 "nombre": "Hotwav X26 ULTRA 256GB"
 },
+"huawei-pura-80-pro-glazed-512gb": {
+"fecha": "2026-12-29",
+"nombre": "Huawei PURA 80 PRO GLAZED 512GB"
+},
 "iphone-14-pro-cpo-128gb": {
 "fecha": "2026-12-29",
 "nombre": "iPhone 14 PRO CPO 128GB"
+},
+"iphone-17-esim-a3258-256gb": {
+"fecha": "2026-12-29",
+"nombre": "iPhone 17 ESIM A3258 256GB"
+},
+"iphone-17-pro-max-cosmic-orange-esim-a3257-2048gb": {
+"fecha": "2026-12-29",
+"nombre": "iPhone 17 PRO MAX COSMIC ORANGE ESIM A3257 2048GB"
+},
+"iphone-18-pro-max-esim-256gb": {
+"fecha": "2026-12-29",
+"nombre": "iPhone 18 PRO MAX ESIM 256GB"
+},
+"iphone-18-pro-max-esim-512gb": {
+"fecha": "2026-12-29",
+"nombre": "iPhone 18 PRO MAX ESIM 512GB"
+},
+"iphone-duo-esim-256gb": {
+"fecha": "2026-12-29",
+"nombre": "iPhone DUO ESIM 256GB"
+},
+"iphone-duo-esim-512gb": {
+"fecha": "2026-12-29",
+"nombre": "iPhone DUO ESIM 512GB"
 },
 "juguera-ariete-capri-929-977": {
 "fecha": "2026-12-29",
@@ -5994,6 +6126,10 @@
 "juguera-ufesa-lc5050": {
 "fecha": "2026-12-29",
 "nombre": "Juguera Ufesa LC5050"
+},
+"juguera-ufesa-lc5750": {
+"fecha": "2026-12-29",
+"nombre": "Juguera Ufesa LC5750"
 },
 "lavarropa-arno-ml91-13kg": {
 "fecha": "2026-12-29",
@@ -6278,6 +6414,14 @@
 "lavarropa-haustec-lavadora-halavasu8scb-8-programas-8kg": {
 "fecha": "2026-12-29",
 "nombre": "Lavarropa Haustec LAVADORA HALAVASU8SCB 8 PROGRAMAS 8kg"
+},
+"lavarropa-hdplay-hdawmfl60wx-6kg": {
+"fecha": "2026-12-29",
+"nombre": "Lavarropa Hdplay HDAWMFL60WX 6kg"
+},
+"lavarropa-hdplay-michelle-c-f-6kg": {
+"fecha": "2026-12-29",
+"nombre": "Lavarropa Hdplay MICHELLE C F 6kg"
 },
 "lavarropa-hisense-wf1i9041bw-9kg": {
 "fecha": "2026-12-29",
@@ -7683,6 +7827,10 @@
 "fecha": "2026-12-29",
 "nombre": "Microondas Mabe MEI1174ZJSS 30L"
 },
+"microondas-midas-grill-mog36lm-36l": {
+"fecha": "2026-12-29",
+"nombre": "Microondas Midas Grill MOG36LM 36L"
+},
 "microondas-midas-mog20lm-20l": {
 "fecha": "2026-12-29",
 "nombre": "Microondas Midas MOG20LM 20L"
@@ -7891,9 +8039,17 @@
 "fecha": "2026-12-29",
 "nombre": "Mixer Electrolux EIB20"
 },
+"mixer-hdplay-hd4602": {
+"fecha": "2026-12-29",
+"nombre": "Mixer Hdplay HD4602"
+},
 "mixer-itatiaia-mxita2essa": {
 "fecha": "2026-12-29",
 "nombre": "Mixer Itatiaia MXITA2ESSA"
+},
+"mixer-itatiaia-mxita2mida": {
+"fecha": "2026-12-29",
+"nombre": "Mixer Itatiaia MXITA2MIDA"
 },
 "mixer-krab-kbmx31": {
 "fecha": "2026-12-29",
@@ -7979,6 +8135,10 @@
 "fecha": "2026-12-29",
 "nombre": "Mixer Peabody PELM322B"
 },
+"mixer-peabody-pelm327b": {
+"fecha": "2026-12-29",
+"nombre": "Mixer Peabody PELM327B"
+},
 "mixer-philips-hr2531": {
 "fecha": "2026-12-29",
 "nombre": "Mixer Philips HR2531"
@@ -8006,6 +8166,10 @@
 "molinillo-de-cafe-mondial-dolce-arome-mcf01bi": {
 "fecha": "2026-12-29",
 "nombre": "Molinillo de café Mondial Dolce Arome MCF01BI"
+},
+"molinillo-de-cafe-peabody-pemc9400": {
+"fecha": "2026-12-29",
+"nombre": "Molinillo de café Peabody PEMC9400"
 },
 "moto-kenton-blitz-dlx-110cc": {
 "fecha": "2026-12-29",
@@ -8171,6 +8335,10 @@
 "fecha": "2026-12-29",
 "nombre": "Motorola G17 POWER 256GB"
 },
+"motorola-g17-xt2623-1-pantone-alaskan-256gb": {
+"fecha": "2026-12-29",
+"nombre": "Motorola G17 XT2623 1 PANTONE ALASKAN 256GB"
+},
 "motorola-g32-128gb": {
 "fecha": "2026-12-29",
 "nombre": "Motorola G32 128GB"
@@ -8247,9 +8415,17 @@
 "fecha": "2026-12-29",
 "nombre": "Oppo A5M 256GB"
 },
+"oppo-a6-cph2817-256gb": {
+"fecha": "2026-12-29",
+"nombre": "Oppo A6 CPH2817 256GB"
+},
 "oppo-a6-pro-5g-256gb": {
 "fecha": "2026-12-29",
 "nombre": "Oppo A6 PRO 5G 256GB"
+},
+"oppo-a6-pro-cph2781-5g-256gb": {
+"fecha": "2026-12-29",
+"nombre": "Oppo A6 PRO CPH2781 5G 256GB"
 },
 "oppo-a6x-128gb": {
 "fecha": "2026-12-29",
@@ -8475,6 +8651,10 @@
 "fecha": "2026-12-29",
 "nombre": "Parlante Consumer Spider"
 },
+"parlante-consumer-tower": {
+"fecha": "2026-12-29",
+"nombre": "Parlante Consumer Tower"
+},
 "parlante-edifier-g2000": {
 "fecha": "2026-12-29",
 "nombre": "Parlante Edifier G2000"
@@ -8571,6 +8751,10 @@
 "fecha": "2026-12-29",
 "nombre": "Parlante JBL Charge 6 Squad"
 },
+"parlante-jbl-charge-6-turquesa": {
+"fecha": "2026-12-29",
+"nombre": "Parlante JBL Charge 6 Turquesa"
+},
 "parlante-jbl-clip-5": {
 "fecha": "2026-12-29",
 "nombre": "Parlante JBL Clip 5"
@@ -8602,6 +8786,10 @@
 "parlante-jbl-flip-7-squad": {
 "fecha": "2026-12-29",
 "nombre": "Parlante JBL Flip 7 Squad"
+},
+"parlante-jbl-flip-7-turquesa": {
+"fecha": "2026-12-29",
+"nombre": "Parlante JBL Flip 7 Turquesa"
 },
 "parlante-jbl-go-4": {
 "fecha": "2026-12-29",
@@ -8720,7 +8908,7 @@
 "nombre": "Parlante JBL Partybox 130"
 },
 "parlante-jbl-partybox-320": {
-"fecha": "2026-12-15",
+"fecha": "2026-12-29",
 "nombre": "Parlante JBL Partybox 320"
 },
 "parlante-jbl-partybox-330": {
@@ -8740,7 +8928,7 @@
 "nombre": "Parlante JBL Partybox 720"
 },
 "parlante-jbl-partybox-club-120": {
-"fecha": "2026-12-25",
+"fecha": "2026-12-29",
 "nombre": "Parlante JBL Partybox Club 120"
 },
 "parlante-jbl-partybox-encore-2-plus": {
@@ -8762,6 +8950,10 @@
 "parlante-jbl-partybox-the-go-2-plus": {
 "fecha": "2026-12-29",
 "nombre": "Parlante JBL Partybox The Go 2 Plus"
+},
+"parlante-jbl-partybox-the-go-essential": {
+"fecha": "2026-12-29",
+"nombre": "Parlante JBL Partybox The Go Essential"
 },
 "parlante-jbl-partybox-ultimate": {
 "fecha": "2026-12-29",
@@ -9007,6 +9199,10 @@
 "fecha": "2026-12-15",
 "nombre": "Parlante LG Xg9Qbk"
 },
+"parlante-lg-xl5s": {
+"fecha": "2026-12-29",
+"nombre": "Parlante LG Xl5S"
+},
 "parlante-lg-xl5s-inalam": {
 "fecha": "2026-12-10",
 "nombre": "Parlante LG Xl5S Inalam"
@@ -9015,6 +9211,10 @@
 "fecha": "2026-12-29",
 "nombre": "Parlante LG Xl9T Xboom"
 },
+"parlante-marshall-acton-iii": {
+"fecha": "2026-12-29",
+"nombre": "Parlante Marshall Acton Iii"
+},
 "parlante-marshall-emberton-iii": {
 "fecha": "2026-12-29",
 "nombre": "Parlante Marshall Emberton Iii"
@@ -9022,6 +9222,14 @@
 "parlante-marshall-middleton": {
 "fecha": "2026-12-25",
 "nombre": "Parlante Marshall Middleton"
+},
+"parlante-marshall-tufton": {
+"fecha": "2026-12-29",
+"nombre": "Parlante Marshall Tufton"
+},
+"parlante-marshall-willen-ii": {
+"fecha": "2026-12-29",
+"nombre": "Parlante Marshall Willen Ii"
 },
 "parlante-midas-mdstw50": {
 "fecha": "2026-12-29",
@@ -9196,7 +9404,7 @@
 "nombre": "Parlante Win PB128"
 },
 "parlante-xiaomi-mdz37db": {
-"fecha": "2026-12-22",
+"fecha": "2026-12-29",
 "nombre": "Parlante Xiaomi MDZ37DB"
 },
 "parlante-xiaomi-mdz38db": {
@@ -9507,6 +9715,10 @@
 "fecha": "2026-12-29",
 "nombre": "Plancha Ufesa Vapor Cobalt"
 },
+"plancha-ufesa-vapor-perfect-trip": {
+"fecha": "2026-12-29",
+"nombre": "Plancha Ufesa Vapor Perfect Trip"
+},
 "plancha-ufesa-vapor-steam-tech": {
 "fecha": "2026-12-29",
 "nombre": "Plancha Ufesa Vapor Steam Tech"
@@ -9566,6 +9778,10 @@
 "procesadora-britania-all-one-todo-bmp900": {
 "fecha": "2026-12-29",
 "nombre": "Procesadora Britania All One Todo BMP900"
+},
+"procesadora-electrobras-max-ebmp1100-1-5l": {
+"fecha": "2026-12-29",
+"nombre": "Procesadora Electrobras Max EBMP1100 1,5L"
 },
 "procesadora-kenwood-onetouch": {
 "fecha": "2026-12-29",
@@ -9691,6 +9907,14 @@
 "fecha": "2026-12-29",
 "nombre": "Realme C85 PRO 256GB"
 },
+"realme-c85-rmx5566-kingfisher-256gb": {
+"fecha": "2026-12-29",
+"nombre": "Realme C85 RMX5566 KINGFISHER 256GB"
+},
+"realme-c85-rmx5566-swan-256gb": {
+"fecha": "2026-12-29",
+"nombre": "Realme C85 RMX5566 SWAN 256GB"
+},
 "realme-note-60x-rmx3938-128gb": {
 "fecha": "2026-12-29",
 "nombre": "Realme NOTE 60X RMX3938 128GB"
@@ -9698,6 +9922,10 @@
 "realme-note-70-rmx5313-128gb": {
 "fecha": "2026-12-18",
 "nombre": "Realme NOTE 70 RMX5313 128GB"
+},
+"realme-note-70-rmx5313-anatel-128gb": {
+"fecha": "2026-12-29",
+"nombre": "Realme NOTE 70 RMX5313 ANATEL 128GB"
 },
 "realme-p4-power-rmx5107-5g-256gb": {
 "fecha": "2026-12-25",
@@ -9767,6 +9995,10 @@
 "fecha": "2026-12-29",
 "nombre": "Samsung A07 128GB"
 },
+"samsung-a07-64gb": {
+"fecha": "2026-12-29",
+"nombre": "Samsung A07 64GB"
+},
 "samsung-a07-a075m-128gb": {
 "fecha": "2026-12-18",
 "nombre": "Samsung A07 A075M 128GB"
@@ -9790,6 +10022,10 @@
 "samsung-a17-256gb": {
 "fecha": "2026-12-29",
 "nombre": "Samsung A17 256GB"
+},
+"samsung-a17-5g-128gb": {
+"fecha": "2026-12-29",
+"nombre": "Samsung A17 5G 128GB"
 },
 "samsung-a17-a175f-128gb": {
 "fecha": "2026-12-18",
@@ -9851,6 +10087,10 @@
 "fecha": "2026-12-29",
 "nombre": "Samsung A57 256GB"
 },
+"samsung-a57-5g-128gb": {
+"fecha": "2026-12-29",
+"nombre": "Samsung A57 5G 128GB"
+},
 "samsung-a57-5g-256gb": {
 "fecha": "2026-12-29",
 "nombre": "Samsung A57 5G 256GB"
@@ -9862,6 +10102,10 @@
 "samsung-a57-a576b-5g-6-7-awesome-256gb": {
 "fecha": "2026-12-18",
 "nombre": "Samsung A57 A576B 5G 6.7 AWESOME 256GB"
+},
+"samsung-s25-fe-5g-256gb": {
+"fecha": "2026-12-29",
+"nombre": "Samsung S25 FE 5G 256GB"
 },
 "samsung-s25-fe-5g-jetblack-128gb": {
 "fecha": "2026-12-29",
@@ -10051,6 +10295,10 @@
 "fecha": "2026-12-29",
 "nombre": "Sandwichera Britania Press BGR27I"
 },
+"sandwichera-electrobras-best-sandwich": {
+"fecha": "2026-12-29",
+"nombre": "Sandwichera Electrobras Best Sandwich"
+},
 "sandwichera-electrobras-ebgr50": {
 "fecha": "2026-12-29",
 "nombre": "Sandwichera Electrobras EBGR50"
@@ -10218,6 +10466,18 @@
 "sandwichera-ufesa-sw7870": {
 "fecha": "2026-12-29",
 "nombre": "Sandwichera Ufesa SW7870"
+},
+"silla-consumer-ch-3004": {
+"fecha": "2026-12-29",
+"nombre": "Silla Consumer CH-3004"
+},
+"silla-consumer-ch-9004": {
+"fecha": "2026-12-29",
+"nombre": "Silla Consumer CH-9004"
+},
+"silla-consumer-y-1846-c-black": {
+"fecha": "2026-12-29",
+"nombre": "Silla Consumer Y-1846-C Black"
 },
 "silla-de-oficina-interlocutor-1162-terracota-movelmax": {
 "fecha": "2026-12-29",
@@ -10398,6 +10658,10 @@
 "sommier-parana-inspire-200x200": {
 "fecha": "2026-12-29",
 "nombre": "Sommier Parana Inspire 200x200"
+},
+"sommier-parana-majestic-140x190": {
+"fecha": "2026-12-29",
+"nombre": "Sommier Parana Majestic 140x190"
 },
 "sommier-parana-neo-convencional-pt-100x190": {
 "fecha": "2026-12-29",
@@ -10627,6 +10891,10 @@
 "fecha": "2026-12-29",
 "nombre": "Tostadora Bosch TAT3M123"
 },
+"tostadora-bosch-tat3p423": {
+"fecha": "2026-12-29",
+"nombre": "Tostadora Bosch TAT3P423"
+},
 "tostadora-bosch-tat4p420": {
 "fecha": "2026-12-29",
 "nombre": "Tostadora Bosch TAT4P420"
@@ -10810,6 +11078,10 @@
 "tv-haustec-58-hatvg4k58kuhd": {
 "fecha": "2026-12-29",
 "nombre": "TV Haustec 58\" HATVG4K58KUHD"
+},
+"tv-hdplay-43-lfs43": {
+"fecha": "2026-12-29",
+"nombre": "TV Hdplay 43\" lfs43"
 },
 "tv-hisense-32-32a4h": {
 "fecha": "2026-12-29",
@@ -11947,6 +12219,10 @@
 "fecha": "2026-12-25",
 "nombre": "Ventilador de techo Midas VT2001N 56\""
 },
+"ventilador-de-techo-peabody-pevtrdc410s-42": {
+"fecha": "2026-12-29",
+"nombre": "Ventilador de techo Peabody PEVTRDC410S 42\""
+},
 "ventilador-de-techo-speed-svt5v": {
 "fecha": "2026-12-29",
 "nombre": "Ventilador de techo Speed SVT5V"
@@ -12175,9 +12451,21 @@
 "fecha": "2026-12-29",
 "nombre": "Xiaomi POCO C95 PRO 256GB"
 },
+"xiaomi-poco-f8-pro-5g-256gb": {
+"fecha": "2026-12-29",
+"nombre": "Xiaomi POCO F8 PRO 5G 256GB"
+},
+"xiaomi-poco-f8-pro-5g-512gb": {
+"fecha": "2026-12-29",
+"nombre": "Xiaomi POCO F8 PRO 5G 512GB"
+},
 "xiaomi-poco-f8-ultra-256gb": {
 "fecha": "2026-12-29",
 "nombre": "Xiaomi POCO F8 ULTRA 256GB"
+},
+"xiaomi-poco-m7-256gb": {
+"fecha": "2026-12-29",
+"nombre": "Xiaomi POCO M7 256GB"
 },
 "xiaomi-poco-m8-5g-512gb": {
 "fecha": "2026-12-22",
@@ -12194,6 +12482,10 @@
 "xiaomi-poco-x7-pro-512gb": {
 "fecha": "2026-12-22",
 "nombre": "Xiaomi POCO X7 PRO 512GB"
+},
+"xiaomi-poco-x7-pro-5g-256gb": {
+"fecha": "2026-12-29",
+"nombre": "Xiaomi POCO X7 PRO 5G 256GB"
 },
 "xiaomi-poco-x8-256gb": {
 "fecha": "2026-12-29",
@@ -12235,9 +12527,17 @@
 "fecha": "2026-12-03",
 "nombre": "Xiaomi REDMI 10C 64GB"
 },
+"xiaomi-redmi-15-128gb": {
+"fecha": "2026-12-29",
+"nombre": "Xiaomi REDMI 15 128GB"
+},
 "xiaomi-redmi-15-256gb": {
 "fecha": "2026-12-29",
 "nombre": "Xiaomi REDMI 15 256GB"
+},
+"xiaomi-redmi-15-titan-256gb": {
+"fecha": "2026-12-29",
+"nombre": "Xiaomi REDMI 15 TITAN 256GB"
 },
 "xiaomi-redmi-15c-128gb": {
 "fecha": "2026-12-29",
@@ -12291,6 +12591,10 @@
 "fecha": "2026-12-29",
 "nombre": "Xiaomi REDMI NOTE 15 256GB"
 },
+"xiaomi-redmi-note-15-6-256gb": {
+"fecha": "2026-12-29",
+"nombre": "Xiaomi REDMI NOTE 15 6. 256GB"
+},
 "xiaomi-redmi-note-15-pro-256gb": {
 "fecha": "2026-12-29",
 "nombre": "Xiaomi REDMI NOTE 15 PRO 256GB"
@@ -12304,7 +12608,7 @@
 "nombre": "Xiaomi REDMI NOTE 15 PRO 5G 512GB"
 },
 "xiaomi-redmi-note-15-pro-plus-5g-256gb": {
-"fecha": "2026-12-25",
+"fecha": "2026-12-29",
 "nombre": "Xiaomi REDMI NOTE 15 PRO PLUS 5G 256GB"
 },
 "xiaomi-redmi-note-15-pro-plus-5g-512gb": {
