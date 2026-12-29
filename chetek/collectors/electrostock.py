@@ -4,6 +4,9 @@ Fuente: sitemap.xml (todos los productos, `/producto/<8 letras>-<nombre>`) -> fi
 categoría trae solo 15 y el resto lo pide a `/ajax_categoria_scroll.php`, que el robots.txt no permite: no se usa.
 Cada ficha trae nombre, código, contado (y el anterior si hay oferta) y un <select id="cant_cuotas"> con los planes de
 crédito propio (2 a 18 cuotas).
+
+Muchos muebles y sommiers dicen "SOLICITAR ... Contactar con un vendedor" en vez de "CONTADO", con el precio y sin cuotas
+ni botón de compra (entrega en 10 días hábiles): se guardan con el aviso "pedido", así se ven pero no ganan.
 """
 from __future__ import annotations
 
@@ -40,11 +43,11 @@ def parsear_producto(h: str, tienda: str, url: str, cat: str | None = None) -> O
     i = h.find('id="producto_info"')
     if i < 0:
         return None
-    fin = h.find("</select>", i)
-    bloque = h[i:fin if fin > 0 else i + 20000]
+    fin = h.find("Sobre el producto", i)  # más abajo vienen otros productos recomendados, con sus precios
+    bloque = h[i:fin if fin > 0 else i + 40000]
     nombre = re.search(r"<h1[^>]*>(.*?)</h1>", bloque, re.S)
-    # El precio que vale es el de la caja "CONTADO"; el tachado (<del>) es el anterior
-    caja = re.search(r">CONTADO</h4>(.*?)<button", bloque, re.S)
+    # El precio que vale es el de la caja "CONTADO" (o "SOLICITAR"); el tachado (<del>) es el anterior
+    caja = re.search(r">\s*(?:CONTADO|SOLICITAR)\s*<(.*?)<(?:button|a)\b", bloque, re.S)
     precio = re.search(r"<span[^>]*>\s*Gs\.\s*([\d.]+)", caja.group(1)) if caja else None
     contado = a_entero(precio.group(1)) if precio else None
     if not nombre or not contado:
@@ -63,6 +66,7 @@ def parsear_producto(h: str, tienda: str, url: str, cat: str | None = None) -> O
         precio_contado=contado,
         precio_lista=lista if lista and lista > contado else None,
         categoria_tienda=cat,
+        aviso="pedido" if re.search(r">\s*SOLICITAR\s*<", bloque) else None,
         imagen=html.unescape(img.group(1)) if img else None,
         planes=sorted(planes.values(), key=lambda p: p.n_cuotas),
     )

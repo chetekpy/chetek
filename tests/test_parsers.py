@@ -934,6 +934,11 @@ def test_electrostock():
     assert [p.n_cuotas for p in o.planes][:2] == [2, 3] and o.plan(2).monto_cuota == 1_321_850
     assert o.imagen.startswith("https://electrostock.com.py/assets/")
     assert es.parsear_producto("<html></html>", "electrostock", url) is None
+    # a pedido: trae precio pero no botón de compra; el de los recomendados de abajo no cuenta
+    ficha = (FX / "electrostock_a_pedido.html").read_text(encoding="utf-8")
+    o = es.parsear_producto(ficha, "electrostock", url.replace("televisor", "sofa"), "muebles")
+    assert (o.precio_contado, o.aviso, o.planes) == (3_067_155, "pedido", [])
+    assert es.parsear_producto(ficha.replace("3.067.155", ""), "electrostock", url, "muebles") is None
 
 
 def test_electrostock_solo_abre_nuestras_categorias_del_sitemap():
