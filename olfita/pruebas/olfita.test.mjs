@@ -688,6 +688,13 @@ test("Electroban prendido: quien lo pide o lo elige va a ventas en una línea; a
     r = await tocar(/Electroban/); assert.match(r.texto, /Te paso con ventas de Electroban/); assert.equal(link(r), wa(20693));
     await mandar("todas"); r = await tocar(/Bristol/); assert.match(link(r), /bristol\.com\.py/); assert.doesNotMatch(r.texto, /Te paso/);
     assert.equal(link(await mandar("electroban")), wa(20693));
+    // Agotado: no se deriva, ni desde la lista de tiendas ni si lo pide.
+    const fila = sqlite.prepare("SELECT id, enlaces FROM productos WHERE enlaces LIKE '%/producto/20693/%'").get();
+    const agotar = JSON.stringify(JSON.parse(fila.enlaces).map((x) => (x[0] === "Electroban" ? [x[0], "Sin stock", x[2]] : x)));
+    sqlite.prepare("UPDATE productos SET enlaces = ? WHERE id = ?").run(agotar, fila.id);
+    assert.match(link(await mandar("electroban")), /electroban\.com\.py/);
+    r = await mandar("redmi 15c electroban"); assert.match(r.texto, /agotado en Electroban/); assert.equal(link(r), "");
+    sqlite.prepare("UPDATE productos SET enlaces = ? WHERE id = ?").run(fila.enlaces, fila.id);
     // Un producto de esa tienda que ventas no atiende sigue con el enlace de la tienda.
     delete PRODUCTOS[20693]; assert.match(link(await mandar("electroban")), /electroban\.com\.py\/producto\/20693/);
     assert.match((await mandar("baja")).texto, /no te va a contactar/);

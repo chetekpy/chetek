@@ -136,8 +136,13 @@ export async function responder(msg, persona, deps) {
   // Si ya está mirando las tiendas de un producto, "Electroban" es una de esas y se contesta más abajo.
   if (deps.ventas) {
     const toco = /^v:(\d+)$/.exec(crudo) || (e.ventas?.ids && /^([1-9]|10)$/.test(n) && [0, e.ventas.ids[n - 1]]);
-    const pasar = (id) => { const x = deps.ventas.pasar(id); return x && di(x.texto, { ...e, ventas: undefined }, { enlace: x.enlace, resultado: "a ventas de Electroban", pedido: deps.ventas.nombre(id) }); };
-    if (toco && pasar(toco[1])) return pasar(toco[1]);
+    const pasar = async (id) => {
+      const x = deps.ventas.pasar(id);
+      if (x && await deps.ventas.agotado(id)) return di(`*${deps.ventas.nombre(id)}* está agotado en Electroban por ahora. ¿Buscamos otro?`, { ...e, ventas: {} });
+      return x && di(x.texto, { ...e, ventas: undefined }, { enlace: x.enlace, resultado: "a ventas de Electroban", pedido: deps.ventas.nombre(id) });
+    };
+    const tocado = toco && await pasar(toco[1]);
+    if (tocado) return tocado;
     const lo = /\belectroban\b/.test(n);
     if (lo || e.ventas) {
       const { pedido, ids } = deps.ventas.buscar(lo || !e.ventas.q ? crudo : `${e.ventas.q} ${crudo}`);

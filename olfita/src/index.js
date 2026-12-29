@@ -113,7 +113,7 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
   msg.lista = pideLista(llega.origen, normal(msg.texto));
   const origen = fila?.origen || llega.origen || null; // vale el primero: de dónde conoció a Olfita
   if (persona.estado.hasta > ahora && msg.tipo === "text" && DE_PASO.test(normal(msg.texto))) return anotar(env, celular, [{ id: m.id, fecha: ahora, quien: "persona", msg: { ...msg, texto: dicho } }]);
-  const leido = escribiendo(env, m.id), eb = ventas(env.ELECTROBAN_WSP);
+  const leido = escribiendo(env, m.id), eb = ventas(env.ELECTROBAN_WSP, db);
   const r = delDia === +env.TOPE_PERSONA - 1
     ? { texto: "Por hoy ya olfateamos un montón 🐾 Mañana seguimos. Mientras, podés mirar en https://chetekcompara.com", estado: persona.estado }
     : await responder(msg, persona, {
