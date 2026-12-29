@@ -4,10 +4,14 @@ Cloudflare hace que el navegador guarde los .js y el .css 4 horas. Sin la marca,
 nueva con el programa viejo. La marca sale del contenido: correr esto cada vez que se toque uno de esos archivos
 (tests/test_version_web.py avisa si quedó vieja).
 
+También pone en las páginas cuántas tiendas comparamos y sus nombres, sacados de chetek/tiendas.py: al sumar una tienda no
+hay que cambiar el número a mano.
+
     python herramientas/version_web.py
 """
 import hashlib
 import re
+import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -15,6 +19,21 @@ WEB = RAIZ / "web"
 ARCHIVOS = ["config.js", "datos.js", "app.js", "caso.js", "chetek.css"]  # los que llevan la marca
 USAN = [WEB / "index.html", WEB / "visto.html", WEB / "app.js", WEB / "datos.js", RAIZ / "herramientas" / "plantilla_producto.html", WEB / "casos.html"]
 MARCA = re.compile(r'(\?v=|(?:VERSION = |version: )")[0-9a-f]{8}')
+
+
+CANTIDAD = re.compile(r"([Cc]omparamos (?:los precios de )?)\d+ tiendas")
+NOMBRES = re.compile(r"(Comparamos: ).*?(\.</)")
+
+
+def con_tiendas(html: str, nombres: list[str]) -> str:
+    """La página con la cantidad y los nombres de las tiendas al día."""
+    orden = sorted(nombres, key=lambda n: n.lower().replace("é", "e").replace("ñ", "n"))
+    html = CANTIDAD.sub(lambda m: f"{m[1]}{len(orden)} tiendas", html)
+    return NOMBRES.sub(lambda m: f"{m[1]}{', '.join(orden[:-1])} y {orden[-1]}{m[2]}", html)
+
+
+def paginas() -> list[Path]:
+    return [*WEB.glob("*.html"), *WEB.glob("olfita/*.html")]
 
 
 def _leer(f: Path) -> str:
@@ -31,6 +50,12 @@ def marcas() -> set[str]:
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(RAIZ))
+    from chetek.tiendas import TIENDAS
+    for f in paginas():
+        antes = _leer(f)
+        if (nuevo := con_tiendas(antes, [t["nombre"] for t in TIENDAS.values()])) != antes:
+            f.write_bytes(nuevo.encode())
     v = version()
     for f in USAN:
         f.write_bytes(MARCA.sub(lambda m: m.group(1) + v, _leer(f)).encode())

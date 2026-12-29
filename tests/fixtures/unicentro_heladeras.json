@@ -1,0 +1,52 @@
+[
+ {
+  "productId": "56788",
+  "productName": "Heladera Midea 400l 2p Frio Seco C/ Dispenser Inox",
+  "brand": "Midea",
+  "link": "https://www.unicentro.com.py/heladera-midea-400l-2p-frio-seco-c--dispenser-inox-ec038915/p",
+  "items": [
+   {
+    "ean": "",
+    "images": [
+     {
+      "imageUrl": "https://pyunicentroprod.vteximg.com.br/arquivos/ids/1210020/IMG-EC038915-205910-01.jpg?v=638723895871100000"
+     }
+    ],
+    "sellers": [
+     {
+      "commertialOffer": {
+       "Price": 4129000.0,
+       "ListPrice": 4129000.0,
+       "IsAvailable": true
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "productId": "81128",
+  "productName": "Heladera Combinada Doble Puerta Control De Temperatura 350 Litros Negro Consumer",
+  "brand": "Consumer",
+  "link": "https://www.unicentro.com.py/heladera-combinada-doble-puerta-control-de-temperatura-350-litros-negro-consumer-ec063640/p",
+  "items": [
+   {
+    "ean": "",
+    "images": [
+     {
+      "imageUrl": "https://pyunicentroprod.vteximg.com.br/arquivos/ids/2883634/IMG-EC063640-207530-01.jpg?v=639162278667830000"
+     }
+    ],
+    "sellers": [
+     {
+      "commertialOffer": {
+       "Price": 3159000.0,
+       "ListPrice": 3159000.0,
+       "IsAvailable": false
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

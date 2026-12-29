@@ -17,6 +17,8 @@ TecnoStore (29/12/2026, la tienda está en /v2):
 - Sus nombres no dicen el tipo ("SAMSUNG A17 128GB/4 NEGRO", "JBL GO 5"): se confía en la categoría de la tienda y se
   sacan los accesorios. Los iPhone SEMINUEVO no se guardan: Chetek compara productos nuevos.
 - No publica el monto de las cuotas ("hasta 24 cuotas" con solicitud de crédito): solo contado.
+
+Pirámide (29/12/2026): catálogo chico (unos 250 productos), se lee entero y se clasifica por el nombre. Solo contado.
 """
 from __future__ import annotations
 
@@ -136,6 +138,9 @@ def producto_a_oferta(p: dict, tienda: str, categoria: str | None = None) -> Ofe
 
 
 def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
+    if tienda in CATALOGO_COMPLETO:
+        yield from recolectar_catalogo(cliente, tienda, base, categorias, limite)
+        return
     ids = CATEGORIAS_WOO.get(tienda, {})
     vistos, n = set(), 0
     for cat in categorias:
@@ -165,3 +170,26 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
                 if len(lote) < POR_PAGINA:
                     break
                 pagina += 1
+
+
+CATALOGO_COMPLETO = {"piramide"}
+
+
+def recolectar_catalogo(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
+    from ..normalize import detectar_categoria
+    n = 0
+    for pagina in range(1, 31):
+        lote = cliente.get_json(f"{base}/wp-json/wc/store/v1/products?per_page={POR_PAGINA}&page={pagina}")
+        for p in lote:
+            nombre = _texto(p.get("name", ""))
+            cat = detectar_categoria(nombre, None)
+            if cat not in categorias or USADO_RE.search(nombre):
+                continue
+            o = producto_a_oferta(p, tienda, cat)
+            if o:
+                yield o
+                n += 1
+                if limite and n >= limite:
+                    return
+        if len(lote) < POR_PAGINA:
+            break

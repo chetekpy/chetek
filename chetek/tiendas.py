@@ -1,5 +1,5 @@
 """Configuración de tiendas: qué recolector usa cada una y su URL base."""
-from .collectors import bigcenter, centralshop, chacomer, electrojet, electromax, electrostock, fenicio, hogarfeliz, magento_graphql, megaelectronicos, pits, porta, prestashop, rubendario, shoppingchina, shopify, tupi, universo, woocommerce
+from .collectors import bigcenter, centralshop, chacomer, electrojet, electromax, electrostock, essenziale, fenicio, hogarfeliz, magento_graphql, matalon, megaelectronicos, pits, porta, prestashop, rubendario, shoppingchina, shopify, tupi, universo, vtex, woocommerce
 
 TIENDAS = {
     "bristol": {"nombre": "Bristol", "base": "https://www.bristol.com.py", "recolector": fenicio.recolectar},
@@ -43,6 +43,12 @@ TIENDAS = {
     # Agregadas el 29/12/2026
     "electrostock": {"nombre": "ElectroStock", "base": "https://electrostock.com.py", "recolector": electrostock.recolectar},
     "tecnostore": {"nombre": "TecnoStore", "base": "https://tecnostore.com.py/v2", "recolector": woocommerce.recolectar},
+    "matalon": {"nombre": "Matalon", "base": "https://www.matalon.com.py", "recolector": matalon.recolectar},
+    "xmarket": {"nombre": "XMarket", "base": "https://xmarket.com.py", "recolector": shopify.recolectar},
+    "artaza": {"nombre": "Artaza Hermanos", "base": "https://artazasa.com.py", "recolector": shopify.recolectar},
+    "essenziale": {"nombre": "Essenziale", "base": "https://www.essenziale.com.py", "recolector": essenziale.recolectar},
+    "unicentro": {"nombre": "Unicentro", "base": "https://www.unicentro.com.py", "recolector": vtex.recolectar},
+    "piramide": {"nombre": "Pirámide", "base": "https://piramide.com.py", "recolector": woocommerce.recolectar},
     # Casa Arce (casaarce.com.py): sitio "en construcción" el 29/11/2026, sin catálogo ni precios. Revisar más adelante.
     # Electrofácil: descartada (el sitio no responde, 28/11/2026).
 }
