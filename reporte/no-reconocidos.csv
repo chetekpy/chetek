@@ -2,7 +2,6 @@ categoria,falta,tienda,titulo,contado,url
 celulares,almacenamiento,alex,CELULAR XIAOMI POCO M7 PRO 5G 8/256G,1286000,https://www.alex.com.py/producto/3116/celular-xiaomi-poco-m7-pro-5g-8256g
 celulares,almacenamiento,gonzalezgimenez,Celular OPPO Reno 10 Grafito,2699000,https://www.gonzalezgimenez.com.py/producto/6163/celular-oppo-reno-10-grafito
 celulares,almacenamiento,gonzalezgimenez,Celular Xiaomi Redmi Note 12 Pro+256/8GB Blue,1999000,https://www.gonzalezgimenez.com.py/producto/6120/celular-xiaomi-redmi-note-12-pro2568gb-blue
-celulares,almacenamiento,nissei,BLU A160 A160LL 4G Dual - Negro,216000,https://nissei.com/py/blu-a160-a160ll-4g-dual-black
 celulares,almacenamiento,nissei,BLU DS Z5 Z214 Dual - Cian,98000,https://nissei.com/py/blu-ds-z5-z214-dual-cyan
 celulares,almacenamiento,nissei,BLU DS Z5 Z214 Dual - Coral,98000,https://nissei.com/py/blu-ds-z5-z214-dual-coral
 celulares,almacenamiento,nissei,BLU DS Z5 Z214 Dual - Verde,98000,https://nissei.com/py/blu-ds-z5-z214-dual-green
@@ -15,12 +14,6 @@ celulares,almacenamiento,nissei,BLU Z4 Music Z253 Dual - Azul,115000,https://nis
 celulares,almacenamiento,nissei,BLU Z4 Music Z253 Dual - Negro/Azul,98000,https://nissei.com/py/blu-z4-music-z253-dual-black-blue
 celulares,almacenamiento,nissei,BLU Z4 Music Z253 Dual - Negro/Rojo,98000,https://nissei.com/py/blu-z4-music-z253-dual-black-red
 celulares,almacenamiento,nissei,Blu Z4 Music Z253 Dual - Coral,98000,https://nissei.com/py/blu-z4-music-z253-dual-1-8-coral
-celulares,almacenamiento,pits,BOTELLA CON IMAN P/CELULAR TERMICA 960ML NEGRO,73000,https://www.pits.com.py/producto/botella-con-iman-p-celular-termica-960ml-negro
-celulares,almacenamiento,pits,CAGE/JAULA UNIVERSAL SMALLRIG P/ CELULAR - 4299B,470000,https://www.pits.com.py/producto/cage-jaula-universal-smallrig-p-celular-4299b
-celulares,almacenamiento,pits,FILAMENTO P/IMPRESORA 3D ELEGOO PLA GALAXY PURPLE 1KG/1.75MM,186000,https://www.pits.com.py/producto/filamento-p-impresora-3d-elegoo-pla-galaxy-purple-1kg-1-75mm
-celulares,almacenamiento,pits,MICROFONO WIRELESS HOLLYLAND LARK C1 SOLO P/ IPHONE,577000,https://www.pits.com.py/producto/microfono-wireless-hollyland-lark-c1-solo-p-iphone
-celulares,almacenamiento,pits,RASTREADOR LOCALIZADOR UGREEN CM520 BT C/ALARMA APP APPLE FIND MY P/IPHONE,113000,https://www.pits.com.py/producto/rastreador-localizador-ugreen-cm520-bt-c-alarma-app-apple-find-my-p-iphone
-celulares,almacenamiento,pits,Rastrillo para razas con poco pelaje | Elimina facilmente el pelaje desprendido con un minimo corte 18 dientes finos,239000,https://www.pits.com.py/producto/rastrillo-para-razas-con-poco-pelaje-elimina-facilmente-el-pelaje-desprendido-co
 celulares,almacenamiento,rubendario,TELEFONO HUAWEI NOVA 8i NEGRO,2975000,https://www.rubendariocomercial.com.py/producto/2835/telefono-huawei-nova-8i-negro
 celulares,almacenamiento,rubendario,TELEFONO HUAWEI Y5P NEGRO DRA-LX9,1030000,https://www.rubendariocomercial.com.py/producto/1274/telefono-huawei-y5p-negro-dra-lx9
 celulares,almacenamiento,rubendario,TELEFONO HUAWEI Y6P NEGRO,1565000,https://www.rubendariocomercial.com.py/producto/2546/telefono-huawei-y6p-negro
@@ -91,31 +84,31 @@ televisores,marca,electroban,TV LED 65” SMART 4K LWEB65 WEBOS BT,3436000,https
 televisores,marca,electroban,TV LED 75” SMART 4K LWEB75 WEBOS BT,5207000,https://www.electroban.com.py/producto/20773/tv-led-75-smart-4k-lweb75-webos-bt
 televisores,marca,electroban,TV LED 85” SMART 4K LWEB85 WEBOS BT,7281000,https://www.electroban.com.py/producto/20774/tv-led-85-smart-4k-lweb85-webos-bt
 televisores,marca,electroban,TV QLED 100” SMART 4K QWEB100 WEBOS BT,10406000,https://www.electroban.com.py/producto/20775/tv-qled-100-smart-4k-qweb100-webos-bt
-televisores,marca,electroban,"Tv Led 50"" Magnavox Smart 50mez573/M1",2343000,https://www.electroban.com.py/producto/19421/tv-led-50-magnavox-smart-50mez573m1
+televisores,marca,electroban,"Tv Led 50"" Magnavox Smart 50mez573/M1",2337000,https://www.electroban.com.py/producto/19421/tv-led-50-magnavox-smart-50mez573m1
 televisores,marca,electrojet,"Televisor FTX de 32""HD Smart FTX32HDV1",775000,https://electrojet.com.py/producto/televisor-ftx-de-32hd-smart-ftx32hdv1
 televisores,marca,electrojet,"Televisor FTX de 40""FHD Smart 40FHD4V1 + Pelota",1014000,https://electrojet.com.py/producto/televisor-ftx-de-40fhd-smart-40fhd4v1-pelota
 televisores,marca,electrojet,"Televisor FTX de 55"" UHD 4K SMART FTX55UHD5V1 *",1932000,https://electrojet.com.py/producto/televisor-ftx-de-55-uhd-4k-smart-ftx55uhd5v1-
 televisores,marca,hogarfeliz,"SMART TV LEVEL 55"" UHD 4K WHALE OS FRAMELESS LVT-250",2718000,https://www.hogarfeliz.com.py/smart-tv-level-55-uhd-4k-whale-os-frameless-lvt-250-p6437
 televisores,marca,hogarfeliz,"SMART TV LEVEL 65"" UHD 4K WHALE OS FRAMELESS LVT-252",4035000,https://www.hogarfeliz.com.py/smart-tv-level-65-uhd-4k-whale-os-frameless-lvt-252-p6438
 televisores,marca,hogarfeliz,"SMART TV LEVEL 75"" UHD 4K WHALE OS FRAMELESS LVT-253",4687000,https://www.hogarfeliz.com.py/smart-tv-level-75-uhd-4k-whale-os-frameless-lvt-253-p6439
-televisores,marca,nissei,"CSmart LED Insignia FE NS40-FEFL26 39.5"" Full HD 60 Hz Fire TV - Negro",1249000,https://nissei.com/py/tv-smart-led-insignia-fe-ns40-fefl26-39-5-full-hd-60-hz-fire-tv-negro
-televisores,marca,nissei,"Smart TV FTX FTX32HD4V2 32"" HD Panel VA Android 14 Wi-Fi",872000,https://nissei.com/py/smart-tv-ftx-32-ftx32hd4v2-hd-panel-va-android-14-wi-fi-fx-137188
-televisores,marca,nissei,"Televisor FTX40FHD4V2 40"" FHD Digital, 2 HDMI, 2 USB, Red y Android 14",1163000,https://nissei.com/py/televisor-40-ftx40fhd4v2-fhd-dig-2hdmi-2usb-red-and14-rojo-fx-137195
-televisores,marca,nissei,"Televisor FTX43FHD4V2 43"" FHD Digital, 3 HDMI, 2 USB, Red y Android 14",1395000,https://nissei.com/py/televisor-43-ftx43fhd4v2-fhd-dig-3hdmi-2usb-red-and14-rojo-fx-137201
-televisores,marca,nissei,"Televisor FTX50UHD5V2 50"" 4K UHD Digital, Bluetooth, 3 HDMI, 2 USB, Red y Android 15",2076000,https://nissei.com/py/televisor-50-ftx50uhd5v2-4k-uhd-dig-bluetooth-3-hdmi-2-usb-red-android-15-rojo-fx-137218
-televisores,marca,nissei,"Televisor FTX55UHD5V2 55"" 4K UHD Digital, Bluetooth, 3 HDMI, 2 USB, Red y Android 15",2549000,https://nissei.com/py/televisor-55-ftx55uhd5v2-4k-uhd-dig-bluetooth-3-hdmi-2-usb-red-android-15-rojo-fx-137225
-televisores,marca,nissei,"Televisor FTX65UHD5V1 65"" 4K UHD Digital, Bluetooth, 3 HDMI, 2 USB, Red y Android 15",3488000,https://nissei.com/py/televisor-65-ftx65uhd5v1-4k-uhd-dig-bluetooth-3-hdmi-2-usb-red-android-15-rojo-fx-137331
-televisores,marca,nissei,"Televisor FTX75UHD5V1 75"" 4K UHD Digital, Bluetooth, 3 HDMI, 2 USB, Red y Android 15",4858000,https://nissei.com/py/televisor-75-ftx75uhd5v1-4k-uhd-dig-bluetooth-3-hdmi-2-usb-red-android-15-rojo-fx-137348
+televisores,marca,nissei,"CSmart LED Insignia FE NS40-FEFL26 39.5"" Full HD 60 Hz Fire TV - Negro",1565000,https://nissei.com/py/tv-smart-led-insignia-fe-ns40-fefl26-39-5-full-hd-60-hz-fire-tv-negro
+televisores,marca,nissei,"Smart TV FTX FTX32HD4V2 32"" HD Panel VA Android 14 Wi-Fi",871000,https://nissei.com/py/smart-tv-ftx-32-ftx32hd4v2-hd-panel-va-android-14-wi-fi-fx-137188
+televisores,marca,nissei,"Televisor FTX40FHD4V2 40"" FHD Digital, 2 HDMI, 2 USB, Red y Android 14",1161000,https://nissei.com/py/televisor-40-ftx40fhd4v2-fhd-dig-2hdmi-2usb-red-and14-rojo-fx-137195
+televisores,marca,nissei,"Televisor FTX43FHD4V2 43"" FHD Digital, 3 HDMI, 2 USB, Red y Android 14",1393000,https://nissei.com/py/televisor-43-ftx43fhd4v2-fhd-dig-3hdmi-2usb-red-and14-rojo-fx-137201
+televisores,marca,nissei,"Televisor FTX50UHD5V2 50"" 4K UHD Digital, Bluetooth, 3 HDMI, 2 USB, Red y Android 15",2073000,https://nissei.com/py/televisor-50-ftx50uhd5v2-4k-uhd-dig-bluetooth-3-hdmi-2-usb-red-android-15-rojo-fx-137218
+televisores,marca,nissei,"Televisor FTX55UHD5V2 55"" 4K UHD Digital, Bluetooth, 3 HDMI, 2 USB, Red y Android 15",2545000,https://nissei.com/py/televisor-55-ftx55uhd5v2-4k-uhd-dig-bluetooth-3-hdmi-2-usb-red-android-15-rojo-fx-137225
+televisores,marca,nissei,"Televisor FTX65UHD5V1 65"" 4K UHD Digital, Bluetooth, 3 HDMI, 2 USB, Red y Android 15",3482000,https://nissei.com/py/televisor-65-ftx65uhd5v1-4k-uhd-dig-bluetooth-3-hdmi-2-usb-red-android-15-rojo-fx-137331
+televisores,marca,nissei,"Televisor FTX75UHD5V1 75"" 4K UHD Digital, Bluetooth, 3 HDMI, 2 USB, Red y Android 15",4850000,https://nissei.com/py/televisor-75-ftx75uhd5v1-4k-uhd-dig-bluetooth-3-hdmi-2-usb-red-android-15-rojo-fx-137348
 televisores,marca,nissei,"Tv LED BAK BK-20D 20"" HD - Negro",686000,https://nissei.com/py/televisor-led-bak-bk-20d-20-hd-negro
 televisores,marca,nissei,"Tv LED Quick QTvLED22DT 22"" Full HD - Negro",591000,https://nissei.com/py/televisor-led-quick-qtvled22dt-22-full-hd-negro
-televisores,marca,nissei,"Tv Smart LED AIO E32D72E 32"" Full HD WhaleOS - Negro",790000,https://nissei.com/py/tv-smart-led-aio-e32d72e-32-full-hd-whaleos-negro
-televisores,marca,nissei,"Tv Smart LED AIO E40D72E 40"" Full HD WhaleOS - Negro",1029000,https://nissei.com/py/tv-smart-led-aio-e40d72b-40-full-hd-whaleos-negro
-televisores,marca,nissei,"Tv Smart LED AIO E43N72E 43"" Full HD WhaleOS - Negro",1149000,https://nissei.com/py/tv-smart-led-aio-e43n72e-43-full-hd-whaleos-negro
-televisores,marca,nissei,"Tv Smart LED AIO E50D72E 50"" 4K UHD HDR WhaleOS - Negro",1890000,https://nissei.com/py/tv-smart-led-aio-e50d72e-50-4k-uhd-hdr-whaleos-negro
-televisores,marca,nissei,"Tv Smart LED AIO E55D72E 55"" 4K UHD HDR WhaleOS - Negro",2149000,https://nissei.com/py/tv-smart-led-aio-e55d72e-55-4k-uhd-hdr-whaleos-negro
-televisores,marca,nissei,"Tv Smart LED AIO E65D72E 65"" 4K UHD HDR WhaleOS - Negro",2990000,https://nissei.com/py/tv-smart-led-aio-e65d72e-65-4k-uhd-hdr-whaleos-negro
-televisores,marca,nissei,"Tv Smart LED AIO E75F6A 75"" 4K UHD HDR WhaleOS - Negro",3899000,https://nissei.com/py/tv-smart-led-aio-e75f6a-75-4k-uhd-hdr-whaleos-negro
-televisores,marca,nissei,"Tv Smart LED Insignia F20 NS-32F201NA26 32"" HD 60 Hz Fire TV - Negro",919000,https://nissei.com/py/tv-smart-led-insignia-f20-ns-32f201na26-32-hd-60-hz-fire-tv-negro
+televisores,marca,nissei,"Tv Smart LED AIO E32D72E 32"" Full HD WhaleOS - Negro",1129000,https://nissei.com/py/tv-smart-led-aio-e32d72e-32-full-hd-whaleos-negro
+televisores,marca,nissei,"Tv Smart LED AIO E40D72E 40"" Full HD WhaleOS - Negro",1290000,https://nissei.com/py/tv-smart-led-aio-e40d72b-40-full-hd-whaleos-negro
+televisores,marca,nissei,"Tv Smart LED AIO E43N72E 43"" Full HD WhaleOS - Negro",1450000,https://nissei.com/py/tv-smart-led-aio-e43n72e-43-full-hd-whaleos-negro
+televisores,marca,nissei,"Tv Smart LED AIO E50D72E 50"" 4K UHD HDR WhaleOS - Negro",2500000,https://nissei.com/py/tv-smart-led-aio-e50d72e-50-4k-uhd-hdr-whaleos-negro
+televisores,marca,nissei,"Tv Smart LED AIO E55D72E 55"" 4K UHD HDR WhaleOS - Negro",2790000,https://nissei.com/py/tv-smart-led-aio-e55d72e-55-4k-uhd-hdr-whaleos-negro
+televisores,marca,nissei,"Tv Smart LED AIO E65D72E 65"" 4K UHD HDR WhaleOS - Negro",4190000,https://nissei.com/py/tv-smart-led-aio-e65d72e-65-4k-uhd-hdr-whaleos-negro
+televisores,marca,nissei,"Tv Smart LED AIO E75F6A 75"" 4K UHD HDR WhaleOS - Negro",5990000,https://nissei.com/py/tv-smart-led-aio-e75f6a-75-4k-uhd-hdr-whaleos-negro
+televisores,marca,nissei,"Tv Smart LED Insignia F20 NS-32F201NA26 32"" HD 60 Hz Fire TV - Negro",885000,https://nissei.com/py/tv-smart-led-insignia-f20-ns-32f201na26-32-hd-60-hz-fire-tv-negro
 televisores,marca,rubendario,"TELEVISOR AOC 32""LED32D324",840000,https://www.rubendariocomercial.com.py/producto/18057/televisor-aoc-32led32d324
 televisores,marca,rubendario,"TELEVISOR MATSUI 32"" MT-DSLE32 SMART",1440000,https://www.rubendariocomercial.com.py/producto/2467/televisor-matsui-32-mt-dsle32-smart
 televisores,marca,rubendario,"TELEVISOR MATSUI 42"" LCD KL42IS1OU",595000,https://www.rubendariocomercial.com.py/producto/12561/televisor-matsui-42-lcd-kl42is1ou
@@ -126,16 +119,15 @@ televisores,marca,shoppingchina,CONTROL UNIVERSAL TV ECOPOWER EP-8609,49000,http
 televisores,marca,shoppingchina,"Ecopower Ep-Tv50 Smart 50""",1661000,https://shoppingchina.com.py/producto/ecopower-ep-tv50-smart-50-808659
 televisores,marca,shoppingchina,"Ecopower Ep-Tv55 Smart 55""",1908000,https://shoppingchina.com.py/producto/ecopower-ep-tv55-smart-55-808660
 televisores,marca,shoppingchina,MINI TECLADO INALÁMBRICO SATELLITE AK-723G TOUCHPAD,42000,https://shoppingchina.com.py/producto/mini-teclado-inalambrico-satellite-ak-723g-touchpad-756159
-televisores,marca,shoppingchina,SMAR TV MTEK MK32FSAH 32'' HD,810000,https://shoppingchina.com.py/producto/smar-tv-mtek-mk32fsah-32-hd-851515
 televisores,marca,shoppingchina,"SMART TV ASM 32""",739000,https://shoppingchina.com.py/producto/smart-tv-asm-32-1070346
 televisores,marca,shoppingchina,"SMART TV ECOGREEN TV SMART 85""",6266000,https://shoppingchina.com.py/producto/smart-tv-ecogreen-tv-smart-85-1079372
 televisores,marca,shoppingchina,"SMART TV HYE HYE32ATHW 32"" HD",609000,https://shoppingchina.com.py/producto/smart-tv-hye-hye32athw-32-hd-1103780
 televisores,marca,shoppingchina,"SMART TV INTERBRAS IN5000TV 55"" ULTRA HD",1992000,https://shoppingchina.com.py/producto/smart-tv-interbras-in5000tv-55-ultra-hd-952387
 televisores,marca,shoppingchina,"SMART TV MAGNAVOX 50MEZ573-M1 50"" NEGRO",1774000,https://shoppingchina.com.py/producto/smart-tv-magnavox-50mez573-m1-50-negro-938230
-televisores,marca,shoppingchina,"SMART TV MKQ50FSGU QLED 50"" 4K ULTRA HD",2112000,https://shoppingchina.com.py/producto/smart-tv-mkq50fsgu-qled-50-4k-ultra-hd-945210
+televisores,marca,shoppingchina,"SMART TV MKQ50FSGU QLED 50"" 4K ULTRA HD",2182000,https://shoppingchina.com.py/producto/smart-tv-mkq50fsgu-qled-50-4k-ultra-hd-945210
 televisores,marca,shoppingchina,"SMART TV MTEK MK75FSGU 75"" 4K",4386000,https://shoppingchina.com.py/producto/smart-tv-mtek-mk75fsgu-75-4k-997014
 televisores,marca,shoppingchina,"SMART TV MTEK MKQ100FSGU QLED 100"" 4K ULTRA HD",13939000,https://shoppingchina.com.py/producto/smart-tv-mtek-mkq100fsgu-qled-100-4k-ultra-hd-962385
-televisores,marca,shoppingchina,"SMART TV MTEK MKQ55FSGU QLED 55"" 4K",2394000,https://shoppingchina.com.py/producto/smart-tv-mtek-mkq55fsgu-qled-55-4k-975271
+televisores,marca,shoppingchina,"SMART TV MTEK MKQ55FSGU QLED 55"" 4K",2429000,https://shoppingchina.com.py/producto/smart-tv-mtek-mkq55fsgu-qled-55-4k-975271
 televisores,marca,shoppingchina,"SMART TV MTEK MKQ58FSGU QLED 58"" 4K ULTRA HD",2640000,https://shoppingchina.com.py/producto/smart-tv-mtek-mkq58fsgu-qled-58-4k-ultra-hd-945211
 televisores,marca,shoppingchina,"SMART TV MTEK MKQ65FSGU QLED 65"" 4K ULTRA HD",3274000,https://shoppingchina.com.py/producto/smart-tv-mtek-mkq65fsgu-qled-65-4k-ultra-hd-945212
 televisores,marca,shoppingchina,"SMART TV MTEK MKQ86FSGU QLED 4K 86""",6794000,https://shoppingchina.com.py/producto/smart-tv-mtek-mkq86fsgu-qled-4k-86-1023420
@@ -150,6 +142,7 @@ televisores,marca,tupi,"TV INTERBRAS 55"" SMART QLED 4K UHD ANDROID TV SLIM 5500
 televisores,marca,tupi,"TV INTERBRAS 75"" SMART LED HD ANDROID TV IN7500TV",6265000,https://www.tupi.com.py/producto/MKP053459/TV-INTERBRAS-75--SMART-LED-HD-ANDROID-TV-IN7500TV-
 televisores,marca,tupi,"TV INTERBRAS 85"" SMART LED HD ANDROID TV IN8500TV",10780000,https://www.tupi.com.py/producto/MKP053460/TV-INTERBRAS-85--SMART-LED-HD-ANDROID-TV-IN8500TV-
 heladeras,marca,electroban,Heladera Hd Hgkd-001 383 Litros Negro 2P Inverter F/S,5104000,https://www.electroban.com.py/producto/19182/heladera-hd-hgkd-001-383-litros-negro-2p-inverter-fs
+heladeras,marca,electroban,Heladera Hd Hgkd-002 383 Litros 2P Inox Con Dispenser Inverter F/S,5312000,https://www.electroban.com.py/producto/19181/heladera-hd-hgkd-002-383-litros-2p-inox-con-dispenser-inverter-fs
 heladeras,marca,electroban,Heladera Hd Hgkd-003 450 Litros Negro 2P Inverter F/S,5520000,https://www.electroban.com.py/producto/19180/heladera-hd-hgkd-003-450-litros-negro-2p-inverter-fs
 heladeras,marca,electroban,Heladera Hd Hgkd-004 450 Litros 2P Inox Con Dispenser F/S,6040000,https://www.electroban.com.py/producto/19179/heladera-hd-hgkd-004-450-litros-2p-inox-con-dispenser-fs
 heladeras,marca,electroban,Heladera Hd Hgkd-005 502 Litros Negro 2P Inverter F/S,6239000,https://www.electroban.com.py/producto/19178/heladera-hd-hgkd-005-502-litros-negro-2p-inverter-fs
@@ -276,7 +269,7 @@ pequenos,marca,nissei,Aspiradora Kaufmann H53169 12V 48 W - Negro/Azul,86000,htt
 pequenos,marca,nissei,Aspiradora Portátil Kaufmann E10N1206 4 en 1 Inflador y Medidor - Negro,291000,https://nissei.com/py/aspiradora-portatil-multifuncion-4-en-1-con-inflador-y-medidor-cha-e10n1206
 pequenos,marca,nissei,Aspiradora Recargable Black & White BWA75-18C1 150 W - Blanco/Negro,1201000,https://nissei.com/py/aspiradora-recargable-black-white-bwa75-18c1-150-w-blanco-negro
 pequenos,marca,nissei,Aspiradora Total 1400 W para Líquidos y Sólidos,816000,https://nissei.com/py/total-tvc14301-1400w-30l-turquesa-ele-126704
-pequenos,marca,nissei,Aspiradora Total TVLI2006 20 V 20 L con Batería,640000,https://nissei.com/py/total-li-ion-vacuum-cleaner-20v-kit-turquesa-ele-127482
+pequenos,marca,nissei,Aspiradora Vertical a Batería Total TVLI2006 20 V 0.8 L con Batería,640000,https://nissei.com/py/total-li-ion-vacuum-cleaner-20v-kit-turquesa-ele-127482
 pequenos,marca,nissei,Aspiradora para Auto 60 W 12v - Negro/Amarillo,147000,https://nissei.com/py/aspiradora-para-auto-truper-60-w-12v-negro-amarillo
 pequenos,marca,nissei,Cafetera Automática De'Longhi Magnifica Start LatteCrema Hot 952/506 - Negro,3820979,https://nissei.com/py/cafetera-automatica-de-longhi-magnifica-start-lattecrema-hot-952-506-negro
 pequenos,marca,nissei,Cafetera De'Longhi ECAM45.760.W,12953000,https://nissei.com/py/cafetera-delonghi-ecam-45760w
@@ -288,8 +281,6 @@ pequenos,marca,nissei,Cafetera De’Longhi Magnifica Duo ECAM332.80.SXB 220v - P
 pequenos,marca,nissei,Cafetera De’Longhi Magnifica Start 952/507 220v - Titanium,5453000,https://nissei.com/py/cafetera-de-longhi-magnifica-start-952-507-220v-titanium
 pequenos,marca,nissei,Cafetera Espresso De'Longhi Magnifica Evo Latte 952/493 - Gris/Negro,8451000,https://nissei.com/py/cafetera-expresso-de-longhi-magnifica-evo-latte-952-493-gris-negro
 pequenos,marca,nissei,Cafetera Espresso De'Longhi Magnifica Start 952/497 - Negro 1.8 L,3682000,https://nissei.com/py/cafetera-espresso-de-longhi-magnifica-start-952-497-negro-1-8l
-pequenos,marca,nissei,Cafetera Monti Aluminio - 12 tazas,338000,https://nissei.com/py/cafetera-monti-aluminio-12-tazas
-pequenos,marca,nissei,Cafetera Monti Aluminio - 9 tazas,226000,https://nissei.com/py/cafetera-monti-aluminio-9-tazas
 pequenos,marca,nissei,Cafetera Superautomática De'Longhi Magnifica Start 952/512 220v - Gris,5721000,https://nissei.com/py/cafetera-superautomatica-de-longhi-magnifica-start-952-512-220v-gris
 pequenos,marca,nissei,Cafetera Superautomática De'Longhi Rivelia 952-441 1450 W 220v - Negro,9396000,https://nissei.com/py/cafetera-superautomatica-de-longhi-rivelia-exam440-55-b-1450-w-220v-negro
 pequenos,marca,nissei,Cafetera Superautomática De'Longhi Rivelia 952-442 1450 W 220v - Gris,9396000,https://nissei.com/py/cafetera-superautomatica-de-longhi-rivelia-952-442-1450-w-220v-gris
@@ -391,17 +382,16 @@ pequenos,marca,tupi,SANDWICHERA 3 EN 1 ALLWIN CON REVESTIMIENTO ANTIADHERENTE,16
 pequenos,marca,tupi,SANDWICHERA MULTICOMPARTIMIENTOS WEDNESDAY STOR,42000,https://www.tupi.com.py/producto/MKP124029/SANDWICHERA-MULTICOMPARTIMIENTOS-WEDNESDAY-STOR-
 pequenos,marca,tupi,TOSTADORA 2 RANURAS BLANCO 911-779,462000,https://www.tupi.com.py/producto/72978/TOSTADORA-2-RANURAS-BLANCO-911-779-
 pequenos,marca,tupi,TOSTADORA DE PAN MICKEY MOUSE,136000,https://www.tupi.com.py/producto/MKP048371/TOSTADORA-DE-PAN--MICKEY-MOUSE-
-lavarropas,marca,electroban,Lavarropa Wanke Cat Confort 10.5Kg Semi Aut.,940000,https://www.electroban.com.py/producto/12127/lavarropa-wanke-cat-confort-105kg-semi-aut
+lavarropas,marca,electroban,Lavarropa Wanke Cat Confort 10.5Kg Semi Aut.,941000,https://www.electroban.com.py/producto/12127/lavarropa-wanke-cat-confort-105kg-semi-aut
 lavarropas,marca,electroban,Lavarropas Semi automático 10 kg,1041000,https://www.electroban.com.py/producto/20779/lavarropas-semi-automatico-10-kg
 lavarropas,marca,electroban,Lavarropas Semi automático 8kg,895000,https://www.electroban.com.py/producto/20778/lavarropas-semi-automatico-8kg
-lavarropas,marca,electroban,Lavarropas Semiautomático Wanke 6Kg Super Lis 200W Carga Superior,677000,https://www.electroban.com.py/producto/10021/lavarropas-semiautomatico-wanke-6kg-super-lis-200w-carga-superior
-lavarropas,marca,electroban,Lavarropas Semiautomático Wanke Cat Premium 20Kg,1199000,https://www.electroban.com.py/producto/12421/lavarropas-semiautomatico-wanke-cat-premium-20kg
+lavarropas,marca,electroban,Lavarropas Semiautomático Wanke 6Kg Super Lis 200W Carga Superior,664000,https://www.electroban.com.py/producto/10021/lavarropas-semiautomatico-wanke-6kg-super-lis-200w-carga-superior
+lavarropas,marca,electroban,Lavarropas Semiautomático Wanke Cat Premium 20Kg,1123000,https://www.electroban.com.py/producto/12421/lavarropas-semiautomatico-wanke-cat-premium-20kg
 lavarropas,marca,electroban,Lavarropas Semiautomático Wanke Tradicional 5Kg 3 Programas 220V,1395000,https://www.electroban.com.py/producto/152/lavarropas-semiautomatico-wanke-tradicional-5kg-3-programas-220v
 lavarropas,marca,electroban,Lavarropas automatico 7kg blanco,1789000,https://www.electroban.com.py/producto/20776/lavarropas-automatico-7kg-blanco
 lavarropas,marca,electroban,Lavarropas automático 7kg gris,1863000,https://www.electroban.com.py/producto/20777/lavarropas-automatico-7kg-gris
 lavarropas,marca,electrojet,"Lavarropas Electro lux Automática c/ Sup.Blanco 9,5 Kgs.W95F5",1404000,https://electrojet.com.py/producto/lavarropas-electro-lux-automtica-c-supblanco-95-kgsw95f5-
 lavarropas,marca,electrojet,"Lavarropas Wankee Semiautomática Cat Confort 10,5 Kgs Lila",784000,https://electrojet.com.py/producto/lavarropas-wankee-semiautomtica-cat-confort-105-kgs-lila
-lavarropas,marca,electrojet,Lavarropas Wankee Semiautomática Lis 6 Kgs.,574000,https://electrojet.com.py/producto/lavarropas-wankee-semiautomtica-lis-6-kgs
 lavarropas,marca,electrojet,Lavarropas Wankee Semiautomática Lis 6 Kgs. Bordo,591000,https://electrojet.com.py/producto/lavarropas-wankee-semiautomtica-lis-6-kgs-bordo
 lavarropas,marca,electrojet,Lavarropas Wankee Semiautomática Mariana 10 Kgs.,500000,https://electrojet.com.py/producto/lavarropas-wankee-semiautomtica-mariana-10-kgs
 lavarropas,marca,electrojet,Lavarropas Wankee Semiautomática de Madera 5 Kgs.,1298000,https://electrojet.com.py/producto/lavarropas-wankee-semiautomtica-de-madera-5-kgs
@@ -472,7 +462,7 @@ aires,marca,bigcenter,VENTILADOR DE PIE – FAN1816A,230000,https://bigcenter.co
 aires,marca,bigcenter,VENTILADOR INDUSTRIAL DE 30¨ – FAN30B,699000,https://bigcenter.com.py/producto/ventilador-industrial-de-30%c2%a8-fan30b/
 aires,marca,bigcenter,VENTILADOR INDUSTRIAL DE PISO AXIAL 30¨,999000,https://bigcenter.com.py/producto/ventilador-industrial-de-piso-axial-30%c2%a8/
 aires,marca,electrojet,Split Goodwather 30.000 BTU,7119000,https://electrojet.com.py/producto/split-goodwather-30000-btu
-aires,marca,electrojet,"Ventilador STAR PRO de Pie Profi 26"" DVSF26",369000,https://electrojet.com.py/producto/ventilador-star-pro-de-pie-profi-26-dvsf26
+aires,marca,electrojet,"Ventilador STAR PRO de Pie Profi 26"" DVSF26",365000,https://electrojet.com.py/producto/ventilador-star-pro-de-pie-profi-26-dvsf26
 aires,marca,electrojet,"Ventilador WIN de Techo 56""",318000,https://electrojet.com.py/producto/ventilador-win-de-techo-56-
 aires,marca,hogarfeliz,A.A SPLIT HOFFMAN 12000 BTU F/C HFM12H3A ON/OFF R410A,1650000,https://www.hogarfeliz.com.py/aa-split-hoffman-12000-btu-f-c-hfm12h3a-on-off-r410a-p7056
 aires,marca,hogarfeliz,A.A SPLIT HOFFMAN 18000 BTU AUS-18H53AB-760/18K,2750000,https://www.hogarfeliz.com.py/aa-split-hoffman-18000-btu-aus-18h53ab-760-18k-p4637
@@ -482,7 +472,7 @@ aires,marca,hogarfeliz,"VENTILADOR DE PIE DE 20"" CON TIMER NVP-300 (REG)",27600
 aires,marca,hogarfeliz,"VENTILADOR DE PISO 20"" TIPO INDUSTRIAL NVP-301 (REG)",410000,https://www.hogarfeliz.com.py/ventilador-de-piso-20-tipo-industrial-nvp-301-reg-p4726
 aires,marca,mecal,"VENTILADOR MAST DE PIE 18"" 3V",109000,https://www.mecalmuebles.com.py/producto/2564/ventilador-mast-de-pie-18-3v
 aires,marca,nissei,Aire Acondicionado Audisat AC-18PY R410A 18.000 BTU 220v/50Hz,3388000,https://nissei.com/py/aire-acondicionado-audisat-ac-18py-r410a-18-000-btu-220v-50hz
-aires,marca,nissei,Aire Acondicionado Audisat AC-24PY-INV Inverter 24.000 BTU 220v/50Hz,4818000,https://nissei.com/py/aire-acondicionado-audisat-ac-24py-inv-inverter-24-000-btu-220v-50hz
+aires,marca,nissei,Aire Acondicionado Quanta Vortice Qtaco 2460 24.000 BTU ON/OFF 220v 60Hz con Kit - Blanco,4470000,https://nissei.com/py/aire-acondicionado-quanta-vortice-qtaco-2460-24-000-btu-on-off-220v-60hz-con-kit-blanco
 aires,marca,nissei,Aire Acondicionado Split Quick QAT24B50H-XA1 24.000 BTU 220v 50 Hz - Blanco,6480000,https://nissei.com/py/aire-acondicionado-split-quick-qat24b50h-xa1-24-000-btu-220v-50-hz-blanco
 aires,marca,nissei,Climatizador de Aire Vankool VAB025-DC 85 W 220v - 13 L,1064000,https://nissei.com/py/climatizador-de-aire-vankool-vab025-dc-85-w-220v-13l
 aires,marca,nissei,Climatizador de Aire Vankool VAB12-EQ 420 W 220v - 100 L,3567000,https://nissei.com/py/climatizador-de-aire-vankool-vab12-eq-420-w-220v-100l
@@ -493,7 +483,6 @@ aires,marca,nissei,"Ventilador de Alta Velocidad Miko 20"" 50 cm",218000,https:/
 aires,marca,nissei,"Ventilador de Pared Industrial Win 26""1430 RPM 290 W - Negro",463000,https://nissei.com/py/ventilador-de-pared-industrial-win-26-1430-rpm-290-w-negro
 aires,marca,nissei,"Ventilador de Pared Stark Pro 26"" 200 W",693000,https://nissei.com/py/ventilador-de-pared-stark-pro-26-200-w
 aires,marca,nissei,"Ventilador de Pie 18"" 50 W - Negro",270000,https://nissei.com/py/generico-ventilador-de-pie-18-chino-50w-negro-2-piezas-lin-9800551
-aires,marca,nissei,"Ventilador de Pie 20"" con Control Remoto",321000,https://nissei.com/py/ventilador-de-pie-maskin-mkfs-50r-20-con-control-80-w-negro
 aires,marca,nissei,Ventilador de Pie 40 W - Blanco/Negro,173000,https://nissei.com/py/generico-ventilador-pie-chino-2-unidades-40w-blanco-negro-lin-9800541
 aires,marca,nissei,Ventilador de Pie 50 W - Blanco/Negro,267000,https://nissei.com/py/generico-ventilador-pie-chino-2-unidades-50w-blanco-negro-lin-9800511
 aires,marca,nissei,"Ventilador de Pie Industrial 26""",567000,https://nissei.com/py/ventilador-de-pie-industrial-mkfs-650-26-negro
@@ -501,18 +490,10 @@ aires,marca,nissei,"Ventilador de Pie Industrial 30""",620000,https://nissei.com
 aires,marca,nissei,"Ventilador de Pie Industrial 30"" - Negro",515000,https://nissei.com/py/generico-ventilador-industrial-30-chino-pie-negro-lin-980047
 aires,marca,nissei,"Ventilador de Pie Industrial Win 26""1430 RPM 290 W - Negro",442000,https://nissei.com/py/ventilador-de-pie-industrial-win-26-1430-rpm-290-w-negro
 aires,marca,nissei,"Ventilador de Pie Industrial Win 30"" 1550 RPM 320 W - Negro",569000,https://nissei.com/py/ventilador-de-pie-industrial-win-30-1550-rpm-320-w-negro
+aires,marca,nissei,"Ventilador de Pie MKFS-50R 20"" con Control Remoto",321000,https://nissei.com/py/ventilador-de-pie-maskin-mkfs-50r-20-con-control-80-w-negro
 aires,marca,nissei,"Ventilador de Pie Stark Pro 26"" 200 W",728000,https://nissei.com/py/ventilador-de-pie-stark-pro-26-200-w
 aires,marca,nissei,Ventilador de Techo Win FA560TW 100 W - Blanco,326000,https://nissei.com/py/ventilador-de-techo-win-fa560tw-100-w-blanco
 aires,marca,olier,Ventilador Mega FAN18164,180000,https://www.olier.com.py/producto/14703/ventilador-mega-fan18164
-aires,marca,pits,MINI VENTILADOR DE ESCRITORIO DIGITAL NARANJA,69000,https://www.pits.com.py/producto/mini-ventilador-de-escritorio-digital-naranja
-aires,marca,pits,"VENTILADOR PORTATIL BLANCO 6,3 3,1 14CM",17000,https://www.pits.com.py/producto/ventilador-portatil-blanco-6-3-3-1-14cm
-aires,marca,pits,VENTILADOR PORTATIL C/RECARGA VAPOR AZUL,39000,https://www.pits.com.py/producto/ventilador-portatil-c-recarga-vapor-azul
-aires,marca,pits,VENTILADOR PORTATIL C/RECARGA VAPOR BLANCO,39000,https://www.pits.com.py/producto/ventilador-portatil-c-recarga-vapor-blanco
-aires,marca,pits,VENTILADOR PORTATIL C/RECARGA VAPOR LILA,39000,https://www.pits.com.py/producto/ventilador-portatil-c-recarga-vapor-lila
-aires,marca,pits,VENTILADOR PORTATIL C/RECARGA VAPOR VERDE,39000,https://www.pits.com.py/producto/ventilador-portatil-c-recarga-vapor-verde
-aires,marca,pits,VENTILADOR PORTATIL DISPLAY DIGITAL AZUL,27000,https://www.pits.com.py/producto/ventilador-portatil-display-digital-azul
-aires,marca,pits,VENTILADOR PORTATIL DISPLAY DIGITAL C/LUZ NARANJA,41000,https://www.pits.com.py/producto/ventilador-portatil-display-digital-c-luz-naranja
-aires,marca,pits,"VENTILADOR PORTATIL VERDE 6,3 3,1 14CM",17000,https://www.pits.com.py/producto/ventilador-portatil-verde-6-3-3-1-14cm
 aires,marca,shoppingchina,AIRE ACONDICIONADO CLIMAX INVERTER 18.000 BTU 220V/50-60HZ,3928000,https://shoppingchina.com.py/producto/aire-acondicionado-climax-inverter-18-000-btu-220v-50-60hz-895871
 aires,marca,shoppingchina,AIRE ACONDICIONADO COBY CY-AC-INV-12K INVERTER 12.000 BTU 220V/50HZ,1920000,https://shoppingchina.com.py/producto/aire-acondicionado-coby-cy-ac-inv-12k-inverter-12-000-btu-220v-50hz-964686
 aires,marca,shoppingchina,AIRE ACONDICIONADO COBY CY-AC-INV-18K INVERTER 18.000 BTU 220V/50HZ,2957000,https://shoppingchina.com.py/producto/aire-acondicionado-coby-cy-ac-inv-18k-inverter-18-000-btu-220v-50hz-964689
@@ -522,12 +503,12 @@ aires,marca,shoppingchina,AIRE ACONDICIONADO CONLUX TIT-1822060 18.000 BTU 220V/
 aires,marca,shoppingchina,AIRE ACONDICIONADO ECOGREEN ECO-18000BTU 18.000 BTU 220V/60HZ,2719000,https://shoppingchina.com.py/producto/aire-acondicionado-ecogreen-eco-18000btu-18-000-btu-220v-60hz-895263
 aires,marca,shoppingchina,AIRE ACONDICIONADO GOOD AIR 60GADM12 12.000 BTU 220V/60HZ,2376000,https://shoppingchina.com.py/producto/aire-acondicionado-good-air-60gadm12-12-000-btu-220v-60hz-901945
 aires,marca,shoppingchina,AIRE ACONDICIONADO INTERBRAS ITB24000IV INVERTER 24.000 BTU 220V/60HZ,3968000,https://shoppingchina.com.py/producto/aire-acondicionado-interbras-itb24000iv-inverter-24-000-btu-220v-60hz-965942
-aires,marca,shoppingchina,AIRE ACONDICIONADO INVERTER HEIKO HKI-1822060 220V,3309000,https://shoppingchina.com.py/producto/aire-acondicionado-inverter-heiko-hki-1822060-220v-976976
-aires,marca,shoppingchina,AIRE ACONDICIONADO LUXOR LX-12FCPA 12.000 BTU 220V/50HZ,1830000,https://shoppingchina.com.py/producto/aire-acondicionado-luxor-lx-12fcpa-12-000-btu-220v-50hz-901203
+aires,marca,shoppingchina,AIRE ACONDICIONADO INVERTER HEIKO HKI-1822060 220V,3450000,https://shoppingchina.com.py/producto/aire-acondicionado-inverter-heiko-hki-1822060-220v-976976
+aires,marca,shoppingchina,AIRE ACONDICIONADO LUXOR LX-12FCPA 12.000 BTU 220V/50HZ,1971000,https://shoppingchina.com.py/producto/aire-acondicionado-luxor-lx-12fcpa-12-000-btu-220v-50hz-901203
 aires,marca,shoppingchina,AIRE ACONDICIONADO LUXOR LX-12GPBR INVERTER SMART CONNECT 12.000 BTU 220V/60HZ,2253000,https://shoppingchina.com.py/producto/aire-acondicionado-luxor-lx-12gpbr-inverter-smart-connect-12-000-btu-220v-60hz-1017578
-aires,marca,shoppingchina,AIRE ACONDICIONADO LUXOR LX-18FCPA 18.000 BTU 220V/50HZ,2746000,https://shoppingchina.com.py/producto/aire-acondicionado-luxor-lx-18fcpa-18-000-btu-220v-50hz-901202
-aires,marca,shoppingchina,AIRE ACONDICIONADO LUXOR LX-18GPBR INVERTER SMART CONNECT 18.000 BTU 220V/60HZ,2957000,https://shoppingchina.com.py/producto/aire-acondicionado-luxor-lx-18gpbr-inverter-smart-connect-18-000-btu-220v-60hz-1017579
-aires,marca,shoppingchina,AIRE ACONDICIONADO LUXOR LX-24GPBR INVERTER SMART CONNECT 24.000 BTU 220V/60HZ,4294000,https://shoppingchina.com.py/producto/aire-acondicionado-luxor-lx-24gpbr-inverter-smart-connect-24-000-btu-220v-60hz-1017580
+aires,marca,shoppingchina,AIRE ACONDICIONADO LUXOR LX-18FCPA 18.000 BTU 220V/50HZ,3379000,https://shoppingchina.com.py/producto/aire-acondicionado-luxor-lx-18fcpa-18-000-btu-220v-50hz-901202
+aires,marca,shoppingchina,AIRE ACONDICIONADO LUXOR LX-18GPBR INVERTER SMART CONNECT 18.000 BTU 220V/60HZ,3027000,https://shoppingchina.com.py/producto/aire-acondicionado-luxor-lx-18gpbr-inverter-smart-connect-18-000-btu-220v-60hz-1017579
+aires,marca,shoppingchina,AIRE ACONDICIONADO LUXOR LX-24GPBR INVERTER SMART CONNECT 24.000 BTU 220V/60HZ,4224000,https://shoppingchina.com.py/producto/aire-acondicionado-luxor-lx-24gpbr-inverter-smart-connect-24-000-btu-220v-60hz-1017580
 aires,marca,tupi,AIRE ACONDICIONADO HOMESTAR SPLIT 18000 BTU CONVENCIONAL FRIO/CALOR 220V LCN 18KCH,3405000,https://www.tupi.com.py/producto/MKP188706/AIRE-ACONDICIONADO-HOMESTAR-SPLIT-18000-BTU-CONVENCIONAL-FRIO-CALOR-220V-LCN-18KCH-
 aires,marca,tupi,AIRE ACONDICIONADO LIVETECH SPLIT 12000 BTU CONVENCIONAL FRIO/CALOR 220V LVTAC-12HRN1,2184000,https://www.tupi.com.py/producto/MKP076054/AIRE-ACONDICIONADO-LIVETECH-SPLIT-12000-BTU-CONVENCIONAL-FRIO-CALOR-220V-LVTAC-12HRN1-
 aires,marca,tupi,AIRE ACONDICIONADO LIVETECH SPLIT 24000 BTU CONVENCIONAL FRIO/CALOR 220V LVTAC-24HRN1,4182000,https://www.tupi.com.py/producto/MKP076060/AIRE-ACONDICIONADO-LIVETECH-SPLIT-24000-BTU-CONVENCIONAL-FRIO-CALOR-220V-LVTAC-24HRN1-
@@ -1109,6 +1090,7 @@ muebles,marca,bigcenter,POLTRONA FLEX MARRON/NEGRO (DZ008),999000,https://bigcen
 muebles,marca,bigcenter,POLTRONA GIRATORIA (G01) CUERO X UNIDAD,1799000,https://bigcenter.com.py/producto/poltrona-giratoria-g01-cuero/
 muebles,marca,bigcenter,POLTRONA JORDAN ABBA (7302),450000,https://bigcenter.com.py/producto/poltrona-jordan-abba/
 muebles,marca,bigcenter,POLTRONA MATRIX THAINA MX BASE ALUMINIO NEGRO,1899000,https://bigcenter.com.py/producto/poltrona-matrix-thaina-mx-base-aluminio-negro/
+muebles,marca,bigcenter,PUFF GAMER ACEGAMING,699000,https://bigcenter.com.py/producto/puff-gamer-acegaming/
 muebles,marca,bigcenter,PUFF SILLON REPOSERA INFLABLE BESTWAY 5064,230000,https://bigcenter.com.py/producto/puff-sillon-reposera-chaise-sport-bestway-75064/
 muebles,marca,bigcenter,RACK ARTUR NATURE OFF WHITE MOVEL (M02269) 50″,625000,https://bigcenter.com.py/producto/rack-artur-nature-off-white-movel/
 muebles,marca,bigcenter,RACK NT1030B TV 50 BLANCO/MARRON,499000,https://bigcenter.com.py/producto/rack-nt1030b-blanco-marron/
@@ -1273,7 +1255,7 @@ muebles,marca,bigcenter,SILLA FIJA TRAMONTINA SOFIA NARANJA,299000,https://bigce
 muebles,marca,bigcenter,SILLA FIJA TRINEO 90 K (3180),1199000,https://bigcenter.com.py/producto/silla-fija-trineo-100-k-3180/
 muebles,marca,bigcenter,SILLA FIJA TRINEO ACOLCHADA 120K (H) (883N),1199000,https://bigcenter.com.py/producto/silla-fija-120k-h-883n/
 muebles,marca,bigcenter,SILLA FIJA TRINEO BLANCO 90K (3180B),1299000,https://bigcenter.com.py/producto/sillla-fija-trineo-de-oficina-blanca-3180b/
-muebles,marca,bigcenter,SILLA FIJA TRINEO INTERLOCUTOR OP3351,599000,https://bigcenter.com.py/producto/silla-fija-trineo-interlocutor-op3351/
+muebles,marca,bigcenter,SILLA FIJA TRINEO INTERLOCUTOR 100 KG,599000,https://bigcenter.com.py/producto/silla-fija-trineo-interlocutor-op3351/
 muebles,marca,bigcenter,SILLA FIJA TRINEO NEGRA (823n) (H),1399000,https://bigcenter.com.py/producto/silla-trineo-negra-costura-blanca/
 muebles,marca,bigcenter,SILLA FIJA VAYE 180 K,350000,https://bigcenter.com.py/producto/silla-fija-vaye-180-k/
 muebles,marca,bigcenter,SILLA FIJA VAYE 180 K VERDE CLARO,350000,https://bigcenter.com.py/producto/silla-fija-vaye-180-k-blanco-hielo/
@@ -1291,6 +1273,7 @@ muebles,marca,bigcenter,SILLA GAMER EMPEROR NG TAQUAN,1299000,https://bigcenter.
 muebles,marca,bigcenter,SILLA GAMER EMPEROR ROSA TAQUAN,1299000,https://bigcenter.com.py/producto/silla-gamer-quanta-von-racer-rosa-wb9640/
 muebles,marca,bigcenter,SILLA GAMER EMPOLI LOKI (EMGC01R),999000,https://bigcenter.com.py/producto/silla-gamer-empoli-em-gc01-loki-verde-negro/
 muebles,marca,bigcenter,SILLA GAMER EMPOLI LOKI NEGRO EM-GC01,999000,https://bigcenter.com.py/producto/silla-gamer-empoli-loki-azul-negr-emgc01a/
+muebles,marca,bigcenter,SILLA GAMER FANTECH GRIS RECLINABLE,1499000,https://bigcenter.com.py/producto/silla-gamer-fantech-gris-reclinable/
 muebles,marca,bigcenter,SILLA GAMER GIRATORIA ROJO NEGRO 120 KG (3100),949000,https://bigcenter.com.py/producto/silla-gamer-giratoria-rojo-negro-120-kg-3100-copia/
 muebles,marca,bigcenter,SILLA GAMER LEVEL PANTHER NEGRO,799000,https://bigcenter.com.py/producto/silla-gamer-level-panther-negro/
 muebles,marca,bigcenter,SILLA GAMER LOKI AZUL,999000,https://bigcenter.com.py/producto/silla-gamer-empoli-loki-azul/
@@ -1379,7 +1362,7 @@ muebles,marca,bigcenter,SILLA GIRATORIA SECRE 100K PATA CROMADA (MACOX),550000,h
 muebles,marca,bigcenter,SILLA GIRATORIA SECRE 110K MACOX (2388) CUERINA,499000,https://bigcenter.com.py/producto/silla-giratoria-secre-110k-macox-2388-cuerina-copia/
 muebles,marca,bigcenter,SILLA GIRATORIA SECRETARIA MACOX (2388+4103),699000,https://bigcenter.com.py/producto/silla-giratoria-con-posabrazo-macox-2388-4103/
 muebles,marca,bigcenter,SILLA GIRATORIA TELA MESH (973T) 100 K CON RECLINACION,899000,https://bigcenter.com.py/producto/silla-de-oficina-tela-mesh-giratoria-973-115-k/
-muebles,marca,bigcenter,SILLA GIRATORIA TELA MESH 80 K (ZS30),499000,https://bigcenter.com.py/producto/silla-giratoria-tela-mesh-90-k-zs30/
+muebles,marca,bigcenter,SILLA GIRATORIA TELA MESH 80 K (ZS30),449000,https://bigcenter.com.py/producto/silla-giratoria-tela-mesh-90-k-zs30/
 muebles,marca,bigcenter,SILLA GIRATORIA TELA MESH 80 KG (61RED) ROJO,450000,https://bigcenter.com.py/producto/silla-giratoria-tela-mesh-80-kg-61red-rojo/
 muebles,marca,bigcenter,SILLA GIRATORIA TELA MESH 90 KG (61AZ) AZUL,450000,https://bigcenter.com.py/producto/silla-giratoria-tela-mesh-90-kg-61az-azul/
 muebles,marca,bigcenter,SILLA GIRATORIA TELA MESH 90 KG NARANJA (61NR),450000,https://bigcenter.com.py/producto/silla-giratoria-tela-mesh-120-kg-naranja-61bk/
@@ -1409,6 +1392,7 @@ muebles,marca,bigcenter,SILLA PLEGABLE 120K (2656) IMP RC,199000,https://bigcent
 muebles,marca,bigcenter,SILLA PLEGABLE GRIS NEGRO DONG SAN FAN TENYALE METAL MALLA,299000,https://bigcenter.com.py/producto/silla-plegable-gris-negro-dong-san-fan-tenyale-metal-malla/
 muebles,marca,bigcenter,SILLA PLEGABLE JDHWC1101 100KG,189000,https://bigcenter.com.py/producto/silla-plegable-jadever-jdhwc1101-100kg-54-5-x-40-x-76-cm/
 muebles,marca,bigcenter,SILLA PLEGABLE PLAYA (2655),119000,https://bigcenter.com.py/producto/silla-plegable-playa-2655/
+muebles,marca,bigcenter,SILLA PLEGABLE ROJA,299000,https://bigcenter.com.py/producto/silla-plegable-roja/
 muebles,marca,bigcenter,SILLA PLEGABLE TIPO RATAN MARRON,228000,https://bigcenter.com.py/producto/silla-plegable-tipo-ratan-marron/
 muebles,marca,bigcenter,SILLA PLEGABLE TIPO RATAN NEGRO,249000,https://bigcenter.com.py/producto/silla-plegable-tipo-ratan-negro/
 muebles,marca,bigcenter,SILLA PRESIDENTE NEGRO CROMADA (H2222),1899000,https://bigcenter.com.py/producto/silla-presidente-negro-cromada-h2222/
@@ -1449,6 +1433,7 @@ muebles,marca,bigcenter,SOFA NIVARIA CORPO ECOLEATHER DE 3+2 LUGAR COUFA,6999000
 muebles,marca,bigcenter,SOFA NIVARIA COUFA 3 LUGAR (2920) CORPORATIVO 810C,3999000,https://bigcenter.com.py/producto/sofa-nivaria-ecoleather-de-3-lugar-2920-corporativo/
 muebles,marca,bigcenter,SOFA NIVARIA COUFA DE 1 LUGAR CORPORATIVO 3010,2750000,https://bigcenter.com.py/producto/sofa-nivaria-ecoleather-de-1-lugar-corporativo/
 muebles,marca,bigcenter,SOFA POLTRONA 726 ABBA NEGRO,2399000,https://bigcenter.com.py/producto/sillon-reclinable-abba-soberana-721-negro/
+muebles,marca,bigcenter,SOFA POLTRONA BAO GIRATORIA,2999000,https://bigcenter.com.py/producto/sofa-poltrona-bao-giratoria/
 muebles,marca,bigcenter,SOFA POLTRONA BAO GIRATORIA (BF2138M),2999000,https://bigcenter.com.py/producto/sofa-poltrona-bao-giratoria-bf2138/
 muebles,marca,bigcenter,SOFA POLTRONA BERFLEX – 5018M,1199000,https://bigcenter.com.py/producto/sofa-poltrona-franca/
 muebles,marca,bigcenter,SOFA POLTRONA BERFLEX- 5018N,1299000,https://bigcenter.com.py/producto/sofa-poltrona-5018n/
@@ -1483,7 +1468,7 @@ muebles,marca,electrojet,CBC Muebles Juego de comedor Carioca 4 Sillas,1696000,h
 muebles,marca,electrojet,"Cama Metal Plast Plegable 0,80 x 1,90 C/C Cod.276",927000,https://electrojet.com.py/producto/cama-metal-plast-plegable-080-x-190-cc-cod276
 muebles,marca,electrojet,"Cama Metal Plast Plegable 1,00 x 1,90 C/C Cod.277",994000,https://electrojet.com.py/producto/cama-metal-plast-plegable-100-x-190-cc-cod277
 muebles,marca,electrojet,Juego CBC Muebles de Comedor 6 Sillas Macizo Cedro Natural,2070000,https://electrojet.com.py/producto/juego-cbc-muebles-de-comedor-6-sillas-macizo-cedro-natural
-muebles,marca,electrojet,Juego CBC Muebles de Comedor 6 Sillas Milano CAOBA BORDO,2368000,https://electrojet.com.py/producto/juego-cbc-muebles-de-comedor-6-sillas-milano-caoba-bordo
+muebles,marca,electrojet,Juego CBC Muebles de Comedor 6 Sillas Milano CAOBA BORDO,2486000,https://electrojet.com.py/producto/juego-cbc-muebles-de-comedor-6-sillas-milano-caoba-bordo
 muebles,marca,electrojet,Juego Metal Plast de Comedor 4S CTR Cod. 076,1379000,https://electrojet.com.py/producto/juego-metal-plast-de-comedor-4s-ctr-cod-076
 muebles,marca,electrojet,Juego Metal Plast de Comedor 6 Sillas Isabella 002,1396000,https://electrojet.com.py/producto/juego-metal-plast-de-comedor-6-sillas-isabella-002
 muebles,marca,electrojet,Juego Metal Plast de Comedor Clasica cod 184,870000,https://electrojet.com.py/producto/juego-metal-plast-de-comedor-clasica-cod-184
@@ -1807,10 +1792,15 @@ muebles,marca,hogarfeliz,SILLA DE OFICINA TIPO H1 LVS-005,1093000,https://www.ho
 muebles,marca,hogarfeliz,SILLA ERGONOMICA QUANTA VECTOR XL NEGRO QTSE4,2346000,https://www.hogarfeliz.com.py/silla-ergonomica-quanta-vector-xl-negro-qtse4-p7192
 muebles,marca,hogarfeliz,SILLA FAMAIS CANADA TABACO,253000,https://www.hogarfeliz.com.py/silla-famais-canada-tabaco-p6074
 muebles,marca,hogarfeliz,SILLA FAMAIS ONIX TABACO,253000,https://www.hogarfeliz.com.py/silla-famais-onix-tabaco-p6071
+muebles,marca,hogarfeliz,SILLA GAMER BALDER EMPOLI EM-150 NEGRA,966000,https://www.hogarfeliz.com.py/silla-gamer-balder-empoli-em-150-negra-p7726
+muebles,marca,hogarfeliz,SILLA GAMER BALDER EMPOLI EM-150 ROJA,966000,https://www.hogarfeliz.com.py/silla-gamer-balder-empoli-em-150-roja-p7727
 muebles,marca,hogarfeliz,SILLA GAMER COBRA LEVEL NEGRA CON APOYA PIE LVS-247,1399000,https://www.hogarfeliz.com.py/silla-gamer-cobra-level-negra-con-apoya-pie-lvs-247-p6408
 muebles,marca,hogarfeliz,SILLA GAMER COBRA LEVEL NEGRA LVS-244,1344000,https://www.hogarfeliz.com.py/silla-gamer-cobra-level-negra-lvs-244-p6407
 muebles,marca,hogarfeliz,SILLA GAMER COBRA LEVEL NEGRA/AZUL LVS-245,1344000,https://www.hogarfeliz.com.py/silla-gamer-cobra-level-negra-azul-lvs-245-p6409
 muebles,marca,hogarfeliz,SILLA GAMER COBRA LEVEL NEGRA/ROJA LVS-246,1344000,https://www.hogarfeliz.com.py/silla-gamer-cobra-level-negra-roja-lvs-246-p6410
+muebles,marca,hogarfeliz,SILLA GAMER EMPOLI NEGRA EM-GC01 LOKI,644000,https://www.hogarfeliz.com.py/silla-gamer-empoli-negra-em-gc01-loki-p7728
+muebles,marca,hogarfeliz,SILLA GAMER EMPOLI ROJA EM-GC01 LOKI,644000,https://www.hogarfeliz.com.py/silla-gamer-empoli-roja-em-gc01-loki-p7729
+muebles,marca,hogarfeliz,SILLA GAMER EMPOLI VERDE EM-GC01 LOKI,644000,https://www.hogarfeliz.com.py/silla-gamer-empoli-verde-em-gc01-loki-p7730
 muebles,marca,hogarfeliz,SILLA GAMER PANTHER LEVEL NEGRA LVS-164,897000,https://www.hogarfeliz.com.py/silla-gamer-panther-level-negra-lvs-164-p6411
 muebles,marca,hogarfeliz,SILLA GAMER PANTHER LEVEL NEGRO CON GRIS LVS-187,897000,https://www.hogarfeliz.com.py/silla-gamer-panther-level-negro-con-gris-lvs-187-p6412
 muebles,marca,hogarfeliz,SILLA GAMER PANTHER LEVEL ROSA,897000,https://www.hogarfeliz.com.py/silla-gamer-panther-level-rosa-p5245
@@ -1822,10 +1812,10 @@ muebles,marca,hogarfeliz,SILLA GAMER QUANTA EMPEROR BLANCO/ROSA QTGC20,1181000,h
 muebles,marca,hogarfeliz,SILLA GAMER QUANTA EMPEROR NEGRO QTGC20,1135000,https://www.hogarfeliz.com.py/silla-gamer-quanta-emperor-negro-qtgc20-p7249
 muebles,marca,hogarfeliz,SILLA GAMER QUANTA EMPEROR NEGRO/ROJO QTGC20,1135000,https://www.hogarfeliz.com.py/silla-gamer-quanta-emperor-negro-rojo-qtgc20-p7250
 muebles,marca,hogarfeliz,SILLA GAMER QUANTA EMPEROR VERDE/NEGRO QTGC20,1135000,https://www.hogarfeliz.com.py/silla-gamer-quanta-emperor-verde-negro-qtgc20-p7251
-muebles,marca,hogarfeliz,SILLA GAMER XTREME LEVEL C/ POSAPIES ROSA,955000,https://www.hogarfeliz.com.py/silla-gamer-xtreme-level-c-posapies-rosa-p5246
-muebles,marca,hogarfeliz,SILLA GAMER XTREME LEVEL C/POSAPIES NEGRO,955000,https://www.hogarfeliz.com.py/silla-gamer-xtreme-level-c-posapies-negro-p5247
-muebles,marca,hogarfeliz,SILLA GAMER XTREME LEVEL C/POSAPIES NG-AZ,955000,https://www.hogarfeliz.com.py/silla-gamer-xtreme-level-c-posapies-ng-az-p5248
-muebles,marca,hogarfeliz,SILLA GAMER XTREME LEVEL C/POSAPIES NG-RJ,955000,https://www.hogarfeliz.com.py/silla-gamer-xtreme-level-c-posapies-ng-rj-p5249
+muebles,marca,hogarfeliz,SILLA GAMER XTREME LEVEL C/ POSAPIES ROSA,764000,https://www.hogarfeliz.com.py/silla-gamer-xtreme-level-c-posapies-rosa-p5246
+muebles,marca,hogarfeliz,SILLA GAMER XTREME LEVEL C/POSAPIES NEGRO,812000,https://www.hogarfeliz.com.py/silla-gamer-xtreme-level-c-posapies-negro-p5247
+muebles,marca,hogarfeliz,SILLA GAMER XTREME LEVEL C/POSAPIES NG-AZ,764000,https://www.hogarfeliz.com.py/silla-gamer-xtreme-level-c-posapies-ng-az-p5248
+muebles,marca,hogarfeliz,SILLA GAMER XTREME LEVEL C/POSAPIES NG-RJ,764000,https://www.hogarfeliz.com.py/silla-gamer-xtreme-level-c-posapies-ng-rj-p5249
 muebles,marca,hogarfeliz,SILLA LEVEL CESCA BICOLOR 1154 LVS-075,617000,https://www.hogarfeliz.com.py/silla-level-cesca-bicolor-1154-lvs-075-p6414
 muebles,marca,hogarfeliz,SILLA LEVEL CHARLA 1111 MARRON LVS-078,387000,https://www.hogarfeliz.com.py/silla-level-charla-1111-marron-lvs-078-p6415
 muebles,marca,hogarfeliz,SILLA LEVEL EAMES CAPITONE 1110 NEGRO LVS-050,339000,https://www.hogarfeliz.com.py/silla-level-eames-capitone-1110-negro-lvs-050-p6417
@@ -2009,7 +1999,6 @@ muebles,marca,mecal,SILLA BONITTO TRINEO,845000,https://www.mecalmuebles.com.py/
 muebles,marca,mecal,SILLA BUSINESS GIR,1822000,https://www.mecalmuebles.com.py/producto/2453/silla-business-gir
 muebles,marca,mecal,SILLA CAJERO NEGRA DL104N,399000,https://www.mecalmuebles.com.py/producto/2490/silla-cajero-negra-dl104n
 muebles,marca,mecal,SILLA CALYPSO TRINEO,878000,https://www.mecalmuebles.com.py/producto/2454/silla-calypso-trineo
-muebles,marca,mecal,SILLA DE COMEDOR 4 PATAS GRIS,313000,https://www.mecalmuebles.com.py/producto/80/silla-de-comedor-4-patas-gris
 muebles,marca,mecal,SILLA DE OFICINA GRIS,1857000,https://www.mecalmuebles.com.py/producto/3538/silla-de-oficina-gris
 muebles,marca,mecal,SILLA EAMES CON BRAZO NEGRO,341000,https://www.mecalmuebles.com.py/producto/605/silla-eames-con-brazo-negro
 muebles,marca,mecal,SILLA EAMES PC DSW FUME,506000,https://www.mecalmuebles.com.py/producto/561/silla-eames-pc-dsw-fume
@@ -2064,30 +2053,30 @@ muebles,marca,nissei,Silla De Escritorio Gamer Cougar Speeder 3D + 3D - Negro,34
 muebles,marca,nissei,Silla De Escritorio Gamer Cougar Speeder Neo - Negro,3728000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-speeder-neo-negro
 muebles,marca,nissei,Silla De Escritorio Gamer Cougar Terminator Elite - Negro/Plata,5954000,https://nissei.com/py/silla-cadeira-p-gamer-cougar-terminator-elite-ergonomic-4d-black
 muebles,marca,nissei,Silla Gamer de Simulación de Carreras Conspit GT-Lite - Negro,8661000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-conspit-gt-lite-black
-muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Challenge RC.00312 Ajustable - Negro,3091000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-playseat-challenge-rc-00312-ajustable-negro
-muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Challenge X - Negro,2409000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-logitech-challenge-x-negro
+muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Challenge RC.00312 Ajustable - Negro,1845000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-playseat-challenge-rc-00312-ajustable-negro
+muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Challenge X - Negro,2673000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-logitech-challenge-x-negro
 muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Evolution Pro Actifit REP.00262 Ajustable - Negro,4502000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-playseat-evolution-pro-actifit-rep-00262-ajustable-black
-muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Evolution REM.00004 Ajustable - Actifit,4035000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-playseat-evolution-rem-00004-ajustable-actifit
-muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Fórmula Instinct F1 Edition FO.00334 Ajustable - Negro/Blanco,4319000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-playseat-formula-instinct-f1-edition-fo-00334-ajustable-black-white
+muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Evolution REM.00004 Ajustable - Actifit,2425000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-playseat-evolution-rem-00004-ajustable-actifit
+muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Fórmula Instinct F1 Edition FO.00334 Ajustable - Negro/Blanco,6650000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-playseat-formula-instinct-f1-edition-fo-00334-ajustable-black-white
 muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Fórmula Intelligence F1 Edition PFI.00332 Ajustable - Negro/Blanco,25912000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-playseat-formula-intelligence-f1-edition-pfi-00332-ajustable-black-white
-muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Fórmula Pro F1 RF.00024 Ajustable - Negro,7925000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-playseat-formula-rf-00024-ajustable-black
+muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Fórmula Pro F1 RF.00024 Ajustable - Negro,12195000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-playseat-formula-rf-00024-ajustable-black
 muebles,marca,nissei,Silla Gamer de Simulación de Carreras Playseat Sensation Pro Actifit RSP.00110 Ajustable - Negro,15555000,https://nissei.com/py/silla-gamer-de-simulacion-de-carreras-playseat-sensation-pro-actifit-rsp-00110-ajustable-black
 muebles,marca,nissei,Silla Gamer para Simulación de Carreras Playseat Challenge DD F1 Edition - Blanco/Negro (FO.00336),4691000,https://nissei.com/py/silla-gamer-para-simulacion-de-carreras-playseat-challenge-dd-f1-edition-blanco-negro-fo-00336
 muebles,marca,nissei,Silla Gamer para Simulación de Carreras Playseat Formula Intelligence - Negro (PFI.00234),28149000,https://nissei.com/py/silla-gamer-para-simulacion-de-carreras-playseat-formula-intelligence-black-pfi-00234
 muebles,marca,nissei,Silla Gamer para Simulación de Carreras Playseat Thropy - Negro (RAP.00304),7126000,https://nissei.com/py/silla-gamer-para-simulacion-de-carreras-playseat-thropy-black-rap-00304
 muebles,marca,nissei,Silla Gamer para Simulación de Carreras Playseat Thropy - Rojo (RAP.00314),7126000,https://nissei.com/py/silla-gamer-para-simulacion-de-carreras-playseat-thropy-red-rap-00314
-muebles,marca,nissei,Silla Mecal Director STHE95821N - Negro,1669000,https://nissei.com/py/silla-mecal-director-sthe95821n-negro
-muebles,marca,nissei,Silla de Escritorio Gamer Corsair T3 Rush - Carbón (CF-9010057-WW),2249000,https://nissei.com/py/silla-de-escritorio-gamer-corsair-t3-rush-charcoal-cf-9010057-ww
-muebles,marca,nissei,Silla de Escritorio Gamer Corsair T3 Rush - Gris/Carbón (CF-9010056-W),2119000,https://nissei.com/py/silla-de-escritorio-gamer-corsair-t3-rush-gray-charcoal-cf-9010056-w
-muebles,marca,nissei,Silla de Escritorio Gamer Corsair TC500 Luxe (CF-90100067-WW) - Frost,3409000,https://nissei.com/py/silla-de-escritorio-gamer-corsair-tc500-luxe-cf-90100066-ww-frost
-muebles,marca,nissei,Silla de Escritorio Gamer Corsair TC500 Luxe (CF-9010068-WW) - Sherwood,3599000,https://nissei.com/py/silla-de-escritorio-gamer-corsair-tc500-luxe-cf-9010068-ww-sherwood
-muebles,marca,nissei,Silla de Escritorio Gamer Corsair TC500 Luxe - Shadow (CF-9010066-WW),3599000,https://nissei.com/py/silla-de-escritorio-gamer-corsair-tc500-luxe-shadow-cf-9010066-ww
+muebles,marca,nissei,Silla de Escritorio Gamer Corsair T3 Rush - Carbón (CF-9010057-WW),2995000,https://nissei.com/py/silla-de-escritorio-gamer-corsair-t3-rush-charcoal-cf-9010057-ww
+muebles,marca,nissei,Silla de Escritorio Gamer Corsair T3 Rush - Gris/Carbón (CF-9010056-W),3032000,https://nissei.com/py/silla-de-escritorio-gamer-corsair-t3-rush-gray-charcoal-cf-9010056-w
+muebles,marca,nissei,Silla de Escritorio Gamer Corsair TC100 Relaxed Leather - Negro (CF-9010050-WW),2414000,https://nissei.com/py/silla-de-escritorio-gamer-corsair-tc100-relaxed-leather-negro-cf-9010050-ww
+muebles,marca,nissei,Silla de Escritorio Gamer Corsair TC500 Luxe (CF-90100067-WW) - Frost,4871000,https://nissei.com/py/silla-de-escritorio-gamer-corsair-tc500-luxe-cf-90100066-ww-frost
+muebles,marca,nissei,Silla de Escritorio Gamer Corsair TC500 Luxe (CF-9010068-WW) - Sherwood,4809000,https://nissei.com/py/silla-de-escritorio-gamer-corsair-tc500-luxe-cf-9010068-ww-sherwood
+muebles,marca,nissei,Silla de Escritorio Gamer Corsair TC500 Luxe - Shadow (CF-9010066-WW),4809000,https://nissei.com/py/silla-de-escritorio-gamer-corsair-tc500-luxe-shadow-cf-9010066-ww
 muebles,marca,nissei,Silla de Escritorio Gamer Cougar Argo One Ergonomic 3D - Negro/Naranja,4870000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-argo-one-ergonomic-3d-negro-naranja
-muebles,marca,nissei,Silla de Escritorio Gamer Cougar Armor Elite 2D - Blanco/Gris,1349000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-armor-elite-2d-blanco-gris
+muebles,marca,nissei,Silla de Escritorio Gamer Cougar Armor Elite 2D - Blanco/Gris,1345000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-armor-elite-2d-blanco-gris
 muebles,marca,nissei,Silla de Escritorio Gamer Cougar Armor Elite 2D - Negro/Naranja,1245000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-armor-elite-2d-negro-naranja
-muebles,marca,nissei,Silla de Escritorio Gamer Cougar Armor Elite 2D Eva - Rosa/Negro,1325000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-armor-elite-2d-eva-rosa-negro
+muebles,marca,nissei,Silla de Escritorio Gamer Cougar Armor Elite 2D Eva - Rosa/Negro,1635000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-armor-elite-2d-eva-rosa-negro
 muebles,marca,nissei,Silla de Escritorio Gamer Cougar Defensor S 4D - Azul Marino,3668000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-defensor-s-4d-navy-blue
-muebles,marca,nissei,Silla de Escritorio Gamer Cougar Defensor S 4D - Verde,2569000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-defensor-s-4d-green
+muebles,marca,nissei,Silla de Escritorio Gamer Cougar Defensor S 4D - Verde,2565000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-defensor-s-4d-green
 muebles,marca,nissei,Silla de Escritorio Gamer Cougar Hotrod 3D - Negro/Naranja,3479000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-hotrod-3d-negro-naranja
 muebles,marca,nissei,Silla de Escritorio Gamer Cougar Terminator Air - Negro,3745000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-terminator-negro
 muebles,marca,nissei,Silla de Escritorio Gamer Cougar Terminator Elite Gold - Negro/Dorado,5954000,https://nissei.com/py/silla-de-escritorio-gamer-cougar-terminator-elite-gold-negro-dorado
@@ -2096,6 +2085,7 @@ muebles,marca,nissei,Silla de Escritorio Gamer Level Panther LVS-165 - Rosa,7960
 muebles,marca,nissei,Silla de Escritorio Gamer Level Xtreme LVS-186 con Reposapiés - Rosa/Negro,1038000,https://nissei.com/py/silla-de-escritorio-gamer-level-xtreme-lvs-186-con-reposapies-rosa-negro
 muebles,marca,nissei,Silla de Escritorio Gamer Mtek MK01 - Negro/Azul,1491000,https://nissei.com/py/silla-de-escritorio-gamer-mtek-mk01-negro-azul
 muebles,marca,nissei,Silla de Escritorio Gamer Mtek MK01 - Negro/Gris,1491000,https://nissei.com/py/silla-de-escritorio-gamer-mtek-mk01-negro-gris
+muebles,marca,nissei,Silla de Escritorio Gamer Mtek MK01 - Negro/Rosa,1491000,https://nissei.com/py/silla-de-escritorio-gamer-mtek-mk01-negro-rosa
 muebles,marca,nissei,Silla de Escritorio Gamer Mtek MK01-BG - Negro,1491000,https://nissei.com/py/silla-de-escritorio-gamer-mtek-mk01-bg-negro
 muebles,marca,nissei,Silla de Escritorio Gamer Mtek MK02 - Negro/Rojo,1680000,https://nissei.com/py/silla-de-escritorio-gamer-mtek-mk02-negro-rojo
 muebles,marca,nissei,Silla de Escritorio Gamer Mtek MK02 - Negro/Verde,1680000,https://nissei.com/py/silla-de-escritorio-gamer-mtek-mk02-negro-verde
@@ -2103,7 +2093,7 @@ muebles,marca,nissei,Silla de Escritorio Gamer Mtek MK03-G - Negro/Gris,1740000,
 muebles,marca,nissei,Silla de Escritorio Gamer Quanta Emperor QTGC20 - Verde/Negro,1332000,https://nissei.com/py/silla-de-escritorio-gamer-quanta-emperor-qtgc20-verde-negro
 muebles,marca,nissei,Silla de Escritorio Gamer Satellite A-GC8603 - Negro/Dorado,1680000,https://nissei.com/py/silla-de-escritorio-gamer-satellite-a-gc8603-black-gold
 muebles,marca,nissei,Silla de Escritorio Gamer Sihoo B100 Ergonomic 2D - Negro,1609000,https://nissei.com/py/silla-de-escritorio-gamer-sihoo-b100-ergonomic-2d-negro
-muebles,marca,nissei,Silla de Escritorio Gamer Sihoo C100-B201 - Negro,2169000,https://nissei.com/py/silla-de-escritorio-gamer-sihoo-c100-b201-negro
+muebles,marca,nissei,Silla de Escritorio Gamer Sihoo C100-B201 - Negro,2475000,https://nissei.com/py/silla-de-escritorio-gamer-sihoo-c100-b201-negro
 muebles,marca,nissei,Silla de Escritorio Gamer Sihoo C100-B202 - Gris,3307000,https://nissei.com/py/silla-de-escritorio-gamer-sihoo-c100-b202-gris
 muebles,marca,nissei,Silla de Escritorio Gamer Sihoo C500-101-JT - Negro,6105000,https://nissei.com/py/silla-de-escritorio-gamer-sihoo-c500-101-jt-negro
 muebles,marca,nissei,Silla de Escritorio Gamer Sihoo C500-102-JT - Gris,5430000,https://nissei.com/py/silla-de-escritorio-gamer-sihoo-c500-102-jt-gris
@@ -2112,18 +2102,16 @@ muebles,marca,nissei,Silla de Escritorio Gamer Sihoo M57C-202 - Gris,1923000,htt
 muebles,marca,nissei,Silla de Escritorio Gamer Sihoo M59AS-202 - Gris Claro,1842000,https://nissei.com/py/silla-de-escritorio-gamer-sihoo-m59as-202-gris-claro
 muebles,marca,nissei,Silla de Escritorio Gamer Sihoo V1-105 Ergonómica 4D - Gris,3102000,https://nissei.com/py/silla-de-escritorio-gamer-sihoo-v1-ergonomica-4d-grey
 muebles,marca,nissei,Silla de Escritorio Gamer Sihoo V1-N201 Ergonómica 4D - Negro,3102000,https://nissei.com/py/silla-de-escritorio-gamer-sihoo-v1-ergonomica-4d-negro
-muebles,marca,nissei,Silla de Escritorio Gamer Sihoo X3 Pro - Negro/Azul,5399000,https://nissei.com/py/silla-de-escritorio-gamer-sihoo-x3-pro-negro
+muebles,marca,nissei,Silla de Escritorio Gamer Sihoo X3 Pro - Negro/Azul,7205000,https://nissei.com/py/silla-de-escritorio-gamer-sihoo-x3-pro-negro
 muebles,marca,nissei,Silla de Escritorio Gamer Sihoo X5 Pro Ergonomic 6D - Gris,3320000,https://nissei.com/py/silla-de-escritorio-gamer-sihoo-sihoo-x5-pro-ergonomic-6d-gris
-muebles,marca,nissei,Silla de Escritorio Gamer Sihoo X5 Pro X5PRO-404-JT - Negro,2779000,https://nissei.com/py/silla-de-escritorio-gamer-sihoo-x5-pro-x5pro-404-jt-negro
-muebles,marca,nissei,Silla de Escritorio Gamer Sihoo X5 Pro X5PRO-N408-JT - Grafito,2679000,https://nissei.com/py/silla-de-escritorio-gamer-sihoo-x5-pro-negro
-muebles,marca,nissei,Silla de Escritorio Level Tok 3310 - Blanco,476000,https://nissei.com/py/silla-de-escritorio-level-tok-3310-blanco
-muebles,marca,nissei,Silla de Escritorio Level Viena 3324 - Negro,488000,https://nissei.com/py/silla-de-escritorio-level-viena-3324-negro
+muebles,marca,nissei,Silla de Escritorio Gamer Sihoo X5 Pro X5PRO-404-JT - Negro,2599000,https://nissei.com/py/silla-de-escritorio-gamer-sihoo-x5-pro-x5pro-404-jt-negro
+muebles,marca,nissei,Silla de Escritorio Gamer Sihoo X5 Pro X5PRO-N408-JT - Grafito,3032000,https://nissei.com/py/silla-de-escritorio-gamer-sihoo-x5-pro-negro
 muebles,marca,nissei,Silla de Simulación de Carrera Next Level F-GT NLR-S010 - Negro/Rojo,5444000,https://nissei.com/py/silla-de-simulacion-de-carrera-next-level-f-gt-negro-rojo
 muebles,marca,nissei,Silla de Simulación de Carrera Next Level Formula Lite Pro NLR-S038 - Negro/Rojo,3299000,https://nissei.com/py/silla-de-simulacion-de-carrera-next-level-formula-lite-pro-negro-rojo
-muebles,marca,nissei,Silla de Simulación de Carrera Next Level GTLite NLR-S021 - Negro/Rojo,2226000,https://nissei.com/py/silla-de-simulacion-de-carrera-next-level-gtlite-negro-rojo
+muebles,marca,nissei,Silla de Simulación de Carrera Next Level GTLite NLR-S021 - Negro/Rojo,1445000,https://nissei.com/py/silla-de-simulacion-de-carrera-next-level-gtlite-negro-rojo
 muebles,marca,nissei,Silla de Simulación de Carrera Next Level GTLite Pro NLR-S031 - Negro/Rojo,3298000,https://nissei.com/py/silla-de-simulacion-de-carrera-next-level-gtlite-pro-negro-rojo
-muebles,marca,nissei,Silla de Simulación de Vuelo Next Level F-GT Lite Foldable NLR-S015 - Negro/Rojo,3299000,https://nissei.com/py/silla-de-simulacion-de-vuelo-next-level-f-gt-lite-foldable-negro-rojo
-muebles,marca,nissei,Sillón Gamer Cougar Magus - Negro,2779000,https://nissei.com/py/sillon-gamer-cougar-magus-black
+muebles,marca,nissei,Silla de Simulación de Vuelo Next Level F-GT Lite Foldable NLR-S015 - Negro/Rojo,2145000,https://nissei.com/py/silla-de-simulacion-de-vuelo-next-level-f-gt-lite-foldable-negro-rojo
+muebles,marca,nissei,Sillón Gamer Cougar Magus - Negro,2775000,https://nissei.com/py/sillon-gamer-cougar-magus-black
 muebles,marca,nissei,Sillón Gamer Cougar Overlord Neo - Gris,3569000,https://nissei.com/py/sillon-gamer-cougar-overlord-neo-gray
 muebles,marca,olier,Aparador Cimol Lira OffWhi/Cinamomo,1050000,https://www.olier.com.py/producto/11349/aparador-cimol-lira-offwhicinamomo
 muebles,marca,olier,Aparador DJ Caren 135 cm Off White,990000,https://www.olier.com.py/producto/16666/aparador-dj-caren-135-cm-off-white
@@ -2185,7 +2173,6 @@ muebles,marca,olier,Cabecera Dalla Costa 275 Cm. Freijo/Claro,1750000,https://ww
 muebles,marca,olier,Cabecera Dalla Costa 275 Cm. Freijo/Verde,1750000,https://www.olier.com.py/producto/14089/cabecera-dalla-costa-275-cm-freijoverde
 muebles,marca,olier,Cabecera Dalla Costa 300 Cm. Freijo/Cinza Claro,1850000,https://www.olier.com.py/producto/14090/cabecera-dalla-costa-300-cm-freijocinza-claro
 muebles,marca,olier,Cabecera Dalla Costa 300 Cm. Freijo/Verde,1850000,https://www.olier.com.py/producto/14091/cabecera-dalla-costa-300-cm-freijoverde
-muebles,marca,olier,Cabecera Dalla Costa 300 Cm. Off White,950000,https://www.olier.com.py/producto/14143/cabecera-dalla-costa-300-cm-off-white
 muebles,marca,olier,Cabecera Dalla Costa 300 Cm. Off White/Freijo,950000,https://www.olier.com.py/producto/14285/cabecera-dalla-costa-300-cm-off-whitefreijo
 muebles,marca,olier,Cabecera Gelius Box Concept 195 cm Lin/Nat,990000,https://www.olier.com.py/producto/16747/cabecera-gelius-box-concept-195-cm-linnat
 muebles,marca,olier,Cabecera Gelius Innova C/2 Mesas Off White,1900000,https://www.olier.com.py/producto/11547/cabecera-gelius-innova-c2-mesas-off-white
@@ -2201,9 +2188,7 @@ muebles,marca,olier,Cabecera Robel Concept Tapizado 140cm. C/ 2 paneles laterale
 muebles,marca,olier,Cabecera Robel Concept Tapizado 158 cm. C/ 2 mesas,1950000,https://www.olier.com.py/producto/16658/cabecera-robel-concept-tapizado-158-cm-c-2-mesas
 muebles,marca,olier,Cabecera Robel Concept Tapizado 160 cm. C/ 2 paneles laterales,1200000,https://www.olier.com.py/producto/13484/cabecera-robel-concept-tapizado-160-cm-c-2-paneles-laterales
 muebles,marca,olier,Cajonero Artany 6303 Day Freijo/Negro,600000,https://www.olier.com.py/producto/11355/cajonero-artany-6303-day-freijonegro
-muebles,marca,olier,Cama Andira New Conect C/2 Cajones 230184 Grafite/Jatoba,1150000,https://www.olier.com.py/producto/11427/cama-andira-new-conect-c2-cajones-230184-grafitejatoba
 muebles,marca,olier,Cama Robel Bibox C/Baúl + Cajones Onix Blanco/Fosco 02672,1200000,https://www.olier.com.py/producto/13557/cama-robel-bibox-cbaul-cajones-onix-blancofosco-02672
-muebles,marca,olier,Cama Triliche Ditalia CM15 Blanco,1750000,https://www.olier.com.py/producto/1763/cama-triliche-ditalia-cm15-blanco
 muebles,marca,olier,Cristalera Bar Gelius Prisma OffWhi/Dorado,3800000,https://www.olier.com.py/producto/17812/cristalera-bar-gelius-prisma-offwhidorado
 muebles,marca,olier,Cristalera Cimol Luiza Cinamomo,1950000,https://www.olier.com.py/producto/15151/cristalera-cimol-luiza-cinamomo
 muebles,marca,olier,Cristalera Cimol Luiza Cinamomo/Off White,1950000,https://www.olier.com.py/producto/15150/cristalera-cimol-luiza-cinamomooff-white
@@ -2236,10 +2221,9 @@ muebles,marca,olier,Cuna Matic Wee Tela Laq Blanco Soft/Wood,1650000,https://www
 muebles,marca,olier,Cuna Matic Zupy Laq Bco/Soft/Eco Wood 61705,1050000,https://www.olier.com.py/producto/9355/cuna-matic-zupy-laq-bcosofteco-wood-61705
 muebles,marca,olier,Cuna Mini Cama Matic Magia Blanco,850000,https://www.olier.com.py/producto/5927/cuna-mini-cama-matic-magia-blanco
 muebles,marca,olier,Cómoda Andira Aruba Jatoba/Grafito 310548,650000,https://www.olier.com.py/producto/16316/comoda-andira-aruba-jatobagrafito-310548
-muebles,marca,olier,Cómoda Andira Estilo 1.4 C/Espejo 309148 Jatoba/Grafite,1100000,https://www.olier.com.py/producto/11422/comoda-andira-estilo-14-cespejo-309148-jatobagrafite
 muebles,marca,olier,Cómoda Andira Master 303866 Blanco,900000,https://www.olier.com.py/producto/11421/comoda-andira-master-303866-blanco
 muebles,marca,olier,Cómoda Gelius Isla P/Vestidor 5 Cajones Off White,2250000,https://www.olier.com.py/producto/11554/comoda-gelius-isla-pvestidor-5-cajones-off-white
-muebles,marca,olier,Cómoda Matic Nido 3 Cajones 1 Puerta Laq Blanco Soft,1300000,https://www.olier.com.py/producto/18431/comoda-matic-nido-3-cajones-1-puerta-laq-blanco-soft
+muebles,marca,olier,Cómoda Matic Nido 4 Cajones 1 Puerta Laq Blanco Soft,1300000,https://www.olier.com.py/producto/18431/comoda-matic-nido-4-cajones-1-puerta-laq-blanco-soft
 muebles,marca,olier,Cómoda Matic Tess Blanco Soft Eco Wood,1250000,https://www.olier.com.py/producto/13443/comoda-matic-tess-blanco-soft-eco-wood
 muebles,marca,olier,Cómoda Matic Tutto New Soft C/4 Cajones / 1 Puerta 19538,1500000,https://www.olier.com.py/producto/7990/comoda-matic-tutto-new-soft-c4-cajones-1-puerta-19538
 muebles,marca,olier,Cómoda Matic Wee Tela 3 Cajones 1 Puerta Laq Bco/Soft,1200000,https://www.olier.com.py/producto/18433/comoda-matic-wee-tela-3-cajones-1-puerta-laq-bcosoft
@@ -2278,7 +2262,6 @@ muebles,marca,olier,Mesa Lateral Imcal Dupla Side Nature,610000,https://www.olie
 muebles,marca,olier,Mesa Lateral Imcal Dupla Side Off White,610000,https://www.olier.com.py/producto/12713/mesa-lateral-imcal-dupla-side-off-white
 muebles,marca,olier,Mesa Lateral Incolar Unique F671 Louro,450000,https://www.olier.com.py/producto/17811/mesa-lateral-incolar-unique-f671-louro
 muebles,marca,olier,Mesa Lateral JB Alamanda Castaño/Bronce 32554,520000,https://www.olier.com.py/producto/16297/mesa-lateral-jb-alamanda-castanobronce-32554
-muebles,marca,olier,Mesa Lateral JB Orgánico Nature/Bronce 32842,300000,https://www.olier.com.py/producto/16295/mesa-lateral-jb-organico-naturebronce-32842
 muebles,marca,olier,Mesa Lateral Jowanel Tom 69 cm.,1750000,https://www.olier.com.py/producto/7287/mesa-lateral-jowanel-tom-69-cm
 muebles,marca,olier,Mesa Lateral Rudnick Atlantis Off Whi/Cobre,1450000,https://www.olier.com.py/producto/6665/mesa-lateral-rudnick-atlantis-off-whicobre
 muebles,marca,olier,"Mesa Lateral Rudnick Harmony 0,80 Cinamo/Nat",2500000,https://www.olier.com.py/producto/14503/mesa-lateral-rudnick-harmony-080-cinamonat
@@ -2431,13 +2414,11 @@ muebles,marca,olier,Mesa de Escritorio Artany 6277 Fusion Concreto/Negro,1350000
 muebles,marca,olier,Mesa de Escritorio Artany 6278 Sun II Negro,800000,https://www.olier.com.py/producto/11340/mesa-de-escritorio-artany-6278-sun-ii-negro
 muebles,marca,olier,Mesa de Escritorio Artany 6301 Fusion Terraza/Roble,1350000,https://www.olier.com.py/producto/11335/mesa-de-escritorio-artany-6301-fusion-terrazaroble
 muebles,marca,olier,Mesa de Escritorio Artany 6307 Plus Olmo,890000,https://www.olier.com.py/producto/14408/mesa-de-escritorio-artany-6307-plus-olmo
-muebles,marca,olier,Mesa de Escritorio Artany 6354 Altura Regulable Premium Blanco,3350000,https://www.olier.com.py/producto/14409/mesa-de-escritorio-artany-6354-altura-regulable-premium-blanco
 muebles,marca,olier,Mesa de Escritorio Artany 6360 Sky Freijo/Negro,980000,https://www.olier.com.py/producto/14410/mesa-de-escritorio-artany-6360-sky-freijonegro
 muebles,marca,olier,Mesa de Escritorio Artany 6362 Ejecutivo Nogal/Negro,5150000,https://www.olier.com.py/producto/14413/mesa-de-escritorio-artany-6362-ejecutivo-nogalnegro
 muebles,marca,olier,Mesa de Escritorio Artany 6363 Ejecutivo Nogal/Negro,1600000,https://www.olier.com.py/producto/12717/mesa-de-escritorio-artany-6363-ejecutivo-nogalnegro
 muebles,marca,olier,Mesa de Escritorio Artany 6365 Director Nogal/Negro,3700000,https://www.olier.com.py/producto/12810/mesa-de-escritorio-artany-6365-director-nogalnegro
 muebles,marca,olier,Mesa de Escritorio Artany 6374 Esquinero Blanco/Olmo,950000,https://www.olier.com.py/producto/12716/mesa-de-escritorio-artany-6374-esquinero-blancoolmo
-muebles,marca,olier,Mesa de Escritorio Artany 6412 Lineare Nogal/Negro,790000,https://www.olier.com.py/producto/16375/mesa-de-escritorio-artany-6412-lineare-nogalnegro
 muebles,marca,olier,Mesa de Escritorio Artany Flex 6371 Olmo/Blanco,1350000,https://www.olier.com.py/producto/14407/mesa-de-escritorio-artany-flex-6371-olmoblanco
 muebles,marca,olier,Mesa de Escritorio Artany Petit Blanco 6407,900000,https://www.olier.com.py/producto/16377/mesa-de-escritorio-artany-petit-blanco-6407
 muebles,marca,olier,Mesa de Escritorio Artany Plus 6088,980000,https://www.olier.com.py/producto/8564/mesa-de-escritorio-artany-plus-6088
@@ -2558,7 +2539,9 @@ muebles,marca,olier,Puff Rudnick Bliss Natural/Caramelo TEC7R,1400000,https://ww
 muebles,marca,olier,Puff Rudnick Bliss Natural/Caramelo TEC7V,1400000,https://www.olier.com.py/producto/12241/puff-rudnick-bliss-naturalcaramelo-tec7v
 muebles,marca,olier,Puff Rudnick Bliss Natural/Caramelo TEC93,1400000,https://www.olier.com.py/producto/12239/puff-rudnick-bliss-naturalcaramelo-tec93
 muebles,marca,olier,"Rack + Panel para Tv Linea Magnum Hasta 75"" Can/Gri/Fo",7000000,https://www.olier.com.py/producto/16776/rack-panel-para-tv-linea-magnum-hasta-75-cangrifo
+muebles,marca,olier,"Rack + Panel para Tv Linea Magnum Hasta 75"" Can/Gri/Fo",5000000,https://www.olier.com.py/producto/16777/rack-panel-para-tv-linea-magnum-hasta-75-cangrifo
 muebles,marca,olier,"Rack + Panel para Tv Linea Magnum Hasta 75"" Can/Gris/Fos",2500000,https://www.olier.com.py/producto/16778/rack-panel-para-tv-linea-magnum-hasta-75-cangrisfos
+muebles,marca,olier,Rack Incolar New Bend 260 Cm F806B,2500000,https://www.olier.com.py/producto/17427/rack-incolar-new-bend-260-cm-f806b
 muebles,marca,olier,"Rack Panel Pradel TB183 Hasta 65""",2500000,https://www.olier.com.py/producto/7684/rack-panel-pradel-tb183-hasta-65
 muebles,marca,olier,Rack para TV Imcal Sud Hasta 100'' Off White/Cinamomo 16311,2600000,https://www.olier.com.py/producto/17692/rack-para-tv-imcal-sud-hasta-100-off-whitecinamomo-16311
 muebles,marca,olier,Rack para TV Incolar Hasta 75'' F800B,1850000,https://www.olier.com.py/producto/17803/rack-para-tv-incolar-hasta-75-f800b
@@ -2673,7 +2656,6 @@ muebles,marca,olier,Silla de Espera Offi Brasil 1003 3 Lugares,1000000,https://w
 muebles,marca,olier,Sillon Papá Matrix Corvette MX-80 TC 542-E,3200000,https://www.olier.com.py/producto/17229/sillon-papa-matrix-corvette-mx-80-tc-542-e
 muebles,marca,olier,Sillón Modalle Terrace TC 6.80.013,13800000,https://www.olier.com.py/producto/6233/sillon-modalle-terrace-tc-680013
 muebles,marca,olier,Sofa Angelis Minetto 3 Lugares TC 30322,11950000,https://www.olier.com.py/producto/15186/sofa-angelis-minetto-3-lugares-tc-30322
-muebles,marca,olier,Sofa Cama Matrix Penelope G-535,4400000,https://www.olier.com.py/producto/17711/sofa-cama-matrix-penelope-g-535
 muebles,marca,olier,Sofa Cama Matrix Safira G-535,2700000,https://www.olier.com.py/producto/17714/sofa-cama-matrix-safira-g-535
 muebles,marca,olier,Sofa Cama Matrix Sissy G-538,2200000,https://www.olier.com.py/producto/17712/sofa-cama-matrix-sissy-g-538
 muebles,marca,olier,Sofa Enele Galeno 2 Módulos + 1 Módulo FX06,27300000,https://www.olier.com.py/producto/17042/sofa-enele-galeno-2-modulos-1-modulo-fx06
@@ -2719,7 +2701,6 @@ muebles,marca,olier,Sofá Buriti New Audax 2 Lugares + Recamier Derecho TC 444B,
 muebles,marca,olier,Sofá Buriti Pluma 3 Lugares Bipartido TC 439B,9200000,https://www.olier.com.py/producto/10786/sofa-buriti-pluma-3-lugares-bipartido-tc-439b
 muebles,marca,olier,Sofá Buriti Soft 2 Lugares TC 341,6750000,https://www.olier.com.py/producto/6383/sofa-buriti-soft-2-lugares-tc-341
 muebles,marca,olier,Sofá Buriti Valentina 2 Lugares TC 13 AA,5100000,https://www.olier.com.py/producto/14627/sofa-buriti-valentina-2-lugares-tc-13-aa
-muebles,marca,olier,Sofá Buriti Valentina 2 Lugares TC 341B,5600000,https://www.olier.com.py/producto/14620/sofa-buriti-valentina-2-lugares-tc-341b
 muebles,marca,olier,Sofá Buriti Valentina 2 Lugares TC 345 2A,5200000,https://www.olier.com.py/producto/14608/sofa-buriti-valentina-2-lugares-tc-345-2a
 muebles,marca,olier,Sofá Buriti Valentina 2 Lugares TC 346B,5400000,https://www.olier.com.py/producto/16799/sofa-buriti-valentina-2-lugares-tc-346b
 muebles,marca,olier,Sofá Buriti Valentina 3 Lugares TC 11 AA,5300000,https://www.olier.com.py/producto/14624/sofa-buriti-valentina-3-lugares-tc-11-aa
@@ -2795,7 +2776,6 @@ muebles,marca,olier,Sofá Samec 1094 2 Lugares TC 2033,9300000,https://www.olier
 muebles,marca,olier,Sofá Samec 2003 3 Lugares TC 2034,6900000,https://www.olier.com.py/producto/16500/sofa-samec-2003-3-lugares-tc-2034
 muebles,marca,olier,Sofá Temda Baron 2 lugares,9850000,https://www.olier.com.py/producto/14865/sofa-temda-baron-2-lugares
 muebles,marca,olier,Sofá Temda Enigma Curvo Blanco 60528,9700000,https://www.olier.com.py/producto/11175/sofa-temda-enigma-curvo-blanco-60528
-muebles,marca,olier,Sofá Temda Garden 2 Lugares,7800000,https://www.olier.com.py/producto/14868/sofa-temda-garden-2-lugares
 muebles,marca,olier,Sofá Temda Garden 2 Lugares,7800000,https://www.olier.com.py/producto/14869/sofa-temda-garden-2-lugares
 muebles,marca,olier,Sofá Temda Garden 2 Lugares,7800000,https://www.olier.com.py/producto/14871/sofa-temda-garden-2-lugares
 muebles,marca,olier,Sofá Temda Garden 3 Lugares,10300000,https://www.olier.com.py/producto/14867/sofa-temda-garden-3-lugares
@@ -4325,6 +4305,9 @@ audio,marca,bigcenter,PARLANTE PORTATIL KBOOM M695,99000,https://bigcenter.com.p
 audio,marca,electroban,Parlante H3C IP66 APRUEBA DE AGUA 7.4V BATERIA 4000MAH 80W,991000,https://www.electroban.com.py/producto/20439/parlante-h3c-ip66-aprueba-de-agua-74v-bateria-4000mah-80w
 audio,marca,electroban,Parlante Peats Guitarist BT 5.0,331000,https://www.electroban.com.py/producto/20295/parlante-peats-guitarist-bt-50
 audio,marca,electroban,"Parlante Profesional H2C | Potencia de 60W, Sonido Envolvente y Resistencia IP66",689000,https://www.electroban.com.py/producto/20440/parlante-h2c-ip66-aprueba-de-agua-74v-bateria-4000mah-60w
+audio,marca,hogarfeliz,PARLANTE CON LUZ + 2 MICRO CUADRADO COLOR CELESTE (REG),122000,https://www.hogarfeliz.com.py/parlante-con-luz-2-micro-cuadrado-color-celeste-reg-p7684
+audio,marca,hogarfeliz,PARLANTE CON LUZ + 2 MICRO CUADRADO COLOR NEGRO (REG),122000,https://www.hogarfeliz.com.py/parlante-con-luz-2-micro-cuadrado-color-negro-reg-p7685
+audio,marca,hogarfeliz,PARLANTE CON LUZ + 2 MICRO CUADRADO COLOR ROSADO (REG),122000,https://www.hogarfeliz.com.py/parlante-con-luz-2-micro-cuadrado-color-rosado-reg-p7686
 audio,marca,hogarfeliz,PARLANTE PORTATIL BLUETOOTH QUANTA 5W AZUL QTSPB64,47000,https://www.hogarfeliz.com.py/parlante-portatil-bluetooth-quanta-5w-azul-qtspb64-p7632
 audio,marca,hogarfeliz,PARLANTE PORTATIL BLUETOOTH QUANTA 5W ROJO QTSPB64,47000,https://www.hogarfeliz.com.py/parlante-portatil-bluetooth-quanta-5w-rojo-qtspb64-p7254
 audio,marca,hogarfeliz,PARLANTE PORTATIL BLUETOOTH QUANTA 5W VERDE QTSPB64,47000,https://www.hogarfeliz.com.py/parlante-portatil-bluetooth-quanta-5w-verde-qtspb64-p7636
@@ -4337,7 +4320,7 @@ audio,marca,nissei,Barra de Sonido Ultimea Skywave F40 5.1.2 CH con Subwoofer Bl
 audio,marca,nissei,Kit Parlante Inalámbrico Einhell TC-SR 18 Li Solo Bluetooth+ Batería - Rojo/Negro,678000,https://nissei.com/py/tc-sr-18-li-solo-altoparlante-inalambrico-starter-kit-2-5ah
 audio,marca,nissei,Parlante Bluetooth Bitty Boomers Animación Keroppi #3277,162000,https://nissei.com/py/bitty-boomers-bitty-boomer-keroppi-speaker-3277-verde-ata-257381
 audio,marca,nissei,Parlante FTX Boom SP-16MBY 16 W Bluetooth,125000,https://nissei.com/py/parlante-ftx-boom-sp-16mby-16w-bluetooth
-audio,marca,nissei,Parlante FTX Max SP-30MBK 30 W Bluetooth,167000,https://nissei.com/py/parlante-ftx-max-sp-30mbk-30w-bluetooth
+audio,marca,nissei,Parlante FTX Max SP-30MBK 30 W Bluetooth,166000,https://nissei.com/py/parlante-ftx-max-sp-30mbk-30w-bluetooth
 audio,marca,nissei,Parlante FTX Vibe SP-5SBK 5 W Bluetooth - Negro,50000,https://nissei.com/py/parlante-ftx-vibe-sp-5sbk-5w-bluetooth-negro
 audio,marca,nissei,Parlante FTX Wave SP-8SBK 8 W Bluetooth IPX7 - Negro,67000,https://nissei.com/py/parlante-ftx-wave-sp-8sbk-8w-bluetooth-ipx7-negro
 audio,marca,nissei,Parlante Inalámbrico Einhell TC-SR 18 Li Bluetooth Solo - Rojo/Negro,358000,https://nissei.com/py/tc-sr-18-li-solo-altoparlante-inalambrico-solo
@@ -4346,22 +4329,21 @@ audio,marca,nissei,Parlante Klip Xtreme Groovesplash KBS-030GN 6 W Bluetooth IPX
 audio,marca,nissei,Parlante Klip Xtreme Groovesplash KBS-030PR 6 W Bluetooth IPX7 - Púrpura,96000,https://nissei.com/py/parlante-klip-xtreme-groovesplash-kbs-030pr-6w-bluetooth-ipx7-purpura
 audio,marca,nissei,Parlante Klip Xtreme Groovesplash KBS-030RD 6 W Bluetooth IPX7 - Rojo,96000,https://nissei.com/py/parlante-klip-xtreme-groovesplash-kbs-030rd-6w-bluetooth-ipx7-rojo
 audio,marca,nissei,Parlante Klip Xtreme Zoundfire KBS-250BK 12 W Bluetooth IPX6 - Negro,175000,https://nissei.com/py/parlante-klip-xtreme-zoundfire-kbs-250bk-12w-bluetooth-ipx6-negro
-audio,marca,nissei,Parlante Portátil Fujita Japan Emi 4 Bluetooth - Negro,75000,https://nissei.com/py/speaker-portatil-fujita-japan-emi-4-black-bt-3hs-bat
+audio,marca,nissei,Parlante Portátil Fujita Japan Emi 4 Bluetooth - Negro,72000,https://nissei.com/py/speaker-portatil-fujita-japan-emi-4-black-bt-3hs-bat
 audio,marca,nissei,Speaker Amazon Echo Dot 6ª Gen con Alexa+ - Agave Green,671000,https://nissei.com/py/speaker-amazon-echo-dot-6-gen-con-alexa-agave-green
 audio,marca,nissei,Speaker Amazon Echo Dot 6ª Gen con Alexa+ - Coral Pink,671000,https://nissei.com/py/speaker-amazon-echo-dot-6-gen-con-alexa-coral-pink
 audio,marca,nissei,Speaker Amazon Echo Dot 6ª Gen con Alexa+ - Glacier White,671000,https://nissei.com/py/speaker-amazon-echo-dot-6-gen-con-alexa-glacier-white
 audio,marca,nissei,Speaker Amazon Echo Dot 6ª Gen con Alexa+ - Graphite,671000,https://nissei.com/py/speaker-amazon-echo-dot-6-gen-con-alexa-graphite
-audio,marca,nissei,Speaker Amazon Echo Dot Alexa Smart 5th Gen - Charcoal,470000,https://nissei.com/py/speaker-amazon-echo-dot-alexa-smart-5th-gen-charcoal
-audio,marca,nissei,Speaker Amazon Echo Dot Alexa Smart 5th Gen - Deep Sea Blue,399000,https://nissei.com/py/speaker-amazon-echo-dot-alexa-smart-5th-gen-deep-sea-blue
-audio,marca,nissei,Speaker Amazon Echo Dot Alexa Smart 5th Gen - Glacier White,470000,https://nissei.com/py/speaker-amazon-echo-dot-alexa-smart-5th-gen-glacier-white
+audio,marca,nissei,Speaker Amazon Echo Dot Alexa Smart 5th Gen - Charcoal,425000,https://nissei.com/py/speaker-amazon-echo-dot-alexa-smart-5th-gen-charcoal
+audio,marca,nissei,Speaker Amazon Echo Dot Alexa Smart 5th Gen - Deep Sea Blue,425000,https://nissei.com/py/speaker-amazon-echo-dot-alexa-smart-5th-gen-deep-sea-blue
+audio,marca,nissei,Speaker Amazon Echo Dot Alexa Smart 5th Gen - Glacier White,425000,https://nissei.com/py/speaker-amazon-echo-dot-alexa-smart-5th-gen-glacier-white
 audio,marca,nissei,Speaker Amazon Echo Dot Max Alexa Smart - Amethyst,716000,https://nissei.com/py/speaker-amazon-echo-dot-max-alexa-smart-amethyst
 audio,marca,nissei,Speaker Amazon Echo Dot Max Alexa Smart Bluetooth - Glacier White,690000,https://nissei.com/py/speaker-amazon-echo-dot-max-alexa-smart-bluetooth-white
 audio,marca,nissei,Speaker Amazon Echo Dot Max Alexa Smart Bluetooth - Graphite,690000,https://nissei.com/py/speaker-amazon-echo-dot-max-alexa-smart-bluetooth-black
 audio,marca,nissei,Speaker Amazon Echo Pop - Lavender Bloom,460000,https://nissei.com/py/amazon-echo-pop-lavender-bloom
 audio,marca,nissei,Speaker Amazon Echo Pop Kids - Unicorn,394000,https://nissei.com/py/speaker-amazon-echo-pop-kids-unicorn
-audio,marca,nissei,Speaker Amazon Echo Spot Alexa Smart 2024 con Reloj - Azul,469000,https://nissei.com/py/speaker-amazon-echo-spot-alexa-smart-2024-con-reloj-azul
-audio,marca,nissei,Speaker Amazon Echo Spot Alexa Smart 2024 con Reloj - Blanco,520000,https://nissei.com/py/speaker-amazon-echo-spot-alexa-smart-2024-con-reloj-blanco
-audio,marca,nissei,Speaker Amazon Echo Spot Alexa Smart 2024 con Reloj - Negro,519973,https://nissei.com/py/speaker-amazon-echo-spot-alexa-smart-2024-con-reloj-negro
+audio,marca,nissei,Speaker Amazon Echo Spot Alexa Smart 2024 con Reloj - Azul,520000,https://nissei.com/py/speaker-amazon-echo-spot-alexa-smart-2024-con-reloj-azul
+audio,marca,nissei,Speaker Amazon Echo Spot Alexa Smart 2024 con Reloj - Negro,520000,https://nissei.com/py/speaker-amazon-echo-spot-alexa-smart-2024-con-reloj-negro
 audio,marca,nissei,Speaker Amazon Echo Studio Alexa Bluetooth - Glacier White,1991000,https://nissei.com/py/speaker-amazon-echo-studio-alexa-bluetooth-glacier-white
 audio,marca,nissei,Speaker Argom BoogieLink ARG-SP3110BL Bluetooth - Azul,215000,https://nissei.com/py/speaker-argom-boogielink-arg-sp3110bl-bluetooth-azul
 audio,marca,nissei,Speaker Gamer Onikuma L6 RGB 10 W para PC Bluetooth - Negro,135000,https://nissei.com/py/speaker-gamer-onikuma-l6-rgb-10-w-para-pc-bluetooth-negro
@@ -4373,10 +4355,8 @@ audio,marca,nissei,Speaker Joog Pair 300 100 W Bluetooth - Gris/Rojo + Micrófon
 audio,marca,nissei,Speaker Joog Pair Ultra 450 W Bluetooth - Gris,2673000,https://nissei.com/py/speaker-joog-pair-ultra-450-w-bluetooth-grey
 audio,marca,nissei,Speaker Portátil Argom Boogielink ARG-SP3110BK Bluetooth - Negro,215000,https://nissei.com/py/speaker-portatil-argom-boogielink-arg-sp3110bk-bluetooth-black
 audio,marca,nissei,Speaker Portátil Argom Boogielink ARG-SP3110PK Bluetooth - Rosa,215000,https://nissei.com/py/speaker-portatil-argom-boogielink-arg-sp3110pk-bluetooth-pink
-audio,marca,nissei,Speaker Portátil Fujita Japan Emi 6 RGB Bluetooth - Negro,220000,https://nissei.com/py/speaker-portatil-fujita-japan-emi-6-rgb-negro
+audio,marca,nissei,Speaker Portátil Fujita Japan Emi 6 RGB Bluetooth - Negro,197000,https://nissei.com/py/speaker-portatil-fujita-japan-emi-6-rgb-negro
 audio,marca,nissei,Speaker Portátil Fujita Japan Emi 7 Bluetooth - Negro,45000,https://nissei.com/py/speaker-portatil-fujita-japan-emi-7-black
-audio,marca,nissei,Speaker Portátil G-Tide SV30 Bluetooth - Negro,161000,https://nissei.com/py/speaker-g-tide-sv30-black
-audio,marca,nissei,Speaker Portátil G-Tide SV80 Bluetooth - Azul,380000,https://nissei.com/py/speaker-g-tide-sv80-blue
 audio,marca,nissei,Speaker Portátil MegaStar HYJ60BT Bluetooth - Negro,304000,https://nissei.com/py/speaker-portatil-megastar-hyj60bt-bluetooth-negro
 audio,marca,nissei,Speaker Portátil P2 Bluetooth + 2 Micrófonos - Gris/Blanco,91000,https://nissei.com/py/speaker-portatil-p2-bluetooth-2-microfonos-gris-blanco
 audio,marca,nissei,Speaker Portátil Quanta QTSPB64 Bluetooth - Azul,124000,https://nissei.com/py/speaker-portatil-quanta-qtspb64-bluetooth-azul
@@ -4400,9 +4380,7 @@ audio,marca,shoppingchina,PARLANTE PARA TECHO KEF CI160ES KEF CI160ES PARLANTE P
 audio,marca,shoppingchina,SOUNDBAR NAKAMICHI APOLLO 520,2182000,https://shoppingchina.com.py/producto/soundbar-nakamichi-apollo-520-1054117
 audio,marca,shoppingchina,SOUNDBAR NAKAMICHI APOLLO 550,2464000,https://shoppingchina.com.py/producto/soundbar-nakamichi-apollo-550-1054118
 audio,marca,shoppingchina,SPEAKER AUDISAT X10,106000,https://shoppingchina.com.py/producto/speaker-audisat-x10-1021846
-audio,marca,shoppingchina,SPEAKER AUDISAT X120 BOOMBOX,493000,https://shoppingchina.com.py/producto/speaker-audisat-x120-boombox-1028907
 audio,marca,shoppingchina,SPEAKER AUDISAT X5 PLAY,70000,https://shoppingchina.com.py/producto/speaker-audisat-x5-play-1021845
-audio,marca,shoppingchina,SPEAKER AUDISAT X5 POWER,70000,https://shoppingchina.com.py/producto/speaker-audisat-x5-power-1021844
 audio,marca,shoppingchina,SPEAKER AUDISAT X88,493000,https://shoppingchina.com.py/producto/speaker-audisat-x88-1026780
 audio,marca,shoppingchina,SPEAKER BLACKVIEW AURA BASS 3 BLACK,253000,https://shoppingchina.com.py/producto/speaker-blackview-aura-bass-3-black-1040124
 audio,marca,shoppingchina,SPEAKER COBY CY3360-637 6.5,141000,https://shoppingchina.com.py/producto/speaker-coby-cy3360-637-6-5-914072
@@ -4414,7 +4392,6 @@ audio,marca,shoppingchina,SPEAKER DEVIA SOUND LITE1 BLACK,141000,https://shoppin
 audio,marca,shoppingchina,SPEAKER DEVIA SOUND LITE1 BLUE,141000,https://shoppingchina.com.py/producto/speaker-devia-sound-lite1-blue-982391
 audio,marca,shoppingchina,SPEAKER DEVIA SOUND LITE2 BLUE,99000,https://shoppingchina.com.py/producto/speaker-devia-sound-lite2-blue-982395
 audio,marca,shoppingchina,SPEAKER DEVIA SOUND LITE3 BLACK,141000,https://shoppingchina.com.py/producto/speaker-devia-sound-lite3-black-982396
-audio,marca,shoppingchina,SPEAKER ECOPOWER EP-2382 BT,70000,https://shoppingchina.com.py/producto/speaker-ecopower-ep-2382-bt-950573
 audio,marca,shoppingchina,SPEAKER G-TIDE SH30 GRAY,141000,https://shoppingchina.com.py/producto/speaker-g-tide-sh30-gray-1032550
 audio,marca,shoppingchina,SPEAKER G-TIDE SH50 NEGRO,211000,https://shoppingchina.com.py/producto/speaker-g-tide-sh50-negro-984130
 audio,marca,shoppingchina,SPEAKER G-TIDE SV01 PARA BICICLETA AZUL,70000,https://shoppingchina.com.py/producto/speaker-g-tide-sv01-para-bicicleta-azul-957225
@@ -4423,7 +4400,6 @@ audio,marca,shoppingchina,SPEAKER G-TIDE SV80 AZUL,317000,https://shoppingchina.
 audio,marca,shoppingchina,SPEAKER G-TIDE SV80 NEGRO,317000,https://shoppingchina.com.py/producto/speaker-g-tide-sv80-negro-957222
 audio,marca,shoppingchina,SPEAKER G-TIDE THUNDER BASS MAX BLACK,1260000,https://shoppingchina.com.py/producto/speaker-g-tide-thunder-bass-max-black-1016888
 audio,marca,shoppingchina,SPEAKER G-TIDE THUNDER BASS PRO BLUE,950000,https://shoppingchina.com.py/producto/speaker-g-tide-thunder-bass-pro-blue-1016868
-audio,marca,shoppingchina,SPEAKER G-TIDE THUNDERBASS AZUL,697000,https://shoppingchina.com.py/producto/speaker-g-tide-thunderbass-azul-1008570
 audio,marca,shoppingchina,SPEAKER G-TIDE THUNDERBASS NEGRO,697000,https://shoppingchina.com.py/producto/speaker-g-tide-thunderbass-negro-1008569
 audio,marca,shoppingchina,SPEAKER GROOVESPLASH KLIP XTREME KBS-030PR LILA,141000,https://shoppingchina.com.py/producto/speaker-groovesplash-klip-xtreme-kbs-030pr-lila-977438
 audio,marca,shoppingchina,SPEAKER JACKY WU KARAOKE BT,1140000,https://shoppingchina.com.py/producto/speaker-jacky-wu-karaoke-bt-1018408
@@ -4434,12 +4410,10 @@ audio,marca,shoppingchina,SPEAKER MAGNAVOX MPS5221,84000,https://shoppingchina.c
 audio,marca,shoppingchina,SPEAKER MAXELL BT-TREK GRIS,84000,https://shoppingchina.com.py/producto/speaker-maxell-bt-trek-gris-943017
 audio,marca,shoppingchina,SPEAKER MCDODO BS-1410,253000,https://shoppingchina.com.py/producto/speaker-mcdodo-bs-1410-981981
 audio,marca,shoppingchina,SPEAKER MCDODO BS-8970 BLACK,246000,https://shoppingchina.com.py/producto/speaker-mcdodo-bs-8970-black-1067842
-audio,marca,shoppingchina,SPEAKER MULTILASER SP287 BLUETOOTH,70000,https://shoppingchina.com.py/producto/speaker-multilaser-sp287-bluetooth-772831
 audio,marca,shoppingchina,SPEAKER NAKAMICHI MORSE 200 BT,246000,https://shoppingchina.com.py/producto/speaker-nakamichi-morse-200-bt-1063509
 audio,marca,shoppingchina,SPEAKER NINJA NJ-6050,479000,https://shoppingchina.com.py/producto/speaker-ninja-nj-6050-1024260
-audio,marca,shoppingchina,SPEAKER PORTÁTIL AUDISAT X300 BOOMBOX NEGRO,957000,https://shoppingchina.com.py/producto/speaker-portatil-audisat-x300-boombox-negro-40693
+audio,marca,shoppingchina,SPEAKER PORTÁTIL AUDISAT X300 BOOMBOX NEGRO,1021000,https://shoppingchina.com.py/producto/speaker-portatil-audisat-x300-boombox-negro-40693
 audio,marca,shoppingchina,SPEAKER PORTÁTIL COMPAQ CMQ 15W TWS GRIS,289000,https://shoppingchina.com.py/producto/speaker-portatil-compaq-cmq-15w-tws-gris-998835
-audio,marca,shoppingchina,SPEAKER PORTÁTIL G-TIDE SH20 GRIS,106000,https://shoppingchina.com.py/producto/speaker-portatil-g-tide-sh20-gris-1016792
 audio,marca,shoppingchina,SPEAKER PORTÁTIL PULSE SP237 BLUETOOH BLUE,84000,https://shoppingchina.com.py/producto/speaker-portatil-pulse-sp237-bluetooh-blue-690971
 audio,marca,shoppingchina,SPEAKER PULSE SP247 NEGRO BLUETOOTH,141000,https://shoppingchina.com.py/producto/speaker-pulse-sp247-negro-bluetooth-772821
 audio,marca,shoppingchina,SPEAKER SATE HOPESTAR P64 HS-1614 NEGRO,211000,https://shoppingchina.com.py/producto/speaker-sate-hopestar-p64-hs-1614-negro-935691
@@ -4448,7 +4422,6 @@ audio,marca,shoppingchina,SPEAKER TRONSMART BANG MAX NEGRO,1021000,https://shopp
 audio,marca,shoppingchina,SPEAKER TRONSMART MIRTUNE C3 PLUS 1096415 NEGRO,338000,https://shoppingchina.com.py/producto/speaker-tronsmart-mirtune-c3-plus-1096415-negro-1001001
 audio,marca,shoppingchina,SPEAKER TRONSMART MIRTUNE H1 1117206 NEGRO,176000,https://shoppingchina.com.py/producto/speaker-tronsmart-mirtune-h1-1117206-negro-1001006
 audio,marca,shoppingchina,SPEAKER TRONSMART MIRTUNE H1 1117207 AZUL,176000,https://shoppingchina.com.py/producto/speaker-tronsmart-mirtune-h1-1117207-azul-1001007
-audio,marca,shoppingchina,SPEAKER TRONSMART MIRTUNE S100 1120931 NEGRO,387000,https://shoppingchina.com.py/producto/speaker-tronsmart-mirtune-s100-1120931-negro-1001004
 audio,marca,shoppingchina,SPEAKER TRONSMART MIRTUNE S100 1120932 AZUL,387000,https://shoppingchina.com.py/producto/speaker-tronsmart-mirtune-s100-1120932-azul-1001005
 audio,marca,shoppingchina,SPEAKER TRONSMART T7 LIFE BLACK,246000,https://shoppingchina.com.py/producto/speaker-tronsmart-t7-life-black-897367
 audio,marca,shoppingchina,SPEAKER TRONSMART T7 LIFE BLUE,246000,https://shoppingchina.com.py/producto/speaker-tronsmart-t7-life-blue-897370
