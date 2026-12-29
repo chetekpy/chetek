@@ -36,6 +36,9 @@ Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez
 - **Essenziale**: crédito propio, hasta 18 cuotas. Unos 300 productos de casi todas las categorías.
 - **Unicentro**: solo precio al contado (sus cuotas son con su propia tarjeta). Electro, sommiers y muebles.
 - **Pirámide**: solo precio al contado (no muestra el monto de las cuotas). Unos 110 productos.
+- **Tiendas chicas** (29/12/2026; el tamaño no es motivo para dejar afuera a una tienda): **A Cuotitas** y **Zulia**, crédito propio; **Mercado Digital**, 12 cuotas sin intereses con tarjeta; **Sada**, **Lemirson**, **Comercial San Rafael**, **Pérez Ramírez**, **GrandShop** y **Tecno Boutique**, solo contado (de esta última no se guardan los iPhone, que son usados).
+- **Personal** y **Claro** (29/12/2026): el precio del equipo solo, sin plan. **Tigo** bloquea a los lectores automáticos: los precios se copian de capturas en `chetek/a_mano/tigo.json`, la página muestra esa fecha y la tienda se retira sola a los 7 días si no se renueva. Solo entran los que publican contado y una sola memoria.
+- **Home Paraguay**: no se suma, porque revende las listas de Nissei y Atacado.
 - **Tienda Móvil**: no se suma, porque tiene los mismos productos y precios que Visuar. **Credismart**: no publica precios.
 - **Universo**: no vende motos, y su sección de sommiers ya no existe. En la prueba del 01/12/2026 trajo 237 productos (celulares, televisores, heladeras y lavarropas), todos con cuotas propias.
 - **Mega Electrónicos** (agregada el 23/12/2026; entra cuando la computadora la lea por primera vez): precio al contado por

@@ -1057,3 +1057,94 @@ def test_evaporador_suelto_no_es_un_aire():
     from chetek.normalize import detectar_categoria
     assert detectar_categoria("Evaporador + Panel Tokyo Split Cassette Slim Round Flow 24.000 BTU - Blanco", "aires") == "accesorios"
     assert detectar_categoria("Aire Acondicionado Split Cassette Tokyo 24000 BTU Slim Round Flow", "aires") == "aires"
+
+
+def test_tiendas_chicas_leen_nombre_contado_y_cuotas():
+    from chetek.collectors import chicas as c
+    r = lambda n: (FX / n).read_text(encoding="utf-8")
+    o = c.sada_ficha(r("sada_ficha.html"), "sada", "https://sada.com.py/producto/?id=1161")
+    assert (o.sku_tienda, o.precio_contado, o.en_stock) == ("1161", 220_000, True) and o.titulo.startswith("ADAPTADOR APPLE")
+    casos = [(c.lemirson_ofertas, "lemirson.html"), (c.acuotitas_ofertas, "acuotitas.html"), (c.mercadodigital_ofertas, "mercadodigital.html"),
+             (c.zulia_ofertas, "zulia.html"), (c.sanrafael_ofertas, "sanrafael.html")]
+    leidas = {n: f(r(n), "x", "https://tienda") for f, n in casos}
+    for n, ofertas in leidas.items():
+        assert len(ofertas) == 2, n
+        assert all(o.titulo and o.url.startswith("https://") and o.imagen.startswith("https://") and o.precio_contado > 10_000 for o in ofertas), n
+    jam = next(o for o in leidas["acuotitas.html"] if "JAMS-290B" in o.titulo)
+    assert jam.precio_contado == 2_025_000 and [(p.n_cuotas, p.monto_cuota, p.tipo) for p in jam.planes] == [(12, 269_000, "propia")]
+    assert all(p.tipo == "tarjeta" for o in leidas["mercadodigital.html"] for p in o.planes)
+
+
+def test_tiendas_chicas_paran_en_la_ultima_pagina_y_no_repiten():
+    from chetek.collectors import chicas as c
+    html = (FX / "sanrafael.html").read_text(encoding="utf-8")
+    pedidas = []
+
+    class Falso:
+        def get(self, url):
+            pedidas.append(url)
+            return html  # pasada la última página, repite la misma
+    ofertas = list(c.recolectar(Falso(), "sanrafael", "https://x", __import__("chetek.collectors.base", fromlist=["TODAS"]).TODAS))
+    assert len(pedidas) == 2 and len({o.sku_tienda for o in ofertas}) == len(ofertas) > 0
+
+
+def test_tecno_boutique_no_trae_insumos_ni_iphone_usados():
+    from chetek.collectors.woocommerce import titulo_catalogo
+    t = lambda n, tienda="tecnoboutique": titulo_catalogo({"name": n}, tienda)
+    assert t("iPhone 13 128GB Americano Libre – Pantalla 5G") is None
+    assert t("Alicate YAXUN YX-109 para Cortar Blindajes de Placas de Celulares") is None
+    assert t("Samsung Galaxy A06 64GB 4GB RAM – Smartphone Android") == "Celular Samsung Galaxy A06 64GB 4GB RAM"
+    assert t("Samsung Galaxy Watch 8 44MM") == "Samsung Galaxy Watch 8 44MM"
+    assert t("Apple iPhone 17 256GB – Black", "grandshop") == "Celular Apple iPhone 17 256GB"
+
+
+def test_claro_lee_el_listado_y_la_memoria_de_la_ficha():
+    from chetek.collectors import claro
+    prods = claro.listado((FX / "claro_celulares.html").read_text(encoding="utf-8"))
+    assert [(p["name"], round(float(p["price"]))) for p in prods] == [("Samsung A18", 2_250_000), ("Motorola G47", 2_376_000)]
+    assert all(p["ruta"].startswith("/pdp/") and p["imagen"].startswith("https://") for p in prods)
+    assert claro.memoria("<p>Memoria</p> : <b>128 GB</b> <i>128 GB</i> Código: 7") == "128GB"
+    assert claro.precios_contradictorios('"offer_price":{"amount":525599.8,"c":1},"offer_price":{"amount":1331999.9}')
+    assert not claro.precios_contradictorios('"offer_price":{"amount":1188000}')
+    assert claro.memoria("Memoria : 128 GB 256 GB Código: 7") is None
+
+
+def test_personal_limpia_el_nombre_y_no_trae_planes_ni_pruebas():
+    from chetek.collectors import vtex
+    def p(i, n, cat="/Equipos/"):
+        return {"productId": i, "productName": n, "categories": [cat], "link": "u",
+                "items": [{"sellers": [{"commertialOffer": {"IsAvailable": True, "Price": 1000000}}]}]}
+    lote = [p(1, "Samsung Galaxy Zflip 8 Gris - 256GB"), p(2, "PRUEBA (NO COMPRAR) EQ"), p(3, "Honor x7d Negro - 256GB + Plan de 70GB"),
+            p(4, "Samsung Galaxy S26 Negro- 256GB")]
+
+    class Falso:
+        def get_json(self, url):
+            return lote if "C:/1/" in url else []
+    os_ = list(vtex.recolectar(Falso(), "personal", "https://x", ["celulares"]))
+    assert all(o.aviso == "bloqueado" for o in os_)
+    assert [o.titulo for o in os_] == ["Celular Samsung Galaxy Z Flip 8 256GB", "Celular Samsung Galaxy S26 256GB"]
+
+
+def test_tienda_cargada_a_mano_se_retira_sola():
+    from datetime import date
+    from chetek.collectors import a_mano
+    # copia del martes 29/12: sigue el viernes 1/1 (el martes 5/1 cumple 7 días) y ese martes ya no entra
+    assert a_mano.vigente("2026-12-29", date(2026, 12, 29)) and a_mano.vigente("2026-12-29", date(2027, 1, 1))
+    assert not a_mano.vigente("2026-12-29", date(2027, 1, 5))
+    assert a_mano.fecha("tigo") and a_mano.fecha("bristol") is None
+    assert all("GB" in p["titulo"] and p["cuotas"] for p in a_mano.cargar("tigo")["productos"])
+
+
+def test_tienda_a_mano_sin_contado_no_inventa_uno(tmp_path, monkeypatch):
+    import csv
+    from chetek.collectors import a_mano
+    from chetek.match import Grupo
+    from chetek.report import escribir_csv, exclusivas
+    monkeypatch.setattr(a_mano, "vigente", lambda f: True)
+    os_ = {o.sku_tienda: o for o in a_mano.recolectar(None, "tigo", "https://x", ["celulares"])}
+    assert os_["redmi-17"].aviso == "sincontado" and os_["honor-x5c-plus-256"].aviso is None
+    g = Grupo("g", "celulares", "X", [os_["moto-g17-256"]])
+    escribir_csv([g], tmp_path / "c.csv")
+    f = next(csv.DictReader(open(tmp_path / "c.csv", encoding="utf-8")))
+    assert (f["contado"], f["recargo_pct"], f["plan_cuota_mas_baja"]) == ("", "", "24 x Gs. 80.000")  # nunca un contado inventado
+    assert exclusivas([g]) == []

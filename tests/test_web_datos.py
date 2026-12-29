@@ -79,3 +79,9 @@ def test_outlet_y_ultimas_unidades_no_ganan():
 def test_si_solo_hay_outlet_se_muestra_igual():
     p = armar(("A", "bristol", 80, "outlet"), ("A", "tupi", 70, "0"))["prods"]["A"]
     assert (p["gana"], p["conStock"]) == ("bristol", True)
+
+
+def test_sin_contado_va_al_final_y_solo_compite_por_la_cuota():
+    p = armar(("A", "tigo", "", "1", (24, 1)), ("A", "tupi", 100, "1", (18, 8)), ("A", "olier", 130, "1", (18, 9)))["prods"]["A"]
+    assert (p["gana"], p["desde"], p["ahorro"], p["gancho"][1]) == ("tupi", 100, 30, 1)
+    assert p["orden"][-1] == "tigo"

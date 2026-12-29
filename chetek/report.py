@@ -57,6 +57,8 @@ def exclusivas(grupos: list[Grupo]) -> list[Grupo]:
             continue
         if all(o.sku_tienda.startswith(PREFIJO_JUEGO) for o in g.ofertas):
             continue  # un juego armado de piezas solo sirve para comparar con otra tienda
+        if all(o.sin_contado for o in g.ofertas):
+            continue
         o = min(g.ofertas, key=lambda o: o.precio_contado)
         minimo = PRECIO_MINIMO_AURICULAR if g.nombre.startswith("Auricular") else PRECIO_MINIMO_UNICA[g.categoria]
         if g.categoria == "aires" and es_ventilador(o.titulo):
@@ -99,8 +101,8 @@ def escribir_csv(grupos: list[Grupo], ruta: str) -> None:
         for g in grupos:
             for o in sorted(g.mejor_por_tienda().values(), key=lambda o: o.precio_contado):
                 txt, total, rec = _resumen_cuotas(o)
-                w.writerow([g.clave, g.categoria, g.nombre, o.tienda, o.titulo, o.precio_contado, o.precio_lista or "",
-                            txt, total or "", f"{rec * 100:.1f}" if rec is not None else "",
+                w.writerow([g.clave, g.categoria, g.nombre, o.tienda, o.titulo, "" if o.sin_contado else o.precio_contado, o.precio_lista or "",
+                            txt, total or "", f"{rec * 100:.1f}" if rec is not None and not o.sin_contado else "",
                             " | ".join(f"{p.n_cuotas}x{p.monto_cuota}" for p in o.planes), o.url,
                             o.cuota_minima.tipo if o.cuota_minima else "", bancos_cuota_minima(o), o.imagen or "",
                             {True: "1", False: "0"}.get(o.en_stock, ""), o.aviso or ""])
@@ -109,7 +111,9 @@ def escribir_csv(grupos: list[Grupo], ruta: str) -> None:
 def escribir_html(grupos: list[Grupo], ruta: str, resumen: dict) -> None:
     filas = []
     for g in grupos:
-        mejores = g.mejor_por_tienda()
+        mejores = {t: o for t, o in g.mejor_por_tienda().items() if not o.sin_contado}
+        if not mejores:
+            continue
         min_contado = min(o.precio_contado for o in mejores.values())
         totales = [t for t in (_resumen_cuotas(o)[1] for o in mejores.values()) if t]
         min_total = min(totales) if totales else None

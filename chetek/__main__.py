@@ -75,6 +75,10 @@ def escribir_info(ruta: str, ofertas, comp, fecha: str | None = None, atrasadas:
     if atrasadas and os.path.exists(atrasadas):  # tiendas que hoy no respondieron: {tienda: fecha de sus precios}
         with open(atrasadas, encoding="utf-8") as f:
             info["atrasadas"] = json.load(f)
+    from .collectors import a_mano
+    for t in info["tiendas"]:  # cargadas a mano: la fecha de la copia queda a la vista
+        if a_mano.fecha(t):
+            info.setdefault("atrasadas", {})[t] = a_mano.fecha(t)
     with open(ruta, "w", encoding="utf-8") as f:
         json.dump(info, f, ensure_ascii=False)
 
@@ -97,7 +101,7 @@ def exportar(args) -> None:
         w.writerow(["tienda", "sku_tienda", "titulo", "marca", "contado", "precio_lista", "en_stock", "planes", "url"])
         for o in sorted(ofertas, key=lambda o: (o.tienda, o.sku_tienda)):
             planes = " ".join(f"{p.n_cuotas}x{p.monto_cuota}" for p in sorted(o.planes, key=lambda p: p.n_cuotas))
-            w.writerow([o.tienda, o.sku_tienda, o.titulo, o.marca or "", o.precio_contado, o.precio_lista or "",
+            w.writerow([o.tienda, o.sku_tienda, o.titulo, o.marca or "", "" if o.sin_contado else o.precio_contado, o.precio_lista or "",
                         "" if o.en_stock is None else int(o.en_stock), planes, o.url])
     print(f"{len(ofertas)} ofertas -> {ruta}")
 
