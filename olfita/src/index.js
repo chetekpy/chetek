@@ -1,6 +1,6 @@
 // "Escribile a Olfita": programa de Cloudflare que contesta el WhatsApp de Chetek. Solo contesta; nunca escribe primero.
 // El texto de las charlas se guarda solo si GUARDAR_CHARLAS = "si" (hace falta que la política publicada lo diga). Nunca va a los logs.
-import { buscar, corregir, palabras, producto } from "./buscar.js";
+import { buscar, exacta, corregir, palabras, producto } from "./buscar.js";
 import { responder } from "./charla.js";
 import { anotar, borrarCharlas, limpiarCharlas } from "./guardar.js";
 import { interpretar } from "./ia.js";
@@ -117,6 +117,7 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
     ? { texto: "Por hoy ya olfateamos un montón 🐾 Mañana seguimos. Mientras, podés mirar en https://chetekcompara.com", estado: persona.estado }
     : await responder(msg, persona, {
       buscar: (t, conIA, rango) => buscar(db, t, conIA ? (x) => interpretar(env, x) : null, rango),
+      exacta: (t) => exacta(db, t),
       producto: (id) => producto(db, id),
       lista: (solo) => leerLista(db, solo),
       contacto: env.CONTACTO === "si",

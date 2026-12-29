@@ -114,6 +114,12 @@ function resultado(filas, pal, lim, exacto) {
   return justo ? { filas: [justo], total: 1, exacto, tope: lim } : { filas, total: filas[0].total, exacto, tope: lim };
 }
 
+// Solo lo que está escrito igual, sin corregir ni aproximar: alcanza para saber si un nombre es también un producto.
+export async function exacta(db, texto) {
+  const lim = tope(texto), pal = palabras(texto);
+  return (!pal.length && !lim) || noCompara(pal) ? [] : consultar(db, pal, lim);
+}
+
 // interpretar: IA gratis, opcional. Solo devuelve palabras para buscar; si falla, se sigue sin ella.
 export async function buscar(db, texto, interpretar, rango, corregidas) {
   const lim = tope(texto), pal = corregidas || palabras(texto);

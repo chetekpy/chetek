@@ -151,8 +151,7 @@ export async function responder(msg, persona, deps) {
   // Es una marca o un tipo de producto si está entre las dos primeras palabras ("TV Samsung") de la mayoría de
   // lo encontrado; "Rosa" es un color: aparece ahí en alguna plancha suelta, no en la mayoría.
   const esBusqueda = async (nombre) => {
-    const otra = await deps.buscar(nombre, false);
-    const primeras = otra?.exacto && !otra.corregido ? otra.filas.map((f) => normal(f.nombre).split(" ").slice(0, 2)) : [];
+    const primeras = (await deps.exacta(nombre)).map((f) => normal(f.nombre).split(" ").slice(0, 2));
     const esProducto = (x) => primeras.filter((dos) => dos.includes(x) || dos.includes(x.replace(/e?s$/, "")) || dos.includes(x.replace(/s$/, ""))).length * 2 > primeras.length;
     return normal(nombre).split(" ").some((x) => x && esProducto(x));
   };
