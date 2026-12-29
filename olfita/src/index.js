@@ -179,7 +179,7 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
 
 const BORRADO = '{"borrado":true}'; // el estado de quien pidió borrar sus datos
 // Quien escribió por última vez con una política anterior y no aceptó: se borra a los 30 días, como le decía esa política.
-const POLITICA_15 = Date.UTC(2026, 11, 30, 3); // medianoche de Paraguay del día en que se publicó
+const POLITICA_15 = Date.UTC(2026, 11, 29, 15, 42); // cuando se publicó
 
 export default {
   async fetch(req, env, ctx) {
