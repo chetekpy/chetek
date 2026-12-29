@@ -118,12 +118,15 @@ def test_textos_sobre_los_precios(tmp_path):
         "1,Samsung A17,celulares,bristol,x,1100000,,,,,https://x.test/2,,,,1,\n", encoding="utf-8")
     vieja = tmp_path / "p" / "producto-que-ya-no-esta" / "index.html"
     vieja.parent.mkdir(parents=True)
-    vieja.write_text(f"<p>{paginas_producto.PIE_VIEJO}</p>", encoding="utf-8")
+    vieja.write_text("".join(f"<p>{viejo}</p>" for viejo, _ in paginas_producto.CAMBIOS), encoding="utf-8")
     paginas_producto.generar_paginas(tmp_path)
     web = Path(paginas_producto.__file__).resolve().parent.parent / "web"
     paginas = [web / n for n in ("index.html", "visto.html", "privacidad.html", "404.html", "app.js", "caso.js", "datos.js")]
     paginas += list((tmp_path / "p").glob("*/index.html")) + list((tmp_path / "precios").glob("*/index.html"))
     assert len(paginas) == 10
+    # Lo del grupo se cuenta solo en la política, también en las páginas de productos que ya no están (29/12/2026).
+    for p in paginas + [web / "casos.html"]:
+        assert p.name == "privacidad.html" or "su grupo" not in p.read_text(encoding="utf-8"), p
     for p in paginas:
         assert not re.search(r"precios tomados|páginas? web (pública )?de|que publican|publica cuotas|se toman de|dos veces por semana",
                              p.read_text(encoding="utf-8"), re.I), p

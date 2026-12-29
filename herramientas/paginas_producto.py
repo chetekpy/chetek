@@ -22,6 +22,9 @@ from paginas_categoria import CATEGORIAS, datos_estructurados, escribir_categori
 SITIO = "https://chetekcompara.com"
 PIE_VIEJO = 'Precios tomados de las páginas web de cada tienda<span id="fecha"></span>. Pueden cambiar: confirmá siempre en la tienda.'
 PIE = '<span id="fecha">Los precios pueden cambiar</span>: confirmá siempre en la tienda.'
+# Textos que cambiaron: también se ponen al día en las páginas de productos que ya no se comparan.
+CAMBIOS = [(PIE_VIEJO, PIE), ("y que Chetek y su grupo te ofrezcan sus servicios", "y que te ofrezcan servicios"),
+           ("y que Chetek y su grupo me ofrezcan sus servicios", "y que me ofrezcan servicios")]
 PLANTILLA = Path(__file__).resolve().parent / "plantilla_producto.html"
 PORTADA = Path(__file__).resolve().parent.parent / "web" / "index.html"
 
@@ -143,13 +146,16 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
         hechos[nombre] = s
         items.append({"nombre": nombre, "slug": s, "categoria": p["categoria"], "cuota": p["cuota"],
                       "precios": p["precios"], "tiendas": sorted(p["tiendas"]), "n_tiendas": n_t})
-    # Los productos que ya no están en la comparación conservan su página: solo se les pone al día el aviso del pie.
+    # Los productos que ya no están en la comparación conservan su página: solo se les ponen al día el aviso del pie y el del botón.
     al_dia = set(hechos.values())
     for pag in (datos / "p").glob("*/index.html"):
         if pag.parent.name not in al_dia:
             texto = pag.read_text(encoding="utf-8")
-            if PIE_VIEJO in texto:
-                pag.write_text(texto.replace(PIE_VIEJO, PIE), encoding="utf-8")
+            nuevo = texto
+            for viejo, vigente in CAMBIOS:
+                nuevo = nuevo.replace(viejo, vigente)
+            if nuevo != texto:
+                pag.write_text(nuevo, encoding="utf-8")
     ruta_indice.parent.mkdir(parents=True, exist_ok=True)
     escribir_sitemap(datos, hechos, fecha, sitio, escribir_categorias(datos, items, sitio, fecha))
     ruta_indice.write_text(json.dumps(indice, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
