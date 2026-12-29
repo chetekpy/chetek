@@ -4,7 +4,8 @@
 const TIENDAS = new Set(["f.fcdn.app", "www.hogarfeliz.com.py", "www.electrojet.com.py", "shoppingchina.b-cdn.net", "visuar.com.py",
   "cdn.shopify.com", "nissei.com", "d1spgcfsutopuo.cloudfront.net", "www.gonzalezgimenez.com.py", "www.alex.com.py", "www.pits.com.py",
   "www.rubendariocomercial.com.py", "www.olier.com.py", "wilmarcenter.com.py", "www.universo.com.py", "www.chacomer.com.py",
-  "bigcenter.com.py", "electromax.com.py", "www.koala.com.py", "resource.megaeletronicos.com"]);
+  "bigcenter.com.py", "electromax.com.py", "www.koala.com.py", "resource.megaeletronicos.com",
+  "electrostock.com.py", "tecnostore.com.py"]);
 const MAXIMO = 4e6; // bytes
 
 export async function onRequestGet({ request }) {
