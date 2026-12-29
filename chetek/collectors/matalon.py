@@ -22,7 +22,7 @@ LISTADOS = [
     "38-auriculares", "71-barra-de-sonido", "35-muebles", "809-habitacion-o-dormitorio", "810-muebles-de-cocina-y-comedor",
     "811-muebles-de-oficina", "821-muebles-de-sala", "829-silla-gmaer",
 ]
-MAX_PAGINAS = 40
+MAX_PAGINAS = 150
 NO_NUEVO_RE = re.compile(r"\b(swap|semi-?nuev[oa]|usad[oa]|reacondicionad[oa]|refurbished|cpo)\b", re.I)
 
 
