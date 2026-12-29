@@ -140,6 +140,8 @@ Al 23/12/2026 hay 29.056 ofertas de 27 tiendas y 2.532 productos que se venden e
 - Para ver las tiendas, la persona deja nombre y celular y toca el botón. Desde el 12/12/2026 no hay casilla: debajo del
   botón dice "Al tocar el botón aceptás que Chetek guarde tus datos y los productos que mirás, y que Chetek y su grupo te
   ofrezcan sus servicios, según la política de privacidad" (no se usa una casilla ya tildada: no vale como consentimiento).
+  Desde el 29/12/2026, 15:20, el botón dice "... y que te ofrezcan servicios, según la política de privacidad": esa parte se
+  explica solo en `privacidad.html`. La versión de la política no cambia (v15): la hora del registro dice qué texto vio.
 - **Quien llega de un anuncio** (`?ref=ads-...`) ve gratis la tienda de la cuota más baja del producto del anuncio; el
   registro queda para ver todas las tiendas y el contado (12/12/2026: de 93 entradas de anuncios, solo 5 abrieron el formulario).
 - Desde el 03/12/2026 (política **v4**) ya no hay casilla aparte para WhatsApp: los avisos por WhatsApp quedan dentro
