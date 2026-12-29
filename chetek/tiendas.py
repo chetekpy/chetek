@@ -48,6 +48,7 @@ TIENDAS = {
     "artaza": {"nombre": "Artaza Hermanos", "base": "https://artazasa.com.py", "recolector": shopify.recolectar},
     "essenziale": {"nombre": "Essenziale", "base": "https://www.essenziale.com.py", "recolector": essenziale.recolectar},
     "unicentro": {"nombre": "Unicentro", "base": "https://www.unicentro.com.py", "recolector": vtex.recolectar},
+    "piramide": {"nombre": "Pirámide", "base": "https://piramide.com.py", "recolector": woocommerce.recolectar},
     # Casa Arce (casaarce.com.py): sitio "en construcción" el 29/11/2026, sin catálogo ni precios. Revisar más adelante.
     # Electrofácil: descartada (el sitio no responde, 28/11/2026).
 }

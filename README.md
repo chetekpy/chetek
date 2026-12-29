@@ -43,6 +43,7 @@ Categorías: celulares, televisores, heladeras, lavarropas, motos, sommiers y mu
 | Artaza Hermanos | Shopify | igual que XMarket; solo lo que está en stock | no publica el monto |
 | Essenziale | propio | listados de categoría, sin abrir fichas (~300 productos). Sin robots.txt | propias (hasta 18 cuotas) |
 | Unicentro | VTEX | API pública del catálogo por categoría, de a 50 (~670 productos) | solo con su tarjeta, no se guardan |
+| Pirámide | WordPress + WooCommerce | catálogo entero de la API pública de la tienda, se clasifica por el nombre (~110 productos) | no publica el monto |
 | ~~Tienda Móvil~~ | PrestaShop | no se suma: mismos productos y precios que Visuar (10/12/2026) | |
 | ~~Credismart~~ | WordPress | financiera, sin productos ni precios (10/12/2026) | |
 | ~~Casa Arce~~ | | sitio "en construcción" (29/11/2026), sin precios | |
