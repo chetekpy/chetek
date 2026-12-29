@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS uso (
   charlas INTEGER NOT NULL DEFAULT 0,
   registros INTEGER NOT NULL DEFAULT 0
 );
--- Las charlas (src/guardar.js). Se borran a los 90 días, con "borrar mis datos", y a los 30 sin uso si no se registró.
+-- Las charlas (src/guardar.js). Se borran a los 12 meses, con "borrar mis datos", y a los 30 sin uso si no se registró.
 CREATE TABLE IF NOT EXISTS charlas (
   id TEXT PRIMARY KEY,         -- el de WhatsApp; las respuestas de Olfita llevan :1, :2…
   celular TEXT NOT NULL,

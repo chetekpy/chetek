@@ -543,7 +543,7 @@ test("si guardar la charla falla, igual contesta; borrar mis datos y los plazos 
   const a = mandar("lavarropas arno"); await new Promise((ok) => setTimeout(ok, 50));
   await mandar("borrar mis datos"); await a;
   assert.equal(charlas().filter((x) => x.celular === YO).length, 0); assert.ok(charlas().some((x) => x.celular === otro));
-  sqlite.prepare("INSERT INTO charlas (id, celular, fecha, quien, texto) VALUES ('v', ?, ?, 'persona', 'vieja')").run(otro, Date.now() - 91 * 86400000);
+  sqlite.prepare("INSERT INTO charlas (id, celular, fecha, quien, texto) VALUES ('v', ?, ?, 'persona', 'vieja')").run(otro, Date.now() - 366 * 86400000);
   sqlite.exec("INSERT INTO charlas (id, celular, fecha, quien, texto) VALUES ('h', '595971999999', 9999999999999, 'persona', 'sin dueño')");
   const t = []; await olfita.scheduled({}, env, { waitUntil: (p) => t.push(p) }); await Promise.all(t);
   assert.ok(charlas().length && charlas().every((x) => !["v", "h"].includes(x.id)));

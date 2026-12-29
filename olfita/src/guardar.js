@@ -1,7 +1,7 @@
 // Guarda las charlas (tabla charlas) en la misma base privada. Apagado salvo GUARDAR_CHARLAS = "si".
 // Si guardar falla, se reintenta una vez y se sigue: nadie se queda sin respuesta por esto.
 const DIA = 86400000;
-export const DIAS_CHARLAS = 90;
+export const DIAS_CHARLAS = 365;
 
 // Un número de tarjeta no se guarda aunque la persona lo escriba.
 const sinTarjeta = (t) => t.replace(/\b\d(?:[ -]?\d){12,18}\b/g, "[número]");
@@ -24,6 +24,6 @@ export const borrarCharlas = (env, celular) => {
   return borrar().catch(borrar).catch(() => console.error("No se pudo borrar la charla"));
 };
 
-// Una vez por día: lo de más de 90 días y lo de quien ya se borró de personas (sin registro, a los 30 días sin uso).
+// Una vez por día: lo de más de 12 meses y lo de quien ya se borró de personas (sin registro, a los 30 días sin uso).
 export const limpiarCharlas = (env, ahora) => env.DB.prepare("DELETE FROM charlas WHERE fecha < ? OR celular NOT IN (SELECT celular FROM personas)")
   .bind(ahora - DIAS_CHARLAS * DIA).run().catch(() => console.error("No se pudieron limpiar las charlas"));
