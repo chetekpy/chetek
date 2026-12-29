@@ -77,7 +77,7 @@ Política de privacidad: ${WEB}/privacidad`;
  */
 export async function responder(msg, persona, deps) {
   const e = persona.estado || {}, saludo = persona.nueva ? "¡Hola! Soy Olfita 🐾, la inspectora de precios de Chetek.\n\n" : "";
-  // El botón de la página manda esta frase, con el aviso completo al lado: ese mensaje ya es el permiso.
+  // El botón de la página manda esta frase, con el enlace a la política: ese mensaje ya es el permiso.
   const ACEPTO = /\.?\s*acepto la pol[ií]tica de privacidad\b.*$/is;
   const acepta = msg.tipo === "text" && !persona.registrada && ACEPTO.test(msg.texto || "");
   if (acepta) msg = { ...msg, texto: msg.texto.replace(ACEPTO, "") };

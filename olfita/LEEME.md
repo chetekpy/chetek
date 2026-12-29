@@ -11,7 +11,7 @@ Copiar `comparacion.csv`, `exclusivas.csv` e `info.json` de la rama `datos` (`re
 - `src/buscar.js` busca, `src/charla.js` decide qué contestar, `src/ia.js` ayuda a entender el pedido, `src/index.js` recibe y envía.
 
 ## La charla
-Producto, nombre ("¿A nombre de quién lo anoto?"), una pregunta si el pedido es amplio (litros, pulgadas, kilos, BTU, cuota), aviso de que sale a olfatear, pistas, permiso, tiendas. Sin nombre o apodo no se abre el caso; queda guardado y se retoma con el nombre. El nombre pasa a la planilla recién con el permiso: el "sí" del chat, o la frase que manda el botón de la página, que ya trae el aviso al lado; en ese caso se usa el nombre del perfil de WhatsApp.
+Producto, nombre ("¿A nombre de quién lo anoto?"), una pregunta si el pedido es amplio (litros, pulgadas, kilos, BTU, cuota), aviso de que sale a olfatear, pistas, permiso, tiendas. Sin nombre o apodo no se abre el caso; queda guardado y se retoma con el nombre. El nombre pasa a la planilla recién con el permiso: el "sí" del chat, o la frase que manda el botón de la página, que lleva el enlace a la política; en ese caso se usa el nombre del perfil de WhatsApp.
 
 WhatsApp acepta un solo botón con enlace por mensaje: por eso el resultado son dos. Todo lo que se toca también se puede escribir. Si WhatsApp rechaza los botones, el mensaje sale como texto. Las preguntas y los rangos están en `src/preguntas.js`.
 
