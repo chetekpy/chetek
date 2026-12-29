@@ -36,6 +36,20 @@ Categorías: celulares, televisores, heladeras, lavarropas, motos, sommiers y mu
 | Visuar | PrestaShop | listados de categoría `?page=N` (24 por página), sin abrir fichas. Solo lo que está en stock | con tarjeta, sin intereses (la promo del listado) |
 | Shopping China | Rails propio | listados `/electronicos/celulares?page=N`. No vende heladeras, lavarropas ni motos | no publica (solo un banner) |
 | Mega Electrónicos | propio (PHP) | listados `/celular` y `/electroportatiles` con `?page=N` (14 páginas) + la ficha de cada uno (~517) + fichas del sitemap elegidas por el nombre (~355); la ficha trae ld+json y las cuotas por banco. La lee `herramientas/tupi_pc.py` en la PC a la par de Tupi (~45 min): desde GitHub da 403. Sube `megaelectronicos/precios.csv` a la rama `datos`; los precios valen 4 días | con tarjeta de banco, sin intereses (12, 18 y 24; el monto que publica la ficha) |
+| ElectroStock | propio (PHP) | sitemap + ficha de cada producto de nuestras categorías (~800 fichas, unos 50 min; el listado de categoría sigue por `/ajax_categoria_scroll.php`, que robots.txt prohíbe). No informa stock | propias (2 a 18 cuotas) |
+| TecnoStore | WordPress + WooCommerce | API pública de la tienda `/v2/wp-json/wc/store/v1/products` por categoría (celulares, teles, audio; ~250 productos). Los seminuevos no se guardan. robots.txt permite buscadores y prohíbe robots que entrenan inteligencia artificial | no publica el monto ("hasta 24 cuotas" con solicitud) |
+| Matalon | PrestaShop | listados de categoría `?page=N`, sin abrir fichas (~3.000 productos). robots.txt prohíbe ordenar, filtrar y buscar | propias (3 a 16 cuotas) |
+| XMarket | Shopify | `/products.json`, se clasifica por el nombre; se saca lo usado y lo que es solo 110 V | solo en la ficha (3, 6, 12 y 18), no se leen |
+| Artaza Hermanos | Shopify | igual que XMarket; solo lo que está en stock | no publica el monto |
+| Essenziale | propio | listados de categoría, sin abrir fichas (~300 productos). Sin robots.txt | propias (hasta 18 cuotas) |
+| Unicentro | VTEX | API pública del catálogo por categoría, de a 50 (~670 productos) | solo con su tarjeta, no se guardan |
+| Pirámide | WordPress + WooCommerce | catálogo entero de la API pública de la tienda, se clasifica por el nombre (~110 productos) | no publica el monto |
+| Sada, Lemirson, A Cuotitas, Mercado Digital, Zulia, Comercial San Rafael | propios | ver `chetek/collectors/chicas.py` (Sada abre ~610 fichas, unos 35 min) | A Cuotitas y Zulia, propias; Mercado Digital, con tarjeta; las demás no publican el monto |
+| Pérez Ramírez | Fenicio | sitemap + ficha, como Bristol | no publica el monto |
+| GrandShop | WordPress + WooCommerce | catálogo entero de la API pública, como Pirámide | no publican el monto |
+| Personal | VTEX | API pública de catálogo, sin "Teléfono + Plan" | no se guarda |
+| Claro | propio | listados + ficha de cada celular (memoria) | no publica |
+| Tigo | a mano | `chetek/a_mano/tigo.json` (bloquea lectores) | propias |
 | ~~Tienda Móvil~~ | PrestaShop | no se suma: mismos productos y precios que Visuar (10/12/2026) | |
 | ~~Credismart~~ | WordPress | financiera, sin productos ni precios (10/12/2026) | |
 | ~~Casa Arce~~ | | sitio "en construcción" (29/11/2026), sin precios | |

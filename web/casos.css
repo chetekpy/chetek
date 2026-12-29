@@ -13,6 +13,9 @@
 .sug button:hover,.sug button:focus{background:var(--menta-cl)}
 .sug small{display:block;color:var(--suave)}
 .pide .para{margin-top:6px;font-size:13px;line-height:1.35}
+.pide .err{margin:8px 0 0;font-size:16px;line-height:1.35}
+.pide .busca,.pide #datos label{scroll-margin-top:24px}
+.pide [aria-invalid]{border-color:var(--hilo)}
 .pide .cupo{text-align:center;color:var(--tinta);font-weight:700}
 .pide #listo{text-align:center}
 .pide #listo .bt{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:12px}

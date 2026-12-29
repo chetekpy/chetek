@@ -1,0 +1,247 @@
+{
+ "products": [
+  {
+   "id": 15405326139693,
+   "title": "Celular Hotwav X100 SE 6.75\" DS LTE 4/64GB (Gray, Orange, White)",
+   "handle": "celular-hotwav-x100-se-6-75-ds-lte-4-64gb-gray-orange-white",
+   "vendor": "Hotwav",
+   "product_type": "Celulares",
+   "tags": [],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0815/6184/6061/files/celular-hotwav-x100-se-6-75-ds-lte-4-64gb-gray-orange-white-gray-0.jpg?v=1791819874"
+    }
+   ],
+   "variants": [
+    {
+     "id": 67635186303277,
+     "title": "Gray",
+     "sku": "183256-3",
+     "price": "718000",
+     "compare_at_price": "780000",
+     "available": true
+    },
+    {
+     "id": 67635186565421,
+     "title": "Orange",
+     "sku": "183258-7",
+     "price": "718000",
+     "compare_at_price": "780000",
+     "available": true
+    },
+    {
+     "id": 67635186598189,
+     "title": "White",
+     "sku": "183255-6",
+     "price": "780000",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "id": 10267215888685,
+   "title": "Celular Samsung Galaxy A17 A175F 6.7\" DS LTE 4/128GB (Black, Gray, Light Blue)",
+   "handle": "celular-samsung-galaxy-a17-a175f-6-7-ds-lte-4-128gb",
+   "vendor": "Samsung",
+   "product_type": "Celulares",
+   "tags": [],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0815/6184/6061/files/s-l1600_5f909dd8-d1d1-4e12-b3e7-3b6070eaa821.webp?v=1777385867"
+    }
+   ],
+   "variants": [
+    {
+     "id": 52027022639405,
+     "title": "Black",
+     "sku": "15021-7",
+     "price": "1301000",
+     "compare_at_price": "1414000",
+     "available": true
+    },
+    {
+     "id": 67632456630573,
+     "title": "Gray",
+     "sku": "15023-1",
+     "price": "1301000",
+     "compare_at_price": "1414000",
+     "available": true
+    },
+    {
+     "id": 67633188012333,
+     "title": "Light Blue",
+     "sku": "176373-7",
+     "price": "1301000",
+     "compare_at_price": "1414000",
+     "available": true
+    }
+   ]
+  },
+  {
+   "id": 10178108260653,
+   "title": "Celular iPhone 17 256GB - 512GB A3520 - SIM Físico + eSIM (Black, Blue, Sage, Lavender)",
+   "handle": "celular-iphone-17-256gb",
+   "vendor": "Apple",
+   "product_type": "Celulares",
+   "tags": [],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0815/6184/6061/files/iphone-17-256gb-black-mg474ll-a-iphone-17-256gb-black-mg474ll-a.webp?v=1765395192"
+    }
+   ],
+   "variants": [
+    {
+     "id": 51897406357805,
+     "title": "Black / 256GB",
+     "sku": null,
+     "price": "7518000",
+     "compare_at_price": null,
+     "available": true
+    },
+    {
+     "id": 51897505579309,
+     "title": "Black / 512GB",
+     "sku": null,
+     "price": "7718000",
+     "compare_at_price": null,
+     "available": false
+    },
+    {
+     "id": 51897406390573,
+     "title": "Blue / 256GB",
+     "sku": null,
+     "price": "7518000",
+     "compare_at_price": null,
+     "available": true
+    },
+    {
+     "id": 51897406423341,
+     "title": "Sage / 256GB",
+     "sku": "15038-5",
+     "price": "6766000",
+     "compare_at_price": "7518000",
+     "available": true
+    },
+    {
+     "id": 51897406456109,
+     "title": "Lavender / 256GB",
+     "sku": null,
+     "price": "7518000",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  },
+  {
+   "id": 10170483081517,
+   "title": "Celular iPhone 15 128GB Swap A+ - eSIM (Negro, Rosa, Azul, Amarillo, Verde)",
+   "handle": "celular-iphone-15-128-gb-swap-a",
+   "vendor": "Apple",
+   "product_type": "Celulares",
+   "tags": [],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0815/6184/6061/files/1-7.jpg?v=1764165284"
+    }
+   ],
+   "variants": [
+    {
+     "id": 51903088197933,
+     "title": "Negro",
+     "sku": "11100-3",
+     "price": "3292000",
+     "compare_at_price": "3578000",
+     "available": true
+    },
+    {
+     "id": 51903088230701,
+     "title": "Rosa",
+     "sku": "11421-9",
+     "price": "3292000",
+     "compare_at_price": "3578000",
+     "available": true
+    },
+    {
+     "id": 67867546059053,
+     "title": "Azul",
+     "sku": "11420-2",
+     "price": "3292000",
+     "compare_at_price": "3578000",
+     "available": true
+    },
+    {
+     "id": 68311166026029,
+     "title": "Amarillo",
+     "sku": "14333-2",
+     "price": "3578000",
+     "compare_at_price": null,
+     "available": true
+    },
+    {
+     "id": 68311166091565,
+     "title": "Verde",
+     "sku": "11422-6",
+     "price": "3220000",
+     "compare_at_price": "3578000",
+     "available": true
+    }
+   ]
+  },
+  {
+   "id": 9817047793965,
+   "title": "Celular iPhone 16 128GB HN/A3287 - SIM Físico + eSIM (Negro, Blanco, Rosa, Teal, Ultramarine)",
+   "handle": "celular-apple-iphone-16-128gb-a3287",
+   "vendor": "Apple",
+   "product_type": "Celulares",
+   "tags": [],
+   "images": [
+    {
+     "src": "https://cdn.shopify.com/s/files/1/0815/6184/6061/files/56C105DA-7289-49AF-AC36-68FB0276D442.png?v=1773158323"
+    }
+   ],
+   "variants": [
+    {
+     "id": 50028310561069,
+     "title": "Negro / 128GB",
+     "sku": "12128-6",
+     "price": "5662000",
+     "compare_at_price": "5960000",
+     "available": true
+    },
+    {
+     "id": 50028310593837,
+     "title": "Blanco / 128GB",
+     "sku": "12333-4",
+     "price": "5960000",
+     "compare_at_price": null,
+     "available": true
+    },
+    {
+     "id": 50028310692141,
+     "title": "Rosa / 128GB",
+     "sku": "12493-5",
+     "price": "5662000",
+     "compare_at_price": "5960000",
+     "available": true
+    },
+    {
+     "id": 51903130042669,
+     "title": "Teal / 128GB",
+     "sku": "12127-9",
+     "price": "5662000",
+     "compare_at_price": "5960000",
+     "available": true
+    },
+    {
+     "id": 52370296799533,
+     "title": "Ultramarine / 128GB",
+     "sku": "12126-2",
+     "price": "5960000",
+     "compare_at_price": null,
+     "available": true
+    }
+   ]
+  }
+ ]
+}

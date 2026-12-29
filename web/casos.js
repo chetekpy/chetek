@@ -36,6 +36,13 @@
   document.addEventListener("visibilitychange", medir); medir();
   ["pointerdown", "keydown"].forEach((s) => addEventListener(s, () => contarPaso("visita"), { capture: true, passive: true }));
   form.addEventListener("focusin", () => { contarPaso("visita"); contarPaso("formulario"); });
+  // Hasta dónde llega cada quien: se cuenta que escribió algo en el campo, nunca qué escribió.
+  const ESCRITO = { producto: 3, nombre: 2, celular: 6 };
+  form.addEventListener("input", (e) => {
+    const n = e.target.name;
+    if (ESCRITO[n] && e.target.value.trim().length >= ESCRITO[n]) contarPaso("caso-" + n);
+    if (e.target.getAttribute("aria-invalid")) avisar("");
+  });
 
   let estado = { cupo: "", cuando: "a medida que Olfita los resuelve", casos: {} };
   try { estado = { ...estado, ...(await (await fetch("/casos.json", { cache: "no-cache" })).json()) }; } catch {}
@@ -100,16 +107,33 @@
   unaRed(!!red);
   $("otrared").addEventListener("click", () => unaRed(false));
 
+  // El aviso va pegado al campo que hay que corregir, y la página sube hasta ahí. Sin campo (la conexión), queda arriba del botón.
+  function avisar(texto, campo) {
+    const err = $("err");
+    err.textContent = "";
+    for (const c of form.querySelectorAll("[aria-invalid]")) c.removeAttribute("aria-invalid");
+    if (!texto) return;
+    if (!campo) { $("enviar").before(err); err.textContent = texto; return; }
+    const caja = campo.closest(".busca, label");
+    caja.after(err);
+    err.textContent = texto;
+    campo.setAttribute("aria-invalid", "true");
+    contarPaso("caso-aviso-" + campo.name);
+    campo.focus({ preventScroll: true });
+    caja.scrollIntoView({ block: "start" });
+  }
+
   let codigo = nuevoCodigo();
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
-    const err = $("err"), ya = celular(), producto = form.producto.value.trim().replace(/\s+/g, " ");
+    const ya = celular(), producto = form.producto.value.trim().replace(/\s+/g, " ");
     const nombre = form.nombre.value.trim().replace(/\s+/g, " "), cel = ya || celularPY(form.celular.value);
-    err.textContent = "";
+    avisar("");
     if (form.web.value) return; // trampa para robots
-    if (producto.length < 3) { err.textContent = "Escribí qué producto querés que investigue."; return form.producto.focus(); }
-    if (!ya && nombre.length < 2) { err.textContent = "Escribí tu nombre."; return form.nombre.focus(); }
-    if (!cel) { err.textContent = "Revisá el celular: tiene que ser un número de Paraguay, por ejemplo 0981 123 456."; return form.celular.focus(); }
+    contarPaso("caso-boton");
+    if (producto.length < 3) return avisar("Escribí qué producto querés que investigue.", form.producto);
+    if (!ya && nombre.length < 2) return avisar("Escribí tu nombre.", form.nombre);
+    if (!cel) return avisar("Revisá el celular: tiene que ser un número de Paraguay, por ejemplo 0981 123 456.", form.celular);
     const texto = `CASO ${codigo} · ${producto}`;
     const datos = { id: "caso-" + codigo, nombre: ya ? "" : nombre, celular: cel, alertas: "si", acepto: "si", gtoken: "", producto: texto, usuario: form.usuario.value.trim().slice(0, 60), origen, politica: "v12-2026-12" };
     const b = $("enviar");
@@ -123,7 +147,8 @@
       guarda(CLAVE_CASO, { codigo, producto });
       mostrar(codigo, producto);
     } catch {
-      err.textContent = "No pudimos anotar tu caso. Revisá tu conexión y tocá de nuevo.";
+      contarPaso("caso-aviso-conexion");
+      avisar("No pudimos anotar tu caso. Revisá tu conexión y tocá de nuevo.");
     } finally { b.disabled = false; b.textContent = "Pedir mi caso"; }
   });
 

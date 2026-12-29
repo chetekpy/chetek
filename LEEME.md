@@ -28,6 +28,17 @@ Inverfin, Alex, Electroban, Olier, Chacomer, Bristol, Tienda Gonzalito, Gonzalez
 - **Reimpex**: solo motos (Leopard, Maruti, QJMotor y Royal Enfield), en 30 o 37 cuotas propias. No informa stock. Las Royal Enfield piden una entrega mínima (de Gs. 5 a 20 millones) además de las cuotas: se guarda solo el contado, para no mostrar una cuota que no se puede comparar. Al 15/12/2026, ninguna otra tienda de Chetek vende estas marcas, así que salen en "Solo en 1 tienda".
 - **Visuar**: cuotas sin intereses con tarjeta de banco (como Nissei). Se guarda solo lo que está en stock.
 - **Shopping China**: solo precio al contado (las cuotas están en una imagen). Celulares, televisores, aires y audio.
+- **ElectroStock**: crédito propio, de 2 a 18 cuotas. Casi todas las categorías, menos motos. No informa stock.
+- **TecnoStore**: solo precio al contado (dice "hasta 24 cuotas", sin el monto). Celulares, televisores y audio; los seminuevos no se guardan.
+- **Matalon**: crédito propio, de 3 a 16 cuotas. Casi todas las categorías, menos motos.
+- **XMarket**: por ahora solo el precio al contado (las cuotas están en la ficha de cada producto y no se leen). Fuerte en celulares y audio.
+- **Artaza Hermanos**: solo precio al contado (no muestra el monto de las cuotas).
+- **Essenziale**: crédito propio, hasta 18 cuotas. Unos 300 productos de casi todas las categorías.
+- **Unicentro**: solo precio al contado (sus cuotas son con su propia tarjeta). Electro, sommiers y muebles.
+- **Pirámide**: solo precio al contado (no muestra el monto de las cuotas). Unos 110 productos.
+- **Tiendas chicas** (29/12/2026; el tamaño no es motivo para dejar afuera a una tienda): **A Cuotitas** y **Zulia**, crédito propio; **Mercado Digital**, 12 cuotas sin intereses con tarjeta; **Sada**, **Lemirson**, **Comercial San Rafael**, **Pérez Ramírez**, y **GrandShop**, solo contado. **Tecno Boutique** no se suma: responde 403 a los lectores desde GitHub.
+- **Personal** y **Claro** (29/12/2026): el precio del equipo solo, sin plan. **Tigo** bloquea a los lectores automáticos: los precios se copian de capturas en `chetek/a_mano/tigo.json`, la página muestra esa fecha y la tienda se retira sola a los 7 días si no se renueva. Solo entran los que publican contado y una sola memoria.
+- **Home Paraguay**: no se suma, porque revende las listas de Nissei y Atacado.
 - **Tienda Móvil**: no se suma, porque tiene los mismos productos y precios que Visuar. **Credismart**: no publica precios.
 - **Universo**: no vende motos, y su sección de sommiers ya no existe. En la prueba del 01/12/2026 trajo 237 productos (celulares, televisores, heladeras y lavarropas), todos con cuotas propias.
 - **Mega Electrónicos** (agregada el 23/12/2026; entra cuando la computadora la lea por primera vez): precio al contado por
@@ -220,6 +231,8 @@ Lo que sigue describe cómo funcionaba el agente (`redes-agente.yml`), del 05/12
 - **Tres anuncios con Olfita y Lupi:** celular y heladera (video con voz y música original) y lavarropas (imagen). Cada uno abre la página de su producto.
 - **Cómo se mide:** por el origen del registro en la planilla (`ads-celular`, `ads-heladera`, `ads-lavarropas`). La web no tiene píxel de Meta.
 - **Dónde se pierde la gente:** pestaña "Embudo" de la planilla: por día y por origen, cuántos entraron, abrieron el formulario y lo enviaron (sin datos personales; no cuenta a quien ya está registrado). "Entraron" suma solo si la persona toca, desliza o escribe, o tiene la página a la vista 5 segundos; no cuenta robots conocidos. Los números anteriores a este cambio (10/12/2026) incluyen cargas de un instante y no se comparan con los nuevos.
+- **Formulario de /casos:** pestaña "Formulario de casos" de la planilla: por día y por origen, cuántos escribieron producto, nombre y
+  celular, cuántos tocaron el botón y qué aviso les salió. No guarda lo que escriben. Cada paso cuenta una vez por pestaña.
 - **Toques al enlace de cada tienda:** pestaña "Salidas" de la planilla: por día, tienda y categoría, cuántas veces se tocó su
   enlace y si ahí tenía la cuota o el contado más bajo (una vez por producto y tienda en cada visita; en los productos de una
   sola tienda, las dos van en "No"). Sin producto, origen ni datos de la persona. Son toques: no personas ni ventas. La planilla

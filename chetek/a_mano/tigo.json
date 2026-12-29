@@ -1,0 +1,81 @@
+{
+ "fecha": "2026-12-29",
+ "nota": "Copiado de capturas (29/12/2026, 7:23 a 7:28). Sin 'contado' = la tienda publica solo las cuotas. Los que nombran varias memorias (G47, Redmi A7 Pro, Redmi 17, A18, Z Flip 8, BLU G45) van con la más chica: decisión del dueño, 29/12/2026. No cargar el precio en la más grande.",
+ "productos": [
+  {
+   "id": "moto-g06-64",
+   "titulo": "Celular Motorola Moto G06 4/64GB",
+   "marca": "Motorola",
+   "contado": 1107000,
+   "cuotas": [18, 73500]
+  },
+  {
+   "id": "moto-g17-256",
+   "titulo": "Celular Motorola Moto G17 4/256GB",
+   "marca": "Motorola",
+   "cuotas": [24, 80000]
+  },
+  {
+   "id": "moto-g47",
+   "titulo": "Celular Motorola Moto G47 4/128GB",
+   "marca": "Motorola",
+   "cuotas": [24, 107000]
+  },
+  {
+   "id": "edge-70-f-512",
+   "titulo": "Celular Motorola Edge 70 Fusion 12/512GB",
+   "marca": "Motorola",
+   "cuotas": [24, 151500]
+  },
+  {
+   "id": "redmi-a7-pro",
+   "titulo": "Celular Xiaomi Redmi A7 Pro 4/64GB",
+   "marca": "Xiaomi",
+   "contado": 1422000,
+   "cuotas": [18, 79000]
+  },
+  {
+   "id": "redmi-17",
+   "titulo": "Celular Xiaomi Redmi 17 4/128GB",
+   "marca": "Xiaomi",
+   "cuotas": [24, 103500]
+  },
+  {
+   "id": "honor-600-elite-256",
+   "titulo": "Celular Honor 600 Elite 8/256GB",
+   "marca": "Honor",
+   "cuotas": [24, 160000]
+  },
+  {
+   "id": "honor-x5c-plus-256",
+   "titulo": "Celular Honor X5C Plus 4/256GB",
+   "marca": "Honor",
+   "contado": 1600000,
+   "cuotas": [24, 86500]
+  },
+  {
+   "id": "galaxy-a18",
+   "titulo": "Celular Samsung Galaxy A18 64GB",
+   "marca": "Samsung",
+   "contado": 3276000,
+   "cuotas": [24, 136500]
+  },
+  {
+   "id": "galaxy-z-flip-8",
+   "titulo": "Celular Samsung Galaxy Z Flip 8 256GB",
+   "marca": "Samsung",
+   "contado": 15840000,
+   "cuotas": [24, 660000]
+  },
+  {
+   "id": "blu-g45",
+   "titulo": "Celular BLU G45 4/128GB",
+   "marca": "BLU",
+   "contado": 825000,
+   "cuotas": [18, 56000]
+  }
+ ],
+ "afuera": {
+  "iPhone 18 Pro Max, 24 x 640.000, contado 11.520.000": "figura No Disponible"
+ }
+}

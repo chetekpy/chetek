@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tienda: [bristol, gonzalito, alex, electroban, gonzalezgimenez, olier, suenolar, koala, nissei, inverfin, chacomer, electrojet, tupi, electromax, wilmar, rubendario, gohome, bigcenter, mecal, universo, pits, visuar, shoppingchina, centralshop, hogarfeliz, alemaniacell, reimpex, megaelectronicos]
+        tienda: [bristol, gonzalito, alex, electroban, gonzalezgimenez, olier, suenolar, koala, nissei, inverfin, chacomer, electrojet, tupi, electromax, wilmar, rubendario, gohome, bigcenter, mecal, universo, pits, visuar, shoppingchina, centralshop, hogarfeliz, alemaniacell, reimpex, megaelectronicos, electrostock, tecnostore, matalon, xmarket, artaza, essenziale, unicentro, piramide, sada, lemirson, acuotitas, mercadodigital, zulia, sanrafael, perezramirez, grandshop, personal, claro, tigo]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -77,7 +77,7 @@ jobs:
           mkdir -p data && cp bajado/*/*.db data/
           echo "FECHA=$(gh api "repos/${{ github.repository }}/actions/runs/$run" -q .run_started_at | cut -c1-10)" >> "$GITHUB_ENV"
           # Tupi y Mega Electrónicos salen de lo que subió la PC: se vuelven a leer (segundos), por si cambió cómo se leen
-          for t in tupi megaelectronicos; do
+          for t in tupi megaelectronicos tigo; do
             rm -f data/$t.db
             python -m chetek --db data/$t.db recolectar --tiendas $t
           done

@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 from chetek.collectors import fenicio, porta, shopify, universo
@@ -921,3 +922,229 @@ def test_nissei_categorias_nuevas_no_cuelan_otras_cosas():
         ("Panel de Control Sonoff NSPanel Pro", "audio", "otros"),
     ]:
         assert atributos(titulo, None, tienda).categoria == esperada, titulo
+
+
+def test_electrostock():
+    from chetek.collectors import electrostock as es
+    url = "https://electrostock.com.py/producto/9263d7b3-televisor-smart-lg-43-43ur7800psb-led-uhd"
+    ficha = (FX / "electrostock_producto.html").read_text(encoding="utf-8")
+    o = es.parsear_producto(ficha, "electrostock", url, es.categoria(url))
+    # el contado es el de la caja "CONTADO"; el tachado es el anterior
+    assert (o.sku_tienda, o.precio_contado, o.precio_lista, o.categoria_tienda) == ("12323", 2_000_000, 2_379_294, "televisores")
+    assert [p.n_cuotas for p in o.planes][:2] == [2, 3] and o.plan(2).monto_cuota == 1_321_850
+    assert o.imagen.startswith("https://electrostock.com.py/assets/")
+    assert es.parsear_producto("<html></html>", "electrostock", url) is None
+    # a pedido: trae precio pero no botón de compra; el de los recomendados de abajo no cuenta
+    ficha = (FX / "electrostock_a_pedido.html").read_text(encoding="utf-8")
+    o = es.parsear_producto(ficha, "electrostock", url.replace("televisor", "sofa"), "muebles")
+    assert (o.precio_contado, o.aviso, o.planes) == (3_067_155, "pedido", [])
+    assert es.parsear_producto(ficha.replace("3.067.155", ""), "electrostock", url, "muebles") is None
+
+
+def test_electrostock_solo_abre_nuestras_categorias_del_sitemap():
+    from chetek.collectors import electrostock as es
+    base = "https://electrostock.com.py"
+    nombres = ["apple-iphone-16-128gb-black", "juego-completo-sommier-parana-spring-160x200", "taladro-bosch-gsb13re-750w",
+               "secador-gama-diamond", "juego-de-ollas-7-pzas"]
+    urls = [f"{base}/producto/0a1b2c3d-{n}" for n in nombres] + [base + "/nosotros"]
+    assert [es.categoria(u) for u in urls] == ["celulares", "sommiers", None, None, None, None]
+
+    class Falso:
+        pedidos = []
+        def get(self, url):
+            self.pedidos.append(url)
+            return "".join(f"<loc>{u}</loc>" for u in urls) if url.endswith("sitemap.xml") else ""
+
+    c = Falso()
+    assert list(es.recolectar(c, "electrostock", base, ["celulares"])) == []
+    assert c.pedidos == [base + "/sitemap.xml", urls[0]]  # nunca /ajax_..., que robots.txt no permite
+
+
+def test_tecnostore():
+    import json
+    from chetek.collectors import woocommerce
+    datos = json.loads((FX / "tecnostore_productos.json").read_text(encoding="utf-8"))
+
+    class Falso:
+        def get_json(self, url):
+            return datos.get(re.search(r"category=(\d+)", url).group(1), [])
+
+    os_ = {o.titulo: o for o in woocommerce.recolectar(Falso(), "tecnostore", "https://tecnostore.com.py/v2", ["celulares", "audio"])}
+    # sin seminuevos, borrados ni microfonos; el soundbar que la tienda puso entre los celulares sale como audio
+    assert set(os_) == {"SAMSUNG A17 4/128GB NEGRO SM-A175F", "IPHONE 17 256GB NEGRO", "PARLANTE JBL XTREME 5 AZUL",
+                        "AURICULAR JBL TUNE 730BT BLANCO", "SOUNDBAR XIAOMI PRO 2.0 MDZ-40"}
+    a17 = os_["SAMSUNG A17 4/128GB NEGRO SM-A175F"]
+    assert (a17.precio_contado, a17.en_stock, a17.planes, a17.categoria_tienda) == (1_265_000, True, [], "celulares")
+    assert os_["SOUNDBAR XIAOMI PRO 2.0 MDZ-40"].categoria_tienda == "audio"
+
+
+def test_colores_que_no_son_otro_modelo():
+    def juntos(a, b):
+        return len(agrupar([Oferta("nissei", "1", a, "u", 1, categoria_tienda="celulares"),
+                            Oferta("tecnostore", "2", b, "u", 2, categoria_tienda="celulares")])) == 1
+    assert juntos("Samsung Galaxy S26 5G Dual 256 GB - Azul Cielo", "SAMSUNG S26 5G 12/256GB NEGRO")
+    assert juntos("Apple iPhone 18 Pro eSIM 256GB", "IPHONE 18 PRO 256GB BURGUNDY ESIM")
+    assert not juntos("Apple iPhone 18 Pro eSIM 256GB", "IPHONE 18 PRO MAX 256GB AZUL GLACIAR ESIM")
+
+
+class _Paginas:
+    """Cliente falso: devuelve siempre el mismo listado y anota lo pedido."""
+    def __init__(self, texto):
+        self.texto, self.pedidos = texto, []
+
+    def get(self, url):
+        self.pedidos.append(url)
+        return self.texto
+
+    def get_json(self, url):
+        import json
+        return json.loads(self.get(url))
+
+
+def test_matalon():
+    from chetek.collectors import matalon
+    c = _Paginas((FX / "matalon_heladeras.html").read_text(encoding="utf-8"))
+    o, = matalon.recolectar(c, "matalon", "https://www.matalon.com.py", ["heladeras"])  # sin las de los carruseles
+    assert (o.titulo, o.precio_contado, o.precio_lista) == ("Heladera Whirlpool WRM25AKDUW 260L Frio Seco Inverter Silver", 2_689_000, 3_164_000)
+    assert o.plan(16).monto_cuota == 286_000 and o.planes[0].tipo == "propia" and o.categoria_tienda == "heladeras"
+    assert not [u for u in c.pedidos if re.search(r"order=|[?&]q=", u)]  # robots.txt no permite ordenar ni filtrar
+
+
+def test_essenziale():
+    from chetek.collectors import essenziale
+    c = _Paginas((FX / "essenziale_heladeras.html").read_text(encoding="utf-8"))
+    o, = essenziale.recolectar(c, "essenziale", "https://www.essenziale.com.py", ["heladeras"])
+    assert (o.marca, o.precio_contado, o.plan(18).monto_cuota) == ("TOKYO", 1_772_000, 182_000)
+    assert o.url == "https://www.essenziale.com.py/producto/tokyo-heladera-tokyo-280-inox-1puerta-frio-humedo-c-disp"
+
+
+def test_unicentro_solo_lo_disponible():
+    from chetek.collectors import vtex
+    c = _Paginas((FX / "unicentro_heladeras.json").read_text(encoding="utf-8"))
+    o, = vtex.recolectar(c, "unicentro", "https://www.unicentro.com.py", ["heladeras"])
+    assert (o.titulo, o.precio_contado, o.planes) == ("Heladera Midea 400l 2p Frio Seco C/ Dispenser Inox", 4_129_000, [])
+
+
+def test_xmarket():
+    from chetek.collectors import shopify
+    c = _Paginas((FX / "xmarket_celulares.json").read_text(encoding="utf-8"))
+    os_ = {o.titulo: o.precio_contado for o in shopify.recolectar(c, "xmarket", "https://xmarket.com.py", ["celulares"])}
+    # sin usados ("Swap") ni el que junta dos memorias; de los colores, el más barato
+    assert os_ == {"Celular Hotwav X100 SE 4/64GB": 718_000, "Celular Samsung Galaxy A17 4/128GB": 1_301_000, "Celular iPhone 16 128GB": 5_662_000}
+    assert shopify.titulo_shopify("Samsung A17 4/128GB SM-A175F/DS Negro", "celulares-samsung") == "Celular Samsung A17 4/128GB Negro"
+    assert shopify.titulo_shopify('Celular iPhone 18 Pro 256GB A3472 - eSIM (Black)', "celulares") == "Celular iPhone 18 Pro 256GB - eSIM"
+    assert shopify.titulo_shopify('Parlante JBL Go 4 4.2" (Red)', "parlantes") == 'Parlante JBL Go 4 4.2" (Red)'
+
+
+def test_piramide_lee_el_catalogo_y_clasifica_por_el_nombre():
+    import json
+    from chetek.collectors import woocommerce
+    def p(i, n):
+        return {"id": i, "name": n, "permalink": f"u{i}", "is_in_stock": True, "prices": {"price": "2290000", "currency_minor_unit": 0}}
+    c = _Paginas(json.dumps([p(1, "HELADERA MIDEA 300L 2P BLANCO FRIO SECO"), p(2, "JUEGO DE OLLAS SELETTA 7 PIEZAS")]))
+    o, = woocommerce.recolectar(c, "piramide", "https://piramide.com.py", ["heladeras"])
+    assert (o.sku_tienda, o.precio_contado) == ("1", 2_290_000)
+
+
+def test_tokyo_magna_300_y_360_no_se_juntan():
+    from chetek.referencias import modelo_oficial
+    a = modelo_oficial("HELADERA TOKYO MAGNA HETOKMAGNA300 205L 2P BL F/H", "tokyo", "heladeras")
+    b = modelo_oficial("Heladera 2 Puertas Tokyo Magna 360L HETOKMAGNA360 Frio Humedo Blanca", "tokyo", "heladeras")
+    assert a and b and a != b
+
+
+def test_evaporador_suelto_no_es_un_aire():
+    from chetek.normalize import detectar_categoria
+    assert detectar_categoria("Evaporador + Panel Tokyo Split Cassette Slim Round Flow 24.000 BTU - Blanco", "aires") == "accesorios"
+    assert detectar_categoria("Aire Acondicionado Split Cassette Tokyo 24000 BTU Slim Round Flow", "aires") == "aires"
+
+
+def test_tiendas_chicas_leen_nombre_contado_y_cuotas():
+    from chetek.collectors import chicas as c
+    r = lambda n: (FX / n).read_text(encoding="utf-8")
+    o = c.sada_ficha(r("sada_ficha.html"), "sada", "https://sada.com.py/producto/?id=1161")
+    assert (o.sku_tienda, o.precio_contado, o.en_stock) == ("1161", 220_000, True) and o.titulo.startswith("ADAPTADOR APPLE")
+    casos = [(c.lemirson_ofertas, "lemirson.html"), (c.acuotitas_ofertas, "acuotitas.html"), (c.mercadodigital_ofertas, "mercadodigital.html"),
+             (c.zulia_ofertas, "zulia.html"), (c.sanrafael_ofertas, "sanrafael.html")]
+    leidas = {n: f(r(n), "x", "https://tienda") for f, n in casos}
+    for n, ofertas in leidas.items():
+        assert len(ofertas) == 2, n
+        assert all(o.titulo and o.url.startswith("https://") and o.imagen.startswith("https://") and o.precio_contado > 10_000 for o in ofertas), n
+    jam = next(o for o in leidas["acuotitas.html"] if "JAMS-290B" in o.titulo)
+    assert jam.precio_contado == 2_025_000 and [(p.n_cuotas, p.monto_cuota, p.tipo) for p in jam.planes] == [(12, 269_000, "propia")]
+    assert all(p.tipo == "tarjeta" for o in leidas["mercadodigital.html"] for p in o.planes)
+
+
+def test_tiendas_chicas_paran_en_la_ultima_pagina_y_no_repiten():
+    from chetek.collectors import chicas as c
+    html = (FX / "sanrafael.html").read_text(encoding="utf-8")
+    pedidas = []
+
+    class Falso:
+        def get(self, url):
+            pedidas.append(url)
+            return html  # pasada la última página, repite la misma
+    ofertas = list(c.recolectar(Falso(), "sanrafael", "https://x", __import__("chetek.collectors.base", fromlist=["TODAS"]).TODAS))
+    assert len(pedidas) == 2 and len({o.sku_tienda for o in ofertas}) == len(ofertas) > 0
+
+
+def test_tecno_boutique_no_trae_insumos_ni_iphone_usados():
+    from chetek.collectors.woocommerce import titulo_catalogo
+    t = lambda n, tienda="tecnoboutique": titulo_catalogo({"name": n}, tienda)
+    assert t("iPhone 13 128GB Americano Libre – Pantalla 5G") is None
+    assert t("Alicate YAXUN YX-109 para Cortar Blindajes de Placas de Celulares") is None
+    assert t("Samsung Galaxy A06 64GB 4GB RAM – Smartphone Android") == "Celular Samsung Galaxy A06 64GB 4GB RAM"
+    assert t("Samsung Galaxy Watch 8 44MM") == "Samsung Galaxy Watch 8 44MM"
+    assert t("Apple iPhone 17 256GB – Black", "grandshop") == "Celular Apple iPhone 17 256GB"
+
+
+def test_claro_lee_el_listado_y_la_memoria_de_la_ficha():
+    from chetek.collectors import claro
+    prods = claro.listado((FX / "claro_celulares.html").read_text(encoding="utf-8"))
+    assert [(p["name"], round(float(p["price"]))) for p in prods] == [("Samsung A18", 2_250_000), ("Motorola G47", 2_376_000)]
+    assert all(p["ruta"].startswith("/pdp/") and p["imagen"].startswith("https://") for p in prods)
+    assert claro.memoria("<p>Memoria</p> : <b>128 GB</b> <i>128 GB</i> Código: 7") == "128GB"
+    assert claro.precios_contradictorios('"offer_price":{"amount":525599.8,"c":1},"offer_price":{"amount":1331999.9}')
+    assert not claro.precios_contradictorios('"offer_price":{"amount":1188000}')
+    assert claro.memoria("Memoria : 128 GB 256 GB Código: 7") is None
+
+
+def test_personal_limpia_el_nombre_y_no_trae_planes_ni_pruebas():
+    from chetek.collectors import vtex
+    def p(i, n, cat="/Equipos/"):
+        return {"productId": i, "productName": n, "categories": [cat], "link": "u",
+                "items": [{"sellers": [{"commertialOffer": {"IsAvailable": True, "Price": 1000000}}]}]}
+    lote = [p(1, "Samsung Galaxy Zflip 8 Gris - 256GB"), p(2, "PRUEBA (NO COMPRAR) EQ"), p(3, "Honor x7d Negro - 256GB + Plan de 70GB"),
+            p(4, "Samsung Galaxy S26 Negro- 256GB")]
+
+    class Falso:
+        def get_json(self, url):
+            return lote if "C:/1/" in url else []
+    os_ = list(vtex.recolectar(Falso(), "personal", "https://x", ["celulares"]))
+    assert all(o.aviso == "bloqueado" for o in os_)
+    assert [o.titulo for o in os_] == ["Celular Samsung Galaxy Z Flip 8 256GB", "Celular Samsung Galaxy S26 256GB"]
+
+
+def test_tienda_cargada_a_mano_se_retira_sola():
+    from datetime import date
+    from chetek.collectors import a_mano
+    # copia del martes 29/12: sigue el viernes 1/1 (el martes 5/1 cumple 7 días) y ese martes ya no entra
+    assert a_mano.vigente("2026-12-29", date(2026, 12, 29)) and a_mano.vigente("2026-12-29", date(2027, 1, 1))
+    assert not a_mano.vigente("2026-12-29", date(2027, 1, 5))
+    assert a_mano.fecha("tigo") and a_mano.fecha("bristol") is None
+    assert all("GB" in p["titulo"] and p["cuotas"] for p in a_mano.cargar("tigo")["productos"])
+
+
+def test_tienda_a_mano_sin_contado_no_inventa_uno(tmp_path, monkeypatch):
+    import csv
+    from chetek.collectors import a_mano
+    from chetek.match import Grupo
+    from chetek.report import escribir_csv, exclusivas
+    monkeypatch.setattr(a_mano, "vigente", lambda f: True)
+    os_ = {o.sku_tienda: o for o in a_mano.recolectar(None, "tigo", "https://x", ["celulares"])}
+    assert os_["redmi-17"].aviso == "sincontado" and os_["honor-x5c-plus-256"].aviso is None
+    g = Grupo("g", "celulares", "X", [os_["moto-g17-256"]])
+    escribir_csv([g], tmp_path / "c.csv")
+    f = next(csv.DictReader(open(tmp_path / "c.csv", encoding="utf-8")))
+    assert (f["contado"], f["recargo_pct"], f["plan_cuota_mas_baja"]) == ("", "", "24 x Gs. 80.000")  # nunca un contado inventado
+    assert exclusivas([g]) == []

@@ -1,4 +1,4 @@
-"""Recolector para tiendas Shopify (Inverfin, Go Home).
+"""Recolector para tiendas Shopify (Inverfin, Go Home, XMarket, Artaza Hermanos).
 
 - Productos y contado: /collections/<handle>/products.json (JSON público).
 - Cuotas: el HTML de la colección trae, por variante, un <select id="card__installments-<product_id>">
@@ -7,6 +7,10 @@
 Go Home (gohome.com.py, mueblería, 177 productos el 30/11/2026): se lee el catálogo entero de /products.json y se
 clasifica por el nombre (sofás, sillones, camas, colchones, sommiers...). No publica cuotas en la web (paga con tarjeta
 por Pagopar o al recibir): solo contado. Marca propia "Go Home".
+
+XMarket y Artaza Hermanos (29/12/2026): se leen las colecciones de cada categoría y se clasifica por el nombre. Solo entra
+lo disponible (en Artaza, más de la mitad del catálogo figura agotado). El contado es el precio publicado; el 5 % menos de
+XMarket pide un código al pagar y no se cuenta. Las cuotas de XMarket están solo en cada ficha: no se leen.
 
 Nota: a veces Cloudflare responde con un desafío anti-bot. No se intenta evadirlo:
 se reporta como bloqueado y se reintenta en la próxima corrida (o desde otra conexión).
@@ -63,6 +67,9 @@ def producto_a_oferta(p: dict, tienda: str, base: str, categoria: str | None = N
 
 
 def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
+    if tienda in POR_NOMBRE:
+        yield from recolectar_por_nombre(cliente, tienda, base, categorias, limite)
+        return
     if tienda in CATALOGO_COMPLETO:
         yield from recolectar_catalogo(cliente, tienda, base, categorias, limite)
         return
@@ -127,3 +134,78 @@ def recolectar_catalogo(cliente, tienda: str, base: str, categorias, limite: int
             if limite and n >= limite:
                 return
         page += 1
+
+
+# Tiendas con muchas otras cosas (perfumes, juguetes...): colecciones que interesan; la categoría sale del nombre
+POR_NOMBRE = {
+    "xmarket": ["celulares", "smart-tv-paraguay", "heladeras", "lavarropas", "aires-acondicionados", "ventiladores", "microondas-y-hornos",
+                "cafeteras", "freidoras-de-aire", "licuadoras", "hogar-y-cocina", "parlantes", "auriculares"],
+    "artaza": ["televisores", "heladeras", "congeladoras", "lavarropas-1", "lavasecarropas", "aires-acondicionados", "climatizadores-de-aire",
+               "combati-el-calor", "celulares-samsung", "celulares-xiaomi", "celulares-honor", "iphones-apple", "celulares-1", "cocinas",
+               "anafes-y-placas-electricas", "campanas-extractoras", "purificadores-de-cocina", "hornos-electricos", "microondas",
+               "lavavajillas", "airfryer", "freidoras", "aspiradoras", "batidoras", "cafeteras", "creperas-y-waffleras", "exprimidoras",
+               "extractores-de-jugo-jugueras", "hervidoras", "licuadoras", "mixers", "multiprocesadoras", "planchas", "sandwicheras",
+               "tostadoras", "arroceras", "panificadoras", "pipoqueras", "molinillos-de-cafe", "camas-y-somiers", "ropero", "comoda",
+               "escritorios-y-estaciones-de-trabajo", "auriculares", "parlantes", "equipos-de-sonido-minicomponentes",
+               "soundbars-barras-de-sonido"],
+}
+NO_NUEVO_RE = re.compile(r"\b(swap|semi-?nuev[oa]|usad[oa]|reacondicionad[oa]|refurbished|cpo|outlet|activado)\b", re.I)
+SOLO_110_RE = re.compile(r"\b1[12]\d ?v\b", re.I)
+
+
+def recolectar_por_nombre(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
+    from ..normalize import detectar_categoria
+    n, vistos = 0, set()
+    for handle in POR_NOMBRE[tienda]:
+        for page in range(1, 21):
+            try:
+                prods = cliente.get_json(f"{base}/collections/{handle}/products.json?limit=250&page={page}").get("products") or []
+            except Exception as e:
+                print(f"  [{tienda}] error en {handle} página {page}: {e}")
+                break
+            for p in prods:
+                titulo = re.sub(r"\s+", " ", p.get("title") or "").strip()
+                if p.get("id") in vistos or NO_NUEVO_RE.search(titulo + " " + " ".join(p.get("tags") or [])):
+                    continue
+                vistos.add(p.get("id"))
+                cat = detectar_categoria(titulo_shopify(titulo, handle), None)
+                hay = [v for v in p.get("variants") or [] if v.get("available") and float(v.get("price") or 0) > 0]
+                if SOLO_110_RE.search(titulo) and not re.search(r"\b(220|bivolt)", titulo, re.I):
+                    continue  # no anda en Paraguay (220 V): no se compara con el de acá
+                if cat not in categorias or not hay or cat == "celulares" and _varias_memorias(titulo):
+                    continue
+                # los colores pueden tener distinto precio: vale el más bajo que se pueda comprar
+                o = producto_a_oferta({**p, "title": titulo_shopify(titulo, handle),
+                                       "variants": [min(hay, key=lambda v: float(v["price"]))]}, tienda, base, cat)
+                yield o
+                n += 1
+                if limite and n >= limite:
+                    return
+            if len(prods) < 250:
+                break
+
+
+_SOBRA_CELULAR = re.compile(
+    r"\([^)]*\)"                                     # colores
+    r"|\b\d(\.\d+)?\""                              # pulgadas
+    r"|\b(DS|LTE|NFC|\d+W)\b|\bSIM F[ií]sico \+ eSIM\b|-?\s*Garant[ií]a Global\b"
+    r"|\b((HN|CH|LL|AJ|BE)/)?A\d{4}\b|\b(CH|LL|HN)/A\b"  # códigos de iPhone
+    r"|\b(SM-)?[ASF]\d{3}[A-Z]?(/DS)?\b"                         # Samsung: "Galaxy A17 A175F"
+    r"|\bXT\d{4}(-\d+)?\b|\bRMX\d+\b|\b[A-Z]{3}-[A-Z]{1,2}\d\b|\bTA-\d+\b|\s*\+\s*cargador\b", re.I)
+
+
+def titulo_shopify(titulo: str, handle: str) -> str:
+    """El nombre como lo escriben las demás tiendas, para poder compararlo. Solo cambian los celulares."""
+    if "celulares" not in handle and "iphone" not in handle:
+        return titulo
+    # Artaza escribe muchos sin decir "celular" ("Samsung A27 5G 8/256GB")
+    if re.match(r"(samsung|honor|poco|xiaomi|redmi|oukitel|tcl|motorola|oppo|iphone|apple)\b", titulo, re.I):
+        titulo = "Celular " + titulo
+    if not re.match(r"celular\b", titulo, re.I):
+        return titulo
+    return re.sub(r"[\s-]+$", "", re.sub(r"\s+", " ", _SOBRA_CELULAR.sub(" ", titulo)))
+
+
+def _varias_memorias(titulo: str) -> bool:
+    """"256GB - 512GB": un solo artículo con varias memorias; el precio más bajo no es el de todas."""
+    return len(set(re.findall(r"\b(\d+ ?[GT]B)\b", titulo, re.I))) > 1

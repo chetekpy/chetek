@@ -79,6 +79,7 @@ COLORES = {
     "starlight", "lavanda", "lavender", "mint", "cream", "graphite", "navy", "ocean", "icyblue",
     "cloud", "sky", "light", "dark", "oscuro", "claro", "morado", "cyan", "coral", "aqua", "jade",
     "obsidian", "glacier", "aurora", "ice", "sand", "beige", "marron", "cobre",
+    "burgundy", "glaciar", "mist", "olive", "pistacho", "purpura", "ultramar", "cielo", "night",  # 29/12/2026 (TecnoStore)
     "blanca", "negra", "roja", "amarilla", "plateada", "dorada", "rojo/negro", "gris/verde",
 }
 RUIDO = {
@@ -339,6 +340,9 @@ def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
     if re.match(EMPIEZA_AIRE_RE, tt) and re.search(AIRE_RE, tt) and not re.search(NO_AIRE_RE, tt) \
             and not re.match(r"split(er)?\s+(de|para|hdmi|usb)\b", tt):
         return _aire_de_casa(tt)
+    # "Evaporador + Panel ..." (Nissei): es media máquina, no se compara con el aire completo
+    if re.match(r"(evaporador|condensador)\b", tt) and not re.search(r"evaporador.*condensador|condensador.*evaporador", tt):
+        return "accesorios"
     # Muebles que empiezan con la palabra del mueble (ej. "Rack TV Clásico", "Cabecera tapizada"): antes que accesorios
     es_mueble = re.search(rf"\b({MUEBLE_RE})\b", tt) and not re.search(NO_MUEBLE_RE, tt)
     if es_mueble and re.match(rf"({MUEBLE_RE})\b", tt):
