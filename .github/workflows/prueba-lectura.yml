@@ -1,0 +1,28 @@
+# Temporal: solo prueba que las tiendas nuevas se puedan leer desde GitHub. No publica nada.
+name: Prueba de lectura
+on:
+  push:
+    branches: [prueba-lectura-chicas]
+permissions:
+  contents: read
+jobs:
+  recolectar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        tienda: [sada, lemirson, acuotitas, mercadodigital, zulia, sanrafael, perezramirez, grandshop, tecnoboutique]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m chetek --db data/${{ matrix.tienda }}.db recolectar --tiendas ${{ matrix.tienda }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: db-${{ matrix.tienda }}
+          path: data/${{ matrix.tienda }}.db
+          retention-days: 7
