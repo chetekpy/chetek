@@ -46,7 +46,7 @@ Categorías: celulares, televisores, heladeras, lavarropas, motos, sommiers y mu
 | Pirámide | WordPress + WooCommerce | catálogo entero de la API pública de la tienda, se clasifica por el nombre (~110 productos) | no publica el monto |
 | Sada, Lemirson, A Cuotitas, Mercado Digital, Zulia, Comercial San Rafael | propios | ver `chetek/collectors/chicas.py` (Sada abre ~610 fichas, unos 35 min) | A Cuotitas y Zulia, propias; Mercado Digital, con tarjeta; las demás no publican el monto |
 | Pérez Ramírez | Fenicio | sitemap + ficha, como Bristol | no publica el monto |
-| GrandShop, Tecno Boutique | WordPress + WooCommerce | catálogo entero de la API pública, como Pirámide | no publican el monto |
+| GrandShop | WordPress + WooCommerce | catálogo entero de la API pública, como Pirámide | no publican el monto |
 | Personal | VTEX | API pública de catálogo, sin "Teléfono + Plan" | no se guarda |
 | Claro | propio | listados + ficha de cada celular (memoria) | no publica |
 | Tigo | a mano | `chetek/a_mano/tigo.json` (bloquea lectores) | propias |

@@ -11,7 +11,7 @@
     electrostock: "ElectroStock", tecnostore: "TecnoStore",
     matalon: "Matalon", xmarket: "XMarket", artaza: "Artaza Hermanos", essenziale: "Essenziale", unicentro: "Unicentro", piramide: "Pirámide",
     sada: "Sada", lemirson: "Lemirson", acuotitas: "A Cuotitas", mercadodigital: "Mercado Digital", zulia: "Zulia",
-    sanrafael: "Comercial San Rafael", perezramirez: "Pérez Ramírez", grandshop: "GrandShop", tecnoboutique: "Tecno Boutique",
+    sanrafael: "Comercial San Rafael", perezramirez: "Pérez Ramírez", grandshop: "GrandShop",
     personal: "Personal", claro: "Claro", tigo: "Tigo",
   };
   const CATEGORIAS = {
@@ -64,6 +64,8 @@
 
   // Se muestran con su cartel, pero nunca ganan (21/12): desaparecen en horas.
   const AVISOS = { outlet: "Outlet", ultimas: "Últimas unidades", pedido: "A pedido", bloqueado: "Bloqueado a su red", confirmar: "Precio a confirmar" };
+
+  const A_MANO = new Set(["tigo"]);
 
   const num = (s) => (s === "" || s == null ? null : Number(s));
   const gs = (n) => (n == null ? "" : "Gs. " + Math.round(n).toLocaleString("es-PY").replace(/,/g, "."));
@@ -187,7 +189,9 @@
       .then((r) => (r.ok && !(r.headers.get("content-type") || "").includes("text/html") ? r.text() : ""))
       .then(async (t) => { await primera; return t.trim() ? armarProductos(await parseCSV(t), true) : []; }).catch(() => []);
     const prods = await primera;
-    return { prods, unicas, fecha: info.fecha || null, atrasadas: info.atrasadas || {} };
+    // Solo las que quedaron con precios de otro día; las cargadas a mano muestran siempre su fecha.
+    const atrasadas = Object.fromEntries(Object.entries(info.atrasadas || {}).filter(([t, f]) => f !== info.fecha || A_MANO.has(t)));
+    return { prods, unicas, fecha: info.fecha || null, atrasadas };
   }
 
   function fechaLinda(iso) {
@@ -202,5 +206,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { version: "f1d66ebf", cargar, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { version: "1acc8152", cargar, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();

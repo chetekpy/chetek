@@ -58,7 +58,7 @@ TIENDAS = {
     "sanrafael": {"nombre": "Comercial San Rafael", "base": "https://www.comercialsanrafael.com.py", "recolector": chicas.recolectar},
     "perezramirez": {"nombre": "Pérez Ramírez", "base": "https://www.perezramirez.com.py", "recolector": fenicio.recolectar},
     "grandshop": {"nombre": "GrandShop", "base": "https://grandshop.com.py", "recolector": woocommerce.recolectar},
-    "tecnoboutique": {"nombre": "Tecno Boutique", "base": "https://tecnoboutique.com.py", "recolector": woocommerce.recolectar},
+    # Tecno Boutique: no se suma, responde 403 a los lectores desde GitHub (29/12/2026).
     "personal": {"nombre": "Personal", "base": "https://tienda.personal.com.py", "recolector": vtex.recolectar},
     "claro": {"nombre": "Claro", "base": "https://tienda.claro.com.py", "recolector": claro.recolectar},
     # Bloquea a los lectores: precios copiados de capturas, se retira sola a los 7 días
