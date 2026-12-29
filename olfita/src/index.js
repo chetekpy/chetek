@@ -104,7 +104,7 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
   if (usadas >= +env.TOPE_MES || delDia >= +env.TOPE_PERSONA) return;
 
   const otraCharla = !fila || ahora - fila.ultimo >= DIA;
-  const persona = { celular, registrada: fila?.registrada, estado: fila?.estado ? JSON.parse(fila.estado) : {}, nombre: fila?.registrada ? fila.nombre : undefined, perfil, nueva: !fila, otraCharla, turno: delDia };
+  const persona = { celular, registrada: fila?.registrada, estado: fila?.estado && fila.estado !== BORRADO ? JSON.parse(fila.estado) : {}, nombre: fila?.registrada ? fila.nombre : undefined, perfil, nueva: !fila, otraCharla, turno: delDia };
   const msg = leerMensaje(m), dicho = msg.texto, llega = msg.tipo === "text" && !msg.tocado ? leerOrigen(dicho) : {};
   if (llega.origen) msg.texto = llega.texto;
   const origen = fila?.origen || llega.origen || null; // vale el primero: de dónde conoció a Olfita
@@ -144,7 +144,7 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
   await db.batch([
     db.prepare(`INSERT INTO personas (celular, nombre, registrada, baja, estado, pendiente, dia, respuestas_dia, ultimo, origen) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)
       ON CONFLICT(celular) DO UPDATE SET nombre=?2, registrada=?3, baja=?4, estado=?5, pendiente=?6, dia=?7, respuestas_dia=?8, ultimo=?9, origen=?10`)
-      .bind(celular, nombre, registrada, baja, JSON.stringify(r.estado || {}), pendientes.length ? JSON.stringify(pendientes) : null, dia, delDia + respuestas, ahora, r.borrar ? null : origen),
+      .bind(celular, nombre, registrada, baja, r.borrar ? BORRADO : JSON.stringify(r.estado || {}), pendientes.length ? JSON.stringify(pendientes) : null, dia, delDia + respuestas, ahora, r.borrar ? null : origen),
     db.prepare(`INSERT INTO uso (mes, respuestas, charlas, registros) VALUES (?1, ?4, ?2, ?3)
       ON CONFLICT(mes) DO UPDATE SET respuestas = respuestas + ?4, charlas = charlas + ?2, registros = registros + ?3`)
       .bind(mes, otraCharla ? 1 : 0, r.registrar ? 1 : 0, respuestas),
@@ -177,6 +177,7 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
   }
 }
 
+const BORRADO = '{"borrado":true}'; // el estado de quien pidió borrar sus datos
 // Quien escribió por última vez con una política anterior y no aceptó: se borra a los 30 días, como le decía esa política.
 const POLITICA_15 = Date.UTC(2026, 11, 30, 3); // medianoche de Paraguay del día en que se publicó
 
@@ -221,7 +222,9 @@ export default {
       await env.DB.batch([
         env.DB.prepare("DELETE FROM mensajes WHERE fecha < ?").bind(ahora - 7 * DIA),
         env.DB.prepare("DELETE FROM personas WHERE registrada IS NULL AND baja = 0 AND pendiente IS NULL AND ultimo < ?").bind(Math.min(ahora - 30 * DIA, POLITICA_15)),
-        env.DB.prepare("UPDATE personas SET estado = NULL WHERE ultimo < ?").bind(ahora - 30 * DIA),
+        // Pidió borrar sus datos: al día siguiente se va también el número. Si pidió la baja queda, para no escribirle.
+        env.DB.prepare("DELETE FROM personas WHERE estado = ? AND baja = 0 AND pendiente IS NULL AND ultimo < ?").bind(BORRADO, ahora - DIA),
+        env.DB.prepare("UPDATE personas SET estado = NULL WHERE ultimo < ? AND estado <> ?").bind(ahora - 30 * DIA, BORRADO),
       ]);
       await limpiarCharlas(env, ahora);
     })());

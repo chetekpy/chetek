@@ -581,4 +581,10 @@ test("el contacto queda aunque no acepte, marcado sin permiso, hasta que pida bo
   Date.now = () => futuro; try { await cron(); } finally { Date.now = real; }
   assert.equal(fila(con).nombre, "Marta"); assert.equal(fila(perfil).nombre, "Carla"); assert.equal(fila(viejo), undefined);
   await mandar("borrar mis datos", { de: con }); assert.equal(fila(con).nombre, null);
+  await mandar("borrar mis datos", { de: perfil }); await mandar("hola", { de: perfil, perfil: "Carla" }); // volvió a escribir
+  const baja = "595971000074"; await mandar("BAJA", { de: baja }); await mandar("borrar mis datos", { de: baja });
+  await cron(); assert.ok(fila(con));
+  Date.now = () => real() + 26 * 3600000; try { await cron(); await cron(); } finally { Date.now = real; }
+  assert.equal(fila(con), undefined); assert.equal(fila(perfil).nombre, "Carla");
+  assert.equal(sqlite.prepare("SELECT baja FROM personas WHERE celular = ?").get(baja)?.baja, 1);
 });
