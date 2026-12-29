@@ -35,9 +35,28 @@ const aMeta = (env, cuerpo) => fetch(`https://graph.facebook.com/${env.META_VERS
 // Tildes azules y "escribiendo…": gratis, no cuenta como mensaje. Si falla, no importa.
 const escribiendo = (env, id) => aMeta(env, { status: "read", message_id: id, typing_indicator: { type: "text" } }).catch(() => {});
 
-async function enviar(env, para, texto) {
-  const r = await aMeta(env, { ...(sinNumero(para) ? { recipient_type: "individual", recipient: para } : { to: para }), type: "text", text: { body: texto, preview_url: false },
-  });
+// m: { texto } y, si lleva, enlace { t, url }, botones [{ id, t }] o lista { boton, filas: [{ id, t, d }] }. WhatsApp acepta uno solo por mensaje.
+function interactivo({ texto, enlace, botones, lista }) {
+  const body = { text: texto };
+  if (lista) return texto.length > 4096 ? null : { type: "list", body, action: { button: lista.boton, sections: [{ rows: lista.filas.map(({ id, t, d }) => ({ id, title: t, ...(d ? { description: d.slice(0, 72) } : {}) })) }] } };
+  if (texto.length > 1024) return null;
+  if (enlace) return { type: "cta_url", body, action: { name: "cta_url", parameters: { display_text: enlace.t, url: enlace.url } } };
+  if (botones) return { type: "button", body, action: { buttons: botones.map(({ id, t }) => ({ type: "reply", reply: { id, title: t } })) } };
+  return null;
+}
+
+// Lo mismo sin botones, por si WhatsApp los rechaza: nadie se queda sin respuesta.
+const comoTexto = ({ texto, enlace, botones, lista }) => texto + (enlace ? `\n\n${enlace.url}` : botones ? "\n\nRespondé *SÍ* o *NO*." : lista?.filas[0].id.startsWith("r:") ? `\n\n${lista.filas.map((f) => `• ${f.t}`).join("\n")}` : "");
+
+async function enviar(env, para, m) {
+  const destino = sinNumero(para) ? { recipient_type: "individual", recipient: para } : { to: para }, interactive = interactivo(m);
+  if (interactive) {
+    const r = await aMeta(env, { ...destino, type: "interactive", interactive });
+    if (r.ok) return;
+    if (r.status !== 400) throw new Error(`Meta respondió ${r.status}`);
+    console.error("Meta rechazó los botones:", interactive.type);
+  }
+  const r = await aMeta(env, { ...destino, type: "text", text: { body: comoTexto(m), preview_url: false } });
   if (!r.ok) throw new Error(`Meta respondió ${r.status}`);
 }
 
@@ -56,7 +75,13 @@ async function mandarPendientes(env, celular, pendientes) {
   await env.DB.prepare("UPDATE personas SET pendiente = ? WHERE celular = ?").bind(faltan.length ? JSON.stringify(faltan) : null, celular).run();
 }
 
-async function atender(env, m, ahora) {
+// Un botón o un renglón tocado llega con el id que le pusimos: se lee como si la persona lo hubiera escrito.
+function leerMensaje(m) {
+  const tocado = m.interactive?.button_reply || m.interactive?.list_reply;
+  return tocado ? { tipo: "text", texto: tocado.id } : { tipo: m.type, texto: m.text?.body };
+}
+
+async function atender(env, m, ahora, perfil) {
   const db = env.DB, celular = String(m.from || "").replace(/\D/g, "") || (/^[A-Z]{2}\.[\w.]{1,140}$/.test(m.from_user_id) ? m.from_user_id : "");
   if (!celular || !m.id) return;
   // Meta puede mandar dos veces el mismo mensaje.
@@ -73,18 +98,20 @@ async function atender(env, m, ahora) {
   if (usadas >= +env.TOPE_MES || delDia >= +env.TOPE_PERSONA) return;
 
   const otraCharla = !fila || ahora - fila.ultimo >= DIA;
-  const persona = { celular, registrada: fila?.registrada, estado: fila?.estado ? JSON.parse(fila.estado) : {}, nombre: fila?.nombre, nueva: !fila, otraCharla, turno: delDia };
+  const persona = { celular, registrada: fila?.registrada, estado: fila?.estado ? JSON.parse(fila.estado) : {}, nombre: fila?.nombre, perfil, nueva: !fila, otraCharla, turno: delDia };
   const leido = escribiendo(env, m.id);
   const r = delDia === +env.TOPE_PERSONA - 1
     ? { texto: "Por hoy ya olfateamos un montón 🐾 Mañana seguimos. Mientras, podés mirar en https://chetekcompara.com", estado: persona.estado }
-    : await responder({ tipo: m.type, texto: m.text?.body }, persona, {
-      buscar: (t, conIA) => buscar(db, t, conIA ? (x) => interpretar(env, x) : null),
+    : await responder(leerMensaje(m), persona, {
+      buscar: (t, conIA, rango) => buscar(db, t, conIA ? (x) => interpretar(env, x) : null, rango),
       producto: (id) => producto(db, id),
       contacto: env.CONTACTO === "si",
     });
 
-  // "Ya salgo a olfatear…" va antes del resultado, si queda lugar en los topes.
-  const previo = r.previo && usadas + 2 <= +env.TOPE_MES && delDia + 2 < +env.TOPE_PERSONA ? r.previo : "";
+  // "Me voy a olfatear…" va antes del resultado, si queda lugar en los topes.
+  const siguen = (r.siguen || []).slice(0, Math.max(0, +env.TOPE_MES - usadas - 1)), cuantos = 1 + siguen.length;
+  const previo = r.previo && usadas + cuantos + 1 <= +env.TOPE_MES && delDia + cuantos + 1 < +env.TOPE_PERSONA ? r.previo : "";
+  const respuestas = cuantos + (previo ? 1 : 0);
 
   const base = { celular, origen: "olfita-whatsapp" };
   let aviso = null;
@@ -103,19 +130,20 @@ async function atender(env, m, ahora) {
   await db.batch([
     db.prepare(`INSERT INTO personas (celular, nombre, registrada, baja, estado, pendiente, dia, respuestas_dia, ultimo) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9)
       ON CONFLICT(celular) DO UPDATE SET nombre=?2, registrada=?3, baja=?4, estado=?5, pendiente=?6, dia=?7, respuestas_dia=?8, ultimo=?9`)
-      .bind(celular, nombre, registrada, baja, JSON.stringify(r.estado || {}), pendientes.length ? JSON.stringify(pendientes) : null, dia, delDia + (previo ? 2 : 1), ahora),
+      .bind(celular, nombre, registrada, baja, JSON.stringify(r.estado || {}), pendientes.length ? JSON.stringify(pendientes) : null, dia, delDia + respuestas, ahora),
     db.prepare(`INSERT INTO uso (mes, respuestas, charlas, registros) VALUES (?1, ?4, ?2, ?3)
       ON CONFLICT(mes) DO UPDATE SET respuestas = respuestas + ?4, charlas = charlas + ?2, registros = registros + ?3`)
-      .bind(mes, otraCharla ? 1 : 0, r.registrar ? 1 : 0, previo ? 2 : 1),
+      .bind(mes, otraCharla ? 1 : 0, r.registrar ? 1 : 0, respuestas),
   ]);
   try {
     await leido;
     if (previo) {
-      await enviar(env, celular, previo).catch(() => {});
+      await enviar(env, celular, { texto: previo }).catch(() => {});
       await escribiendo(env, m.id);
       await new Promise((ok) => setTimeout(ok, +(env.PAUSA ?? 1500)));
     }
-    await enviar(env, celular, previo ? r.texto.replace(/^¡Hola!.*\n\n/, "") : r.texto);
+    await enviar(env, celular, { ...r, texto: previo ? r.texto.replace(/^¡Hola!.*\n\n/, "") : r.texto });
+    for (const s of siguen) await enviar(env, celular, s);
   } finally {
     if (pendientes.length) await mandarPendientes(env, celular, pendientes);
   }
@@ -141,12 +169,12 @@ export default {
     if (!(await firmaValida(env, cuerpo, req.headers.get("x-hub-signature-256")))) return new Response("No", { status: 401 });
     const datos = JSON.parse(new TextDecoder().decode(cuerpo));
     const mensajes = (datos.entry || []).flatMap((e) => e.changes || [])
-      .filter((c) => c.value?.metadata?.phone_number_id === env.META_NUMERO_ID).flatMap((c) => c.value.messages || [])
-      .filter((m) => !["reaction", "system", "unsupported"].includes(m.type));
+      .filter((c) => c.value?.metadata?.phone_number_id === env.META_NUMERO_ID).flatMap((c) => (c.value.messages || []).map((m) => [m, c.value.contacts?.[0]?.profile?.name]))
+      .filter(([m]) => !["reaction", "system", "unsupported"].includes(m.type));
     if (mensajes.length) {
       ctx.waitUntil((async () => {
-        for (const m of mensajes) {
-          try { await atender(env, m, Date.now()); } catch (err) { console.error("No se pudo contestar:", err.message); }
+        for (const [m, perfil] of mensajes) {
+          try { await atender(env, m, Date.now(), perfil); } catch (err) { console.error("No se pudo contestar:", err.message); }
         }
       })());
     }

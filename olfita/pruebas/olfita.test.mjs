@@ -50,12 +50,21 @@ beforeEach(() => {
   };
 });
 
-async function mandar(texto, { de = YO, id = `m${++n}`, tipo = "text", firma } = {}) {
-  const cuerpo = JSON.stringify({ entry: [{ changes: [{ value: { metadata: { phone_number_id: "1" }, messages: [{ ...(de.includes(".") ? { from_user_id: de } : { from: de }), id, type: tipo, ...(tipo === "text" ? { text: { body: texto } } : {}) }] } }] }] });
+async function mandar(texto, { de = YO, id = `m${++n}`, toca, tipo = toca ? "interactive" : "text", firma, perfil = "🌸" } = {}) {
+  const cuerpo = JSON.stringify({ entry: [{ changes: [{ value: { metadata: { phone_number_id: "1" }, messages: [{ ...(de.includes(".") ? { from_user_id: de } : { from: de }), id, type: tipo, ...(toca ? { interactive: toca } : tipo === "text" ? { text: { body: texto } } : {}) }], contacts: [{ profile: { name: perfil } }] } }] }] });
   const tareas = [];
   const r = await olfita.fetch(new Request("https://o.test/whatsapp", { method: "POST", body: cuerpo, headers: { "x-hub-signature-256": firma ?? "sha256=" + createHmac("sha256", SECRETO).update(cuerpo).digest("hex") } }), env, { waitUntil: (p) => tareas.push(p) });
   await Promise.all(tareas);
-  return { estado: r.status, texto: enviados.at(-1)?.text.body };
+  const m = enviados.at(-1);
+  return { estado: r.status, texto: m?.text?.body ?? m?.interactive?.body.text, i: m?.interactive };
+}
+const cuerpos = (desde = 0) => enviados.slice(desde).map((m) => m.text?.body ?? m.interactive.body.text);
+// Toca el renglón o el botón que diga eso en el último mensaje que los tenga.
+async function tocar(que, op = {}) {
+  const i = enviados.findLast((m) => m.interactive && m.interactive.type !== "cta_url").interactive, lista = i.type === "list";
+  const f = (lista ? i.action.sections[0].rows : i.action.buttons.map((b) => b.reply)).find((x) => que.test(x.title));
+  assert.ok(f, `No hay ${que}`);
+  return mandar("", { ...op, toca: { [lista ? "list_reply" : "button_reply"]: f } });
 }
 const registros = () => planilla.filter((p) => p.acepto === "si");
 const TIENDAS = () => Object.values(web.D.TIENDAS);
@@ -97,7 +106,7 @@ test("una charla completa: muestra la cuota sin la tienda, pide permiso, registr
   assert.match(r.texto, /^¡Hola! Soy Olfita 🐾[\s\S]*¿A nombre de quién lo anoto\?$/);
   r = await mandar("Marta");
   assert.equal(enviados.length, 3); // avisa que sale a olfatear y después trae el resultado
-  assert.match(enviados[1].text.body, /^Caso asignado a \*Marta\*.*olfatear/);
+  assert.match(cuerpos()[1], /^Caso asignado a \*Marta\*.*olfatear/);
   assert.equal(registros().length, 0);
   assert.equal(sqlite.prepare("SELECT respuestas FROM uso").get().respuestas, 3);
   assert.doesNotMatch(r.texto, /asistente|virtual/i);
@@ -130,6 +139,7 @@ async function hastaPermiso(de = YO) {
   const p = web.productos.find((x) => !x.unica && x.cuotaGancho && x.ofertas.length >= 5);
   let r = await mandar(`busco ${p.nombre}`, { de });
   if (/A nombre de quién/.test(r.texto)) r = await mandar("Marta", { de });
+  if (r.i?.action.sections?.[0].rows.at(-1).id === "r:todo") r = await tocar(/No sé/, { de });
   if (/Respondé con el número/.test(r.texto)) r = await mandar("1", { de });
   return r;
 }
@@ -167,9 +177,9 @@ test("sin nombre no hay caso: lo explica, no repite la frase, no se traba y se r
   const otro = "595971000012";
   await mandar("samsung a17 128gb", { de: otro });
   assert.match((await mandar("heladera whirlpool", { de: otro })).texto, /Cambio el caso[\s\S]*A nombre de quién/);
-  assert.match((await mandar("a nombre de Rosa, gracias", { de: otro })).texto, /Heladera Whirlpool/);
+  assert.match((await mandar("a nombre de Rosa, gracias", { de: otro })).texto, /asignado a \*Rosa\*[\s\S]*tamaño/);
   const r = await mandar("Hola, soy Marta y busco samsung a17 128gb", { de: "595971000013" });
-  assert.match(r.texto, /Marta[\s\S]*A17[\s\S]*respondé \*SÍ\*/);
+  assert.match(r.texto, /Marta[\s\S]*A17[\s\S]*Te muestro dónde/);
 });
 
 test("qué cuenta como nombre", () => {
@@ -358,16 +368,89 @@ test("carga automática de precios: solo desde nuestro GitHub, completa o nada",
   assert.deepEqual(sqlite.prepare("SELECT * FROM productos ORDER BY id").all(), antes);
 });
 
-test("el resumen: datos de la web, corto, y ningún contado que WhatsApp tome por teléfono", () => {
-  const limpio = (t) => t.replaceAll("\u2060", "");
+test("el resultado: uno o dos mensajes con su botón, datos de la web, y ningún contado que WhatsApp tome por teléfono", () => {
   for (const f of armarFilas(web)) {
     assert.doesNotMatch(f[7] + f[8], /Gs\. \d+\.\d{3}\.\d{3}/, f[1]);
-    const p = web.productos.find((x) => x.id === f[0]), r = limpio(f[7]);
-    if (p.ofertas.length <= 3 || !p.conStock || !p.cuotaGancho) { assert.equal(r, limpio(f[8])); continue; }
-    assert.ok(r.includes(`*${p.cuotaGancho.n} × Gs. `) && r.includes(p.cuotaGancho.oferta.tiendaNombre), r);
-    // La tienda que va debajo del contado más barato es la del contado más barato, aunque otra empate en la cuota.
-    assert.ok(r.split("\n")[r.split("\n").findIndex((l) => /barato al contado/.test(l)) + 1].startsWith(`*${p.dondeContado}*`), r);
-    if (p.mejorContado.url) assert.ok(r.includes(p.mejorContado.url), r);
-    assert.ok(r.length <= 1300, `${f[1]}: ${r.length}`);
+    const p = web.productos.find((x) => x.id === f[0]), partes = JSON.parse(f[7].replaceAll("\u2060", "")), todo = partes.map((x) => x.texto).join("\n");
+    assert.ok(partes.length <= 2 && partes.every((x) => !/https?:/.test(x.texto)), f[1]);
+    for (const x of partes) if (x.enlace) assert.ok(x.texto.length < 960 && x.enlace.t.length <= 20 && /^https?:/.test(x.enlace.url), `${f[1]}: ${x.texto.length} ${x.enlace.t}`);
+    if (p.unica) { assert.equal(partes[0].enlace?.url || "", p.ofertas[0].url || ""); continue; }
+    if (p.cuotaGancho) {
+      assert.ok(todo.includes(`*${p.cuotaGancho.n} × Gs. `) && todo.includes(p.cuotaGancho.oferta.tiendaNombre), todo);
+      if (p.cuotaGancho.oferta.url) assert.equal(partes[0].enlace.url, p.cuotaGancho.oferta.url);
+    }
+    if (p.conStock) {
+      assert.ok(todo.split("\n").find((l) => l.startsWith("Más barato al contado")).includes(`en *${p.dondeContado}*`), todo);
+      if (p.mejorContado.url) assert.equal(partes.at(-1).enlace.url, p.mejorContado.url);
+    }
+  }
+});
+
+test("indaga: pregunta el tamaño, entiende lo tocado y lo escrito, y no se olvida de qué hablaban", async () => {
+  const pregunta = async (de) => { await mandar("busco una heladera", { de }); return mandar("Marta", { de }); };
+  let r = await pregunta(YO);
+  assert.match(r.texto, /asignado a \*Marta\*[\s\S]*De qué tamaño/);
+  assert.equal(r.i.type, "list");
+  r = await tocar(/Mediana/);
+  assert.match(cuerpos().at(-2), /Me voy a olfatear/);
+  const litros = (t) => t.split("\n").filter((l) => /^\d\. /.test(l)).map((l) => { assert.match(l, /Heladera/); return +/([\d.]+) ?L\b/.exec(l)[1]; });
+  assert.ok(litros(r.texto).length === 5 && litros(r.texto).every((l) => l >= 251 && l <= 350), r.texto);
+  assert.ok((await mandar("samsung")).texto.split("\n").filter((l) => /^\d\. /.test(l)).every((l) => /Heladera Samsung/.test(l)));
+  assert.doesNotMatch((await mandar("hasta 200 mil por mes")).texto, /Celular|TV|Aire|128GB/);
+  r = await tocar(/^1\. /);
+  assert.deepEqual(r.i.action.buttons.map((b) => b.reply.title), ["Sí, mostrame", "No, gracias"]);
+  assert.equal(registros().length, 0);
+  await tocar(/Sí/);
+  assert.equal(registros().length, 1);
+  for (const [i, [texto, a, b]] of [["300 litros", 260, 340], ["300", 260, 340], ["grande", 351, 450], ["muy grande", 451, 9999]].entries()) {
+    const de = `59597200000${i}`;
+    await pregunta(de);
+    assert.ok(litros((await mandar(texto, { de })).texto).every((l) => l >= a && l <= b), texto);
+  }
+  await pregunta("595972000010");
+  assert.match((await mandar("whirlpool", { de: "595972000010" })).texto, /1\. Heladera Whirlpool/);
+  await pregunta("595972000011");
+  assert.match((await mandar("mejor un televisor", { de: "595972000011" })).texto, /pulgadas/);
+  await pregunta("595972000012");
+  assert.match((await mandar("BAJA", { de: "595972000012" })).texto, /no te van a contactar más/);
+});
+
+test("el botón de la página ya trae el permiso: con nombre en el perfil registra solo; sin nombre, lo pregunta", async () => {
+  const texto = "Hola Olfita, busco Samsung A17 128GB. Acepto la política de privacidad: chetekcompara.com/privacidad";
+  await mandar(texto, { perfil: "Marta Gómez 🌸" });
+  assert.match(cuerpos()[0], /Caso asignado a \*Marta Gómez\*/);
+  assert.match(cuerpos()[1], /¡Gracias, Marta![\s\S]*A17/);
+  assert.equal(registros().length, 1);
+  assert.equal(registros()[0].nombre, "Marta Gómez");
+  const de = "595971000031";
+  assert.match((await mandar(texto, { de, perfil: "🌸🌸" })).texto, /A nombre de quién/);
+  assert.equal(registros().length, 1);
+  await mandar("Beto", { de });
+  assert.equal(registros().length, 2);
+  // Sin la frase, el nombre del perfil no se usa ni cuenta como permiso.
+  assert.match((await mandar("Hola Olfita, busco Samsung A17 128GB", { de: "595971000032", perfil: "Marta" })).texto, /A nombre de quién/);
+  assert.equal(registros().length, 2);
+});
+
+test("TODAS lleva una lista para ir a cada tienda, y si WhatsApp rechaza los botones va como texto", async () => {
+  await mandar("Hola Olfita, busco Samsung A17 128GB. Acepto la política de privacidad", { perfil: "Marta" });
+  let r = await mandar("todas");
+  const filas = r.i.action.sections[0].rows;
+  assert.ok(filas.length <= 10 && filas.every((f) => f.title.length <= 24));
+  r = await tocar(new RegExp(`^${filas[2].title}$`));
+  assert.equal(r.i.type, "cta_url");
+  assert.equal((await mandar(filas[2].title)).i.action.parameters.url, r.i.action.parameters.url);
+  const antes = globalThis.fetch;
+  globalThis.fetch = async (u, op) => (/"interactive"/.test(op.body) ? new Response("{}", { status: 400 }) : antes(u, op));
+  assert.ok((await mandar(filas[2].title)).texto.includes(r.i.action.parameters.url));
+});
+
+test("lo que se manda respeta los límites de WhatsApp", async () => {
+  for (const t of ["heladera", "Marta", "no se", "1", "si", "todas", "tv", "50", "2", "celular", "hasta 150 mil", "1", "sommier", "1,60", "moto", "lavarropas", "aire"]) await mandar(t);
+  for (const { interactive: i } of enviados.filter((m) => m.interactive)) {
+    assert.ok(i.body.text.length <= (i.type === "list" ? 4096 : 1024));
+    for (const f of i.action.sections?.[0].rows || []) assert.ok(f.title.length <= 24 && (f.description || "").length <= 72, f.title);
+    if (i.action.button) assert.ok(i.action.button.length <= 20, i.action.button);
+    for (const b of i.action.buttons || []) assert.ok(b.reply.title.length <= 20);
   }
 });

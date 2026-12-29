@@ -19,7 +19,7 @@ export async function vieneDeGitHub(env, autorizacion, ahora = Date.now()) {
   } catch { return false; }
 }
 
-const COLUMNAS = "id TEXT PRIMARY KEY, nombre TEXT, categoria TEXT, tiendas INTEGER, contado INTEGER, cuota INTEGER, gancho TEXT, resumen TEXT, detalle TEXT, pal_nombre TEXT, pal_texto TEXT";
+export const COLUMNAS = "id TEXT PRIMARY KEY, nombre TEXT, categoria TEXT, tiendas INTEGER, contado INTEGER, cuota INTEGER, gancho TEXT, resumen TEXT, detalle TEXT, enlaces TEXT, medida REAL, pal_nombre TEXT, pal_texto TEXT";
 
 // inicio: tabla vacía. lote: filas en JSON, las reparte la base. fin: se cambia todo junto, solo si llegó completo.
 export async function cargarPrecios(env, req, url) {
@@ -28,7 +28,7 @@ export async function cargarPrecios(env, req, url) {
   if (paso === "inicio") {
     await db.batch([db.prepare("DROP TABLE IF EXISTS productos_nuevos"), db.prepare(`CREATE TABLE productos_nuevos (${COLUMNAS}) WITHOUT ROWID`)]);
   } else if (paso === "lote") {
-    const campos = Array.from({ length: 11 }, (_, i) => `json_extract(value, '$[${i}]')`).join(", ");
+    const campos = Array.from({ length: COLUMNAS.split(",").length }, (_, i) => `json_extract(value, '$[${i}]')`).join(", ");
     await db.prepare(`INSERT OR REPLACE INTO productos_nuevos SELECT ${campos} FROM json_each(?)`).bind(await req.text()).run();
   } else if (paso === "fin") {
     const esperadas = +url.searchParams.get("filas");

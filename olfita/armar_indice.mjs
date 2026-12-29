@@ -5,6 +5,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { COLUMNAS } from "./src/precios.js";
+import { medida } from "./src/preguntas.js";
 import { normal, sinUnidades, gs } from "./src/texto.js";
 
 const LARGO_MAX = 3800; // WhatsApp corta en 4.096 caracteres; queda lugar para el saludo y el cierre.
@@ -57,42 +59,43 @@ function pie(ofertas, D, fecha, atrasadas) {
   return `Precios del ${D.fechaLinda(fecha).slice(0, 5)}.${otroDia} Confirmalos en la tienda antes de comprar.`;
 }
 
-// Lo primero que ve quien se registró: la cuota más baja y el contado más barato, con enlace, y tres tiendas más.
-// WhatsApp corta los mensajes largos con "Leer más"; el resto se pide con TODAS.
+// El botón de WhatsApp lleva una sola dirección y hasta 20 letras.
+const enlace = (o) => (o.url ? { t: `Ver en ${o.tiendaNombre}`.length <= 20 ? `Ver en ${o.tiendaNombre}` : "Ir a la tienda", url: o.url } : null);
+
+// Lo que ve quien se registró, en uno o dos mensajes: la cuota más baja y el contado más barato, cada uno con su botón.
 export function resumen(p, D, fecha, atrasadas = {}) {
-  if (p.ofertas.length <= 3 || !p.conStock || !p.cuotaGancho) return detalle(p, D, fecha, atrasadas);
-  const g = p.cuotaGancho, c = p.mejorContado, aviso = (o) => (o.aviso ? ` (${o.aviso.toLowerCase()})` : "");
-  const bloque = (titulo, donde, o) => `${titulo}\n*${donde}*${aviso(o)}${o.url ? "\n" + (donde === o.tiendaNombre ? "" : `${o.tiendaNombre}: `) + o.url : ""}`;
-  // Van juntas solo si es la misma tienda y ninguna otra empata en la cuota ni en el contado.
-  const juntas = g.oferta === c && dondeCuota(p) === c.tiendaNombre && p.dondeContado === c.tiendaNombre;
-  const partes = [`*${p.nombre}*`];
-  if (juntas) partes.push(bloque(`Cuota más baja, con crédito de la tienda: *${g.n} × ${gs(g.monto)}*\nY más barato al contado: *${gs(c.contado)}*`, c.tiendaNombre, c));
-  else partes.push(bloque(`Cuota más baja, con crédito de la tienda: *${g.n} × ${gs(g.monto)}*`, dondeCuota(p), g.oferta), bloque(`Más barato al contado: *${gs(c.contado)}*`, p.dondeContado, c));
-  const otras = p.ofertas.filter((o) => o !== g.oferta && o !== c && !o.sinStock).slice(0, 3);
-  if (otras.length) partes.push("También:\n" + otras.map((o) => `• ${renglon(o, D)}`).join("\n"));
-  const faltan = p.ofertas.length - otras.length - (g.oferta === c ? 1 : 2);
-  if (faltan > 0) partes.push(`Para ver las ${p.ofertas.length} con sus enlaces, respondé *TODAS*.`);
-  partes.push(pie([g.oferta, c, ...otras], D, fecha, atrasadas));
-  return partes.join("\n\n");
+  const g = p.unica ? null : p.cuotaGancho, c = p.conStock && !p.unica ? p.mejorContado : null, aviso = (o) => (o.aviso ? ` (${o.aviso.toLowerCase()})` : "");
+  if (!g && !c) {
+    const o = p.ofertas[0];
+    return [{ texto: detalle(p, D, fecha, atrasadas), ...(p.unica && enlace(o) ? { enlace: enlace(o) } : {}) }];
+  }
+  const cuota = g && `Cuota más baja, con crédito de la tienda: *${g.n} × ${gs(g.monto)}* en *${dondeCuota(p)}*${aviso(g.oferta)}`;
+  const contado = c && `Más barato al contado: *${gs(c.contado)}* en *${p.dondeContado}*${aviso(c)}`;
+  const juntas = g && c && g.oferta === c;
+  const partes = [];
+  if (g && c && !juntas) partes.push({ texto: `*${p.nombre}*\n\n${cuota}`, enlace: enlace(g.oferta) }, { texto: contado, enlace: enlace(c) });
+  else partes.push({ texto: [`*${p.nombre}*`, cuota, contado].filter(Boolean).join("\n\n"), enlace: enlace(c || g.oferta) });
+  const fin = partes.at(-1), otras = p.ofertas.filter((o) => o !== g?.oferta && o !== c && !o.sinStock).slice(0, 3);
+  if (otras.length) fin.texto += "\n\nTambién:\n" + otras.map((o) => `• ${renglon(o, D)}`).join("\n");
+  fin.texto += `\n\nPara ver ${p.ofertas.length === 2 ? "las dos tiendas" : `las ${p.ofertas.length} tiendas`}, respondé *TODAS*.\n\n${pie([g?.oferta, c, ...otras].filter(Boolean), D, fecha, atrasadas)}`;
+  return partes.map((x) => (x.enlace ? x : { texto: x.texto }));
 }
 
-// La comparación completa, ya escrita: solo se manda a quien se registró.
+// La comparación completa, ya escrita: solo se manda a quien se registró. Los enlaces van aparte, como botones.
 export function detalle(p, D, fecha, atrasadas = {}) {
-  const linea = (o, i, conEnlace) => `${i + 1}. ${renglon(o, D)}${conEnlace && o.url ? "\n" + o.url : ""}`;
   const arriba = [`*${p.nombre}*`];
   if (!p.unica && p.cuotaGancho) {
     arriba.push(`Cuota más baja, con crédito de la tienda: ${p.cuotaGancho.n} × ${gs(p.cuotaGancho.monto)} en ${dondeCuota(p)}`);
   }
   if (!p.unica && !p.conStock && !p.cuotaGancho) arriba.push("Por ahora no hay stock en ninguna tienda.");
   else if (!p.unica && p.conStock) arriba.push(`Más barato al contado: ${gs(p.mejorContado.contado)} en ${p.dondeContado}`);
-  const abajo = pie(p.ofertas, D, fecha, atrasadas);
-  const armar = (enlaces) => [arriba.join("\n"), p.ofertas.map((o, i) => linea(o, i, enlaces)).join("\n"), abajo].join("\n\n");
-  const completo = armar(true);
-  if (completo.length <= LARGO_MAX) return completo;
-  const corto = armar(false);
-  if (corto.length > LARGO_MAX) throw new Error(`Comparación demasiado larga: ${p.nombre}`);
-  return corto;
+  const texto = [arriba.join("\n"), p.ofertas.map((o, i) => `${i + 1}. ${renglon(o, D)}`).join("\n"), pie(p.ofertas, D, fecha, atrasadas)].join("\n\n");
+  if (texto.length > LARGO_MAX) throw new Error(`Comparación demasiado larga: ${p.nombre}`);
+  return texto;
 }
+
+// Tienda, precio y dirección de cada oferta, para la lista que se toca en TODAS.
+const enlaces = (p) => p.ofertas.map((o) => [o.tiendaNombre, o.sinStock ? "Sin stock" : o.sinContado ? o.cuota.replace(" x ", " × ") : `${gs(o.contado)} contado`, o.url || ""]);
 
 const palabras = (s) => ` ${sinUnidades(normal(s).split(" ")).join(" ")} `;
 
@@ -103,7 +106,8 @@ const sinTelefono = (s) => s.replace(/(Gs\. \d+\.)(?=\d{3}\.\d{3})/g, "$1\u2060"
 export const armarFilas = ({ D, productos, fecha, atrasadas }) => productos.map((p) => [
   p.id, p.nombre, p.categoria, p.ofertas.length, p.mejorContado.contado ?? null,
   p.cuotaGancho && !p.unica ? p.cuotaGancho.monto : null,
-  gancho(p), sinTelefono(resumen(p, D, fecha, atrasadas)), sinTelefono(detalle(p, D, fecha, atrasadas)), palabras(p.nombre), palabras(p.texto),
+  gancho(p), sinTelefono(JSON.stringify(resumen(p, D, fecha, atrasadas))), sinTelefono(detalle(p, D, fecha, atrasadas)),
+  JSON.stringify(enlaces(p)), medida(p.nombre, p.categoria), palabras(p.nombre), palabras(p.texto),
 ]);
 
 export function armarSQL(datos) {
@@ -111,7 +115,7 @@ export function armarSQL(datos) {
   const filas = armarFilas(datos).map((f) => `(${f.map(t).join(",")})`);
   const sql = [
     "DROP TABLE IF EXISTS productos_nuevos;",
-    "CREATE TABLE productos_nuevos (id TEXT PRIMARY KEY, nombre TEXT, categoria TEXT, tiendas INTEGER, contado INTEGER, cuota INTEGER, gancho TEXT, resumen TEXT, detalle TEXT, pal_nombre TEXT, pal_texto TEXT) WITHOUT ROWID;",
+    `CREATE TABLE productos_nuevos (${COLUMNAS}) WITHOUT ROWID;`,
   ];
   // D1 acepta hasta 100 KB por instrucción.
   let lote = [], largo = 0;

@@ -1,9 +1,10 @@
+import { PREGUNTAS } from "./preguntas.js";
 import { normal, sinUnidades } from "./texto.js";
 
 const RELLENO = new Set((
   "a al algo alguna alguno algun ahi aca and anda ando averiguar ayuda ayudame barata baratas barato baratos bien buen buena buenas buenos busca buscaba buscame buscando buscar buscas busco " +
   "cerca chetek comparame comparar comprar como con conseguir contado cual cuales cuanto cuanta cuantos cuesta cuestan cuota cuotas credito dame de decime del desde dia dias donde el ella en encontrar encuentro es esa ese eso esta estan estaba este esto estoy " +
-  "favor financiado gracias gs guaranies gustaria hasta hay hola interesa la las le lo los mas me mejor menos mensual mensuales mes meses mi mil mis mostrame necesito nuevo nueva o ofertas oferta olfita pagar para pasame por podes podrias porfa precio precios puedo que queria quiero quisiera " +
+  "favor financiado gracias gs guaranies gustaria hasta hay hola interesa la las le lo los mas me mejor menos mensual mensuales mes meses mi mil mis mostrame necesito no nuevo nueva o ofertas oferta olfita pagar para pasame por podes podrias porfa precio precios puedo que queria quiero quisiera " +
   "sale salen saber se ser si sobre su sus tal tarde tardes noche noches te tenes tener tienda tiendas tiene tienen tienes tipo un una unas uno unos vale valen ver vos y ya yo costo costos economica economico economicos economicas acondicionado marca modelo"
 ).split(" "));
 
@@ -17,7 +18,7 @@ const SINONIMOS = {
   samsum: "samsung", samsumg: "samsung", sansung: "samsung", samgsung: "samsung", xaomi: "xiaomi", xiomi: "xiaomi", shaomi: "xiaomi",
   motorolla: "motorola", aifon: "iphone", ifone: "iphone", iphon: "iphone", wirpool: "whirlpool", whirpool: "whirlpool",
 };
-const CATEGORIA = {
+export const CATEGORIA = {
   televisor: "televisores", celular: "celulares", heladera: "heladeras", congelador: "congeladores",
   lavarropas: "lavarropas", aire: "aires", sommier: "sommiers", moto: "motos",
 };
@@ -51,14 +52,16 @@ export function palabras(texto) {
 // Un número o modelo se busca entero ("a1" no es "a17", "50" no es "500"); el resto, como en la web, en cualquier parte.
 const patron = (p) => (/\d$/.test(p) ? `* ${p}[^0-9]*` : /\d/.test(p) ? `* ${p}*` : `*${p}*`);
 
-async function consultar(db, pal, lim) {
+// rango: [desde, hasta] de la medida (litros, pulgadas…) o de la cuota, según la categoría.
+async function consultar(db, pal, lim, rango) {
   const cat = pal.map((p) => CATEGORIA[p]).find(Boolean);
   const intento = async (usarCat) => {
-    const resto = usarCat ? pal.filter((p) => CATEGORIA[p] !== cat) : pal;
+    const resto = usarCat ? pal.filter((p) => CATEGORIA[p] !== cat || p === "aire") : pal;
     const donde = resto.map(() => "pal_texto GLOB ?"), valores = resto.map(patron);
     const puntos = resto.map(() => "(pal_nombre GLOB ?)").join(" + ") || "NULL";
     if (usarCat) { donde.push("categoria = ?"); valores.push(cat); }
     if (lim) { donde.push(`${lim.por} <= ?`); valores.push(lim.monto); }
+    if (rango && cat) { donde.push(`${PREGUNTAS[cat].por || "medida"} BETWEEN ? AND ?`); valores.push(rango[0], rango[1]); }
     const r = await db.prepare(
       `SELECT id, nombre, tiendas, gancho, pal_nombre, COUNT(*) OVER () AS total FROM productos
        WHERE ${donde.join(" AND ")} ORDER BY ${puntos} DESC, tiendas DESC, contado LIMIT 5`,
@@ -66,7 +69,7 @@ async function consultar(db, pal, lim) {
     return r.results;
   };
   const filas = cat ? await intento(true) : [];
-  return filas.length ? filas : intento(false);
+  return filas.length || (rango && cat) ? filas : intento(false);
 }
 
 function resultado(filas, pal, lim, exacto) {
@@ -76,12 +79,21 @@ function resultado(filas, pal, lim, exacto) {
 }
 
 // interpretar: IA gratis, opcional. Solo devuelve palabras para buscar; si falla, se sigue sin ella.
-export async function buscar(db, texto, interpretar) {
+export async function buscar(db, texto, interpretar, rango) {
   const lim = tope(texto), pal = palabras(texto);
   if (!pal.length && !lim) return { filas: [], total: 0, vacio: true };
-  const filas = await consultar(db, pal, lim);
-  if (filas.length) return resultado(filas, pal, lim, true);
-  if (!pal.length) return { filas: [], total: 0, tope: lim };
+  const categoria = pal.map((p) => CATEGORIA[p]).find(Boolean);
+  let filas = await consultar(db, pal, lim, rango);
+  // "heladera de 330 litros": si no hay una justo de esa medida, las que están cerca.
+  const litros = !filas.length && !rango && /litros/.test(PREGUNTAS[categoria]?.unidad) && /(\d{2,3})\s*(?:l|lts?|litros?)\b/i.exec(texto);
+  if (litros) filas = await consultar(db, pal.filter((p) => p !== litros[1] && p !== litros[1] + "l"), lim, [litros[1] * 0.88, litros[1] * 1.12]);
+  if (filas.length) {
+    // Pedido amplio: tipo de producto sin medida, sin modelo y sin monto. Conviene preguntar antes de mostrar.
+    const amplio = categoria && PREGUNTAS[categoria] && !rango && !lim && filas[0].total > 5 && !pal.some((p) => /\d/.test(p));
+    return { ...resultado(filas, pal, lim, true), tema: categoria && { pal: pal.join(" "), rango }, ...(amplio ? { amplio: categoria, pal: pal.join(" ") } : {}) };
+  }
+  if (rango) return { filas: [], total: 0, tope: lim };
+  if (!pal.length || (lim && categoria && pal.length === 1)) return { filas: [], total: 0, tope: lim };
 
   const ia = interpretar ? await interpretar(texto).catch(() => null) : null;
   if (ia?.otro) return { filas: [], total: 0 };
@@ -107,4 +119,7 @@ export async function buscar(db, texto, interpretar) {
   return { filas: [], total: 0, tope: lim };
 }
 
-export const producto = (db, id) => db.prepare("SELECT id, nombre, categoria, tiendas, gancho, resumen, detalle FROM productos WHERE id = ?").bind(id).first();
+export async function producto(db, id) {
+  const p = await db.prepare("SELECT id, nombre, categoria, tiendas, gancho, resumen, detalle, enlaces FROM productos WHERE id = ?").bind(id).first();
+  return p && { ...p, resumen: JSON.parse(p.resumen), enlaces: JSON.parse(p.enlaces) };
+}
