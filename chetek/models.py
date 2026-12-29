@@ -38,7 +38,8 @@ class Oferta:
     imagen: Optional[str] = None
     planes: list[PlanCuotas] = field(default_factory=list)
     nota_cuotas: Optional[str] = None
-    # "outlet", "ultimas" (últimas unidades) o "pedido" (a pedido, no se compra directo): se muestra con su aviso, pero nunca gana (21/12/2026)
+    # "outlet", "ultimas" (últimas unidades) "pedido" (a pedido, no se compra directo), "bloqueado" (celular que viene con SIM lock de la operadora)
+    # o "confirmar" (la tienda publica precios contradictorios del mismo producto): se muestra con su aviso, pero nunca gana (21/12/2026)
     aviso: Optional[str] = None
 
     def __post_init__(self):

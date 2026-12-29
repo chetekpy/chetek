@@ -76,6 +76,8 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
                 if not o:
                     continue
                 o.categoria_tienda = detectar_categoria(o.titulo, None)
+                if tienda == "personal" and o.categoria_tienda == "celulares":
+                    o.aviso = "bloqueado"  # sus términos: vienen con SIM LOCK; el desbloqueo se pide aparte (29/12/2026)
                 if o.categoria_tienda not in categorias:
                     continue
                 yield o

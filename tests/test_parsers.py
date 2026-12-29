@@ -1104,6 +1104,8 @@ def test_claro_lee_el_listado_y_la_memoria_de_la_ficha():
     assert [(p["name"], round(float(p["price"]))) for p in prods] == [("Samsung A18", 2_250_000), ("Motorola G47", 2_376_000)]
     assert all(p["ruta"].startswith("/pdp/") and p["imagen"].startswith("https://") for p in prods)
     assert claro.memoria("<p>Memoria</p> : <b>128 GB</b> <i>128 GB</i> Código: 7") == "128GB"
+    assert claro.precios_contradictorios('"offer_price":{"amount":525599.8,"c":1},"offer_price":{"amount":1331999.9}')
+    assert not claro.precios_contradictorios('"offer_price":{"amount":1188000}')
     assert claro.memoria("Memoria : 128 GB 256 GB Código: 7") is None
 
 
@@ -1118,8 +1120,9 @@ def test_personal_limpia_el_nombre_y_no_trae_planes_ni_pruebas():
     class Falso:
         def get_json(self, url):
             return lote if "C:/1/" in url else []
-    os_ = [o.titulo for o in vtex.recolectar(Falso(), "personal", "https://x", ["celulares"])]
-    assert os_ == ["Celular Samsung Galaxy Z Flip 8 256GB", "Celular Samsung Galaxy S26 256GB"]
+    os_ = list(vtex.recolectar(Falso(), "personal", "https://x", ["celulares"]))
+    assert all(o.aviso == "bloqueado" for o in os_)
+    assert [o.titulo for o in os_] == ["Celular Samsung Galaxy Z Flip 8 256GB", "Celular Samsung Galaxy S26 256GB"]
 
 
 def test_tienda_cargada_a_mano_se_retira_sola():
