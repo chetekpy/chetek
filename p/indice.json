@@ -1424,7 +1424,7 @@
 "nombre": "Aspiradora Midea 14TAR 2L"
 },
 "aspiradora-mondial-turbo-ap15": {
-"fecha": "2026-12-18",
+"fecha": "2026-12-29",
 "nombre": "Aspiradora Mondial Turbo AP15"
 },
 "aspiradora-mondial-turbo-ap15-1l": {
@@ -1464,7 +1464,7 @@
 "nombre": "Aspiradora Nappo NLAH166 2L"
 },
 "aspiradora-nappo-nlah181": {
-"fecha": "2026-12-25",
+"fecha": "2026-12-29",
 "nombre": "Aspiradora Nappo NLAH181"
 },
 "aspiradora-nappo-nlah181-0-8l": {
@@ -7024,7 +7024,7 @@
 "nombre": "Licuadora Electrobras EBNB1000 0,75L"
 },
 "licuadora-electrobras-ebpb350-0-75l": {
-"fecha": "2026-12-22",
+"fecha": "2026-12-29",
 "nombre": "Licuadora Electrobras EBPB350 0,75L"
 },
 "licuadora-electrobras-ebtb70-0-35l": {
@@ -7879,6 +7879,10 @@
 "fecha": "2026-12-29",
 "nombre": "Mixer Britania BMX355P"
 },
+"mixer-britania-bmx355p-1-05l": {
+"fecha": "2026-12-29",
+"nombre": "Mixer Britania BMX355P 1,05L"
+},
 "mixer-britania-bmx400": {
 "fecha": "2026-12-29",
 "nombre": "Mixer Britania BMX400"
@@ -8228,7 +8232,7 @@
 "nombre": "Omeletera Nappo Crepera NEU165"
 },
 "omeletera-nappo-donas-nen344": {
-"fecha": "2026-12-25",
+"fecha": "2026-12-29",
 "nombre": "Omeletera Nappo Donas NEN344"
 },
 "omeletera-nappo-omeletera-neq161": {
@@ -8428,7 +8432,7 @@
 "nombre": "Parlante Aiwa AWSJ216"
 },
 "parlante-aiwa-awss40bt": {
-"fecha": "2026-12-25",
+"fecha": "2026-12-29",
 "nombre": "Parlante Aiwa AWSS40BT"
 },
 "parlante-argom-argsp3110bl": {
@@ -11552,7 +11556,7 @@
 "nombre": "TV Xiaomi 75\" L75MBAPPH"
 },
 "tv-xiaomi-75-l75mcsph": {
-"fecha": "2026-12-25",
+"fecha": "2026-12-29",
 "nombre": "TV Xiaomi 75\" L75MCSPH"
 },
 "tv-xion-19-xiled19i": {
@@ -11659,6 +11663,10 @@
 "fecha": "2026-12-29",
 "nombre": "Ventilador Consumer Axial 30\""
 },
+"ventilador-de-mesa-britania-bvt301-12": {
+"fecha": "2026-12-29",
+"nombre": "Ventilador de mesa Britania BVT301 12\""
+},
 "ventilador-de-mesa-britania-bvt400-16": {
 "fecha": "2026-12-22",
 "nombre": "Ventilador de mesa Britania BVT400 16\""
@@ -11676,7 +11684,7 @@
 "nombre": "Ventilador de mesa FTX Aura Met HBTF1502"
 },
 "ventilador-de-mesa-mondial-vsp30b-12": {
-"fecha": "2026-12-22",
+"fecha": "2026-12-29",
 "nombre": "Ventilador de mesa Mondial VSP30B 12\""
 },
 "ventilador-de-mesa-mondial-vsp40b-16": {
@@ -11852,7 +11860,7 @@
 "nombre": "Ventilador de pie Mega Star Humidificador FAN22"
 },
 "ventilador-de-pie-mondial-vtx40c8p-16": {
-"fecha": "2026-12-22",
+"fecha": "2026-12-29",
 "nombre": "Ventilador de pie Mondial VTX40C8P 16\""
 },
 "ventilador-de-pie-nappo-nvp068-16": {
@@ -12062,6 +12070,14 @@
 "waflera-britania-bwm01a": {
 "fecha": "2026-12-29",
 "nombre": "Waflera Britania BWM01A"
+},
+"waflera-britania-golden": {
+"fecha": "2026-12-29",
+"nombre": "Waflera Britania Golden"
+},
+"waflera-consumer-cmr-wm": {
+"fecha": "2026-12-29",
+"nombre": "Waflera Consumer Cmr Wm"
 },
 "waflera-electrobras-ebwf01": {
 "fecha": "2026-12-29",
