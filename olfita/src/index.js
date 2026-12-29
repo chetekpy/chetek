@@ -4,6 +4,7 @@ import { buscar, corregir, palabras, producto } from "./buscar.js";
 import { responder } from "./charla.js";
 import { interpretar } from "./ia.js";
 import { cargarPrecios } from "./precios.js";
+import { normal } from "./texto.js";
 
 // El plan gratis da 10 ms de proceso por mensaje. Preparar las búsquedas de texto la primera vez lleva unos 5: se hace acá,
 // al arrancar el programa, que tiene su propio límite. No usa internet ni la base.
@@ -81,7 +82,10 @@ function leerMensaje(m) {
   return tocado ? { tipo: "text", texto: tocado.id } : { tipo: m.type, texto: m.text?.body };
 }
 
-async function atender(env, m, ahora, perfil) {
+// Lo que se escribe mientras Olfita "olfatea" y no pide nada: no se contesta, el resultado ya está por llegar.
+const DE_PASO = /^(|si+|ok|okey|dale|bueno|listo|genial|perfecto|hola|gracias|muchas gracias|(te )?espero|ja(ja)*)( olfita)?$/;
+
+async function atender(env, m, ahora, perfil, ultimo = true) {
   const db = env.DB, celular = String(m.from || "").replace(/\D/g, "") || (/^[A-Z]{2}\.[\w.]{1,140}$/.test(m.from_user_id) ? m.from_user_id : "");
   if (!celular || !m.id) return;
   // Meta puede mandar dos veces el mismo mensaje.
@@ -99,10 +103,12 @@ async function atender(env, m, ahora, perfil) {
 
   const otraCharla = !fila || ahora - fila.ultimo >= DIA;
   const persona = { celular, registrada: fila?.registrada, estado: fila?.estado ? JSON.parse(fila.estado) : {}, nombre: fila?.nombre, perfil, nueva: !fila, otraCharla, turno: delDia };
+  const msg = leerMensaje(m);
+  if (persona.estado.hasta > ahora && msg.tipo === "text" && DE_PASO.test(normal(msg.texto))) return;
   const leido = escribiendo(env, m.id);
   const r = delDia === +env.TOPE_PERSONA - 1
     ? { texto: "Por hoy ya olfateamos un montón 🐾 Mañana seguimos. Mientras, podés mirar en https://chetekcompara.com", estado: persona.estado }
-    : await responder(leerMensaje(m), persona, {
+    : await responder(msg, persona, {
       buscar: (t, conIA, rango) => buscar(db, t, conIA ? (x) => interpretar(env, x) : null, rango),
       producto: (id) => producto(db, id),
       contacto: env.CONTACTO === "si",
@@ -112,6 +118,9 @@ async function atender(env, m, ahora, perfil) {
   const siguen = (r.siguen || []).slice(0, Math.max(0, +env.TOPE_MES - usadas - 1)), cuantos = 1 + siguen.length;
   const previo = r.previo && usadas + cuantos + 1 <= +env.TOPE_MES && delDia + cuantos + 1 < +env.TOPE_PERSONA ? r.previo : "";
   const respuestas = cuantos + (previo ? 1 : 0);
+  // Entre 10 y 15 segundos (Stefan, 29/12/2026). Meta ya recibió su "ok", y Cloudflare deja seguir hasta 30 después de contestarle.
+  const pausa = previo && ultimo ? +(env.PAUSA ?? 12000) : 0;
+  if (previo) r.estado = { ...r.estado, hasta: ahora + pausa };
 
   const base = { celular, origen: "olfita-whatsapp" };
   let aviso = null;
@@ -135,17 +144,22 @@ async function atender(env, m, ahora, perfil) {
       ON CONFLICT(mes) DO UPDATE SET respuestas = respuestas + ?4, charlas = charlas + ?2, registros = registros + ?3`)
       .bind(mes, otraCharla ? 1 : 0, r.registrar ? 1 : 0, respuestas),
   ]);
+  // La planilla se anota durante la espera, así entra todo en el tiempo que da Cloudflare.
+  const anotado = pendientes.length ? mandarPendientes(env, celular, pendientes).catch(() => {}) : null;
   try {
     await leido;
     if (previo) {
       await enviar(env, celular, { texto: previo }).catch(() => {});
       await escribiendo(env, m.id);
-      await new Promise((ok) => setTimeout(ok, +(env.PAUSA ?? 1500)));
+      await new Promise((ok) => setTimeout(ok, pausa));
+      // Si en la espera pidió otra cosa, ya se le contestó eso: el resultado viejo no se cruza.
+      const sigue = await db.prepare("SELECT json_extract(estado, '$.hasta') AS hasta FROM personas WHERE celular = ?").bind(celular).first().catch(() => null);
+      if (sigue && sigue.hasta !== ahora + pausa) return;
     }
     await enviar(env, celular, { ...r, texto: previo ? r.texto.replace(/^¡Hola!.*\n\n/, "") : r.texto });
     for (const s of siguen) await enviar(env, celular, s);
   } finally {
-    if (pendientes.length) await mandarPendientes(env, celular, pendientes);
+    await anotado;
   }
 }
 
@@ -173,8 +187,8 @@ export default {
       .filter(([m]) => !["reaction", "system", "unsupported"].includes(m.type));
     if (mensajes.length) {
       ctx.waitUntil((async () => {
-        for (const [m, perfil] of mensajes) {
-          try { await atender(env, m, Date.now(), perfil); } catch (err) { console.error("No se pudo contestar:", err.message); }
+        for (const [i, [m, perfil]] of mensajes.entries()) {
+          try { await atender(env, m, Date.now(), perfil, i === mensajes.length - 1); } catch (err) { console.error("No se pudo contestar:", err.message); }
         }
       })());
     }

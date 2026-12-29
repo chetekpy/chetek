@@ -485,3 +485,28 @@ test("lo que está solo al contado o sin stock no dice crédito, y el aviso de l
   await mandar("si"); await mandar("todas");
   assert.match((await mandar(linea)).texto, /\(precio a confirmar\)/);
 });
+
+test("espera antes del resultado: lo que se dice de paso no la corta y un pedido nuevo no se cruza", async () => {
+  await mandar("heladera whirlpool 403"); env.PAUSA = "250";
+  const dormir = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  let a = mandar("Ana"); await dormir(80);
+  assert.equal(enviados.length, 2); // el nombre y "me voy a olfatear", todavía sin resultado
+  await mandar("ok"); assert.equal(enviados.length, 2);
+  await a; assert.equal(enviados.length, 3); assert.match(cuerpos()[2], /403L/);
+
+  sqlite.exec("DELETE FROM personas"); enviados.length = 0; env.PAUSA = "0";
+  await mandar("heladera whirlpool 403"); env.PAUSA = "250";
+  a = mandar("Ana"); await dormir(80);
+  await mandar("mejor un lavarropas"); await a;
+  assert.equal(enviados.length, 3); assert.match(cuerpos()[2], /kilos de ropa/);
+  // La baja durante la espera también corta el resultado.
+  await mandar("BAJA"); const antes = enviados.length;
+  assert.match(cuerpos()[antes - 1], /no te van a contactar/);
+});
+
+test("quien viene del botón de la página queda registrado una sola vez aunque escriba en la espera", async () => {
+  env.PAUSA = "200";
+  const a = mandar("Hola Olfita, busco Samsung A17 128GB. Acepto la política de privacidad: chetekcompara.com/privacidad", { perfil: "Marta" });
+  await new Promise((ok) => setTimeout(ok, 60)); await mandar("hola"); await a;
+  assert.equal(registros().length, 1); assert.equal(enviados.length, 2); assert.match(cuerpos()[1], /Marta[\s\S]*A17/);
+});
