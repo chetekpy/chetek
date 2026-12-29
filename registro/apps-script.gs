@@ -19,6 +19,11 @@ const COLUMNA_USUARIO = COLUMNAS.length + 1;
 const HOJA_PASOS = "Embudo";
 const COLUMNAS_PASOS = ["Fecha", "Llegó desde", "Entraron", "Abrieron el formulario", "Enviaron el formulario"];
 const PASOS = ["visita", "formulario", "envio"];
+// Hasta dónde llega cada persona en el formulario de /casos, por día y por origen. Se cuenta que escribió, nunca qué escribió.
+const HOJA_CASOS = "Formulario de casos";
+const COLUMNAS_CASOS = ["Fecha", "Llegó desde", "Escribieron el producto", "Escribieron el nombre", "Escribieron el celular", "Tocaron el botón",
+  "Aviso: falta el producto", "Aviso: falta el nombre", "Aviso: revisar el celular", "Aviso: falló la conexión"];
+const PASOS_CASOS = ["caso-producto", "caso-nombre", "caso-celular", "caso-boton", "caso-aviso-producto", "caso-aviso-nombre", "caso-aviso-celular", "caso-aviso-conexion"];
 // Toques al enlace de cada tienda, por día. Números, sin datos de personas. Solo tiendas y categorías conocidas: lo demás
 // se ignora. Al sumar una tienda en chetek/tiendas.py, sumarla también acá (una prueba lo controla).
 const HOJA_SALIDAS = "Salidas";
@@ -86,7 +91,9 @@ function doGet(e) {
 
 // Suma 1 al paso (entró, abrió el formulario, lo envió) en la fila de hoy y de ese origen.
 function contarPaso(p) {
-  const i = PASOS.indexOf(p.paso);
+  const casos = PASOS_CASOS.indexOf(p.paso) >= 0;
+  const pasos = casos ? PASOS_CASOS : PASOS, nombre = casos ? HOJA_CASOS : HOJA_PASOS;
+  const i = pasos.indexOf(p.paso);
   if (i < 0) return respuesta("ignorado");
   const fecha = Utilities.formatDate(new Date(), "America/Asuncion", "yyyy-MM-dd");
   const origen = texto(p.origen, 60) || "directo";
@@ -94,17 +101,17 @@ function contarPaso(p) {
   if (!lock.tryLock(15000)) return respuesta("ocupado");
   try {
     const libro = SpreadsheetApp.openById(PLANILLA_ID);
-    const hoja = libro.getSheetByName(HOJA_PASOS) || libro.insertSheet(HOJA_PASOS, libro.getNumSheets());
+    const hoja = libro.getSheetByName(nombre) || libro.insertSheet(nombre, libro.getNumSheets());
     if (hoja.getLastRow() === 0) {
       hoja.getRange("A:B").setNumberFormat("@"); // texto, para que la fecha no cambie de formato
-      hoja.appendRow(COLUMNAS_PASOS);
+      hoja.appendRow(casos ? COLUMNAS_CASOS : COLUMNAS_PASOS);
       hoja.setFrozenRows(1);
     }
     const n = hoja.getLastRow() - 1;
     const filas = n > 0 ? hoja.getRange(2, 1, n, 2).getValues() : [];
     const j = filas.findIndex((f) => String(f[0]) === fecha && String(f[1]) === origen);
     if (j < 0) {
-      hoja.getRange(n + 2, 1, 1, 5).setValues([[fecha, origen, ...PASOS.map((_, k) => (k === i ? 1 : 0))]]);
+      hoja.getRange(n + 2, 1, 1, 2 + pasos.length).setValues([[fecha, origen, ...pasos.map((_, k) => (k === i ? 1 : 0))]]);
     } else {
       const celda = hoja.getRange(j + 2, 3 + i);
       celda.setValue(Number(celda.getValue()) + 1);

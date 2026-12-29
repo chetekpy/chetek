@@ -214,6 +214,8 @@ Lo que sigue describe cómo funcionaba el agente (`redes-agente.yml`), del 05/12
 - **Tres anuncios con Olfita y Lupi:** celular y heladera (video con voz y música original) y lavarropas (imagen). Cada uno abre la página de su producto.
 - **Cómo se mide:** por el origen del registro en la planilla (`ads-celular`, `ads-heladera`, `ads-lavarropas`). La web no tiene píxel de Meta.
 - **Dónde se pierde la gente:** pestaña "Embudo" de la planilla: por día y por origen, cuántos entraron, abrieron el formulario y lo enviaron (sin datos personales; no cuenta a quien ya está registrado). "Entraron" suma solo si la persona toca, desliza o escribe, o tiene la página a la vista 5 segundos; no cuenta robots conocidos. Los números anteriores a este cambio (10/12/2026) incluyen cargas de un instante y no se comparan con los nuevos.
+- **Formulario de /casos:** pestaña "Formulario de casos" de la planilla: por día y por origen, cuántos escribieron producto, nombre y
+  celular, cuántos tocaron el botón y qué aviso les salió. No guarda lo que escriben. Cada paso cuenta una vez por pestaña.
 - **Toques al enlace de cada tienda:** pestaña "Salidas" de la planilla: por día, tienda y categoría, cuántas veces se tocó su
   enlace y si ahí tenía la cuota o el contado más bajo (una vez por producto y tienda en cada visita; en los productos de una
   sola tienda, las dos van en "No"). Sin producto, origen ni datos de la persona. Son toques: no personas ni ventas. La planilla
