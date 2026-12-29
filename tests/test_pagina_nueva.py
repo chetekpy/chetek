@@ -108,8 +108,14 @@ def test_detras_de_la_revelacion_no_asoma_la_pagina():
 def test_la_cantidad_de_tiendas_y_sus_nombres_son_los_que_se_leen():
     from chetek.tiendas import TIENDAS
     nombres = {t["nombre"] for t in TIENDAS.values()}
-    for pagina in ("index.html", "visto.html"):
+    for pagina in ("index.html", "visto.html", "casos.html"):
         html = (WEB / pagina).read_text(encoding="utf-8")
         lista = re.split(r", | y ", re.search(r"Comparamos: (.*?)\.</?", html).group(1))
         assert set(lista) == nombres and lista == sorted(lista, key=lambda n: n.lower().replace("é", "e").replace("ñ", "n"))
         assert f"los precios de {len(nombres)} tiendas" in html
+    # Ninguna página (tampoco /olfita/) puede quedar con otro número: lo pone herramientas/version_web.py
+    from herramientas.version_web import con_tiendas, paginas
+    for f in paginas():
+        html = f.read_text(encoding="utf-8")
+        assert con_tiendas(html, list(nombres)) == html, f"{f.name}: correr herramientas/version_web.py"
+    assert con_tiendas("Comparamos 28 tiendas de Paraguay", ["A", "B"]) == "Comparamos 2 tiendas de Paraguay"
