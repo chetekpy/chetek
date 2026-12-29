@@ -40,5 +40,7 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
     if "celulares" not in categorias:
         return
     for p in datos["productos"][:limite]:
-        yield Oferta(tienda=tienda, sku_tienda=p["id"], titulo=p["titulo"], url=p.get("url") or base, precio_contado=p["contado"],
+        # Sin contado publicado no se inventa uno: adentro va el total de las cuotas, y al escribir los reportes queda vacío.
+        yield Oferta(tienda=tienda, sku_tienda=p["id"], titulo=p["titulo"], url=p.get("url") or base, precio_contado=p.get("contado") or p["cuotas"][0] * p["cuotas"][1],
+                     aviso=None if p.get("contado") else "sincontado",
                      marca=p.get("marca"), categoria_tienda="celulares", planes=[PlanCuotas(*p["cuotas"])] if p.get("cuotas") else [])

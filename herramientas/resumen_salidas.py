@@ -50,7 +50,7 @@ def comparaciones(texto: str) -> dict[str, Counter]:
         grupos[f["grupo"]].append(f)
     c: dict[str, Counter] = defaultdict(Counter)
     for filas in grupos.values():
-        con_stock = [f for f in filas if f["en_stock"] != "0"]
+        con_stock = [f for f in filas if f["en_stock"] != "0" and f["contado"]]
         valen = [f for f in con_stock if not f["aviso"]] or con_stock
         contado = min((int(f["contado"]) for f in valen), default=None)
         mas_baja = min((q[1] for f in valen if (q := cuota(f))), default=None)

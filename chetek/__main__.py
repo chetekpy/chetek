@@ -101,7 +101,7 @@ def exportar(args) -> None:
         w.writerow(["tienda", "sku_tienda", "titulo", "marca", "contado", "precio_lista", "en_stock", "planes", "url"])
         for o in sorted(ofertas, key=lambda o: (o.tienda, o.sku_tienda)):
             planes = " ".join(f"{p.n_cuotas}x{p.monto_cuota}" for p in sorted(o.planes, key=lambda p: p.n_cuotas))
-            w.writerow([o.tienda, o.sku_tienda, o.titulo, o.marca or "", o.precio_contado, o.precio_lista or "",
+            w.writerow([o.tienda, o.sku_tienda, o.titulo, o.marca or "", "" if o.sin_contado else o.precio_contado, o.precio_lista or "",
                         "" if o.en_stock is None else int(o.en_stock), planes, o.url])
     print(f"{len(ofertas)} ofertas -> {ruta}")
 

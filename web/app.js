@@ -8,7 +8,7 @@
       const doc = new DOMParser().parseFromString(await (await fetch("/index.html")).text(), "text/html"), de = (id) => doc.getElementById(id);
       if (!de("caso")) throw new Error("sin portada");
       const viejo = document.querySelector('link[href$="estilo.css"]');
-      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=952b483d" });
+      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=f1d66ebf" });
       await new Promise((listo) => { css.onload = css.onerror = listo; document.head.append(css); });
       if (viejo) viejo.remove();
       const barra = document.createElement("div"), main = document.createElement("main"), hero = de("hero");
@@ -21,9 +21,9 @@
     } catch { return; } // queda la página vieja, con su precio y sus enlaces
   }
   // El navegador guarda los archivos 4 horas: en una página p/<slug>/ hecha antes puede venir un datos.js viejo.
-  const VERSION = "952b483d"; // la pone herramientas/version_web.py
+  const VERSION = "f1d66ebf"; // la pone herramientas/version_web.py
   if (!window.ChetekDatos || ChetekDatos.version !== VERSION) await new Promise((listo) => {
-    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=952b483d", onload: listo, onerror: listo }));
+    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=f1d66ebf", onload: listo, onerror: listo }));
   });
   const D = window.ChetekDatos, CFG = window.CHETEK || {};
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -255,7 +255,7 @@
     if (p.unica && !reg) return caja("Cuota más baja", "Gs. " + tapa(130), "", tapa(120), " b") + contado;
     if (g) {
       const deAnuncio = DESDE_ANUNCIO && p === FIJO;
-      const iguales = lista(p.ofertas.filter((o) => o.vale && montoCuota(o) === g.monto && +nCuotas(o) === g.n).map((o) => o.tiendaNombre));
+      const iguales = lista(p.ofertas.filter((o) => o.valeCuota && montoCuota(o) === g.monto && +nCuotas(o) === g.n).map((o) => o.tiendaNombre));
       // Con tarjeta puede haber una con menor total: va como dato aparte, y la tienda solo con registro.
       const aparte = reg && m && m.conTarjeta ? `${conTarjeta(m)} en ${esc(m.tiendaNombre)}` : "";
       return caja("Cuota más baja", D.gs(g.monto), `por mes, ${g.n} cuotas. <span class="nb">Total ${D.gs(g.total)}</span><br>Con crédito de la tienda`,
@@ -268,22 +268,22 @@
 
   // En qué gana esa oferta. Con una sola tienda no hay comparación: no gana nadie.
   function gana(p, o) {
-    if (p.unica || !o.vale) return { cuota: false, contado: false };
-    return { cuota: !!p.cuotaGancho && montoCuota(o) === p.cuotaGancho.monto, contado: o.contado === p.mejorContado.contado };
+    if (p.unica || !o.valeCuota) return { cuota: false, contado: false };
+    return { cuota: !!p.cuotaGancho && montoCuota(o) === p.cuotaGancho.monto, contado: o.vale && o.contado === p.mejorContado.contado };
   }
 
   function tabla(p) {
     // Resaltado: el contado y la cuota más bajos. Sin stock, outlet y últimas unidades no ganan, y lo dicen.
-    const montos = p.ofertas.filter((o) => o.vale).map(montoCuota).filter((x) => x != null);
+    const montos = p.ofertas.filter((o) => o.valeCuota).map(montoCuota).filter((x) => x != null);
     const minC = montos.length ? Math.min(...montos) : null;
     const marca = (gana, txt) => (gana ? `<mark>${txt}</mark>` : txt);
     return "<tr><th>Tienda</th><th>Al contado</th><th>Por mes</th></tr>" + p.ofertas.map((o, i) => {
       const aviso = o.sinStock ? "Sin stock" : o.aviso;
       const cuota = o.conTarjeta ? `<small>${nCuotas(o)} cuotas<br>con tarjeta${o.bancos ? " " + esc(D.listaO(o.bancos)) : ""}</small>`
-        : montoCuota(o) != null ? marca(o.vale && montoCuota(o) === minC, num(montoCuota(o))) + `<small>${nCuotas(o)} cuotas</small>` : "<small>Sin cuotas</small>";
-      const gana = o.vale && (minC != null && eligio(p) !== "contado" ? montoCuota(o) === minC : o.contado === p.mejorContado.contado);
+        : montoCuota(o) != null ? marca(o.valeCuota && montoCuota(o) === minC, num(montoCuota(o))) + `<small>${nCuotas(o)} cuotas</small>` : "<small>Sin cuotas</small>";
+      const gana = minC != null && eligio(p) !== "contado" ? o.valeCuota && montoCuota(o) === minC : o.vale && o.contado === p.mejorContado.contado;
       return `<tr${gana ? ' class="baja"' : ""}><td><a href="${esc(o.url)}" data-i="${i}" target="_blank" rel="noopener nofollow">${esc(o.tiendaNombre)}</a>${aviso ? `<small><b>${esc(aviso)}</b></small>` : ""}</td>
-        <td>${marca(o.vale && o.contado === p.mejorContado.contado, num(o.contado))}</td><td>${cuota}</td></tr>`;
+        <td>${marca(o.vale && o.contado === p.mejorContado.contado, o.sinContado ? "<small>No publica</small>" : num(o.contado))}</td><td>${cuota}</td></tr>`;
     }).join("");
   }
 
@@ -297,7 +297,7 @@
   const eligio = (p) => ELEGIDO.get(p.id) || DESTAPADOS.get(p.nombre) || undefined;
   const deAnuncio = (p) => DESDE_ANUNCIO && p === FIJO && !!p.cuotaGancho;
   const sePregunta = (p) => p.conStock && !!p.cuotaGancho && !deAnuncio(p);
-  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=952b483d").then((m) => (CASO = m)).catch(() => (trayendo = null)));
+  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=f1d66ebf").then((m) => (CASO = m)).catch(() => (trayendo = null)));
   function abrirCaso(p, directo, corta) {
     return !!CASO && CASO.abrir({
       p, directo, corta, fecha: fechaPrecios ? D.fechaLinda(fechaPrecios) : "", enlace: (CFG.SITIO_URL || location.origin) + enlace(p, "caso"),

@@ -87,7 +87,7 @@
         total: num(r.total_financiado), recargo: num(r.recargo_pct), url: r.url,
         tieneCuotas: num(r.total_financiado) != null,
         conTarjeta: r.tipo_cuotas === "tarjeta", bancos: r.bancos_cuotas || "", imagen: SIN_FOTO.test(r.imagen || "") ? "" : r.imagen || "",
-        sinStock: r.en_stock === "0", aviso: AVISOS[r.aviso] || "",
+        sinStock: r.en_stock === "0", aviso: AVISOS[r.aviso] || "", sinContado: r.contado === "",
       });
     }
     const prods = [];
@@ -96,14 +96,17 @@
       // Las tiendas sin stock van al final de la tabla, con su aviso: no ganan ni agrandan la diferencia (23/12). Si la
       // tienda no informa el stock (campo vacío), cuenta como disponible.
       // Outlet y últimas unidades tampoco ganan, salvo que no haya otra en stock.
-      const puesto = (o) => (o.sinStock ? 2 : o.aviso ? 1 : 0);
+      const puesto = (o) => (o.sinContado ? 3 : o.sinStock ? 2 : o.aviso ? 1 : 0);
       g.ofertas.sort((a, b) => puesto(a) - puesto(b) || a.contado - b.contado);
       const comunes = g.ofertas.filter((o) => !puesto(o));
-      const conStock = comunes.length ? comunes : g.ofertas.filter((o) => !o.sinStock);
+      const conStock = comunes.length ? comunes : g.ofertas.filter((o) => !o.sinStock && !o.sinContado);
       for (const o of g.ofertas) o.vale = conStock.includes(o);
+      // La que publica solo las cuotas (Tigo, 29/12) compite por la cuota, no por el contado.
+      for (const o of g.ofertas) o.valeCuota = o.vale || (o.sinContado && !o.sinStock && !o.aviso);
+      const conCuota = g.ofertas.filter((o) => o.valeCuota);
       g.conStock = conStock.length > 0;
       const valen = g.conStock ? conStock : g.ofertas;
-      const conCuotas = valen.filter((o) => o.tieneCuotas).sort((a, b) => a.total - b.total);
+      const conCuotas = (conCuota.length ? conCuota : valen).filter((o) => o.tieneCuotas).sort((a, b) => a.total - b.total);
       g.mejorContado = g.ofertas[0];
       g.peorContado = g.conStock ? conStock[conStock.length - 1] : g.mejorContado;
       g.nConStock = conStock.length;
@@ -115,7 +118,7 @@
       // Gancho en cuotas (04/12: en Paraguay importa la cuota): la cuota mensual más baja con crédito de la tienda
       // (sin tarjeta de banco), en stock. Se muestra sin decir en qué tienda; es la misma que muestran las redes.
       g.cuotaGancho = null;
-      for (const o of conStock) {
+      for (const o of conCuota) {
         if (o.conTarjeta || !o.cuota) continue;
         const m = /(\d+)\s*x\s*Gs\.?\s*([\d.]+)/i.exec(o.cuota);
         if (!m) continue;
@@ -199,5 +202,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { version: "952b483d", cargar, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { version: "f1d66ebf", cargar, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();

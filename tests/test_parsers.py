@@ -1132,4 +1132,19 @@ def test_tienda_cargada_a_mano_se_retira_sola():
     assert a_mano.vigente("2026-12-29", date(2026, 12, 29)) and a_mano.vigente("2026-12-29", date(2027, 1, 1))
     assert not a_mano.vigente("2026-12-29", date(2027, 1, 5))
     assert a_mano.fecha("tigo") and a_mano.fecha("bristol") is None
-    assert all(p["contado"] > 0 and "GB" in p["titulo"] for p in a_mano.cargar("tigo")["productos"])
+    assert all("GB" in p["titulo"] and p["cuotas"] for p in a_mano.cargar("tigo")["productos"])
+
+
+def test_tienda_a_mano_sin_contado_no_inventa_uno(tmp_path, monkeypatch):
+    import csv
+    from chetek.collectors import a_mano
+    from chetek.match import Grupo
+    from chetek.report import escribir_csv, exclusivas
+    monkeypatch.setattr(a_mano, "vigente", lambda f: True)
+    os_ = {o.sku_tienda: o for o in a_mano.recolectar(None, "tigo", "https://x", ["celulares"])}
+    assert os_["redmi-17"].aviso == "sincontado" and os_["honor-x5c-plus-256"].aviso is None
+    g = Grupo("g", "celulares", "X", [os_["moto-g17-256"]])
+    escribir_csv([g], tmp_path / "c.csv")
+    f = next(csv.DictReader(open(tmp_path / "c.csv", encoding="utf-8")))
+    assert (f["contado"], f["recargo_pct"], f["plan_cuota_mas_baja"]) == ("", "", "24 x Gs. 80.000")  # nunca un contado inventado
+    assert exclusivas([g]) == []

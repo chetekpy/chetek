@@ -39,12 +39,18 @@ class Oferta:
     planes: list[PlanCuotas] = field(default_factory=list)
     nota_cuotas: Optional[str] = None
     # "outlet", "ultimas" (últimas unidades) "pedido" (a pedido, no se compra directo), "bloqueado" (celular que viene con SIM lock de la operadora)
-    # o "confirmar" (la tienda publica precios contradictorios del mismo producto): se muestra con su aviso, pero nunca gana (21/12/2026)
+    # o "confirmar" (la tienda publica precios contradictorios del mismo producto),
+    # o "sincontado" (solo publica cuotas: compite por la cuota, no por el contado): se muestra con su aviso, pero nunca gana (21/12/2026)
     aviso: Optional[str] = None
 
     def __post_init__(self):
         if not self.aviso:  # hay tiendas que lo ponen en el nombre ("SILLA FIJA ... OUTLET")
             self.aviso = "outlet" if _OUTLET_RE.search(self.titulo or "") else "ultimas" if _ULTIMAS_RE.search(self.titulo or "") else None
+
+    @property
+    def sin_contado(self) -> bool:
+        """La tienda publica solo las cuotas: precio_contado es el total financiado y no se muestra (Tigo, 29/12/2026)."""
+        return self.aviso == "sincontado"
 
     def plan(self, n: int) -> Optional[PlanCuotas]:
         return next((p for p in self.planes if p.n_cuotas == n), None)

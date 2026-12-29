@@ -52,8 +52,9 @@ def _productos(reporte: Path) -> dict[str, dict]:
         p = prods.setdefault(r["producto"], {"nombre": r["producto"], "categoria": r["categoria"],
                                              "tiendas": set(), "precios": [], "imagen": "", "cuota": None})
         p["tiendas"].add(r["tienda"])
-        if r.get("en_stock") != "0" and (not r.get("aviso") or r["producto"] not in comunes):
-            p["precios"].append(int(float(r["contado"])))
+        if r.get("en_stock") != "0" and (r.get("aviso") in ("", None, "sincontado") or r["producto"] not in comunes):
+            if r["contado"]:  # vacío: la tienda publica solo las cuotas
+                p["precios"].append(int(float(r["contado"])))
             q = cuota(r)
             if q and (not p["cuota"] or q[::-1] < p["cuota"][::-1]):
                 p["cuota"] = q
