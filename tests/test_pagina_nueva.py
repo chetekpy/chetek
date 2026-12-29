@@ -111,5 +111,5 @@ def test_la_cantidad_de_tiendas_y_sus_nombres_son_los_que_se_leen():
     for pagina in ("index.html", "visto.html"):
         html = (WEB / pagina).read_text(encoding="utf-8")
         lista = re.split(r", | y ", re.search(r"Comparamos: (.*?)\.</?", html).group(1))
-        assert set(lista) == nombres and lista == sorted(lista, key=lambda n: n.replace("é", "e").replace("ñ", "n"))
+        assert set(lista) == nombres and lista == sorted(lista, key=lambda n: n.lower().replace("é", "e").replace("ñ", "n"))
         assert f"los precios de {len(nombres)} tiendas" in html

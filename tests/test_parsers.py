@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 from chetek.collectors import fenicio, porta, shopify, universo
@@ -921,3 +922,66 @@ def test_nissei_categorias_nuevas_no_cuelan_otras_cosas():
         ("Panel de Control Sonoff NSPanel Pro", "audio", "otros"),
     ]:
         assert atributos(titulo, None, tienda).categoria == esperada, titulo
+
+
+def test_electrostock():
+    from chetek.collectors import electrostock as es
+    url = "https://electrostock.com.py/producto/9263d7b3-televisor-smart-lg-43-43ur7800psb-led-uhd"
+    ficha = (FX / "electrostock_producto.html").read_text(encoding="utf-8")
+    o = es.parsear_producto(ficha, "electrostock", url, es.categoria(url))
+    # el contado es el de la caja "CONTADO"; el tachado es el anterior
+    assert (o.sku_tienda, o.precio_contado, o.precio_lista, o.categoria_tienda) == ("12323", 2_000_000, 2_379_294, "televisores")
+    assert [p.n_cuotas for p in o.planes][:2] == [2, 3] and o.plan(2).monto_cuota == 1_321_850
+    assert o.imagen.startswith("https://electrostock.com.py/assets/")
+    assert es.parsear_producto("<html></html>", "electrostock", url) is None
+    # a pedido: trae precio pero no botón de compra; el de los recomendados de abajo no cuenta
+    ficha = (FX / "electrostock_a_pedido.html").read_text(encoding="utf-8")
+    o = es.parsear_producto(ficha, "electrostock", url.replace("televisor", "sofa"), "muebles")
+    assert (o.precio_contado, o.aviso, o.planes) == (3_067_155, "pedido", [])
+    assert es.parsear_producto(ficha.replace("3.067.155", ""), "electrostock", url, "muebles") is None
+
+
+def test_electrostock_solo_abre_nuestras_categorias_del_sitemap():
+    from chetek.collectors import electrostock as es
+    base = "https://electrostock.com.py"
+    nombres = ["apple-iphone-16-128gb-black", "juego-completo-sommier-parana-spring-160x200", "taladro-bosch-gsb13re-750w",
+               "secador-gama-diamond", "juego-de-ollas-7-pzas"]
+    urls = [f"{base}/producto/0a1b2c3d-{n}" for n in nombres] + [base + "/nosotros"]
+    assert [es.categoria(u) for u in urls] == ["celulares", "sommiers", None, None, None, None]
+
+    class Falso:
+        pedidos = []
+        def get(self, url):
+            self.pedidos.append(url)
+            return "".join(f"<loc>{u}</loc>" for u in urls) if url.endswith("sitemap.xml") else ""
+
+    c = Falso()
+    assert list(es.recolectar(c, "electrostock", base, ["celulares"])) == []
+    assert c.pedidos == [base + "/sitemap.xml", urls[0]]  # nunca /ajax_..., que robots.txt no permite
+
+
+def test_tecnostore():
+    import json
+    from chetek.collectors import woocommerce
+    datos = json.loads((FX / "tecnostore_productos.json").read_text(encoding="utf-8"))
+
+    class Falso:
+        def get_json(self, url):
+            return datos.get(re.search(r"category=(\d+)", url).group(1), [])
+
+    os_ = {o.titulo: o for o in woocommerce.recolectar(Falso(), "tecnostore", "https://tecnostore.com.py/v2", ["celulares", "audio"])}
+    # sin seminuevos, borrados ni microfonos; el soundbar que la tienda puso entre los celulares sale como audio
+    assert set(os_) == {"SAMSUNG A17 4/128GB NEGRO SM-A175F", "IPHONE 17 256GB NEGRO", "PARLANTE JBL XTREME 5 AZUL",
+                        "AURICULAR JBL TUNE 730BT BLANCO", "SOUNDBAR XIAOMI PRO 2.0 MDZ-40"}
+    a17 = os_["SAMSUNG A17 4/128GB NEGRO SM-A175F"]
+    assert (a17.precio_contado, a17.en_stock, a17.planes, a17.categoria_tienda) == (1_265_000, True, [], "celulares")
+    assert os_["SOUNDBAR XIAOMI PRO 2.0 MDZ-40"].categoria_tienda == "audio"
+
+
+def test_colores_que_no_son_otro_modelo():
+    def juntos(a, b):
+        return len(agrupar([Oferta("nissei", "1", a, "u", 1, categoria_tienda="celulares"),
+                            Oferta("tecnostore", "2", b, "u", 2, categoria_tienda="celulares")])) == 1
+    assert juntos("Samsung Galaxy S26 5G Dual 256 GB - Azul Cielo", "SAMSUNG S26 5G 12/256GB NEGRO")
+    assert juntos("Apple iPhone 18 Pro eSIM 256GB", "IPHONE 18 PRO 256GB BURGUNDY ESIM")
+    assert not juntos("Apple iPhone 18 Pro eSIM 256GB", "IPHONE 18 PRO MAX 256GB AZUL GLACIAR ESIM")
