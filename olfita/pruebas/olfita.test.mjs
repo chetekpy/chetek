@@ -58,8 +58,8 @@ beforeEach(() => {
   };
 });
 
-async function mandar(texto, { de = YO, id = `m${++n}`, toca, tipo = toca ? "interactive" : "text", firma, perfil = "🌸" } = {}) {
-  const cuerpo = JSON.stringify({ entry: [{ changes: [{ value: { metadata: { phone_number_id: "1" }, messages: [{ ...(de.includes(".") ? { from_user_id: de } : { from: de }), id, type: tipo, ...(toca ? { interactive: toca } : tipo === "text" ? { text: { body: texto } } : {}) }], contacts: [{ profile: { name: perfil } }] } }] }] });
+async function mandar(texto, { de = YO, id = `m${++n}`, toca, tipo = toca ? "interactive" : "text", firma, perfil = "🌸", hora } = {}) {
+  const cuerpo = JSON.stringify({ entry: [{ changes: [{ value: { metadata: { phone_number_id: "1" }, messages: [{ ...(de.includes(".") ? { from_user_id: de } : { from: de }), id, type: tipo, ...(hora ? { timestamp: String(hora) } : {}), ...(toca ? { interactive: toca } : tipo === "text" ? { text: { body: texto } } : {}) }], contacts: [{ profile: { name: perfil } }] } }] }] });
   const tareas = [];
   const r = await olfita.fetch(new Request("https://o.test/whatsapp", { method: "POST", body: cuerpo, headers: { "x-hub-signature-256": firma ?? "sha256=" + createHmac("sha256", SECRETO).update(cuerpo).digest("hex") } }), env, { waitUntil: (p) => tareas.push(p) });
   await Promise.all(tareas);
@@ -520,6 +520,33 @@ test("espera antes del resultado: lo que se dice de paso no la corta y un pedido
   // La baja durante la espera también corta el resultado.
   await mandar("BAJA"); const antes = enviados.length;
   assert.match(cuerpos()[antes - 1], /no te va a contactar/);
+});
+
+test("después del resultado, una pregunta sobre ese producto no sale a buscar otra cosa", async () => {
+  const de = "595971000044"; await mandar("hola, soy Marta y busco samsung a17 128gb", { de }); await mandar("si", { de });
+  const id = () => JSON.parse(sqlite.prepare("SELECT estado FROM personas WHERE celular = ?").get(de).estado).id, era = id(); assert.ok(era);
+  for (const t of ["Requisitos", "¿Qué requisitos piden?", "sin entrada", "quiero más información", "me pasas la dirección", "tienen en stock?", "otro color"]) assert.match((await mandar(t, { de })).texto, /Preguntale a la tienda/, t);
+  for (const t of ["¿Cuánto es la cuota?", "y al contado cuánto es", "en efectivo", "a cuántas cuotas", "Precio?", "qué tiendas"]) assert.match((await mandar(t, { de })).texto, /A17/i, t);
+  assert.equal(id(), era);
+  // Si nombra otra cosa, sí la busca.
+  assert.match((await mandar("heladera", { de })).texto, /heladera/); assert.match((await mandar("a17 en cuotas", { de })).texto, /A17/i);
+});
+
+test("dos mensajes seguidos: el segundo no pasa por nombre, porque salió antes de la pregunta", async () => {
+  const de = "595971000041", s = () => Math.floor(Date.now() / 1000), nombre = () => sqlite.prepare("SELECT estado FROM personas WHERE celular = ?").get(de);
+  await mandar("busco samsung a17 128gb", { de, hora: s() });
+  const van = enviados.length;
+  await mandar("requisitos", { de, hora: s() }); assert.equal(enviados.length, van);
+  assert.ok(JSON.parse(nombre().estado).caso);
+  // Si en cambio dice quién es, vale aunque llegue enseguida.
+  assert.match((await mandar("soy Marta", { de, hora: s() })).texto, /Marta/);
+  const otro = "595971000042";
+  await mandar("busco samsung a17 128gb", { de: otro, hora: s() });
+  assert.match((await mandar("Marta", { de: otro, hora: s() + 5 })).texto, /Marta/);
+  // Si el segundo es otro producto, cambia el caso.
+  const mas = "595971000043";
+  await mandar("busco samsung a17 128gb", { de: mas, hora: s() });
+  assert.match((await mandar("heladera whirlpool", { de: mas, hora: s() })).texto, /Cambio el caso/);
 });
 
 test("quien viene del botón de la página queda registrado una sola vez aunque escriba en la espera", async () => {

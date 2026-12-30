@@ -111,6 +111,8 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
   if (llega.origen) msg.texto = llega.texto;
   msg.llega = !!llega.origen;
   msg.lista = pideLista(llega.origen, normal(msg.texto));
+  // WhatsApp da la hora en segundos: hasta dos después de la pregunta nadie alcanzó a leerla y contestar.
+  msg.temprano = !msg.tocado && +m.timestamp * 1000 <= persona.estado.caso?.desde + 1000;
   const origen = fila?.origen || llega.origen || null; // vale el primero: de dónde conoció a Olfita
   if (persona.estado.hasta > ahora && msg.tipo === "text" && DE_PASO.test(normal(msg.texto))) return anotar(env, celular, [{ id: m.id, fecha: ahora, quien: "persona", msg: { ...msg, texto: dicho } }]);
   const leido = escribiendo(env, m.id), eb = ventas(env.ELECTROBAN_WSP, db);
@@ -124,6 +126,9 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
       contacto: env.CONTACTO === "si",
       ventas: eb,
     });
+
+  if (r.callado) return void await Promise.all([leido, anotar(env, celular, [{ id: m.id, fecha: ahora, quien: "persona", msg: { ...msg, texto: dicho } }])]);
+  if (r.estado?.caso && !r.estado.caso.desde) r.estado.caso.desde = ahora;
 
   // "Me voy a olfatear…" va antes del resultado, si queda lugar en los topes.
   const siguen = (r.siguen || []).slice(0, Math.max(0, +env.TOPE_MES - usadas - 1)), cuantos = 1 + siguen.length;
