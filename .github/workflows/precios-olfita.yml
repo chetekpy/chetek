@@ -1,0 +1,33 @@
+# Después de cada recolección (o de "rehacer"), le pasa a Olfita los mismos precios que muestra la página.
+# No usa claves: GitHub firma el pedido y Olfita comprueba la firma (olfita/src/precios.js).
+name: Precios de Olfita
+
+on:
+  workflow_run:
+    workflows: ["Recolección semanal"]
+    types: [completed]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: precios-olfita
+  cancel-in-progress: false
+
+jobs:
+  cargar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Traer los precios publicados
+        run: |
+          git fetch --depth 1 origin datos
+          mkdir -p datos-olfita
+          for f in comparacion.csv exclusivas.csv info.json; do git show "FETCH_HEAD:reporte/$f" > "datos-olfita/$f"; done
+      - run: node olfita/subir_precios.mjs datos-olfita https://olfita.chetekpy.workers.dev

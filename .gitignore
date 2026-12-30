@@ -7,4 +7,8 @@ reporte/
 .venv/
 .superpowers/
 data/tupi-precios.csv
+datos-prueba/
+olfita/.wrangler/
+olfita/indice.sql
+olfita/.dev.vars
 data/megaelectronicos-precios.csv

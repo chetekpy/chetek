@@ -1,0 +1,29 @@
+# "Escribile a Olfita" en Cloudflare, plan GRATIS (no pasar al pago: decisión del 21/12/2026).
+# Claves (nunca acá, el repositorio es público): META_TOKEN, META_APP_SECRET y META_VERIFICACION, con `wrangler secret put`.
+name = "olfita"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+META_VERSION = "v27.0"
+META_NUMERO_ID = "FALTA"
+MODELO_IA = "@cf/meta/llama-3.1-8b-instruct-fp8-fast"
+REGISTRO_URL = "FALTA"
+POLITICA = "FALTA"
+CONTACTO = "no"  # "si" recién cuando esté definido quién llama a la persona que lo pide
+ELECTROBAN_WSP = ""  # WhatsApp de ventas de Electroban, con 595. Vacío: su enlace abre la tienda, como las demás
+GUARDAR_CHARLAS = "no"  # "si" recién con la política que lo cuenta ya publicada
+TOPE_MES = "1000"
+TOPE_BOTON = "900"
+TOPE_PERSONA = "20"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "olfita"
+database_id = "FALTA"
+
+[ai]
+binding = "AI"
+
+[triggers]
+crons = ["0 9 * * *"]
