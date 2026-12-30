@@ -525,7 +525,7 @@ test("espera antes del resultado: lo que se dice de paso no la corta y un pedido
 test("después del resultado, una pregunta sobre ese producto no sale a buscar otra cosa", async () => {
   const de = "595971000044"; await mandar("hola, soy Marta y busco samsung a17 128gb", { de }); await mandar("si", { de });
   const id = () => JSON.parse(sqlite.prepare("SELECT estado FROM personas WHERE celular = ?").get(de).estado).id, era = id(); assert.ok(era);
-  for (const t of ["Requisitos", "¿Qué requisitos piden?", "Pero toleran inforcom", "aceptan con informconf?", "estoy en Informconf", "y si soy morosa"]) assert.match((await mandar(t, { de })).texto, /Los requisitos del crédito los pone cada tienda/, t);
+  for (const t of ["Requisitos", "¿Qué requisitos piden?", "Pero toleran inforcom", "aceptan con informconf?", "estoy en Informconf", "y si soy morosa"]) assert.match((await mandar(t, { de })).texto, /^Yo no vendo, comparo precios de más de 40 tiendas\. Los requisitos del crédito los pone cada tienda/, t);
   for (const t of ["sin entrada", "quiero más información", "me pasas la dirección", "tienen en stock?", "otro color"]) assert.match((await mandar(t, { de })).texto, /Preguntale a la tienda/, t);
   sqlite.exec("UPDATE personas SET respuestas_dia = 0");
   for (const t of ["¿Cuánto es la cuota?", "y al contado cuánto es", "en efectivo", "a cuántas cuotas", "Precio?", "qué tiendas"]) assert.match((await mandar(t, { de })).texto, /A17/i, t);

@@ -262,7 +262,7 @@ export async function responder(msg, persona, deps) {
   const credito = palabra(DE_CREDITO) && !palabras(crudo).some((w) => CATEGORIA[w]);
   if (persona.registrada && credito) {
     const p = e.id && await deps.producto(e.id);
-    return di("Los requisitos del crédito los pone cada tienda, y también si aceptan con Informconf. Yo comparo precios y eso no lo sé: preguntale a la tienda antes de comprar.", e, p ? { enlace: p.resumen[0].enlace, pedido: p.nombre } : {});
+    return di("Yo no vendo, comparo precios de más de 40 tiendas. Los requisitos del crédito los pone cada tienda, y también si aceptan con Informconf: eso no lo sé, preguntale a la tienda antes de comprar.", e, p ? { enlace: p.resumen[0].enlace, pedido: p.nombre } : {});
   }
   if (persona.registrada && e.id && !tope(crudo) && preguntaSuelta(n)) {
     if (palabra(DE_TIENDA)) {
