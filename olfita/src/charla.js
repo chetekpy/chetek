@@ -198,6 +198,8 @@ export async function responder(msg, persona, deps) {
   if (e.caso && !persona.registrada && !msg.llega) {
     const esperar = (texto) => di(texto, { ...quien, caso: { ...e.caso, veces: (e.caso.veces || 0) + 1 } });
     const r = leerNombre(crudo);
+    // Dos mensajes seguidos: el segundo salió antes de que viera la pregunta, así que no es su nombre. La pregunta sigue en pie.
+    if (msg.temprano && !r.presenta && !(await deps.buscar(crudo, false)).exacto) return { callado: true };
     if (r.nombre && (r.presenta || !(await esBusqueda(r.nombre)))) {
       const q = { ...quien, nombre: r.nombre }, previo = `Caso asignado a *${r.nombre}* 🔎 Me voy a olfatear las tiendas, ya vuelvo…`;
       if (e.caso.amplio) {
