@@ -73,8 +73,11 @@ ${p.tiendas > 1 ? "¿Te muestro dónde?" : "¿Te muestro dónde y a qué precio?
 Política de privacidad: ${WEB}/privacidad`;
 
 const DE_PREGUNTA = /^(y|a|al|el|la|los|las|lo|de|del|en|por|para|con|sin|se|es|son|esta|estan|hay|que|cual|cuales|cuanto|cuanta|cuantos|cuantas|como|donde|me|mi|mas|menor|mejor|quiero|quisiera|necesito|puedo|podes|pueden|piden|pide|tiene|tienen|hago|hacen|hace|sale|queda|quedan|pasas|pasame|mandame|dame|decime|saber|ver|favor|porfa|hola|olfita|otro|otra|otros|otras|este|esta|ese|esa|esto|eso|todas|todos|sale|cuesta|vale|valor|mes|mensual|final|total|solo|si|no|o|algun|alguna)$/;
+// Con una de estas alcanza, diga lo que diga el resto ("pero toleran inforcom"): son del crédito, que lo decide cada tienda.
+const DE_CREDITO = /^(requisitos?|infor(m|n)?(con|com|cond|conf|comf|cof|kon)\w*|moros[oa]s?|morosidad)$/;
 const DE_PRECIO = /^(precios?|cuotas?|contado|efectivo|barat[oa]s?|tiendas?|plazos?|oferta|ofertas)$/;
-const DE_TIENDA = /^(requisitos?|envios?|envian|enviar|delivery|flete|garantia|sucursal(es)?|horarios?|direccion|ubicacion|ubicados?|informacion|info|entrada|anticipo|fotos?|colores|color|stock|disponibles?|retiro|retirar|tarjeta|cedula|ips|informconf|inforconf|ingresos?|documentos?|papeles)$/;
+const DE_TIENDA = /^(requisitos?|envios?|envian|enviar|delivery|flete|garantia|sucursal(es)?|horarios?|direccion|ubicacion|ubicados?|informacion|info|entrada|anticipo|fotos?|colores|color|stock|disponibles?|retiro|retirar|tarjeta|cedula|ips|ingresos?|documentos?|papeles)$/;
+const preguntaSuelta = (n) => n.split(" ").some((w) => DE_PRECIO.test(w) || DE_TIENDA.test(w)) && n.split(" ").every((w) => DE_PREGUNTA.test(w) || DE_PRECIO.test(w) || DE_TIENDA.test(w));
 
 /**
  * Decide qué contestar.
@@ -201,6 +204,8 @@ export async function responder(msg, persona, deps) {
   // Contesta a "¿A nombre de quién lo anoto?". El caso queda guardado: con un nombre se abre cuando quiera.
   if (e.caso && !persona.registrada && !msg.llega) {
     const esperar = (texto) => di(texto, { ...quien, caso: { ...e.caso, veces: (e.caso.veces || 0) + 1 } });
+    // "Requisitos" o "¿cuánto es la cuota?" no son nombres.
+    if (preguntaSuelta(n) || n.split(" ").some((w) => DE_CREDITO.test(w))) return msg.temprano ? { callado: true } : di("Primero abro el caso 📁 ¿A nombre de quién lo anoto?", e);
     const r = leerNombre(crudo);
     // Dos mensajes seguidos: el segundo salió antes de que viera la pregunta, así que no es su nombre. La pregunta sigue en pie.
     if (msg.temprano && !r.presenta && !(await deps.buscar(crudo, false)).exacto) return { callado: true };
@@ -253,8 +258,13 @@ export async function responder(msg, persona, deps) {
   }
   // Ya vio un producto y pregunta por él ("¿cuánto es la cuota?", "requisitos", "¿dónde queda?"): no es otra búsqueda.
   // Solo si todas las palabras son de una pregunta así; "color rosa" o "a17 en cuotas" siguen siendo búsquedas.
-  if (persona.registrada && e.id && !tope(crudo) && n.split(" ").every((w) => DE_PREGUNTA.test(w) || DE_PRECIO.test(w) || DE_TIENDA.test(w))) {
-    const palabra = (re) => n.split(" ").some((w) => re.test(w));
+  const palabra = (re) => n.split(" ").some((w) => re.test(w));
+  const credito = palabra(DE_CREDITO) && !palabras(crudo).some((w) => CATEGORIA[w]);
+  if (persona.registrada && credito) {
+    const p = e.id && await deps.producto(e.id);
+    return di("Los requisitos del crédito los pone cada tienda, y también si aceptan con Informconf. Yo comparo precios y eso no lo sé: preguntale a la tienda antes de comprar.", e, p ? { enlace: p.resumen[0].enlace, pedido: p.nombre } : {});
+  }
+  if (persona.registrada && e.id && !tope(crudo) && preguntaSuelta(n)) {
     if (palabra(DE_TIENDA)) {
       const p = await deps.producto(e.id);
       if (p) return di("Eso no lo sé: yo solo comparo precios. Preguntale a la tienda antes de comprar.", e, { enlace: p.resumen[0].enlace, pedido: p.nombre });
