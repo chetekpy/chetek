@@ -205,7 +205,7 @@ def test_paginas_internas_van_a_la_portada_y_la_web_no_pierde_nada():
               "/reporte/comparacion", "/reporte/comparacion.html", "/reporte/no-reconocidos.csv", "/reporte/chacomer-enlaces.csv",
               "/historial/2026-12-22.csv", "/tupi/precios.csv", "/redes/estado.json", "/redes/2026-12-03/dia.json"):
         assert va(u), u
-    for u in ("/", "/reporte/comparacion.csv", "/reporte/exclusivas.csv", "/reporte/info.json", "/p/indice.json", "/p/samsung-a17/",
+    for u in ("/", "/olfita/", "/reporte/comparacion.csv", "/reporte/exclusivas.csv", "/reporte/info.json", "/p/indice.json", "/p/samsung-a17/",
               "/p/sitemap.xml", "/precios/heladeras/", "/visto", "/visto.json", "/privacidad", "/app.js", "/datos.js", "/foto",
               "/img/lupi.webp", "/m/cuota/og.jpg", "/redes/2026-12-03/10-enlace/ig.jpg", "/robots.txt"):
         assert not va(u), u

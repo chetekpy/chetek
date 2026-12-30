@@ -39,6 +39,17 @@ def test_pagina_con_og_y_precio_de_gancho(tmp_path):
     assert '<base href="/">' in html
 
 
+def test_texto_fijo_para_google(tmp_path):
+    _reporte(tmp_path, [("g1", "celulares", "Samsung A17", "olier", 1500000, "", "1"), ("g1", "celulares", "Samsung A17", "alex", 1290000, "", "1"),
+                        ("g1", "celulares", "Samsung A17", "koala", 1000000, "", "0"),
+                        ("g2", "heladeras", "Heladera <B>", "olier", 900000, "", "1"), ("g2", "heladeras", "Heladera <B>", "alex", 900000, "", "1")])
+    m = generar_paginas(tmp_path)
+    fijo = lambda n: (tmp_path / "p" / m[n] / "index.html").read_text(encoding="utf-8").split('<p class="extra" id="fijo">')[1].split("</p>")[0]
+    assert fijo("Samsung A17") == ("Samsung A17: comparamos su precio en 3 tiendas de Paraguay. Al contado hay Gs. 210.000 de diferencia entre 2 de ellas. "
+                                   "Precios del 03/12/2026, confirmá siempre en la tienda.")
+    assert fijo("Heladera <B>").startswith("Heladera &lt;B&gt;: comparamos su precio en 2 tiendas de Paraguay. Al contado cuesta lo mismo.")
+
+
 def test_gancho_ignora_tiendas_sin_stock(tmp_path):
     _reporte(tmp_path, [("g1", "celulares", "Samsung A17", "olier", 1500000, "", "1"),
                         ("g1", "celulares", "Samsung A17", "alex", 1000000, "", "0")])
@@ -83,7 +94,7 @@ def test_sitemap_y_descripcion_para_google(tmp_path):
     generar_paginas(tmp_path)
     mapa = (tmp_path / "p" / "sitemap.xml").read_text(encoding="utf-8")
     assert mapa.startswith('<?xml version="1.0" encoding="UTF-8"?>')
-    assert "<loc>https://chetekcompara.com/</loc>" in mapa
+    assert "<loc>https://chetekcompara.com/</loc>" in mapa and "<loc>https://chetekcompara.com/olfita/</loc>" in mapa
     assert "<loc>https://chetekcompara.com/p/samsung-a17/</loc><lastmod>2026-12-03</lastmod>" in mapa
     html = (tmp_path / "p" / "samsung-a17" / "index.html").read_text(encoding="utf-8")
     assert '<meta name="description" content="Samsung A17: desde Gs. 1.290.000 al contado en 2 tiendas de Paraguay.' in html

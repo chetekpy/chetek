@@ -31,7 +31,8 @@ def armar(*filas):
     for producto, tienda, contado, stock, *plan in filas:
         n, monto = plan[0] if plan else (0, 0)
         f = dict(grupo=producto, categoria="celulares", producto=producto, tienda=tienda, titulo_tienda=producto, contado=contado,
-                 en_stock="1" if stock in ("outlet", "ultimas") else stock, aviso=stock if stock in ("outlet", "ultimas") else "",
+                 en_stock="1" if stock in ("outlet", "ultimas", "detalles") else stock,
+                 aviso=stock if stock in ("outlet", "ultimas", "detalles") else "",
                  url="https://x/" + tienda)
         if n:
             f |= dict(plan_cuota_mas_baja=f"{n} x Gs. {monto:,}".replace(",", "."), total_financiado=n * monto, tipo_cuotas="propia")
@@ -74,6 +75,11 @@ def test_outlet_y_ultimas_unidades_no_ganan():
               ("A", "tupi", 100, "1", (15, 8)), ("A", "olier", 130, "1"), ("A", "alex", 70, "0"))["prods"]["A"]
     assert (p["gana"], p["ahorro"], p["cuotas"], p["gancho"]) == ("tupi", 30, "tupi", [15, 8, 120])
     assert p["orden"] == ["tupi", "olier", "bristol", "centralshop", "alex"]  # se siguen mostrando, con su cartel
+
+
+def test_con_detalles_no_gana():
+    p = armar(("A", "tupi", 80, "detalles"), ("A", "alex", 100, "1"), ("A", "olier", 130, "1"))["prods"]["A"]
+    assert (p["gana"], p["ahorro"], p["orden"]) == ("alex", 30, ["alex", "olier", "tupi"])
 
 
 def test_si_solo_hay_outlet_se_muestra_igual():
