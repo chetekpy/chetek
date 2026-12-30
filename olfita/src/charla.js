@@ -109,6 +109,23 @@ export async function responder(msg, persona, deps) {
   // Saludos y risas: contesta y vuelve al caso, sin salir a buscar "estás" entre las estanterías.
   const sigue = e.caso && !persona.registrada ? "¿A nombre de quién lo anoto?" : e.espera && !persona.registrada ? "¿Te muestro las tiendas? Respondé *SÍ* o *NO*." : e.opciones ? "¿Cuál investigo?" : "¿Qué producto investigamos?";
   if (/^(hola |buenas |buen dia |hey )?(olfita )?(como (estas|andas|te va|va|va todo|estas hoy)|que tal( estas| andas| todo)?|todo bien|que haces)( olfita| vos| hoy| todo bien)*$/.test(n)) return di(`¡Muy bien, con la nariz lista! 🐾 ${sigue}`);
+  const palabra = (re) => n.split(" ").some((w) => re.test(w)), NO_VENDO = "Yo no vendo, comparo precios de más de 40 tiendas.";
+  // El segundo de dos mensajes seguidos: la pregunta por el nombre ya va en camino.
+  const enCurso = msg.temprano && e.caso && !persona.registrada;
+  // Preguntan por el crédito en cualquier momento, también antes de decir qué buscan.
+  if (palabra(DE_CREDITO) && !palabras(crudo).some((w) => CATEGORIA[w])) {
+    if (enCurso) return { callado: true };
+    const p = persona.registrada && e.id && await deps.producto(e.id);
+    return di(`${NO_VENDO} Los requisitos del crédito los pone cada tienda, y también si aceptan con Informconf: eso no lo sé, preguntale a la tienda antes de comprar.${p ? "" : `\n\n${sigue}`}`, e, p ? { enlace: p.resumen[0].enlace, pedido: p.nombre } : {});
+  }
+  // "¿Son una tienda?", "¿dónde quedan?": creen que Chetek vende.
+  if (!e.id && /^(y )?(ustedes )?((son|es) (una |la )?(tienda|local|casa|negocio)|(donde|en donde) (quedan?|estan?|es|son|esta(n)? ubicados?)|venden( ustedes)?|que venden|tienen (local|tienda|sucursal)( fisic[oa])?)( ustedes)?$/.test(n)) {
+    return enCurso ? { callado: true } : di(`${NO_VENDO}\n\n${sigue}`);
+  }
+  // Lo mismo de la tienda ("¿hacen envíos?", "información") cuando todavía no hay un producto a la vista.
+  if (!e.id && !e.caso && palabra(DE_TIENDA) && preguntaSuelta(n)) {
+    return di(palabra(/^info(rmacion)?$/) ? `${NO_VENDO}\n\n${sigue}` : `Eso no lo sé: yo solo comparo precios. Preguntale a la tienda antes de comprar.\n\n${sigue}`);
+  }
   if (/^((ja|je|ji){2,}j?|jaj+a*|lol|xd)$/.test(n) || (crudo && !n && /\p{Extended_Pictographic}/u.test(crudo))) return di(`🐾 ${sigue}`);
   if (/\b(hablar|comunicarme|contactar(me)?) con (una |un |alguna |algun )?(persona|humano|alguien|asesor|encargado)\b|^(persona|humano|asesor)$/.test(n)) {
     return di(`Escribile a mi equipo a ${CORREO} y te contesta una persona. Si querés comparar un precio, acá estoy.`);
@@ -205,7 +222,7 @@ export async function responder(msg, persona, deps) {
   if (e.caso && !persona.registrada && !msg.llega) {
     const esperar = (texto) => di(texto, { ...quien, caso: { ...e.caso, veces: (e.caso.veces || 0) + 1 } });
     // "Requisitos" o "¿cuánto es la cuota?" no son nombres.
-    if (preguntaSuelta(n) || n.split(" ").some((w) => DE_CREDITO.test(w))) return msg.temprano ? { callado: true } : di("Primero abro el caso 📁 ¿A nombre de quién lo anoto?", e);
+    if (preguntaSuelta(n)) return msg.temprano ? { callado: true } : di("Primero abro el caso 📁 ¿A nombre de quién lo anoto?", e);
     const r = leerNombre(crudo);
     // Dos mensajes seguidos: el segundo salió antes de que viera la pregunta, así que no es su nombre. La pregunta sigue en pie.
     if (msg.temprano && !r.presenta && !(await deps.buscar(crudo, false)).exacto) return { callado: true };
@@ -258,12 +275,6 @@ export async function responder(msg, persona, deps) {
   }
   // Ya vio un producto y pregunta por él ("¿cuánto es la cuota?", "requisitos", "¿dónde queda?"): no es otra búsqueda.
   // Solo si todas las palabras son de una pregunta así; "color rosa" o "a17 en cuotas" siguen siendo búsquedas.
-  const palabra = (re) => n.split(" ").some((w) => re.test(w));
-  const credito = palabra(DE_CREDITO) && !palabras(crudo).some((w) => CATEGORIA[w]);
-  if (persona.registrada && credito) {
-    const p = e.id && await deps.producto(e.id);
-    return di("Yo no vendo, comparo precios de más de 40 tiendas. Los requisitos del crédito los pone cada tienda, y también si aceptan con Informconf: eso no lo sé, preguntale a la tienda antes de comprar.", e, p ? { enlace: p.resumen[0].enlace, pedido: p.nombre } : {});
-  }
   if (persona.registrada && e.id && !tope(crudo) && preguntaSuelta(n)) {
     if (palabra(DE_TIENDA)) {
       const p = await deps.producto(e.id);
