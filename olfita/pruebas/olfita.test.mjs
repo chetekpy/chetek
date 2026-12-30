@@ -9,6 +9,8 @@ import { leerWeb, armarFilas, armarSQL, detalle, gancho } from "../armar_indice.
 import { lotes } from "../subir_precios.mjs";
 import { buscar, corregir, palabras, tope } from "../src/buscar.js";
 import { leerPermiso, leerNombre } from "../src/charla.js";
+import { clave, EN_CATEGORIA, limites } from "../src/precios.js";
+import { leerLista } from "../src/lista.js";
 import { leerOrigen } from "../src/origen.js";
 import olfita from "../src/index.js";
 import { PRODUCTOS, ENLACES } from "../../web/electroban.js";
@@ -79,7 +81,7 @@ test("cada comparación tiene las mismas tiendas, precios y orden que la web", (
   const filas = new Map(sqlite.prepare("SELECT id, detalle, gancho FROM productos").all().map((f) => [f.id, { ...f, detalle: f.detalle.replaceAll("\u2060", "") }]));
   assert.equal(filas.size, web.productos.length);
   for (const p of web.productos) {
-    const { detalle, gancho } = filas.get(p.id);
+    const { detalle, gancho } = filas.get(clave(p.categoria, p.id));
     const lineas = detalle.split("\n").filter((l) => /^\d+\. \*/.test(l));
     assert.equal(lineas.length, p.ofertas.length, p.nombre);
     p.ofertas.forEach((o, i) => {
@@ -354,7 +356,7 @@ test("carga automática de precios: solo desde nuestro GitHub, completa o nada",
   const b = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
   const bueno = { iss: "https://token.actions.githubusercontent.com", aud: "olfita", repository: "chetekpy/chetek", ref: "refs/heads/main",
     workflow_ref: "chetekpy/chetek/.github/workflows/precios-olfita.yml@refs/heads/main", nbf: Date.now() / 1000 - 5, exp: Date.now() / 1000 + 300 };
-  const firmar = (mas = {}, clave = privateKey) => { const c = `${b({ alg: "RS256", kid: "k1" })}.${b({ ...bueno, ...mas })}`; return `${c}.${createSign("RSA-SHA256").update(c).sign(clave, "base64url")}`; };
+  const firmar = (mas = {}, secreta = privateKey) => { const c = `${b({ alg: "RS256", kid: "k1" })}.${b({ ...bueno, ...mas })}`; return `${c}.${createSign("RSA-SHA256").update(c).sign(secreta, "base64url")}`; };
   globalThis.fetch = async () => Response.json({ keys: [{ ...publicKey.export({ format: "jwk" }), kid: "k1" }] });
   const pedir = async (consulta, body, token = firmar()) => {
     const r = await olfita.fetch(new Request(`https://o.test/precios?${consulta}`, { method: "POST", body, headers: token ? { authorization: `Bearer ${token}` } : {} }), env, {});
@@ -373,16 +375,23 @@ test("carga automática de precios: solo desde nuestro GitHub, completa o nada",
   assert.match((await pedir(`paso=fin&filas=${filas.length}&huella=abc`)).texto, new RegExp(`^${filas.length} productos$`));
   assert.deepEqual(sqlite.prepare("SELECT * FROM productos ORDER BY id").all(), antes);
   // Las mismas no se repiten, y hay un tope por día para no gastar las escrituras de las charlas.
-  assert.equal((await pedir("paso=inicio&huella=abc")).texto, "igual"); assert.equal((await pedir("paso=inicio&huella=otra")).estado, 429);
+  assert.equal((await pedir("paso=inicio&huella=abc")).texto, "igual"); assert.equal((await pedir("paso=inicio&huella=otra")).texto, "ok"); assert.equal((await pedir("paso=inicio&huella=otra")).estado, 429);
   sqlite.exec("UPDATE cargas SET dia = '2026-01-01'"); assert.equal((await pedir("paso=inicio&huella=otra")).texto, "ok");
   // La lista del anuncio y las búsquedas de una categoría no leen la tabla entera.
-  assert.match(sqlite.prepare("EXPLAIN QUERY PLAN SELECT id FROM productos WHERE categoria = 'celulares' AND nombre IN ('a','b')").get().detail, /productos_categoria/);
+  const vistas = [], db = comoD1(sqlite), espia = { ...db, prepare: (sql) => (vistas.push(sql), db.prepare(sql)) };
+  assert.equal((await leerLista(espia)).length, 5); assert.ok((await buscar(espia, "celular samsung", null)).filas.length);
+  for (const sql of vistas) assert.match(sqlite.prepare("EXPLAIN QUERY PLAN " + sql).all().map((x) => x.detail).join(), /SEARCH productos USING PRIMARY KEY \(id>\? AND id<\?\)/);
+  // Cada categoría trae sus productos y ninguno de otra; y no hay índice que duplique lo escrito en cada carga.
+  for (const { categoria, n } of sqlite.prepare("SELECT categoria, COUNT(*) AS n FROM productos GROUP BY categoria").all()) {
+    assert.deepEqual({ ...sqlite.prepare(`SELECT COUNT(*) AS n, MIN(categoria) AS a, MAX(categoria) AS b FROM productos WHERE ${EN_CATEGORIA}`).get(...limites(categoria)) }, { n, a: categoria, b: categoria });
+  }
+  assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type = 'index' AND tbl_name = 'productos' AND sql IS NOT NULL").get().n, 0);
 });
 
 test("el resultado: uno o dos mensajes con su botón, datos de la web, y ningún contado que WhatsApp tome por teléfono", () => {
   for (const f of armarFilas(web)) {
     assert.doesNotMatch(f[7] + f[8], /Gs\. \d+\.\d{3}\.\d{3}/, f[1]);
-    const p = web.productos.find((x) => x.id === f[0]), partes = JSON.parse(f[7].replaceAll("\u2060", "")), todo = partes.map((x) => x.texto).join("\n");
+    const p = web.productos.find((x) => clave(x.categoria, x.id) === f[0]), partes = JSON.parse(f[7].replaceAll("\u2060", "")), todo = partes.map((x) => x.texto).join("\n");
     assert.ok(partes.length <= 2 && partes.every((x) => !/https?:/.test(x.texto)), f[1]);
     for (const x of partes) if (x.enlace) assert.ok(x.texto.length < 960 && x.enlace.t.length <= 20 && /^https?:/.test(x.enlace.url), `${f[1]}: ${x.texto.length} ${x.enlace.t}`);
     if (p.unica) { assert.equal(partes[0].enlace?.url || "", p.ofertas[0].url || ""); continue; }

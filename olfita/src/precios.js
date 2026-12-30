@@ -20,10 +20,13 @@ export async function vieneDeGitHub(env, autorizacion, ahora = Date.now()) {
 }
 
 export const COLUMNAS = "id TEXT PRIMARY KEY, nombre TEXT, categoria TEXT, tiendas INTEGER, contado INTEGER, cuota INTEGER, gancho TEXT, resumen TEXT, detalle TEXT, enlaces TEXT, medida REAL, pal_nombre TEXT, pal_texto TEXT";
-// Sin esto cada búsqueda lee la tabla entera, y el plan gratis da 5 millones de lecturas por día.
-export const INDICE = "CREATE INDEX productos_categoria ON productos (categoria)";
-// Cada carga escribe unas 42.000 filas (la mitad, por el índice) y el plan da 100.000 por día, que también usan las charlas.
-const CARGAS_POR_DIA = 2;
+// La clave empieza con la categoría ("celulares|g123"): así buscar en una lee solo esa parte de la tabla sin un índice aparte,
+// que duplicaba lo escrito. El plan gratis da 5 millones de lecturas y 100.000 escrituras por día.
+export const clave = (categoria, id) => `${categoria}|${id}`;
+export const EN_CATEGORIA = "id >= ? AND id < ?";
+export const limites = (categoria) => [`${categoria}|`, `${categoria}}`]; // "}" es la letra que sigue a "|"
+// Cada carga escribe unas 21.000 filas. El resto queda para las charlas.
+const CARGAS_POR_DIA = 3;
 
 // inicio: tabla vacía. lote: filas en JSON, las reparte la base. fin: se cambia todo junto, solo si llegó completo.
 export async function cargarPrecios(env, req, url) {
@@ -45,7 +48,7 @@ export async function cargarPrecios(env, req, url) {
     const n = await db.prepare("SELECT (SELECT COUNT(*) FROM productos_nuevos) AS nuevas, (SELECT COUNT(*) FROM productos) AS viejas").first();
     // Una carga a medias o que perdió más de un tercio de los productos no reemplaza a la anterior.
     if (n.nuevas !== esperadas || n.nuevas < n.viejas * 0.66) return new Response(`No se cambió: llegaron ${n.nuevas} de ${esperadas}, había ${n.viejas}`, { status: 409 });
-    await db.batch([db.prepare("DROP TABLE productos"), db.prepare("ALTER TABLE productos_nuevos RENAME TO productos"), db.prepare(INDICE),
+    await db.batch([db.prepare("DROP TABLE productos"), db.prepare("ALTER TABLE productos_nuevos RENAME TO productos"),
       db.prepare("UPDATE cargas SET huella = ? WHERE id = 1").bind(url.searchParams.get("huella"))]);
     return new Response(`${n.nuevas} productos`);
   } else return new Response("No", { status: 400 });

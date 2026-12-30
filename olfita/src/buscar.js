@@ -1,3 +1,4 @@
+import { EN_CATEGORIA, limites } from "./precios.js";
 import { PREGUNTAS } from "./preguntas.js";
 import { normal, sinUnidades } from "./texto.js";
 
@@ -95,7 +96,7 @@ async function consultar(db, pal, lim, rango) {
     const puntos = resto.map(() => "(pal_nombre GLOB ?)").join(" + ") || "NULL";
     // "mesa" es primero una mesa y después un ventilador de mesa.
     const empieza = resto.length && !MARCAS.includes(resto[0]) ? "(pal_nombre GLOB ?)" : "1 = 1", primera = empieza !== "1 = 1" ? [` ${resto[0]}*`] : [];
-    if (usarCat) { donde.push("categoria = ?"); valores.push(cat); }
+    if (usarCat) { donde.push(EN_CATEGORIA); valores.push(...limites(cat)); }
     if (lim) { donde.push(`${lim.por} <= ?`); valores.push(lim.monto); }
     if (rango && cat) { donde.push(`${PREGUNTAS[cat].por || "medida"} BETWEEN ? AND ?`); valores.push(rango[0], rango[1]); }
     const r = await db.prepare(

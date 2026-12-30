@@ -1,5 +1,6 @@
 // El anuncio de la lista de celulares: quien llega de ahí investiga el que eligió, o los mismos cinco de la foto.
 // Son los nombres de la página. Los precios y las tiendas salen de la base: si cambian, la charla dice los del día.
+import { EN_CATEGORIA, limites } from "./precios.js";
 import { normal } from "./texto.js";
 
 export const ANUNCIO = "anuncio-lista";
@@ -13,6 +14,6 @@ export function pideLista(origen, n) {
 
 export async function leerLista(db, solo) {
   const pedidos = solo ? [solo] : CELULARES;
-  const { results } = await db.prepare(`SELECT id, nombre, tiendas, gancho FROM productos WHERE categoria = 'celulares' AND nombre IN (${pedidos.map(() => "?").join(",")})`).bind(...pedidos).all();
+  const { results } = await db.prepare(`SELECT id, nombre, tiendas, gancho FROM productos WHERE ${EN_CATEGORIA} AND nombre IN (${pedidos.map(() => "?").join(",")})`).bind(...limites("celulares"), ...pedidos).all();
   return pedidos.map((nombre) => results.find((p) => p.nombre === nombre)).filter(Boolean);
 }

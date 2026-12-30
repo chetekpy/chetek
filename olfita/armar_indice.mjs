@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
-import { COLUMNAS, INDICE } from "./src/precios.js";
+import { COLUMNAS, clave } from "./src/precios.js";
 import { medida } from "./src/preguntas.js";
 import { normal, sinUnidades, gs } from "./src/texto.js";
 
@@ -104,7 +104,7 @@ const sinTelefono = (s) => s.replace(/(Gs\. \d+\.)(?=\d{3}\.\d{3})/g, "$1\u2060"
 
 // Una fila por producto, en el orden de las columnas de la tabla productos.
 export const armarFilas = ({ D, productos, fecha, atrasadas }) => productos.map((p) => [
-  p.id, p.nombre, p.categoria, p.ofertas.length, p.mejorContado.contado ?? null,
+  clave(p.categoria, p.id), p.nombre, p.categoria, p.ofertas.length, p.mejorContado.contado ?? null,
   p.cuotaGancho && !p.unica ? p.cuotaGancho.monto : null,
   gancho(p), sinTelefono(JSON.stringify(resumen(p, D, fecha, atrasadas))), sinTelefono(detalle(p, D, fecha, atrasadas)),
   JSON.stringify(enlaces(p)), medida(p.nombre, p.categoria), palabras(p.nombre), palabras(p.texto),
@@ -130,7 +130,7 @@ export function armarSQL(datos) {
   }
   soltar();
   // Se cambia todo junto al final: mientras carga, Olfita sigue contestando con los precios anteriores.
-  sql.push("DROP TABLE IF EXISTS productos;", "ALTER TABLE productos_nuevos RENAME TO productos;", INDICE + ";");
+  sql.push("DROP TABLE IF EXISTS productos;", "ALTER TABLE productos_nuevos RENAME TO productos;");
   return sql.join("\n") + "\n";
 }
 
