@@ -85,7 +85,7 @@
       if (!grupos.has(r.grupo)) grupos.set(r.grupo, { id: (unica ? "u" : "") + r.grupo, nombre: r.producto, categoria: r.categoria, unica, ofertas: [] });
       grupos.get(r.grupo).ofertas.push({
         tienda: r.tienda, tiendaNombre: TIENDAS[r.tienda] || r.tienda, titulo: r.titulo_tienda,
-        contado: num(r.contado), lista: num(r.precio_lista), cuota: r.plan_cuota_mas_baja,
+        contado: num(r.contado), lista: num(r.precio_lista), cuota: r.plan_cuota_mas_baja, planes: r.planes || "",
         total: num(r.total_financiado), recargo: num(r.recargo_pct), url: r.url,
         tieneCuotas: num(r.total_financiado) != null,
         conTarjeta: r.tipo_cuotas === "tarjeta", bancos: r.bancos_cuotas || "", imagen: SIN_FOTO.test(r.imagen || "") ? "" : r.imagen || "",
@@ -139,6 +139,26 @@
       prods.push(g);
     }
     return prods;
+  }
+
+  // Semáforo (30/12, pedido de Stefan): cada precio contra el más bajo del mismo plazo. Bueno: el más bajo, o casi igual
+  // (hasta 3% y hasta Gs. 50.000 más en total, como PAREJO de caso.js). Caro: 20% más o más. En el medio, medio.
+  // Se comparan solo tiendas con stock y crédito propio; con menos de dos no hay color. Sirve para las cuotas (el plazo de
+  // la cuota más baja) y para el contado (n = 1).
+  const SEMAFORO = { parejo: 0.03, gs: 50000, caro: 0.2 };
+  function color(monto, base, n) {
+    const mas = monto / base - 1, total = (monto - base) * n;
+    return mas <= SEMAFORO.parejo && total <= SEMAFORO.gs ? "bueno" : mas >= SEMAFORO.caro && total > SEMAFORO.gs ? "caro" : "medio";
+  }
+  const enPlazo = (o, n) => { const m = new RegExp(`(?:^|\\D)${n}x(\\d+)`).exec(o.planes); return m ? +m[1] : null; };
+  function semaforo(p, como) {
+    const n = como === "contado" ? 1 : p.cuotaGancho ? p.cuotaGancho.n : 0;
+    if (!n) return null;
+    const l = p.ofertas.map((o) => ({ o, monto: como === "contado" ? (o.vale ? o.contado : null) : o.valeCuota && !o.conTarjeta ? enPlazo(o, n) : null }))
+      .filter((x) => x.monto).sort((a, b) => a.monto - b.monto);
+    if (l.length < 2) return null;
+    const base = l[0].monto;
+    return { n, base, lista: l.map((x) => ({ ...x, color: color(x.monto, base, n), mas: Math.round((x.monto / base - 1) * 100) })) };
   }
 
   // Las mejores ofertas de la semana: mayor diferencia en guaraníes entre la tienda más barata y la más cara,
@@ -206,5 +226,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { version: "97c69d03", cargar, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { version: "e8c9b094", cargar, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();

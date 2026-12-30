@@ -8,7 +8,7 @@
       const doc = new DOMParser().parseFromString(await (await fetch("/index.html")).text(), "text/html"), de = (id) => doc.getElementById(id);
       if (!de("caso")) throw new Error("sin portada");
       const viejo = document.querySelector('link[href$="estilo.css"]');
-      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=97c69d03" });
+      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=e8c9b094" });
       await new Promise((listo) => { css.onload = css.onerror = listo; document.head.append(css); });
       if (viejo) viejo.remove();
       const barra = document.createElement("div"), main = document.createElement("main"), hero = de("hero");
@@ -21,9 +21,9 @@
     } catch { return; } // queda la página vieja, con su precio y sus enlaces
   }
   // El navegador guarda los archivos 4 horas: en una página p/<slug>/ hecha antes puede venir un datos.js viejo.
-  const VERSION = "97c69d03"; // la pone herramientas/version_web.py
+  const VERSION = "e8c9b094"; // la pone herramientas/version_web.py
   if (!window.ChetekDatos || ChetekDatos.version !== VERSION) await new Promise((listo) => {
-    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=97c69d03", onload: listo, onerror: listo }));
+    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=e8c9b094", onload: listo, onerror: listo }));
   });
   const D = window.ChetekDatos, CFG = window.CHETEK || {};
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -254,7 +254,7 @@
     const donde = (txt) => (reg ? esc(txt) : tapa(120));
     const menos = reg && p.ahorro > 0 ? // sin registro ya lo dice el título
        `${D.gs(p.ahorro)} menos que en la más cara` : "";
-    const contado = caja(p.unica ? "Precio al contado" : "Más barato al contado", reg || (!g && !p.unica) ? D.gs(c.contado) : "Gs. " + tapa(130), menos, donde(p.dondeContado));
+    const contado = caja(p.unica ? "Precio al contado" : "Más barato al contado", reg || (!g && !p.unica) ? (p.unica ? D.gs(c.contado) : `<span class="cartel bueno">${D.gs(c.contado)}</span>`) : "Gs. " + tapa(130), menos, donde(p.dondeContado));
     const conTarjeta = (o) => `Con tarjeta de banco: ${nCuotas(o)} cuotas sin intereses`;
     if (p.unica && !reg) return caja("Cuota más baja", "Gs. " + tapa(130), "", tapa(120), " b") + contado;
     if (g) {
@@ -262,7 +262,7 @@
       const iguales = lista(p.ofertas.filter((o) => o.valeCuota && montoCuota(o) === g.monto && +nCuotas(o) === g.n).map((o) => o.tiendaNombre));
       // Con tarjeta puede haber una con menor total: va como dato aparte, y la tienda solo con registro.
       const aparte = reg && m && m.conTarjeta ? `${conTarjeta(m)} en ${esc(m.tiendaNombre)}` : "";
-      return caja("Cuota más baja", D.gs(g.monto), `por mes, ${g.n} cuotas. <span class="nb">Total ${D.gs(g.total)}</span><br>Con crédito de la tienda`,
+      return caja("Cuota más baja", `<span class="cartel bueno">${D.gs(g.monto)}</span>`, `por mes, ${g.n} cuotas. <span class="nb">Total ${D.gs(g.total)}</span><br>Con crédito de la tienda`,
         deAnuncio && !reg ? esc(g.oferta.tiendaNombre) : donde(iguales || g.oferta.tiendaNombre), " b", aparte) + contado;
     }
     if (m && m.conTarjeta) return caja("En cuotas", `${nCuotas(m)} cuotas`, "sin intereses, con tarjeta de banco", donde(m.tiendaNombre), " b") + contado;
@@ -276,25 +276,59 @@
     return { cuota: !!p.cuotaGancho && montoCuota(o) === p.cuotaGancho.monto, contado: o.vale && o.contado === p.mejorContado.contado };
   }
 
+  // El semáforo sin decir qué tienda es cada una: cuántas hay de cada color y entre qué cuotas. Nunca el contado.
+  const COLOR = { bueno: "Bueno", medio: "Medio", caro: "Caro" }, SENAL = { bueno: "✓", medio: "=", caro: "▲" };
+  function panel(p) {
+    const s = D.semaforo(p, "cuotas");
+    if (!s) return "";
+    const filas = Object.keys(COLOR).map((c) => {
+      const l = s.lista.filter((x) => x.color === c);
+      if (!l.length) return "";
+      const de = l[0].monto, varios = l[l.length - 1].monto > de;
+      return `<li><span class="nivel"><b>${SENAL[c]} ${COLOR[c]}</b><small>${l.length} tienda${l.length > 1 ? "s" : ""}${varios ? ", desde" : ""}</small></span><span class="cartel ${c}">${D.gs(de)}</span></li>`;
+    }).join("");
+    return `<h3>¿Buen precio o caro?</h3><p>Cuota por mes en ${s.lista.length} tiendas, todas a ${s.n} cuotas.</p><ul>${filas}</ul><p class="regla">Caro: 20% más que la cuota más baja, o más.</p>`;
+  }
+
   function tabla(p) {
     // Resaltado: el contado y la cuota más bajos. Sin stock, outlet y últimas unidades no ganan, y lo dicen.
     const montos = p.ofertas.filter((o) => o.valeCuota).map(montoCuota).filter((x) => x != null);
     const minC = montos.length ? Math.min(...montos) : null;
-    const marca = (gana, txt) => (gana ? `<mark>${txt}</mark>` : txt);
-    return "<tr><th>Tienda</th><th>Al contado</th><th>Por mes</th></tr>" + p.ofertas.map((o, i) => {
-      const aviso = o.sinStock ? "Sin stock" : o.aviso;
-      const cuota = o.conTarjeta ? `<small>${nCuotas(o)} cuotas<br>con tarjeta${o.bancos ? " " + esc(D.listaO(o.bancos)) : ""}</small>`
+    // Se pinta la columna que eligió (cuotas, si no eligió) y las filas van de la más baja a la más alta de esa columna.
+    const elegida = eligio(p) === "contado" || !D.semaforo(p, "cuotas") ? "contado" : "cuotas", s = D.semaforo(p, elegida);
+    const SEM = { cuotas: new Map(), contado: new Map() };
+    if (s) { SEM[elegida] = new Map(s.lista.map((x) => [x.o, x])); SEM[elegida].n = s.n; }
+    const luz = (x) => `<span class="cartel ${x.color}">${num(x.monto)}</span>`;
+    const masQue = (x) => `${x.color}${x.mas ? ` +${x.mas}%` : ""}`;
+    // Ninguna queda sin clasificar (Stefan, 30/12): la que no se compara va en gris y dice por qué. Al elegir
+    // cuotas, las tiendas sin crédito propio (solo tarjeta de banco o solo contado) van al fondo, en un grupo aparte.
+    const porTarjeta = (o) => elegida === "cuotas" && o.conTarjeta;
+    const sinCredito = (o) => elegida === "cuotas" && (o.conTarjeta || montoCuota(o) == null);
+    const motivo = (o) => sinCredito(o) ? "solo contado" : o.sinStock ? "sin stock" : elegida === "contado" ? (o.sinContado ? "solo cuotas" : o.aviso ? o.aviso.toLowerCase() : "único precio")
+      : o.aviso ? o.aviso.toLowerCase() : `otro plazo: ${nCuotas(o)} cuotas`;
+    const gris = (o, monto) => monto ? `<span class="cartel gris">${monto}</span><small>${esc(motivo(o))}</small>` : `<span class="cartel gris dice-por-que">${esc(motivo(o))}</span>`;
+    // Primero las de color, después las grises y al fondo las sin crédito propio. En cada parte manda la cuota (o el
+    // contado, si eligió eso).
+    const grupo = (o) => (SEM[elegida].has(o) ? 0 : porTarjeta(o) ? 2 : sinCredito(o) ? 3 : 1);
+    const puesto = (o) => (SEM[elegida].has(o) ? SEM[elegida].get(o).monto : elegida === "contado" ? (o.sinContado ? Infinity : o.contado) : sinCredito(o) ? 0 : montoCuota(o));
+    const filas = p.ofertas.map((o, i) => ({ o, i })).sort((a, b) => grupo(a.o) - grupo(b.o) || (puesto(a.o) === puesto(b.o) ? a.i - b.i : puesto(a.o) - puesto(b.o)));
+    const primera = filas.find(({ o }) => sinCredito(o));
+    const marca = (gana, txt) => (gana ? `<span class="cartel bueno">${txt}</span><small>el más bajo</small>` : txt);
+    return `<tr><th>Tienda</th><th>Al contado</th><th>${SEM.cuotas.n ? `Por mes, a ${SEM.cuotas.n} cuotas` : "Por mes"}</th></tr>` + filas.map(({ o, i }) => {
+      const aviso = SEM[elegida].has(o) || sinCredito(o) ? (o.sinStock ? "Sin stock" : o.aviso) : ""; // en gris ya lo dice el cartel
+      const cuota = SEM.cuotas.has(o) ? luz(SEM.cuotas.get(o)) + `<small>${masQue(SEM.cuotas.get(o))}</small>` : o.conTarjeta ? `${porTarjeta(o) ? `<span class="cartel gris">${nCuotas(o)} cuotas</span><small>` : `<small>${nCuotas(o)} cuotas<br>`}con tarjeta${o.bancos ? " " + esc(D.listaO(o.bancos)) : ""}</small>`
+        : elegida === "cuotas" ? gris(o, montoCuota(o) != null && num(montoCuota(o)))
         : montoCuota(o) != null ? marca(o.valeCuota && montoCuota(o) === minC, num(montoCuota(o))) + `<small>${nCuotas(o)} cuotas</small>` : "<small>Sin cuotas</small>";
       const gana = minC != null && eligio(p) !== "contado" ? o.valeCuota && montoCuota(o) === minC : o.vale && o.contado === p.mejorContado.contado;
-      return `<tr${gana ? ' class="baja"' : ""}><td><a href="${esc(aDonde(p, o))}" data-i="${i}" target="_blank" rel="noopener nofollow">${esc(o.tiendaNombre)}</a>${aviso ? `<small><b>${esc(aviso)}</b></small>` : ""}</td>
-        <td>${marca(o.vale && o.contado === p.mejorContado.contado, o.sinContado ? "<small>No publica</small>" : num(o.contado))}</td><td>${cuota}</td></tr>`;
+      return (primera && primera.o === o ? '<tr class="aparte"><td colspan="3"><b>Sin crédito propio</b><small>No publican cuotas de la tienda: solo tarjeta de banco o contado</small></td></tr>' : "") + `<tr${gana ? ' class="baja"' : ""}><td><a href="${esc(aDonde(p, o))}" data-i="${i}" target="_blank" rel="noopener nofollow">${esc(o.tiendaNombre)}</a>${aviso ? `<small><b>${esc(aviso)}</b></small>` : ""}</td>
+        <td>${SEM.contado.has(o) ? luz(SEM.contado.get(o)) + `<small>${masQue(SEM.contado.get(o))}</small>` : elegida === "contado" ? gris(o, !o.sinContado && num(o.contado)) : marca(o.vale && o.contado === p.mejorContado.contado, o.sinContado ? "<small>No publica</small>" : num(o.contado))}</td><td>${cuota}</td></tr>`;
     }).join("");
   }
 
   // Ventas de Electroban: el enlace de esa tienda abre su WhatsApp con el producto escrito y, si eligió cuotas, el plazo.
   // Si la lista no llega, el producto no está o está agotado, queda el enlace de siempre. El orden de las tiendas no cambia.
   let VENTAS = null;
-  if (CFG.ELECTROBAN_WSP) import("/electroban.js?v=97c69d03").then((m) => { VENTAS = m; dibujar(); }).catch(() => {});
+  if (CFG.ELECTROBAN_WSP) import("/electroban.js?v=e8c9b094").then((m) => { VENTAS = m; dibujar(); }).catch(() => {});
   function aDonde(p, o) {
     const v = VENTAS && !o.sinStock && VENTAS.deVentas(o.url);
     return v ? VENTAS.chat(CFG.ELECTROBAN_WSP, v, eligio(p) === "cuotas" && !o.conTarjeta && nCuotas(o)) : o.url;
@@ -315,7 +349,7 @@
   const eligio = (p) => ELEGIDO.get(p.id) || DESTAPADOS.get(p.nombre) || undefined;
   const deAnuncio = (p) => DESDE_ANUNCIO && p === FIJO && !!p.cuotaGancho;
   const sePregunta = (p) => p.conStock && !!p.cuotaGancho && !deAnuncio(p);
-  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=97c69d03").then((m) => (CASO = m)).catch(() => (trayendo = null)));
+  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=e8c9b094").then((m) => (CASO = m)).catch(() => (trayendo = null)));
   function abrirCaso(p, directo, corta) {
     return !!CASO && CASO.abrir({
       p, directo, corta, fecha: fechaPrecios ? D.fechaLinda(fechaPrecios) : "", enlace: (CFG.SITIO_URL || location.origin) + enlace(p, "caso"),
@@ -444,6 +478,9 @@
     const reg = registrado(), p = P, n = p.ofertas.length, ve = seVe(p);
     cabeza(p);
     $("cajas").innerHTML = cajas(p);
+    // Las páginas p/<slug>/ hechas antes del semáforo no traen su lugar: se agrega.
+    if (!$("luces")) $("todas").insertAdjacentHTML("beforebegin", '<div class="luces" id="luces" hidden></div>');
+    $("luces").innerHTML = ve ? "" : panel(p); $("luces").hidden = !$("luces").innerHTML;
     if ($("fijo") && !$("fijo").hidden) $("fijo").textContent = textoFijo(p);
     if (reg) traerCaso();
     $("wsp").textContent = p.conStock ? "Compartir mi caso" : "Compartir por WhatsApp";
@@ -713,7 +750,7 @@
       if (!$("todas").open || !P || !seVe(P)) return;
       anotarVista(P);
       const fila = $("lista").querySelector("tr.baja"); // la más baja en lo que eligió
-      if (fila) alVerse(fila, () => fila.querySelectorAll("a, mark").forEach((x) => balancear(x, olfateo ? 2600 : 200)), 1); // uno por vez
+      if (fila) alVerse(fila, () => fila.querySelectorAll("a, .cartel").forEach((x) => balancear(x, olfateo ? 2600 : 200)), 1); // uno por vez
     });
     $("wsp").addEventListener("click", (e) => {
       if (P.conStock && abrirCaso(P, true)) return e.preventDefault();
