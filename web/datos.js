@@ -63,7 +63,7 @@
   }
 
   // Se muestran con su cartel, pero nunca ganan (21/12): desaparecen en horas.
-  const AVISOS = { outlet: "Outlet", ultimas: "Últimas unidades", pedido: "A pedido", bloqueado: "Bloqueado a su red", confirmar: "Precio a confirmar" };
+  const AVISOS = { outlet: "Outlet", ultimas: "Últimas unidades", detalles: "Con detalles", pedido: "A pedido", bloqueado: "Bloqueado a su red", confirmar: "Precio a confirmar" };
 
   const A_MANO = new Set(["tigo"]);
 
@@ -206,5 +206,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { version: "795dfad1", cargar, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { version: "97c69d03", cargar, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();

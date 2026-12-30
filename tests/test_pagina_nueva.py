@@ -91,6 +91,16 @@ def test_la_pregunta_no_recomienda_no_da_pistas_y_no_se_guarda():
     assert "ELEGIDO" not in enviado and "ELEGIDO" not in _funcion("anotarVista") and "ELEGIDO" not in _funcion("contarPaso")
 
 
+def test_el_aviso_y_el_formulario_piden_lo_mismo():
+    portada = (WEB / "index.html").read_text(encoding="utf-8")
+    assert "<b>Gratis.</b> La primera vez te pido nombre y celular." in portada and '$("gratis").hidden = reg;' in APP
+    for html in (portada, (WEB / "visto.html").read_text(encoding="utf-8")):
+        assert "<b>Es gratis.</b> Dejame tu nombre y celular una sola vez." in html
+        assert re.findall(r"<label[^>]*>([^<]+)<", html) == ["Nombre", "Celular"]
+        assert 'aria-describedby="para"' in html and "ofrecerte servicios. No se lo pasamos a las tiendas sin tu permiso." in html
+        assert html.index('id="para"') < html.index('class="acepta"') and "que te ofrezcan servicios" in html
+
+
 def test_la_diferencia_aclara_entre_cuales_tiendas():
     f = _funcion("entreCuales")
     assert "n === total" in f and "tiendas con stock" in f and "de las ${total} tiendas" in f

@@ -8,7 +8,7 @@
       const doc = new DOMParser().parseFromString(await (await fetch("/index.html")).text(), "text/html"), de = (id) => doc.getElementById(id);
       if (!de("caso")) throw new Error("sin portada");
       const viejo = document.querySelector('link[href$="estilo.css"]');
-      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=795dfad1" });
+      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=97c69d03" });
       await new Promise((listo) => { css.onload = css.onerror = listo; document.head.append(css); });
       if (viejo) viejo.remove();
       const barra = document.createElement("div"), main = document.createElement("main"), hero = de("hero");
@@ -21,9 +21,9 @@
     } catch { return; } // queda la página vieja, con su precio y sus enlaces
   }
   // El navegador guarda los archivos 4 horas: en una página p/<slug>/ hecha antes puede venir un datos.js viejo.
-  const VERSION = "795dfad1"; // la pone herramientas/version_web.py
+  const VERSION = "97c69d03"; // la pone herramientas/version_web.py
   if (!window.ChetekDatos || ChetekDatos.version !== VERSION) await new Promise((listo) => {
-    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=795dfad1", onload: listo, onerror: listo }));
+    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=97c69d03", onload: listo, onerror: listo }));
   });
   const D = window.ChetekDatos, CFG = window.CHETEK || {};
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -84,6 +84,8 @@
   function contarPaso(paso, siempre = false) {
     if (!CFG.REGISTRO_URL || ROBOT || (registrado() && !siempre)) return;
     try {
+      // Ni copias de prueba ni teléfonos del equipo (/?equipo=1), igual que contarSalida().
+      if (location.origin !== CFG.SITIO_URL || localStorage.getItem("chetek_equipo")) return;
       if (sessionStorage.getItem("chetek_paso_" + paso)) return;
       sessionStorage.setItem("chetek_paso_" + paso, "1");
     } catch { return; }
@@ -292,7 +294,7 @@
   // Ventas de Electroban: el enlace de esa tienda abre su WhatsApp con el producto escrito y, si eligió cuotas, el plazo.
   // Si la lista no llega, el producto no está o está agotado, queda el enlace de siempre. El orden de las tiendas no cambia.
   let VENTAS = null;
-  if (CFG.ELECTROBAN_WSP) import("/electroban.js?v=795dfad1").then((m) => { VENTAS = m; dibujar(); }).catch(() => {});
+  if (CFG.ELECTROBAN_WSP) import("/electroban.js?v=97c69d03").then((m) => { VENTAS = m; dibujar(); }).catch(() => {});
   function aDonde(p, o) {
     const v = VENTAS && !o.sinStock && VENTAS.deVentas(o.url);
     return v ? VENTAS.chat(CFG.ELECTROBAN_WSP, v, eligio(p) === "cuotas" && !o.conTarjeta && nCuotas(o)) : o.url;
@@ -313,7 +315,7 @@
   const eligio = (p) => ELEGIDO.get(p.id) || DESTAPADOS.get(p.nombre) || undefined;
   const deAnuncio = (p) => DESDE_ANUNCIO && p === FIJO && !!p.cuotaGancho;
   const sePregunta = (p) => p.conStock && !!p.cuotaGancho && !deAnuncio(p);
-  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=795dfad1").then((m) => (CASO = m)).catch(() => (trayendo = null)));
+  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=97c69d03").then((m) => (CASO = m)).catch(() => (trayendo = null)));
   function abrirCaso(p, directo, corta) {
     return !!CASO && CASO.abrir({
       p, directo, corta, fecha: fechaPrecios ? D.fechaLinda(fechaPrecios) : "", enlace: (CFG.SITIO_URL || location.origin) + enlace(p, "caso"),
@@ -428,12 +430,21 @@
     return `Mirá lo que encontré en Chetek 👀 ${p.nombre}${precio}. Compara las tiendas y te dice en cuál está más barato, gratis: ${location.origin}${enlace(p, "whatsapp")}`;
   }
 
+  // El texto fijo de p/<slug>/ lo escribe herramientas/paginas_producto.py (texto_fijo): si cambia uno, cambiar el otro.
+  function textoFijo(p) {
+    const n = p.ofertas.length, k = p.nConStock, entre = k < n ? ` entre ${k} de ellas` : "";
+    const donde = n === 1 ? "por ahora lo encontramos en una sola tienda de Paraguay." : `comparamos su precio en ${n} tiendas de Paraguay.`;
+    const dif = n === 1 ? "" : !k ? " Por ahora ninguna lo tiene en stock." : k === 1 ? "" : p.ahorro > 0 ? ` Al contado hay ${D.gs(p.ahorro)} de diferencia${entre}.` : ` Al contado cuesta lo mismo${entre}.`;
+    return `${p.nombre}: ${donde}${dif}${fechaPrecios ? ` Precios del ${D.fechaLinda(fechaPrecios)}, confirmá siempre en la tienda.` : ""}`;
+  }
+
   function dibujar() {
     if (!P || !$("caso")) return;
     if (olfateo) olfateo();
     const reg = registrado(), p = P, n = p.ofertas.length, ve = seVe(p);
     cabeza(p);
     $("cajas").innerHTML = cajas(p);
+    if ($("fijo") && !$("fijo").hidden) $("fijo").textContent = textoFijo(p);
     if (reg) traerCaso();
     $("wsp").textContent = p.conStock ? "Compartir mi caso" : "Compartir por WhatsApp";
     const preguntar = sePregunta(p) && !ve;
@@ -452,6 +463,9 @@
     $("lista").innerHTML = ve ? tabla(p) : ""; // tapado, los datos ni siquiera están en la página
     // "¿Ya te dieron un precio?" va solo con el producto destapado: probando números se adivina el contado.
     $("ya").hidden = !ve || p.unica || !p.conStock;
+    // El aviso va pegado a los botones que haya: los de cuotas o contado, o el de ver la tienda.
+    if ($("elige").hidden) $("ver").before($("gratis")); else $("pregunta").after($("gratis"));
+    $("gratis").hidden = reg;
     $("cuando").textContent = (reg && !ve ? "Ya tenés tu registro: tocá y lo ves al instante. " : "") + (fechaPrecios ? `Precios del ${corta(fechaPrecios)}.` : "");
   }
 
@@ -627,7 +641,7 @@
     const nombre = f.nombre.value.trim().replace(/\s+/g, " ");
     const cel = celularPY(f.celular.value);
     if (f.web.value) return; // trampa para robots
-    if (nombre.length < 3) return (err.textContent = "Escribí tu nombre.");
+    if (nombre.length < 2) return (err.textContent = "Escribí tu nombre.");
     if (!cel) return (err.textContent = "Revisá el celular: tiene que ser un número de Paraguay, por ejemplo 0981 123 456.");
     if (!CFG.REGISTRO_URL) return (err.textContent = "El registro todavía no está habilitado. Volvé a intentar en unos días.");
     const btn = $("enviar");

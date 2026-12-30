@@ -81,6 +81,30 @@ def titulo_google(nombre: str) -> str:
     return largo if len(largo) <= 70 else f"{nombre}: precio en Paraguay"
 
 
+LUGAR_FIJO = '<p class="extra" id="fijo" hidden></p>'
+
+
+def texto_fijo(nombre: str, n: int, precios: list[int], fecha: str) -> str:
+    """Lo que Google lee de la comparación. n: tiendas; precios: el contado de las que cuentan. Nunca dice el contado ni la
+    tienda. Es lo mismo que textoFijo() en web/app.js: si cambia uno, cambiar el otro."""
+    k = len(precios)
+    entre = f" entre {k} de ellas" if k < n else ""
+    txt = f"{nombre}: " + ("por ahora lo encontramos en una sola tienda de Paraguay." if n == 1 else f"comparamos su precio en {n} tiendas de Paraguay.")
+    if n > 1 and k > 1:
+        dif = max(precios) - min(precios)
+        txt += f" Al contado hay {gs(dif)} de diferencia{entre}." if dif else f" Al contado cuesta lo mismo{entre}."
+    if fecha:
+        a, m, d = fecha.split("-")
+        txt += f" Precios del {d}/{m}/{a}, confirmá siempre en la tienda."
+    return txt
+
+
+def cuerpo_con_texto(cuerpo: str, texto: str) -> str:
+    if cuerpo.count(LUGAR_FIJO) != 1:
+        raise ValueError("falta el lugar del texto fijo en web/index.html")
+    return cuerpo.replace(LUGAR_FIJO, f'<p class="extra" id="fijo">{html.escape(texto)}</p>')
+
+
 def _js(obj) -> str:
     return json.dumps(obj, ensure_ascii=False).replace("<", "\\u003c")
 
@@ -126,7 +150,7 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
             datos_google += "\n" + datos_estructurados({"@type": "Product", "name": nombre, "offers": {
                 "@type": "AggregateOffer", "priceCurrency": "PYG", "lowPrice": min(p["precios"])}})
         (carpeta / "index.html").write_text(plantilla.substitute(
-            partes,
+            {**partes, "cuerpo": cuerpo_con_texto(partes["cuerpo"], texto_fijo(nombre, n_t, p["precios"], fecha))},
             titulo=html.escape(titulo),
             titulo_google=html.escape(titulo_google(nombre)),
             nombre=html.escape(nombre),
@@ -167,7 +191,7 @@ def escribir_sitemap(datos: Path, hechos: dict[str, str], fecha: str, sitio: str
     """p/sitemap.xml (04/12): la portada y las páginas de los productos que hoy tienen precio, para que Google las
     encuentre. Va dentro de p/ para que la guarden la recolección y el agente de redes; robots.txt lo anuncia."""
     mod = f"<lastmod>{fecha}</lastmod>" if fecha else ""
-    urls = [f"<url><loc>{sitio}/</loc>{mod}</url>"] + [f"<url><loc>{u}</loc>{mod}</url>" for u in categorias]
+    urls = [f"<url><loc>{sitio}/</loc>{mod}</url>", f"<url><loc>{sitio}/olfita/</loc></url>"] + [f"<url><loc>{u}</loc>{mod}</url>" for u in categorias]
     urls += [f"<url><loc>{html.escape(f'{sitio}/p/{s}/')}</loc>{mod}</url>" for s in sorted(hechos.values())]
     (datos / "p").mkdir(parents=True, exist_ok=True)
     lineas = ['<?xml version="1.0" encoding="UTF-8"?>',

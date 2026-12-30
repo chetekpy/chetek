@@ -48,6 +48,18 @@ def test_portada_tiene_un_h1_y_canonical():
     assert '<link rel="canonical" href="https://chetekcompara.com/">' in html
 
 
+def test_olfita_lleva_a_la_pagina():
+    """Quien busca "Olfita" en Google tiene que encontrar la página, no solo las redes."""
+    from chetek.tiendas import TIENDAS
+    portada, html = ((WEB / f).read_text(encoding="utf-8") for f in ("index.html", "olfita/index.html"))
+    assert _titulo(portada).startswith("Olfita") and portada.count('href="/olfita/"') == 2
+    assert _titulo(html).startswith("Olfita") and len(_titulo(html)) <= LARGO_TITULO
+    assert re.search(r'<meta name="description" content="[^"]{50,160}">', html)
+    assert len(re.findall(r"<h1[\s>]", html)) == 1 and "noindex" not in html
+    assert '<link rel="canonical" href="https://chetekcompara.com/olfita/">' in html
+    assert f"los precios de {len(TIENDAS)} tiendas" in html
+
+
 @pytest.mark.parametrize("cat", list(CATEGORIAS))
 def test_titulo_de_categoria_entra_en_google(cat):
     for n in (1, 9, 20, 99):

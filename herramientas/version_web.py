@@ -17,11 +17,11 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 WEB = RAIZ / "web"
 ARCHIVOS = ["config.js", "datos.js", "app.js", "caso.js", "electroban.js", "chetek.css"]  # los que llevan la marca
-USAN = [WEB / "index.html", WEB / "visto.html", WEB / "app.js", WEB / "datos.js", RAIZ / "herramientas" / "plantilla_producto.html", WEB / "casos.html"]
+USAN = [WEB / "index.html", WEB / "olfita" / "index.html", WEB / "visto.html", WEB / "app.js", WEB / "datos.js", RAIZ / "herramientas" / "plantilla_producto.html", WEB / "casos.html"]
 MARCA = re.compile(r'(\?v=|(?:VERSION = |version: )")[0-9a-f]{8}')
 
 
-CANTIDAD = re.compile(r"([Cc]omparamos (?:los precios de )?)\d+ tiendas")
+CANTIDAD = re.compile(r"([Cc]ompar(?:amos|o) (?:los precios de )?)\d+ tiendas")  # "Comparo": lo dice Olfita en /olfita/
 NOMBRES = re.compile(r"(Comparamos: ).*?(\.</)")
 
 
