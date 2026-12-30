@@ -72,6 +72,10 @@ ${p.tiendas > 1 ? "¿Te muestro dónde?" : "¿Te muestro dónde y a qué precio?
 
 Política de privacidad: ${WEB}/privacidad`;
 
+const DE_PREGUNTA = /^(y|a|al|el|la|los|las|lo|de|del|en|por|para|con|sin|se|es|son|esta|estan|hay|que|cual|cuales|cuanto|cuanta|cuantos|cuantas|como|donde|me|mi|mas|menor|mejor|quiero|quisiera|necesito|puedo|podes|pueden|piden|pide|tiene|tienen|hago|hacen|hace|sale|queda|quedan|pasas|pasame|mandame|dame|decime|saber|ver|favor|porfa|hola|olfita|otro|otra|otros|otras|este|esta|ese|esa|esto|eso|todas|todos|sale|cuesta|vale|valor|mes|mensual|final|total|solo|si|no|o|algun|alguna)$/;
+const DE_PRECIO = /^(precios?|cuotas?|contado|efectivo|barat[oa]s?|tiendas?|plazos?|oferta|ofertas)$/;
+const DE_TIENDA = /^(requisitos?|envios?|envian|enviar|delivery|flete|garantia|sucursal(es)?|horarios?|direccion|ubicacion|ubicados?|informacion|info|entrada|anticipo|fotos?|colores|color|stock|disponibles?|retiro|retirar|tarjeta|cedula|ips|informconf|inforconf|ingresos?|documentos?|papeles)$/;
+
 /**
  * Decide qué contestar.
  * msg: { tipo, texto }. persona: { celular, registrada, nombre, estado, nueva, otraCharla }. deps: { buscar(texto, conIA), producto(id) }.
@@ -246,6 +250,15 @@ export async function responder(msg, persona, deps) {
     // "precio a confirmar", "bloqueado a su red": está en la comparación, al lado de la tienda.
     const aviso = url && p.detalle.split("\n").map((l) => /^\d+\. \*(.+?)\* \((.+?)\): /.exec(l)).find((x) => x?.[1] === nombre && x[2] !== "sin stock")?.[2];
     if (url) return di(`*${nombre}*${aviso ? ` (${aviso})` : ""}\n${p.nombre}\n${precio}`, e, { enlace: { t: `Ver en ${nombre}`.length <= 20 ? `Ver en ${nombre}` : "Ir a la tienda", url } });
+  }
+  // Ya vio un producto y pregunta por él ("¿cuánto es la cuota?", "requisitos", "¿dónde queda?"): no es otra búsqueda.
+  // Solo si todas las palabras son de una pregunta así; "color rosa" o "a17 en cuotas" siguen siendo búsquedas.
+  if (persona.registrada && e.id && !tope(crudo) && n.split(" ").every((w) => DE_PREGUNTA.test(w) || DE_PRECIO.test(w) || DE_TIENDA.test(w))) {
+    const palabra = (re) => n.split(" ").some((w) => re.test(w));
+    if (palabra(DE_TIENDA)) {
+      const p = await deps.producto(e.id);
+      if (p) return di("Eso no lo sé: yo solo comparo precios. Preguntale a la tienda antes de comprar.", e, { enlace: p.resumen[0].enlace, pedido: p.nombre });
+    } else if (palabra(DE_PRECIO)) return mostrar(e.id);
   }
   const elegido = /^p:(\S+)$/.exec(crudo);
   if (elegido && (persona.registrada || quien.nombre)) return mostrar(elegido[1]);
