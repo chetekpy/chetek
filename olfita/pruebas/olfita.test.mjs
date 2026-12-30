@@ -525,7 +525,9 @@ test("espera antes del resultado: lo que se dice de paso no la corta y un pedido
 test("después del resultado, una pregunta sobre ese producto no sale a buscar otra cosa", async () => {
   const de = "595971000044"; await mandar("hola, soy Marta y busco samsung a17 128gb", { de }); await mandar("si", { de });
   const id = () => JSON.parse(sqlite.prepare("SELECT estado FROM personas WHERE celular = ?").get(de).estado).id, era = id(); assert.ok(era);
-  for (const t of ["Requisitos", "¿Qué requisitos piden?", "sin entrada", "quiero más información", "me pasas la dirección", "tienen en stock?", "otro color"]) assert.match((await mandar(t, { de })).texto, /Preguntale a la tienda/, t);
+  for (const t of ["Requisitos", "¿Qué requisitos piden?", "Pero toleran inforcom", "aceptan con informconf?", "estoy en Informconf", "y si soy morosa"]) assert.match((await mandar(t, { de })).texto, /Los requisitos del crédito los pone cada tienda/, t);
+  for (const t of ["sin entrada", "quiero más información", "me pasas la dirección", "tienen en stock?", "otro color"]) assert.match((await mandar(t, { de })).texto, /Preguntale a la tienda/, t);
+  sqlite.exec("UPDATE personas SET respuestas_dia = 0");
   for (const t of ["¿Cuánto es la cuota?", "y al contado cuánto es", "en efectivo", "a cuántas cuotas", "Precio?", "qué tiendas"]) assert.match((await mandar(t, { de })).texto, /A17/i, t);
   assert.equal(id(), era);
   // Si nombra otra cosa, sí la busca.
@@ -540,6 +542,11 @@ test("dos mensajes seguidos: el segundo no pasa por nombre, porque salió antes 
   assert.ok(JSON.parse(nombre().estado).caso);
   // Si en cambio dice quién es, vale aunque llegue enseguida.
   assert.match((await mandar("soy Marta", { de, hora: s() })).texto, /Marta/);
+  // Tampoco si lo pregunta más tarde, en lugar de decir su nombre.
+  const luego = "595971000045";
+  await mandar("busco samsung a17 128gb", { de: luego, hora: s() });
+  for (const t of ["Requisitos", "aceptan informconf", "cuánto es la cuota"]) assert.match((await mandar(t, { de: luego, hora: s() + 9 })).texto, /A nombre de quién/, t);
+  assert.match((await mandar("Marta", { de: luego, hora: s() + 20 })).texto, /Marta/);
   const otro = "595971000042";
   await mandar("busco samsung a17 128gb", { de: otro, hora: s() });
   assert.match((await mandar("Marta", { de: otro, hora: s() + 5 })).texto, /Marta/);
