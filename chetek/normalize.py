@@ -50,7 +50,7 @@ MARCAS_AURICULAR = {"jbl", "sony", "samsung", "apple", "xiaomi", "redmi", "huawe
                     "lg", "skullcandy", "beats", "bose", "sennheiser", "edifier", "soundcore", "anker", "hyperx",
                     "logitech", "redragon", "havit", "lenovo", "honor", "realme", "oppo", "marshall", "aiwa", "hp",
                     "kingston", "dyson", "shokz", "qcy", "oraimo"}
-NO_AUDIO_RE = (r"\b(microfonos?|para auto|automotriz|autoradio|auto radio|estereo para|soporte|cables?|fundas?|"
+NO_AUDIO_RE = (r"^baterias?\b|\b(microfonos?|para auto|automotriz|autoradio|auto radio|estereo para|soporte|cables?|fundas?|"
                r"estuche|repuesto|adaptador)\b")
 # Combos que empiezan con otro producto ("TV ... + barra de sonido de regalo") son de ese producto
 OTRO_PRODUCTO_RE = r"(tv|televisor|smart tv|celular|smartphone|notebook|heladera|lavarropas?)\b"
@@ -506,6 +506,7 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
         if len(compacto) >= minimo and re.search(r"[a-z]", compacto) and re.search(r"\d{2}", compacto) \
                 and not re.fullmatch(r"\d+(gb|tb|mah|mp|hz|w|l|lt|lts|kg|cc|cm|btu|v|rpm)", compacto) \
                 and compacto not in ("4k", "5g") \
+                and not re.fullmatch(r"ip[x\d]\d", compacto) \
                 and not re.fullmatch(r"r\d{2,3}a?|\d+btu\w*", compacto):  # gas refrigerante (R410A, R32)
             codigo = compacto.upper()
             break

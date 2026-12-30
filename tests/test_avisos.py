@@ -8,6 +8,7 @@ from chetek import db
 from chetek.collectors import centralshop, fenicio
 from chetek.match import Grupo
 from chetek.models import Oferta
+from chetek.normalize import atributos, detectar_categoria
 from chetek.report import escribir_csv
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "herramientas"))
@@ -38,6 +39,18 @@ def test_aviso_en_el_nombre():
     assert _of("1", 1, "SILLA FIJA RIO (VR00) OUTLET").aviso == "outlet"
     assert _of("1", 1, "SILLA PLEGABLE ULTIMAS UNIDADES!").aviso == "ultimas"
     assert _of("1", 1, "Silla fija Rio").aviso is None
+    assert _of("1", 1, "CAFETERA NAPPO NEC-183 NEGRO CON DETALLES").aviso == "detalles"
+    assert _of("1", 1, "CELULAR XIAOMI POCO C71 NEGRO CON DETALLES 104814-8").aviso == "detalles"
+    assert _of("1", 1, "ESCRITORIO ECLIPSIO MARRÓN CON DETALLES BLANCOS").aviso is None
+
+
+def test_la_bateria_y_la_resistencia_al_agua_no_son_el_parlante():
+    bateria = "Batería JBL Battery 600 con USB-C para PartyBox 520, PartyBox 720 y Boombox 4 - Negro"
+    assert detectar_categoria(bateria, None) != "audio"
+    assert detectar_categoria("Parlante JBL PartyBox 520 con batería", None) == "audio"
+    flip = atributos("Parlante JBL Flip 7 Bluetooth IP68 - Negro")
+    charge = atributos("Parlante JBL Charge 6 Bluetooth IP68 - Negro")
+    assert flip.codigo_modelo is None and charge.codigo_modelo is None and flip.modelo_tokens != charge.modelo_tokens
 
 
 def test_la_tienda_queda_con_su_oferta_comun():

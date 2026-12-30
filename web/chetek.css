@@ -291,6 +291,15 @@ a.olf[hidden]{display:none}
 .elige{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;margin-top:12px}
 .elige p{grid-column:1/-1;font-weight:900;font-size:19px;line-height:1.2;letter-spacing:-.01em}
 .elige .bt{min-height:54px;padding:0 8px;font-size:18px}
+.gratis,.elige .gratis{font-weight:400;font-size:16px;letter-spacing:0;line-height:1.3}
+.gratis b{font-weight:900}
+.hoja .para{margin-top:6px;font-size:13px;line-height:1.35}
+/* La frase del celular ocupa tres o cuatro renglones: en pantallas bajas se ajusta el resto, para que el texto de lo que se acepta se siga viendo. */
+@media(max-height:720px){.hoja{padding:12px 20px 4px}.hoja>img{height:60px;margin-bottom:2px}.hoja h2{font-size:24px}.hoja p{margin-top:6px}.hoja label{margin-top:9px}.hoja input{height:46px;margin-top:3px}.hoja .para{margin-top:4px}.hoja .bt{margin-top:12px}.hoja .acepta{margin-top:8px}.hoja .no{margin-top:0}}
+@media(max-height:620px){.hoja>p{line-height:1.3}.hoja label{margin-top:6px}.hoja input{height:42px}.hoja .para{font-size:12.5px;line-height:1.25}.hoja .bt{min-height:48px;margin-top:9px}.hoja .acepta{margin-top:6px;line-height:1.3}}
+.caso>.gratis{margin-top:14px}.gratis+#ver{margin-top:10px}
+/* En el celular se ajustan los espacios para que, con el aviso, los botones se sigan viendo sin bajar (390 × 664). */
+@media(max-width:759px){#caso .cajas{margin-top:12px;gap:9px}#caso .cj{padding:8px 18px 9px}#caso .cj strong{font-size:32px;line-height:1.08}#caso .cj .en{margin-top:4px}#caso .cj .tj{margin-top:2px}#caso .elige{margin-top:9px;row-gap:5px}.llegada #caso{padding-top:9px}}
 @media(min-width:760px){.elige{max-width:470px;margin-top:22px}.elige p{font-size:22px}}
 @media(max-width:759px){.cajas{margin-top:16px}.cj{padding:12px 18px}}
 
@@ -319,6 +328,7 @@ a.olf[hidden]{display:none}
  #todas{grid-area:6/1/7/3}
  .tabla{max-width:none;font-size:17px}.tabla th{width:28%}.tabla th:first-child{width:44%}
  #ya{grid-area:7/1/8/3}
+ #fijo{grid-area:9/1/10/3}
  .grilla{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px}
  .fin .ancho{columns:2;column-gap:72px;padding-top:52px}
  .fin h2{font-size:52px}.fin .pie{max-width:none;margin-top:0;padding-bottom:22px;break-inside:avoid}

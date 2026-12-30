@@ -8,6 +8,7 @@ from typing import Optional
 
 _OUTLET_RE = re.compile(r"\b(outlet|exhibici[oó]n)\b", re.I)
 _ULTIMAS_RE = re.compile(r"\b[uú]ltimas?\s+unidad(es)?\b", re.I)
+_DETALLES_RE = re.compile(r"\bcon\s+detalles?\b(?!\s+[a-záéíóúñ])", re.I)  # no "con detalles blancos", que es el diseño
 
 
 @dataclass
@@ -38,14 +39,15 @@ class Oferta:
     imagen: Optional[str] = None
     planes: list[PlanCuotas] = field(default_factory=list)
     nota_cuotas: Optional[str] = None
-    # "outlet", "ultimas" (últimas unidades) "pedido" (a pedido, no se compra directo), "bloqueado" (celular que viene con SIM lock de la operadora)
+    # "outlet", "detalles" (con detalles), "ultimas" (últimas unidades) "pedido" (a pedido, no se compra directo), "bloqueado" (celular que viene con SIM lock de la operadora)
     # o "confirmar" (la tienda publica precios contradictorios del mismo producto),
     # o "sincontado" (solo publica cuotas: compite por la cuota, no por el contado): se muestra con su aviso, pero nunca gana (21/12/2026)
     aviso: Optional[str] = None
 
     def __post_init__(self):
         if not self.aviso:  # hay tiendas que lo ponen en el nombre ("SILLA FIJA ... OUTLET")
-            self.aviso = "outlet" if _OUTLET_RE.search(self.titulo or "") else "ultimas" if _ULTIMAS_RE.search(self.titulo or "") else None
+            avisos = (("outlet", _OUTLET_RE), ("detalles", _DETALLES_RE), ("ultimas", _ULTIMAS_RE))
+            self.aviso = next((a for a, patron in avisos if patron.search(self.titulo or "")), None)
 
     @property
     def sin_contado(self) -> bool:
