@@ -21,7 +21,7 @@ export async function leerWeb(carpeta) {
   };
   const window = {}; // desde el 23/12, datos.js lee de a pedacitos y usa performance y MessageChannel
   vm.runInNewContext(readFileSync(new URL("../web/datos.js", import.meta.url), "utf8"), { window, fetch: leer, performance, MessageChannel, setTimeout });
-  const { prods, unicas, fecha, atrasadas } = await window.ChetekDatos.cargar();
+  const { prods, unicas, fecha, atrasadas } = await window.ChetekDatos.cargarListas();
   const solas = await unicas;
   if (prods.length < 500 || !solas.length || !fecha) {
     throw new Error(`Datos incompletos: ${prods.length} comparables, ${solas.length} de una tienda, fecha ${fecha}`);

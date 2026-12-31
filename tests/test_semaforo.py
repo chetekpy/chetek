@@ -56,7 +56,10 @@ def test_contado():
 def test_sin_registro_no_se_pinta_el_contado():
     app = (DATOS.parent / "app.js").read_text(encoding="utf-8")
     panel = app[app.index("function panel(p)"):app.index("function tabla(p)")]
-    assert '"cuotas"' in panel and "contado" not in panel and "tiendaNombre" not in panel
+    assert "D.niveles(p)" in panel and "contado" not in panel and "tiendaNombre" not in panel
+    datos = DATOS.read_text(encoding="utf-8")
+    niveles = datos[datos.index("function niveles(p)"):datos.index("// Las mejores ofertas de la semana")]
+    assert 'semaforo(p, "cuotas")' in niveles and "contado" not in niveles and "tiendaNombre" not in niveles
 
 
 def test_en_la_tabla_nada_queda_sin_clasificar_y_sin_credito_propio_va_al_fondo():

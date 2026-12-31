@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write # la firma con la que se suben las ofertas a la base de la página (herramientas/armar_indice.mjs)
 
 concurrency:
   group: web
@@ -20,6 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
       - name: Copiar la página a la rama datos
         run: |
           git config user.name "chetek-bot"
@@ -28,6 +32,8 @@ jobs:
           git worktree add ../datos origin/datos
           git -C ../datos switch -c datos
           cp -r web/. ../datos/
+          # El índice se arma con el código de la página que se está publicando: salen siempre juntos.
+          node herramientas/armar_indice.mjs ../datos --subir https://chetekcompara.com
           cd ../datos
           git add -A .
           git commit -m "Página web $(date -u +%F)" || exit 0

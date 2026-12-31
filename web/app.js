@@ -8,7 +8,7 @@
       const doc = new DOMParser().parseFromString(await (await fetch("/index.html")).text(), "text/html"), de = (id) => doc.getElementById(id);
       if (!de("caso")) throw new Error("sin portada");
       const viejo = document.querySelector('link[href$="estilo.css"]');
-      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=e8c9b094" });
+      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=f6dcb14d" });
       await new Promise((listo) => { css.onload = css.onerror = listo; document.head.append(css); });
       if (viejo) viejo.remove();
       const barra = document.createElement("div"), main = document.createElement("main"), hero = de("hero");
@@ -21,9 +21,9 @@
     } catch { return; } // queda la página vieja, con su precio y sus enlaces
   }
   // El navegador guarda los archivos 4 horas: en una página p/<slug>/ hecha antes puede venir un datos.js viejo.
-  const VERSION = "e8c9b094"; // la pone herramientas/version_web.py
+  const VERSION = "f6dcb14d"; // la pone herramientas/version_web.py
   if (!window.ChetekDatos || ChetekDatos.version !== VERSION) await new Promise((listo) => {
-    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=e8c9b094", onload: listo, onerror: listo }));
+    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=f6dcb14d", onload: listo, onerror: listo }));
   });
   const D = window.ChetekDatos, CFG = window.CHETEK || {};
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -197,7 +197,21 @@
     try { localStorage.setItem(CLAVE_DEST, JSON.stringify({ f: fechaPrecios, l: [...DESTAPADOS] })); } catch {}
   }
   // ¿Se ve la respuesta? Sin stock en ninguna tienda no hay nada que destapar: con el registro alcanza.
-  const seVe = (p) => registrado() && (!p.conStock || DESTAPADOS.has(p.nombre));
+  // Desde enero de 2027 las tiendas se piden de a un producto (D.abrir): hasta que llegan, el producto sigue tapado.
+  const debeVerse = (p) => registrado() && (!p.conStock || DESTAPADOS.has(p.nombre));
+  const seVe = (p) => debeVerse(p) && !!p.abierto;
+  const AVISOS_TRAER = { tope: "Hoy ya abriste muchos productos. Mañana Olfita sigue buscando.", falla: "No pude traer las tiendas. Revisá tu conexión y tocá de nuevo." };
+  // Trae las tiendas del producto. Devuelve si quedó abierto; si no, deja el aviso en p.aviso.
+  function traer(p) {
+    if (p.abierto) return Promise.resolve(true);
+    p.aviso = "";
+    return (p.trayendo = p.trayendo || D.abrir(p).then((r) => {
+      p.trayendo = null;
+      if (r === "nuevos") { location.reload(); return false; } // cambiaron los precios con la página abierta
+      p.aviso = AVISOS_TRAER[r] || "";
+      return r === "ok";
+    }));
+  }
   const enTiendas = (p) => (p.ofertas.length === 1 ? "en una sola tienda" : `en ${p.ofertas.length} tiendas`);
   const enlace = (p, ref) => {
     const s = SLUGS.get(p.nombre);
@@ -263,7 +277,7 @@
       // Con tarjeta puede haber una con menor total: va como dato aparte, y la tienda solo con registro.
       const aparte = reg && m && m.conTarjeta ? `${conTarjeta(m)} en ${esc(m.tiendaNombre)}` : "";
       return caja("Cuota más baja", `<span class="cartel bueno">${D.gs(g.monto)}</span>`, `por mes, ${g.n} cuotas. <span class="nb">Total ${D.gs(g.total)}</span><br>Con crédito de la tienda`,
-        deAnuncio && !reg ? esc(g.oferta.tiendaNombre) : donde(iguales || g.oferta.tiendaNombre), " b", aparte) + contado;
+        deAnuncio && !reg ? (g.oferta ? esc(g.oferta.tiendaNombre) : tapa(120)) : donde(iguales || (g.oferta ? g.oferta.tiendaNombre : "")), " b", aparte) + contado;
     }
     if (m && m.conTarjeta) return caja("En cuotas", `${nCuotas(m)} cuotas`, "sin intereses, con tarjeta de banco", donde(m.tiendaNombre), " b") + contado;
     if (m) return caja("Más barato en cuotas", reg ? esc(m.cuota.replace(" x ", " × ")) : "Gs. " + tapa(130), reg ? `Total ${D.gs(m.total)}` : "", donde(m.tiendaNombre), " b") + contado;
@@ -279,15 +293,13 @@
   // El semáforo sin decir qué tienda es cada una: cuántas hay de cada color y entre qué cuotas. Nunca el contado.
   const COLOR = { bueno: "Bueno", medio: "Medio", caro: "Caro" }, SENAL = { bueno: "✓", medio: "=", caro: "▲" };
   function panel(p) {
-    const s = D.semaforo(p, "cuotas");
+    const s = D.niveles(p);
     if (!s) return "";
-    const filas = Object.keys(COLOR).map((c) => {
-      const l = s.lista.filter((x) => x.color === c);
-      if (!l.length) return "";
-      const de = l[0].monto, varios = l[l.length - 1].monto > de;
-      return `<li><span class="nivel"><b>${SENAL[c]} ${COLOR[c]}</b><small>${l.length} tienda${l.length > 1 ? "s" : ""}${varios ? ", desde" : ""}</small></span><span class="cartel ${c}">${D.gs(de)}</span></li>`;
+    const filas = Object.keys(COLOR).filter((c) => s.colores[c]).map((c) => {
+      const [cuantas, de, varios] = s.colores[c];
+      return `<li><span class="nivel"><b>${SENAL[c]} ${COLOR[c]}</b><small>${cuantas} tienda${cuantas > 1 ? "s" : ""}${varios ? ", desde" : ""}</small></span><span class="cartel ${c}">${D.gs(de)}</span></li>`;
     }).join("");
-    return `<h3>¿Buen precio o caro?</h3><p>Cuota por mes en ${s.lista.length} tiendas, todas a ${s.n} cuotas.</p><ul>${filas}</ul><p class="regla">Caro: 20% más que la cuota más baja, o más.</p>`;
+    return `<h3>¿Buen precio o caro?</h3><p>Cuota por mes en ${s.tiendas} tiendas, todas a ${s.n} cuotas.</p><ul>${filas}</ul><p class="regla">Caro: 20% más que la cuota más baja, o más.</p>`;
   }
 
   function tabla(p) {
@@ -328,7 +340,7 @@
   // Ventas de Electroban: el enlace de esa tienda abre su WhatsApp con el producto escrito y, si eligió cuotas, el plazo.
   // Si la lista no llega, el producto no está o está agotado, queda el enlace de siempre. El orden de las tiendas no cambia.
   let VENTAS = null;
-  if (CFG.ELECTROBAN_WSP) import("/electroban.js?v=e8c9b094").then((m) => { VENTAS = m; dibujar(); }).catch(() => {});
+  if (CFG.ELECTROBAN_WSP) import("/electroban.js?v=f6dcb14d").then((m) => { VENTAS = m; dibujar(); }).catch(() => {});
   function aDonde(p, o) {
     const v = VENTAS && !o.sinStock && VENTAS.deVentas(o.url);
     return v ? VENTAS.chat(CFG.ELECTROBAN_WSP, v, eligio(p) === "cuotas" && !o.conTarjeta && nCuotas(o)) : o.url;
@@ -349,7 +361,7 @@
   const eligio = (p) => ELEGIDO.get(p.id) || DESTAPADOS.get(p.nombre) || undefined;
   const deAnuncio = (p) => DESDE_ANUNCIO && p === FIJO && !!p.cuotaGancho;
   const sePregunta = (p) => p.conStock && !!p.cuotaGancho && !deAnuncio(p);
-  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=e8c9b094").then((m) => (CASO = m)).catch(() => (trayendo = null)));
+  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=f6dcb14d").then((m) => (CASO = m)).catch(() => (trayendo = null)));
   function abrirCaso(p, directo, corta) {
     return !!CASO && CASO.abrir({
       p, directo, corta, fecha: fechaPrecios ? D.fechaLinda(fechaPrecios) : "", enlace: (CFG.SITIO_URL || location.origin) + enlace(p, "caso"),
@@ -363,9 +375,10 @@
     if (destapando) return;
     destapando = true;
     anotarVista(p);
-    await Promise.race([traerCaso(), new Promise((listo) => setTimeout(listo, 1500))]);
+    const [ok] = await Promise.all([traer(p), Promise.race([traerCaso(), new Promise((listo) => setTimeout(listo, 1500))])]);
     destapando = false;
     if (P !== p) return;
+    if (!ok) return dibujar(); // sigue tapado, con el aviso (sin conexión o tope del día)
     const corta = DESTAPADOS.size > 0; // la primera es la fiesta; las siguientes, más cortas
     if (p.conStock) recordarDestapado(p);
     CHEQUEADO = true; dibujar();
@@ -476,6 +489,13 @@
     if (!P || !$("caso")) return;
     if (olfateo) olfateo();
     const reg = registrado(), p = P, n = p.ofertas.length, ve = seVe(p);
+    // Ya lo había destapado (o no hay stock y alcanza con el registro): se traen sus tiendas y se dibuja de nuevo.
+    if (debeVerse(p) && !p.abierto && !p.aviso && !p.trayendo) traer(p).then((ok) => { if (P === p) { dibujar(); if (ok && CHEQUEADO) $("todas").open = true; } });
+    // Quien llega de un anuncio ve la tienda de la cuota prometida, sin registro.
+    if (deAnuncio(p) && !reg && !p.abierto && !p.cuotaGancho.oferta && !p.pidioAnuncio) {
+      p.pidioAnuncio = true;
+      D.tiendaAnuncio(p).then((t) => { if (t && !p.abierto) { p.cuotaGancho.oferta = { tiendaNombre: t }; if (P === p) dibujar(); } });
+    }
     cabeza(p);
     $("cajas").innerHTML = cajas(p);
     // Las páginas p/<slug>/ hechas antes del semáforo no traen su lugar: se agrega.
@@ -503,7 +523,7 @@
     // El aviso va pegado a los botones que haya: los de cuotas o contado, o el de ver la tienda.
     if ($("elige").hidden) $("ver").before($("gratis")); else $("pregunta").after($("gratis"));
     $("gratis").hidden = reg;
-    $("cuando").textContent = (reg && !ve ? "Ya tenés tu registro: tocá y lo ves al instante. " : "") + (fechaPrecios ? `Precios del ${corta(fechaPrecios)}.` : "");
+    $("cuando").textContent = (p.aviso ? p.aviso + " " : reg && !ve ? "Ya tenés tu registro: tocá y lo ves al instante. " : "") + (fechaPrecios ? `Precios del ${corta(fechaPrecios)}.` : "");
   }
 
   function mostrar(p) {
@@ -527,12 +547,12 @@
   function encontrar(texto, categoria) {
     const pal = D.sinAcentos(texto.trim()).split(/\s+/).filter(Boolean);
     return todos().filter((p) => (!categoria || p.categoria === categoria) && pal.every((w) => p.texto.includes(w)))
-      .sort((a, b) => b.ofertas.length - a.ofertas.length || a.mejorContado.contado - b.mejorContado.contado);
+      .sort((a, b) => b.ofertas.length - a.ofertas.length || a.orden - b.orden); // el índice viene ordenado por contado
   }
   // La diferencia no cuenta a las que están sin stock ni las ofertas de outlet: si son menos que las de la ficha, se aclara.
   function entreCuales(p) {
     const n = p.nConStock, total = p.ofertas.length;
-    return n === total ? `Entre ${n} tiendas` : p.ofertas.every((o) => o.vale || o.sinStock) ? `Entre las ${n} tiendas con stock` : `Entre ${n} de las ${total} tiendas`;
+    return n === total ? `Entre ${n} tiendas` : p.soloStock ? `Entre las ${n} tiendas con stock` : `Entre ${n} de las ${total} tiendas`;
   }
   function etiqueta(p) {
     const g = p.cuotaGancho;
@@ -812,9 +832,9 @@
 
   const slugs = fetch("/p/indice.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
     .then((r) => { SLUGS = new Map(Object.entries(r).map(([s, v]) => [v.nombre, s])); });
-  D.cargar().then(async ({ prods, unicas, fecha, atrasadas }) => {
+  D.cargar().then(async ({ prods, unicas, fecha, atrasadas, portada }) => {
     PRODS = prods; unicasListas = unicas; fechaPrecios = fecha; ATRASADAS = atrasadas; traerDestapados();
-    PORTADA = D.portada(prods);
+    PORTADA = portada; // la elige herramientas/armar_indice.mjs con D.portada, que necesita los contados
     const viejas = Object.entries(atrasadas).map(([t, f]) => `${D.TIENDAS[t] || t}, al ${D.fechaLinda(f)}`);
     if (fecha) $("fecha").textContent = `Precios al ${D.fechaLinda(fecha)}${viejas.length ? ` (${viejas.join("; ")})` : ""}. Pueden cambiar`;
     if (VISTO) { await slugs; chips(); return visto(); }

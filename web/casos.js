@@ -54,15 +54,10 @@
     if (nombres) return;
     nombres = [];
     try {
-      const r = await fetch("/reporte/comparacion.csv");
-      if (!r.ok || (r.headers.get("content-type") || "").includes("text/html")) return;
-      const cuenta = new Map();
-      for (const m of (await r.text()).matchAll(/^g\d+,[a-z]+,("(?:[^"]|"")*"|[^,\n]*),([a-z]+),/gm)) {
-        const n = m[1].replace(/^"|"$/g, "").replace(/""/g, '"');
-        if (!cuenta.has(n)) cuenta.set(n, new Set());
-        cuenta.get(n).add(m[2]);
-      }
-      nombres = [...cuenta].filter(([, t]) => t.size > 1).map(([n, t]) => ({ n, t: t.size, p: plano(n) })).sort((a, b) => b.t - a.t);
+      // Del índice público (plan 12): nombre y en cuántas tiendas está. La lista de precios ya no se baja.
+      const r = await fetch("/reporte/indice.json");
+      if (!r.ok || !(r.headers.get("content-type") || "").includes("json")) return;
+      nombres = (await r.json()).prods.map((e) => ({ n: e.n, t: new Set(e.t).size, p: plano(e.n) })).filter((x) => x.t > 1).sort((a, b) => b.t - a.t);
       if (document.activeElement === form.producto) sugerir();
     } catch {}
   }

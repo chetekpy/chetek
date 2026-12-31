@@ -136,6 +136,9 @@
       g.ahorro = g.peorContado.contado - g.mejorContado.contado;
       g.ahorroPct = g.peorContado.contado ? g.ahorro / g.peorContado.contado : 0;
       g.texto = sinAcentos([g.nombre, nombreViejo(g.nombre), CATEGORIAS[g.categoria] || g.categoria, ...g.ofertas.map((o) => o.titulo + " " + o.tiendaNombre)].join(" "));
+      // "Entre las N tiendas con stock": todas las que no cuentan están sin stock.
+      g.soloStock = g.ofertas.every((o) => o.vale || o.sinStock);
+      g.abierto = true; // trae las ofertas; el que viene del índice público (cerrado) no las trae
       prods.push(g);
     }
     return prods;
@@ -152,6 +155,7 @@
   }
   const enPlazo = (o, n) => { const m = new RegExp(`(?:^|\\D)${n}x(\\d+)`).exec(o.planes); return m ? +m[1] : null; };
   function semaforo(p, como) {
+    if (p.abierto === false) return null; // tapado no hay ofertas: lo que se puede mostrar está en niveles()
     const n = como === "contado" ? 1 : p.cuotaGancho ? p.cuotaGancho.n : 0;
     if (!n) return null;
     const l = p.ofertas.map((o) => ({ o, monto: como === "contado" ? (o.vale ? o.contado : null) : o.valeCuota && !o.conTarjeta ? enPlazo(o, n) : null }))
@@ -159,6 +163,20 @@
     if (l.length < 2) return null;
     const base = l[0].monto;
     return { n, base, lista: l.map((x) => ({ ...x, color: color(x.monto, base, n), mas: Math.round((x.monto / base - 1) * 100) })) };
+  }
+
+  // El semáforo sin decir qué tienda es cada una: cuántas hay de cada color y desde qué cuota. Es lo único del semáforo
+  // que va en el índice público (resumir), y por eso sirve igual con el producto tapado.
+  function niveles(p) {
+    if (p.abierto === false) return p.niveles || null;
+    const s = semaforo(p, "cuotas");
+    if (!s) return null;
+    const colores = {};
+    for (const c of ["bueno", "medio", "caro"]) {
+      const l = s.lista.filter((x) => x.color === c);
+      if (l.length) colores[c] = [l.length, l[0].monto, l[l.length - 1].monto > l[0].monto ? 1 : 0];
+    }
+    return { n: s.n, tiendas: s.lista.length, colores };
   }
 
   // Las mejores ofertas de la semana: mayor diferencia en guaraníes entre la tienda más barata y la más cara,
@@ -193,7 +211,8 @@
     return (out.length ? out : mejoresOfertas(prods, n)).slice(0, n);
   }
 
-  async function cargar() {
+  // ---- La lista completa: solo para los programas que arman el índice, Olfita y las pruebas. La página no la pide. ----
+  async function cargarListas() {
     const [csv, info] = await Promise.all([
       fetch("reporte/comparacion.csv", { cache: "no-cache" }).then((r) => {
         // Si el archivo no existe, algunos hostings devuelven la página principal (HTML) en su lugar.
@@ -214,6 +233,88 @@
     return { prods, unicas, fecha: info.fecha || null, atrasadas };
   }
 
+  // ---- Índice público (plan 12, enero de 2027) ----
+  // La página ya no baja la lista de precios: baja un índice con lo que se ve sin registro (nombre, cuántas tiendas, la
+  // cuota más baja, la diferencia) y pide las tiendas de a un producto, con el pase del registro (functions/api/producto.js).
+  // Lo arma herramientas/armar_indice.mjs con estas mismas funciones: si cambia lo que se ve tapado, cambia acá.
+  const palabras = (s) => sinAcentos(s).split(/[^a-z0-9]+/).filter(Boolean);
+  const baseTexto = (nombre, categoria, tiendas) => sinAcentos([nombre, nombreViejo(nombre), CATEGORIAS[categoria] || categoria, ...tiendas.map((t) => TIENDAS[t] || t)].join(" "));
+
+  // Lo público de un producto. NUNCA qué tienda tiene qué precio, ni el contado cuando hoy se muestra tapado.
+  function resumir(p) {
+    const tiendas = p.ofertas.map((o) => o.tienda).sort((a, b) => (TIENDAS[a] || a).localeCompare(TIENDAS[b] || b, "es"));
+    const g = p.cuotaGancho, m = p.mejorCuotas, base = baseTexto(p.nombre, p.categoria, tiendas);
+    const e = { i: p.id, n: p.nombre, c: p.categoria, t: tiendas, k: p.nConStock, a: p.ahorro };
+    if (!p.soloStock) e.x = 1;
+    // De una sola tienda no viaja ningún precio: decir el precio sería decir el de esa tienda (sin registro va tapado).
+    if (g && !p.unica) e.g = [g.n, g.monto, g.total];
+    // El contado "desde" se ve sin registro solo si no hay cuota y lo venden varias tiendas (cajas() en app.js).
+    else if (!p.unica && p.desde != null) e.d = p.desde;
+    if (m) e.m = m.conTarjeta && !p.unica ? [+(/(\d+)\s*x/i.exec(m.cuota || "") || [0, 0])[1]] : 1;
+    if (p.imagen) e.f = p.imagen;
+    const nv = niveles(p);
+    if (nv) e.e = nv;
+    // Palabras de los títulos de las tiendas que no están ya en el nombre: para que el buscador encuentre igual que antes.
+    const extra = [...new Set(p.ofertas.flatMap((o) => palabras(o.titulo)))].filter((w) => !base.includes(w));
+    if (extra.length) e.w = extra.join(" ");
+    return e;
+  }
+
+  // El producto tapado, con la misma forma que usa la página. `orden`: su lugar por precio (el índice viene ordenado).
+  function cerrado(e, unica, orden, v) {
+    const g = e.g ? { n: e.g[0], monto: e.g[1], total: e.g[2], oferta: null } : null, d = e.d != null ? e.d : null;
+    return {
+      id: e.i, nombre: e.n, categoria: e.c, unica, abierto: false, v, orden,
+      ofertas: e.t.map((t) => ({ tienda: t, tiendaNombre: TIENDAS[t] || t })),
+      conStock: e.k > 0, nConStock: e.k, soloStock: !e.x, ahorro: e.a, desde: d,
+      mejorContado: { contado: d }, peorContado: null, dondeContado: "",
+      mejorCuotas: !e.m ? null : e.m === 1 ? { conTarjeta: false, cuota: "" } : { conTarjeta: true, cuota: `${e.m[0]} x` },
+      cuotaGancho: g, imagen: e.f || "", niveles: e.e || null,
+      texto: baseTexto(e.n, e.c, e.t) + (e.w ? " " + e.w : ""),
+    };
+  }
+
+  const json = (ruta) => fetch(ruta, { cache: "no-cache" }).then((r) => {
+    // Si el archivo no existe, algunos hostings devuelven la página principal (HTML) en su lugar.
+    if (!r.ok || !(r.headers.get("content-type") || "").includes("json")) throw new Error("sin datos");
+    return r.json();
+  });
+  async function cargar() {
+    const ind = await json("reporte/indice.json");
+    const prods = ind.prods.map((e, k) => cerrado(e, false, k, ind.v)), porId = new Map(prods.map((p) => [p.id, p]));
+    const unicas = json("reporte/indice-unicas.json").then((u) => (u.v === ind.v ? u.prods.map((e, k) => cerrado(e, true, k, ind.v)) : [])).catch(() => []);
+    return { prods, unicas, fecha: ind.fecha || null, atrasadas: ind.atrasadas || {}, portada: (ind.portada || []).map((i) => porId.get(i)).filter(Boolean) };
+  }
+
+  // ---- Las tiendas de un producto: se piden de a una, con el pase del registro ----
+  const CLAVE_PASE = "chetek_pase_v1";
+  let pidiendo = null;
+  function pase(nuevo) {
+    if (!nuevo) try { const p = localStorage.getItem(CLAVE_PASE); if (p) return Promise.resolve(p); } catch {}
+    return (pidiendo = pidiendo || fetch("/api/pase", { method: "POST" }).then((r) => (r.ok ? r.json() : Promise.reject(new Error("sin pase"))))
+      .then((d) => { try { localStorage.setItem(CLAVE_PASE, d.pase); } catch {} return d.pase; }).finally(() => { pidiendo = null; }));
+  }
+  const pedir = (p, extra, cabeceras) => fetch(`/api/producto?id=${encodeURIComponent(p.id)}&v=${encodeURIComponent(p.v || "")}${extra || ""}`, { headers: cabeceras || {}, cache: "no-store" });
+  // Deja el producto abierto (con sus ofertas), en el mismo objeto. Devuelve "ok", "tope" (abrió demasiados hoy),
+  // "nuevos" (los precios cambiaron mientras tenía la página abierta) o "falla".
+  async function abrir(p) {
+    if (p.abierto) return "ok";
+    try {
+      let r = await pedir(p, "", { "x-pase": await pase() });
+      if (r.status === 401) r = await pedir(p, "", { "x-pase": await pase(true) }); // pase vencido o de otra época
+      if (r.status === 429) return "tope";
+      if (r.status === 409) return "nuevos";
+      if (!r.ok) return "falla";
+      const d = await r.json(), filas = d.filas.map((f) => Object.fromEntries(d.columnas.map((c, k) => [c, f[k] == null ? "" : String(f[k])])));
+      const [g] = await armarProductos(filas, p.unica);
+      if (!g || !mismoNombre(g.nombre, p.nombre)) return "nuevos";
+      Object.assign(p, g, { id: p.id, orden: p.orden, v: p.v, texto: p.texto, abierto: true });
+      return "ok";
+    } catch { return "falla"; }
+  }
+  // Quien llega de un anuncio ve la tienda de la cuota prometida sin registrarse (12/12): es lo único que se pide sin pase.
+  const tiendaAnuncio = (p) => pedir(p, "&anuncio=1").then((r) => (r.ok ? r.json() : {})).then((d) => d.tienda || "").catch(() => "");
+
   function fechaLinda(iso) {
     if (!iso) return "";
     const [a, m, d] = iso.slice(0, 10).split("-");
@@ -226,5 +327,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { version: "e8c9b094", cargar, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { version: "f6dcb14d", cargar, cargarListas, leerCSV: parseCSV, resumir, abrir, tiendaAnuncio, niveles, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();

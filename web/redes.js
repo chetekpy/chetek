@@ -469,7 +469,7 @@
     btn.disabled = false;
   }
 
-  D.cargar().then(async ({ prods, fecha }) => {
+  D.cargarListas().then(async ({ prods, fecha }) => { // página interna: usa la lista completa, que desde enero de 2027 no está en la web
     FECHA_ISO = (fecha || new Date().toISOString()).slice(0, 10);
     FECHA = D.fechaLinda(FECHA_ISO);
     const ofertas = D.mejoresOfertas(prods);

@@ -75,7 +75,7 @@ def test_buscador_encuentra_por_iphone_y_por_apple():
     const csv = [cab, f("g1", "celulares", "iPhone 16 128GB", "IPHONE 16 128GB"), f("g2", "celulares", "iPhone 17 256GB", "CELULAR APPLE 17 256GB"),
                  f("g3", "celulares", "Samsung A16 128GB", "SAMSUNG A16")].join("\\n");
     globalThis.fetch = async (u) => ({ ok: true, headers: { get: () => u.endsWith("json") ? "json" : "text/plain" }, text: async () => u.includes("comparacion") ? csv : "", json: async () => ({}) });
-    window.ChetekDatos.cargar().then(({ prods }) => {
+    window.ChetekDatos.cargarListas().then(({ prods }) => {
       const b = (q) => prods.filter((p) => q.split(" ").every((w) => p.texto.includes(w))).map((p) => p.nombre);
       const D = window.ChetekDatos;
       console.log(JSON.stringify([b("iphone 16"), b("apple 16"), b("iphone 17"), b("apple 17"),
