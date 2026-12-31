@@ -1,0 +1,39 @@
+# Temporal (plan 12): mide cuánto tarda leer todas las tiendas a la vez en UNA sola máquina. No publica nada ni toca la rama datos.
+# Cada tienda es un sitio distinto y conserva su pausa de unos 3 s entre páginas, igual que en la recolección de siempre.
+name: Prueba de lectura
+on:
+  push:
+    branches: [prueba-lectura-una-maquina]
+permissions:
+  contents: read
+jobs:
+  todas-juntas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Leer todas las tiendas a la vez
+        run: |
+          mkdir -p data registro-lectura
+          inicio=$(date +%s)
+          for t in bristol gonzalito alex electroban gonzalezgimenez olier suenolar koala nissei inverfin chacomer electrojet tupi electromax wilmar rubendario gohome bigcenter mecal universo pits visuar shoppingchina centralshop hogarfeliz alemaniacell reimpex megaelectronicos electrostock tecnostore matalon xmarket artaza essenziale unicentro piramide sada lemirson acuotitas mercadodigital zulia sanrafael perezramirez grandshop personal claro tigo; do
+            ( s=$(date +%s); python -m chetek --db data/$t.db recolectar --tiendas $t > registro-lectura/$t.txt 2>&1; echo "$t $(( $(date +%s) - s ))" >> registro-lectura/_segundos.txt ) &
+          done
+          wait
+          echo "TOTAL $(( $(date +%s) - inicio )) segundos"
+          sort -k2 -n -r registro-lectura/_segundos.txt
+          for t in bristol gonzalito alex electroban gonzalezgimenez olier suenolar koala nissei inverfin chacomer electrojet tupi electromax wilmar rubendario gohome bigcenter mecal universo pits visuar shoppingchina centralshop hogarfeliz alemaniacell reimpex megaelectronicos electrostock tecnostore matalon xmarket artaza essenziale unicentro piramide sada lemirson acuotitas mercadodigital zulia sanrafael perezramirez grandshop personal claro tigo; do echo "$t: $(tail -n 1 registro-lectura/$t.txt)"; grep -E "BLOQUEADO|TOPE|ERROR" registro-lectura/$t.txt | head -n 3 || true; done
+          nproc; free -m | head -n 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: una-maquina
+          path: |
+            data/*.db
+            registro-lectura/
+          retention-days: 5
