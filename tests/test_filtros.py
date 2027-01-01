@@ -91,3 +91,10 @@ def test_cocinas_pide_el_tipo_antes_del_tamano():
     r = correr(l, tipo="anafe")
     assert [o["texto"] for o in r["opciones"]["tam"]] == ["2 hornallas", "4 hornallas"]
     assert "Hornallas" in r["html"]
+
+
+def test_pulgadas_sin_la_unidad():
+    from chetek.normalize import atributos
+    casos = {"TV SAMSUNG 32´´ SMART HD (LH32) LH32BETBLGKXZP": 32, "TV SAMSUNG 55 QN55S85HAEXPR OLED 4K": 55, "TV LG 43» FHD SMART (43LM)": 43,
+             "TELEVISOR HISENSE 32 32A4K": 32, "HOME DALLAS 1.6 FLEX P/ TV HASTA 65": None, 'TV Smart Hisense 110UX 4K Microled Google TV': None}
+    assert {t: atributos(t, categoria_tienda="televisores").pulgadas for t in casos} == casos

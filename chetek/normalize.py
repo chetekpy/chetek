@@ -154,6 +154,9 @@ def _memoria(t: str) -> tuple[Optional[int], Optional[int]]:
     return (alm if alm >= 16 else None), ram
 
 
+TAMANOS_TV = {24, 32, 40, 42, 43, 48, 50, 55, 58, 60, 65, 70, 75, 77, 82, 83, 85, 86, 98, 100}
+
+
 def _pulgadas(t: str) -> Optional[int]:
     m = re.search(r"\b(\d{2,3})(?:[.,]\d)?\s*pulg", t) or re.search(r"\b(?:led|tv|smart|qled|oled|uhd)\s+(\d{2,3})\b", t) \
         or re.search(r"\b(\d{2,3})\s*(?:hd|fhd|uhd|4k|full|qled|led|smart)\b", t)
@@ -161,7 +164,12 @@ def _pulgadas(t: str) -> Optional[int]:
         n = int(m.group(1))
         if 19 <= n <= 100:
             return n
-    return None
+    # Sin la unidad ("TV SAMSUNG 55 QN55S85HAEXPR", "32´´", "43»"): un número suelto que solo puede ser el tamaño, y uno solo.
+    # Los muebles "para TV hasta 65" no son de esa medida.
+    if re.search(r"\b(hasta|para|p|home|rack|panel|bancada|mueble|soporte|receptor)\b", t):
+        return None
+    sueltos = {int(x) for x in re.findall(r"(?<![\w.,/-])(\d{2,3})(?![\w.,/-])", t)} & TAMANOS_TV
+    return sueltos.pop() if len(sueltos) == 1 else None
 
 
 _MEDIDAS_NOMBRE = {"1 plaza": "080x190", "plaza y media": "100x190", "1 1/2 plaza": "100x190",
