@@ -14759,6 +14759,10 @@
 "fecha": "2027-01-01",
 "nombre": "TV Haustec 43\" HATVG2K43KFHD"
 },
+"tv-haustec-50-hatvg4k50kuhd": {
+"fecha": "2027-01-01",
+"nombre": "TV Haustec 50\" HATVG4K50KUHD"
+},
 "tv-haustec-58-hatvg4k58kuhd": {
 "fecha": "2027-01-01",
 "nombre": "TV Haustec 58\" HATVG4K58KUHD"
@@ -14780,7 +14784,7 @@
 "nombre": "TV Hisense 32\" 32a4k bt"
 },
 "tv-hisense-32-32a4nv": {
-"fecha": "2026-12-03",
+"fecha": "2027-01-01",
 "nombre": "TV Hisense 32\" 32A4NV"
 },
 "tv-hisense-43-43a4nv": {
@@ -15263,6 +15267,10 @@
 "fecha": "2027-01-01",
 "nombre": "TV Samsung 55\" QN55LS03FAGX"
 },
+"tv-samsung-55-qn55ls03he": {
+"fecha": "2027-01-01",
+"nombre": "TV Samsung 55\" QN55LS03HE"
+},
 "tv-samsung-55-qn55q7f5a": {
 "fecha": "2027-01-01",
 "nombre": "TV Samsung 55\" QN55Q7F5A"
@@ -15274,6 +15282,10 @@
 "tv-samsung-55-qn55s85fa": {
 "fecha": "2027-01-01",
 "nombre": "TV Samsung 55\" QN55S85FA"
+},
+"tv-samsung-55-qn55s85haexpr": {
+"fecha": "2027-01-01",
+"nombre": "TV Samsung 55\" QN55S85HAEXPR"
 },
 "tv-samsung-55-qn55s90da": {
 "fecha": "2027-01-01",
@@ -15352,7 +15364,7 @@
 "nombre": "TV Samsung 65\" QN65QN70FA"
 },
 "tv-samsung-65-qn65qn70ha": {
-"fecha": "2026-12-15",
+"fecha": "2027-01-01",
 "nombre": "TV Samsung 65\" QN65QN70HA"
 },
 "tv-samsung-65-qn65s85haexpr": {
@@ -15539,6 +15551,10 @@
 "fecha": "2026-12-25",
 "nombre": "TV Tcl \" 115C7K"
 },
+"tv-tcl-43-43s5k-2k-qled-hdr": {
+"fecha": "2027-01-01",
+"nombre": "TV Tcl 43\" 43s5k 2k qled hdr"
+},
 "tv-tcl-43-qled-43s5k": {
 "fecha": "2027-01-01",
 "nombre": "TV Tcl 43\" qled 43s5k"
@@ -15550,6 +15566,10 @@
 "tv-tcl-50-50s5k-2k-qled-hdr": {
 "fecha": "2027-01-01",
 "nombre": "TV Tcl \" 50 50s5k 2k qled hdr"
+},
+"tv-tcl-50-50s5k-2k-qled-hdr-2": {
+"fecha": "2027-01-01",
+"nombre": "TV Tcl 50\" 50s5k 2k qled hdr"
 },
 "tv-tcl-50-qled": {
 "fecha": "2027-01-01",
@@ -15578,6 +15598,10 @@
 "tv-tcl-65-65c6k-qd-miniled-hdr": {
 "fecha": "2027-01-01",
 "nombre": "TV Tcl \" 65 65c6k qd miniled hdr"
+},
+"tv-tcl-65-65c6k-qd-miniled-hdr-2": {
+"fecha": "2027-01-01",
+"nombre": "TV Tcl 65\" 65c6k qd miniled hdr"
 },
 "tv-tcl-65-65p6k-hdr": {
 "fecha": "2026-12-25",
