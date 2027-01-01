@@ -233,6 +233,11 @@ Lo que sigue describe cómo funcionaba el agente (`redes-agente.yml`), del 05/12
 - **Tres anuncios con Olfita y Lupi:** celular y heladera (video con voz y música original) y lavarropas (imagen). Cada uno abre la página de su producto.
 - **Cómo se mide:** por el origen del registro en la planilla (`ads-celular`, `ads-heladera`, `ads-lavarropas`). La web no tiene píxel de Meta.
 - **Dónde se pierde la gente:** pestaña "Embudo" de la planilla: por día y por origen, cuántos entraron, abrieron el formulario y lo enviaron (sin datos personales; no cuenta a quien ya está registrado). "Entraron" suma solo si la persona toca, desliza o escribe, o tiene la página a la vista 5 segundos; no cuenta robots conocidos. Los números anteriores a este cambio (10/12/2026) incluyen cargas de un instante y no se comparan con los nuevos.
+  Desde enero de 2027 suma cuatro pasos: tocaron la página (sin eso puede ser un robot: abren los enlaces recién publicados), buscaron un producto, vieron los precios del que eligieron y tocaron "Escribile a Olfita".
+- **Personas:** pestaña "Personas" de la planilla: por día, origen y si ya estaba registrada, cuántas personas distintas
+  entraron y tocaron algo, cuántas por primera vez y cuántas por primera vez en esa semana o mes (sumando esa columna salen las personas de la
+  semana o del mes). El navegador guarda solo la fecha de la última visita, sin código. Aproximado: otro navegador cuenta de
+  nuevo y Safari puede borrar la fecha a los 7 días.
 - **Formulario de /casos:** pestaña "Formulario de casos" de la planilla: por día y por origen, cuántos escribieron producto, nombre y
   celular, cuántos tocaron el botón y qué aviso les salió. No guarda lo que escriben. Cada paso cuenta una vez por pestaña.
 - **Toques al enlace de cada tienda:** pestaña "Salidas" de la planilla: por día, tienda y categoría, cuántas veces se tocó su

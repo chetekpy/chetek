@@ -405,7 +405,7 @@ export function cerrar(foco) {
   if (foco) boton.focus({ preventScroll: true });
   if (alCerrar) alCerrar();
 }
-// elegido(k, v) se llama ya con la lista cerrada; alCerrar, si se cerró sin elegir.
+// elegido(k, v, opción) se llama ya con la lista cerrada; alCerrar, si se cerró sin elegir.
 export function abrir(boton, elegido, alCerrar) {
   const mismo = abierta && abierta.boton === boton;
   cerrar();
@@ -417,7 +417,7 @@ export function abrir(boton, elegido, alCerrar) {
   panel.addEventListener("click", (e) => {
     e.stopPropagation();
     const o = e.target.closest("[data-v]");
-    if (o) { abierta.alCerrar = null; cerrar(true); elegido(k, o.dataset.v); } else if (e.target === panel || e.target.closest("[data-cerrar]")) cerrar(true);
+    if (o) { abierta.alCerrar = null; cerrar(true); elegido(k, o.dataset.v, o); } else if (e.target === panel || e.target.closest("[data-cerrar]")) cerrar(true);
   });
   panel.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { e.stopPropagation(); return cerrar(true); }
