@@ -840,7 +840,7 @@
 "nombre": "Aire Xiaomi Split 12000 BTU Inverter"
 },
 "aire-xiaomi-split-18000-btu-inverter": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Aire Xiaomi Split 18000 BTU Inverter"
 },
 "aire-xiaomi-split-24000-btu-inverter": {
@@ -1472,7 +1472,7 @@
 "nombre": "iPhone 18 PRO MAX 512GB"
 },
 "apple-18-pro-max-a3473-5g-esim-256gb": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "iPhone 18 PRO MAX A3473 5G ESIM 256GB"
 },
 "apple-18-pro-max-a3473-5g-esim-512gb": {
@@ -1728,7 +1728,7 @@
 "nombre": "Aspiradora Mondial Turbo AP15"
 },
 "aspiradora-mondial-turbo-ap15-1l": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Aspiradora Mondial Turbo AP15 1L"
 },
 "aspiradora-mondial-turbo-ap41gi": {
@@ -1736,7 +1736,7 @@
 "nombre": "Aspiradora Mondial Turbo AP41GI"
 },
 "aspiradora-mondial-turbo-ap41gi-1-8l": {
-"fecha": "2026-12-25",
+"fecha": "2027-01-01",
 "nombre": "Aspiradora Mondial Turbo AP41GI 1,8L"
 },
 "aspiradora-mondial-ultra-ap39-0-4l": {
@@ -1772,7 +1772,7 @@
 "nombre": "Aspiradora Nappo NLAH181"
 },
 "aspiradora-nappo-nlah181-0-8l": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Aspiradora Nappo NLAH181 0,8L"
 },
 "aspiradora-nappo-nlah199": {
@@ -2263,6 +2263,10 @@
 "fecha": "2027-01-01",
 "nombre": "Auricular JBL T530"
 },
+"auricular-jbl-t530bt": {
+"fecha": "2027-01-01",
+"nombre": "Auricular JBL T530BT"
+},
 "auricular-jbl-t530c": {
 "fecha": "2026-12-25",
 "nombre": "Auricular JBL T530C"
@@ -2470,6 +2474,10 @@
 "auricular-samsung-smr410": {
 "fecha": "2027-01-01",
 "nombre": "Auricular Samsung SMR410"
+},
+"auricular-samsung-smr410nzwalta": {
+"fecha": "2027-01-01",
+"nombre": "Auricular Samsung SMR410NZWALTA"
 },
 "auricular-samsung-smr420": {
 "fecha": "2026-12-22",
@@ -3264,7 +3272,7 @@
 "nombre": "Cafetera Ariete Vintage 929-781 12 tazas"
 },
 "cafetera-ariete-vintage-929-784-0-9l": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Cafetera Ariete Vintage 929-784 0,9L"
 },
 "cafetera-ariete-vintage-929-784-1l": {
@@ -3482,6 +3490,10 @@
 "cafetera-mondial-dolce-arome-sdi-32-tazas": {
 "fecha": "2027-01-01",
 "nombre": "Cafetera Mondial Dolce Arome Sdi 32 tazas"
+},
+"cafetera-mondial-dolce-arome-si-20-tazas": {
+"fecha": "2027-01-01",
+"nombre": "Cafetera Mondial Dolce Arome Si 20 tazas"
 },
 "cafetera-mondial-dolce-ec-1-2l": {
 "fecha": "2027-01-01",
@@ -4383,6 +4395,10 @@
 "fecha": "2027-01-01",
 "nombre": "Colchón Koala Premium 160x200"
 },
+"colchon-parana-acqua-160x200": {
+"fecha": "2027-01-01",
+"nombre": "Colchón Parana Acqua 160x200"
+},
 "colchon-parana-acqua-200x200": {
 "fecha": "2027-01-01",
 "nombre": "Colchón Parana Acqua 200x200"
@@ -5228,7 +5244,7 @@
 "nombre": "Freidora Electrobras EBAF10DB 10L"
 },
 "freidora-electrobras-ebaf37-3-7l": {
-"fecha": "2026-12-25",
+"fecha": "2027-01-01",
 "nombre": "Freidora Electrobras EBAF37 3,7L"
 },
 "freidora-electrobras-ebaf63-6-3l": {
@@ -5468,7 +5484,7 @@
 "nombre": "Freidora Mondial AF30I 3,5L"
 },
 "freidora-mondial-afdo25lfd-25l": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Freidora Mondial AFDO25LFD 25L"
 },
 "freidora-mondial-afn50bi-5l": {
@@ -5480,7 +5496,7 @@
 "nombre": "Freidora Mondial AFON12LAB 12L"
 },
 "freidora-mondial-afon14limt-14l": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Freidora Mondial AFON14LIMT 14L"
 },
 "freidora-mondial-family-3-5l": {
@@ -5502,6 +5518,10 @@
 "freidora-mondial-family-afn40tbi-4l": {
 "fecha": "2027-01-01",
 "nombre": "Freidora Mondial Family AFN40TBI 4L"
+},
+"freidora-mondial-family-iv-3-5l": {
+"fecha": "2027-01-01",
+"nombre": "Freidora Mondial Family Iv 3,5L"
 },
 "freidora-mondial-grand-family-5l": {
 "fecha": "2027-01-01",
@@ -6867,6 +6887,10 @@
 "fecha": "2027-01-01",
 "nombre": "Hervidora Mallory Selene 1,7L"
 },
+"hervidora-mega-star-tm8902a-1-8l": {
+"fecha": "2027-01-01",
+"nombre": "Hervidora Mega Star TM8902A 1,8L"
+},
 "hervidora-mega-star-tm9606b-2l": {
 "fecha": "2027-01-01",
 "nombre": "Hervidora Mega Star TM9606B 2L"
@@ -7232,7 +7256,7 @@
 "nombre": "Horno Electrobras Airfryer Pure Cheff EBHAF28 28L"
 },
 "horno-electrobras-airfryer-smart-cheff-ebhaf29-28l": {
-"fecha": "2026-12-22",
+"fecha": "2027-01-01",
 "nombre": "Horno Electrobras Airfryer Smart Cheff EBHAF29 28L"
 },
 "horno-electrobras-big-chef-ebhe66-66l": {
@@ -7260,7 +7284,7 @@
 "nombre": "Horno Electrobras EBHE52 52L"
 },
 "horno-electrobras-family-ebhe52-52l": {
-"fecha": "2026-12-25",
+"fecha": "2027-01-01",
 "nombre": "Horno Electrobras Family EBHE52 52L"
 },
 "horno-electrobras-grand-chef-ebhe66-66l": {
@@ -7276,7 +7300,7 @@
 "nombre": "Horno Electrobras Pratic Chef 42L"
 },
 "horno-electrobras-pro-super-chef-107l": {
-"fecha": "2026-12-25",
+"fecha": "2027-01-01",
 "nombre": "Horno Electrobras Pro Super Chef 107L"
 },
 "horno-electrobras-super-chef-ebhe107-107l": {
@@ -7443,6 +7467,10 @@
 "fecha": "2027-01-01",
 "nombre": "Horno Mega Star HA486C 48L"
 },
+"horno-mega-star-ha602-60l": {
+"fecha": "2027-01-01",
+"nombre": "Horno Mega Star HA602 60L"
+},
 "horno-midas-airfryer-aircheff-20l": {
 "fecha": "2027-01-01",
 "nombre": "Horno Midas Airfryer Aircheff 20L"
@@ -7596,7 +7624,7 @@
 "nombre": "Horno Nappo NEH394 46L"
 },
 "horno-philips-ai551-12l": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Horno Philips AI551 12L"
 },
 "horno-philips-airfryer-ai551-12l": {
@@ -8584,7 +8612,7 @@
 "nombre": "Lavarropa Mueller SEMI PLUS 4kg"
 },
 "lavarropa-mueller-semiautomatico-family-lite-10kg": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Lavarropa Mueller SEMIAUTOMATICO FAMILY LITE 10kg"
 },
 "lavarropa-mueller-superpop-4kg": {
@@ -10431,6 +10459,10 @@
 "fecha": "2027-01-01",
 "nombre": "Mixer Krab KBMIM12"
 },
+"mixer-krab-kbmx10": {
+"fecha": "2027-01-01",
+"nombre": "Mixer Krab KBMX10"
+},
 "mixer-krab-kbmx31": {
 "fecha": "2027-01-01",
 "nombre": "Mixer Krab KBMX31"
@@ -10794,6 +10826,10 @@
 "motorola-g37-128gb": {
 "fecha": "2027-01-01",
 "nombre": "Motorola G37 128GB"
+},
+"motorola-g47-128gb": {
+"fecha": "2027-01-01",
+"nombre": "Motorola G47 128GB"
 },
 "motorola-g47-256gb": {
 "fecha": "2027-01-01",
@@ -12408,7 +12444,7 @@
 "nombre": "Plancha Mega Star PA230"
 },
 "plancha-mega-star-vapor-pa210": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Plancha Mega Star Vapor PA210"
 },
 "plancha-midas-md": {
@@ -12484,7 +12520,7 @@
 "nombre": "Plancha Onida Vapor ON992"
 },
 "plancha-oster-gcstbs5001053": {
-"fecha": "2026-12-18",
+"fecha": "2027-01-01",
 "nombre": "Plancha Oster GCSTBS5001053"
 },
 "plancha-oster-gcstbs5002053": {
@@ -12675,6 +12711,10 @@
 "fecha": "2027-01-01",
 "nombre": "Procesadora Ariete Vintage 929-952"
 },
+"procesadora-ariete-vintage-929-981-0-6l": {
+"fecha": "2027-01-01",
+"nombre": "Procesadora Ariete Vintage 929-981 0,6L"
+},
 "procesadora-ariete-vintage-929-982-0-6l": {
 "fecha": "2027-01-01",
 "nombre": "Procesadora Ariete Vintage 929-982 0,6L"
@@ -12712,7 +12752,7 @@
 "nombre": "Procesadora Bosch MCM3201B 2,3L"
 },
 "procesadora-bosch-mmr08r2": {
-"fecha": "2026-12-25",
+"fecha": "2027-01-01",
 "nombre": "Procesadora Bosch MMR08R2"
 },
 "procesadora-bosch-mmr08r2-0-8l": {
@@ -12803,6 +12843,10 @@
 "fecha": "2027-01-01",
 "nombre": "Procesadora Moulinex Pica Todo AD6011"
 },
+"procesadora-moulinex-pica-todo-ad6011-0-3l": {
+"fecha": "2027-01-01",
+"nombre": "Procesadora Moulinex Pica Todo AD6011 0,3L"
+},
 "procesadora-nappo-ned058": {
 "fecha": "2027-01-01",
 "nombre": "Procesadora Nappo NED058"
@@ -12810,6 +12854,10 @@
 "procesadora-nappo-ned256-1-8l": {
 "fecha": "2027-01-01",
 "nombre": "Procesadora Nappo NED256 1,8L"
+},
+"procesadora-nappo-ned285": {
+"fecha": "2027-01-01",
+"nombre": "Procesadora Nappo NED285"
 },
 "procesadora-nappo-nei142": {
 "fecha": "2027-01-01",
@@ -13018,6 +13066,14 @@
 "realme-p4-power-rmx5107-5g-256gb": {
 "fecha": "2026-12-25",
 "nombre": "Realme P4 POWER RMX5107 5G 256GB"
+},
+"robot-de-cocina-ariete-cocina-vintage-929-951-2-1l": {
+"fecha": "2027-01-01",
+"nombre": "Robot de cocina Ariete Cocina Vintage 929-951 2,1L"
+},
+"robot-de-cocina-ariete-cocina-vintage-929-952-2-1l": {
+"fecha": "2027-01-01",
+"nombre": "Robot de cocina Ariete Cocina Vintage 929-952 2,1L"
 },
 "robot-de-cocina-ariete-vintage-929-951": {
 "fecha": "2027-01-01",
@@ -13535,6 +13591,14 @@
 "fecha": "2027-01-01",
 "nombre": "Sandwichera Electrobras Fast EBGS01"
 },
+"sandwichera-electrobras-press-ebpg03": {
+"fecha": "2027-01-01",
+"nombre": "Sandwichera Electrobras Press EBPG03"
+},
+"sandwichera-electrobras-smart-press-ebpg02": {
+"fecha": "2027-01-01",
+"nombre": "Sandwichera Electrobras Smart Press EBPG02"
+},
 "sandwichera-electrolux-efficient-esg20": {
 "fecha": "2027-01-01",
 "nombre": "Sandwichera Electrolux Efficient ESG20"
@@ -13771,9 +13835,17 @@
 "fecha": "2026-12-29",
 "nombre": "Silla Consumer Y-1846-C Black"
 },
+"silla-de-oficina-consumer-ch-3008": {
+"fecha": "2027-01-01",
+"nombre": "Silla de Oficina Consumer CH-3008"
+},
 "silla-de-oficina-consumer-ch-9004": {
 "fecha": "2027-01-01",
 "nombre": "Silla de Oficina Consumer CH-9004"
+},
+"silla-de-oficina-consumer-ch-9008": {
+"fecha": "2027-01-01",
+"nombre": "Silla de Oficina Consumer CH-9008"
 },
 "silla-de-oficina-interlocutor-1162-terracota-movelmax": {
 "fecha": "2027-01-01",
@@ -14892,7 +14964,7 @@
 "nombre": "TV Lg 50\" 50NU800B"
 },
 "tv-lg-50-50qned73asa": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "TV Lg 50\" 50QNED73ASA"
 },
 "tv-lg-50-50ua7300psb": {
@@ -15856,7 +15928,7 @@
 "nombre": "Ventilador de pared Level LVC205 26\""
 },
 "ventilador-de-pared-mega-star-fan1820p-18": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Ventilador de pared Mega Star FAN1820P 18\""
 },
 "ventilador-de-pared-mondial-aletas-super-turbo-16": {
@@ -16235,6 +16307,10 @@
 "fecha": "2027-01-01",
 "nombre": "Ventilador Mallory Delfos Ts 16\""
 },
+"ventilador-mega-star-fan2024-16": {
+"fecha": "2027-01-01",
+"nombre": "Ventilador Mega Star FAN2024 16\""
+},
 "ventilador-mega-star-fan28-26": {
 "fecha": "2026-12-29",
 "nombre": "Ventilador Mega Star FAN28 26\""
@@ -16264,7 +16340,7 @@
 "nombre": "Ventilador Mondial Coluna Aletas Super Turbo 16\""
 },
 "ventilador-mondial-vsp30b-12": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Ventilador Mondial VSP30B 12\""
 },
 "ventilador-mondial-vtx40c8p-16": {
@@ -16384,7 +16460,7 @@
 "nombre": "Xiaomi 17 ULTRA 5G 512GB"
 },
 "xiaomi-17t-512gb": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Xiaomi 17T 512GB"
 },
 "xiaomi-17t-5g-512gb": {
