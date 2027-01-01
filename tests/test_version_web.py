@@ -17,4 +17,4 @@ def test_todo_se_pide_con_la_marca():
         texto = f.read_text(encoding="utf-8")
         assert not re.search(r"""(src|href)=["']/?(config|datos|app|chetek)\.(js|css)["']""", texto), f.name
     app = (RAIZ / "web" / "app.js").read_text(encoding="utf-8")
-    assert not re.search(r'"/(caso|datos)\.js"|"/chetek\.css"', app)
+    assert not re.search(r'"/(caso|datos|filtros)\.js"|"/chetek\.css"', app)
