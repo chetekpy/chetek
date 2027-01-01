@@ -1,7 +1,7 @@
 // Filtros y orden de la lista de una categoría o de una búsqueda (pedido de Stefan, 1/1/2027). Lo trae app.js.
-// La marca, el tamaño y el tipo salen SOLO del nombre del producto, y el precio es SOLO la cuota que ya se ve sin
-// registrarse: nada de acá usa la tienda ni el contado. Lo de una sola tienda tiene el precio tapado: al ordenar o filtrar
-// por cuota no se usa (queda al final, o afuera), para no dar pistas.
+// La marca, el tamaño y el tipo salen SOLO del nombre del producto. Nada de acá usa la tienda.
+// El precio: sin registro, SOLO la cuota que ya se ve; el contado va con candado, y lo de una sola tienda (precio tapado)
+// queda al final al ordenar y afuera al filtrar, para no dar pistas. Con registro (reg) se usan también esos.
 const llano = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 // "clave" o "clave:Nombre como se muestra". Un espacio en la clave vale también pegado o con guion.
@@ -109,19 +109,31 @@ export function ficha(p) {
   if (!f) FICHAS.set(p, f = { marca: buscadorMarca(p.categoria)(p.nombre), tipo: tipoDe(p), medida: medidaDe(p) });
   return f;
 }
-// La cuota que ya se ve sin registrarse. De una sola tienda, nunca.
-export const cuota = (p) => (!p.unica && p.cuotaGancho ? p.cuotaGancho.monto : null);
+// Sin registro, la cuota de lo que está en una sola tienda y todos los contados son null.
+export const cuota = (p, reg) => ((reg || !p.unica) && p.cuotaGancho ? p.cuotaGancho.monto : null);
+export const contado = (p, reg) => (reg && p.conStock && p.desde ? p.desde : null);
+// Lo elegido que vale: un enlace compartido puede traer el contado, y sin registro no se aplica.
+export const limpio = (e, reg) => {
+  const s = { ...e };
+  if (!/^[ck]\d+$/.test(s.precio || "") || (!reg && s.precio[0] === "k")) delete s.precio;
+  if (!(s.orden in ORDENES) || (!reg && s.orden === "contado")) delete s.orden;
+  return s;
+};
+// Qué precio va en cada tarjeta: "contado", "cuota" o "" (lo de siempre).
+export const muestra = (e) => (e.orden === "contado" ? "contado" : e.orden === "barato" || e.orden === "caro" ? "cuota" : { k: "contado", c: "cuota" }[(e.precio || "")[0]] || "");
+export const CANDADO = "candado";
 
-export const ORDENES = { "": "En más tiendas", diferencia: "Mayor diferencia", barato: "Menor cuota", caro: "Mayor cuota" };
-const TOPES = [50000, 100000, 150000, 200000, 300000, 500000, 1000000];
+export const ORDENES = { "": "En más tiendas", diferencia: "Mayor diferencia", barato: "Menor cuota", caro: "Mayor cuota", contado: "Menor contado" };
+const TOPES = { c: [50000, 100000, 150000, 200000, 300000, 500000, 1000000], k: [250000, 500000, 1000000, 2000000, 3000000, 5000000, 10000000] };
+const DE = { c: cuota, k: contado };
 const NINGUNO = "sin";
-export const CLAVES = ["tipo", "marca", "tam", "cuota", "varias", "orden"];
+export const CLAVES = ["tipo", "marca", "tam", "precio", "varias", "orden"];
 
 const PASA = {
   tipo: (p, v) => (v === NINGUNO ? !ficha(p).tipo : llano(ficha(p).tipo) === v),
   marca: (p, v) => (v === NINGUNO ? !ficha(p).marca : llano(ficha(p).marca) === v),
   tam: (p, v, u) => { const m = ficha(p).medida, hay = m && m.u === u; return v === NINGUNO ? !hay : !!hay && m.clave === v; },
-  cuota: (p, v) => cuota(p) != null && cuota(p) <= +v,
+  precio: (p, v, u, reg) => { const x = DE[v[0]](p, reg); return x != null && x <= +v.slice(1); },
   varias: (p) => !p.unica && p.nConStock >= 2,
 };
 // La unidad del tamaño: la que más se repite en la lista, si la tiene al menos la mitad.
@@ -135,11 +147,12 @@ function unidad(l, e) {
 
 // l: los productos de la categoría o de la búsqueda, ya en el orden de siempre. e: lo elegido ({marca: "samsung", ...}).
 // Devuelve la lista filtrada y ordenada, y las opciones de cada filtro con cuántos quedarían.
-export function aplicar(l, e) {
+export function aplicar(l, e, reg = false) {
+  e = limpio(e, reg);
   const mono = l.every((p) => p.categoria === l[0].categoria); // una búsqueda puede mezclar: ahí no hay tipo ni tamaño
   const u = unidad(e.tipo && mono ? l.filter((p) => PASA.tipo(p, e.tipo)) : l, e);
-  const activos = ["tipo", "marca", "tam", "cuota", "varias"].filter((k) => e[k] && (k !== "tam" || u) && (k !== "tipo" || mono));
-  const con = (menos) => l.filter((p) => activos.every((k) => k === menos || PASA[k](p, e[k], u)));
+  const activos = ["tipo", "marca", "tam", "precio", "varias"].filter((k) => e[k] && (k !== "tam" || u) && (k !== "tipo" || mono));
+  const con = (menos) => l.filter((p) => activos.every((k) => k === menos || PASA[k](p, e[k], u, reg)));
   const contar = (campo, dato, sinDato) => {
     const m = new Map();
     let sin = 0;
@@ -160,20 +173,21 @@ export function aplicar(l, e) {
     tipo: !mono ? [] : contar("tipo", (p) => porTexto(ficha(p).tipo), "Otros").sort((a, b) => (a.clave === NINGUNO) - (b.clave === NINGUNO) || b.n - a.n),
     marca: contar("marca", (p) => porTexto(ficha(p).marca), "Otra o sin marca").sort((a, b) => (a.clave === NINGUNO) - (b.clave === NINGUNO) || a.texto.localeCompare(b.texto, "es")),
     tam: u ? contar("tam", (p) => { const m = ficha(p).medida; return m && m.u === u ? m : null; }, "No lo dice el nombre").sort((a, b) => a.orden - b.orden) : [],
-    cuota: [],
+    precio: [],
   };
-  const gs = (t) => `Hasta Gs. ${String(t).replace(/\B(?=(\d{3})+$)/g, ".")}`;
-  const montos = con("cuota").map(cuota).filter((x) => x != null);
-  let antes = 0;
-  for (const t of TOPES) {
-    const n = montos.filter((m) => m <= t).length;
-    if (n > antes) opciones.cuota.push({ clave: String(t), texto: gs(t), n });
-    antes = n;
+  const gs = (t) => `Gs. ${String(t).replace(/\B(?=(\d{3})+$)/g, ".")}`, sinPrecio = con("precio");
+  for (const tipo of ["c", "k"]) {
+    const montos = sinPrecio.map((p) => DE[tipo](p, reg)).filter((x) => x != null), suyo = (e.precio || "")[0] === tipo ? +e.precio.slice(1) : 0;
+    let antes = 0;
+    for (const t of [...new Set([...TOPES[tipo], ...(suyo ? [suyo] : [])])].sort((a, b) => a - b)) {
+      const n = montos.filter((m) => m <= t).length;
+      if (n > antes || t === suyo) opciones.precio.push({ clave: tipo + t, texto: gs(t), n });
+      antes = n;
+    }
   }
-  if (e.cuota && !opciones.cuota.some((o) => o.clave === e.cuota)) opciones.cuota.push({ clave: e.cuota, texto: gs(+e.cuota || 0), n: montos.filter((m) => m <= +e.cuota).length });
   const salida = con(""), lugar = new Map(salida.map((p, i) => [p, i]));
   // Una diferencia de 60% o más suele ser un precio mal leído (igual que mejoresOfertas en datos.js): no va arriba.
-  const valor = { diferencia: (p) => (!p.unica && p.nConStock >= 2 && p.ahorro > 0 && !(p.ahorroPct >= 0.6) ? -p.ahorro : null), barato: cuota, caro: (p) => (cuota(p) == null ? null : -cuota(p)) }[e.orden];
+  const valor = { diferencia: (p) => (!p.unica && p.nConStock >= 2 && p.ahorro > 0 && !(p.ahorroPct >= 0.6) ? -p.ahorro : null), barato: (p) => cuota(p, reg), caro: (p) => (cuota(p, reg) == null ? null : -cuota(p, reg)), contado: (p) => contado(p, reg) }[e.orden];
   let alFinal = 0;
   if (valor) {
     alFinal = salida.filter((p) => valor(p) == null).length;
@@ -185,20 +199,25 @@ export function aplicar(l, e) {
 // ---- la barra ----
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const opcion = (o, v) => `<option value="${esc(o.clave)}"${o.clave === v ? " selected" : ""}>${esc(o.texto)}${o.n != null ? ` (${o.n})` : ""}</option>`;
-function lista(k, rotulo, todas, ops, v) {
-  if (ops.length < 2 && !v) return "";
-  if (v && !ops.some((o) => o.clave === v)) ops = [...ops, { clave: v, texto: v, n: 0 }];
-  let dentro = ops.map((o) => opcion(o, v)).join("");
+function lista(k, rotulo, todas, ops, v, hecho) {
+  if (ops.length < 2 && !v && !hecho) return "";
+  if (v && !hecho && !ops.some((o) => o.clave === v)) ops = [...ops, { clave: v, texto: v, n: 0 }];
+  let dentro = hecho || ops.map((o) => opcion(o, v)).join("");
   if (k === "marca" && ops.length > 12) { // muchas marcas: las seis con más productos arriba
     const top = new Set(ops.filter((o) => o.clave !== NINGUNO).sort((a, b) => b.n - a.n).slice(0, 6));
     dentro = `<optgroup label="Con más productos">${[...top].map((o) => opcion(o, v)).join("")}</optgroup><optgroup label="Todas las demás">${ops.filter((o) => !top.has(o)).map((o) => opcion(o, v)).join("")}</optgroup>`;
   }
   return `<label class="f-${k}${v ? " si" : ""}"><small>${rotulo}</small><select name="${k}">${todas ? `<option value="">${todas}</option>` : ""}${dentro}</select></label>`;
 }
-export function barra(r, e) {
+export function barra(r, e, reg = false) {
+  e = limpio(e, reg);
+  const grupo = (t, x) => `<optgroup label="${t}">${x}</optgroup>`, de = (t) => r.opciones.precio.filter((o) => o.clave[0] === t).map((o) => opcion(o.clave === e.precio ? { ...o, n: null } : o, e.precio)).join("");
+  const conCandado = (t) => `<option value="${CANDADO}">🔒 ${t}</option>`;
+  const precios = (de("c") ? grupo("Cuota por mes, hasta", de("c")) : "") + (!reg ? grupo("Al contado", conCandado("Gratis, con tu registro")) : de("k") ? grupo("Al contado, hasta", de("k")) : "");
+  const ordenes = Object.entries(ORDENES).map(([clave, texto]) => (clave === "contado" && !reg ? conCandado(texto) : opcion({ clave, texto }, e.orden || ""))).join("");
   const o = r.opciones, hay = CLAVES.some((k) => e[k]);
   return lista("tipo", "Tipo", "Todos", o.tipo, e.tipo) + lista("marca", "Marca", "Todas", o.marca, e.marca) + lista("tam", ROTULO[r.unidad], /^(pulg|gb|cc|plaza|hor)$/.test(r.unidad) ? "Todas" : "Todos", o.tam, r.unidad && e.tam)
-    + lista("cuota", "Cuota por mes", "Cualquiera", o.cuota, e.cuota)
-    + lista("orden", "Ordenar por", "", Object.entries(ORDENES).map(([clave, texto]) => ({ clave, texto })), e.orden || "")
+    + lista("precio", { c: "Cuota, hasta", k: "Contado, hasta" }[(e.precio || "")[0]] || "Precio", "Cualquiera", o.precio, e.precio, precios)
+    + lista("orden", "Ordenar por", "", [], e.orden || "", ordenes)
     + `<div class="abajo">${r.varias || e.varias ? `<button type="button" data-varias aria-pressed="${!!e.varias}">En 2 o más tiendas con stock (${r.varias})</button>` : ""}${hay ? '<button type="button" class="borrar" data-borrar>Borrar filtros</button>' : ""}</div>`;
 }

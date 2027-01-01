@@ -9,22 +9,22 @@ import pytest
 FILTROS_JS = Path(__file__).resolve().parent.parent / "web" / "filtros.js"
 CORRER = """
 import fs from "fs";
-const { js, l, e } = JSON.parse(fs.readFileSync(0, "utf8"));
+const { js, l, e, reg } = JSON.parse(fs.readFileSync(0, "utf8"));
 const F = await import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
-const r = F.aplicar(l, e);
-console.log(JSON.stringify({ fichas: l.map((p) => F.ficha(p)), lista: r.lista.map((p) => p.nombre), opciones: r.opciones, alFinal: r.alFinal, html: F.barra(r, e) }));
+const r = F.aplicar(l, e, reg);
+console.log(JSON.stringify({ fichas: l.map((p) => F.ficha(p)), lista: r.lista.map((p) => p.nombre), opciones: r.opciones, alFinal: r.alFinal, html: F.barra(r, e, reg) }));
 """
 
 
-def prod(nombre, categoria="televisores", cuota=None, unica=False, tiendas=3, ahorro=0, pct=0.1):
-    return dict(nombre=nombre, categoria=categoria, unica=unica, nConStock=1 if unica else tiendas, ahorro=ahorro, ahorroPct=pct,
+def prod(nombre, categoria="televisores", cuota=None, unica=False, tiendas=3, ahorro=0, pct=0.1, desde=None):
+    return dict(nombre=nombre, categoria=categoria, unica=unica, nConStock=1 if unica else tiendas, ahorro=ahorro, ahorroPct=pct, conStock=True, desde=desde,
                 cuotaGancho=cuota and dict(n=18, monto=cuota))
 
 
-def correr(lista, **elegido):
+def correr(lista, reg=False, **elegido):
     if not shutil.which("node"):
         pytest.skip("hace falta Node")
-    datos = json.dumps({"js": FILTROS_JS.read_text(encoding="utf-8"), "l": lista, "e": elegido})
+    datos = json.dumps({"js": FILTROS_JS.read_text(encoding="utf-8"), "l": lista, "e": elegido, "reg": reg})
     r = subprocess.run(["node", "--input-type=module", "-e", CORRER], input=datos, capture_output=True, text=True, encoding="utf-8", check=True)
     return json.loads(r.stdout)
 
@@ -56,14 +56,28 @@ def test_lo_de_una_sola_tienda_no_da_pistas_de_su_precio():
     l = [prod("TV A", cuota=300000), prod("TV B", cuota=90000, unica=True), prod("TV C", cuota=100000), prod("TV D", cuota=10, unica=True)]
     assert correr(l, orden="barato")["lista"] == ["TV C", "TV A", "TV B", "TV D"]
     assert correr(l, orden="caro")["lista"] == ["TV A", "TV C", "TV B", "TV D"]
-    r = correr(l, cuota="100000")
+    r = correr(l, precio="c100000")
     assert r["lista"] == ["TV C"]
-    assert {o["clave"]: o["n"] for o in r["opciones"]["cuota"]} == {"100000": 1, "300000": 2}
+    assert {o["clave"]: o["n"] for o in r["opciones"]["precio"]} == {"c100000": 1, "c300000": 2}
 
 
-def test_no_usa_la_tienda_ni_el_contado():
+def test_no_usa_la_tienda():
     js = FILTROS_JS.read_text(encoding="utf-8")
-    assert not any(x in js for x in (".ofertas", ".desde", "mejorContado", "peorContado", "dondeContado", ".fotos", "tiendaNombre"))
+    assert not any(x in js for x in (".ofertas", "mejorContado", "peorContado", "dondeContado", ".fotos", "tiendaNombre"))
+
+
+def test_el_contado_pide_registro():
+    l = [prod("TV A", desde=900000, cuota=90000), prod("TV B", desde=200000, cuota=95000), prod("TV C", desde=100000, cuota=10, unica=True)]
+    sin = correr(l)
+    # Ni con un enlace compartido: sale igual que sin elegir nada, con candado y sin contar cuántos hay.
+    for e in (dict(orden="contado"), dict(precio="k250000"), dict(orden="contado", precio="k250000")):
+        assert correr(l, **e) == sin
+    assert sin["lista"] == ["TV A", "TV B", "TV C"]
+    assert sin["html"].count("🔒") == 2 and not any(o["clave"][0] == "k" for o in sin["opciones"]["precio"])
+    con = correr(l, reg=True, orden="contado")
+    assert con["lista"] == ["TV C", "TV B", "TV A"] and "🔒" not in con["html"]
+    assert correr(l, reg=True, precio="k250000")["lista"] == ["TV B", "TV C"]
+    assert correr(l, reg=True, orden="barato")["lista"] == ["TV C", "TV A", "TV B"]
 
 
 def test_mayor_diferencia_deja_afuera_los_precios_dudosos():
