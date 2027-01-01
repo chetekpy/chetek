@@ -112,7 +112,7 @@ export function ficha(p) {
 // La cuota que ya se ve sin registrarse. De una sola tienda, nunca.
 export const cuota = (p) => (!p.unica && p.cuotaGancho ? p.cuotaGancho.monto : null);
 
-export const ORDENES = { "": "En más tiendas", diferencia: "Mayor diferencia entre tiendas", barato: "Cuota: de menor a mayor", caro: "Cuota: de mayor a menor" };
+export const ORDENES = { "": "En más tiendas", diferencia: "Mayor diferencia", barato: "Menor cuota", caro: "Mayor cuota" };
 const TOPES = [50000, 100000, 150000, 200000, 300000, 500000, 1000000];
 const NINGUNO = "sin";
 export const CLAVES = ["tipo", "marca", "tam", "cuota", "varias", "orden"];
@@ -197,8 +197,8 @@ function lista(k, rotulo, todas, ops, v) {
 }
 export function barra(r, e) {
   const o = r.opciones, hay = CLAVES.some((k) => e[k]);
-  return lista("tipo", "Tipo", "Todos", o.tipo, e.tipo) + lista("marca", "Marca", "Todas", o.marca, e.marca) + lista("tam", ROTULO[r.unidad], "Todos", o.tam, r.unidad && e.tam)
+  return lista("tipo", "Tipo", "Todos", o.tipo, e.tipo) + lista("marca", "Marca", "Todas", o.marca, e.marca) + lista("tam", ROTULO[r.unidad], /^(pulg|gb|cc|plaza|hor)$/.test(r.unidad) ? "Todas" : "Todos", o.tam, r.unidad && e.tam)
     + lista("cuota", "Cuota por mes", "Cualquiera", o.cuota, e.cuota)
     + lista("orden", "Ordenar por", "", Object.entries(ORDENES).map(([clave, texto]) => ({ clave, texto })), e.orden || "")
-    + `<div class="abajo">${r.varias || e.varias ? `<button type="button" data-varias aria-pressed="${!!e.varias}">Solo en 2 o más tiendas (${r.varias})</button>` : ""}${hay ? '<button type="button" class="borrar" data-borrar>Borrar filtros</button>' : ""}</div>`;
+    + `<div class="abajo">${r.varias || e.varias ? `<button type="button" data-varias aria-pressed="${!!e.varias}">En 2 o más tiendas con stock (${r.varias})</button>` : ""}${hay ? '<button type="button" class="borrar" data-borrar>Borrar filtros</button>' : ""}</div>`;
 }
