@@ -60,7 +60,7 @@
 "nombre": "Aire Carrier Split 36000 BTU On/Off"
 },
 "aire-chiq-split-18000-btu-on-off": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Aire Chiq Split 18000 BTU On/Off"
 },
 "aire-comfee-split-12000-btu-on-off": {
@@ -108,12 +108,16 @@
 "nombre": "Aire Electrolux Split 36000 BTU On/Off"
 },
 "aire-enxuta-split-12000-btu-on-off": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Aire Enxuta Split 12000 BTU On/Off"
 },
 "aire-enxuta-split-18000-btu-on-off": {
 "fecha": "2027-01-01",
 "nombre": "Aire Enxuta Split 18000 BTU On/Off"
+},
+"aire-enxuta-split-24000-btu-on-off": {
+"fecha": "2027-01-01",
+"nombre": "Aire Enxuta Split 24000 BTU On/Off"
 },
 "aire-fama-cassette-36000-btu-on-off": {
 "fecha": "2027-01-01",
@@ -1148,7 +1152,7 @@
 "nombre": "Anafe Movelmax Balcon BA24"
 },
 "anafe-movelmax-balcon-cinamomo-off-ba24": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Anafe Movelmax Balcon Cinamomo Off BA24"
 },
 "anafe-mox-mokic03-1-hornalla": {
@@ -3192,7 +3196,7 @@
 "nombre": "Batidora Westinghouse Retro WKHM250BU"
 },
 "cabecera-parana-sofia-160x200-azul": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Cabecera Paraná Sofia 160x200 Azul"
 },
 "cabecera-parana-victoria-140-gris": {
@@ -3536,7 +3540,7 @@
 "nombre": "Cafetera Nappo Barista NEC339"
 },
 "cafetera-nappo-barista-nec339-1-7l": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Cafetera Nappo Barista NEC339 1,7L"
 },
 "cafetera-nappo-barista-pro-nec260-1-5l": {
@@ -3544,7 +3548,7 @@
 "nombre": "Cafetera Nappo Barista Pro NEC260 1,5L"
 },
 "cafetera-nappo-bomba-nec260-1-5l": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Cafetera Nappo Bomba NEC260 1,5L"
 },
 "cafetera-nappo-multicapsulas-barista-nec399": {
@@ -6091,6 +6095,10 @@
 "fecha": "2027-01-01",
 "nombre": "Heladera Ge GRH22DEKFSS 580L"
 },
+"heladera-general-electric-rgp410gmu-382l": {
+"fecha": "2027-01-01",
+"nombre": "Heladera General Electric RGP410GMU 382L"
+},
 "heladera-general-electric-rgp410gmu-450l": {
 "fecha": "2027-01-01",
 "nombre": "Heladera General Electric RGP410GMU 450L"
@@ -6351,6 +6359,10 @@
 "fecha": "2027-01-01",
 "nombre": "Heladera Midas MDMH350 350L"
 },
+"heladera-midas-mdmhx350": {
+"fecha": "2027-01-01",
+"nombre": "Heladera Midas MDMHX350"
+},
 "heladera-midas-mdmhx350-350l": {
 "fecha": "2027-01-01",
 "nombre": "Heladera Midas MDMHX350 350L"
@@ -6428,7 +6440,7 @@
 "nombre": "Heladera Midea MDRT294FGG01 300L"
 },
 "heladera-midea-mdrt307-300l": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Heladera Midea MDRT307 300L"
 },
 "heladera-midea-mdrt307mt-300l": {
@@ -6596,7 +6608,7 @@
 "nombre": "Heladera Tokyo MAGNA 300L"
 },
 "heladera-tokyo-t3666-450l": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Heladera Tokyo T3666 450L"
 },
 "heladera-tokyo-t36666": {
@@ -7890,6 +7902,10 @@
 "juego-de-comedor-6-sillas-macizo-nogal": {
 "fecha": "2027-01-01",
 "nombre": "JUEGO DE COMEDOR 6 SILLAS MACIZO NOGAL"
+},
+"juego-de-comedor-cbc-macizo-con-6-sillas-nogal": {
+"fecha": "2027-01-01",
+"nombre": "JUEGO DE COMEDOR CBC MACIZO CON 6 SILLAS - NOGAL"
 },
 "juguera-ariete-capri-929-977": {
 "fecha": "2027-01-01",
@@ -10116,7 +10132,7 @@
 "nombre": "Microondas Midas Grill MOG29L 29L"
 },
 "microondas-midas-grill-mog36lm-36l": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Microondas Midas Grill MOG36LM 36L"
 },
 "microondas-midas-mog20lm-20l": {
@@ -10124,7 +10140,7 @@
 "nombre": "Microondas Midas MOG20LM 20L"
 },
 "microondas-midas-mog29l-29l": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Microondas Midas MOG29L 29L"
 },
 "microondas-midas-mog36lm-36l": {
@@ -11880,7 +11896,7 @@
 "nombre": "Parlante Midas 8 Md Boomblock"
 },
 "parlante-midas-md-boomblock-8": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Parlante Midas Md Boomblock 8"
 },
 "parlante-midas-mdps1311": {
@@ -12175,6 +12191,10 @@
 "fecha": "2027-01-01",
 "nombre": "Plancha Arno Essential Vapor FV1051"
 },
+"plancha-arno-fmy-ultragliss-plus-vapor": {
+"fecha": "2027-01-01",
+"nombre": "Plancha Arno Fmy Ultragliss Plus Vapor"
+},
 "plancha-arno-vapor-ecogliss-fec2": {
 "fecha": "2027-01-01",
 "nombre": "Plancha Arno Vapor Ecogliss FEC2"
@@ -12368,7 +12388,7 @@
 "nombre": "Plancha Jam Flexible KJ229"
 },
 "plancha-jam-kj229": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Plancha Jam KJ229"
 },
 "plancha-jam-vapor-es5078": {
@@ -12852,7 +12872,7 @@
 "nombre": "Rack 1630 NT1175 Notavel Freijo Trend | Negro"
 },
 "rack-colibri-fortaleza-freijo": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Rack Colibri Fortaleza Freijo"
 },
 "rack-colibri-fortaleza-freijo-2": {
@@ -12860,7 +12880,7 @@
 "nombre": "RACK COLIBRI FORTALEZA FREIJO"
 },
 "rack-colibri-noronha-off-white-freijo": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Rack Colibri Noronha Off White/freijo"
 },
 "rack-colibri-noronha-off-white-freijo-2": {
@@ -13811,6 +13831,14 @@
 "fecha": "2027-01-01",
 "nombre": "SILLA GAMER EMPOLI EM-GC01 LOKI"
 },
+"silla-gamer-empoli-loki-em-gc01-negra": {
+"fecha": "2027-01-01",
+"nombre": "Silla Gamer Empoli Loki EM-GC01 Negra"
+},
+"silla-gamer-empoli-odin-em-g01-con-reposapies-negra": {
+"fecha": "2027-01-01",
+"nombre": "Silla Gamer Empoli Odin EM-G01 con Reposapies Negra"
+},
 "silla-gamer-level-panther-lvs-164-negra": {
 "fecha": "2027-01-01",
 "nombre": "Silla Gamer Level Panther LVS-164 Negra"
@@ -14260,7 +14288,7 @@
 "nombre": "TOCADOR LOREAL BLANCO"
 },
 "tocador-movelmax-loreal-rosa": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "TOCADOR MOVELMAX LOREAL ROSA"
 },
 "tocador-politorno-16517-francia-6-cajones-mesada-de-vidrio-blanco": {
@@ -15884,11 +15912,11 @@
 "nombre": "Ventilador de pie Consumer Humidificador 26\""
 },
 "ventilador-de-pie-enxuta-altura-diametro-55": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Ventilador de pie Enxuta Altura Diametro 55\""
 },
 "ventilador-de-pie-enxuta-altura-diametro-67": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-01",
 "nombre": "Ventilador de pie Enxuta Altura Diametro 67\""
 },
 "ventilador-de-pie-fama-fd2613-26": {
