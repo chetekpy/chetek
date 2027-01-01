@@ -103,6 +103,20 @@ summary{cursor:pointer;font-weight:800;font-size:18px;min-height:30px}
 @media(max-width:374px){.tag em{font-size:16px}}
 @media(max-width:759px){.cats{margin-right:-20px;gap:7px}.cats button{padding:0 12px;font-size:14px}}
 @media(min-width:760px){.grilla{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* filtros y orden de una lista (filtros.js) */
+.filtros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.filtros[hidden]{display:none}
+.filtros label{position:relative;display:block}
+.filtros small{position:absolute;left:15px;top:8px;font-size:13px;color:var(--suave);pointer-events:none}
+.filtros select{width:100%;height:60px;padding:22px 34px 4px 11px;border:3px solid var(--tinta);border-radius:14px;color:var(--tinta);font:700 16px/1.2 Figtree,system-ui,sans-serif;text-overflow:ellipsis;cursor:pointer;-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2303391f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 2 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 13px center}
+.filtros .f-orden{grid-column:1/-1}
+.filtros select:focus-visible{outline-color:var(--bosque)}
+.filtros .si select{background-color:var(--sol)}
+.filtros .abajo{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.filtros button{min-height:44px;padding:8px 15px;border:2px solid var(--tinta);border-radius:22px;background:#fff;color:var(--tinta);font-weight:700;font-size:15px;line-height:1.2;text-align:left}
+.filtros button[aria-pressed=true]{background:var(--sol);border-width:3px;padding:7px 14px}
+.filtros .borrar{border:0;background:none;padding:8px 0;text-decoration:underline}
+@media(min-width:760px){.filtros{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.filtros .f-orden{grid-column:span 2}}
 /* ---- página real ---- */
 .hero .olfita{height:auto}
 .tabla td small{white-space:normal;max-width:9.5em;margin-left:auto}

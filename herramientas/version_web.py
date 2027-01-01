@@ -16,7 +16,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 WEB = RAIZ / "web"
-ARCHIVOS = ["config.js", "datos.js", "app.js", "caso.js", "electroban.js", "chetek.css"]  # los que llevan la marca
+ARCHIVOS = ["config.js", "datos.js", "app.js", "caso.js", "filtros.js", "electroban.js", "chetek.css"]  # los que llevan la marca
 USAN = [WEB / "index.html", WEB / "olfita" / "index.html", WEB / "visto.html", WEB / "app.js", WEB / "datos.js", RAIZ / "herramientas" / "plantilla_producto.html", WEB / "casos.html"]
 MARCA = re.compile(r'(\?v=|(?:VERSION = |version: )")[0-9a-f]{8}')
 

@@ -1,0 +1,204 @@
+// Filtros y orden de la lista de una categoría o de una búsqueda (pedido de Stefan, 1/1/2027). Lo trae app.js.
+// La marca, el tamaño y el tipo salen SOLO del nombre del producto, y el precio es SOLO la cuota que ya se ve sin
+// registrarse: nada de acá usa la tienda ni el contado. Lo de una sola tienda tiene el precio tapado: al ordenar o filtrar
+// por cuota no se usa (queda al final, o afuera), para no dar pistas.
+const llano = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+// "clave" o "clave:Nombre como se muestra". Un espacio en la clave vale también pegado o con guion.
+const COMUNES = `samsung, lg:LG, sony, tokyo, philips, aiwa, jvc:JVC, hisense, tcl:TCL, midas, zeven, electrostar, win, sansei, panasonic, jam, haustec,
+ james, microsonic, kalley, smartlife, mondial, toshiba, xiaomi, redmi:Xiaomi, mi:Xiaomi, electrolux, whirlpool, whirpool:Whirlpool, consul, brastemp, midea, mideia:Midea,
+ mueller, continental, bgh:BGH, electra, enxuta, mabe, frigidaire, goldstar, prae, kenwood, atlas, colormaq, suggar, britania, esmaltec, beko, hitachi,
+ speed, comfee, daewoo, haier, general electric, ge:General Electric, fama, ugur, fricon, briket, gelopar, consumer, oster, rdc:RDC, carrier, gree, springer, york, trane,
+ fujitsu, daikin, hyundai, sanyo, philco, elgin, westinghouse, goodweather, gw:Goodweather, olimpo, airwell, surrey, nakamura, visivo, jet, vcp:VCP, vivion,
+ hd play:HD Play, smartfy, xion, bosch, candy, ariston, fischer, tramontina, nappo, quanta, parise, itatiaia, abbatec, dako, ferre, fog:FOG,
+ electrobras, mega star, tecmax, kumtel, bloom, cadence, ooni, ariete, ftx:FTX, fastrax:FTX, livetech, italux, petrycoski, petrycosky:Petrycoski, venax, severin,
+ cuisinart, black decker:Black+Decker, hamilton beach, matsui, decakila, gastromaq, multilaser, mox:MOX, qylar, bionica, kenok, maryland, smeg, kitchenaid:KitchenAid,
+ maestro do brasil, ufesa, peabody, maxwell, cecotec, teka, siemens, llanos, franke, moulinex, ninja, gafa, orbis, longvie, ventus, sirman, progas,
+ venancio, layr, mallory, arno, chigo, indurama, croix, katana, giorik, altech, caterpillar, wahson, ventos, level, jota, gol, ecopower, britanica, wanke,
+ general:General, iiyama, motorola, huawei, honor, realme, oppo, lenovo, hp:HP, google, coby, enova, ata:ATA, delta, telefunken, nex:NEX, roadstar, semp, diggio, sharp, hausberg, annecy, lavor, homeville, argo, ventisol, audisat, kolke, mtek, perpetua, fogatti, abba, realce, movelmax, chiq:CHiQ, newmaq, new maq, nugar, star, turbo air, britana:Britania`;
+const PEQUENOS = `nespresso, de longhi:De'Longhi, krups, nutribullet, magefesa, sunbeam, imaco, taurus, wap:WAP, lenoxx, agratto, dellar, cuori, coffeemax, breville, gaggia,
+ saeco, rowenta, tefal, proctor, bella, princess, ultracomb, yelmo, winco, suono, liliana, kanji, gadnic, duraband, braun, russell hobbs, amoi, bialetti, flama, vitamix,
+ cosori, tristar, orbegozo, jata, solac, prosper, sokany, sonifer, raf:RAF, silvercrest, dsp:DSP, haeger, lacor, rebel, prizm, satellite, xtreme, punktal, blanik, argo, emtop,
+ yato, deerma, fanttik, mova, tineco, wasko, interbras, homeville, willpex, sthor, singer, gladiator, intex, jisulife, stihl, airboss, karcher, roborock, ecovacs, dreame,
+ ezviz, lusqtoff, einhell, stanley, gamma, kojima, dyson, venti, spirit, wahl, shark, bissell, irobot:iRobot, dewalt:DeWalt, makita, ingco, truper, wadfow, hoover, loren,
+ lorensid, solaster, martau, qualitas, steamax, melitta, outin, luxor, krab, lexical, molimix, dlux, jadever, onida, atma, berlingerhaus, dannyhome, kuvings, walita, nardelli, kolke`;
+const MARCAS = {
+  celulares: `iphone:Apple (iPhone), apple:Apple (iPhone), samsung, xiaomi, redmi:Xiaomi, poco:Xiaomi, motorola, moto:Motorola, honor, realme, infinix, tecno, oukitel, hotwav, zte:ZTE, nokia, huawei, oppo,
+   vivo, tcl:TCL, blu:BLU, ulefone, doogee, umidigi, cubot, itel, google, blackview, fossibot, unnecto, oneplus, nothing, tokyo, consumer, jam, aiwa, philips, lg:LG, sony, alcatel, cat:CAT, rugking, env:ENV, mox:MOX, opppo:Oppo, ipro, kolke, smartfy, logic, upo:UPO`,
+  motos: `kenton, yamaha, honda, suzuki, leopard, star, taiga, motomel, kawasaki, bajaj, tvs:TVS, zanella, mondial, keller, buler, kymco, royal enfield, benelli, cfmoto:CFMOTO, hero, vince, voge, morbidelli, smartfy, biemme, maruti, qjmotor, milano, ktm:KTM, bmw:BMW, winner`,
+  sommiers: `koala, suenolar:Sueñolar, parana:Paraná, inducol, simmons, king koil, piero, gani, nogal, probel, ortobom, castor, cannon, dormilona, dreams, superspuma, super spuma:Superspuma, neoflex, impacto, go home, dormilar, beder,
+   sleepking, prince, nobile, trebol, inmapol, serrat, fabricante prestigio:Prestigio`,
+  muebles: `guararapes, henn, politorno, bechara, kappesberg, madesa, artely, movelmax, movel max:Movelmax, movel:Movelmax, nobile, colibri, tecnomobili, poliman, notavel:Notável, lukaliam, mobilarte, deymar, level, consumer, moval, unanime:Unánime, abba, coufa, cbc:CBC, artany,
+   rudnick, imcal, macox, parana:Paraná, koala, superspuma, panther, tulip, fellicci, coimbra, farpar, andira, hb:HB, rivatti, ditalia, dorita, tokyo, suenolar:Sueñolar, xtreme, briz, peternella`,
+  audio: `jbl:JBL, bose, edifier, soundcore, anker:Soundcore, skullcandy, beats, sennheiser, hyperx:HyperX, logitech, redragon, havit, lenovo, marshall, harman kardon, klipsch, klip, pioneer, kolke, noga, xtech, sonos, cafini, kingston, dyson, shokz,
+   qcy:QCY, oraimo, airpods:Apple, apple, amazon, echo:Amazon, annecy, tronsmart, fuxi, atr:ATR, ecopower, honor, realme, motorola, huawei, poco:Xiaomi, oneplus, nothing, baseus, hoco, moxom, mb:MB, tys:TYS, britania`,
+};
+// Palabras de la lista común que en ese rubro no son la marca.
+const NO_ES = { televisores: ["google", "mi"], muebles: [], aires: ["delta"], cocinas: ["win", "continental"], pequenos: ["continental", "mi", "google"], audio: ["google", "mi"] };
+const PROPIAS = new Set(["celulares", "motos", "sommiers", "muebles"]); // no suman la lista común
+
+const armadas = {};
+function buscadorMarca(cat) {
+  if (armadas[cat]) return armadas[cat];
+  const textos = [MARCAS[cat] || "", cat === "pequenos" || cat === "cocinas" ? PEQUENOS : "", PROPIAS.has(cat) ? "" : COMUNES].join(",");
+  const m = new Map(), no = NO_ES[cat] || [];
+  for (const x of textos.split(",").map((s) => s.trim()).filter(Boolean)) {
+    const [k, v] = x.split(":");
+    if (!m.has(k) && !no.includes(k)) m.set(k, v || k.replace(/(^| )[a-z]/g, (c) => c.toUpperCase()));
+  }
+  // La más larga primero: "general electric" antes que "general".
+  const claves = [...m.keys()].sort((a, b) => b.length - a.length);
+  const re = new RegExp(`(?:^|[^a-z0-9])(${claves.map((k) => k.replace(/ /g, "[ +&'-]*")).join("|")})(?![a-z0-9])`);
+  const porClave = new Map([...m].map(([k, v]) => [k.replace(/ /g, ""), v]));
+  return (armadas[cat] = (nombre) => { const r = re.exec(llano(nombre).replace(/\bftx(?=\d)/, "ftx ")); return r ? porClave.get(r[1].replace(/[ +&'-]/g, "")) : ""; });
+}
+
+const TIPOS = {
+  cocinas: { "Cocina": /\bcocinas?\b/, "Anafe": /\b(anafes?|placa|cooktop|hornallas? electrica)/, "Horno": /\bhornos?\b/, "Microondas": /\bmicroondas?\b/, "Campana": /\b(campanas?|extractor|purificador|depurador)/, "Lavavajillas": /\blavavajillas?\b/ },
+  aires: { "Aire acondicionado": /\b(aires?|acondicionador|split)\b/, "Ventilador de pie": /\bventilador.*\bpie\b/, "Ventilador de pared": /\bventilador.*\bpared\b/, "Ventilador de techo": /\bventilador.*\btecho\b/, "Ventilador de mesa": /\bventilador.*\bmesa\b/, "Otro ventilador": /\bventilador/, "Climatizador": /\bclimatizador/, "Calefactor": /\b(calefactor|estufa|caloventor|calentador)/ },
+  sommiers: { "Sommier": /\bsommiers?\b/, "Colchón": /\bcolchon/, "Base": /\bbase\b/ },
+  audio: { "Parlante": /\b(parlantes?|speakers?|altavo[a-z]+|torre|partybox|boombox|xboom)\b/, "Auricular": /\b(auricular(es)?|audifonos?|headsets?|headphones?|earbuds|buds|airpods)\b/, "Barra de sonido": /\b(barra|soundbar)\b/, "Minicomponente": /\b(mini ?componentes?|micro ?sistema|equipo)\b/, "Home theater": /\bhome theat/ },
+  muebles: { "Silla": /\bsillas?\b/, "Mesa": /\b(mesas?|mesitas?)\b/, "Juego de comedor": /\bcomedor\b/, "Ropero": /\b(roperos?|placares?|placards?|guardarropas?)\b/, "Sofá": /\b(sofas?|sillon(es)?|living|esquinero)\b/, "Poltrona y puff": /\b(poltronas?|puff?s?|butacas?)\b/, "Escritorio": /\bescritorios?\b/, "Rack y panel de TV": /\b(racks?|panel(es)?)\b/, "Cama y cabecera": /\b(camas?|cabeceras?|cunas?|cuchetas?)\b/, "Cómoda y tocador": /\b(comodas?|tocador(es)?|cajonera)\b/, "Estante y biblioteca": /\b(estantes?|estanterias?|bibliotecas?)\b/, "Aparador y cristalera": /\b(aparador(es)?|cristaleras?|buffet)\b/, "Armario y zapatero": /\b(armarios?|zapateros?|multiusos?)\b/, "Mueble de cocina": /\b(cocina|alacena|paneleiro)\b/ },
+  pequenos: { "Freidora": /\b(freidoras?|air ?fryer)/, "Licuadora": /\blicuadoras?/, "Cafetera": /\bcafeteras?/, "Aspiradora": /\baspiradoras?/, "Batidora": /\bbatidoras?/, "Plancha": /\bplanchas?/, "Sandwichera": /\bsandwicheras?/, "Hervidora": /\b(hervidoras?|hervidor|pava)\b/, "Mixer": /\b(mixers?|minipimer)\b/, "Tostadora": /\b(tostadoras?|tostador)\b/, "Procesadora": /\b(multi)?procesador/, "Vaporizador de ropa": /\bvaporizador/, "Exprimidor y juguera": /\b(exprimidor|juguera|extractor de jugo)/, "Waflera": /\bwaf/, "Panificadora": /\bpanificadora/, "Arrocera y olla": /\b(arrocera|olla)/, "Robot de cocina": /\brobot\b/, "Amasadora": /\bamasadora/, "Molinillo": /\b(molinillo|moledor)/, "Parrilla y grill": /\b(parrilla|grill)/, "Hidrolavadora": /\bhidrolavadora/ },
+};
+// El tipo que aparece antes en el nombre: "Panel ... para TV", "Microondas con grill".
+function tipoDe(p) {
+  const t = TIPOS[p.categoria], n = llano(p.nombre);
+  let mejor = "", donde = Infinity;
+  for (const k in t || {}) { const m = t[k].exec(n); if (m && m.index < donde) { mejor = k; donde = m.index; } }
+  return mejor;
+}
+
+// ---- tamaño ----
+const MEDIDAS = {
+  pulg: [/(\d{2,3})(?:[.,]\d)?\s*(?:"|”|″|''|pulg)/, 10, 120], gb: [/(\d{1,4})\s*gb\b(?!.*\d\s*gb\b)/, 8, 2048], l: [/(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:l|lt|lts|ltrs?|litros?)\b/, 0.1, 1500],
+  kg: [/(\d{1,2}(?:[.,]\d)?)\s*(?:kgs?|kilos?)\b/, 1, 40], btu: [/(\d{1,2}[.]?\d{3})\s*btu/, 5000, 90000], cc: [/(\d{2,4})\s*cc\b/, 49, 2000],
+  plaza: [/\b(\d{2,3})\s*x\s*(\d{3})\b/, 60, 220], hor: [/(\d)\s*(?:hornallas?|bocas?|quemadores)\b/, 1, 8], cm: [/(\d{2,3})\s*cm\b/, 30, 150], cub: [/(\d{1,2})\s*cubiertos\b/, 4, 18],
+};
+const UNIDADES = { televisores: ["pulg"], celulares: ["gb"], heladeras: ["l"], congeladores: ["l"], lavarropas: ["kg"], aires: ["btu", "pulg"], motos: ["cc"], sommiers: ["plaza"], cocinas: ["hor", "cm", "cub", "l"], pequenos: ["l"] };
+const MIXTAS = new Set(["cocinas", "pequenos"]); // litros de una licuadora y de una freidora no se comparan: primero el tipo
+const ROTULO = { pulg: "Pulgadas", gb: "Memoria", l: "Litros", kg: "Kilos", btu: "BTU", cc: "Cilindrada", plaza: "Medida", hor: "Hornallas", cm: "Ancho", cub: "Cubiertos" };
+// Donde hay demasiados valores distintos van por tramos: el número es el tope de cada uno.
+const TRAMOS = { heladeras: [150, 250, 350, 450, 550], congeladores: [150, 250, 350, 450], lavarropas: [7, 10, 13, 16], cocinas: [25, 45, 60], pequenos: [1, 2, 4, 6, 9], motos: [110, 125, 150, 200, 300] };
+const coma = (n) => String(n).replace(".", ",");
+function medidaDe(p) {
+  const n = llano(p.nombre);
+  for (const u of UNIDADES[p.categoria] || []) {
+    const [re, min, max] = MEDIDAS[u], m = re.exec(n);
+    if (!m) continue;
+    const v = u === "btu" ? +m[1].replace(".", "") : +m[1].replace(",", ".");
+    if (!(v >= min && v <= max)) continue;
+    if (u === "plaza") return { u, clave: `${m[1]}x${m[2]}`, orden: +m[1] * 1000 + +m[2], texto: `${m[1]} x ${m[2]}` };
+    const cortes = u === "l" || u === "kg" || u === "cc" ? TRAMOS[p.categoria] : null, un = { l: " litros", kg: " kg", cc: " cc" }[u];
+    if (cortes) {
+      const k = cortes.findIndex((c) => v <= c);
+      return k === 0 ? { u, clave: `a${cortes[0]}`, orden: 0, texto: `Hasta ${coma(cortes[0])}${un}` }
+        : k < 0 ? { u, clave: "mas", orden: 99, texto: `Más de ${coma(cortes[cortes.length - 1])}${un}` }
+        : { u, clave: `a${cortes[k]}`, orden: k, texto: `Más de ${coma(cortes[k - 1])} a ${coma(cortes[k])}${un}` };
+    }
+    const texto = { pulg: `${v}"`, gb: v >= 1024 ? `${v / 1024} TB` : `${v} GB`, btu: `${String(v).replace(/(\d)(\d{3})$/, "$1.$2")} BTU`, hor: `${v} hornalla${v > 1 ? "s" : ""}`, cm: `${v} cm`, cub: `${v} cubiertos` }[u];
+    return { u, clave: String(v), orden: v, texto };
+  }
+  return null;
+}
+
+// ---- lo de cada producto, una sola vez ----
+const FICHAS = new WeakMap();
+export function ficha(p) {
+  let f = FICHAS.get(p);
+  if (!f) FICHAS.set(p, f = { marca: buscadorMarca(p.categoria)(p.nombre), tipo: tipoDe(p), medida: medidaDe(p) });
+  return f;
+}
+// La cuota que ya se ve sin registrarse. De una sola tienda, nunca.
+export const cuota = (p) => (!p.unica && p.cuotaGancho ? p.cuotaGancho.monto : null);
+
+export const ORDENES = { "": "En más tiendas", diferencia: "Mayor diferencia entre tiendas", barato: "Cuota: de menor a mayor", caro: "Cuota: de mayor a menor" };
+const TOPES = [50000, 100000, 150000, 200000, 300000, 500000, 1000000];
+const NINGUNO = "sin";
+export const CLAVES = ["tipo", "marca", "tam", "cuota", "varias", "orden"];
+
+const PASA = {
+  tipo: (p, v) => (v === NINGUNO ? !ficha(p).tipo : llano(ficha(p).tipo) === v),
+  marca: (p, v) => (v === NINGUNO ? !ficha(p).marca : llano(ficha(p).marca) === v),
+  tam: (p, v, u) => { const m = ficha(p).medida, hay = m && m.u === u; return v === NINGUNO ? !hay : !!hay && m.clave === v; },
+  cuota: (p, v) => cuota(p) != null && cuota(p) <= +v,
+  varias: (p) => !p.unica && p.nConStock >= 2,
+};
+// La unidad del tamaño: la que más se repite en la lista, si la tiene al menos la mitad.
+function unidad(l, e) {
+  if (!l.length || l.some((p) => p.categoria !== l[0].categoria) || (MIXTAS.has(l[0].categoria) && !e.tipo)) return "";
+  const n = {};
+  for (const p of l) { const m = ficha(p).medida; if (m) n[m.u] = (n[m.u] || 0) + 1; }
+  const u = Object.keys(n).sort((a, b) => n[b] - n[a])[0];
+  return u && n[u] * 2 >= l.length ? u : "";
+}
+
+// l: los productos de la categoría o de la búsqueda, ya en el orden de siempre. e: lo elegido ({marca: "samsung", ...}).
+// Devuelve la lista filtrada y ordenada, y las opciones de cada filtro con cuántos quedarían.
+export function aplicar(l, e) {
+  const mono = l.every((p) => p.categoria === l[0].categoria); // una búsqueda puede mezclar: ahí no hay tipo ni tamaño
+  const u = unidad(e.tipo && mono ? l.filter((p) => PASA.tipo(p, e.tipo)) : l, e);
+  const activos = ["tipo", "marca", "tam", "cuota", "varias"].filter((k) => e[k] && (k !== "tam" || u) && (k !== "tipo" || mono));
+  const con = (menos) => l.filter((p) => activos.every((k) => k === menos || PASA[k](p, e[k], u)));
+  const contar = (campo, dato, sinDato) => {
+    const m = new Map();
+    let sin = 0;
+    for (const p of con(campo)) {
+      const d = dato(p);
+      if (!d) { sin++; continue; }
+      const x = m.get(d.clave);
+      if (x) x.n++; else m.set(d.clave, { ...d, n: 1 });
+    }
+    // Lo elegido que quedó en cero se sigue mostrando, con su nombre.
+    if (e[campo] && e[campo] !== NINGUNO && !m.has(e[campo])) { const p = l.find((x) => PASA[campo](x, e[campo], u)); if (p) m.set(e[campo], { ...dato(p), n: 0 }); }
+    const o = [...m.values()];
+    if (sin && o.length) o.push({ clave: NINGUNO, texto: sinDato, n: sin, orden: Infinity });
+    return o;
+  };
+  const porTexto = (t) => (t ? { clave: llano(t), texto: t } : null);
+  const opciones = {
+    tipo: !mono ? [] : contar("tipo", (p) => porTexto(ficha(p).tipo), "Otros").sort((a, b) => (a.clave === NINGUNO) - (b.clave === NINGUNO) || b.n - a.n),
+    marca: contar("marca", (p) => porTexto(ficha(p).marca), "Otra o sin marca").sort((a, b) => (a.clave === NINGUNO) - (b.clave === NINGUNO) || a.texto.localeCompare(b.texto, "es")),
+    tam: u ? contar("tam", (p) => { const m = ficha(p).medida; return m && m.u === u ? m : null; }, "No lo dice el nombre").sort((a, b) => a.orden - b.orden) : [],
+    cuota: [],
+  };
+  const gs = (t) => `Hasta Gs. ${String(t).replace(/\B(?=(\d{3})+$)/g, ".")}`;
+  const montos = con("cuota").map(cuota).filter((x) => x != null);
+  let antes = 0;
+  for (const t of TOPES) {
+    const n = montos.filter((m) => m <= t).length;
+    if (n > antes) opciones.cuota.push({ clave: String(t), texto: gs(t), n });
+    antes = n;
+  }
+  if (e.cuota && !opciones.cuota.some((o) => o.clave === e.cuota)) opciones.cuota.push({ clave: e.cuota, texto: gs(+e.cuota || 0), n: montos.filter((m) => m <= +e.cuota).length });
+  const salida = con(""), lugar = new Map(salida.map((p, i) => [p, i]));
+  // Una diferencia de 60% o más suele ser un precio mal leído (igual que mejoresOfertas en datos.js): no va arriba.
+  const valor = { diferencia: (p) => (!p.unica && p.nConStock >= 2 && p.ahorro > 0 && !(p.ahorroPct >= 0.6) ? -p.ahorro : null), barato: cuota, caro: (p) => (cuota(p) == null ? null : -cuota(p)) }[e.orden];
+  let alFinal = 0;
+  if (valor) {
+    alFinal = salida.filter((p) => valor(p) == null).length;
+    salida.sort((a, b) => { const x = valor(a), y = valor(b); return (x == null) - (y == null) || (x == null ? 0 : x - y) || lugar.get(a) - lugar.get(b); });
+  }
+  return { lista: salida, opciones, unidad: u, varias: con("varias").filter((p) => PASA.varias(p)).length, activos, alFinal };
+}
+
+// ---- la barra ----
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const opcion = (o, v) => `<option value="${esc(o.clave)}"${o.clave === v ? " selected" : ""}>${esc(o.texto)}${o.n != null ? ` (${o.n})` : ""}</option>`;
+function lista(k, rotulo, todas, ops, v) {
+  if (ops.length < 2 && !v) return "";
+  if (v && !ops.some((o) => o.clave === v)) ops = [...ops, { clave: v, texto: v, n: 0 }];
+  let dentro = ops.map((o) => opcion(o, v)).join("");
+  if (k === "marca" && ops.length > 12) { // muchas marcas: las seis con más productos arriba
+    const top = new Set(ops.filter((o) => o.clave !== NINGUNO).sort((a, b) => b.n - a.n).slice(0, 6));
+    dentro = `<optgroup label="Con más productos">${[...top].map((o) => opcion(o, v)).join("")}</optgroup><optgroup label="Todas las demás">${ops.filter((o) => !top.has(o)).map((o) => opcion(o, v)).join("")}</optgroup>`;
+  }
+  return `<label class="f-${k}${v ? " si" : ""}"><small>${rotulo}</small><select name="${k}">${todas ? `<option value="">${todas}</option>` : ""}${dentro}</select></label>`;
+}
+export function barra(r, e) {
+  const o = r.opciones, hay = CLAVES.some((k) => e[k]);
+  return lista("tipo", "Tipo", "Todos", o.tipo, e.tipo) + lista("marca", "Marca", "Todas", o.marca, e.marca) + lista("tam", ROTULO[r.unidad], "Todos", o.tam, r.unidad && e.tam)
+    + lista("cuota", "Cuota por mes", "Cualquiera", o.cuota, e.cuota)
+    + lista("orden", "Ordenar por", "", Object.entries(ORDENES).map(([clave, texto]) => ({ clave, texto })), e.orden || "")
+    + `<div class="abajo">${r.varias || e.varias ? `<button type="button" data-varias aria-pressed="${!!e.varias}">Solo en 2 o más tiendas (${r.varias})</button>` : ""}${hay ? '<button type="button" class="borrar" data-borrar>Borrar filtros</button>' : ""}</div>`;
+}

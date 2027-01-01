@@ -1,0 +1,79 @@
+"""Filtros y orden de las listas (web/filtros.js), corridos con Node."""
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+FILTROS_JS = Path(__file__).resolve().parent.parent / "web" / "filtros.js"
+CORRER = """
+import fs from "fs";
+const { js, l, e } = JSON.parse(fs.readFileSync(0, "utf8"));
+const F = await import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
+const r = F.aplicar(l, e);
+console.log(JSON.stringify({ fichas: l.map((p) => F.ficha(p)), lista: r.lista.map((p) => p.nombre), opciones: r.opciones, alFinal: r.alFinal, html: F.barra(r, e) }));
+"""
+
+
+def prod(nombre, categoria="televisores", cuota=None, unica=False, tiendas=3, ahorro=0, pct=0.1):
+    return dict(nombre=nombre, categoria=categoria, unica=unica, nConStock=1 if unica else tiendas, ahorro=ahorro, ahorroPct=pct,
+                cuotaGancho=cuota and dict(n=18, monto=cuota))
+
+
+def correr(lista, **elegido):
+    if not shutil.which("node"):
+        pytest.skip("hace falta Node")
+    datos = json.dumps({"js": FILTROS_JS.read_text(encoding="utf-8"), "l": lista, "e": elegido})
+    r = subprocess.run(["node", "--input-type=module", "-e", CORRER], input=datos, capture_output=True, text=True, encoding="utf-8", check=True)
+    return json.loads(r.stdout)
+
+
+def test_marca_y_tamano_salen_del_nombre():
+    casos = [
+        ("televisores", 'TV Samsung 55" UN55U8000H', "Samsung", '55"'), ("televisores", 'TV Tokyo 32" HD Google', "Tokyo", '32"'),
+        ("televisores", 'TV 32" FTX32HD4V2', "FTX", '32"'), ("celulares", "iPhone 17 PRO MAX 1024GB", "Apple (iPhone)", "1 TB"),
+        ("celulares", "Xiaomi POCO C71 64GB", "Xiaomi", "64 GB"), ("heladeras", "Heladera Midas MDTHX350 350L", "Midas", "Más de 250 a 350 litros"),
+        ("lavarropas", "Lavarropas Tokyo Cecilia Inverter 10,5 kg", "Tokyo", "Más de 10 a 13 kg"), ("aires", "Aire Midea Split 12000 BTU Inverter", "Midea", "12.000 BTU"),
+        ("sommiers", "Sommier Parana Spring 140x190", "Paraná", "140 x 190"), ("pequenos", "Cafetera De'Longhi Dedica", "De'Longhi", None),
+        ("cocinas", "Anafe Tokyo Maravilha 4 hornallas", "Tokyo", "4 hornallas"), ("heladeras", "Heladera HGKD002", "", None),
+    ]
+    fichas = correr([prod(n, c) for c, n, _, _ in casos])["fichas"]
+    assert [(f["marca"], f["medida"] and f["medida"]["texto"]) for f in fichas] == [(m, t) for _, _, m, t in casos]
+
+
+def test_filtra_y_cuenta():
+    l = [prod('TV Samsung 55" A'), prod('TV Samsung 43" B'), prod('TV LG 55" C'), prod('TV 55" D', unica=True)]
+    r = correr(l, marca="samsung", tam="55")
+    assert r["lista"] == ['TV Samsung 55" A']
+    # Cada filtro cuenta con los demás puestos.
+    assert {o["clave"]: o["n"] for o in r["opciones"]["marca"]} == {"samsung": 1, "lg": 1, "sin": 1}
+    assert {o["clave"]: o["n"] for o in r["opciones"]["tam"]} == {"43": 1, "55": 1}
+    assert correr(l, varias="1")["lista"] == [p["nombre"] for p in l[:3]]
+
+
+def test_lo_de_una_sola_tienda_no_da_pistas_de_su_precio():
+    l = [prod("TV A", cuota=300000), prod("TV B", cuota=90000, unica=True), prod("TV C", cuota=100000), prod("TV D", cuota=10, unica=True)]
+    assert correr(l, orden="barato")["lista"] == ["TV C", "TV A", "TV B", "TV D"]
+    assert correr(l, orden="caro")["lista"] == ["TV A", "TV C", "TV B", "TV D"]
+    r = correr(l, cuota="100000")
+    assert r["lista"] == ["TV C"]
+    assert {o["clave"]: o["n"] for o in r["opciones"]["cuota"]} == {"100000": 1, "300000": 2}
+
+
+def test_no_usa_la_tienda_ni_el_contado():
+    js = FILTROS_JS.read_text(encoding="utf-8")
+    assert not any(x in js for x in (".ofertas", ".desde", "mejorContado", "peorContado", "dondeContado", ".fotos", "tiendaNombre"))
+
+
+def test_mayor_diferencia_deja_afuera_los_precios_dudosos():
+    l = [prod("TV A", ahorro=100), prod("TV B", ahorro=9000, pct=0.84), prod("TV C", ahorro=500), prod("TV D", ahorro=800, tiendas=1)]
+    assert correr(l, orden="diferencia")["lista"] == ["TV C", "TV A", "TV B", "TV D"]
+
+
+def test_cocinas_pide_el_tipo_antes_del_tamano():
+    l = [prod("Anafe Tokyo X 4 hornallas", "cocinas"), prod("Anafe Midea Y 2 hornallas", "cocinas"), prod("Horno Midea Z 45L", "cocinas")]
+    assert correr(l)["opciones"]["tam"] == []
+    r = correr(l, tipo="anafe")
+    assert [o["texto"] for o in r["opciones"]["tam"]] == ["2 hornallas", "4 hornallas"]
+    assert "Hornallas" in r["html"]

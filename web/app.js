@@ -8,7 +8,7 @@
       const doc = new DOMParser().parseFromString(await (await fetch("/index.html")).text(), "text/html"), de = (id) => doc.getElementById(id);
       if (!de("caso")) throw new Error("sin portada");
       const viejo = document.querySelector('link[href$="estilo.css"]');
-      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=e8c9b094" });
+      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=f61c8fbd" });
       await new Promise((listo) => { css.onload = css.onerror = listo; document.head.append(css); });
       if (viejo) viejo.remove();
       const barra = document.createElement("div"), main = document.createElement("main"), hero = de("hero");
@@ -21,9 +21,9 @@
     } catch { return; } // queda la página vieja, con su precio y sus enlaces
   }
   // El navegador guarda los archivos 4 horas: en una página p/<slug>/ hecha antes puede venir un datos.js viejo.
-  const VERSION = "e8c9b094"; // la pone herramientas/version_web.py
+  const VERSION = "f61c8fbd"; // la pone herramientas/version_web.py
   if (!window.ChetekDatos || ChetekDatos.version !== VERSION) await new Promise((listo) => {
-    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=e8c9b094", onload: listo, onerror: listo }));
+    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=f61c8fbd", onload: listo, onerror: listo }));
   });
   const D = window.ChetekDatos, CFG = window.CHETEK || {};
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -328,7 +328,7 @@
   // Ventas de Electroban: el enlace de esa tienda abre su WhatsApp con el producto escrito y, si eligió cuotas, el plazo.
   // Si la lista no llega, el producto no está o está agotado, queda el enlace de siempre. El orden de las tiendas no cambia.
   let VENTAS = null;
-  if (CFG.ELECTROBAN_WSP) import("/electroban.js?v=e8c9b094").then((m) => { VENTAS = m; dibujar(); }).catch(() => {});
+  if (CFG.ELECTROBAN_WSP) import("/electroban.js?v=f61c8fbd").then((m) => { VENTAS = m; dibujar(); }).catch(() => {});
   function aDonde(p, o) {
     const v = VENTAS && !o.sinStock && VENTAS.deVentas(o.url);
     return v ? VENTAS.chat(CFG.ELECTROBAN_WSP, v, eligio(p) === "cuotas" && !o.conTarjeta && nCuotas(o)) : o.url;
@@ -349,7 +349,7 @@
   const eligio = (p) => ELEGIDO.get(p.id) || DESTAPADOS.get(p.nombre) || undefined;
   const deAnuncio = (p) => DESDE_ANUNCIO && p === FIJO && !!p.cuotaGancho;
   const sePregunta = (p) => p.conStock && !!p.cuotaGancho && !deAnuncio(p);
-  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=e8c9b094").then((m) => (CASO = m)).catch(() => (trayendo = null)));
+  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=f61c8fbd").then((m) => (CASO = m)).catch(() => (trayendo = null)));
   function abrirCaso(p, directo, corta) {
     return !!CASO && CASO.abrir({
       p, directo, corta, fecha: fechaPrecios ? D.fechaLinda(fechaPrecios) : "", enlace: (CFG.SITIO_URL || location.origin) + enlace(p, "caso"),
@@ -535,27 +535,63 @@
     return n === total ? `Entre ${n} tiendas` : p.ofertas.every((o) => o.vale || o.sinStock) ? `Entre las ${n} tiendas con stock` : `Entre ${n} de las ${total} tiendas`;
   }
   function etiqueta(p) {
-    const g = p.cuotaGancho;
-    const txt = VISTO && g ? `Cuota más baja<em>${D.gs(g.monto)}</em>${g.n} cuotas, ${enTiendas(p)}`
+    const g = p.cuotaGancho, porCuota = VISTO || (FILTROS && !p.unica && (F.cuota || F.orden === "barato" || F.orden === "caro"));
+    const txt = porCuota && g ? `Cuota más baja<em>${D.gs(g.monto)}</em>${g.n} cuotas, ${enTiendas(p)}`
       : p.unica ? "En una sola tienda" : p.ahorro > 0 ? `${entreCuales(p)} hay<em>${D.gs(p.ahorro)}</em>de diferencia al contado`
       : g ? `Cuota más baja<em>${D.gs(g.monto)}</em>${enTiendas(p)}` : enTiendas(p);
     return `<a class="tag" href="${esc(enlace(p, VISTO ? origen : ""))}" data-id="${esc(p.id)}">${p.imagen ? `<img src="${esc(p.imagen)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<b>${esc(p.nombre)}</b><span>${txt}</span></a>`;
+  }
+  // Filtros y orden (1/1/2027): filtros.js, que se trae al abrir una categoría o una búsqueda. Si no llega, la lista sale como
+  // siempre. F: lo elegido; va en la dirección, para volver atrás y compartir.
+  let FILTROS = null, trayendoFiltros = null, F = {}, barraHecha = "";
+  const deLaDireccion = (d) => Object.fromEntries(["tipo", "marca", "tam", "cuota", "varias", "orden"].map((k) => [k, d.get(k) || ""]).filter(([, v]) => v));
+  const traerFiltros = () => (trayendoFiltros = trayendoFiltros || import("/filtros.js?v=f61c8fbd").then((m) => { FILTROS = m; grilla(); }).catch(() => (trayendoFiltros = null)));
+  function cambiarFiltro(k, v) {
+    if (!k) F = {}; else if (v) F[k] = v; else delete F[k];
+    if (k === "tipo") delete F.tam; // los litros de un horno no son las hornallas de una cocina
+    limite = PASO;
+    history.replaceState(null, "", "/?" + new URLSearchParams({ ...(q ? { q } : { cat }), ...F }));
+    barraHecha = ""; grilla();
+    const foco = $("filtros").querySelector(k === "varias" ? "[data-varias]" : `[name=${k || "orden"}]`);
+    if (foco) foco.focus({ preventScroll: true });
+  }
+  function dibujarFiltros(r) {
+    let b = $("filtros");
+    if (!b) { // las páginas guardadas de antes no traen su lugar: se agrega
+      $("grilla").insertAdjacentHTML("beforebegin", '<div class="filtros" id="filtros" role="group" aria-label="Filtrar y ordenar"></div>');
+      b = $("filtros");
+      b.addEventListener("change", (e) => cambiarFiltro(e.target.name, e.target.value));
+      b.addEventListener("click", (e) => { const x = e.target.closest("button"); if (x) "borrar" in x.dataset ? cambiarFiltro("") : cambiarFiltro("varias", F.varias ? "" : "1"); });
+    }
+    const html = r ? FILTROS.barra(r, F) : "";
+    b.hidden = !html;
+    if (html === barraHecha) return;
+    // Con una lista abierta no se toca (la segunda tanda de productos llega sola): se pone al día al salir de ahí.
+    if (barraHecha && html && b.contains(document.activeElement)) return b.addEventListener("focusout", () => setTimeout(grilla), { once: true });
+    b.innerHTML = barraHecha = html;
   }
   function grilla() {
     if (VISTO) return;
     const buscando = !!(q || cat);
     document.body.classList.toggle("buscando", buscando || !P);
     let l = PORTADA.filter((p) => p !== P), titulo = "Otros productos", nota = "Tocá uno para compararlo.";
+    let vacio = "No encontramos ese producto todavía. Probá con otra palabra, por ejemplo solo la marca.";
     if (buscando) {
       l = encontrar(q, cat);
       titulo = q ? `Resultados de “${q}”` : D.CATEGORIAS[cat];
+      const habia = l.length, r = FILTROS && habia > 1 ? FILTROS.aplicar(l, F) : null;
+      if (!FILTROS) traerFiltros();
+      if (r) l = r.lista;
+      dibujarFiltros(r);
       nota = l.length ? `${l.length} producto${l.length > 1 ? "s" : ""}${faltanUnicas ? ", y estamos buscando más" : ""}. Tocá uno para compararlo.` : "";
-    }
+      if (r && r.alFinal && l.length) nota += F.orden === "diferencia" ? " Los que no se pueden comparar van al final." : " Los que no tienen la cuota a la vista van al final.";
+      if (!l.length && habia && !faltanUnicas) vacio = "No hay productos con esos filtros. Probá sacando alguno.";
+    } else if ($("filtros")) dibujarFiltros(null);
     $("titulo").textContent = titulo; $("nota").textContent = nota;
     $("grilla").innerHTML = l.length ? l.slice(0, limite).map(etiqueta).join("")
       : !buscando ? ""
       : faltanUnicas ? '<div class="vacio carga"><img src="/img/lupi.webp" width="71" height="74" alt=""><p>Lupi está buscando...</p></div>'
-      : '<div class="vacio"><img src="/img/inspectora-sorprendida.svg" width="110" height="161" alt=""><p>No encontramos ese producto todavía. Probá con otra palabra, por ejemplo solo la marca.</p></div>';
+      : '<div class="vacio"><img src="/img/inspectora-sorprendida.svg" width="110" height="161" alt=""><p>' + vacio + "</p></div>";
     $("masb").hidden = l.length <= limite;
     $("masb").textContent = l.length > limite ? `Ver más (quedan ${l.length - limite})` : "";
   }
@@ -574,7 +610,7 @@
   }
   function filtrar(texto, categoria) {
     if (VISTO) { location.href = "/?" + new URLSearchParams(texto ? { q: texto } : { cat: categoria }); return; }
-    q = texto; cat = categoria; limite = PASO;
+    q = texto; cat = categoria; limite = PASO; F = {};
     $("sug").hidden = true; $("q").value = texto; $("q").blur();
     history.pushState(null, "", texto ? "/?q=" + encodeURIComponent(texto) : categoria ? "/?cat=" + categoria : "/");
     chips(); grilla(); irA(q || cat ? "mas" : "hero");
@@ -795,7 +831,7 @@
   // Lo que dice la dirección: un producto (p/<slug>/ o ?q=<nombre exacto>), una búsqueda, una categoría o la portada.
   function segunDireccion() {
     const d = new URLSearchParams(location.search), s = /^\/p\/([^/]+)/.exec(location.pathname);
-    q = (d.get("q") || "").trim(); cat = D.CATEGORIAS[d.get("cat")] ? d.get("cat") : ""; limite = PASO;
+    q = (d.get("q") || "").trim(); cat = D.CATEGORIAS[d.get("cat")] ? d.get("cat") : ""; limite = PASO; F = deLaDireccion(d);
     const nombre = s ? (PRODUCTO && s[1] === PRODUCTO.slug ? PRODUCTO.nombre : ([...SLUGS].find(([, x]) => x === s[1]) || [])[0]) : q;
     const p = nombre && todos().find((x) => D.mismoNombre(x.nombre, nombre));
     if (p) q = cat = "";
