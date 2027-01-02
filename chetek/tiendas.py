@@ -1,5 +1,5 @@
 """Configuración de tiendas: qué recolector usa cada una y su URL base."""
-from .collectors import bigcenter, centralshop, chacomer, a_mano, chicas, claro, electrojet, electromax, electrostock, essenziale, fenicio, hogarfeliz, magento_graphql, matalon, megaelectronicos, pits, porta, prestashop, rubendario, shoppingchina, shopify, tupi, universo, vtex, woocommerce
+from .collectors import bigcenter, centralshop, chacomer, a_mano, chicas, claro, electrojet, electromax, electrostock, essenziale, fenicio, fichas, hogarfeliz, magento_graphql, matalon, megaelectronicos, pits, porta, prestashop, rubendario, shoppingchina, shopify, tupi, universo, vtex, woocommerce
 
 TIENDAS = {
     "bristol": {"nombre": "Bristol", "base": "https://www.bristol.com.py", "recolector": fenicio.recolectar},
@@ -63,6 +63,26 @@ TIENDAS = {
     "claro": {"nombre": "Claro", "base": "https://tienda.claro.com.py", "recolector": claro.recolectar},
     # Bloquea a los lectores: precios copiados de capturas, se retira sola a los 7 días
     "tigo": {"nombre": "Tigo", "base": "https://www.tigo.com.py", "recolector": a_mano.recolectar},
+    # Agregadas el 2/1/2027
+    "misionera": {"nombre": "Misionera", "base": "https://misionera.com.py", "recolector": fichas.recolectar},
+    "comforthouse": {"nombre": "Comfort House", "base": "https://www.ch.com.py", "recolector": fenicio.recolectar},
+    "jk": {"nombre": "JK", "base": "https://jkeas.com.py", "recolector": fichas.recolectar},
+    "casadaniela": {"nombre": "Casa Daniela", "base": "https://casadanielapy.com", "recolector": shopify.recolectar},
+    "sauce": {"nombre": "Sauce", "base": "https://sauce.com.py", "recolector": prestashop.recolectar_secciones},
+    "tioiphonero": {"nombre": "Tío Iphonero", "base": "https://tioiphonero.com.py", "recolector": woocommerce.recolectar},
+    "megared": {"nombre": "Megared", "base": "https://www.megared.com.py", "recolector": porta.recolectar_api},
+    "hometienda": {"nombre": "Home Tienda", "base": "https://www.hometienda.com.py", "recolector": fichas.recolectar},
+    "aumento": {"nombre": "Aumento", "base": "https://www.aumentosa.com", "recolector": fichas.recolectar},
+    "ibitec": {"nombre": "Ibitec", "base": "https://ibitec.com.py", "recolector": woocommerce.recolectar},
+    "rincon": {"nombre": "Rincón", "base": "https://rincon.com.py", "recolector": woocommerce.recolectar},
+    "fullhogar": {"nombre": "Full Hogar", "base": "https://fullhogar.com.py", "recolector": woocommerce.recolectar},
+    "electromuebles": {"nombre": "Electromuebles", "base": "https://electromuebles.com.py", "recolector": woocommerce.recolectar},
+    "innovagame": {"nombre": "Innovagame", "base": "https://www.innovagame.com.py", "recolector": prestashop.recolectar_secciones},
+    "fazzil": {"nombre": "Fazzil", "base": "https://fazzil.com.py", "recolector": woocommerce.recolectar},
+    "syopar": {"nombre": "Syopar", "base": "https://syopar.com.py", "recolector": shopify.recolectar},
+    "americashop": {"nombre": "America Shop", "base": "https://americashop.com.py", "recolector": fichas.recolectar},
+    "lahora": {"nombre": "La Hora de las Compras", "base": "https://lahoradelascompras.com", "recolector": fichas.recolectar},
+    "computex": {"nombre": "Computex", "base": "https://computex.com.py", "recolector": fichas.recolectar},
     # Casa Arce (casaarce.com.py): sitio "en construcción" el 29/11/2026, sin catálogo ni precios. Revisar más adelante.
     # Electrofácil: descartada (el sitio no responde, 28/11/2026).
 }

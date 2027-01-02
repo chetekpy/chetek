@@ -18,6 +18,7 @@ from typing import Iterator
 
 from ..models import Oferta, PlanCuotas
 from .base import a_entero
+from .fichas import con_cuotas
 
 # Marcas por separado en celulares: la categoría madre trae fundas, cargadores y láminas.
 _CELULARES = [f"celulares/{m}/" for m in ("samsung", "xiaomi", "motorola", "honor", "iphone", "otras-marcas")]
@@ -123,3 +124,63 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
                         return
                 if not arts or f"?page={pag + 1}" not in h:
                     break
+
+
+# Sauce e Innovagame (2/1/2027): mismo sistema, otra plantilla. Se leen las secciones de arriba, que juntan las de abajo, y se
+# clasifica por el nombre. Las cuotas propias de Sauce están en cada ficha.
+SECCIONES = {
+    "sauce": ["3-electrodomesticos", "5-climatizacion", "68-television", "8-tecnologia-e-informatica", "10-hogar", "186-otros-muebles-de-la-sala"],
+    "innovagame": ["11-electronica", "13-grandes-electrodomesticos", "31-climatizacion", "34-tv-y-video", "38-pequenos-electrodomesticos",
+                   "134-audio", "135-telefonia", "102-muebles-y-hogar", "132-muebles-de-hogar"],
+}
+
+
+def tarjeta_a_oferta(a: str, tienda: str) -> Oferta | None:
+    t = re.search(r'<h3[^>]*>\s*<a href="([^"]+)" class="product_name[^"]*" title="([^"]*)"', a)
+    p = re.search(r'<span[^>]*class="price[^"]*"[^>]*>([^<]+)</span>', a)
+    if not t or not p or "Gs" not in p.group(1):  # solo guaraníes
+        return None
+    titulo, contado = _texto(t.group(2)), a_entero(p.group(1))
+    if not contado or NO_COMPARABLE_RE.search(titulo):
+        return None
+    lista = re.search(r'class="regular-price[^"]*">([^<]+)<', a)
+    lista = a_entero(lista.group(1)) if lista else None
+    img = re.search(r'data-full-size-image-url\s*=\s*"([^"]+)"', a)
+    marca = re.search(r'class="manufacturer">\s*<a[^>]*>([^<]+)</a>', a)
+    return Oferta(tienda=tienda, sku_tienda=re.search(r'data-id-product="(\d+)"', a).group(1), titulo=titulo, url=html.unescape(t.group(1)),
+                  precio_contado=contado, precio_lista=lista if lista and lista > contado else None,
+                  marca=_texto(marca.group(1)) if marca else None, en_stock="in-stock" in a, imagen=img.group(1) if img else None)
+
+
+def _secciones(cliente, tienda: str, base: str, categorias, limite: int | None) -> Iterator[Oferta]:
+    from ..normalize import detectar_categoria
+    vistos, n = set(), 0
+    for ruta in SECCIONES[tienda]:
+        for pag in range(1, MAX_PAGINAS + 1):
+            try:
+                h = cliente.get(f"{base}/{ruta}" + (f"?page={pag}" if pag > 1 else ""))
+            except Exception as e:
+                print(f"  [{tienda}] error en {ruta} página {pag}: {e}")
+                break
+            arts = articulos(h)
+            if not arts and pag == 1:
+                print(f"  [{tienda}] {ruta} sin productos")
+            for a in arts:
+                o = tarjeta_a_oferta(a, tienda)
+                if not o or o.sku_tienda in vistos:
+                    continue
+                vistos.add(o.sku_tienda)
+                o.categoria_tienda = detectar_categoria(o.titulo, None)
+                if o.categoria_tienda not in categorias:
+                    continue
+                yield o
+                n += 1
+                if limite and n >= limite:
+                    return
+            if not arts or f"page={pag + 1}" not in h:
+                break
+
+
+def recolectar_secciones(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
+    ofertas = _secciones(cliente, tienda, base, categorias, limite)
+    yield from con_cuotas(cliente, ofertas) if tienda == "sauce" else ofertas

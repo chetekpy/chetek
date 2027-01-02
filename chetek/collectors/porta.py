@@ -246,7 +246,7 @@ def recolectar_reimpex(cliente, tienda: str, base: str, categorias, limite: int 
 # Mecal (mueblería, 586 productos, 30/11/2026): vende muchas marcas; la marca sale del menú /marca/ID/slug de la
 # portada (marca_id del producto). Su "precio_lista" no se muestra en la web (la web solo muestra el contado y las
 # cuotas), así que no se usa como precio "antes".
-CATALOGO_COMPLETO = {"suenolar": "Sueñolar", "koala": "Koala", "mecal": None}
+CATALOGO_COMPLETO = {"suenolar": "Sueñolar", "koala": "Koala", "mecal": None, "megared": None}  # Megared: 330 productos, 2/1/2027
 SIN_PRECIO_LISTA = {"mecal"}
 _MARCA_LINK_RE = re.compile(r'/marca/(\d+)/([a-z0-9-]+)')
 

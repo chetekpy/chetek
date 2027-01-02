@@ -369,6 +369,9 @@ def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
     from .hogar import categoria_hogar
     if h := categoria_hogar(tt, sin_acentos(titulo.lower())):  # ventiladores -> aires; aspiradoras y planchas -> pequenos
         return h
+    # 2/1/2027: láminas para iPhone, controles "Split Pad" de consola, porta TV, el kit para apilar lavarropas y colchones inflables
+    if re.match(r"(lamina|maleta|control|porta ?tv|kit de apilamiento)\b", tt) or re.match(r"colchon(eta)?\b.*\binflable", tt):
+        return "accesorios"
     # "Cama sommier ..." (Tupi) es un sommier, no un mueble
     if re.match(r"(cama |juego (de )?)?(sommier|somier)\b", tt):
         return "sommiers"
@@ -472,7 +475,7 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
         cap, med = _btu(t), _clase_aire(t)
     if med and re.search(r"\bcolch", t) and not re.search(r"\b(sommier|somier|juego|base)\b", t):
         med += "-solo-colchon"  # un colchón solo no es lo mismo que el juego base + colchón
-    elif med and re.match(r"base\b", t) and not re.search(r"\bcolch", t):  # "base más colchón" es el juego
+    elif med and re.match(r"base\b", t) and not re.search(r"(?<!para )\bcolch", t):  # "base más colchón" es el juego
         med += "-solo-base"  # la base sola tampoco
 
     m = limpiar(marca) if marca else None

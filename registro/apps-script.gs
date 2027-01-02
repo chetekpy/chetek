@@ -33,7 +33,10 @@ const TIENDAS_SALIDAS = ["bristol", "gonzalito", "alex", "electroban", "gonzalez
   "centralshop", "hogarfeliz", "shoppingchina", "alemaniacell", "reimpex", "megaelectronicos",
   "electrostock", "tecnostore", "matalon", "xmarket", "artaza", "essenziale", "unicentro", "piramide",
   "sada", "lemirson", "acuotitas", "mercadodigital", "zulia", "sanrafael", "perezramirez", "grandshop", "tecnoboutique",
-  "personal", "claro", "tigo"];
+  "personal", "claro", "tigo",
+  "misionera", "comforthouse", "jk", "casadaniela", "sauce", "tioiphonero", "megared", "hometienda", "aumento",
+  "ibitec", "rincon", "fullhogar", "electromuebles", "innovagame", "fazzil", "syopar", "americashop", "lahora",
+  "computex"];
 const CATEGORIAS_SALIDAS = ["celulares", "televisores", "heladeras", "congeladores", "cocinas", "pequenos", "lavarropas", "aires", "motos",
   "sommiers", "muebles", "audio"];
 // "Seguir con Google": mismo ID de cliente que GOOGLE_CLIENT_ID en web/config.js.

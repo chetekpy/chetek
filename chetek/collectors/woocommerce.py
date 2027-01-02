@@ -29,6 +29,7 @@ from typing import Iterator
 
 from ..models import Oferta
 from .base import SLUG_CATEGORIAS, a_entero
+from .fichas import con_cuotas
 
 # Categorías de WooCommerce por categoría de Chetek, por tienda. Revisadas el 29/11/2026.
 CATEGORIAS_WOO = {
@@ -140,7 +141,8 @@ def producto_a_oferta(p: dict, tienda: str, categoria: str | None = None) -> Ofe
 
 def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
     if tienda in CATALOGO_COMPLETO:
-        yield from recolectar_catalogo(cliente, tienda, base, categorias, limite)
+        ofertas = recolectar_catalogo(cliente, tienda, base, categorias, limite)
+        yield from con_cuotas(cliente, ofertas) if tienda in CON_CUOTAS else ofertas
         return
     ids = CATEGORIAS_WOO.get(tienda, {})
     vistos, n = set(), 0
@@ -173,7 +175,10 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
                 pagina += 1
 
 
-CATALOGO_COMPLETO = {"piramide", "grandshop", "tecnoboutique"}
+CATALOGO_COMPLETO = {"piramide", "grandshop", "tecnoboutique", "electromuebles", "fazzil", "ibitec", "rincon", "fullhogar", "tioiphonero"}
+# 2/1/2027. Las cuotas propias no vienen en la API: se abre la ficha de cada producto que comparamos (fichas.con_cuotas).
+# Electromuebles las calcula aparte, al pedirlas, y Fazzil no las publica: solo contado.
+CON_CUOTAS = {"ibitec", "rincon", "fullhogar", "tioiphonero"}
 # Tecno Boutique vende insumos "para reparación de celulares": no son celulares
 DE_TALLER_RE = re.compile(r"reparaci[oó]n|servicio t[eé]cnico|repuesto|desmontaje|apertura de pantalla", re.I)
 
@@ -183,8 +188,8 @@ def titulo_catalogo(p: dict, tienda: str) -> str | None:
     frase de venta) y códigos en los celulares."""
     from .shopify import titulo_shopify
     nombre = _texto(p.get("name", ""))
-    if tienda == "piramide":
-        return nombre
+    if tienda in ("piramide", "electromuebles", "fazzil", "ibitec", "fullhogar"):
+        return None if re.match(r"combo\b", nombre, re.I) else nombre  # "combo TV + rack": no es el producto suelto
     nombre = re.split(r"\s+[–—]\s+", nombre)[0].replace("″", '"').replace("»", '"')
     if tienda == "tecnoboutique":
         # Es también un taller: mucho repuesto y herramienta. Sus iPhone son usados o "americanos" aunque no siempre lo
@@ -206,7 +211,8 @@ def recolectar_catalogo(cliente, tienda: str, base: str, categorias, limite: int
         for p in lote:
             nombre = titulo_catalogo(p, tienda)
             cat = detectar_categoria(nombre, None) if nombre else None
-            if cat not in categorias or USADO_RE.search(nombre) or DE_TALLER_RE.search(nombre):
+            # lo usado se mira en el nombre entero: Tío Iphonero lo escribe al final ("iPhone 16 Pro 512GB – Seminuevo")
+            if cat not in categorias or USADO_RE.search(_texto(p.get("name", ""))) or DE_TALLER_RE.search(nombre):
                 continue
             o = producto_a_oferta({**p, "name": nombre}, tienda, cat)
             if o:

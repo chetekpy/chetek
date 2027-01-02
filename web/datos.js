@@ -13,6 +13,10 @@
     sada: "Sada", lemirson: "Lemirson", acuotitas: "A Cuotitas", mercadodigital: "Mercado Digital", zulia: "Zulia",
     sanrafael: "Comercial San Rafael", perezramirez: "Pérez Ramírez", grandshop: "GrandShop",
     personal: "Personal", claro: "Claro", tigo: "Tigo",
+    misionera: "Misionera", comforthouse: "Comfort House", jk: "JK", casadaniela: "Casa Daniela", sauce: "Sauce",
+    tioiphonero: "Tío Iphonero", megared: "Megared", hometienda: "Home Tienda", aumento: "Aumento", ibitec: "Ibitec",
+    rincon: "Rincón", fullhogar: "Full Hogar", electromuebles: "Electromuebles", innovagame: "Innovagame", fazzil: "Fazzil",
+    syopar: "Syopar", americashop: "America Shop", lahora: "La Hora de las Compras", computex: "Computex",
   };
   const CATEGORIAS = {
     celulares: "Celulares", televisores: "Televisores", heladeras: "Heladeras", congeladores: "Congeladores",
@@ -264,5 +268,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { version: "4fc643f9", cargar, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { version: "c4c7bdcc", cargar, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();

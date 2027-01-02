@@ -49,6 +49,12 @@ Categorías: celulares, televisores, heladeras, lavarropas, motos, sommiers y mu
 | GrandShop | WordPress + WooCommerce | catálogo entero de la API pública, como Pirámide | no publican el monto |
 | Personal | VTEX | API pública de catálogo, sin "Teléfono + Plan" | no se guarda |
 | Claro | propio | listados + ficha de cada celular (memoria) | no publica |
+| Misionera, Home Tienda, JK, Aumento, La Hora de las Compras, America Shop, Computex | propios, Wix | sitemap + datos para buscadores (JSON-LD) de cada ficha: `chetek/collectors/fichas.py`. Misionera (~1.040 fichas) y JK son las más largas; Home Tienda pide 10 s entre páginas | las cuatro primeras, propias (Misionera muestra solo la de 12); las demás, solo contado |
+| Comfort House | Fenicio | sitemap + ficha, como Bristol | propias |
+| Casa Daniela, Syopar | Shopify | `/products.json`, se clasifica por el nombre. Casa Daniela: la ficha para las cuotas | Casa Daniela, propias (6 y 12); Syopar no publica el monto |
+| Sauce, Innovagame | PrestaShop | listados de sección `?page=N`. Sauce: la ficha para las cuotas | Sauce, propias; Innovagame no publica el monto |
+| Tío Iphonero, Ibitec, Rincón, Full Hogar, Electromuebles, Fazzil | WordPress + WooCommerce | catálogo entero de la API pública, como Pirámide; las cuatro primeras, además la ficha para las cuotas. Los seminuevos de Tío Iphonero no se guardan | las cuatro primeras, propias; Electromuebles las calcula al pedirlas, no se leen; Fazzil no publica |
+| Megared | Porta | `/get-productos`, como Mecal | propias |
 | Tigo | a mano | `chetek/a_mano/tigo.json` (bloquea lectores) | propias |
 | ~~Tienda Móvil~~ | PrestaShop | no se suma: mismos productos y precios que Visuar (10/12/2026) | |
 | ~~Credismart~~ | WordPress | financiera, sin productos ni precios (10/12/2026) | |
