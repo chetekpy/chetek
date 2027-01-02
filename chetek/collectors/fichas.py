@@ -132,7 +132,8 @@ def ficha(h: str, tienda: str, url: str) -> Oferta | None:
 def titulo_ficha(titulo: str, tienda: str) -> str:
     from .shopify import titulo_shopify
     if tienda == "americashop" and re.match(r"celular|iphone", titulo, re.I):
-        return titulo_shopify(titulo, "celulares")
+        # el color va al final: "12GB/256GB 5G Violet"
+        return titulo_shopify(re.sub(r"^(.*\d ?[GT]B)\b.*$", r"\1", titulo, flags=re.I), "celulares")
     return titulo
 
 

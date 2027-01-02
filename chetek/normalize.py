@@ -370,7 +370,8 @@ def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
     if h := categoria_hogar(tt, sin_acentos(titulo.lower())):  # ventiladores -> aires; aspiradoras y planchas -> pequenos
         return h
     # 2/1/2027: láminas para iPhone, controles "Split Pad" de consola, porta TV, el kit para apilar lavarropas y colchones inflables
-    if re.match(r"(lamina|maleta|control|porta ?tv|kit de apilamiento)\b", tt) or re.match(r"colchon(eta)?\b.*\binflable", tt):
+    if re.match(r"(lamina|maleta|control|porta ?tv|kit de apilamiento)\b", tt) or re.match(r"colchon(eta)?\b.*\binflable", tt) \
+            or re.search(r"\b(magic (mouse|keyboard)|tv stick|music frame|baby call|microfono)\b", tt):
         return "accesorios"
     # "Cama sommier ..." (Tupi) es un sommier, no un mueble
     if re.match(r"(cama |juego (de )?)?(sommier|somier)\b", tt):
