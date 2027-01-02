@@ -1,5 +1,5 @@
 """Configuración de tiendas: qué recolector usa cada una y su URL base."""
-from .collectors import bigcenter, centralshop, chacomer, a_mano, chicas, claro, electrojet, electromax, electrostock, essenziale, fenicio, fichas, hogarfeliz, magento_graphql, matalon, megaelectronicos, pits, porta, prestashop, rubendario, shoppingchina, shopify, tupi, universo, vtex, woocommerce
+from .collectors import bigcenter, centralshop, chacomer, a_mano, chicas, claro, creditop, electrojet, electromax, electrostock, essenziale, fenicio, fichas, hogarfeliz, magento_graphql, matalon, megaelectronicos, pits, porta, prestashop, rubendario, shoppingchina, shopify, tupi, universo, vtex, woocommerce
 
 TIENDAS = {
     "bristol": {"nombre": "Bristol", "base": "https://www.bristol.com.py", "recolector": fenicio.recolectar},
@@ -82,6 +82,7 @@ TIENDAS = {
     "americashop": {"nombre": "America Shop", "base": "https://americashop.com.py", "recolector": fichas.recolectar},
     "lahora": {"nombre": "La Hora de las Compras", "base": "https://lahoradelascompras.com", "recolector": fichas.recolectar},
     "computex": {"nombre": "Computex", "base": "https://computex.com.py", "recolector": fichas.recolectar},
+    "creditop": {"nombre": "Creditop", "base": "https://creditop.com.py", "recolector": creditop.recolectar},
     # Casa Arce (casaarce.com.py): sitio "en construcción" el 29/11/2026, sin catálogo ni precios. Revisar más adelante.
     # Electrofácil: descartada (el sitio no responde, 28/11/2026).
 }
