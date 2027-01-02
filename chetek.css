@@ -410,3 +410,8 @@ a.olf[hidden]{display:none}
 .marcas button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 @media(min-width:760px){.marcas{padding:22px 24px 20px}.marcas ol{columns:2;column-gap:40px}.marcas .mas-m,.marcas .tap{width:auto;padding:8px 22px}}
 @media(max-width:400px){.marcas .plazos{gap:6px}.marcas .plazos button{padding:6px 10px;font-size:14px}.marcas .plazos button[aria-pressed=true]{padding:5px 9px}}
+/* Registro con WhatsApp (2/1/2027) */
+.hoja[hidden]{display:none}
+.hoja a.bt{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.hoja .dos{display:flex;gap:12px}
+.hoja .dos .no{flex:1}
