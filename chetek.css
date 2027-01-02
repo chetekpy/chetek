@@ -106,17 +106,31 @@ summary{cursor:pointer;font-weight:800;font-size:18px;min-height:30px}
 /* filtros y orden de una lista (filtros.js) */
 .filtros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 .filtros[hidden]{display:none}
-.filtros label{position:relative;display:block}
-.filtros small{position:absolute;left:15px;top:8px;font-size:13px;color:var(--suave);pointer-events:none}
-.filtros select{width:100%;height:60px;padding:22px 34px 4px 11px;border:3px solid var(--tinta);border-radius:14px;color:var(--tinta);font:700 16px/1.2 Figtree,system-ui,sans-serif;text-overflow:ellipsis;cursor:pointer;-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2303391f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 2 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 13px center}
+.filtros .f{position:relative}
+.filtros .elegir{display:block;-webkit-tap-highlight-color:transparent;width:100%;height:60px;padding:5px 34px 0 12px;border:3px solid var(--tinta);border-radius:14px;color:var(--tinta);font-weight:700;font-size:16px;line-height:1.2;text-align:left;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2303391f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 2 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 13px center}
+.filtros .elegir small,.filtros .elegir span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.filtros .elegir small{font-weight:400;font-size:13px;color:var(--suave);margin-bottom:2px}
 .filtros .f-orden:nth-child(odd){grid-column:1/-1}
-.filtros select:focus-visible{outline-color:var(--bosque)}
-.filtros .si select{background-color:var(--sol)}
+.filtros .elegir:focus-visible{outline-color:var(--bosque)}
+.filtros .si .elegir{background-color:var(--sol)}
 .filtros .abajo{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
-.filtros button{min-height:44px;padding:8px 15px;border:2px solid var(--tinta);border-radius:22px;background:#fff;color:var(--tinta);font-weight:700;font-size:15px;line-height:1.2;text-align:left}
-.filtros button[aria-pressed=true]{background:var(--sol);border-width:3px;padding:7px 14px}
-.filtros .borrar{border:0;background:none;padding:8px 0;text-decoration:underline}
+.filtros .abajo button{min-height:44px;padding:8px 15px;border:2px solid var(--tinta);border-radius:22px;background:#fff;color:var(--tinta);font-weight:700;font-size:15px;line-height:1.2;text-align:left}
+.filtros .abajo button[aria-pressed=true]{background:var(--sol);border-width:3px;padding:7px 14px}
+.filtros .abajo .borrar{border:0;background:none;padding:8px 0;text-decoration:underline}
 @media(min-width:760px){.filtros{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.filtros .f-orden:nth-child(n){grid-column:auto}}
+/* la lista abierta: en el celular sube desde abajo, en la computadora sale debajo de su botón */
+.telon{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;background:rgba(3,57,31,.55)}
+.hoja-f{width:100%;max-height:75vh;display:flex;flex-direction:column;background:#fff;border:3px solid var(--tinta);border-bottom:0;border-radius:22px 22px 0 0;overflow:hidden}
+.hoja-f p{display:flex;align-items:center;justify-content:space-between;margin:0;padding:8px 8px 8px 20px;border-bottom:2px solid var(--tinta);font-weight:800;font-size:18px;color:var(--tinta)}
+.hoja-f p button{width:44px;height:44px;border:0;background:none;color:var(--tinta);font-size:20px}
+.hoja-f [role=listbox]{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:6px 8px calc(14px + env(safe-area-inset-bottom))}
+.hoja-f b{display:block;padding:12px 12px 4px;font-size:14px;color:var(--suave)}
+.hoja-f [role=option]{display:flex;width:100%;min-height:48px;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--tinta);font-size:17px;font-weight:600;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hoja-f [role=option] i{font-style:normal;font-weight:400;color:var(--suave)}
+.hoja-f [role=option][aria-selected=true]{background:var(--sol);font-weight:800}
+@media(hover:hover){.hoja-f [role=option]:not([aria-selected=true]):hover{background:var(--menta-cl)}}
+@media(max-width:759px){.eligiendo,.eligiendo body{overflow:hidden}}
+@media(min-width:760px){.telon{position:absolute;inset:auto;top:calc(100% + 6px);left:0;min-width:max(100%,250px);z-index:20;display:block;background:none}.hoja-f{max-height:380px;border-bottom:3px solid var(--tinta);border-radius:14px}.hoja-f p{display:none}.f-orden .telon{left:auto;right:0}}
 /* ---- página real ---- */
 .hero .olfita{height:auto}
 .tabla td small{white-space:normal;max-width:9.5em;margin-left:auto}
@@ -294,12 +308,11 @@ html.con-caso,.con-caso body{background:var(--menta-cl)}
 .olfateando .cj>.lupi{opacity:0}
 @media(min-width:760px){.rastreo{flex-direction:row}.cuerda,.dice{flex:1 1 50%}.dice{border-top:0;border-left:3px solid var(--tinta)}}
 
-/* ---- Escribile a Olfita ---- */
-a.olf{width:100%;margin-top:14px}
+/* ---- Escribile a Olfita: chico, debajo del botón que muestra el precio ---- */
+a.olf{display:block;min-height:0;background:none;width:max-content;max-width:100%;margin:12px auto 0;padding:10px 0;color:var(--tinta);font-size:16px;font-weight:700;text-decoration:underline}
 a.olf[hidden]{display:none}
-.olfa{margin:8px 0 0;font-size:13px;line-height:1.4;text-align:center}
-#ver.seg{width:100%;min-height:44px;margin-top:4px;background:none;color:var(--tinta);font-size:16px;text-decoration:underline}
-@media(min-width:760px){a.olf,.olfa,#ver.seg{max-width:470px}}
+.olfa{margin:0;font-size:13px;line-height:1.4;text-align:center}
+@media(min-width:760px){a.olf{margin-left:0}.olfa{text-align:left}}
 
 /* ---- ¿Cuotas o contado? ---- Dos botones iguales: ninguno se recomienda. */
 .elige{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;margin-top:12px}
