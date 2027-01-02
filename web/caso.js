@@ -37,7 +37,7 @@ export function leer(p, deAnuncio = false, como = "cuotas") {
     return { ...(enCuotas ? cuota : alContado), antes: solo ? "Por ahora está solo en" : "La única con stock es", quien: c.tiendaNombre, cierre,
       dato: enCuotas ? `Al contado: <b>${gs(c.contado)}</b>.` : g ? `En cuotas: <b>${gs(g.monto)}</b> por mes, ${g.n} cuotas.` : "",
       lam: { frase: "¡Lo encontré!", medio: solo ? "Por ahora está en|una sola tienda." : `Chequeé ${n} tiendas y|una sola lo tiene|en stock.` },
-      mensaje: `¡Lo encontré! ${p.nombre}.` };
+      mensaje: `¡Lo encontré! ${p.visible}.` };
   }
 
   const k = p.nConStock, comun = { cierre, dato: enCuotas ? datoContado : datoCuota || (m ? "" : "Sin precio en cuotas.") };
@@ -46,19 +46,19 @@ export function leer(p, deAnuncio = false, como = "cuotas") {
     if (k > 1 && mismas.length === k && difCuota <= PAREJO.gs && g.monto / (g.monto + difCuota) >= 1 - PAREJO.parte) {
       const es = difCuota ? "casi la misma" : "la misma";
       return { ...comun, precio: cuota.precio, detalle: difCuota ? `por mes, ${g.n} cuotas, en ${enCuota}` : cuota.detalle, antes: `En las ${k} tiendas`, quien: `La cuota es ${es}`, parejo: true,
-        lam: { frase: `Chequeé ${k} tiendas|y la cuota es|${es}.`, medio: "" }, mensaje: `Chequeé ${k} tiendas y la cuota es ${es}: ${p.nombre}.` };
+        lam: { frase: `Chequeé ${k} tiendas|y la cuota es|${es}.`, medio: "" }, mensaje: `Chequeé ${k} tiendas y la cuota es ${es}: ${p.visible}.` };
     }
     return { ...comun, ...cuota, antes: "La cuota más baja está en", quien: enCuota,
       lam: { frase: "¡Encontré la|cuota más baja!", medio: `Chequeé ${n} tiendas${difCuota ? ` y hay|${gs(difCuota)} de diferencia|por mes, en ${g.n} cuotas.` : "."}` },
-      mensaje: `¡Encontré la cuota más baja! ${p.nombre}.` };
+      mensaje: `¡Encontré la cuota más baja! ${p.visible}.` };
   }
   if (k > 1 && p.ahorro <= PAREJO.gs && p.ahorroPct <= PAREJO.parte) {
     const cuestan = p.ahorro ? "cuestan casi lo mismo" : "cuestan lo mismo";
     return { ...comun, precio: alContado.precio, detalle: p.ahorro ? `al contado, en ${enContado}` : "al contado", antes: `En las ${k} tiendas`, quien: cuestan[0].toUpperCase() + cuestan.slice(1), parejo: true,
-      lam: { frase: `Chequeé ${k} tiendas|y al contado|${cuestan}.`, medio: "" }, mensaje: `Chequeé ${k} tiendas y al contado ${cuestan}: ${p.nombre}.` };
+      lam: { frase: `Chequeé ${k} tiendas|y al contado|${cuestan}.`, medio: "" }, mensaje: `Chequeé ${k} tiendas y al contado ${cuestan}: ${p.visible}.` };
   }
   Object.assign(comun, { lam: { frase: "¡Encontré el|precio más bajo!", medio: `Chequeé ${n} tiendas${p.ahorro > 0 ? ` y hay|${gs(p.ahorro)} de diferencia|al contado.` : "."}` },
-    mensaje: `¡Encontré el precio más bajo! ${p.nombre}.` });
+    mensaje: `¡Encontré el precio más bajo! ${p.visible}.` });
   if (!g && m && m.conTarjeta) return { ...comun, precio: `${/(\d+)\s*x/i.exec(m.cuota)[1]} cuotas`, detalle: "sin intereses, con tarjeta de banco", antes: "Está en", quien: m.tiendaNombre, dato: datoContado };
   return { ...comun, ...alContado, antes: "El precio más bajo está en", quien: enContado };
 }
@@ -159,7 +159,7 @@ export function abrir({ p, enlace, fecha, deAnuncio, como, contar, verTiendas, d
   r.innerHTML = HTML;
   const t = (k) => r.querySelector(`[data-t="${k}"]`), b = (k) => r.querySelector(`[data-b="${k}"]`), parte = (k) => r.querySelector(`[data-de="${k}"]`);
   for (const k of ["precio", "detalle", "antes", "quien", "cierre"]) t(k).textContent = d[k];
-  t("nombre").textContent = p.nombre; t("dato").innerHTML = d.dato; t("dato").hidden = !d.dato;
+  t("nombre").textContent = p.visible; t("dato").innerHTML = d.dato; t("dato").hidden = !d.dato;
   t("fecha").textContent = fecha ? `Precios del ${fecha}.` : "";
   b("tiendas").textContent = p.ofertas.length > 1 ? `Ver las ${p.ofertas.length} tiendas` : "Ver la tienda";
 
@@ -211,10 +211,10 @@ export function abrir({ p, enlace, fecha, deAnuncio, como, contar, verTiendas, d
 
   const aviso = (s) => { t("aviso").textContent = s; };
   const puede = () => { try { return !!(navigator.canShare && navigator.canShare({ files: [archivo], text: texto })); } catch { return false; } };
-  lamina({ nombre: p.nombre, imagen: p.imagen, lam: d.lam, fecha }).then((blob) => {
+  lamina({ nombre: p.visible, imagen: p.imagen, lam: d.lam, fecha }).then((blob) => {
     archivo = new File([blob], nombreArchivo(p), { type: "image/jpeg" });
     url = URL.createObjectURL(blob);
-    t("lamina").src = url; t("lamina").alt = [d.lam.frase, p.nombre + ".", d.lam.medio, CIERRE].join(" ").replace(/\|/g, " ");
+    t("lamina").src = url; t("lamina").alt = [d.lam.frase, p.visible + ".", d.lam.medio, CIERRE].join(" ").replace(/\|/g, " ");
     t("espera").hidden = true; b("guardar").href = url; b("guardar").download = archivo.name;
     b("mandar").disabled = false;
     if (!puede()) { // computadora, o el navegador de adentro de Facebook e Instagram

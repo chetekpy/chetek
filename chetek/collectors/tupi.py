@@ -204,6 +204,13 @@ def _fecha(t: str) -> date | None:
         return None
 
 
+def foto(url: str) -> str | None:
+    """La foto de un artículo sale de su dirección: /producto/<código>/<NOMBRE> -> /imagen_articulo/<código>__320__320__<NOMBRE>.
+    La planilla no la trae. Comprobado el 1/1/2027 con cinco productos."""
+    m = re.fullmatch(r"(https://www\.tupi\.com\.py)/producto/([^/]+)/([^/?#]+)", url)
+    return f"{m[1]}/imagen_articulo/{m[2]}__320__320__{m[3]}" if m else None
+
+
 def desde_planilla(texto_csv: str, tienda: str, categorias, hoy: date | None = None,
                    desde: date | None = None) -> list[Oferta]:
     """Filas pegadas por el responsable -> Ofertas. Ignora encabezados repetidos, filas viejas (o anteriores a `desde`)
@@ -232,6 +239,7 @@ def desde_planilla(texto_csv: str, tienda: str, categorias, hoy: date | None = N
         o = Oferta(tienda=tienda, sku_tienda=d["codigo"], titulo=d["titulo"], url=url, precio_contado=precio,
                    precio_lista=antes if antes and antes > precio else None, categoria_tienda=cat,
                    en_stock=True if d.get("stock", "").lower() in ("si", "sí") else None,
+                   imagen=foto(url),
                    planes=sorted(planes.values(), key=lambda p: p.n_cuotas))
         previo = mejores.get(o.sku_tienda)
         if not previo or fecha >= previo[0]:

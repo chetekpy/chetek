@@ -442,6 +442,14 @@ def test_tupi_planilla():
     assert set(o.sku_tienda for o in tupi.desde_planilla(csv_, "tupi", ["celulares"], hoy=date(2026, 11, 30))) == {"232041"}
 
 
+def test_tupi_foto_desde_la_direccion():
+    """La planilla no trae foto: se arma con el código y el nombre de la dirección del producto."""
+    from chetek.collectors import tupi
+    assert tupi.foto("https://www.tupi.com.py/producto/232041/CELULAR_X") == "https://www.tupi.com.py/imagen_articulo/232041__320__320__CELULAR_X"
+    assert tupi.foto("https://www.tupi.com.py/producto/232041") is None
+    assert tupi.foto("https://otro.com/producto/1/X") is None
+
+
 def test_tupi_planilla_sin_categoria():
     """Copiado desde una búsqueda o un filtro: la categoría se deduce del nombre y lo demás se descarta."""
     from datetime import date
