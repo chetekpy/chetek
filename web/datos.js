@@ -264,5 +264,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { version: "f04c9593", cargar, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { version: "4fc643f9", cargar, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();

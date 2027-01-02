@@ -136,7 +136,7 @@ def test_el_boton_de_olfita_sale_solo_si_contesta():
     html = (WEB / "index.html").read_text(encoding="utf-8")
     assert re.search(r'id="olf"[^>]*hidden', html) and re.search(r'id="olfa"[^>]*hidden', html)
     # El botón que muestra el precio va primero; el de Olfita, debajo y chico (Stefan, 1/1/2027).
-    assert html.index('id="ver"') < html.index('id="olf"') and 'class="bt olf"' not in html
+    assert html.index('id="ver"') < html.index('id="olfa"') < html.index('id="luces"') < html.index('id="fijo"') < html.index('id="olf"') and 'class="bt olf"' not in html
     assert "let OLFITA = false;" in APP and "OLFITA = d.abierto === true" in APP
     assert "Acepto la política de privacidad: chetekcompara.com/privacidad" in APP
     cfg = (WEB / "config.js").read_text(encoding="utf-8")
