@@ -16,7 +16,8 @@ import unicodedata
 from pathlib import Path
 from string import Template
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1])]
+from chetek.normalize import nombre_para_mostrar  # noqa: E402
 from paginas_categoria import CATEGORIAS, datos_estructurados, escribir_categorias, migas  # noqa: E402
 
 SITIO = "https://chetekcompara.com"
@@ -137,28 +138,29 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
                 s = f"{base}-{n}"
         indice[s] = {"nombre": nombre, "fecha": fecha}
         por_nombre[nombre] = s
+        visto = nombre_para_mostrar(p["categoria"], nombre)  # el enlace y `nombre` no cambian
         desde = gs(min(p["precios"]))
         n_t = len(p["tiendas"])
         # 04/12: en Paraguay importa la cuota; es lo que Facebook muestra debajo de la imagen del enlace.
-        titulo = (f"{nombre}: precio desde {gs(p['cuota'][1])} por mes, ¿en qué tienda?"
-                  if p["cuota"] else f"{nombre}: precio desde {desde}, ¿en qué tienda?")
+        titulo = (f"{visto}: precio desde {gs(p['cuota'][1])} por mes, ¿en qué tienda?"
+                  if p["cuota"] else f"{visto}: precio desde {desde}, ¿en qué tienda?")
         carpeta = datos / "p" / s
         carpeta.mkdir(parents=True, exist_ok=True)
         gancho = f"Cuotas desde {gs(p['cuota'][1])} por mes" if p["cuota"] else f"Desde {desde} al contado"
-        migas_html, datos_google = migas(sitio, p["categoria"], nombre)
+        migas_html, datos_google = migas(sitio, p["categoria"], visto)
         if not p["cuota"]:  # el contado ya está a la vista ("Desde Gs. ..."); si hay cuota, pide registro y no se pone
-            datos_google += "\n" + datos_estructurados({"@type": "Product", "name": nombre, "offers": {
+            datos_google += "\n" + datos_estructurados({"@type": "Product", "name": visto, "offers": {
                 "@type": "AggregateOffer", "priceCurrency": "PYG", "lowPrice": min(p["precios"])}})
         (carpeta / "index.html").write_text(plantilla.substitute(
-            {**partes, "cuerpo": cuerpo_con_texto(partes["cuerpo"], texto_fijo(nombre, n_t, p["precios"], fecha))},
+            {**partes, "cuerpo": cuerpo_con_texto(partes["cuerpo"], texto_fijo(visto, n_t, p["precios"], fecha))},
             titulo=html.escape(titulo),
-            titulo_google=html.escape(titulo_google(nombre)),
-            nombre=html.escape(nombre),
+            titulo_google=html.escape(titulo_google(visto)),
+            nombre=html.escape(visto),
             desde=html.escape(desde),
             migas=migas_html,
             datos_google=datos_google,
             gancho=html.escape(gancho),
-            descripcion=html.escape(f"{nombre}: {gancho[0].lower() + gancho[1:]} en {n_t} tienda{'s' if n_t > 1 else ''} de Paraguay. "
+            descripcion=html.escape(f"{visto}: {gancho[0].lower() + gancho[1:]} en {n_t} tienda{'s' if n_t > 1 else ''} de Paraguay. "
                                     "Mirá gratis en cuál está más barato, al contado y en cuotas."),
             tiendas=f"{n_t} tienda{'s' if n_t > 1 else ''}",
             og_imagen=html.escape(f"{sitio}/p/{s}/og.jpg"),
@@ -168,7 +170,7 @@ def generar_paginas(datos: Path, sitio: str = SITIO) -> dict[str, str]:
             categoria_txt=html.escape("Ver precios de {2} {1}".format(*CATEGORIAS.get(p["categoria"], ("", p["categoria"], "todos los")))),
         ), encoding="utf-8")
         hechos[nombre] = s
-        items.append({"nombre": nombre, "slug": s, "categoria": p["categoria"], "cuota": p["cuota"],
+        items.append({"nombre": visto, "slug": s, "categoria": p["categoria"], "cuota": p["cuota"],
                       "precios": p["precios"], "tiendas": sorted(p["tiendas"]), "n_tiendas": n_t})
     # Los productos que ya no están en la comparación conservan su página: solo se les ponen al día el aviso del pie y el del botón.
     al_dia = set(hechos.values())

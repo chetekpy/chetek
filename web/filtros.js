@@ -69,7 +69,7 @@ const TIPOS = {
 // En estas, el tipo lo dicen los títulos de las tiendas (el nombre no siempre): gana el primero de la lista que aparezca en alguno.
 const LADO = /\bside\b|\bs\.?b\.?s\b|french|multi ?door|cross ?door|\b[34] ?(puertas|p)\b/;
 const TIPOS_TITULO = {
-  heladeras: [["Vinera", /\b(vineras?|cavas?|enfriador de vinos?|para vinos?)\b/], ["Exhibidora", /vitrina|exhibidor|visi ?cooler|expositor/], ["Frigobar", /frigobar|mini ?bar/], ["Side by side y 3 o 4 puertas", LADO], ["Heladera", /heladera|refrigerador|\bhladerda\b/]],
+  heladeras: [["Bebedero", /^bebedero/], ["Vinera", /\b(vineras?|cavas?|enfriador de vinos?|para vinos?)\b/], ["Exhibidora", /vitrina|exhibidor|visi ?cooler|expositor/], ["Frigobar", /frigobar|mini ?bar/], ["Side by side y 3 o 4 puertas", LADO], ["Heladera", /heladera|refrigerador|\bhladerda\b/]],
   congeladores: [["Exhibidora", /vitrina|exhibidor|visi ?cooler|expositor|helados|\bisla\b/], ["Horizontal", /\bhoriz|cofre|\b[12] ?(t|tapas?)\b/], ["Vertical", /\bvert(ical)?\b/]],
   lavarropas: [["Lavavajillas", /lavavajillas/], ["Lavasecarropas", /lava ?-?(y ?)?-?seca|lavasec|lava ?\/ ?seca|tipo torre/], ["Secarropas y centrifugadora", /^(secarropa|secadora|centrifugadora)/], ["Semiautomático", /\bsemi|doble tanque|dos tanques|2 ?tanques|tanquin|super ?tank|poptank/], ["Carga frontal", /frontal|\bc ?\/ ?f\b|front load/], ["Carga superior", /superior|\b(c ?\/? ?|carga )sup\b|\bc ?\/ ?s\b/]],
   motos: [["Motocarga", /motocarga|triciclo|transporter/], ["Cuatriciclo", /cua[dt]?[rt]?i?ciclon?|\batv\b|\butv\b/], ["Eléctrica", /electric/], ["Scooter", /scooter/], ["Trail", /trail|enduro|\bcross\b/], ["Moto", /\bmoto(cicleta)?\b/]],
@@ -96,7 +96,7 @@ const MEDIDAS = {
   plaza: [/\b(\d{2,3})\s*x\s*(\d{3})\b/, 60, 220], hor: [/(\d)\s*(?:hornallas?|bocas?|quemadores)\b/, 1, 8], cm: [/(\d{2,3})\s*cm\b/, 30, 150], cub: [/(\d{1,2})\s*cubiertos\b/, 4, 18],
 };
 const UNIDADES = { televisores: ["pulg"], celulares: ["gb"], heladeras: ["l"], congeladores: ["l"], lavarropas: ["kg"], aires: ["btu", "pulg", "l"], motos: ["cc"], sommiers: ["plaza"], cocinas: ["hor", "cm", "cub", "l"], pequenos: ["l"] };
-const MIXTAS = new Set(["cocinas", "pequenos"]); // litros de una licuadora y de una freidora no se comparan: primero el tipo
+const MIXTAS = new Set(["cocinas", "pequenos", "aires"]); // BTU y pulgadas, o litros de una licuadora y de una freidora no se comparan: primero el tipo
 const ROTULO = { pulg: "Pulgadas", gb: "Memoria", l: "Litros", kg: "Kilos", btu: "BTU", cc: "Cilindrada", plaza: "Medida", hor: "Hornallas", cm: "Ancho", cub: "Cubiertos" };
 // Donde hay demasiados valores distintos van por tramos: el número es el tope de cada uno.
 const TRAMOS = { heladeras: [150, 250, 350, 450, 550], congeladores: [150, 250, 350, 450], aires: [10, 40, 80], lavarropas: [7, 10, 13, 16], cocinas: [25, 45, 60], pequenos: [1, 2, 4, 6, 9], motos: [110, 125, 150, 200, 300] };
@@ -169,22 +169,24 @@ const DE_LA_FICHA = {
 // Ventiladores, aires y climatizadores cuyo título no dice la medida: la dice la ficha de la tienda, del importador o del fabricante
 // (leídas el 1/1/2027). Van por título, porque muchos no tienen modelo.
 const DE_LA_FICHA_TITULO = {
-  "pulg 16": ["ventilador fama de mesa rt-40b", "ventilador arno fan xtrem 7 edave3780b9 150w 7 aspas 3 velocidades 220v", "ventilador arno pie mod fan xtrem 7 3vel 220v 50hz 150w- ngo", "ventilador de pie arno mod fan xtreme 7 150 w 220v - negro", "ventilador arno turbo force 2 en 1 modo. ve332 /ve3200b2 a528", "ventilador turbo force 2 en 1.40 cm. arno", "ventilador de pie cadence turbo comodidad vtr869 126 w - negro", "ventilador de pie cadence turbo comodidad vtr870 126 w 220v - negro", "ventilador de pie 28 watts energysilence 1030 smartextreme cecotec", "ventilador de pie 50 watts energysilence 520 power black cecotec", "ventilador de pie ftx 3 vel brisa 60w 220v negro/metal fs40n", "ventilador de pie ftx brisa 60 w 3 velocidades 220 v - negro", "midas ventilador de pie 15aspas c/c", "ventilador de pie midas negro-fs150brm", "ventilador de pie mallory 3v c/ control remoto-md-tstb94400992", "ventilador mallory de pie eolo pr-gf", "ventilador de mesa oster ovtr481-220v", "ventilador oster power fresh 2 en 1"],
+  "pulg 16": ["ventilador fama de mesa rt-40b", "ventilador arno fan xtrem 7 edave3780b9 150w 7 aspas 3 velocidades 220v", "ventilador arno pie mod fan xtrem 7 3vel 220v 50hz 150w- ngo", "ventilador de pie arno mod fan xtreme 7 150 w 220v - negro", "ventilador arno turbo force 2 en 1 modo. ve332 /ve3200b2 a528", "ventilador turbo force 2 en 1.40 cm. arno", "ventilador de pie cadence turbo comodidad vtr869 126 w - negro", "ventilador de pie cadence turbo comodidad vtr870 126 w 220v - negro", "ventilador de pie 28 watts energysilence 1030 smartextreme cecotec", "ventilador de pie 50 watts energysilence 520 power black cecotec", "ventilador de pie ftx 3 vel brisa 60w 220v negro/metal fs40n", "ventilador de pie ftx brisa 60 w 3 velocidades 220 v - negro", "midas ventilador de pie 15aspas c/c", "ventilador de pie midas negro-fs150brm", "ventilador de pie mallory 3v c/ control remoto-md-tstb94400992", "ventilador mallory de pie eolo pr-gf", "ventilador de mesa oster ovtr481-220v", "ventilador oster power fresh 2 en 1", "vestax ventilador de pie naranja/rojo", "ventilador britania b40 super turbo"],
   "pulg 14": ["ventilador industrial de piso y pared caterpillar hv-14s", "ventilador industrial de pie caterpillar hvpd-14ac blk"],
   "pulg 13": ["ventilador de pie a bateria 22 watts energysilence 2600 sun cecotec"],
   "pulg 26": ["ventilador consumer humidificador ind. de pie", "ventilador industrial con humidificador consumer (6176)", "ventilador humidificador de pie ind mist fan consumer", "ventilador de pared consumer c/humidificador", "mega star ventilador de pie c/humidif.", "tokyo ventilador industrial de pie negro"],
   "pulg 12": ["ventilador de mesa ftx 3 velocidades aura 45w 220v neg/met tf15", "ventilador de mesa ftx aura 45 w 3 velocidades 220 v - negro", "ventilador de mesa ftx 3 vel aura 45w 220v negro", "james ventilador de mesa vmj12a"],
   "pulg 20": ["ventilador de piso ftx 3 velocidades rafaga 90w 220v negro/plast kyt50", "ventilador de piso ftx rafaga 90 w 3 velocidades 220 v", "goodweather ventilador de pie 3v ng", "ventilador de pie 60 w peabody", "tokyo ventilador de pie bravisimo 3v ng", "ventilador de pie tokyo bravisimo", "ventilador tokyo de pie fs50 bravisimo 3 vel", "ventilador de pie mondial negro-md-vtx50c-8p", "ventilador de pie speed negro-md-svp5apn", "ventilador de pie midea 20?? 3 vel"],
   "pulg 56": ["tokyo ventilador de techo m/p 5v", "tokyo ventilador de techo m/p 7vel", "ventilador de techo tokyo 5v motor pesado (4697) 80w", "ventilador de techo tokyo m.pesado 7v", "ventilador de techo wahson mp 7vel", "ventilador de techo wahson", "wahson ventilador de techo m/p"],
-  "pulg 18": ["ventilador de piso ufesa toronto ff0450", "ventilador de pie vestax aleta metalica", "ventilador de pie – fan1816a", "ventilador mega fan18164"],
+  "pulg 18": ["ventilador de piso ufesa toronto ff0450", "ventilador de pie vestax aleta metalica", "ventilador de pie – fan1816a", "ventilador mega fan18164", "ventilador industrial de pie caterpillar hvpd-18ac blk"],
   "pulg 52": ["ventilador de techo vcp vc42312 c/plafon"],
   "pulg 54": ["ventilador de techo speed aletas 5 velocidades motor pesado blanco"],
   "pulg 22": ["ventilador de pie mondial negro turbo pro-55"],
   "btu 18000": ["aire acondicionado inverter heiko hki-1822060 220v"],
-  "l 5": ["climatizador britania bcl05"],
+  "l 5": ["climatizador britania bcl05", "britania climatizador de aire"],
   "l 40": ["climatizador de aire speed scp8500 sin compresor 8500m3/h"],
   "l 4": ["climatizador fresh air 4 en 1"],
   "l 0.5": ["climatizador de sobremesa 500 watts energysilence 500 deskch cecotec"],
+  "pulg 30": ["ventilador c/ humificador svh40l3v30"],
+  "pulg 24": ["ventilador loren sid tufao 60pie wind.2092 plastic."],
 };
 const POR_TITULO = new Map(Object.entries(DE_LA_FICHA_TITULO).flatMap(([k, l]) => l.map((t) => [t, k.split(" ")])));
 function deLaFicha(p) {
@@ -227,6 +229,10 @@ const unidadesDe = (p) => (p.categoria !== "aires" ? UNIDADES[p.categoria] || []
 function medidaDe(p) {
   const us = unidadesDe(p), nombre = llano(p.nombre), frio = p.categoria === "heladeras" || p.categoria === "congeladores";
   const t = (p.titulos || []).map(llano).map((n) => (frio ? n.replace(/(\d)\.(\d{3})(?=\s*l)/g, "$1$2") : n)); // "1.300L"
+  if (p.categoria === "aires") { // "140 cm de altura con 40 cm de diámetro": nuestro nombre tomaba la altura
+    const d = t.map((n) => num(/(\d{2}) ?cm de diametro/, n)).find(Boolean), f = deLaFicha(p);
+    if (d || f) return f || armar(p, "pulg", Math.round(d / 5.08) * 2, true);
+  }
   const claro = (u) => (u === "gb" ? null : enTitulos(p, t, u, (n) => leer(n, u), true)), flojo = (u) => (A_MANO[u] ? enTitulos(p, t, u, (n) => A_MANO[u](n, p), false) : null);
   for (const u of us) {
     const v = leer(nombre, u), dicen = MANDAN_LAS_TIENDAS.has(u) ? claro(u) || (u === "l" ? null : flojo(u)) : null;
@@ -324,7 +330,7 @@ export function aplicar(l, e, reg = false) {
   };
   const porTexto = (t) => (t ? { clave: llano(t), texto: t } : null);
   const opciones = {
-    tipo: !mono ? [] : contar("tipo", (p) => porTexto(ficha(p).tipo), "Otros").sort((a, b) => (a.clave === NINGUNO) - (b.clave === NINGUNO) || b.n - a.n),
+    tipo: !mono ? [] : contar("tipo", (p) => porTexto(ficha(p).tipo), TIPOS_TITULO[l[0].categoria] ? "Sin aclarar" : "Otros").sort((a, b) => (a.clave === NINGUNO) - (b.clave === NINGUNO) || b.n - a.n),
     marca: contar("marca", (p) => porTexto(ficha(p).marca), "Otra o sin marca").sort((a, b) => (a.clave === NINGUNO) - (b.clave === NINGUNO) || a.texto.localeCompare(b.texto, "es")),
     tam: u ? contar("tam", (p) => { const m = ficha(p).medida; return m && m.u === u ? m : null; }, "Sin dato claro").sort((a, b) => a.orden - b.orden) : [],
     precio: [],

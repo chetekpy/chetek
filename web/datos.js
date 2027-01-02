@@ -86,6 +86,10 @@
   const DETALLES_TV = [["The Frame", /the frame/], ["Serif", /\bserif\b/], ["Albirroja", /albirroja/], ["Slim", /\bslim\b/], ["Edge", /\bedge(less)?\b/], ["Portátil", /portatil/], ["Reacondicionado", /reacondicionad/], ["con soundbar", /\bsound ?bar|barra de sonido/], ["120 Hz", /\b120 ?hz/], ["144 Hz", /\b144 ?hz/]];
   const NO_MODELO_TV = /^(\d+|hdr\d*\+?|\d+k|\d+hz|\d+plg|\d+v|\d+(mp|w|gb|nits|bit|core|da|hdmi|usb|cm)|isdb\w*|hdmi\d*|usb\d*|full|uhd|fhd|hd|tv|led\d*|qled|oled|uled|wifi\d*|web ?os\d*|whaleos\d*|vidaa\d*|android\d*|bt\d*|\d+x\d+p?|\d+p)$/;
   function visible(g) {
+    // "Home theater" le dicen las tiendas al mueble para la tele (1/1/2027). Igual en chetek/normalize.py, nombre_para_mostrar.
+    if (g.categoria === "muebles" && /\bhome theat(er|re)\b/i.test(g.nombre)) return ("Mueble para TV " + g.nombre.replace(/\bhome theat(er|re)\b|\bestante\b|\+?\s*\baspiradora\b( de)?( regalo)?/gi, " ")).replace(/\s+/g, " ").replace(/\b(\S+) \1\b/g, "$1").trim();
+    if (/ Altura Diametro \d+"$/.test(g.nombre)) { const d = /con (\d+) ?cm de diametro/.exec(sinAcentos(g.ofertas[0].titulo)); if (d) return g.nombre.replace(/ Altura Diametro .*/, ` ${d[1]} cm`); } // esas pulgadas eran la altura
+    if (/^(muebles|cocinas)$/.test(g.categoria) && /^(TV|Lavarropa) /.test(g.nombre)) return g.ofertas[0].titulo; // estaba en otra categoría: su nombre decía TV o lavarropa
     const m = g.categoria === "televisores" && /^TV (.*?) ?(\d{2,3})?" ?(.*)$/.exec(g.nombre);
     if (!m) return g.nombre;
     const titulos = g.ofertas.map((o) => sinAcentos(o.titulo)), hay = (re) => titulos.some((t) => re.test(t));
@@ -252,5 +256,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { version: "6d547af9", cargar, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { version: "36449452", cargar, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();
