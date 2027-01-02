@@ -23,7 +23,7 @@ const PEQUENOS = `nespresso, de longhi:De'Longhi, krups, nutribullet, magefesa, 
  ezviz, lusqtoff, einhell, stanley, gamma, kojima, dyson, venti, spirit, wahl, shark, bissell, irobot:iRobot, dewalt:DeWalt, makita, ingco, truper, wadfow, hoover, loren,
  lorensid, solaster, martau, qualitas, steamax, melitta, outin, luxor, krab, lexical, molimix, dlux, jadever, onida, atma, berlingerhaus, dannyhome, kuvings, walita, nardelli, kolke`;
 const MARCAS = {
-  televisores: `aio:AIO, asm:ASM, bak:BAK, hye:HYE, insignia, interbras, joog, konka, magnavox, onn:ONN, quick, tensei, ecogreen`,
+  televisores: `vizzion, goline, luo, aio:AIO, asm:ASM, bak:BAK, hye:HYE, insignia, interbras, joog, konka, magnavox, onn:ONN, quick, tensei, ecogreen`,
   celulares: `iphone:Apple (iPhone), apple:Apple (iPhone), samsung, xiaomi, redmi:Xiaomi, poco:Xiaomi, motorola, moto:Motorola, honor, realme, infinix, tecno, oukitel, hotwav, zte:ZTE, nokia, huawei, oppo,
    vivo, tcl:TCL, blu:BLU, ulefone, doogee, umidigi, cubot, itel, google, blackview, fossibot, unnecto, oneplus, nothing, tokyo, consumer, jam, aiwa, philips, lg:LG, sony, alcatel, cat:CAT, rugking, env:ENV, mox:MOX, opppo:Oppo, ipro, kolke, smartfy, logic, upo:UPO`,
   motos: `kenton, yamaha, honda, suzuki, leopard, star, taiga, motomel, kawasaki, bajaj, tvs:TVS, zanella, mondial, keller, buler, kymco, royal enfield, benelli, cfmoto:CFMOTO, hero, vince, voge, morbidelli, smartfy, biemme, maruti, qjmotor, milano, ktm:KTM, bmw:BMW, winner`,
