@@ -19,7 +19,6 @@ const COLUMNA_USUARIO = COLUMNAS.length + 1;
 // Olfita, que trae una clave al azar (secreto CLAVE_REGISTRO en Cloudflare). Acá va solo su huella SHA-256: sirve para reconocerla
 // y no para averiguarla, así que no hay ningún secreto en este archivo. Las demás filas quedan vacías.
 const HUELLA_CLAVE = "FALTA";
-const huella = (t) => Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, t).map((b) => ((b + 256) % 256).toString(16).padStart(2, "0")).join("");
 const COLUMNA_CONFIRMADO = COLUMNAS.length + 2;
 // Cuántas personas llegan a cada paso, por día y por origen. Sin datos personales.
 const HOJA_PASOS = "Embudo";
@@ -47,7 +46,7 @@ const TIENDAS_SALIDAS = ["bristol", "gonzalito", "alex", "electroban", "gonzalez
   "sada", "lemirson", "acuotitas", "mercadodigital", "zulia", "sanrafael", "perezramirez", "grandshop", "tecnoboutique",
   "personal", "claro", "tigo",
   "misionera", "comforthouse", "jk", "casadaniela", "sauce", "tioiphonero", "megared", "hometienda", "ibitec",
-  "rincon", "fullhogar", "electromuebles", "innovagame", "fazzil", "syopar", "americashop", "lahora", "computex"];
+  "rincon", "fullhogar", "electromuebles", "innovagame", "fazzil", "syopar", "americashop", "lahora", "computex", "creditop"];
 const CATEGORIAS_SALIDAS = ["celulares", "televisores", "heladeras", "congeladores", "cocinas", "pequenos", "lavarropas", "aires", "motos",
   "sommiers", "muebles", "audio"];
 // Qué se busca y qué se mira, por día. Solo totales: sin celular, sin origen y sin nada que lo una a una visita.
