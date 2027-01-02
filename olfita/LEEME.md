@@ -39,3 +39,10 @@ Meta separa la cuenta de WhatsApp (el número) de la "cuenta de mensajes": el us
 Quien nombra o elige un producto de Electroban va al WhatsApp de ventas de esa tienda, sin caso ni permiso: no se pasa ningún dato.
 La lista (código, nombre y qué productos nuestros son) está en `web/electroban.js`, la misma que usa la página. Se prende con
 `ELECTROBAN_WSP` acá y en `web/config.js`; vacío, su enlace abre la tienda. Agotados y productos fuera de la lista, el enlace de siempre.
+
+## Registro único de la página (2/1/2027)
+`src/registro.js` guarda el registro (nombre y apellido, correo, WhatsApp) y lo da por bueno cuando llega, desde ese mismo número, el mensaje con el código que arma la página. Gasta 1 respuesta por registro; si se acaban las 1.000 del mes, el registro se confirma igual, sin respuesta. En otro equipo alcanza con el correo (`/entrar`), que solo abre la página: nunca devuelve datos de la persona.
+Con `SOLO_REGISTRO = "si"`, Olfita no da precios: contesta con el enlace al producto o a la página, y lo mismo no se repite en una hora. BAJA y "borrar mis datos" siguen andando.
+Para verlo entero sin internet: `node olfita/pruebas/local.mjs` (WhatsApp y planilla de mentira). Pruebas: `pruebas/registro.test.mjs`.
+
+Para publicarlo, en este orden: 1) en la planilla, propiedad del script `CLAVE_REGISTRO` y versión nueva; 2) tablas nuevas de `esquema.sql` y la misma clave con `wrangler secret put`; 3) fecha en `web/privacidad.html` (dice `FECHA_DE_PUBLICACION`); 4) desplegar con `POLITICA` v17 y `SOLO_REGISTRO = "si"`, y publicar la página en el mismo rato.

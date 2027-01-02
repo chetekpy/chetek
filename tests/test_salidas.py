@@ -26,6 +26,7 @@ const hoja = () => { const f = []; return { f, getLastRow: () => f.length, appen
     setValues: (v) => v.forEach((x, k) => { f[i - 1 + k] = [...x]; }) } }; };
 const libro = { getSheetByName: (n) => hojas[n], insertSheet: (n) => (hojas[n] = hoja()), getNumSheets: () => 1 };
 const c = { SpreadsheetApp: { openById: () => libro, flush() {} }, LockService: { getScriptLock: () => ({ tryLock: () => true, waitLock() {}, releaseLock() {} }) },
+  PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => (k === "CLAVE_REGISTRO" ? "clave-prueba" : null) }) },
   Utilities: { formatDate: () => "2027-01-05" }, ContentService: { MimeType: {}, createTextOutput: (t) => ({ setMimeType: () => t }) } };
 vm.createContext(c); vm.runInContext(gs, c);
 const estados = pedidos.map((parameter) => JSON.parse(c.doPost({ parameter })).estado);
@@ -59,7 +60,7 @@ def test_la_planilla_ignora_lo_desconocido():
 
 def test_lo_que_ya_contaba_sigue_igual():
     d = planilla({"tipo": "paso", "paso": "visita", "origen": "ig"}, {"tipo": "paso", "paso": "visita", "origen": "ig"})
-    assert d["hojas"]["Embudo"][1] == ["2027-01-05", "ig", 2, 0, 0, 0, 0, 0, 0]
+    assert d["hojas"]["Embudo"][1] == ["2027-01-05", "ig", 2, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
 
 def test_la_planilla_conoce_todas_las_tiendas_y_categorias():
@@ -129,7 +130,7 @@ def tocar(navegador, sitio="https://chetekcompara.com", consulta="", falla=False
     # sin la marca de navegador automático, que la página toma por robot
     ctx = navegador.new_context(user_agent="Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile Safari/537.36")
     ctx.add_init_script("Object.defineProperty(navigator, 'webdriver', { get: () => false });"
-                        "localStorage.setItem('chetek_registro_v1', JSON.stringify({ t: 1, cel: '' }));")
+                        "localStorage.setItem('chetek_registro_v1', JSON.stringify({ t: 1, s: 'llave-de-prueba' }));")
     ctx.route("**/*", servir)
     pag = ctx.new_page()
     pag.goto(f"{sitio}/{consulta}")

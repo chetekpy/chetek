@@ -8,7 +8,7 @@
       const doc = new DOMParser().parseFromString(await (await fetch("/index.html")).text(), "text/html"), de = (id) => doc.getElementById(id);
       if (!de("caso")) throw new Error("sin portada");
       const viejo = document.querySelector('link[href$="estilo.css"]');
-      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=0b7a6368" });
+      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=42167050" });
       await new Promise((listo) => { css.onload = css.onerror = listo; document.head.append(css); });
       if (viejo) viejo.remove();
       const barra = document.createElement("div"), main = document.createElement("main"), hero = de("hero");
@@ -21,37 +21,51 @@
     } catch { return; } // queda la página vieja, con su precio y sus enlaces
   }
   // El navegador guarda los archivos 4 horas: en una página p/<slug>/ hecha antes puede venir un datos.js viejo.
-  const VERSION = "0b7a6368"; // la pone herramientas/version_web.py
+  const VERSION = "42167050"; // la pone herramientas/version_web.py
   if (!window.ChetekDatos || ChetekDatos.version !== VERSION) await new Promise((listo) => {
-    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=0b7a6368", onload: listo, onerror: listo }));
+    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=42167050", onload: listo, onerror: listo }));
   });
   const D = window.ChetekDatos, CFG = window.CHETEK || {};
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const CLAVE = "chetek_registro_v1";
-  const registrado = () => { try { return !!localStorage.getItem(CLAVE); } catch { return false; } };
-  // Celular guardado al registrarse (solo quienes aceptaron la política v3 o posterior).
-  const celGuardado = () => { try { return (JSON.parse(localStorage.getItem(CLAVE)) || {}).cel || ""; } catch { return ""; } };
-  const ESPERA_REGISTRO = 4000; // milisegundos
+  // Registro único (2/1/2027, registro.js): confirmado por WhatsApp. En este equipo queda { t, s }: s es una llave al azar, sin datos.
+  // Las marcas de antes ({ t, cel }, sin confirmar) valen o no según CFG.REGISTROS_VIEJOS.
+  const guardado = () => { try { return JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch { return {}; } };
+  // Safari puede borrar lo guardado si no se vuelve en una semana: la misma llave queda en una cookie que pone el servidor.
+  try {
+    const c = /(?:^|; )chetek_s=([\w-]{22,64})/.exec(document.cookie);
+    if (c && !guardado().s) localStorage.setItem(CLAVE, JSON.stringify({ t: Date.now(), s: c[1] }));
+  } catch {}
+  const registrado = () => { const g = guardado(); return !!g.s || (!!g.t && CFG.REGISTROS_VIEJOS === "valen"); };
+  function conectar(s) {
+    try { localStorage.setItem(CLAVE, JSON.stringify({ t: Date.now(), s })); } catch {}
+    fetch("/sesion", { method: "POST", body: s }).catch(() => {});
+  }
   const vistos = new Set();
-  // Anota en la planilla qué producto abrió la persona registrada (una vez por producto en cada visita).
+  // Anota qué producto abrió la persona registrada (una vez por producto en cada visita). El número lo pone el programa de Olfita.
   function anotarVista(p) {
-    const cel = celGuardado();
-    if (!cel || !CFG.REGISTRO_URL || vistos.has(p.id)) return;
+    const { s } = guardado();
+    if (!s || !CFG.OLFITA_URL || vistos.has(p.id)) return;
     vistos.add(p.id);
-    const datos = new URLSearchParams({ tipo: "vista", celular: cel, producto: p.nombre || "", categoria: p.categoria || "", origen });
-    fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", body: datos }).catch(() => {});
+    let equipo = location.origin !== CFG.SITIO_URL;
+    try { equipo = equipo || !!localStorage.getItem("chetek_equipo"); } catch {}
+    fetch(CFG.OLFITA_URL + "/vista", { method: "POST", body: new URLSearchParams({ s, producto: p.nombre || "", categoria: p.categoria || "", origen, equipo: equipo ? "1" : "" }) })
+      .then((r) => r.json()).then((d) => {
+        if (d.estado !== "salir") return; // pidió que borremos sus datos: este equipo se desconecta
+        try { localStorage.removeItem(CLAVE); } catch {}
+        fetch("/sesion", { method: "POST", body: "" }).catch(() => {});
+        dibujar(); grilla();
+      }).catch(() => {});
   }
   const params = new URLSearchParams(location.search);
   // 15/12: final del anuncio "¡Ayudala!" (juego en pausa). Acá llega el botón del formulario de Meta ya enviado: se ve a
-  // Olfita vencer a Precio Caro y no se vuelven a pedir los datos. El parámetro se borra de la dirección para que, si la
-  // persona comparte el enlace, quien lo abra se registre como siempre.
+  // Olfita vencer a Precio Caro. Desde el 2/1/2027 no cuenta como registro: falta confirmarlo por WhatsApp.
   if (params.get("final") === "olfita" && $("hero")) {
-    try { if (!registrado()) localStorage.setItem(CLAVE, JSON.stringify({ t: Date.now(), cel: "" })); } catch {}
     const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
     $("hero").insertAdjacentHTML("beforebegin", `<section class="final">
       <video src="/img/final-olfita.mp4" poster="/img/final-olfita.webp" width="720" height="480" muted playsinline ${quieto ? "controls" : "autoplay"} aria-label="Olfita vence a Precio Caro"></video>
       <h2>¡Salvaste a Olfita!</h2>
-      <p>Precio Caro salió corriendo. Ya tenés tu registro: buscá lo que querés comprar y mirá dónde está más barato.</p>
+      <p>Precio Caro salió corriendo. Buscá lo que querés comprar y mirá dónde está más barato.</p>
     </section>`);
     const limpia = new URLSearchParams(location.search);
     limpia.delete("final");
@@ -67,8 +81,6 @@
     try { sessionStorage.setItem("chetek_origen", valor); } catch {}
     return valor;
   })();
-  // Lo mismo, corto, para el mensaje a Olfita: "l.facebook.com" es facebook; "directo" no dice nada.
-  const deDonde = origen === "directo" ? "" : origen.includes(".") ? (/instagram|facebook|tiktok|youtube|google/.exec(origen) || [""])[0] : origen.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30);
 
   // 12/12: quien llega de un anuncio ve gratis la tienda de la cuota del anuncio (lo que el anuncio promete); el
   // registro queda para ver todas las tiendas y el contado. Embudo del 10-11/12: 93 entradas, 5 abrieron el formulario.
@@ -212,15 +224,10 @@
     medir();
   }
 
-  // Registro que todavía no confirmó la planilla: queda en el teléfono y se reenvía hasta que conteste. Lleva un id,
-  // así la planilla no lo anota dos veces. El permiso de Google (gtoken) no se guarda.
+  // Un pedido de caso que todavía no confirmó la planilla: queda en el teléfono y se reenvía hasta que conteste. Lleva un id,
+  // así la planilla no lo anota dos veces.
   const CLAVE_PEND = "chetek_pendiente_v1", DIAS_PEND = 7;
   const borrarPendiente = () => { try { localStorage.removeItem(CLAVE_PEND); } catch {} };
-  function guardarPendiente(datos) {
-    const d = new URLSearchParams(datos);
-    d.delete("gtoken");
-    try { localStorage.setItem(CLAVE_PEND, JSON.stringify({ t: Date.now(), d: d.toString() })); } catch {}
-  }
   async function enviarRegistro(datos) {
     const corte = new AbortController(), reloj = setTimeout(() => corte.abort(), 25000);
     try {
@@ -431,17 +438,12 @@
   // Ventas de Electroban: el enlace de esa tienda abre su WhatsApp con el producto escrito y, si eligió cuotas, el plazo.
   // Si la lista no llega, el producto no está o está agotado, queda el enlace de siempre. El orden de las tiendas no cambia.
   let VENTAS = null;
-  if (CFG.ELECTROBAN_WSP) import("/electroban.js?v=0b7a6368").then((m) => { VENTAS = m; dibujar(); }).catch(() => {});
+  if (CFG.ELECTROBAN_WSP) import("/electroban.js?v=42167050").then((m) => { VENTAS = m; dibujar(); }).catch(() => {});
   function aDonde(p, o) {
     const v = VENTAS && !o.sinStock && VENTAS.deVentas(o.url);
     return v ? VENTAS.chat(CFG.ELECTROBAN_WSP, v, eligio(p) === "cuotas" && !o.conTarjeta && nCuotas(o)) : o.url;
   }
 
-  // WhatsApp de Olfita: el botón sale solo si su programa contesta que está abierto. Si falla, la página queda como siempre.
-  let OLFITA = false;
-  if (CFG.OLFITA_WSP && CFG.OLFITA_URL) {
-    fetch(CFG.OLFITA_URL + "/estado").then((r) => r.json()).then((d) => { OLFITA = d.abierto === true; if (OLFITA) dibujar(); }).catch(() => {});
-  }
   // La revelación y "Compartir mi caso" están en caso.js: se trae al abrir el registro, o al entrar ya registrada.
   // Si no llega, todo sigue andando: se ven las tiendas y se comparte el enlace por WhatsApp.
   let CASO = null, trayendo = null;
@@ -451,7 +453,7 @@
   const ELEGIDO = new Map();
   const eligio = (p) => ELEGIDO.get(p.id);
   const deAnuncio = (p) => DESDE_ANUNCIO && !!FIJO && p.id === FIJO.id && p.plazo === FIJO.plazo && !p.unica && !!p.cuotaGancho;
-  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=0b7a6368").then((m) => (CASO = m)).catch(() => (trayendo = null)));
+  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=42167050").then((m) => (CASO = m)).catch(() => (trayendo = null)));
   function abrirCaso(p, directo) {
     return !!CASO && CASO.abrir({
       p, directo, fecha: fechaPrecios ? D.fechaLinda(fechaPrecios) : "", enlace: (CFG.SITIO_URL || location.origin) + enlace(p, "caso"),
@@ -592,22 +594,12 @@
     $("elige").hidden = !reg || !D.semaforo(p, "cuotas") || !D.semaforo(p, "contado");
     for (const b of $("elige").querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.como === (eligio(p) || "cuotas"));
     $("ver").textContent = deAnuncio(p) ? `Mostrar las ${n} tiendas y el contado` : p.unica && p.cuotaGancho ? "Ver en qué tienda está" : "Mostrar precio y tienda";
-    // Quien ya está en la página quiere ver el precio acá (Stefan, 1/1/2027): el botón grande lo muestra, y escribirle a
-    // Olfita queda al final, chico, para quien prefiere preguntar.
-    const chat = OLFITA && !reg && !!$("olf");
-    if ($("olf")) $("olf").hidden = $("olfa").hidden = !chat;
-    if (chat) {
-      // Olfita, al final de todo: que la gente se quede en la página (Stefan, 2/1/2027). La política queda con el botón. En las
-      // páginas guardadas de antes estaban juntos, más arriba.
-      $("ver").after($("olfa")); $("caso").append($("olf"));
-      $("olf").href = `https://wa.me/${CFG.OLFITA_WSP}?text=${encodeURIComponent(`Hola Olfita, busco ${p.nombre}. Acepto la política de privacidad: chetekcompara.com/privacidad${deDonde ? "?ref=" + deDonde : ""}`)}`;
-    }
     $("tt").textContent = n > 1 ? `Ver las ${n} tiendas` : "Ver la tienda";
     $("lista").innerHTML = reg ? tabla(p) : ""; // tapado, los datos ni siquiera están en la página
     // "¿Ya te dieron un precio?" va solo con registro: probando números se adivina el contado.
     $("ya").hidden = !reg || p.unica || !p.conStock;
     $("ver").before($("gratis")); // en las páginas guardadas de antes puede estar en otro lado
-    $("gratis").hidden = reg;
+    $("gratis").hidden = reg; $("gratis").innerHTML = "<b>Gratis.</b> Te registrás una sola vez."; // en las guardadas de antes dice otra cosa
     $("cuando").textContent = fechaPrecios ? `Precios del ${corta(fechaPrecios)}.` : "";
   }
 
@@ -661,8 +653,8 @@
   // siempre. F: lo elegido; va en la dirección, para volver atrás y compartir.
   let FILTROS = null, trayendoFiltros = null, F = {}, barraHecha = "";
   const deLaDireccion = (d) => Object.fromEntries(["tipo", "marca", "tam", "precio", "varias", "orden"].map((k) => [k, d.get(k) || ""]).filter(([, v]) => v));
-  const traerFiltros = () => (trayendoFiltros = trayendoFiltros || import("/filtros.js?v=0b7a6368").then((m) => { FILTROS = m; grilla(); dibujarParecidos(); }).catch(() => (trayendoFiltros = null)));
-  let alRegistrarse = null; // el contado que se quiso usar sin registro: se aplica apenas se registra
+  const traerFiltros = () => (trayendoFiltros = trayendoFiltros || import("/filtros.js?v=42167050").then((m) => { FILTROS = m; grilla(); dibujarParecidos(); }).catch(() => (trayendoFiltros = null)));
+  // alRegistrarse: el contado que se quiso usar sin registro: se aplica apenas se registra
   function cambiarFiltro(k, v) {
     if (v === FILTROS.CANDADO) {
       abrirRegistro();
@@ -707,7 +699,7 @@
   }
   // "La más barata de cada marca" (1/1/2027): marcas.js, arriba de la lista al elegir un tamaño.
   let MARCAS = null, trayendoMarcas = null, M = {}, marcasDe = "";
-  const traerMarcas = () => (trayendoMarcas = trayendoMarcas || import("/marcas.js?v=0b7a6368").then((m) => { MARCAS = m; grilla(); dibujarParecidos(); }).catch(() => (trayendoMarcas = null)));
+  const traerMarcas = () => (trayendoMarcas = trayendoMarcas || import("/marcas.js?v=42167050").then((m) => { MARCAS = m; grilla(); dibujarParecidos(); }).catch(() => (trayendoMarcas = null)));
   function dibujarMarcas(l) {
     let b = $("marcas");
     if (l && F.tam && !MARCAS) traerMarcas();
@@ -853,120 +845,32 @@
     });
   }
 
-  // ---- registro ----
-  function celularPY(s) {
-    let d = String(s).replace(/\D/g, "");
-    if (d.startsWith("595")) d = "0" + d.slice(3);
-    if (d.length === 9 && d.startsWith("9")) d = "0" + d;
-    return /^09\d{8}$/.test(d) ? "595" + d.slice(1) : null;
-  }
-
-  // 08/12: "Seguir con Google" trae nombre y correo; después solo falta el celular (Google no lo da).
-  // El token lo verifica el Apps Script con Google: el correo de la planilla sale de ahí, no de lo que diga la página.
-  function leerToken(t) {
-    try {
-      const b = t.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-      return JSON.parse(decodeURIComponent(escape(atob(b))));
-    } catch { return {}; }
-  }
-  function conGoogle(r) {
-    const f = $("form"), d = leerToken(r.credential);
-    f.gtoken.value = r.credential;
-    if (d.name) f.nombre.value = d.name;
-    $("google").hidden = true;
-    $("lnombre").hidden = !!d.name;
-    const ok = $("gok");
-    ok.textContent = `Hola${d.given_name ? ", " + d.given_name : ""} 👋 Solo falta tu celular.`;
-    ok.hidden = false;
-    if (!matchMedia("(pointer: coarse)").matches) f.celular.focus();
-  }
-  // Google no deja entrar desde el navegador interno de Facebook e Instagram: ahí no se ofrece, para no mandar a un error.
-  const EN_REDES = /FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent);
-  const CON_GOOGLE = !!CFG.GOOGLE_CLIENT_ID && !EN_REDES;
-  if (EN_REDES) $("form").classList.add("justa"); // ahí la ventana es más baja: el formulario va más apretado para que entre entero
-  if (CON_GOOGLE) {
-    const s = document.createElement("script");
-    s.src = "https://accounts.google.com/gsi/client"; s.async = true;
-    document.head.append(s);
-  }
-  let googleListo = false;
-  function iniciarGoogle(intentos = 40) {
-    if (googleListo || !CON_GOOGLE) return;
-    if (!(window.google && google.accounts && google.accounts.id)) {
-      if (intentos > 0) setTimeout(() => iniciarGoogle(intentos - 1), 250);
-      return;
-    }
-    google.accounts.id.initialize({ client_id: CFG.GOOGLE_CLIENT_ID, callback: conGoogle, ux_mode: "popup" });
-    google.accounts.id.renderButton($("gboton"), { theme: "outline", size: "large", shape: "pill", text: "continue_with", locale: "es", width: 280 });
-    $("google").hidden = false;
-    googleListo = true;
-  }
-
-  const idRegistro = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-  async function registrar(ev) {
-    ev.preventDefault();
-    const f = ev.target, err = $("err");
-    err.textContent = "";
-    const nombre = f.nombre.value.trim().replace(/\s+/g, " ");
-    const cel = celularPY(f.celular.value);
-    if (f.web.value) return; // trampa para robots
-    if (nombre.length < 2) return (err.textContent = "Escribí tu nombre.");
-    if (!cel) return (err.textContent = "Revisá el celular: tiene que ser un número de Paraguay, por ejemplo 0981 123 456.");
-    if (!CFG.REGISTRO_URL) return (err.textContent = "El registro todavía no está habilitado. Volvé a intentar en unos días.");
-    const btn = $("enviar");
-    btn.disabled = true; btn.textContent = "Enviando...";
-    const datos = new URLSearchParams({
-      id: idRegistro,
-      nombre, celular: cel, alertas: "si", acepto: "si", gtoken: f.gtoken ? f.gtoken.value : "",
-      producto: pendiente ? pendiente.nombre : "",
-      origen, politica: "v16-2027-01",
-    });
-    try {
-      // Se espera hasta 4 segundos la confirmación y se muestran los precios igual; el envío sigue de fondo y, si no se
-      // confirma, se reintenta. Solo se avisa si no hay conexión (ni siquiera sale el envío sin leer la respuesta).
-      guardarPendiente(datos);
-      const envio = enviarRegistro(datos).catch(async () => {
-        await fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", body: datos, keepalive: true });
-        reenviar(datos);
-      });
-      contarPaso("envio");
-      await Promise.race([envio, new Promise((listo) => setTimeout(listo, ESPERA_REGISTRO))]);
-      envio.catch(() => reenviar(datos));
-      try { localStorage.setItem(CLAVE, JSON.stringify({ t: Date.now(), cel })); } catch {}
-      cerrarRegistro();
-      dibujar(); grilla();
-      if (alRegistrarse) { alRegistrarse(); alRegistrarse = null; }
-      const p = pendiente;
-      pendiente = null;
-      if (p && $("caso")) { irA("caso"); await destapar(p); }
-    } catch {
-      err.textContent = "No pudimos enviar. Revisá tu conexión e intentá de nuevo.";
-    } finally {
-      btn.disabled = false; btn.textContent = "Mostrarme las tiendas";
-    }
-  }
-
-  // ---- abrir y cerrar el registro ----
-  let volverA = null;
-  function abrirRegistro(p) {
+  // ---- registro ---- (registro.js: el formulario, WhatsApp y entrar con el correo). Se trae de antemano, con la página ya quieta.
+  let REG = null, trayendoReg = null, alRegistrarse = null;
+  const traerReg = () => (trayendoReg = trayendoReg || import("/registro.js?v=42167050").then((m) => (REG = m.iniciar({
+    CFG, origen, contarPaso, viejo: () => guardado().cel || "", cerrado: () => { pendiente = null; alRegistrarse = null; },
+    ruta: () => (pendiente ? enlace(pendiente) : location.pathname + location.search),
+    entro: (s, nombre) => entrar(s, nombre),
+  }))).catch(() => { trayendoReg = null; }));
+  async function abrirRegistro(p) {
     if (olfateo) olfateo();
-    pendiente = p || null; alRegistrarse = null; volverA = document.activeElement;
-    $("modal").classList.add("on"); document.documentElement.style.overflow = "hidden";
+    pendiente = p || null; alRegistrarse = null;
     contarPaso("visita"); // por si el toque no se detectó antes: nadie abre el formulario sin haber entrado
     contarPaso("formulario");
     if (p) traerCaso();
-    iniciarGoogle();
-    // En celular no se enfoca el nombre: abre el teclado y el navegador agranda la página (Brave/iPhone, 08/12),
-    // y tapa el botón de Google.
-    if (!matchMedia("(pointer: coarse)").matches) ($("lnombre").hidden ? $("form").celular : $("form").nombre).focus();
+    if (!REG) await traerReg();
+    if (REG) return REG.abrir(p ? p.nombre : "");
+    if ($("gratis")) $("gratis").textContent = "No pudimos abrir el registro. Revisá tu conexión y tocá de nuevo.";
   }
-  function cerrarRegistro() {
-    $("modal").classList.remove("on"); document.documentElement.style.overflow = "";
-    if (volverA && volverA.focus) volverA.focus({ preventScroll: true });
+  // Ya registrada: se destapa todo. nombre: el producto por el que se registró, si la página se recargó en el medio.
+  async function entrar(s, nombre) {
+    conectar(s);
+    dibujar(); grilla();
+    if (alRegistrarse) { alRegistrarse(); alRegistrarse = null; }
+    const p = pendiente || (nombre && P && P.nombre === nombre ? P : null);
+    pendiente = null;
+    if (p && $("caso")) { irA("caso"); await destapar(p); }
   }
-  $("form").addEventListener("submit", registrar);
-  $("cerrar").addEventListener("click", () => { cerrarRegistro(); pendiente = null; });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("modal").classList.contains("on")) { cerrarRegistro(); pendiente = null; } });
   if ($("caso")) {
     $("ver").addEventListener("click", () => { if (P) abrirRegistro(P); });
     $("elige").addEventListener("click", (e) => {
@@ -985,7 +889,6 @@
       const fila = $("lista").querySelector("tr.baja"); // la más baja en lo que eligió
       if (fila) alVerse(fila, () => fila.querySelectorAll("a, .cartel").forEach((x) => balancear(x, olfateo ? 2600 : 200)), 1); // uno por vez
     });
-    if ($("olf")) $("olf").addEventListener("click", () => contarPaso("olfita"));
     $("wsp").addEventListener("click", (e) => {
       if (P.conStock && abrirCaso(P, true)) return e.preventDefault();
       $("wsp").href = "https://wa.me/?text=" + encodeURIComponent(mensaje(P));
@@ -996,10 +899,7 @@
   // El nombre y el aviso se borran de la dirección, así no quedan a la vista si comparte el enlace.
   if (params.get("registro") === "1" || params.has("n")) {
     const n = (params.get("n") || "").replace(/[^\p{L} .'-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 60);
-    if (n) $("form").nombre.value = n;
-    if (params.get("registro") === "1" && !registrado()) {
-      abrirRegistro();
-    }
+    if (params.get("registro") === "1" && !registrado()) { await traerReg(); if (REG) { REG.nombre(n); abrirRegistro(); } }
     const limpia = new URLSearchParams(location.search);
     limpia.delete("n"); limpia.delete("registro");
     history.replaceState(null, "", location.pathname + (limpia.toString() ? "?" + limpia : "") + location.hash);
@@ -1044,6 +944,22 @@
   contarPrecio();
   reenviarPendiente();
   addEventListener("online", reenviarPendiente);
+
+  // Vuelve del WhatsApp: con el botón de Olfita (?entrar=, que se borra de la dirección para no compartirlo) o a la página que
+  // quedó esperando. Si no, el formulario se trae cuando la página ya está quieta.
+  const vale = params.get("entrar");
+  if (vale) {
+    const limpia = new URLSearchParams(location.search);
+    limpia.delete("entrar");
+    history.replaceState(null, "", location.pathname + (limpia.toString() ? "?" + limpia : "") + location.hash);
+  }
+  if (!registrado()) {
+    let espera = false;
+    try { espera = !!localStorage.getItem("chetek_alta_v1"); } catch {}
+    if (vale) { await traerReg(); const s = REG && await REG.porEnlace(vale); if (s) conectar(s); }
+    else if (espera) traerReg().then(() => REG && REG.retomar());
+    else setTimeout(traerReg, 4000);
+  }
 
   const slugs = fetch("/p/indice.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
     .then((r) => { SLUGS = new Map(Object.entries(r).map(([s, v]) => [v.nombre, s])); });

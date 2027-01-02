@@ -32,3 +32,21 @@ CREATE TABLE IF NOT EXISTS charlas (
 CREATE INDEX IF NOT EXISTS charlas_celular ON charlas (celular, fecha);
 -- La última carga de precios (src/precios.js): para no repetir la misma ni pasarse de las escrituras gratis del día.
 CREATE TABLE IF NOT EXISTS cargas (id INTEGER PRIMARY KEY, dia TEXT NOT NULL, veces INTEGER NOT NULL, huella TEXT);
+-- Registro único de la página (src/registro.js). altas: formularios completados que todavía pueden confirmarse; se borran al día siguiente.
+CREATE TABLE IF NOT EXISTS altas (
+  codigo TEXT PRIMARY KEY,
+  secreto TEXT NOT NULL,       -- huella de lo que guarda la página que espera
+  nombre TEXT NOT NULL, correo TEXT NOT NULL, celular TEXT NOT NULL,
+  producto TEXT, ruta TEXT NOT NULL, origen TEXT, politica TEXT,
+  equipo INTEGER NOT NULL DEFAULT 0,  -- teléfono del equipo: no se cuenta
+  creada INTEGER NOT NULL,
+  estado TEXT,                 -- vacío, listo, otro (escribió desde otro número), correo (ya es de otro), numero (falta que lo comparta)
+  de TEXT,                     -- identificador de WhatsApp de quien esconde su número
+  enlace TEXT, usado INTEGER NOT NULL DEFAULT 0, volvio INTEGER
+);
+CREATE INDEX IF NOT EXISTS altas_secreto ON altas (secreto);
+CREATE INDEX IF NOT EXISTS altas_enlace ON altas (enlace);
+-- Quien confirmó por WhatsApp. El número es real; el correo es el que escribió y sirve para entrar desde otro equipo.
+CREATE TABLE IF NOT EXISTS registros (celular TEXT PRIMARY KEY, correo TEXT NOT NULL UNIQUE, nombre TEXT NOT NULL, fecha INTEGER NOT NULL, politica TEXT);
+-- Equipos conectados: solo la huella, nunca la llave.
+CREATE TABLE IF NOT EXISTS sesiones (huella TEXT PRIMARY KEY, celular TEXT NOT NULL, creada INTEGER NOT NULL);

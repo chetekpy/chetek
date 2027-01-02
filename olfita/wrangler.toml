@@ -1,5 +1,5 @@
 # "Escribile a Olfita" en Cloudflare, plan GRATIS (no pasar al pago: decisión del 21/12/2026).
-# Claves (nunca acá, el repositorio es público): META_TOKEN, META_APP_SECRET y META_VERIFICACION, con `wrangler secret put`.
+# Claves (nunca acá, el repositorio es público): META_TOKEN, META_APP_SECRET, META_VERIFICACION y CLAVE_REGISTRO (la misma que en la planilla), con `wrangler secret put`.
 name = "olfita"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
@@ -12,6 +12,7 @@ REGISTRO_URL = "FALTA"
 POLITICA = "FALTA"
 CONTACTO = "no"  # "si" recién cuando esté definido quién llama a la persona que lo pide
 ELECTROBAN_WSP = ""  # WhatsApp de ventas de Electroban, con 595. Vacío: su enlace abre la tienda, como las demás
+SOLO_REGISTRO = "no"  # "si": Olfita confirma el registro de la página y a lo demás contesta con el enlace (Stefan, 2/1/2027). Prenderlo junto con la página nueva
 GUARDAR_CHARLAS = "no"  # "si" recién con la política que lo cuenta ya publicada
 TOPE_MES = "1000"
 TOPE_BOTON = "900"
@@ -27,3 +28,11 @@ binding = "AI"
 
 [triggers]
 crons = ["0 9 * * *"]
+
+# Freno a quien prueba correos o manda formularios en serie. Usa la dirección en el momento, no la guarda. Necesita wrangler 4.36 o más nuevo.
+[[ratelimits]]
+name = "FRENO"
+namespace_id = "1001"
+[ratelimits.simple]
+limit = 8
+period = 60

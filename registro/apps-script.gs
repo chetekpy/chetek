@@ -15,11 +15,15 @@ const COLUMNAS = ["Fecha", "Nombre", "Celular", "WhatsApp", "Quiere alertas", "A
 // Usuario de Instagram que la persona deja para que la etiqueten en la publicación de su caso (28/12/2026). Va en su propia
 // columna, después del ID (el ID tiene que seguir en COLUMNAS.length): así no entra en el resumen que lee el agente de redes.
 const COLUMNA_USUARIO = COLUMNAS.length + 1;
+// "Sí" cuando la persona mandó a Olfita el mensaje del registro desde ese mismo número (2/1/2027). Lo dice solo el programa de
+// Olfita, que trae la clave guardada en las propiedades de este script (CLAVE_REGISTRO). Las demás filas quedan vacías.
+const COLUMNA_CONFIRMADO = COLUMNAS.length + 2;
 // Cuántas personas llegan a cada paso, por día y por origen. Sin datos personales.
 const HOJA_PASOS = "Embudo";
 const COLUMNAS_PASOS = ["Fecha", "Llegó desde", "Entraron", "Abrieron el formulario", "Enviaron el formulario",
-  "Tocaron la página", "Buscaron un producto", "Vieron los precios", "Tocaron Escribile a Olfita"]; // las nuevas, siempre al final: otros programas leen por posición
-const PASOS = ["visita", "formulario", "envio", "toco", "busco", "precio", "olfita"];
+  "Tocaron la página", "Buscaron un producto", "Vieron los precios", "Tocaron Escribile a Olfita",
+  "Enviaron el WhatsApp del registro", "Volvieron a la página", "Entraron con su correo"]; // las nuevas, siempre al final: otros programas leen por posición
+const PASOS = ["visita", "formulario", "envio", "toco", "busco", "precio", "olfita", "mensaje", "volvio", "correo"];
 // Personas distintas de cada día, aproximado: el navegador dice si es su primera vez (en total, en la semana o en el mes).
 // No manda ni guarda ningún código de la persona.
 const HOJA_PERSONAS = "Personas";
@@ -62,7 +66,8 @@ function doPost(e) {
   if (p.tipo === "interes") return contarInteres(p);
   if (p.web || !/^5959\d{8}$/.test(cel) || p.acepto !== "si") return respuesta("ignorado");
   const id = texto(p.id, 40);
-  const correo = correoGoogle(p.gtoken);
+  const confirmado = !!p.clave && p.clave === PropertiesService.getScriptProperties().getProperty("CLAVE_REGISTRO");
+  const correo = confirmado ? texto(p.correo, 120) : correoGoogle(p.gtoken);
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -86,8 +91,10 @@ function doPost(e) {
       correo,
       id,
       usuario(p.usuario),
+      confirmado ? "Sí" : "",
     ]);
     titularUsuario(hoja);
+    if (confirmado && !hoja.getRange(1, COLUMNA_CONFIRMADO).getValue()) hoja.getRange(1, COLUMNA_CONFIRMADO).setValue("Confirmó por WhatsApp");
     SpreadsheetApp.flush();
   } finally {
     lock.releaseLock();

@@ -36,6 +36,9 @@ export function leerNombre(texto) {
   return nombre && esNombre(nombre) ? { nombre: linda(nombre), presenta: !!seguro } : {};
 }
 
+export const pideBaja = (n) => /^(por favor )?(baja|stop|dar(me)? de baja|dame de baja|quiero (la |darme de )?baja|(ya )?no (quiero que )?me (escriban|escribas|contacten|contactes|llamen|manden|mandes)( mas| mas mensajes| mensajes)?|(dejen|deja) de (escribirme|contactarme|llamarme|mandarme mensajes))( por favor| gracias)?$/.test(n);
+export const pideBorrar = (n) => /\b(borr(ar|en|a|ame|enme)|elimin(ar|en|a)) (todos )?(mis|los) datos\b/.test(n);
+
 const enTiendas = (n) => (n === 1 ? "en 1 tienda" : `en ${n} tiendas`);
 // Olfita es la inspectora de precios y Lupi, su lupa. Las frases rotan para que no suene siempre igual.
 const rotar = (persona, frases) => frases[(persona.turno || 0) % frases.length];
@@ -98,11 +101,11 @@ export async function responder(msg, persona, deps) {
   const sinNumero = String(persona.celular).includes(".");
   const porCorreo = `Tu WhatsApp no me muestra tu número. Si te registraste en Chetek, escribí a ${CORREO} con el celular que usaste`;
 
-  if (/^(por favor )?(baja|stop|dar(me)? de baja|dame de baja|quiero (la |darme de )?baja|(ya )?no (quiero que )?me (escriban|escribas|contacten|contactes|llamen|manden|mandes)( mas| mas mensajes| mensajes)?|(dejen|deja) de (escribirme|contactarme|llamarme|mandarme mensajes))( por favor| gracias)?$/.test(n)) {
+  if (pideBaja(n)) {
     if (sinNumero) return di(`${porCorreo} y no te contactamos más.`, {}, { baja: true });
     return di("Listo: Chetek no te va a contactar más. Gracias por avisarme 🐾\n\nSi un día querés comparar un precio, escribime vos y te ayudo.", {}, { baja: true, aviso: "PIDIÓ BAJA: no contactar más" });
   }
-  if (/\b(borr(ar|en|a|ame|enme)|elimin(ar|en|a)) (todos )?(mis|los) datos\b/.test(n)) {
+  if (pideBorrar(n)) {
     if (sinNumero) return di(`Listo, borré tus datos de este chat. ${porCorreo} y borramos el resto. Tarda como máximo 10 días hábiles.`, {}, { borrar: true });
     return di("Listo, borré tus datos de este chat y le avisé a Chetek para que borre el resto. Tarda como máximo 10 días hábiles.", {}, { borrar: true, aviso: "PIDIÓ BORRAR SUS DATOS" });
   }

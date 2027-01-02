@@ -5,7 +5,7 @@ import { normal, sinUnidades } from "./texto.js";
 const RELLENO = new Set((
   "a al algo alguna alguno algun ahi aca and anda ando averiguar ayuda ayudame barata baratas barato baratos bien buen buena buenas buenos busca buscaba buscame buscando buscar buscas busco " +
   "cerca chetek comparame comparar comprar como con conseguir contado cual cuales cuanto cuanta cuantos cuesta cuestan cuota cuotas credito dame de decime del desde dia dias donde el ella en encontrar encuentro es esa ese eso esta estan estaba este esto estoy " +
-  "favor financiado gracias gs guaranies gustaria hasta hay hola interesa la las le lo los mas me mejor menos mensual mensuales mes meses mi mil mis mostrame necesito no nuevo nueva o ofertas oferta olfita pagar para pasame por podes podrias porfa precio precios puedo que queria quiero quisiera " +
+  "favor financiado gracias gs guaranies gustaria hasta hay hola interesa la las le lo los mas me mejor menos mensual mensuales mes meses mi mil mis mostrame necesito no nuevo nueva o ofertas oferta olfita otra otras otro otros pagar para pasame por podes podrias porfa precio precios puedo que queria quiero quisiera " +
   "sale salen saber se ser si sobre su sus tal tarde tardes noche noches te tenes tener tienda tiendas tiene tienen tienes tipo un una unas uno unos vale valen ver vos y ya yo costo costos economica economico economicos economicas acondicionado marca modelo foto fotos jugar juegos estudiar trabajar regalo regalar casa"
 ).split(" "));
 

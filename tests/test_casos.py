@@ -51,7 +51,7 @@ def test_a_los_casos_se_llega_solo_desde_las_redes():
 def test_el_usuario_de_instagram_va_en_su_columna():
     d = planilla(_caso("K7Q4MA", nombre="Ana", usuario="@ana.perez"), _caso("ACDEFG"))
     h = d["hojas"]["Registros"]
-    assert h[0][10:] == ["ID", "Usuario de redes"] and [f[10:] for f in h[1:]] == [["caso-K7Q4MA", "ana.perez"], ["caso-ACDEFG", ""]]
+    assert h[0][10:] == ["ID", "Usuario de redes"] and [f[10:] for f in h[1:]] == [["caso-K7Q4MA", "ana.perez", ""], ["caso-ACDEFG", "", ""]]
     assert 'name="usuario"' in HTML and "(opcional)" in HTML and "etiquetarte" in HTML
 
 
@@ -59,7 +59,7 @@ def test_la_planilla_cuenta_los_pasos_del_formulario_aparte():
     paso = lambda p: {"tipo": "paso", "paso": p, "origen": "casos"}  # noqa: E731
     d = planilla(paso("visita"), paso("caso-producto"), paso("caso-boton"), paso("caso-aviso-celular"), paso("caso-boton"), paso("caso-otro"))
     assert d["estados"] == ["ok"] * 5 + ["ignorado"]
-    assert d["hojas"]["Embudo"][1:] == [["2027-01-05", "casos", 1, 0, 0, 0, 0, 0, 0]]
+    assert d["hojas"]["Embudo"][1:] == [["2027-01-05", "casos", 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]]
     h = d["hojas"]["Formulario de casos"]
     assert len(h[0]) == 10 and h[1:] == [["2027-01-05", "casos", 1, 0, 0, 2, 0, 0, 1, 0]]
 
