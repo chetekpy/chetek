@@ -103,3 +103,18 @@ def test_nombre_visible_de_televisores_no_cambia_el_nombre():
         assert p["visible"].startswith("TV ") and p["visible"] != nombre and "sop" not in p["visible"] and "vga" not in p["visible"]
     cel = armar(("Samsung Galaxy A17 128GB", "alex", 900_000, "1"))["prods"]
     assert cel["Samsung Galaxy A17 128GB"]["visible"] == "Samsung Galaxy A17 128GB"
+
+
+def test_una_imagen_repetida_en_otra_categoria_no_es_la_foto():
+    """La tarjeta del aire Tokyo salía en blanco: Universo le pone la misma imagen vacía a un aire y a un iPhone (1/1/2027)."""
+    if not shutil.which("node"):
+        pytest.skip("hace falta Node")
+    filas = [("g1", "aires", "Aire Tokyo", "olier", 100, "a.jpg"), ("g1", "aires", "Aire Tokyo", "universo", 110, "vacia.png"), ("g1", "aires", "Aire Tokyo", "alex", 120, "buena.jpg"),
+             ("g2", "celulares", "iPhone 16", "olier", 100, "b.jpg"), ("g2", "celulares", "iPhone 16", "universo", 110, "vacia.png"),
+             ("g3", "aires", "Aire Jam", "olier", 100, "c.jpg"), ("g3", "aires", "Aire Jam", "universo", 110, "https://www.universo.com.py/storage/images/x.png")]
+    csv = "\n".join([",".join(COLUMNAS)] + [",".join(str({"grupo": g, "categoria": c, "producto": n, "tienda": t, "titulo_tienda": n, "contado": p, "imagen": i, "en_stock": "1"}.get(k, "")) for k in COLUMNAS)
+                                              for g, c, n, t, p, i in filas])
+    js = CORRER.split("window.ChetekDatos.cargar()")[0] + "window.ChetekDatos.cargar().then(({ prods }) => console.log(JSON.stringify(prods.map((p) => [p.nombre, p.imagen]))));"
+    r = subprocess.run(["node", "-e", js], input=json.dumps({"js": DATOS_JS.read_text(encoding="utf-8"), "csv": csv}), capture_output=True, text=True, encoding="utf-8", check=True)
+    # Nunca la de la más barata (olier): la delataría.
+    assert dict(json.loads(r.stdout)) == {"Aire Tokyo": "buena.jpg", "iPhone 16": "", "Aire Jam": ""}
