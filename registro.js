@@ -42,12 +42,15 @@ const PANTALLAS = `<form class="hoja" id="form" novalidate>
  <form class="hoja" id="entrar" novalidate hidden>
   <img src="/img/inspectora-olfatea.svg" width="738" height="1014" alt="">
   <h2 id="ctit">Entrá con tu correo</h2>
-  <p id="ctxt">El mismo con el que te registraste.</p>
+  <p id="ctxt">¿Ya te registraste? No hace falta hacerlo de nuevo.</p>
   <label>Correo<input type="email" name="correo" placeholder="nombre@gmail.com" autocomplete="email" inputmode="email" autocapitalize="none" required maxlength="120"></label>
   <p class="err" id="cerr" role="alert"></p>
   <button class="bt" type="submit">Entrar</button>
-  <div class="dos"><button class="no" type="button" data-ir="form">Registrarme</button><button class="no" type="button" data-cerrar>Ahora no</button></div>
+  <p class="nuevo" id="nuevo">¿Es tu primera vez?</p>
+  <button class="bt sol alta" type="button" data-ir="form" id="alta">Registrarme gratis</button>
+  <button class="no" type="button" data-cerrar>Ahora no</button>
  </form>`;
+const ES_CORREO = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 const TITULO = { form: "mtit", espera: "etit", entrar: "ctit" };
 
 export function iniciar({ CFG, origen, contarPaso, viejo, cerrado, ruta, entro }) {
@@ -89,7 +92,7 @@ export function iniciar({ CFG, origen, contarPaso, viejo, cerrado, ruta, entro }
     const b = e.target.closest("button");
     if (!b) return;
     if ("cerrar" in b.dataset) { cerrar(); cerrado(); }
-    if (b.dataset.ir) { if (b.dataset.ir === "form") guardar(null); ver(b.dataset.ir); }
+    if (b.dataset.ir) { if (b.dataset.ir === "form") { guardar(null); if (ES_CORREO.test(c.correo.value.trim())) f.correo.value = c.correo.value.trim().toLowerCase(); } ver(b.dataset.ir); }
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("on")) { cerrar(); cerrado(); } });
 
@@ -157,7 +160,7 @@ export function iniciar({ CFG, origen, contarPaso, viejo, cerrado, ruta, entro }
     err.textContent = "";
     if (f.web.value) return; // trampa para robots
     if (nombre.split(" ").filter((x) => x.length > 1).length < 2) return (err.textContent = "Escribí tu nombre y tu apellido.");
-    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(correo)) return (err.textContent = "Revisá el correo, por ejemplo nombre@gmail.com.");
+    if (!ES_CORREO.test(correo)) return (err.textContent = "Revisá el correo, por ejemplo nombre@gmail.com.");
     if (corregido(correo) !== correo && sugerido !== correo) { sugerido = correo; return (err.textContent = `¿Tu correo es ${corregido(correo)}? Corregilo o, si está bien así, tocá de nuevo.`); }
     if (!celular) return (err.textContent = "Revisá el número: tiene que ser un celular de Paraguay, por ejemplo 0981 123 456.");
     if (!CFG.OLFITA_URL || !CFG.OLFITA_WSP) return (err.textContent = "El registro todavía no está habilitado. Volvé a intentar en unos días.");
@@ -184,13 +187,17 @@ export function iniciar({ CFG, origen, contarPaso, viejo, cerrado, ruta, entro }
     e.preventDefault();
     const err = $("cerr"), correo = c.correo.value.trim().toLowerCase(), b = c.querySelector(".bt");
     err.textContent = "";
-    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(correo)) return (err.textContent = "Revisá el correo, por ejemplo nombre@gmail.com.");
+    if (!ES_CORREO.test(correo)) return (err.textContent = "Revisá el correo, por ejemplo nombre@gmail.com.");
+    if (corregido(correo) !== correo && sugerido !== correo) { sugerido = correo; return (err.textContent = `¿Tu correo es ${corregido(correo)}? Corregilo o, si está bien así, tocá de nuevo.`); }
     b.disabled = true;
     try {
       const d = await pedir("/entrar", { correo });
       if (d.estado === "listo") { contarPaso("correo", true); return await listo(d.s); }
-      if (d.estado === "nuevo") f.correo.value = correo;
-      err.textContent = d.estado === "nuevo" ? "No encontramos ese correo. Revisalo o registrate: es una sola vez." : d.estado === "despacio" ? DESPACIO : SIN_RED;
+      if (d.estado === "nuevo") { // no está registrado: sigue en el formulario, con el correo ya puesto
+        f.correo.value = correo; ver("form");
+        return ($("err").textContent = "Ese correo todavía no está registrado. Completá tus datos, es una sola vez.");
+      }
+      err.textContent = d.estado === "despacio" ? DESPACIO : SIN_RED;
     } catch { err.textContent = SIN_RED; } finally { b.disabled = false; }
   });
 
@@ -200,9 +207,11 @@ export function iniciar({ CFG, origen, contarPaso, viejo, cerrado, ruta, entro }
       if (viejo() && !f.celular.value) { // ya había dejado sus datos, sin confirmar
         f.celular.value = lindo(viejo());
         $("mtit").textContent = "Confirmá tu registro";
+        $("nuevo").textContent = "¿Ya nos dejaste tus datos? Falta confirmarlos una vez.";
+        $("alta").textContent = "Confirmar mi registro";
         $("mtxt").innerHTML = "Falta tu correo y confirmar tu WhatsApp. <b>Una sola vez.</b>";
       }
-      ver(esperando() ? "espera" : "form");
+      ver(esperando() ? "espera" : "entrar"); // primero el correo; quien es nuevo toca "Registrarme" (Stefan, 2/1/2027)
       iniciarGoogle(); preguntar();
     },
     nombre(n) { if (n) f.nombre.value = n; },
