@@ -56,7 +56,7 @@ def test_lo_que_no_dice_el_nombre_sale_de_los_titulos():
         ("lavarropas", "Lavarropa X", ["LAVADORA 14KG12PROG"], "Más de 13 a 16 kg", None), ("lavarropas", "Lavarropa Y", ["Lavasecarropas LG 22/16 KL"], "Más de 16 kg", None),
         ("celulares", "Xiaomi 12", ["Redmi Note 12 Pro+256/8GB Blue"], "256 GB", None), ("celulares", "Samsung A17", ["Galaxy A17 Negro / 4GB"], None, None),
         ("celulares", "iPhone 17", ["IPHONE 17 PRO MAX 1T ORANGE"], "1 TB", None), ("aires", "Aire Jam", ["AIRE JAM SPLIT 12.0000BTU"], "12.000 BTU", None),
-        ("aires", "Ventilador Tokyo", ["Ventilador de Pie Tokyo 18 3 en 1"], '18"', None), ("aires", "Ventilador Mondial", ["VENTILADOR MESA 30CM SUPER POWER 30"], None, None),
+        ("aires", "Ventilador Tokyo", ["Ventilador de Pie Tokyo 18 3 en 1"], '18"', None), ("aires", "Ventilador Mondial", ["VENTILADOR MESA 30CM SUPER POWER 30"], '12"', None),
         ("sommiers", "Colchon Impacto", ["Colchon Impacto 100x190x15 cm"], "100 x 190", None), ("sommiers", "Colchon Lunasoft", ["LUNASOFT 0.80X1.90X0.20"], "80 x 190", None),
         ("cocinas", "Anafe Midea", ["Anafe Midea a Gas 4 Hr. Inox"], "4 hornallas", None), ("pequenos", "Procesadora Tokyo", ["MULTIPROCESADOR 1.500 LITROS"], None, None),
     ]
@@ -168,3 +168,35 @@ def test_en_litros_kilos_y_memoria_mandan_las_tiendas():
     assert [x["medida"]["exacta"] for x in f] == [e for *_, e in casos]
     f = correr([prod("Tcl K70 POWER 16GB", "celulares", titulos=["TCL K70 POWER 256 ROM 16GB RAM"])])["fichas"]
     assert f[0]["medida"]["texto"] == "256 GB"
+
+
+def test_climatizacion_cada_cosa_con_su_medida():
+    """Stefan, 1/1/2027: "173 me parece mucho". El aire va en BTU, el ventilador en pulgadas y el climatizador en litros."""
+    casos = [("Ventilador Britania", ["BRITANIA VENTILADOR DE PIE 40CM"], "Ventilador de pie", '16"'),
+             ("Ventilador de techo Tokyo", ["VENTILADOR DE TECHO TOKYO 56-7VEL CAJA METAL"], "Ventilador de techo", '56"'),
+             ("Ventilador Tokyo", ["VENTILADOR DE PIE TOKYO 16-3 ASPAS T3420"], "Ventilador de pie", '16"'),
+             ('Ventilador de pie Enxuta Altura Diametro 55"', ["VENTILADOR DE PIE ENXUTA 140 CM DE ALTURA CON 40 CM DE DIAMETRO NEGRO"], "Ventilador de pie", '16"'),
+             ("WAHSON VENTILADOR DE TECHO M/P", ["WAHSON VENTILADOR DE TECHO M/P"], "Ventilador de techo", '56"'),  # de la ficha
+             ("Climatizador Vankool", ["Climatizador de Aire Vankool VAB025-DC 85 W 220v - 13 L"], "Climatizador", "Más de 10 a 40 litros"),
+             ("Aire Heiko", ["AIRE ACONDICIONADO INVERTER HEIKO HKI-1822060 220V"], "Aire acondicionado", "18.000 BTU"),
+             ("Ventilador tipo torre Hausberg", ["Ventilador tipo torre 84 cm. Hausberg"], "Ventilador de torre", None),
+             ("Ventilador Airboss AB42", ["VENTILADOR AXIAL INDUSTRIAL AB-42 AIR BOSS"], "Otro ventilador", None)]  # un código no es una medida
+    l = [prod(n, "aires", titulos=t) for n, t, *_ in casos]
+    f = correr(l)["fichas"]
+    assert [(x["tipo"], (x["medida"] or {}).get("texto")) for x in f] == [(t, m) for *_, t, m in casos]
+    assert not correr(l)["opciones"]["tam"]  # primero el tipo
+    assert not correr(l, tipo="ventilador de torre")["opciones"]["tam"]
+
+
+def test_el_tipo_sale_de_los_titulos_de_las_tiendas():
+    casos = [("heladeras", "VINERA TERMOELECTRICA NAPPO 8 BOTELLAS", "Vinera"), ("heladeras", "FRIGOBAR NAPPO 50L", "Frigobar"), ("heladeras", "VISICOOLER MIDEA 300 LTS", "Exhibidora"),
+             ("heladeras", "HELADERA SIDE BY SIDE LG 600L", "Side by side y 3 o 4 puertas"), ("heladeras", "HELADERA MIDEA 300L 2 PUERTAS", "Heladera"),
+             ("lavarropas", "SAMSUNG LAVASECARROPAS 22/13 KG", "Lavasecarropas"), ("lavarropas", "LAVARROPAS SEMIAUTOMATICO 10KG", "Semiautomático"), ("lavarropas", "LAVARROPAS 8KG C/FRONTAL", "Carga frontal"),
+             ("congeladores", "CONGELADOR HORIZONTAL 200L", "Horizontal"), ("motos", "TRICICLO MOTOCARGA 200CC", "Motocarga")]
+    f = correr([prod("X", c, titulos=[t]) for c, t, _ in casos])["fichas"]
+    assert [x["tipo"] for x in f] == [e for *_, e in casos]
+
+
+def test_una_vinera_sin_litros_no_es_un_dato_que_falte():
+    l = [prod("Heladera Midea 300L", "heladeras", titulos=["HELADERA MIDEA 300L"]), prod("Heladera LG 400L", "heladeras", titulos=["HELADERA LG 400L"]), prod("Vinera", "heladeras", titulos=["VINERA NAPPO 8 BOTELLAS"])]
+    assert "sin" not in [o["clave"] for o in correr(l)["opciones"]["tam"]]

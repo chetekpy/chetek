@@ -18,7 +18,7 @@ from rapidfuzz import fuzz
 
 from .cocinas import atributos_cocina, nombre_cocina, unir_cocinas
 from .models import Oferta
-from .normalize import Atributos, atributos
+from .normalize import Atributos, atributos, categoria_para_mostrar
 from .hogar import TIPOS_HOGAR
 from .pequenos import atributos_pequeno, nombre_pequeno, unir_pequenos
 from .referencias import modelo_oficial, nombre as nombre_oficial
@@ -275,7 +275,7 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
             nombre = n
         else:
             nombre = Counter(ofertas[i].titulo for i in idx).most_common(1)[0][0]
-        g = Grupo(clave=f"g{raiz}", categoria=a.categoria, nombre=" ".join(nombre.split()),
+        g = Grupo(clave=f"g{raiz}", categoria=categoria_para_mostrar(a.categoria, [ofertas[i].titulo for i in idx]), nombre=" ".join(nombre.split()),
                   ofertas=[ofertas[i] for i in idx])
         grupos.append(g)
     return grupos

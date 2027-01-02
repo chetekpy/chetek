@@ -86,3 +86,18 @@ def test_electroban_sin_og_title_usa_h1():
 def test_nombre_sin_potencia():
     a = atributos("PARLANTE INALAMBRICO LG XBOOM XL5S BT 200W RMS - Unica")
     assert "200w" not in a.modelo_tokens and "bt" not in a.modelo_tokens and "rms" not in a.modelo_tokens
+
+
+def test_el_home_theater_de_madera_es_un_mueble():
+    """Stefan, 1/1/2027: "el nombre parece engañoso, ya que mezcla muebles con home theater". El nombre no cambia: de él salen los enlaces."""
+    from chetek.normalize import categoria_para_mostrar as cat, nombre_para_mostrar as ver
+    for t in ("Home Theater Notável NT1340 1830 Freijó Trend Negro", "HB HOME THEATER LUXOR 1.8 C/RUED CIN/OF", 'ESTANTE ABBA HOME THEATER 65" OFF WHITE/FREIJO', 'HOME THEATER 1800 PARA TV 70" + ASPIRADORA DE REGALO'):
+        assert cat("audio", [t]) == "muebles", t
+    for t in ("Jbl Home Theater Sound Bar 500", "Home Theater Sony HT-S20R 5.1", "Parlantes Inalámbricos Sony SA-RS9 para Home Theater (Par) - Negro", "Home Theater Onix 5.1 canales"):
+        assert cat("audio", [t]) == "audio", t
+    assert cat("televisores", ["COMBO NEW OSCAR FEND PARA TV DE HASTA 60"]) == "muebles"
+    assert cat("televisores", ['TV Tokyo 55" + barra de sonido']) == "televisores"
+    assert cat("cocinas", ["INV.MUEBLE DE COCINA GENOVA FREIJ/GRIS"]) == "muebles" and cat("cocinas", ["COCINA CONSUL 5H"]) == "cocinas"
+    assert cat("lavarropas", ["Lavavajillas Carga Frontal ATA"]) == "cocinas"
+    assert ver("muebles", "Home theater Abba Estante Abba Off Freijo") == "Mueble para TV Abba Off Freijo"
+    assert ver("audio", "Home theater Sony HTS20R") == "Home theater Sony HTS20R"

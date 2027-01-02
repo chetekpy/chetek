@@ -267,6 +267,34 @@ def _es_audio(tt: str) -> bool:
     return bool(re.search(AURICULAR_RE, tt)) and any(tok in MARCAS_AURICULAR for tok in tt.split())
 
 
+# "Home theater" es también como las tiendas llaman al mueble para la tele (Notável, Abba, HB). Con una marca o una palabra
+# de sonido es un equipo; sin ninguna, es el mueble (Stefan, 1/1/2027).
+SUENA_RE = (r"\b(parlantes?|speakers?|sound\w*|sonido|barra|bluetooth|canales|subwoofer|dvd|blu ?-?ray|hdmi|rms|watts?|\d+ ?w|[2579] ?[. ] ?[124]|"
+            r"sony|samsung|lg|jbl|philips|panasonic|bose|harman|yamaha|pioneer|aiwa|kolke|klipsch|sonos|edifier|logitech|xion|polk|denon|onkyo|tcl|hisense|xiaomi)\b")
+
+
+def categoria_para_mostrar(categoria: str, titulos: list[str]) -> str:
+    """En qué categoría se muestra. Lo demás (nombre, modelo y con quién se compara) no cambia: de eso salen los enlaces."""
+    ts = [limpiar(t) for t in titulos]
+    if categoria == "audio" and all(re.search(r"\bhome theat(er|re)\b", t) for t in ts) and not any(re.search(SUENA_RE, t) for t in ts):
+        return "muebles"
+    if categoria == "televisores" and all(re.match(r"combo\b.*(\bpara tv\b|\bsofa\b)", t) for t in ts):
+        return "muebles"
+    if categoria == "cocinas" and all(re.search(r"\bkit (de )?cocina\b|\bmueble de cocina\b|^maximuebles\b", t) for t in ts):
+        return "muebles"
+    if categoria == "lavarropas" and all(re.match(r"lava ?vajillas\b", t) for t in ts):
+        return "cocinas"
+    return categoria
+
+
+def nombre_para_mostrar(categoria: str, nombre: str) -> str:
+    """El mismo cambio que hace `visible` en web/datos.js."""
+    if categoria != "muebles" or not re.search(r"\bhome theat(er|re)\b", nombre, re.I):
+        return nombre
+    resto = re.sub(r"\bhome theat(er|re)\b|\bestante\b|\+?\s*\baspiradora\b( de)?( regalo)?", " ", nombre, flags=re.I)
+    return re.sub(r"\b(\S+) \1\b", r"\1", " ".join(f"Mueble para TV {resto}".split()))
+
+
 def tipo_audio(t: str) -> str:
     """Tipo de equipo de audio, para el nombre del producto."""
     if re.search(AURICULAR_RE, t) and not re.search(r"\b(parlantes?|speaker|altavoz)\b", t):
