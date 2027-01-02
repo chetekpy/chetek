@@ -1848,7 +1848,7 @@
 "nombre": "Aspiradora Mondial Turbo AP41"
 },
 "aspiradora-mondial-turbo-ap41gi": {
-"fecha": "2027-01-01",
+"fecha": "2027-01-02",
 "nombre": "Aspiradora Mondial Turbo AP41GI"
 },
 "aspiradora-mondial-turbo-ap41gi-1-8l": {
@@ -3956,7 +3956,7 @@
 "nombre": "Cafetera Nappo Multicapsulas Barista NEC399"
 },
 "cafetera-nappo-multicapsulas-nec183": {
-"fecha": "2026-12-25",
+"fecha": "2027-01-02",
 "nombre": "Cafetera Nappo Multicapsulas NEC183"
 },
 "cafetera-nappo-multicapsulas-nec183-0-85l": {
@@ -6942,6 +6942,10 @@
 "heladera-hisense-rl3b303sawe-300l": {
 "fecha": "2027-01-02",
 "nombre": "Heladera Hisense RL3B303SAWE 300L"
+},
+"heladera-jam-df109x-76l": {
+"fecha": "2027-01-02",
+"nombre": "Heladera Jam DF109X 76L"
 },
 "heladera-jam-jamd207f": {
 "fecha": "2026-12-29",
@@ -13771,6 +13775,10 @@
 "fecha": "2027-01-02",
 "nombre": "Plancha Ariete 929-745"
 },
+"plancha-ariete-vapor-steam-jet-pro-929-855-3l": {
+"fecha": "2027-01-02",
+"nombre": "Plancha Ariete Vapor Steam Jet Pro 929-855 3L"
+},
 "plancha-arno-drygliss": {
 "fecha": "2026-12-18",
 "nombre": "Plancha Arno Drygliss"
@@ -13899,6 +13907,10 @@
 "fecha": "2027-01-02",
 "nombre": "Plancha Britania BFV201R 0,245L"
 },
+"plancha-britania-bfv202az": {
+"fecha": "2027-01-02",
+"nombre": "Plancha Britania BFV202AZ"
+},
 "plancha-britania-bfv70": {
 "fecha": "2027-01-02",
 "nombre": "Plancha Britania BFV70"
@@ -13914,6 +13926,10 @@
 "plancha-consumer-vapor-cmrv1": {
 "fecha": "2027-01-02",
 "nombre": "Plancha Consumer Vapor CMRV1"
+},
+"plancha-electrobras-classic-ebpv50": {
+"fecha": "2027-01-02",
+"nombre": "Plancha Electrobras Classic EBPV50"
 },
 "plancha-electrobras-vapor-ebpv10": {
 "fecha": "2027-01-02",
@@ -14190,6 +14206,10 @@
 "plancha-severin-vapor-ba": {
 "fecha": "2027-01-02",
 "nombre": "Plancha Severin Vapor Ba"
+},
+"plancha-smartfy-plegable-fep01b": {
+"fecha": "2027-01-02",
+"nombre": "Plancha Smartfy Plegable FEP01B"
 },
 "plancha-smartfy-vapor-pv01b": {
 "fecha": "2027-01-02",
@@ -18672,7 +18692,7 @@
 "nombre": "Xiaomi 17 ULTRA 512GB"
 },
 "xiaomi-17-ultra-5g-512gb": {
-"fecha": "2026-12-15",
+"fecha": "2027-01-02",
 "nombre": "Xiaomi 17 ULTRA 5G 512GB"
 },
 "xiaomi-17t-512gb": {
