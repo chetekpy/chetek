@@ -49,8 +49,8 @@ def test_lo_que_no_dice_el_nombre_sale_de_los_titulos():
     casos = [  # categoría, nombre, títulos de las tiendas, tamaño, número que se puede escribir
         ("heladeras", "Heladera Goodweather GW365", ["HELADERA GOODWEATHER GW-365W", "GW-365W 2 PUERTAS 275 litros", "GOODWEATHER 275L. GW-365W"], "Más de 250 a 350 litros", "275 litros"),
         ("heladeras", "Heladera Tcl P286TMN", ["TCL 350L P286TMN", "TCL 350L P286TMC", "TCL 360L. P286TM"], "Más de 250 a 350 litros", "350 litros"),
-        ("heladeras", "Heladera Electrolux ERS44", ["SIDE BY 440/473 ERS44", "ELECTROLUX 472 L", "ELECTROLUX 440L"], None, None),  # no se ponen de acuerdo
-        ("heladeras", "Heladera Fama H300", ["HELADERA FAMA H-300 NEGRO", "HELADERA FAMA H-300"], None, None),  # un código no dice litros
+        ("heladeras", "Heladera Electrolux X", ["SIDE BY 440/473 ERS44", "ELECTROLUX 472 L", "ELECTROLUX 440L"], None, None),  # no se ponen de acuerdo
+        ("heladeras", "Heladera Fama H999", ["HELADERA FAMA H-999 NEGRO", "HELADERA FAMA H-999"], None, None),  # un código no dice litros
         ("congeladores", "Congelador Midea MOD. 300", ["Freezer Midea Mod. 300 Inverter"], "Más de 250 a 350 litros", None),
         ("congeladores", "Congelador Midea MOD", ["FREEZER MIDEA MOD 120, 1 TAPA"], "Hasta 150 litros", None),
         ("lavarropas", "Lavarropa X", ["LAVADORA 14KG12PROG"], "Más de 13 a 16 kg", None), ("lavarropas", "Lavarropa Y", ["Lavasecarropas LG 22/16 KL"], "Más de 16 kg", None),
@@ -62,8 +62,8 @@ def test_lo_que_no_dice_el_nombre_sale_de_los_titulos():
     ]
     medidas = [f["medida"] or {} for f in correr([prod(n, c, titulos=t) for c, n, t, _, _ in casos])["fichas"]]
     assert [(m.get("texto"), m.get("exacta")) for m in medidas] == [(x, e) for *_, x, e in casos]
-    # El nombre manda sobre los títulos; la marca también se busca en ellos.
-    f = correr([prod("Heladera Lg 300L", "heladeras", titulos=["LG 500L", "LG 500L"]), prod("Lavarropa 7kg", "lavarropas", titulos=["LAVARROPAS CANDY 7KG"])])["fichas"]
+    # La marca también se busca en los títulos.
+    f = correr([prod("Heladera Lg 300L", "heladeras"), prod("Lavarropa 7kg", "lavarropas", titulos=["LAVARROPAS CANDY 7KG"])])["fichas"]
     assert f[0]["medida"]["exacta"] == "300 litros" and f[1]["marca"] == "Candy"
 
 
@@ -139,3 +139,32 @@ def test_anda_en_iphone_viejos():
     """La búsqueda hacia atrás en una expresión regular deja sin filtros a los iOS anteriores a 16.4."""
     codigo = [x for x in FILTROS_JS.read_text(encoding="utf-8").splitlines() if not x.startswith("//")]
     assert not any("(?<" in x for x in codigo)
+
+
+def test_litros_de_la_ficha_y_de_otra_ficha_del_mismo_modelo():
+    """Stefan, 1/1/2027: "su capacidad no esta ya en su nombre". La Fama H-300 es de 212 litros según la ficha de Inverfin."""
+    l = [prod("Heladera Fama H300", "heladeras", titulos=["HELADERA FAMA H-300"]), prod("Heladera Electrolux ERS44F6Y5AI", "heladeras", titulos=["472 L - ERS44F6Y5AI", "440L ERS44F6Y5AI"]),
+         prod("Heladera QTFRI75", "heladeras", titulos=["FRIGOBAR QUANTA QTFRI75"]), prod("Heladera QTFRI75 75L", "heladeras", titulos=["QUANTA 75L QTFRI75"]),
+         # el mismo código con litros distintos, y el mismo código en otra marca: no se completa
+         prod("Heladera Lg GX12345", "heladeras", titulos=[]), prod("Heladera Lg GX12345 300L", "heladeras"), prod("Heladera Lg GX12345 500L", "heladeras"),
+         prod("Heladera Midea ZZ777", "heladeras"), prod("Heladera Jam ZZ777 300L", "heladeras")]
+    assert [(f["medida"] or {}).get("exacta") for f in correr(l)["fichas"]] == ["212 litros", "440 litros", "75 litros", "75 litros", None, "300 litros", "500 litros", None, "300 litros"]
+    # Un celular viene en varias memorias: no se completa.
+    c = [prod("Celular Tcl T522A", "celulares"), prod("Celular Tcl T522A 128GB", "celulares")]
+    assert correr(c)["fichas"][0]["medida"] is None
+
+
+def test_en_litros_kilos_y_memoria_mandan_las_tiendas():
+    """Nuestro nombre tenía los kilos del secado, un pedazo del código o el número de una sola tienda."""
+    casos = [
+        ("lavarropas", "Lavarropa Samsung WD22T 13kg", ["SAMSUNG 22KG SECADO 13KG", "Samsung 22/13 kg WD22T"], "22 kg"),
+        ("lavarropas", "Lavarropa Tcl P610FL 10kg", ["TCL 10,5kg P610FL", "TCL 10.5KG P610FL"], "10,5 kg"),
+        ("lavarropas", "Lavarropa James 10kg", ["JAMES 10KG", "JAMES 12KG"], "10 kg"),  # empate: queda el nombre
+        ("heladeras", "Heladera Electrolux IT70S 580L", ["508LTS IT70S", "508L IT70S", "IT70S 580 LITROS"], "508 litros"),
+        ("heladeras", "Heladera Ecosilkon RF052 300L", ["REFRIGERADOR CARNICERO RF-052, 1.300L"], "1300 litros"),
+        ("pequenos", "Hervidora Speed SJE15L 1,5L", ["SPEED 1.5L SJE1.5L", "Speed SJE1.5LII-BC 1.5 L"], "1,5 litros"),
+    ]
+    f = correr([prod(n, c, titulos=t) for c, n, t, _ in casos])["fichas"]
+    assert [x["medida"]["exacta"] for x in f] == [e for *_, e in casos]
+    f = correr([prod("Tcl K70 POWER 16GB", "celulares", titulos=["TCL K70 POWER 256 ROM 16GB RAM"])])["fichas"]
+    assert f[0]["medida"]["texto"] == "256 GB"
