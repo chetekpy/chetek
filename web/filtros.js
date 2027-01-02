@@ -264,6 +264,7 @@ function marcaDe(p) {
 // ---- lo de cada producto, una sola vez ----
 const FICHAS = new WeakMap();
 export function ficha(p) {
+  p = p.base || p; // visto en un plazo (datos.js) es el mismo producto
   let f = FICHAS.get(p);
   if (!f) FICHAS.set(p, f = { marca: marcaDe(p), tipo: tipoDe(p), medida: medidaDe(p) });
   return f;

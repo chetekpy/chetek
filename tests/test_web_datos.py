@@ -118,3 +118,21 @@ def test_una_imagen_repetida_en_otra_categoria_no_es_la_foto():
     r = subprocess.run(["node", "-e", js], input=json.dumps({"js": DATOS_JS.read_text(encoding="utf-8"), "csv": csv}), capture_output=True, text=True, encoding="utf-8", check=True)
     # Nunca la de la más barata (olier): la delataría.
     assert dict(json.loads(r.stdout)) == {"Aire Tokyo": "buena.jpg", "iPhone 16": "", "Aire Jam": ""}
+
+
+def test_el_producto_se_abre_en_el_plazo_que_se_comparaba():
+    """La TV Tokyo 65 (Stefan, 2/1/2027): en la lista de 18 cuotas a 259.000, al abrirla decía 255.000 en 24."""
+    if not shutil.which("node"):
+        pytest.skip("hace falta Node")
+    prog = """
+import fs from "fs";
+globalThis.window = {}; (0, eval)(fs.readFileSync(0, "utf8"));
+const o = (tienda, cuota, planes, mas = {}) => ({ tienda, cuota, planes, contado: 3689000, vale: true, valeCuota: true, imagen: tienda + ".jpg", ...mas });
+const a = o("bristol", "18 x Gs. 259.000", "18x259000"), b = o("universo", "24 x Gs. 255.000", "24x255000"), t = o("nissei", "18 x Gs. 244.833", "18x244833", { conTarjeta: true }), s = o("x", "18 x Gs. 100.000", "18x100000", { valeCuota: false });
+const p = { ofertas: [a, b, t, s], fotos: ["bristol.jpg", "universo.jpg"], cuotaGancho: { n: 24, monto: 255000, total: 6120000, oferta: b } };
+const D = window.ChetekDatos, v = D.aPlazo(p, 18), g = v.cuotaGancho;
+console.log(JSON.stringify([g.n, g.monto, g.total, g.oferta.tienda, v.fotos, v.base === p, D.aPlazo(p, 24) === p, D.aPlazo(p, 7) === p, D.aPlazo(p, 0) === p, D.aPlazo(v, 24) === p]));
+"""
+    js = (Path(__file__).resolve().parent.parent / "web" / "datos.js").read_text(encoding="utf-8")
+    r = subprocess.run(["node", "--input-type=module", "-e", prog], input=js, capture_output=True, text=True, encoding="utf-8", check=True)
+    assert json.loads(r.stdout) == [18, 259000, 4662000, "bristol", ["universo.jpg"], True, True, True, True, True]

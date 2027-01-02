@@ -49,7 +49,7 @@ def test_lo_publicado_en_redes_esta_bien_escrito():
 
 
 def test_chequear_un_precio_es_solo_para_registrados():
-    assert '$("ya").hidden = !ve' in APP and "if (!seVe(P)) return;" in APP
+    assert '$("ya").hidden = !reg' in APP and "if (!seVe()) return;" in APP
 
 
 def test_olfita_es_la_misma_inspectora_en_todos_lados():
@@ -83,10 +83,10 @@ def test_la_espera_es_solo_para_quien_pide_y_dice_la_verdad():
     assert not re.search(r"en vivo|tiempo real|ahora mismo|buscando", _funcion("esperar") + dicho, re.I)
 
 
-def test_la_pregunta_no_recomienda_no_da_pistas_y_no_se_guarda():
+def test_elegir_cuotas_o_contado_no_tapa_nada_y_no_se_guarda():
     html = (WEB / "index.html").read_text(encoding="utf-8")
     assert re.findall(r'<button class="bt" type="button" data-como="(\w+)">', html) == ["cuotas", "contado"]
-    assert "const sePregunta = (p) => p.conStock && !p.unica && !!p.cuotaGancho && !deAnuncio(p);" in APP  # no mira si gana la misma tienda
+    assert html.index('<details id="todas"') < html.index('id="elige"') < html.index('id="lista"') and '$("elige").hidden = !reg ||' in APP
     enviado = APP[APP.index("const datos = new URLSearchParams"):APP.index("try {", APP.index("const datos = new URLSearchParams"))]
     assert "ELEGIDO" not in enviado and "ELEGIDO" not in _funcion("anotarVista") and "ELEGIDO" not in _funcion("contarPaso")
 

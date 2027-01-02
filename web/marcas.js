@@ -119,7 +119,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 // Un renglón: la marca, lo que la distingue, su precio y `nota` debajo.
 function renglon(f, n, reg, datos, nota, { ficha, gs, enlace, dibujo, enTiendas }) {
   const im = foto(f.p, n, f.monto, reg), tam = ficha(f.p).medida.exacta;
-  return `<li><a href="${esc(enlace(f.p))}" data-id="${esc(f.p.id)}"><img src="${esc(im || dibujo(f.p))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${dibujo(f.p)}'">`
+  return `<li><a href="${esc(enlace(f.p, n))}" data-id="${esc(f.p.id)}" data-n="${n}"><img src="${esc(im || dibujo(f.p))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${dibujo(f.p)}'">`
     + `<span class="m"><b>${esc(f.marca)}</b><small>${[...(tam ? [tam] : []), ...datos(f.p), enTiendas(f.p)].map(esc).join(" · ")}</small></span>`
     + `<span class="p"><b>${gs(f.monto)}</b><small>${nota}</small></span></a></li>`;
 }
