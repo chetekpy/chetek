@@ -8,7 +8,7 @@
       const doc = new DOMParser().parseFromString(await (await fetch("/index.html")).text(), "text/html"), de = (id) => doc.getElementById(id);
       if (!de("caso")) throw new Error("sin portada");
       const viejo = document.querySelector('link[href$="estilo.css"]');
-      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=0d32b930" });
+      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=e5246ca1" });
       await new Promise((listo) => { css.onload = css.onerror = listo; document.head.append(css); });
       if (viejo) viejo.remove();
       const barra = document.createElement("div"), main = document.createElement("main"), hero = de("hero");
@@ -21,9 +21,9 @@
     } catch { return; } // queda la página vieja, con su precio y sus enlaces
   }
   // El navegador guarda los archivos 4 horas: en una página p/<slug>/ hecha antes puede venir un datos.js viejo.
-  const VERSION = "0d32b930"; // la pone herramientas/version_web.py
+  const VERSION = "e5246ca1"; // la pone herramientas/version_web.py
   if (!window.ChetekDatos || ChetekDatos.version !== VERSION) await new Promise((listo) => {
-    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=0d32b930", onload: listo, onerror: listo }));
+    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=e5246ca1", onload: listo, onerror: listo }));
   });
   const D = window.ChetekDatos, CFG = window.CHETEK || {};
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -328,7 +328,7 @@
   // Ventas de Electroban: el enlace de esa tienda abre su WhatsApp con el producto escrito y, si eligió cuotas, el plazo.
   // Si la lista no llega, el producto no está o está agotado, queda el enlace de siempre. El orden de las tiendas no cambia.
   let VENTAS = null;
-  if (CFG.ELECTROBAN_WSP) import("/electroban.js?v=0d32b930").then((m) => { VENTAS = m; dibujar(); }).catch(() => {});
+  if (CFG.ELECTROBAN_WSP) import("/electroban.js?v=e5246ca1").then((m) => { VENTAS = m; dibujar(); }).catch(() => {});
   function aDonde(p, o) {
     const v = VENTAS && !o.sinStock && VENTAS.deVentas(o.url);
     return v ? VENTAS.chat(CFG.ELECTROBAN_WSP, v, eligio(p) === "cuotas" && !o.conTarjeta && nCuotas(o)) : o.url;
@@ -349,7 +349,7 @@
   const eligio = (p) => ELEGIDO.get(p.id) || DESTAPADOS.get(p.nombre) || undefined;
   const deAnuncio = (p) => DESDE_ANUNCIO && p === FIJO && !!p.cuotaGancho;
   const sePregunta = (p) => p.conStock && !!p.cuotaGancho && !deAnuncio(p);
-  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=0d32b930").then((m) => (CASO = m)).catch(() => (trayendo = null)));
+  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=e5246ca1").then((m) => (CASO = m)).catch(() => (trayendo = null)));
   function abrirCaso(p, directo, corta) {
     return !!CASO && CASO.abrir({
       p, directo, corta, fecha: fechaPrecios ? D.fechaLinda(fechaPrecios) : "", enlace: (CFG.SITIO_URL || location.origin) + enlace(p, "caso"),
@@ -487,14 +487,15 @@
     const preguntar = sePregunta(p) && !ve;
     $("elige").hidden = !preguntar;
     $("ver").hidden = ve || preguntar; $("todas").hidden = $("wsp").hidden = !ve;
-    $("ver").textContent = p.unica ? "Ver en qué tienda y a qué precio" : deAnuncio(p) ? `Ver las ${n} tiendas y el contado` : "Ver en qué tienda está";
-    // Con el WhatsApp de Olfita abierto, quien no se registró elige entre escribirle o dejar sus datos.
+    $("ver").textContent = deAnuncio(p) ? `Mostrar las ${n} tiendas y el contado` : "Mostrar precio y tienda";
+    // Quien ya está en la página quiere ver el precio acá (Stefan, 1/1/2027): el botón grande lo muestra, y escribirle a
+    // Olfita queda abajo, chico, para quien prefiere preguntar.
     const chat = OLFITA && !reg && !!$("olf");
     if ($("olf")) $("olf").hidden = $("olfa").hidden = !chat;
-    $("ver").classList.toggle("seg", chat);
+    if (!reg) { $("elige").hidden = true; $("ver").hidden = false; }
     if (chat) {
+      $("ver").after($("olf"), $("olfa")); // en las páginas guardadas de antes estaban arriba
       $("olf").href = `https://wa.me/${CFG.OLFITA_WSP}?text=${encodeURIComponent(`Hola Olfita, busco ${p.nombre}. Acepto la política de privacidad: chetekcompara.com/privacidad${deDonde ? "?ref=" + deDonde : ""}`)}`;
-      $("elige").hidden = true; $("ver").hidden = false; $("ver").textContent = "Prefiero dejar mis datos";
     }
     $("tt").textContent = n > 1 ? `Ver las ${n} tiendas` : "Ver la tienda";
     $("lista").innerHTML = ve ? tabla(p) : ""; // tapado, los datos ni siquiera están en la página
@@ -546,11 +547,10 @@
   // siempre. F: lo elegido; va en la dirección, para volver atrás y compartir.
   let FILTROS = null, trayendoFiltros = null, F = {}, barraHecha = "";
   const deLaDireccion = (d) => Object.fromEntries(["tipo", "marca", "tam", "precio", "varias", "orden"].map((k) => [k, d.get(k) || ""]).filter(([, v]) => v));
-  const traerFiltros = () => (trayendoFiltros = trayendoFiltros || import("/filtros.js?v=0d32b930").then((m) => { FILTROS = m; grilla(); }).catch(() => (trayendoFiltros = null)));
+  const traerFiltros = () => (trayendoFiltros = trayendoFiltros || import("/filtros.js?v=e5246ca1").then((m) => { FILTROS = m; grilla(); }).catch(() => (trayendoFiltros = null)));
   let alRegistrarse = null; // el contado que se quiso usar sin registro: se aplica apenas se registra
   function cambiarFiltro(k, v) {
     if (v === FILTROS.CANDADO) {
-      barraHecha = ""; grilla(); // la lista vuelve a lo que estaba elegido
       abrirRegistro();
       alRegistrarse = () => { if (k === "orden") cambiarFiltro("orden", "contado"); };
       return;
@@ -560,7 +560,7 @@
     limite = PASO;
     history.replaceState(null, "", "/?" + new URLSearchParams({ ...(q ? { q } : { cat }), ...F }));
     barraHecha = ""; grilla();
-    const foco = $("filtros").querySelector(k === "varias" ? "[data-varias]" : `[name=${k || "orden"}]`);
+    const foco = $("filtros").querySelector(k === "varias" ? "[data-varias]" : `[data-lista=${k || "orden"}]`);
     if (foco) foco.focus({ preventScroll: true });
   }
   function dibujarFiltros(r) {
@@ -568,14 +568,18 @@
     if (!b) { // las páginas guardadas de antes no traen su lugar: se agrega
       $("grilla").insertAdjacentHTML("beforebegin", '<div class="filtros" id="filtros" role="group" aria-label="Filtrar y ordenar"></div>');
       b = $("filtros");
-      b.addEventListener("change", (e) => cambiarFiltro(e.target.name, e.target.value));
-      b.addEventListener("click", (e) => { const x = e.target.closest("button"); if (x) "borrar" in x.dataset ? cambiarFiltro("") : cambiarFiltro("varias", F.varias ? "" : "1"); });
+      b.addEventListener("click", (e) => {
+        const x = e.target.closest("button");
+        if (!x) return;
+        if (x.dataset.lista) return FILTROS.abrir(x, cambiarFiltro, () => setTimeout(grilla));
+        FILTROS.cerrar(); "borrar" in x.dataset ? cambiarFiltro("") : cambiarFiltro("varias", F.varias ? "" : "1");
+      });
     }
     const html = r ? FILTROS.barra(r, F, registrado()) : "";
     b.hidden = !html;
     if (html === barraHecha) return;
-    // Con una lista abierta no se toca (la segunda tanda de productos llega sola): se pone al día al salir de ahí.
-    if (barraHecha && html && b.contains(document.activeElement)) return b.addEventListener("focusout", () => setTimeout(grilla), { once: true });
+    // Con una lista abierta no se toca (la segunda tanda de productos llega sola): se pone al día al cerrarla.
+    if (html && FILTROS.hayAbierta()) return;
     b.innerHTML = barraHecha = html;
   }
   function grilla() {
@@ -891,6 +895,7 @@
       if (!$("sug").hidden) sugerir();
     });
     addEventListener("popstate", () => {
+      if (FILTROS) FILTROS.cerrar();
       const p = segunDireccion(), buscando = !!(q || cat);
       CHEQUEADO = !!p;
       if (!p && !buscando && PRODUCTO) return location.reload(); // de la página de un producto se vuelve a la portada entera

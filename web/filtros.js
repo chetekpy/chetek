@@ -58,7 +58,7 @@ const TIPOS = {
   aires: { "Aire acondicionado": /\b(aires?|acondicionador|split)\b/, "Ventilador de pie": /\bventilador.*\bpie\b/, "Ventilador de pared": /\bventilador.*\bpared\b/, "Ventilador de techo": /\bventilador.*\btecho\b/, "Ventilador de mesa": /\bventilador.*\bmesa\b/, "Otro ventilador": /\bventilador/, "Climatizador": /\bclimatizador/, "Calefactor": /\b(calefactor|estufa|caloventor|calentador)/ },
   sommiers: { "Sommier": /\bsommiers?\b/, "Colchón": /\bcolchon/, "Base": /\bbase\b/ },
   audio: { "Parlante": /\b(parlantes?|speakers?|altavo[a-z]+|torre|partybox|boombox|xboom)\b/, "Auricular": /\b(auricular(es)?|audifonos?|headsets?|headphones?|earbuds|buds|airpods)\b/, "Barra de sonido": /\b(barra|soundbar)\b/, "Minicomponente": /\b(mini ?componentes?|micro ?sistema|equipo)\b/, "Home theater": /\bhome theat/ },
-  muebles: { "Silla": /\bsillas?\b/, "Mesa": /\b(mesas?|mesitas?)\b/, "Juego de comedor": /\bcomedor\b/, "Ropero": /\b(roperos?|placares?|placards?|guardarropas?)\b/, "Sofá": /\b(sofas?|sillon(es)?|living|esquinero)\b/, "Poltrona y puff": /\b(poltronas?|puff?s?|butacas?)\b/, "Escritorio": /\bescritorios?\b/, "Rack y panel de TV": /\b(racks?|panel(es)?)\b/, "Cama y cabecera": /\b(camas?|cabeceras?|cunas?|cuchetas?)\b/, "Cómoda y tocador": /\b(comodas?|tocador(es)?|cajonera)\b/, "Estante y biblioteca": /\b(estantes?|estanterias?|bibliotecas?)\b/, "Aparador y cristalera": /\b(aparador(es)?|cristaleras?|buffet)\b/, "Armario y zapatero": /\b(armarios?|zapateros?|multiusos?)\b/, "Mueble de cocina": /\b(cocina|alacena|paneleiro)\b/ },
+  muebles: { "Silla": /\bsillas?\b/, "Mesa": /\b(mesas?|mesitas?)\b/, "Juego de comedor": /\bcomedor\b/, "Ropero": /\b(roperos?|placares?|placards?|guardarropas?)\b/, "Sofá": /\b(sofas?|sillon(es)?|living|esquinero)\b/, "Poltrona y puff": /\b(poltronas?|puff?s?|butacas?)\b/, "Escritorio": /\bescritorios?\b/, "Rack y panel de TV": /\b(racks?|panel(es)?|bancada|home)\b/, "Cama y cabecera": /\b(camas?|cabeceras?|cunas?|cuchetas?)\b/, "Cómoda y tocador": /\b(comodas?|tocador(es)?|cajonera)\b/, "Estante y biblioteca": /\b(estantes?|estanterias?|bibliotecas?)\b/, "Aparador y cristalera": /\b(aparador(es)?|cristaleras?|buffet)\b/, "Armario y zapatero": /\b(armarios?|zapateros?|multiusos?)\b/, "Mueble de cocina": /\b(cocina|alacena|paneleiro)\b/ },
   pequenos: { "Freidora": /\b(freidoras?|air ?fryer)/, "Licuadora": /\blicuadoras?/, "Cafetera": /\bcafeteras?/, "Aspiradora": /\baspiradoras?/, "Batidora": /\bbatidoras?/, "Plancha": /\bplanchas?/, "Sandwichera": /\bsandwicheras?/, "Hervidora": /\b(hervidoras?|hervidor|pava)\b/, "Mixer": /\b(mixers?|minipimer)\b/, "Tostadora": /\b(tostadoras?|tostador)\b/, "Procesadora": /\b(multi)?procesador/, "Vaporizador de ropa": /\bvaporizador/, "Exprimidor y juguera": /\b(exprimidor|juguera|extractor de jugo)/, "Waflera": /\bwaf/, "Panificadora": /\bpanificadora/, "Arrocera y olla": /\b(arrocera|olla)/, "Robot de cocina": /\brobot\b/, "Amasadora": /\bamasadora/, "Molinillo": /\b(molinillo|moledor)/, "Parrilla y grill": /\b(parrilla|grill)/, "Hidrolavadora": /\bhidrolavadora/ },
 };
 // El tipo que aparece antes en el nombre: "Panel ... para TV", "Microondas con grill".
@@ -198,26 +198,74 @@ export function aplicar(l, e, reg = false) {
 
 // ---- la barra ----
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const opcion = (o, v) => `<option value="${esc(o.clave)}"${o.clave === v ? " selected" : ""}>${esc(o.texto)}${o.n != null ? ` (${o.n})` : ""}</option>`;
-function lista(k, rotulo, todas, ops, v, hecho) {
-  if (ops.length < 2 && !v && !hecho) return "";
-  if (v && !hecho && !ops.some((o) => o.clave === v)) ops = [...ops, { clave: v, texto: v, n: 0 }];
-  let dentro = hecho || ops.map((o) => opcion(o, v)).join("");
-  if (k === "marca" && ops.length > 12) { // muchas marcas: las seis con más productos arriba
-    const top = new Set(ops.filter((o) => o.clave !== NINGUNO).sort((a, b) => b.n - a.n).slice(0, 6));
-    dentro = `<optgroup label="Con más productos">${[...top].map((o) => opcion(o, v)).join("")}</optgroup><optgroup label="Todas las demás">${ops.filter((o) => !top.has(o)).map((o) => opcion(o, v)).join("")}</optgroup>`;
-  }
-  return `<label class="f-${k}${v ? " si" : ""}"><small>${rotulo}</small><select name="${k}">${todas ? `<option value="">${todas}</option>` : ""}${dentro}</select></label>`;
+// Listas propias y no las del teléfono: la del iPhone queda abierta después de elegir (Stefan, 1/1/2027).
+// Cada una es un botón; la lista se arma al abrirla (abrir) y se cierra sola al tocar una opción.
+const LISTAS = {};
+function lista(k, rotulo, grupos, v, siempre) {
+  const ops = grupos.flatMap((g) => g.ops);
+  if (!siempre && ops.filter((o) => o.clave).length < 2 && !v) return "";
+  const suya = ops.find((o) => o.clave === (v || "")) || (v ? { clave: v, texto: v } : ops[0]);
+  LISTAS[k] = { rotulo, grupos, v: suya.clave };
+  return `<div class="f f-${k}${v ? " si" : ""}"><button type="button" class="elegir" data-lista="${k}" aria-haspopup="listbox" aria-expanded="false"><small>${rotulo}</small><span>${esc(suya.texto)}</span></button></div>`;
 }
+const todas = (texto) => ({ ops: [{ clave: "", texto }] });
 export function barra(r, e, reg = false) {
   e = limpio(e, reg);
-  const grupo = (t, x) => `<optgroup label="${t}">${x}</optgroup>`, de = (t) => r.opciones.precio.filter((o) => o.clave[0] === t).map((o) => opcion(o.clave === e.precio ? { ...o, n: null } : o, e.precio)).join("");
-  const conCandado = (t) => `<option value="${CANDADO}">🔒 ${t}</option>`;
-  const precios = (de("c") ? grupo("Cuota por mes, hasta", de("c")) : "") + (!reg ? grupo("Al contado", conCandado("Gratis, con tu registro")) : de("k") ? grupo("Al contado, hasta", de("k")) : "");
-  const ordenes = Object.entries(ORDENES).map(([clave, texto]) => (clave === "contado" && !reg ? conCandado(texto) : opcion({ clave, texto }, e.orden || ""))).join("");
-  const o = r.opciones, hay = CLAVES.some((k) => e[k]);
-  return lista("tipo", "Tipo", "Todos", o.tipo, e.tipo) + lista("marca", "Marca", "Todas", o.marca, e.marca) + lista("tam", ROTULO[r.unidad], /^(pulg|gb|cc|plaza|hor)$/.test(r.unidad) ? "Todas" : "Todos", o.tam, r.unidad && e.tam)
-    + lista("precio", { c: "Cuota, hasta", k: "Contado, hasta" }[(e.precio || "")[0]] || "Precio", "Cualquiera", o.precio, e.precio, precios)
-    + lista("orden", "Ordenar por", "", [], e.orden || "", ordenes)
+  for (const k in LISTAS) delete LISTAS[k];
+  const o = r.opciones, hay = CLAVES.some((k) => e[k]), candado = (texto) => ({ clave: CANDADO, texto: `🔒 ${texto}` });
+  const de = (t) => o.precio.filter((x) => x.clave[0] === t);
+  const conMarcas = () => { // muchas marcas: las seis con más productos arriba
+    if (o.marca.length <= 12) return [{ ops: o.marca }];
+    const top = o.marca.filter((x) => x.clave !== NINGUNO).sort((a, b) => b.n - a.n).slice(0, 6);
+    return [{ titulo: "Con más productos", ops: top }, { titulo: "Todas las demás", ops: o.marca.filter((x) => !top.includes(x)) }];
+  };
+  const precios = [{ titulo: "Cuota por mes, hasta", ops: de("c") }, reg ? { titulo: "Al contado, hasta", ops: de("k") } : { titulo: "Al contado", ops: [candado("Gratis, con tu registro")] }].filter((g) => g.ops.length);
+  const ordenes = Object.entries(ORDENES).map(([clave, texto]) => (clave === "contado" && !reg ? candado(texto) : { clave, texto }));
+  return lista("tipo", "Tipo", [todas("Todos"), { ops: o.tipo }], e.tipo) + lista("marca", "Marca", [todas("Todas"), ...conMarcas()], e.marca)
+    + lista("tam", ROTULO[r.unidad], [todas(/^(pulg|gb|cc|plaza|hor)$/.test(r.unidad) ? "Todas" : "Todos"), { ops: o.tam }], r.unidad && e.tam)
+    + lista("precio", { c: "Cuota, hasta", k: "Contado, hasta" }[(e.precio || "")[0]] || "Precio", [todas("Cualquiera"), ...precios], e.precio, precios.length)
+    + lista("orden", "Ordenar por", [{ ops: ordenes }], e.orden, true)
     + `<div class="abajo">${r.varias || e.varias ? `<button type="button" data-varias aria-pressed="${!!e.varias}">En 2 o más tiendas con stock (${r.varias})</button>` : ""}${hay ? '<button type="button" class="borrar" data-borrar>Borrar filtros</button>' : ""}</div>`;
 }
+// Lo que va dentro de una lista abierta.
+export function opcionesDe(k) {
+  const { rotulo, grupos, v } = LISTAS[k];
+  const una = (o) => `<button type="button" role="option" data-v="${esc(o.clave)}" aria-selected="${o.clave === v}"><span>${esc(o.texto)}</span>${o.n != null ? `<i>${o.n}</i>` : ""}</button>`;
+  return `<div class="hoja-f"><p>${rotulo}<button type="button" data-cerrar aria-label="Cerrar">✕</button></p><div role="listbox" aria-label="${rotulo}">${grupos.map((g) => `<div role="group"${g.titulo ? ` aria-label="${g.titulo}"><b>${g.titulo}</b>` : ">"}${g.ops.map(una).join("")}</div>`).join("")}</div></div>`;
+}
+
+// ---- abrir y cerrar ----
+let abierta = null; // { boton, panel, alCerrar }
+export const hayAbierta = () => !!abierta;
+export function cerrar(foco) {
+  if (!abierta) return;
+  const { boton, panel, alCerrar } = abierta;
+  abierta = null;
+  panel.remove(); boton.setAttribute("aria-expanded", "false"); document.documentElement.classList.remove("eligiendo");
+  if (foco) boton.focus({ preventScroll: true });
+  if (alCerrar) alCerrar();
+}
+// elegido(k, v) se llama ya con la lista cerrada; alCerrar, si se cerró sin elegir.
+export function abrir(boton, elegido, alCerrar) {
+  const mismo = abierta && abierta.boton === boton;
+  cerrar();
+  if (mismo) return;
+  const k = boton.dataset.lista, panel = document.createElement("div");
+  panel.className = "telon"; panel.innerHTML = opcionesDe(k);
+  boton.after(panel); boton.setAttribute("aria-expanded", "true"); document.documentElement.classList.add("eligiendo");
+  abierta = { boton, panel, alCerrar };
+  panel.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const o = e.target.closest("[data-v]");
+    if (o) { abierta.alCerrar = null; cerrar(true); elegido(k, o.dataset.v); } else if (e.target === panel || e.target.closest("[data-cerrar]")) cerrar(true);
+  });
+  panel.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { e.stopPropagation(); return cerrar(true); }
+    const ops = [...panel.querySelectorAll("[data-v]")], i = ops.indexOf(document.activeElement);
+    const a = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: ops.length - 1 }[e.key];
+    if (a != null) { e.preventDefault(); (ops[a] || ops[i] || ops[0]).focus(); }
+  });
+  const suya = panel.querySelector("[aria-selected=true]") || panel.querySelector("[data-v]");
+  if (suya) { const l = panel.querySelector("[role=listbox]"); l.scrollTop = suya.offsetTop - l.offsetTop - l.clientHeight / 2; suya.focus({ preventScroll: true }); }
+}
+if (typeof document !== "undefined") document.addEventListener("click", (e) => { if (abierta && !abierta.panel.parentElement.contains(e.target)) cerrar(); });

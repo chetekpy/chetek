@@ -1148,3 +1148,11 @@ def test_tienda_a_mano_sin_contado_no_inventa_uno(tmp_path, monkeypatch):
     f = next(csv.DictReader(open(tmp_path / "c.csv", encoding="utf-8")))
     assert (f["contado"], f["recargo_pct"], f["plan_cuota_mas_baja"]) == ("", "", "24 x Gs. 80.000")  # nunca un contado inventado
     assert exclusivas([g]) == []
+
+
+def test_el_mueble_para_la_tele_no_es_una_tele():
+    from chetek.normalize import _pulgadas, detectar_categoria, limpiar
+    for t in ("BANCADA LIS PARA TV DE 65", "HOME DENVER FLEX P/ TV HASTA 60", "MOVELMAX PANEL DE TV BENTO FREIJ/OFF WH", "Home para TV Linea Brasil Ravena Canela/Off White Mate"):
+        assert detectar_categoria(t, None) == "muebles", t
+    for t, n in (('TV TCL 115" SMART QD MINI LED 4K UHD GOOGLE TV 115C7K', 115), ("TV HISENSE 110 110UX", 110), ("TV Smart Panel LED 43 pulgadas", 43)):
+        assert detectar_categoria(t, None) == "televisores" and _pulgadas(limpiar(t)) == n, t
