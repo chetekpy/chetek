@@ -18,7 +18,7 @@ const COLUMNA_USUARIO = COLUMNAS.length + 1;
 // "Sí" cuando la persona mandó a Olfita el mensaje del registro desde ese mismo número (2/1/2027). Lo dice solo el programa de
 // Olfita, que trae una clave al azar (secreto CLAVE_REGISTRO en Cloudflare). Acá va solo su huella SHA-256: sirve para reconocerla
 // y no para averiguarla, así que no hay ningún secreto en este archivo. Las demás filas quedan vacías.
-const HUELLA_CLAVE = "FALTA";
+const HUELLA_CLAVE = "b1fedfa9596f652741d7c76d34222f263f11cc4a8d727adba181f8e14c6da1ed";
 const COLUMNA_CONFIRMADO = COLUMNAS.length + 2;
 // Cuántas personas llegan a cada paso, por día y por origen. Sin datos personales.
 const HOJA_PASOS = "Embudo";
