@@ -1,6 +1,6 @@
 // "La más barata de cada marca" (pedido de Stefan, 1/1/2027). Lo trae app.js y va arriba de la lista al elegir un tamaño.
-// Cada pestaña compara un solo plazo, para no mezclar 12 con 18 cuotas. Sin registro: nada de contado, de tiendas ni de lo
-// que está en una sola tienda; la foto nunca es la de la tienda que da el precio que se muestra.
+// Cada pestaña compara un solo plazo, para no mezclar 12 con 18 cuotas. Sin registro: nada de contado ni de tiendas; lo que
+// está en una sola tienda entra con su cuota (2/1/2027), y la foto nunca es la de la tienda que da el precio que se muestra.
 const llano = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const POCAS = 6, MINIMO = 2;
 const enPlazo = (o, n) => { const m = new RegExp(`(?:^|\\D)${n}x(\\d+)`).exec(o.planes); return m ? +m[1] : null; };
@@ -92,8 +92,8 @@ export function porClase(l, cat, ficha) {
   return { clases: [...c].sort((a, b) => b[1].length - a[1].length), sin };
 }
 // l: productos ya filtrados por tamaño. Devuelve, por plazo (0: contado), una fila por marca de menor a mayor, y las marcas
-// sin precio en ese plazo. Sin registro (reg falso), las filas salen solo de lo que está en 2 o más tiendas, y `suma`
-// son las marcas que de verdad aparecen al registrarse, por orden de letra: sin pistas de cuál es más barata.
+// sin precio en ese plazo. Sin registro (reg falso) no hay filas al contado, y `suma` son las marcas que de verdad aparecen
+// al registrarse, por orden de letra: sin pistas de cuál es más barata.
 export function porMarca(l, reg, ficha, plazos = [18, 12]) {
   const grupos = new Map(), letra = (a, b) => a.localeCompare(b, "es");
   for (const p of l) { const m = ficha(p).marca; if (m && p.conStock && !usado(p)) (grupos.get(m) || grupos.set(m, []).get(m)).push(p); }
@@ -101,7 +101,7 @@ export function porMarca(l, reg, ficha, plazos = [18, 12]) {
   return [...plazos, 0].map((n) => {
     const filas = [], suma = [], sin = [];
     for (const [marca, prods] of grupos) {
-      const todas = mejor(prods, n), ve = reg ? todas : n ? mejor(prods.filter((p) => !p.unica), n) : null;
+      const todas = mejor(prods, n), ve = reg || n ? todas : null;
       // Si la cuota por su plazo da el contado o menos, sin registro lo delataría: esa marca queda con candado.
       if (ve && (reg || ve.monto * n > ve.p.desde)) filas.push({ marca, ...ve }); else if (todas) suma.push(marca); else sin.push(marca);
     }
@@ -116,6 +116,35 @@ export function foto(p, n, monto, reg) {
 }
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// Un renglón: la marca, lo que la distingue, su precio y `nota` debajo.
+function renglon(f, n, reg, datos, nota, { ficha, gs, enlace, dibujo, enTiendas }) {
+  const im = foto(f.p, n, f.monto, reg), tam = ficha(f.p).medida.exacta;
+  return `<li><a href="${esc(enlace(f.p))}" data-id="${esc(f.p.id)}"><img src="${esc(im || dibujo(f.p))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${dibujo(f.p)}'">`
+    + `<span class="m"><b>${esc(f.marca)}</b><small>${[...(tam ? [tam] : []), ...datos(f.p), enTiendas(f.p)].map(esc).join(" · ")}</small></span>`
+    + `<span class="p"><b>${gs(f.monto)}</b><small>${nota}</small></span></a></li>`;
+}
+// Debajo de un producto de una sola tienda (2/1/2027): el más barato de cada una de las otras marcas, del mismo tamaño y tipo.
+// Todas en un mismo plazo: el de la cuota que se ve arriba o, si ahí hay menos de tres marcas, el que más tienen. "" si no se sabe su tamaño, su tipo o su
+// marca, o si no hay otras: no se inventa.
+const PARECIDOS = 5;
+export function parecidos(p, l, reg, ayudas) {
+  const c = CATEGORIAS[p.categoria], { ficha, gs } = ayudas, f = ficha(p);
+  const clase = c && f.medida && f.marca && !usado(p) && c.clase(p, f.tipo);
+  if (!clase) return "";
+  const otros = l.filter((x) => { const y = ficha(x); return x !== p && y.marca && y.marca !== f.marca && y.tipo === f.tipo && y.medida && y.medida.u === f.medida.u && y.medida.clave === f.medida.clave && c.clase(x, y.tipo) === clase; });
+  // Lo que cuesta este en cada plazo, sin el que delataría el contado.
+  const suyo = (n) => { const x = precio(p, n); return x && (reg || x.monto * n > p.desde) ? x.monto : 0; };
+  const t = porMarca(otros, reg, ficha, [...new Set([p.cuotaGancho.n, ...(c.plazos || [12, 18])])]).filter((x) => x.n && x.filas.length && suyo(x.n));
+  const x = t.find((y) => y.n === p.cuotaGancho.n && y.filas.length >= 3) || t.sort((a, b) => b.filas.length - a.filas.length)[0];
+  if (!x) return "";
+  const este = suyo(x.n), masc = typeof c.el === "function" ? c.el(f.tipo) : c.el, que = c.que(f.tipo), tipo = clase !== que ? ` ${esc(clase)}.` : "";
+  const nota = (m) => (m === este ? "Lo mismo" : `${gs(Math.abs(m - este))} ${m > este ? "más" : "menos"}`);
+  const lleva = new URLSearchParams({ cat: p.categoria, ...(f.tipo && /^(cocinas|aires)$/.test(p.categoria) ? { tipo: llano(f.tipo) } : {}), tam: f.medida.clave });
+  return `<h3>${masc ? "Otros" : "Otras"} ${esc(que.toLowerCase())} de ${esc(f.medida.texto[0].toLowerCase() + f.medida.texto.slice(1))}</h3>`
+    + `<p class="sub">${tipo} ${masc ? "El más barato" : "La más barata"} de cada marca, en <b>${x.n} cuotas</b> con crédito de la tienda. ${masc ? "Este" : "Esta"}: <b>${gs(este)}</b> por mes.</p>`.replace('"sub"> ', '"sub">')
+    + `<ol>${x.filas.slice(0, PARECIDOS).map((y) => renglon(y, x.n, reg, c.datos, nota(y.monto), ayudas)).join("")}</ol>`
+    + `<a class="mas-m" href="/?${esc(lleva)}">Ver y comparar más</a>`;
+}
 // e: { n: plazo elegido, clase, todas: si se abrieron todas las filas }. "" si no hay al menos dos marcas para comparar.
 export function panel(l, e, reg, { cat, ficha, gs, enlace, dibujo, enTiendas }) {
   const { que, datos, nota, el, plazos = [12, 18] } = CATEGORIAS[cat], { clases, sin } = porClase(l, cat, ficha);
@@ -125,12 +154,7 @@ export function panel(l, e, reg, { cat, ficha, gs, enlace, dibujo, enTiendas }) 
   const { t, hay } = c, x = hay.find((y) => y.n === e.n) || hay[0], alContado = reg ? 0 : t.find((y) => !y.n).suma.length;
   const ver = e.todas ? x.filas : x.filas.slice(0, POCAS), base = x.filas[0].monto;
   const { tipo, medida } = ficha(x.filas[0].p), masc = typeof el === "function" ? el(tipo) : el;
-  const fila = (f) => {
-    const mas = f.monto - base, im = foto(f.p, x.n, f.monto, reg), tam = ficha(f.p).medida.exacta;
-    return `<li><a href="${esc(enlace(f.p))}" data-id="${esc(f.p.id)}"><img src="${esc(im || dibujo(f.p))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${dibujo(f.p)}'">`
-      + `<span class="m"><b>${esc(f.marca)}</b><small>${[...(tam ? [tam] : []), ...datos(f.p), enTiendas(f.p)].map(esc).join(" · ")}</small></span>`
-      + `<span class="p"><b>${gs(f.monto)}</b><small>${mas ? `${gs(mas)} más` : x.n ? "La más baja" : "El más bajo"}</small></span></a></li>`;
-  };
+  const fila = (f) => { const mas = f.monto - base; return renglon(f, x.n, reg, datos, mas ? `${gs(mas)} más` : x.n ? "La más baja" : "El más bajo", { ficha, gs, enlace, dibujo, enTiendas }); };
   const k = x.suma.length, candado = (texto, n) => `<button type="button" class="tap" data-registro="${n}">🔒 ${texto}, gratis con tu registro</button>`;
   const pie = (k ? candado(`${k} marca${k > 1 ? "s" : ""} más en ${x.n} cuotas`, x.n) + `<small>${x.suma.map(esc).join(", ")}.</small>`
     : alContado >= MINIMO ? candado(`Comparar ${alContado} marcas al contado`, 0) : "")
@@ -139,7 +163,7 @@ export function panel(l, e, reg, { cat, ficha, gs, enlace, dibujo, enTiendas }) 
     + (sin ? `<small>${sin === 1 ? "1 producto no dice bien su tipo y no entra" : `${sin} productos no dicen bien su tipo y no entran`} en la comparación.</small>` : "");
   const boton = (dato, v, texto, si) => `<button type="button" data-${dato}="${esc(v)}" aria-pressed="${si}">${esc(texto)}</button>`;
   return `<h3>${esc(que(tipo))} de ${esc(medida.texto[0].toLowerCase() + medida.texto.slice(1))}: ${masc ? "el más barato" : "la más barata"} de cada marca</h3>`
-    + `<p class="sub">${x.n ? `Cuota por mes, todas en <b>${x.n} cuotas</b> con crédito de la tienda.` : "Precio al contado."}${reg ? "" : " Solo modelos que están en 2 o más tiendas."}${nota ? nota(c.clase) : ""}</p>`
+    + `<p class="sub">${x.n ? `Cuota por mes, todas en <b>${x.n} cuotas</b> con crédito de la tienda.` : "Precio al contado."}${nota ? nota(c.clase) : ""}</p>`
     + (sirven.length > 1 ? `<div class="plazos clases" role="group" aria-label="Tipo">${sirven.map((y) => boton("clase", y.clase, y.clase, y === c)).join("")}</div>` : c.clase !== que(tipo) ? `<p class="sub"><b>${esc(c.clase)}.</b></p>` : "")
     + `<div class="plazos" role="group" aria-label="Comparar por">${hay.map((y) => boton("plazo", y.n, y.n ? `${y.n} cuotas` : "Contado", y === x)).join("")}${alContado >= MINIMO ? '<button type="button" data-registro="0">🔒 Contado</button>' : ""}</div>`
     + `<ol>${ver.map(fila).join("")}</ol>${x.filas.length > ver.length ? `<button type="button" class="mas-m" data-todas>Ver las ${x.filas.length} marcas</button>` : ""}${pie ? `<div class="notas">${pie}</div>` : ""}`;
