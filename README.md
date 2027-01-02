@@ -50,6 +50,7 @@ Categorías: celulares, televisores, heladeras, lavarropas, motos, sommiers y mu
 | Personal | VTEX | API pública de catálogo, sin "Teléfono + Plan" | no se guarda |
 | Claro | propio | listados + ficha de cada celular (memoria) | no publica |
 | Misionera, Home Tienda, JK, La Hora de las Compras, America Shop, Computex | propios | sitemap + datos para buscadores (JSON-LD) de cada ficha: `chetek/collectors/fichas.py`. Misionera (~1.040 fichas) y JK son las más largas; Home Tienda pide 10 s entre páginas | las tres primeras, propias (Misionera muestra solo la de 12); las demás, solo contado |
+| Creditop | propio | listados de sección `&offset=N`, sin abrir fichas (~100 páginas, unos 5 min). No dice si hay stock | da crédito, no publica el monto |
 | Comfort House | Fenicio | sitemap + ficha, como Bristol | propias |
 | Casa Daniela, Syopar | Shopify | `/products.json`, se clasifica por el nombre. Casa Daniela: la ficha para las cuotas | Casa Daniela, propias (6 y 12); Syopar no publica el monto |
 | Sauce, Innovagame | PrestaShop | listados de sección `?page=N`. Sauce: la ficha para las cuotas | Sauce, propias; Innovagame no publica el monto |

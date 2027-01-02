@@ -70,6 +70,7 @@ NO_MUEBLE_RE = (r"^panel de control\b|\b(de|para) (planchar|pesas)\b|\bsilla (de
                 r"\b(manteles|mantel|camino|individual|fundas?|cubre|sabanas?|acolchados?|cobertor(es)?|colchas?|mantas?)\b|"
                 r"\b(mascotas?|perros?|gatos?|sanitaria|panel (led|digital|tactil))\b|"
                 r"^(bebedero|freidora|ventilador|cafetera|licuadora|horno|microondas|estufa|anafe|lampara)\b|"
+                r"^(jgo|juego)\.? (de )?(asados?|fuentes?|ollas?|cubiertos)\b|"
                 r"\b(para|p/) mascotas?\b")
 
 COLORES = {

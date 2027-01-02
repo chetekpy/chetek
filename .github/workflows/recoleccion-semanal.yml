@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tienda: [bristol, gonzalito, alex, electroban, gonzalezgimenez, olier, suenolar, koala, nissei, inverfin, chacomer, electrojet, tupi, electromax, wilmar, rubendario, gohome, bigcenter, mecal, universo, pits, visuar, shoppingchina, centralshop, hogarfeliz, alemaniacell, reimpex, megaelectronicos, electrostock, tecnostore, matalon, xmarket, artaza, essenziale, unicentro, piramide, sada, lemirson, acuotitas, mercadodigital, zulia, sanrafael, perezramirez, grandshop, personal, claro, tigo, misionera, comforthouse, jk, casadaniela, sauce, tioiphonero, megared, hometienda, ibitec, rincon, fullhogar, electromuebles, innovagame, fazzil, syopar, americashop, lahora, computex]
+        tienda: [bristol, gonzalito, alex, electroban, gonzalezgimenez, olier, suenolar, koala, nissei, inverfin, chacomer, electrojet, tupi, electromax, wilmar, rubendario, gohome, bigcenter, mecal, universo, pits, visuar, shoppingchina, centralshop, hogarfeliz, alemaniacell, reimpex, megaelectronicos, electrostock, tecnostore, matalon, xmarket, artaza, essenziale, unicentro, piramide, sada, lemirson, acuotitas, mercadodigital, zulia, sanrafael, perezramirez, grandshop, personal, claro, tigo, misionera, comforthouse, jk, casadaniela, sauce, tioiphonero, megared, hometienda, ibitec, rincon, fullhogar, electromuebles, innovagame, fazzil, syopar, americashop, lahora, computex, creditop]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

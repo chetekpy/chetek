@@ -1258,3 +1258,26 @@ def test_precio_imposible_no_entra():
     assert not precio_creible(Oferta("x", "1", "Antena digital para TV", "u", 55_000, categoria_tienda="televisores"))
     assert not precio_creible(Oferta("x", "1", "Auricular Shokz OpenDots 2 Bluetooth", "u", 1_461_506_000))
     assert precio_creible(Oferta("x", "1", "LAVARROPAS WANKE SUPER LIS 6 KG", "u", 548_000))
+
+
+def test_creditop_lee_el_listado_y_sigue_las_paginas():
+    from chetek.collectors import creditop
+    h = (FX / "creditop.html").read_text(encoding="utf-8")
+    base, pedidas = "https://creditop.com.py", []
+
+    class Falso:
+        def get(self, url):
+            pedidas.append(url)
+            return h if url == base + "/" else ('<a href="https://creditop.com.py/productos/buscar/?iddivision=8&offset=12">' if "offset" not in url else h)
+    o, = creditop.recolectar(Falso(), "creditop", base, ["celulares"])  # el "SWAP" es usado: no va
+    assert pedidas == [base + "/"] + [f"{base}/productos/buscar?iddivision=8{x}" for x in ("", "&offset=12", "&offset=24")][:len(pedidas) - 1]
+    assert len(pedidas) >= 3 and not any("iddivision=5" in u for u in pedidas)  # bicicletas, afuera
+    assert o.titulo == "CELULAR APPLE IPHONE 17 256GB BLANCO" and o.precio_contado > 1_000_000
+    assert o.en_stock is None and o.planes == [] and o.imagen.startswith("https://creditop.com.py/images/")
+
+
+def test_ollas_y_cubiertos_no_son_muebles():
+    from chetek.normalize import detectar_categoria
+    assert detectar_categoria("JGO. ASADO TRAMONTINA 12 PZAS. 21199/703", None) != "muebles"
+    assert detectar_categoria("JGO OLLAS TRAMONTINA PARIS 5PZ T285991", None) != "muebles"
+    assert detectar_categoria("JGO. COMEDOR HENN 6 SILLAS", None) == "muebles"
