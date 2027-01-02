@@ -81,7 +81,7 @@
   // ---- el nombre que se ve ---- (1/1/2027) En las teles sin código de modelo, el nombre arrastra restos del título de la
   // tienda ("TV Win 32\" 1366 768 2 vga e isdb"). `nombre` NO cambia: con él se arman los enlaces y se agrupa. Esto es `visible`.
   const MARCAS_TV = [["HD Play", /hd ?play/], ["TCL"], ["LG"], ["JVC"], ["FTX", /\bftx/], ["BAK"], ["ASM"], ["AIO"], ["HYE"], ["ONN"], ["Joog"], ["Interbras"], ["Audisat"], ["Ecogreen"], ["Mtek", /\bmtek\b|\bmkq?\d/], ["Insignia"], ["Magnavox"],
-    ["Ecopower"], ["Konka"], ["Quick"], ["Tensei"], ["Level"], ["Xion"], ["Win"], ["Haustec"]].map(([n, re]) => [n, re || new RegExp(`\\b${n.toLowerCase()}\\b`)]);
+    ["Ecopower"], ["Konka"], ["Quick"], ["Tensei"], ["Level"], ["Xion"], ["Win"], ["Haustec"], ["Quanta"], ["Vizzion"], ["Goline"], ["Luo"]].map(([n, re]) => [n, re || new RegExp(`\\b${n.toLowerCase()}\\b`)]);
   const LINEAS_TV = [["Neo QLED", /neo ?qled/], ["QD-Mini LED", /qd[ -]?mini ?-?led|qd[ -]mini/], ["Mini LED", /mini ?-?led/], ["Micro RGB", /micro ?rgb/], ["Microled", /micro ?led/], ["OLED", /\boled/], ["ULED", /\buled/], ["QLED", /\bqled/], ["NanoCell", /\bnano/], ["Crystal", /\bcrystal/]];
   const DETALLES_TV = [["The Frame", /the frame/], ["Serif", /\bserif\b/], ["Albirroja", /albirroja/], ["Slim", /\bslim\b/], ["Edge", /\bedge(less)?\b/], ["Portátil", /portatil/], ["Reacondicionado", /reacondicionad/], ["con soundbar", /\bsound ?bar|barra de sonido/], ["120 Hz", /\b120 ?hz/], ["144 Hz", /\b144 ?hz/]];
   const NO_MODELO_TV = /^(\d+|hdr\d*\+?|\d+k|\d+hz|\d+plg|\d+v|\d+(mp|w|gb|nits|bit|core|da|hdmi|usb|cm)|isdb\w*|hdmi\d*|usb\d*|full|uhd|fhd|hd|tv|led\d*|qled|oled|uled|wifi\d*|web ?os\d*|whaleos\d*|vidaa\d*|android\d*|bt\d*|\d+x\d+p?|\d+p)$/;
@@ -251,5 +251,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { version: "7162984c", cargar, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { version: "3cf99f00", cargar, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();

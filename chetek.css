@@ -387,3 +387,25 @@ a.olf[hidden]{display:none}
 .tabla .aparte td{padding:22px 0 8px;border-bottom:3px solid var(--tinta)}.tabla .aparte b{font-weight:900;font-size:17px}.tabla .aparte td small{max-width:none}
 @media(max-width:374px){#caso .cj.b strong{font-size:28px}.luces{padding:12px}.luces li{grid-template-columns:104px 1fr;gap:4px}.luces .cartel{font-size:18px;padding:3px 7px}.luces .cartel.bueno{font-size:22px}}
 @media(min-width:760px){.luces{max-width:470px}}
+/* La más barata de cada marca (1/1/2027) */
+.marcas{margin-top:20px;padding:18px 16px 16px;border:3px solid var(--tinta);border-radius:18px;background:#fff}
+.marcas[hidden]{display:none}
+.marcas h3{margin:0;font-size:21px;font-weight:900;line-height:1.15}
+.marcas .sub{margin:6px 0 0;font-size:15px;color:var(--suave)}
+.marcas .plazos{display:flex;gap:8px;margin-top:14px}
+.marcas .plazos button{flex:0 1 auto;min-height:44px;padding:6px 13px;border:2px solid var(--tinta);border-radius:22px;background:#fff;color:var(--tinta);font-weight:700;font-size:15px;white-space:nowrap}
+.marcas .plazos button[aria-pressed=true]{background:var(--sol);border-width:3px;padding:5px 12px}
+.marcas ol{list-style:none;margin:10px 0 0;padding:0}
+.marcas li{break-inside:avoid;border-bottom:2px solid var(--menta)}
+.marcas li a{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:72px;padding:8px 0;color:inherit;text-decoration:none}
+.marcas li img{width:58px;height:50px;object-fit:contain}
+.marcas li b{display:block;font-weight:800;font-size:17px;line-height:1.2}
+.marcas li small{display:block;margin-top:2px;font-size:14px;line-height:1.25;color:var(--suave)}
+.marcas li .p{text-align:right;white-space:nowrap}
+.marcas li .p b{font-weight:900;font-size:18px;color:var(--bosque)}
+.marcas .mas-m,.marcas .tap{width:100%;min-height:48px;margin-top:14px;padding:8px 14px;border:3px solid var(--tinta);border-radius:14px;background:#fff;color:var(--tinta);font-weight:800;font-size:16px}
+.marcas .tap{background:var(--sol)}
+.marcas .notas small{display:block;margin-top:8px;font-size:14px;line-height:1.35;color:var(--suave)}
+.marcas button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media(min-width:760px){.marcas{padding:22px 24px 20px}.marcas ol{columns:2;column-gap:40px}.marcas .mas-m,.marcas .tap{width:auto;padding:8px 22px}}
+@media(max-width:400px){.marcas .plazos{gap:6px}.marcas .plazos button{padding:6px 10px;font-size:14px}.marcas .plazos button[aria-pressed=true]{padding:5px 9px}}
