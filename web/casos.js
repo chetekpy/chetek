@@ -135,7 +135,7 @@
     if (!ya && nombre.length < 2) return avisar("Escribí tu nombre.", form.nombre);
     if (!cel) return avisar("Revisá el celular: tiene que ser un número de Paraguay, por ejemplo 0981 123 456.", form.celular);
     const texto = `CASO ${codigo} · ${producto}`;
-    const datos = { id: "caso-" + codigo, nombre: ya ? "" : nombre, celular: cel, alertas: "si", acepto: "si", gtoken: "", producto: texto, usuario: form.usuario.value.trim().slice(0, 60), origen, politica: "v15-2026-12" };
+    const datos = { id: "caso-" + codigo, nombre: ya ? "" : nombre, celular: cel, alertas: "si", acepto: "si", gtoken: "", producto: texto, usuario: form.usuario.value.trim().slice(0, 60), origen, politica: "v16-2027-01" };
     const b = $("enviar");
     b.disabled = true; b.textContent = "Anotando tu caso...";
     try {

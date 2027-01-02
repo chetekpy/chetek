@@ -59,7 +59,7 @@ def test_la_planilla_ignora_lo_desconocido():
 
 def test_lo_que_ya_contaba_sigue_igual():
     d = planilla({"tipo": "paso", "paso": "visita", "origen": "ig"}, {"tipo": "paso", "paso": "visita", "origen": "ig"})
-    assert d["hojas"]["Embudo"][1] == ["2027-01-05", "ig", 2, 0, 0]
+    assert d["hojas"]["Embudo"][1] == ["2027-01-05", "ig", 2, 0, 0, 0, 0, 0, 0]
 
 
 def test_la_planilla_conoce_todas_las_tiendas_y_categorias():
