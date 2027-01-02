@@ -1,4 +1,5 @@
 """Toques al enlace de cada tienda (23/12/2026): qué manda la página, qué acepta la planilla y el resumen."""
+import hashlib
 import json
 import re
 import shutil
@@ -16,6 +17,7 @@ from chetek.report import CATEGORIAS  # noqa: E402
 from chetek.tiendas import TIENDAS  # noqa: E402
 
 GS = (RAIZ / "registro" / "apps-script.gs").read_text(encoding="utf-8")
+GS = re.sub(r'HUELLA_CLAVE = "\w+"', f'HUELLA_CLAVE = "{hashlib.sha256(b"clave-prueba").hexdigest()}"', GS)  # la clave de las pruebas
 PLANILLA = """
 const vm = require("vm"), fs = require("fs"), { gs, pedidos } = JSON.parse(fs.readFileSync(0, "utf8"));
 const hojas = {};
@@ -26,7 +28,7 @@ const hoja = () => { const f = []; return { f, getLastRow: () => f.length, appen
     setValues: (v) => v.forEach((x, k) => { f[i - 1 + k] = [...x]; }) } }; };
 const libro = { getSheetByName: (n) => hojas[n], insertSheet: (n) => (hojas[n] = hoja()), getNumSheets: () => 1 };
 const c = { SpreadsheetApp: { openById: () => libro, flush() {} }, LockService: { getScriptLock: () => ({ tryLock: () => true, waitLock() {}, releaseLock() {} }) },
-  Utilities: { formatDate: () => "2027-01-05" }, ContentService: { MimeType: {}, createTextOutput: (t) => ({ setMimeType: () => t }) } };
+  Utilities: { formatDate: () => "2027-01-05", DigestAlgorithm: {}, Charset: {}, computeDigest: (_, t) => [...new Int8Array(require("crypto").createHash("sha256").update(t).digest())] }, ContentService: { MimeType: {}, createTextOutput: (t) => ({ setMimeType: () => t }) } };
 vm.createContext(c); vm.runInContext(gs, c);
 const estados = pedidos.map((parameter) => JSON.parse(c.doPost({ parameter })).estado);
 console.log(JSON.stringify({ estados, hojas: Object.fromEntries(Object.entries(hojas).map(([k, h]) => [k, h.f])) }));
@@ -59,7 +61,7 @@ def test_la_planilla_ignora_lo_desconocido():
 
 def test_lo_que_ya_contaba_sigue_igual():
     d = planilla({"tipo": "paso", "paso": "visita", "origen": "ig"}, {"tipo": "paso", "paso": "visita", "origen": "ig"})
-    assert d["hojas"]["Embudo"][1] == ["2027-01-05", "ig", 2, 0, 0, 0, 0, 0, 0]
+    assert d["hojas"]["Embudo"][1] == ["2027-01-05", "ig", 2, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
 
 def test_la_planilla_conoce_todas_las_tiendas_y_categorias():
@@ -129,7 +131,7 @@ def tocar(navegador, sitio="https://chetekcompara.com", consulta="", falla=False
     # sin la marca de navegador automático, que la página toma por robot
     ctx = navegador.new_context(user_agent="Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile Safari/537.36")
     ctx.add_init_script("Object.defineProperty(navigator, 'webdriver', { get: () => false });"
-                        "localStorage.setItem('chetek_registro_v1', JSON.stringify({ t: 1, cel: '' }));")
+                        "localStorage.setItem('chetek_registro_v1', JSON.stringify({ t: 1, s: 'llave-de-prueba' }));")
     ctx.route("**/*", servir)
     pag = ctx.new_page()
     pag.goto(f"{sitio}/{consulta}")

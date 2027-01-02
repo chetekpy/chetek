@@ -51,13 +51,10 @@ main p.n{margin-top:12px;font-size:14px;text-align:center}
 </main>
 <div class="pie">¿Buscás otro producto? <a href="/?ref=anuncio-lista">Compará en la página</a><br><a href="/privacidad.html">Política de privacidad</a></div>
 <script>
-// El botón del formulario de Meta, ya enviado, trae ?final=lista: cuenta como registro y no se vuelven a pedir los datos
-// (igual que ?final=olfita en app.js). Se borra de la dirección para que quien reciba el enlace compartido se registre como
-// siempre. La tienda se ve en la página de cada celular: con registro ya no hay nada tapado (2/1/2027).
+// El botón del formulario de Meta traía ?final=lista. Desde el registro con WhatsApp (2/1/2027) no cuenta como registro: solo se limpia la dirección.
 (function () {
-  var p = new URLSearchParams(location.search), CLAVE = "chetek_registro_v1";
-  if (p.get("final") !== "lista") return;
-  try { if (!localStorage.getItem(CLAVE)) localStorage.setItem(CLAVE, JSON.stringify({ t: Date.now(), cel: "" })); } catch (e) {}
+  var p = new URLSearchParams(location.search);
+  if (!p.has("final")) return;
   p.delete("final");
   history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
 })();

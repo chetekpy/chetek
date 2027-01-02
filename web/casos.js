@@ -9,7 +9,8 @@
   const guarda = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
   const CLAVE = "chetek_registro_v1", CLAVE_PEND = "chetek_pendiente_v1", CLAVE_CASO = "chetek_caso_v1"; // las dos primeras, las de app.js
   const params = new URLSearchParams(location.search);
-  const celular = () => (lee(CLAVE) || {}).cel || "";
+  // El celular de un pedido anterior en este teléfono. Pedir un caso no es el registro: los precios piden el suyo, confirmado (2/1/2027).
+  const celular = () => (lee(CLAVE) || {}).cel || (lee(CLAVE_CASO) || {}).cel || "";
   const PRUEBA = location.origin !== CFG.SITIO_URL; // una copia de prueba nunca escribe en la planilla
 
   // Lo que se manda desde acá lleva "casos" adelante, para contarlo aparte: casos, casos-instagram, casos-tiktok... Si la
@@ -135,7 +136,7 @@
     if (!ya && nombre.length < 2) return avisar("Escribí tu nombre.", form.nombre);
     if (!cel) return avisar("Revisá el celular: tiene que ser un número de Paraguay, por ejemplo 0981 123 456.", form.celular);
     const texto = `CASO ${codigo} · ${producto}`;
-    const datos = { id: "caso-" + codigo, nombre: ya ? "" : nombre, celular: cel, alertas: "si", acepto: "si", gtoken: "", producto: texto, usuario: form.usuario.value.trim().slice(0, 60), origen, politica: "v16-2027-01" };
+    const datos = { id: "caso-" + codigo, nombre: ya ? "" : nombre, celular: cel, alertas: "si", acepto: "si", gtoken: "", producto: texto, usuario: form.usuario.value.trim().slice(0, 60), origen, politica: "v17-2027-01" };
     const b = $("enviar");
     b.disabled = true; b.textContent = "Anotando tu caso...";
     try {
@@ -143,8 +144,8 @@
       if (!PRUEBA) guarda(CLAVE_PEND, { t: Date.now(), d: new URLSearchParams(datos).toString() });
       await mandar(datos);
       try { localStorage.removeItem(CLAVE_PEND); } catch {}
-      if (!ya) { contarPaso("envio"); guarda(CLAVE, { t: Date.now(), cel }); }
-      guarda(CLAVE_CASO, { codigo, producto });
+      if (!ya) contarPaso("envio");
+      guarda(CLAVE_CASO, { codigo, producto, cel });
       mostrar(codigo, producto);
     } catch {
       contarPaso("caso-aviso-conexion");
