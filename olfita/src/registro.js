@@ -133,7 +133,7 @@ export async function confirmar(env, { codigo, numero, id }, ahora) {
   return {
     registrado: ya ? null : { nombre: a.nombre, origen: a.origen }, avisos,
     responde: { texto: `¡Listo, ${a.nombre.split(" ")[0]}! Ya quedó tu registro 🐾\n\nTu correo para entrar desde otro equipo: *${a.correo}*\nSi está mal escrito, mandame el correcto por acá.`,
-      enlace: { t: "Ver las tiendas", url: volver(a.ruta, `${a.origen && a.origen !== "directo" ? "ref=" + encodeURIComponent(a.origen) + "&" : ""}entrar=${t}`) } },
+      enlace: { t: "Volver a Chetek", url: volver(a.ruta, `${a.origen && a.origen !== "directo" ? "ref=" + encodeURIComponent(a.origen) + "&" : ""}entrar=${t}`) } },
   };
 }
 
