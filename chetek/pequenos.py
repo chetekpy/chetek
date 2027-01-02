@@ -15,7 +15,7 @@ from functools import lru_cache
 from typing import Optional
 
 from .cocinas import MARCAS_COCINA, _MEDIDA_CLARA, _NO_MARCA, _SINONIMOS, mismo_codigo
-from .hogar import TIPOS_HOGAR, pulgadas, tipo_hogar
+from .hogar import PLANCHA_DE_COCINA_RE, TIPOS_HOGAR, pulgadas, tipo_hogar
 from .normalize import ALIAS_MARCA, COLORES, MARCAS, limpiar, sin_acentos
 
 # El orden importa: "licuadora de mano" es un mixer y "batidora planetaria" una batidora.
@@ -54,7 +54,7 @@ NO_PEQUENO_RE = re.compile(
     r"italiana|moka|volturno|prensa francesa|embolo|french press|silbador|silbadora|silbato|enlozad[oa]|a pila|"
     r"intel|amd|ryzen|xeon|lga ?\d*|threadripper|cemento|hormigon|concreto|pintura|taladro|forraj\w*|granja|ganado|pasto|ramas|residuos|"
     r"papas? manual|antiadherente para|silicona|de repuesto|cilindrada|a gas|de piso|gastro|panaderia|churros?|algodon|chocolate fondue|"
-    r"metvisa|spolu|paniz|skymsen|italux|metalcubas|gastromaq|sirman|"
+    r"cobb|metvisa|spolu|paniz|skymsen|italux|metalcubas|gastromaq|sirman|"
     r"de hielo|de vino|de huevos? manual|profesional de mesa \d+ ?kg|\d{2,3} ?kg)\b|"
     r"\b(vaso|jarra|filtro|cuchilla|aspas?|repuesto|tapa|motor|adaptador|bolsas?|papel|molde) (para|p/|de) (licuadora|cafetera|batidora|freidora|air|procesadora|mixer)")
 COMBO_RE = re.compile(r"\+ ?(1 )?(hervidor|jarra electrica|plancha|tostador|sandwich|cafetera|licuadora|freidora|horno|anafe|microondas|batidora|"
@@ -179,7 +179,7 @@ def _codigo(t: str, marca: Optional[str]) -> Optional[str]:
 def atributos_pequeno(titulo: str, marca: Optional[str] = None) -> Pequeno:
     t = limpiar(titulo)
     hogar = tipo_hogar(t)
-    tipo = hogar or tipo_pequeno(t) or "Electrodoméstico"
+    tipo = hogar or tipo_pequeno(t) or ("Sandwichera" if PLANCHA_DE_COCINA_RE.search(t) else "Electrodoméstico")
     ruido = _RUIDO_HOGAR if hogar else _RUIDO
     ventilador = tipo.startswith(("Ventilador", "Climatizador"))
     for pat, rep in _SINONIMOS + _SIN_PEQ:
@@ -199,7 +199,10 @@ def atributos_pequeno(titulo: str, marca: Optional[str] = None) -> Pequeno:
         if len(p) < 2 or p in ruido or p in COLORES or p == m or p in tokens or re.search(r"\d", p):
             continue
         tokens.append(p)
-    return Pequeno(tipo, m, _codigo(re.sub(r"\b([a-z]{2,}\d)\.(\d)", r"\1\2", t), m), frozenset(tokens), medida, int(w.group(1)) if w else None, " ".join(tokens[:4]))
+    codigo = _codigo(re.sub(r"\b([a-z]{2,}\d)\.(\d)", r"\1\2", t), m)
+    if codigo and not hogar:  # "Plancha grill Jam KJ-229" es la misma sandwichera
+        tokens = [p for p in tokens if p != "plancha"]
+    return Pequeno(tipo, m, codigo, frozenset(tokens), medida, int(w.group(1)) if w else None, " ".join(tokens[:4]))
 
 
 def misma_linea(a: Pequeno, b: Pequeno) -> bool:
