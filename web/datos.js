@@ -158,6 +158,7 @@
       // Con registro ya no hay nada que tapar: sirve la foto de cualquier tienda.
       g.imagenReg = g.imagen || (g.ofertas.find((o) => o.imagen) || {}).imagen || "";
       g.visible = visible(g);
+      g.titulos = g.ofertas.map((o) => o.titulo); // para los filtros, que no miran la tienda
       g.ahorro = g.peorContado.contado - g.mejorContado.contado;
       g.ahorroPct = g.peorContado.contado ? g.ahorro / g.peorContado.contado : 0;
       g.texto = sinAcentos([g.nombre, g.visible, nombreViejo(g.nombre), CATEGORIAS[g.categoria] || g.categoria, ...g.ofertas.map((o) => o.titulo + " " + o.tiendaNombre)].join(" "));
@@ -251,5 +252,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { version: "deb06156", cargar, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { version: "7523dc71", cargar, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();
