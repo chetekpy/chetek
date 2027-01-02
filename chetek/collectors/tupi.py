@@ -30,7 +30,7 @@ import subprocess
 import urllib.request
 from datetime import date, timedelta
 from typing import Iterator
-from urllib.parse import urlsplit
+from urllib.parse import quote_plus, urlsplit
 
 from ..models import Oferta, PlanCuotas
 from ..normalize import detectar_categoria
@@ -52,6 +52,15 @@ CATEGORIAS_TUPI = {
     "aires": [182] + [178],  # Aires acondicionados (la 100 "acondicionador" no es de aires)
     "audio": [439, 440, 441, 459],  # Auriculares, Equipos de sonido, Parlantes, Barras de sonido (08/12/2026)
     "muebles": [9, 464],  # Muebles (living, comedor, dormitorio, oficina, jardín) y muebles gamer, 30/11/2026
+}
+
+# Además se usa el buscador de la tienda: Tupi carga algunos productos nuevos en secciones viejas ("Celulares y Tablets" 155,
+# "Lavarropas Automáticas" 159) que no están en las de arriba. Medido el 2/1/2027: faltaban 26 celulares, 11 parlantes, unos 6
+# lavarropas, 4 heladeras, 2 hornos, un congelador y hasta 18 planchas. En televisores, licuadoras, freidoras, microondas y anafes no faltaba ninguno.
+BUSQUEDAS = {
+    "celulares": ["celular"], "heladeras": ["heladera"], "congeladores": ["congelador"], "lavarropas": ["lavarropa"],
+    "aires": ["aire acondicionado", "ventilador"], "cocinas": ["horno"], "pequenos": ["plancha"],
+    "audio": ["parlante", "auricular", "barra de sonido"],
 }
 
 # Freno por si la paginación no termina nunca. Hasta el 22/12/2026 era 100 y cortaba muebles (12 por página).
@@ -251,8 +260,10 @@ def recolectar_sitio(cliente, tienda: str, base: str, categorias, limite: int | 
     host = urlsplit(base).netloc
     vistos, n = set(), 0
     for cat in categorias:
-        for cid in CATEGORIAS_TUPI.get(cat, []):
-            url = f"{base}/buscar_paginacion_v4.php?tipo=categoria&categorias={cid}"
+        pedidos = [(f"tipo=categoria&categorias={c}", None) for c in CATEGORIAS_TUPI.get(cat, [])]
+        pedidos += [(f"tipo=busqueda&query={quote_plus(b)}", b) for b in BUSQUEDAS.get(cat, [])]
+        for pedido, busqueda in pedidos:
+            url = f"{base}/buscar_paginacion_v4.php?{pedido}"
             paginas = 0
             while url and paginas < MAX_PAGINAS:
                 paginas += 1
@@ -261,7 +272,15 @@ def recolectar_sitio(cliente, tienda: str, base: str, categorias, limite: int | 
                 except Exception as e:
                     print(f"  [{tienda}] error en {url}: {e}")
                     break
-                for o in parsear_listado(d.get("response") or "", tienda, cat):
+                ofertas = parsear_listado(d.get("response") or "", tienda, cat)
+                if busqueda:  # trae primero lo que empieza con esa palabra y después repuestos, organizadores, etc.
+                    ofertas = [o for o in ofertas if o.titulo.lower().startswith(busqueda)]
+                    if not ofertas:
+                        break
+                for o in ofertas:
+                    # del buscador, solo lo de esta categoría y sin agregados ("AIRE ... + INSTALACION" no es el mismo producto)
+                    if busqueda and ("+" in o.titulo or detectar_categoria(o.titulo, None) != cat):
+                        continue
                     if o.sku_tienda in vistos:
                         continue
                     vistos.add(o.sku_tienda)
@@ -273,4 +292,4 @@ def recolectar_sitio(cliente, tienda: str, base: str, categorias, limite: int | 
                 # solo seguir enlaces del mismo sitio
                 url = sig if sig and urlsplit(sig).netloc == host else None
             if url and paginas >= MAX_PAGINAS:
-                print(f"  [{tienda}] AVISO: la categoría {cid} tiene más de {MAX_PAGINAS} páginas; quedaron productos sin leer")
+                print(f"  [{tienda}] AVISO: {pedido} tiene más de {MAX_PAGINAS} páginas; quedaron productos sin leer")
