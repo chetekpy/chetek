@@ -2,12 +2,13 @@
 // El texto de las charlas se guarda solo si GUARDAR_CHARLAS = "si" (hace falta que la política publicada lo diga). Nunca va a los logs.
 import { ventas } from "./ventas.js";
 import { buscar, exacta, corregir, palabras, producto } from "./buscar.js";
-import { responder } from "./charla.js";
+import { responder, pideBaja, pideBorrar } from "./charla.js";
 import { anotar, borrarCharlas, limpiarCharlas } from "./guardar.js";
 import { interpretar } from "./ia.js";
 import { leerLista, pideLista } from "./lista.js";
 import { leerOrigen } from "./origen.js";
 import { cargarPrecios } from "./precios.js";
+import { RUTAS, aLaPagina, borrarRegistro, cambiarCorreo, confirmar, desdeLaPagina, leerCodigo, limpiarAltas } from "./registro.js";
 import { normal, siglas } from "./texto.js";
 
 // El plan gratis da 10 ms de proceso por mensaje. Preparar las búsquedas de texto la primera vez lleva unos 5: se hace acá,
@@ -41,8 +42,9 @@ const aMeta = (env, cuerpo) => fetch(`https://graph.facebook.com/${env.META_VERS
 const escribiendo = (env, id) => aMeta(env, { status: "read", message_id: id, typing_indicator: { type: "text" } }).catch(() => {});
 
 // m: { texto } y, si lleva, enlace { t, url }, botones [{ id, t }] o lista { boton, filas: [{ id, t, d }] }. WhatsApp acepta uno solo por mensaje.
-function interactivo({ texto, enlace, botones, lista }) {
+function interactivo({ texto, enlace, botones, lista, pideNumero }) {
   const body = { text: texto };
+  if (pideNumero) return { type: "request_contact_info", body, action: { name: "request_contact_info" } };
   if (lista) return texto.length > 4096 ? null : { type: "list", body, action: { button: lista.boton, sections: [{ rows: lista.filas.map(({ id, t, d }) => ({ id, title: t, ...(d ? { description: d.slice(0, 72) } : {}) })) }] } };
   if (texto.length > 1024) return null;
   if (enlace) return { type: "cta_url", body, action: { name: "cta_url", parameters: { display_text: enlace.t, url: enlace.url.trim().replace(/\s/g, "%20") } } };
@@ -68,7 +70,8 @@ async function enviar(env, para, m) {
 // Misma planilla y misma dirección que el formulario de la web. Devuelve true solo si la planilla confirmó.
 async function avisarPlanilla(env, datos) {
   try {
-    const r = await fetch(env.REGISTRO_URL, { method: "POST", body: new URLSearchParams(datos) });
+    // La clave prueba ante la planilla que el número se confirmó por WhatsApp. No se guarda con los pendientes.
+    const r = await fetch(env.REGISTRO_URL, { method: "POST", body: new URLSearchParams(datos.verificado ? { ...datos, clave: env.CLAVE_REGISTRO || "" } : datos) });
     return r.ok && /\bok\b/.test(await r.text());
   } catch { return false; }
 }
@@ -103,6 +106,15 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
   if (!nuevo.results.length) return;
   const fila = rp.results[0], usadas = ru.results[0]?.respuestas || 0;
   const delDia = fila?.dia === dia ? fila.respuestas_dia : 0;
+
+  // El registro de la página va antes que los topes: aunque no queden respuestas gratis, el número se confirma y la página se abre.
+  const codigo = m.type === "text" ? leerCodigo(m.text?.body) : "";
+  const compartido = m.type === "contacts" && m.contacts?.[0]?.origin === "contact_request" ? String(m.contacts[0].phones?.[0]?.wa_id || m.contacts[0].phones?.[0]?.phone || "").replace(/\D/g, "") : "";
+  const numero = compartido || (sinNumero(celular) ? "" : celular);
+  const hecho = codigo || compartido ? await confirmar(env, { codigo, numero, id: celular }, ahora)
+    : m.type === "text" && numero && /@/.test(m.text?.body) ? await cambiarCorreo(env, { texto: m.text.body, numero, id: m.id }, ahora) : null;
+  if (hecho) return atenderRegistro(env, m, hecho, { celular, numero, fila, dia, mes, puede: usadas < +env.TOPE_MES && delDia < +env.TOPE_PERSONA, delDia }, ahora);
+
   if (usadas >= +env.TOPE_MES || delDia >= +env.TOPE_PERSONA) return;
 
   const otraCharla = !fila || ahora - fila.ultimo >= DIA;
@@ -115,6 +127,9 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
   msg.temprano = !msg.tocado && +m.timestamp * 1000 <= persona.estado.caso?.desde + 1000;
   const origen = fila?.origen || llega.origen || null; // vale el primero: de dónde conoció a Olfita
   if (persona.estado.hasta > ahora && msg.tipo === "text" && DE_PASO.test(normal(msg.texto))) return anotar(env, celular, [{ id: m.id, fecha: ahora, quien: "persona", msg: { ...msg, texto: dicho } }]);
+  // Solo el registro (Stefan, 2/1/2027): los precios se ven en la página. La baja y el borrado de datos siguen contestándose.
+  const soloRegistro = env.SOLO_REGISTRO === "si", pide = normal(msg.texto);
+  if (soloRegistro && !(msg.tipo === "text" && (pideBaja(pide) || pideBorrar(pide)))) return mandarALaPagina(env, m, { celular, fila, dia, mes, delDia, perfil, origen, msg: { ...msg, texto: dicho } }, ahora);
   const leido = escribiendo(env, m.id), eb = ventas(env.ELECTROBAN_WSP, db);
   const r = delDia === +env.TOPE_PERSONA - 1
     ? { texto: "Por hoy ya olfateamos un montón 🐾 Mañana seguimos. Mientras, podés mirar en https://chetekcompara.com", estado: persona.estado }
@@ -127,6 +142,7 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
       ventas: eb,
     });
 
+  if (soloRegistro && r.baja) r.texto = r.texto.split("\n\n")[0];
   if (r.callado) return void await Promise.all([leido, anotar(env, celular, [{ id: m.id, fecha: ahora, quien: "persona", msg: { ...msg, texto: dicho } }])]);
   if (r.estado?.caso && !r.estado.caso.desde) r.estado.caso.desde = ahora;
 
@@ -160,6 +176,7 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
     db.prepare(`INSERT INTO uso (mes, respuestas, charlas, registros) VALUES (?1, ?4, ?2, ?3)
       ON CONFLICT(mes) DO UPDATE SET respuestas = respuestas + ?4, charlas = charlas + ?2, registros = registros + ?3`)
       .bind(mes, otraCharla ? 1 : 0, r.registrar ? 1 : 0, respuestas),
+    ...(r.borrar ? borrarRegistro(db, celular) : []),
   ]);
   const queFue = r.borrar ? "borrar datos" : r.baja ? "baja" : r.registrar ? "registro" : r.resultado;
   const dePersona = r.borrar ? borrarCharlas(env, celular) : anotar(env, celular, [{ id: m.id, fecha: ahora, quien: "persona", msg: { ...msg, texto: dicho }, producto: r.registrar?.producto || r.vista?.nombre || r.pedido, resultado: queFue }]);
@@ -189,6 +206,48 @@ async function atender(env, m, ahora, perfil, ultimo = true) {
   }
 }
 
+const sumarUso = (db, mes, respuestas, registros) => db.prepare(`INSERT INTO uso (mes, respuestas, charlas, registros) VALUES (?1, ?2, 1, ?3)
+  ON CONFLICT(mes) DO UPDATE SET respuestas = respuestas + ?2, charlas = charlas + 1, registros = registros + ?3`).bind(mes, respuestas, registros);
+
+async function atenderRegistro(env, m, { responde, registrado, avisos = [] }, { celular, numero, fila, dia, mes, puede, delDia }, ahora) {
+  const db = env.DB;
+  const quien = numero || celular, pendientes = fila?.pendiente ? JSON.parse(fila.pendiente) : [], van = puede ? 1 : 0;
+  pendientes.push(...avisos);
+  const antes = quien === celular ? fila : await db.prepare("SELECT * FROM personas WHERE celular = ?").bind(quien).first();
+  await db.batch([
+    db.prepare(`INSERT INTO personas (celular, nombre, registrada, baja, estado, pendiente, dia, respuestas_dia, ultimo, origen) VALUES (?1,?2,?3,?4,'{}',?5,?6,?7,?8,?9)
+      ON CONFLICT(celular) DO UPDATE SET nombre=?2, registrada=?3, baja=?4, estado='{}', pendiente=?5, dia=?6, respuestas_dia=?7, ultimo=?8, origen=?9`)
+      .bind(quien, registrado?.nombre ?? antes?.nombre ?? null, registrado ? ahora : antes?.registrada ?? null, registrado ? 0 : antes?.baja ?? 0, pendientes.length ? JSON.stringify(pendientes) : null, dia, delDia + van, ahora, antes?.origen ?? "pagina"),
+    sumarUso(db, mes, van, registrado ? 1 : 0),
+  ]);
+  const filas = [{ id: m.id, fecha: ahora, quien: "persona", msg: { tipo: "text", texto: compartioNumero(m) ? "(compartió su número)" : m.text.body }, resultado: registrado ? "registro" : "trámite del registro" }];
+  try {
+    if (puede) { await enviar(env, celular, responde); filas.push({ id: `${m.id}:1`, fecha: Date.now(), quien: "olfita", msg: { tipo: "text", texto: responde.texto } }); }
+  } finally {
+    await Promise.all([pendientes.length ? mandarPendientes(env, quien, pendientes).catch(() => {}) : null, anotar(env, quien, filas)]);
+  }
+}
+const compartioNumero = (m) => m.type === "contacts";
+
+// A cualquier otra cosa: el enlace al producto que nombra o, si no se entiende cuál, a la página. Lo mismo no se repite en una hora:
+// cada respuesta gasta del tope gratis del mes.
+async function mandarALaPagina(env, m, { celular, fila, dia, mes, delDia, perfil, origen, msg }, ahora) {
+  const db = env.DB, estado = fila?.estado && fila.estado !== BORRADO ? JSON.parse(fila.estado) : {};
+  const pedido = msg.tipo === "text" ? String(msg.texto || "").replace(/\.?\s*acepto la pol[ií]tica de privacidad\b.*$/is, "").slice(0, 300) : "";
+  const r = aLaPagina(pedido ? await buscar(db, pedido).catch(() => null) : null, palabras(pedido));
+  const repite = estado.pagina > ahora - 3600000 && (!r.de || r.de === estado.de), van = repite ? 0 : 1;
+  await db.batch([
+    db.prepare(`INSERT INTO personas (celular, nombre, registrada, baja, estado, pendiente, dia, respuestas_dia, ultimo, origen) VALUES (?1,?2,NULL,0,?3,NULL,?4,?5,?6,?7)
+      ON CONFLICT(celular) DO UPDATE SET nombre=COALESCE(nombre, ?2), estado=?3, dia=?4, respuestas_dia=?5, ultimo=?6, origen=?7`)
+      .bind(celular, (perfil || "").slice(0, 60) || null, JSON.stringify(repite ? { pagina: estado.pagina, de: estado.de } : { pagina: ahora, de: r.de }), dia, delDia + van, ahora, origen),
+    ...(van ? [sumarUso(db, mes, 1, 0)] : []),
+  ]);
+  const filas = [{ id: m.id, fecha: ahora, quien: "persona", msg, producto: r.de }];
+  try {
+    if (van) { const texto = siglas(r.texto); await enviar(env, celular, { ...r, texto }); filas.push({ id: `${m.id}:1`, fecha: Date.now(), quien: "olfita", msg: { tipo: "text", texto } }); }
+  } finally { await anotar(env, celular, filas); }
+}
+
 const BORRADO = '{"borrado":true}'; // el estado de quien pidió borrar sus datos
 // Quien escribió por última vez con una política anterior y no aceptó: se borra a los 30 días, como le decía esa política.
 const POLITICA_15 = Date.UTC(2026, 11, 29, 15, 42); // cuando se publicó
@@ -201,6 +260,7 @@ export default {
       const u = await env.DB.prepare("SELECT respuestas FROM uso WHERE mes = ?").bind(hoy(Date.now()).slice(0, 7)).first();
       return Response.json({ abierto: (u?.respuestas || 0) < +env.TOPE_BOTON }, { headers: { "Access-Control-Allow-Origin": "https://chetekcompara.com", "Cache-Control": "public, max-age=300" } });
     }
+    if (RUTAS.has(url.pathname)) return desdeLaPagina(env, req, url, ctx, avisarPlanilla);
     if (url.pathname === "/precios" && req.method === "POST") return cargarPrecios(env, req, url);
     if (url.pathname !== "/whatsapp") return new Response("No encontrado", { status: 404 });
     if (req.method === "GET") {
@@ -238,6 +298,7 @@ export default {
         env.DB.prepare("DELETE FROM personas WHERE estado = ? AND baja = 0 AND pendiente IS NULL AND ultimo < ?").bind(BORRADO, ahora - DIA),
         env.DB.prepare("UPDATE personas SET estado = NULL WHERE ultimo < ? AND estado <> ?").bind(ahora - 30 * DIA, BORRADO),
       ]);
+      await env.DB.batch(limpiarAltas(env.DB, ahora));
       await limpiarCharlas(env, ahora);
     })());
   },

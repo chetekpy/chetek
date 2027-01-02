@@ -11,6 +11,7 @@ from paginas_producto import PLANTILLA, partes_portada  # noqa: E402
 
 WEB = RAIZ / "web"
 APP = (WEB / "app.js").read_text(encoding="utf-8")
+REG = (WEB / "registro.js").read_text(encoding="utf-8")
 
 
 def _ids(html):
@@ -32,14 +33,15 @@ def test_las_partes_que_usa_la_pagina_de_producto_existen():
 
 def test_visto_tiene_lo_que_usa_el_registro_y_la_busqueda():
     html = (WEB / "visto.html").read_text(encoding="utf-8")
-    assert {"q", "sug", "cats", "grilla", "masb", "nota", "titulo", "fecha", "modal", "form"} <= set(_ids(html))
+    assert {"q", "sug", "cats", "grilla", "masb", "nota", "titulo", "fecha", "modal"} <= set(_ids(html))
 
 
 def test_registro_celular_trampa_y_aceptacion():
-    form = partes_portada()["registro"]
-    for campo in ("nombre", "celular", "web", "gtoken"):
-        assert f'name="{campo}"' in form
-    assert "Al tocar el botón aceptás" in form and "/privacidad.html" in form and "checkbox" not in form
+    """Las pantallas las arma registro.js: así las páginas de producto ya publicadas también muestran las nuevas."""
+    assert partes_portada()["registro"].strip().startswith('<div class="modal" id="modal" role="dialog" aria-modal="true"></div>')
+    for campo in ("nombre", "correo", "celular", "web"):
+        assert f'name="{campo}"' in REG
+    assert "/privacidad.html" in REG and "checkbox" not in REG
 
 
 def test_lo_publicado_en_redes_esta_bien_escrito():
@@ -56,7 +58,7 @@ def test_olfita_es_la_misma_inspectora_en_todos_lados():
     portada = (WEB / "index.html").read_text(encoding="utf-8")
     assert "<h1>Soy Olfita, <span>inspectora de precios</span></h1>" in portada and "¿Qué te busco?" in portada
     assert "precios en Paraguay" in portada.split("</title>")[0]  # lo que lee Google sigue hablando de precios
-    for texto in (portada, PLANTILLA.read_text(encoding="utf-8"), APP, (WEB / "caso.js").read_text(encoding="utf-8"), (WEB / "visto.html").read_text(encoding="utf-8")):
+    for texto in (portada + REG, PLANTILLA.read_text(encoding="utf-8"), APP, (WEB / "caso.js").read_text(encoding="utf-8"), REG):
         assert "/img/inspectora-" in texto and "/img/olfita-" not in texto
         for img in re.findall(r"/img/(inspectora-\w+\.svg)", texto):
             assert (WEB / "img" / img).is_file()
@@ -87,18 +89,21 @@ def test_elegir_cuotas_o_contado_no_tapa_nada_y_no_se_guarda():
     html = (WEB / "index.html").read_text(encoding="utf-8")
     assert re.findall(r'<button class="bt" type="button" data-como="(\w+)">', html) == ["cuotas", "contado"]
     assert html.index('<details id="todas"') < html.index('id="elige"') < html.index('id="lista"') and '$("elige").hidden = !reg ||' in APP
-    enviado = APP[APP.index("const datos = new URLSearchParams"):APP.index("try {", APP.index("const datos = new URLSearchParams"))]
-    assert "ELEGIDO" not in enviado and "ELEGIDO" not in _funcion("anotarVista") and "ELEGIDO" not in _funcion("contarPaso")
+    assert "ELEGIDO" not in REG and "ELEGIDO" not in _funcion("anotarVista") and "ELEGIDO" not in _funcion("contarPaso")
 
 
 def test_el_aviso_y_el_formulario_piden_lo_mismo():
+    """Nombre y apellido, correo y número, una sola vez (Stefan, 2/1/2027); en otro equipo, solo el correo."""
     portada = (WEB / "index.html").read_text(encoding="utf-8")
-    assert "<b>Gratis.</b> La primera vez te pido nombre y celular." in portada and '$("gratis").hidden = reg;' in APP
-    for html in (portada, (WEB / "visto.html").read_text(encoding="utf-8")):
-        assert "<b>Es gratis.</b> Dejame tu nombre y celular una sola vez." in html
-        assert re.findall(r"<label[^>]*>([^<]+)<", html) == ["Nombre", "Celular"]
-        assert 'aria-describedby="para"' in html and "ofrecerte servicios. No se lo pasamos a las tiendas sin tu permiso." in html
-        assert html.index('id="para"') < html.index('class="acepta"') and "que te ofrezcan servicios" in html
+    assert "<b>Gratis.</b> Te registrás una sola vez." in portada and '$("gratis").hidden = reg;' in APP
+    form = REG[REG.index('id="form"'):REG.index('id="espera"')]
+    assert re.findall(r"<label[^>]*>([^<]+)<", form) == ["Nombre y apellido", "Correo", "Número de WhatsApp"]
+    assert re.findall(r"<label[^>]*>([^<]+)<", REG[REG.index('id="entrar"'):]) == ["Correo"]
+    assert 'aria-describedby="para"' in form and "Guardamos tus datos para darte acceso y avisarte de ofertas. Podés darte de baja en cualquier momento." in form and "grupo" not in form
+    # Lo demás va solo en la política (Stefan, 2/1/2027).
+    politica = (WEB / "privacidad.html").read_text(encoding="utf-8")
+    for dice in ("avisos de ofertas y bajas de precio", "correos promocionales", "ofrecerte sus servicios", "No los compartimos con las tiendas", "los productos que mirás", "pidas borrarlos", "BAJA"):
+        assert dice in politica, dice
 
 
 def test_la_diferencia_aclara_entre_cuales_tiendas():
@@ -131,17 +136,13 @@ def test_la_cantidad_de_tiendas_y_sus_nombres_son_los_que_se_leen():
     assert con_tiendas("Comparamos 28 tiendas de Paraguay", ["A", "B"]) == "Comparamos 2 tiendas de Paraguay"
 
 
-def test_el_boton_de_olfita_sale_solo_si_contesta():
-    """Escondido de fábrica: lo muestra app.js si el programa dice que está abierto. El mensaje es el permiso que lee olfita/."""
-    html = (WEB / "index.html").read_text(encoding="utf-8")
-    assert re.search(r'id="olf"[^>]*hidden', html) and re.search(r'id="olfa"[^>]*hidden', html)
-    # El botón que muestra el precio va primero; el de Olfita, debajo y chico (Stefan, 1/1/2027).
-    assert html.index('id="ver"') < html.index('id="olfa"') < html.index('id="luces"') < html.index('id="fijo"') < html.index('id="olf"') and 'class="bt olf"' not in html
-    assert "let OLFITA = false;" in APP and "OLFITA = d.abierto === true" in APP
-    assert "Acepto la política de privacidad: chetekcompara.com/privacidad" in APP
-    cfg = (WEB / "config.js").read_text(encoding="utf-8")
-    assert re.search(r'OLFITA_WSP: "(5959\d{8})?"', cfg)
+def test_el_whatsapp_de_olfita_es_solo_para_confirmar():
+    """Stefan, 2/1/2027: Olfita no da precios por WhatsApp y su número no se promociona. Solo lo usa el registro."""
+    for n in ("index.html", "visto.html", "lista.html"):
+        html = (WEB / n).read_text(encoding="utf-8")
+        assert "wa.me" not in html and 'id="olf"' not in html and 'id="olfa"' not in html, n
+    assert "Escribile a Olfita" not in APP and "Mi código de registro es" in REG
+    assert re.search(r'OLFITA_WSP: "(5959\d{8})?"', (WEB / "config.js").read_text(encoding="utf-8"))
     # La versión que se anota con cada registro es la que está publicada.
     v = re.search(r"Versión (\d+)", (WEB / "privacidad.html").read_text(encoding="utf-8"))[1]
-    for f in ("app.js", "casos.js"):
-        assert f'politica: "v{v}-' in (WEB / f).read_text(encoding="utf-8"), f
+    assert f'POLITICA = "v{v}-' in REG and f'politica: "v{v}-' in (WEB / "casos.js").read_text(encoding="utf-8")

@@ -18,6 +18,9 @@ MEDIR = "[scrollY, document.getElementById('todas').getBoundingClientRect().top,
 
 def servir(ruta):
     u = urlparse(ruta.request.url)
+    olfita = {"/registro": '{"estado":"ok","codigo":"482913","secreto":"x"}', "/registro/estado": '{"estado":"listo","s":"llave-de-prueba"}'}.get(u.path)
+    if olfita and ruta.request.method == "POST":  # Olfita contesta que el mensaje ya llegó
+        return ruta.fulfill(status=200, body=olfita, headers={"content-type": "application/json", "access-control-allow-origin": "*"})
     if u.hostname != "chetek.test":  # nada sale a internet: la planilla contesta que sí y lo demás no existe
         return ruta.fulfill(status=200, body='{"estado":"ok"}', headers={"content-type": "application/json", "access-control-allow-origin": "*"}) if ruta.request.method == "POST" else ruta.abort()
     if u.path.endswith("comparacion.csv"):
@@ -49,6 +52,7 @@ def navegador():
 def test_donde_queda_la_pagina(navegador, tamano, desde, como):
     c = navegador.new_context(base_url="https://chetek.test", viewport={"width": tamano[0], "height": tamano[1]})
     c.route("**/*", servir)
+    c.add_init_script("window.open = () => null")  # sin salir a WhatsApp
     pg = c.new_page()
     pg.goto("/")
     boton = "#ver"
@@ -57,6 +61,7 @@ def test_donde_queda_la_pagina(navegador, tamano, desde, como):
         pg.evaluate("scrollTo(0, document.documentElement.scrollHeight)")
     pg.evaluate("s => document.querySelector(s).click()", boton)
     pg.fill("[name=nombre]", "Prueba Local")
+    pg.fill("#form [name=correo]", "prueba@ejemplo.com")
     pg.fill("[name=celular]", "0981123456")
     pg.click("#enviar")
     pg.wait_for_selector(".rev:not(.anda) [data-b=tiendas]")
@@ -83,6 +88,7 @@ def test_con_registro_no_hay_nada_tapado(navegador):
     """Stefan, 2/1/2027: una vez registrada, ve precios y tiendas de todos los productos sin tocar nada más, también al volver."""
     c = navegador.new_context(base_url="https://chetek.test", viewport={"width": 390, "height": 664})
     c.route("**/*", servir)
+    c.add_init_script("window.open = () => null")  # sin salir a WhatsApp
     pg = c.new_page()
     tapado = lambda: pg.locator("#caso .tapa").count() > 0 and pg.locator("#lista a").count() == 0 and pg.is_visible("#ver")
     abierto = lambda: pg.locator("#caso .tapa").count() == 0 and pg.locator("#lista a").count() == 10 and not pg.is_visible("#ver") and pg.locator(".rev").count() == 0
@@ -97,6 +103,7 @@ def test_con_registro_no_hay_nada_tapado(navegador):
     assert tapado() and "1.000.000" not in pg.inner_html("#caso")
     pg.click("#ver")
     pg.fill("[name=nombre]", "Prueba Local")
+    pg.fill("#form [name=correo]", "prueba@ejemplo.com")
     pg.fill("[name=celular]", "0981123456")
     pg.click("#enviar")
     pg.wait_for_selector(".rev:not(.anda)")  # la fiesta, solo esta vez

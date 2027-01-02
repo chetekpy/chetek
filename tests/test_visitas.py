@@ -21,10 +21,10 @@ def test_la_planilla_ignora_personas_mal_armadas():
 
 def test_los_pasos_nuevos_van_al_final():
     paso = lambda p: {"tipo": "paso", "paso": p, "origen": "ig"}  # noqa: E731
-    d = planilla(*map(paso, ["visita", "toco", "busco", "precio", "olfita", "formulario", "precio", "revelacion"]))
-    assert d["estados"] == ["ok"] * 7 + ["ignorado"]
+    d = planilla(*map(paso, ["visita", "toco", "busco", "precio", "olfita", "formulario", "precio", "mensaje", "volvio", "correo", "revelacion"]))
+    assert d["estados"] == ["ok"] * 10 + ["ignorado"]
     assert d["hojas"]["Embudo"][0][:5] == ["Fecha", "Llegó desde", "Entraron", "Abrieron el formulario", "Enviaron el formulario"]
-    assert d["hojas"]["Embudo"][1] == ["2027-01-05", "ig", 1, 1, 0, 1, 1, 2, 1]
+    assert d["hojas"]["Embudo"][1] == ["2027-01-05", "ig", 1, 1, 0, 1, 1, 2, 1, 1, 1, 1]
 
 
 @pytest.fixture
@@ -68,11 +68,11 @@ def abrir(navegador):  # noqa: F811
 
 
 def _pasos(m):
-    return [x["paso"] for x in m if x["tipo"] == "paso"]
+    return [x["paso"] for x in m if x.get("tipo") == "paso"]
 
 
 def _personas(m):
-    return [x for x in m if x["tipo"] == "persona"]
+    return [x for x in m if x.get("tipo") == "persona"]
 
 
 def _hoy(pag, dias=0):
@@ -89,13 +89,11 @@ def test_el_recorrido_completo_en_orden_y_sin_producto(abrir):
     pag.wait_for_selector(".rastreo", state="detached")
     pag.wait_for_timeout(2500)
     assert _pasos(m) == ["visita", "toco", "busco", "precio"]
-    pag.evaluate("document.getElementById('olf').removeAttribute('href')")  # sin salir a WhatsApp
-    pag.click("#olf")
     pag.click("#ver")
     pag.wait_for_timeout(200)
-    assert _pasos(m) == ["visita", "toco", "busco", "precio", "olfita", "formulario"]
-    assert len(_personas(m)) == 1 and "Samsung" not in str([x for x in m if x["tipo"] != "interes"])
-    assert {x["origen"] for x in m if x["tipo"] != "interes"} == {"evidencia9-facebook"}
+    assert _pasos(m) == ["visita", "toco", "busco", "precio", "formulario"]
+    assert len(_personas(m)) == 1 and "Samsung" not in str([x for x in m if x.get("tipo") != "interes"])
+    assert {x["origen"] for x in m if x.get("tipo") != "interes"} == {"evidencia9-facebook"}
 
 
 def test_llegar_directo_a_un_producto_cuenta_el_precio_recien_cuando_toca(abrir):
@@ -140,7 +138,7 @@ def test_quien_vuelve(abrir, dias):
 
 
 def test_quien_ya_se_registro_cuenta_como_persona_y_no_en_los_pasos(abrir):
-    pag, m, _ = abrir(guardado={"chetek_registro_v1": '{"t":1,"cel":""}'})
+    pag, m, _ = abrir(guardado={"chetek_registro_v1": '{"t":1,"s":"llave-de-prueba"}'})
     pag.mouse.wheel(0, 50)
     pag.wait_for_timeout(300)
     p, = _personas(m)
@@ -159,9 +157,9 @@ def test_no_cuenta_al_equipo_ni_copias_ni_robots(abrir, donde):
 
 def test_la_politica_cuenta_lo_que_queda_en_el_telefono():
     t = (RAIZ / "web" / "privacidad.html").read_text(encoding="utf-8")
-    assert "la fecha de tu última visita" in t and "cuántas vuelven" in t and "Versión 16" in t
-    for f in ("app.js", "casos.js"):
-        assert "v16-2027-01" in (RAIZ / "web" / f).read_text(encoding="utf-8")
+    assert "la fecha de tu última visita" in t and "cuántas vuelven" in t and "Versión 17" in t
+    for f in ("registro.js", "casos.js"):
+        assert "v17-2027-01" in (RAIZ / "web" / f).read_text(encoding="utf-8")
 
 
 def _int(clase="busqueda", detalle="heladera", **kw):
@@ -169,7 +167,7 @@ def _int(clase="busqueda", detalle="heladera", **kw):
 
 
 def _interes(m):
-    return [(x["clase"], x["detalle"], x.get("categoria", "")) for x in m if x["tipo"] == "interes"]
+    return [(x["clase"], x["detalle"], x.get("categoria", "")) for x in m if x.get("tipo") == "interes"]
 
 
 def test_la_planilla_suma_lo_que_se_busca_y_se_mira():
@@ -186,7 +184,7 @@ def test_la_planilla_no_guarda_lo_que_parece_un_dato_ni_lo_desconocido():
 
 
 def test_que_se_busca_y_que_se_mira_sin_nada_de_la_persona(abrir):
-    pag, m, _ = abrir("?ref=evidencia9-facebook", guardado={"chetek_registro_v1": '{"t":1,"cel":"595981000000"}'})
+    pag, m, _ = abrir("?ref=evidencia9-facebook", guardado={"chetek_registro_v1": '{"t":1,"s":"llave-de-prueba"}'})
     pag.wait_for_timeout(600)
     for q in ("Samsung", "samsung ", "Nave Espacial", "0981 123 456", "ana@correo.com", "Juan Perez", "4.567.890"):
         pag.fill("#q", q)
@@ -199,7 +197,7 @@ def test_que_se_busca_y_que_se_mira_sin_nada_de_la_persona(abrir):
     pag.wait_for_timeout(200)
     assert _interes(m)[2:] == [("categoria", "celulares", "celulares"), ("busqueda", "samsung a17", ""), ("producto", "Samsung A17 128GB", "celulares")]
     for x in m:
-        if x["tipo"] == "interes":
+        if x.get("tipo") == "interes":
             assert set(x) <= {"tipo", "clase", "detalle", "categoria"}
 
 
