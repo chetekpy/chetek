@@ -172,7 +172,8 @@
       g.titulos = g.ofertas.map((o) => o.titulo); // para los filtros, que no miran la tienda
       g.ahorro = g.peorContado.contado - g.mejorContado.contado;
       g.ahorroPct = g.peorContado.contado ? g.ahorro / g.peorContado.contado : 0;
-      g.texto = sinAcentos([g.nombre, g.visible, nombreViejo(g.nombre), CATEGORIAS[g.categoria] || g.categoria, ...g.ofertas.map((o) => o.titulo + " " + o.tiendaNombre)].join(" "));
+      g.textoSinTienda = sinAcentos([g.nombre, g.visible, nombreViejo(g.nombre), CATEGORIAS[g.categoria] || g.categoria, ...g.titulos].join(" "));
+      g.texto = g.textoSinTienda + " " + sinAcentos(g.ofertas.map((o) => o.tiendaNombre).join(" "));
       prods.push(g);
     }
     return prods;
@@ -263,5 +264,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { version: "65effd76", cargar, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { version: "f04c9593", cargar, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();

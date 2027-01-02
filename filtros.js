@@ -1,8 +1,8 @@
 // Filtros y orden de la lista de una categoría o de una búsqueda (pedido de Stefan, 1/1/2027). Lo trae app.js.
 // La marca y el tamaño salen del nombre del producto y, si no lo dice, de cómo lo titulan las tiendas (p.titulos). El tipo,
 // solo del nombre. Nunca se dice qué tienda lo dijo. De un código de modelo no se saca un tamaño: la Fama H-360 es de 275 litros.
-// El precio: sin registro, SOLO la cuota que ya se ve; el contado va con candado, y lo de una sola tienda (precio tapado)
-// queda al final al ordenar y afuera al filtrar, para no dar pistas. Con registro (reg) se usan también esos.
+// El precio: la cuota se usa siempre, también la de lo que está en una sola tienda (Stefan, 2/1/2027: se tapa la tienda, no la
+// cuota). El contado va con candado: solo con registro (reg).
 const llano = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 // "clave" o "clave:Nombre como se muestra". Un espacio en la clave vale también pegado o con guion.
@@ -268,8 +268,8 @@ export function ficha(p) {
   if (!f) FICHAS.set(p, f = { marca: marcaDe(p), tipo: tipoDe(p), medida: medidaDe(p) });
   return f;
 }
-// Sin registro, la cuota de lo que está en una sola tienda y todos los contados son null.
-export const cuota = (p, reg) => ((reg || !p.unica) && p.cuotaGancho ? p.cuotaGancho.monto : null);
+// Sin registro, todos los contados son null.
+export const cuota = (p) => (p.cuotaGancho ? p.cuotaGancho.monto : null);
 export const contado = (p, reg) => (reg && p.conStock && p.desde ? p.desde : null);
 // Lo elegido que vale: un enlace compartido puede traer el contado, y sin registro no se aplica.
 export const limpio = (e, reg) => {
@@ -347,7 +347,7 @@ export function aplicar(l, e, reg = false) {
   }
   const salida = con(""), lugar = new Map(salida.map((p, i) => [p, i]));
   // Una diferencia de 60% o más suele ser un precio mal leído (igual que mejoresOfertas en datos.js): no va arriba.
-  const valor = { diferencia: (p) => (!p.unica && p.nConStock >= 2 && p.ahorro > 0 && !(p.ahorroPct >= 0.6) ? -p.ahorro : null), barato: (p) => cuota(p, reg), caro: (p) => (cuota(p, reg) == null ? null : -cuota(p, reg)), contado: (p) => contado(p, reg) }[e.orden];
+  const valor = { diferencia: (p) => (!p.unica && p.nConStock >= 2 && p.ahorro > 0 && !(p.ahorroPct >= 0.6) ? -p.ahorro : null), barato: cuota, caro: (p) => (cuota(p) == null ? null : -cuota(p)), contado: (p) => contado(p, reg) }[e.orden];
   let alFinal = 0;
   if (valor) {
     alFinal = salida.filter((p) => valor(p) == null).length;

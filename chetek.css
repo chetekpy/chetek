@@ -404,6 +404,7 @@ a.olf[hidden]{display:none}
 .marcas li .p{text-align:right;white-space:nowrap}
 .marcas li .p b{font-weight:900;font-size:18px;color:var(--bosque)}
 .marcas .mas-m,.marcas .tap{width:100%;min-height:48px;margin-top:14px;padding:8px 14px;border:3px solid var(--tinta);border-radius:14px;background:#fff;color:var(--tinta);font-weight:800;font-size:16px}
+.marcas a.mas-m{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .marcas .tap{background:var(--sol)}
 .marcas .notas small{display:block;margin-top:8px;font-size:14px;line-height:1.35;color:var(--suave)}
 .marcas button{cursor:pointer;-webkit-tap-highlight-color:transparent}

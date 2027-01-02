@@ -8,7 +8,7 @@
       const doc = new DOMParser().parseFromString(await (await fetch("/index.html")).text(), "text/html"), de = (id) => doc.getElementById(id);
       if (!de("caso")) throw new Error("sin portada");
       const viejo = document.querySelector('link[href$="estilo.css"]');
-      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=65effd76" });
+      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=f04c9593" });
       await new Promise((listo) => { css.onload = css.onerror = listo; document.head.append(css); });
       if (viejo) viejo.remove();
       const barra = document.createElement("div"), main = document.createElement("main"), hero = de("hero");
@@ -21,9 +21,9 @@
     } catch { return; } // queda la página vieja, con su precio y sus enlaces
   }
   // El navegador guarda los archivos 4 horas: en una página p/<slug>/ hecha antes puede venir un datos.js viejo.
-  const VERSION = "65effd76"; // la pone herramientas/version_web.py
+  const VERSION = "f04c9593"; // la pone herramientas/version_web.py
   if (!window.ChetekDatos || ChetekDatos.version !== VERSION) await new Promise((listo) => {
-    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=65effd76", onload: listo, onerror: listo }));
+    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=f04c9593", onload: listo, onerror: listo }));
   });
   const D = window.ChetekDatos, CFG = window.CHETEK || {};
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -199,10 +199,15 @@
   // ¿Se ve la respuesta? Sin stock en ninguna tienda no hay nada que destapar: con el registro alcanza.
   const seVe = (p) => registrado() && (!p.conStock || DESTAPADOS.has(p.nombre));
   const enTiendas = (p) => (p.ofertas.length === 1 ? "en una sola tienda" : `en ${p.ofertas.length} tiendas`);
+  // Hay productos de una sola tienda con el mismo nombre (varias "TV Win 50"): la cuota en el enlace dice cuál es.
   const enlace = (p, ref) => {
-    const s = SLUGS.get(p.nombre);
-    return (s ? `/p/${s}/` : `/?q=${encodeURIComponent(p.nombre)}`) + (ref ? (s ? "?" : "&") + "ref=" + encodeURIComponent(ref) : "");
+    const s = SLUGS.get(p.nombre), mas = [s ? "" : "q=" + encodeURIComponent(p.nombre), p.unica && p.cuotaGancho ? "cuota=" + p.cuotaGancho.monto : "", ref ? "ref=" + encodeURIComponent(ref) : ""].filter(Boolean).join("&");
+    return (s ? `/p/${s}/` : "/") + (mas ? "?" + mas : "");
   };
+  function porNombre(nombre) {
+    const l = todos().filter((x) => D.mismoNombre(x.nombre, nombre)), c = +new URLSearchParams(location.search).get("cuota");
+    return (c && l.find((x) => x.unica && x.cuotaGancho && x.cuotaGancho.monto === c)) || l[0];
+  }
 
   // "La misma heladera", según cómo empieza el nombre (en celulares el nombre empieza con la marca).
   const MISMO = {
@@ -259,6 +264,8 @@
 
   // Sin registro no se ve la tienda ni el contado. Dos excepciones de siempre: quien llega de un anuncio ve la tienda de
   // la cuota prometida, y si no hay cuotas se ve el contado (sin decir dónde).
+  // Lo de una sola tienda (Stefan, 2/1/2027): se ve la cuota con su plazo, y se tapan la tienda (siempre, también para quien
+  // llega de un anuncio) y el contado. Si el total de las cuotas es el contado, el total tampoco se dice.
   const tapa = (w) => `<span class="tapa" style="width:${w}px" role="img" aria-label="${registrado() ? "Se ve al tocar el botón" : "Se ve al registrarte"}"></span>`;
   function caja(titulo, precio, detalle, donde, clase = "", aparte = "") {
     return `<div class="cj${clase}">${clase ? '<img class="lupi" src="/img/lupi.webp" width="71" height="74" alt="">' : ""}<small>${titulo}</small>${precio ? `<strong>${precio}</strong>` : ""}${detalle ? `<p>${detalle}</p>` : ""}${donde ? `<p class="en">En ${donde}</p>` : ""}${aparte ? `<p class="tj">${aparte}</p>` : ""}</div>`;
@@ -270,14 +277,13 @@
        `${D.gs(p.ahorro)} menos que en la más cara` : "";
     const contado = caja(p.unica ? "Precio al contado" : "Más barato al contado", reg || (!g && !p.unica) ? (p.unica ? D.gs(c.contado) : `<span class="cartel bueno">${D.gs(c.contado)}</span>`) : "Gs. " + tapa(130), menos, donde(p.dondeContado));
     const conTarjeta = (o) => `Con tarjeta de banco: ${nCuotas(o)} cuotas sin intereses`;
-    if (p.unica && !reg) return caja("Cuota más baja", "Gs. " + tapa(130), "", tapa(120), " b") + contado;
     if (g) {
-      const deAnuncio = DESDE_ANUNCIO && p === FIJO;
+      const total = reg || !p.unica || g.total > p.desde ? ` <span class="nb">Total ${D.gs(g.total)}</span>` : "";
       const iguales = lista(p.ofertas.filter((o) => o.valeCuota && montoCuota(o) === g.monto && +nCuotas(o) === g.n).map((o) => o.tiendaNombre));
       // Con tarjeta puede haber una con menor total: va como dato aparte, y la tienda solo con registro.
       const aparte = reg && m && m.conTarjeta ? `${conTarjeta(m)} en ${esc(m.tiendaNombre)}` : "";
-      return caja("Cuota más baja", `<span class="cartel bueno">${D.gs(g.monto)}</span>`, `por mes, ${g.n} cuotas. <span class="nb">Total ${D.gs(g.total)}</span><br>Con crédito de la tienda`,
-        deAnuncio && !reg ? esc(g.oferta.tiendaNombre) : donde(iguales || g.oferta.tiendaNombre), " b", aparte) + contado;
+      return caja("Cuota más baja", p.unica ? D.gs(g.monto) : `<span class="cartel bueno">${D.gs(g.monto)}</span>`, `por mes, ${g.n} cuotas.${total}<br>Con crédito de la tienda`,
+        deAnuncio(p) && !reg ? esc(g.oferta.tiendaNombre) : donde(iguales || g.oferta.tiendaNombre), " b", aparte) + contado;
     }
     if (m && m.conTarjeta) return caja("En cuotas", `${nCuotas(m)} cuotas`, "sin intereses, con tarjeta de banco", donde(m.tiendaNombre), " b") + contado;
     if (m) return caja("Más barato en cuotas", reg ? esc(m.cuota.replace(" x ", " × ")) : "Gs. " + tapa(130), reg ? `Total ${D.gs(m.total)}` : "", donde(m.tiendaNombre), " b") + contado;
@@ -342,7 +348,7 @@
   // Ventas de Electroban: el enlace de esa tienda abre su WhatsApp con el producto escrito y, si eligió cuotas, el plazo.
   // Si la lista no llega, el producto no está o está agotado, queda el enlace de siempre. El orden de las tiendas no cambia.
   let VENTAS = null;
-  if (CFG.ELECTROBAN_WSP) import("/electroban.js?v=65effd76").then((m) => { VENTAS = m; dibujar(); }).catch(() => {});
+  if (CFG.ELECTROBAN_WSP) import("/electroban.js?v=f04c9593").then((m) => { VENTAS = m; dibujar(); }).catch(() => {});
   function aDonde(p, o) {
     const v = VENTAS && !o.sinStock && VENTAS.deVentas(o.url);
     return v ? VENTAS.chat(CFG.ELECTROBAN_WSP, v, eligio(p) === "cuotas" && !o.conTarjeta && nCuotas(o)) : o.url;
@@ -361,9 +367,9 @@
   // Lo elegido queda solo en el teléfono: no se manda a la planilla.
   const ELEGIDO = new Map();
   const eligio = (p) => ELEGIDO.get(p.id) || DESTAPADOS.get(p.nombre) || undefined;
-  const deAnuncio = (p) => DESDE_ANUNCIO && p === FIJO && !!p.cuotaGancho;
-  const sePregunta = (p) => p.conStock && !!p.cuotaGancho && !deAnuncio(p);
-  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=65effd76").then((m) => (CASO = m)).catch(() => (trayendo = null)));
+  const deAnuncio = (p) => DESDE_ANUNCIO && p === FIJO && !p.unica && !!p.cuotaGancho;
+  const sePregunta = (p) => p.conStock && !p.unica && !!p.cuotaGancho && !deAnuncio(p); // en una sola tienda no hay qué elegir
+  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=f04c9593").then((m) => (CASO = m)).catch(() => (trayendo = null)));
   function abrirCaso(p, directo, corta) {
     return !!CASO && CASO.abrir({
       p, directo, corta, fecha: fechaPrecios ? D.fechaLinda(fechaPrecios) : "", enlace: (CFG.SITIO_URL || location.origin) + enlace(p, "caso"),
@@ -474,8 +480,8 @@
 
   // Compartir por WhatsApp: la cuota a la vista pero no la tienda, y ?ref=whatsapp para contar cuántas personas trae.
   function mensaje(p) {
-    const precio = !p.unica && p.cuotaGancho ? `: ${p.cuotaGancho.n} cuotas de ${D.gs(p.cuotaGancho.monto)}` : "";
-    return `Mirá lo que encontré en Chetek 👀 ${p.visible}${precio}. Compara las tiendas y te dice en cuál está más barato, gratis: ${location.origin}${enlace(p, "whatsapp")}`;
+    const precio = p.cuotaGancho ? `: ${p.cuotaGancho.n} cuotas de ${D.gs(p.cuotaGancho.monto)}` : "";
+    return `Mirá lo que encontré en Chetek 👀 ${p.visible}${precio}. ${p.unica ? "Te dice en qué tienda está" : "Compara las tiendas y te dice en cuál está más barato"}, gratis: ${location.origin}${enlace(p, "whatsapp")}`;
   }
 
   // El texto fijo de p/<slug>/ lo escribe herramientas/paginas_producto.py (texto_fijo): si cambia uno, cambiar el otro.
@@ -495,13 +501,14 @@
     // Las páginas p/<slug>/ hechas antes del semáforo no traen su lugar: se agrega.
     if (!$("luces")) $("todas").insertAdjacentHTML("beforebegin", '<div class="luces" id="luces" hidden></div>');
     $("luces").innerHTML = ve ? "" : panel(p); $("luces").hidden = !$("luces").innerHTML;
+    dibujarParecidos();
     if ($("fijo") && !$("fijo").hidden) $("fijo").textContent = textoFijo(p);
     if (reg) traerCaso();
     $("wsp").textContent = p.conStock ? "Compartir mi caso" : "Compartir por WhatsApp";
     const preguntar = sePregunta(p) && !ve;
     $("elige").hidden = !preguntar;
     $("ver").hidden = ve || preguntar; $("todas").hidden = $("wsp").hidden = !ve;
-    $("ver").textContent = deAnuncio(p) ? `Mostrar las ${n} tiendas y el contado` : "Mostrar precio y tienda";
+    $("ver").textContent = deAnuncio(p) ? `Mostrar las ${n} tiendas y el contado` : p.unica && p.cuotaGancho ? "Ver en qué tienda está" : "Mostrar precio y tienda";
     // Quien ya está en la página quiere ver el precio acá (Stefan, 1/1/2027): el botón grande lo muestra, y escribirle a
     // Olfita queda abajo, chico, para quien prefiere preguntar.
     const chat = OLFITA && !reg && !!$("olf");
@@ -540,8 +547,9 @@
   // ---- búsqueda, categorías y etiquetas ----
   // Primero los que están en más tiendas. Todas las palabras tienen que estar en el nombre, la categoría o el título de una tienda.
   function encontrar(texto, categoria) {
-    const pal = D.sinAcentos(texto.trim()).split(/\s+/).filter(Boolean);
-    return todos().filter((p) => (!categoria || p.categoria === categoria) && pal.every((w) => p.texto.includes(w)))
+    // Sin registro, lo de una sola tienda no se encuentra por el nombre de la tienda: sería decir dónde está.
+    const pal = D.sinAcentos(texto.trim()).split(/\s+/).filter(Boolean), reg = registrado();
+    return todos().filter((p) => (!categoria || p.categoria === categoria) && pal.every((w) => (reg || !p.unica ? p.texto : p.textoSinTienda).includes(w)))
       .sort((a, b) => b.ofertas.length - a.ofertas.length || a.mejorContado.contado - b.mejorContado.contado);
   }
   // La diferencia no cuenta a las que están sin stock ni las ofertas de outlet: si son menos que las de la ficha, se aclara.
@@ -553,7 +561,7 @@
     const g = p.cuotaGancho, modo = VISTO ? "cuota" : FILTROS && (q || cat) ? FILTROS.muestra(FILTROS.limpio(F, registrado())) : "";
     const txt = modo === "contado" && FILTROS.contado(p, registrado()) ? `Más barato al contado<em>${D.gs(p.desde)}</em>${enTiendas(p)}`
       : modo === "cuota" && g && (VISTO || FILTROS.cuota(p, registrado()) != null) ? `Cuota más baja<em>${D.gs(g.monto)}</em>${g.n} cuotas, ${enTiendas(p)}`
-      : p.unica ? "En una sola tienda" : p.ahorro > 0 ? `${entreCuales(p)} hay<em>${D.gs(p.ahorro)}</em>de diferencia al contado`
+      : p.unica ? (g ? `Cuota más baja<em>${D.gs(g.monto)}</em>${g.n} cuotas, en una sola tienda` : "En una sola tienda") : p.ahorro > 0 ? `${entreCuales(p)} hay<em>${D.gs(p.ahorro)}</em>de diferencia al contado`
       : g ? `Cuota más baja<em>${D.gs(g.monto)}</em>${enTiendas(p)}` : enTiendas(p);
     return `<a class="tag" href="${esc(enlace(p, VISTO ? origen : ""))}" data-id="${esc(p.id)}"><img src="${esc(foto(p) || dibujo(p))}" alt="" loading="lazy" referrerpolicy="no-referrer" data-otras="${esc([...otras(p), dibujo(p)].join("\n"))}"><b>${esc(p.visible)}</b><span>${txt}</span></a>`;
   }
@@ -561,7 +569,7 @@
   // siempre. F: lo elegido; va en la dirección, para volver atrás y compartir.
   let FILTROS = null, trayendoFiltros = null, F = {}, barraHecha = "";
   const deLaDireccion = (d) => Object.fromEntries(["tipo", "marca", "tam", "precio", "varias", "orden"].map((k) => [k, d.get(k) || ""]).filter(([, v]) => v));
-  const traerFiltros = () => (trayendoFiltros = trayendoFiltros || import("/filtros.js?v=65effd76").then((m) => { FILTROS = m; grilla(); }).catch(() => (trayendoFiltros = null)));
+  const traerFiltros = () => (trayendoFiltros = trayendoFiltros || import("/filtros.js?v=f04c9593").then((m) => { FILTROS = m; grilla(); dibujarParecidos(); }).catch(() => (trayendoFiltros = null)));
   let alRegistrarse = null; // el contado que se quiso usar sin registro: se aplica apenas se registra
   function cambiarFiltro(k, v) {
     if (v === FILTROS.CANDADO) {
@@ -598,7 +606,7 @@
   }
   // "La más barata de cada marca" (1/1/2027): marcas.js, arriba de la lista al elegir un tamaño.
   let MARCAS = null, trayendoMarcas = null, M = {}, marcasDe = "";
-  const traerMarcas = () => (trayendoMarcas = trayendoMarcas || import("/marcas.js?v=65effd76").then((m) => { MARCAS = m; grilla(); }).catch(() => (trayendoMarcas = null)));
+  const traerMarcas = () => (trayendoMarcas = trayendoMarcas || import("/marcas.js?v=f04c9593").then((m) => { MARCAS = m; grilla(); dibujarParecidos(); }).catch(() => (trayendoMarcas = null)));
   function dibujarMarcas(l) {
     let b = $("marcas");
     if (l && F.tam && !MARCAS) traerMarcas();
@@ -624,6 +632,27 @@
     const de = cat + F.tipo + F.tam;
     if (marcasDe !== de) { marcasDe = de; M = {}; }
     b.innerHTML = va ? MARCAS.panel(l, M, registrado(), { cat, ficha: FILTROS.ficha, gs: D.gs, enlace, dibujo, enTiendas }) : "";
+    b.hidden = !b.innerHTML;
+  }
+  // Debajo de un producto de una sola tienda, lo mismo en otras marcas (Stefan, 2/1/2027): mismo tamaño y tipo, con su cuota.
+  let parecidosDe = "";
+  function dibujarParecidos() {
+    const p = P, va = !!p && p.unica && p.conStock && !!p.cuotaGancho;
+    let b = $("parecidos");
+    if (!b) {
+      if (!va || !$("luces")) return;
+      $("luces").insertAdjacentHTML("afterend", '<div class="marcas" id="parecidos" hidden></div>');
+      b = $("parecidos");
+      b.addEventListener("click", (e) => { const a = tocada(e, "a[data-id]"); if (a) elegir(todos().find((x) => x.id === a.dataset.id)); });
+    }
+    if (va && !FILTROS) traerFiltros();
+    if (va && !MARCAS) traerMarcas();
+    const listo = va && FILTROS && MARCAS, de = listo ? p.id + registrado() : "";
+    if (parecidosDe === de && de) return;
+    parecidosDe = de;
+    const l = listo ? encontrar("", p.categoria) : [];
+    if (listo) FILTROS.aplicar(l, {}, registrado()); // completa los tamaños que faltan
+    b.innerHTML = listo ? MARCAS.parecidos(p, l, registrado(), { ficha: FILTROS.ficha, gs: D.gs, enlace, dibujo, enTiendas }) : "";
     b.hidden = !b.innerHTML;
   }
   function grilla() {
@@ -891,7 +920,7 @@
     const d = new URLSearchParams(location.search), s = /^\/p\/([^/]+)/.exec(location.pathname);
     q = (d.get("q") || "").trim(); cat = D.CATEGORIAS[d.get("cat")] ? d.get("cat") : ""; limite = PASO; F = deLaDireccion(d);
     const nombre = s ? (PRODUCTO && s[1] === PRODUCTO.slug ? PRODUCTO.nombre : ([...SLUGS].find(([, x]) => x === s[1]) || [])[0]) : q;
-    const p = nombre && todos().find((x) => D.mismoNombre(x.nombre, nombre));
+    const p = nombre && porNombre(nombre);
     if (p) q = cat = "";
     $("q").value = q;
     chips();
@@ -913,7 +942,7 @@
     if (fecha) $("fecha").textContent = `Precios al ${D.fechaLinda(fecha)}${viejas.length ? ` (${viejas.join("; ")})` : ""}. Pueden cambiar`;
     if (VISTO) { await slugs; chips(); return visto(); }
     // Página de un producto que no está en la primera lista: puede ser de una sola tienda, hay que esperar la segunda.
-    if (PRODUCTO && !PRODS.some((p) => D.mismoNombre(p.nombre, PRODUCTO.nombre))) { UNICAS = await unicas; faltanUnicas = false; }
+    if (params.has("cuota") || (PRODUCTO && !PRODS.some((p) => D.mismoNombre(p.nombre, PRODUCTO.nombre)))) { UNICAS = await unicas; faltanUnicas = false; }
     P = segunDireccion();
     if (PRODUCTO) FIJO = P;
     if (PRODUCTO && !P && !q && !cat) {
@@ -935,7 +964,7 @@
     // La segunda lista (productos de una sola tienda) es la más pesada: se suma cuando llega, sin cerrar nada.
     if (faltanUnicas) unicas.then((u) => {
       UNICAS = u; faltanUnicas = false; chips();
-      if (q && !directo) { const p = todos().find((x) => D.mismoNombre(x.nombre, q)); if (p) { q = ""; $("q").value = ""; CHEQUEADO = true; mostrar(p); olfatear(p); return; } }
+      if (q && !directo) { const p = porNombre(q); if (p) { q = ""; $("q").value = ""; CHEQUEADO = true; mostrar(p); olfatear(p); return; } }
       if (q || cat) grilla();
       if (!$("sug").hidden) sugerir();
     });
