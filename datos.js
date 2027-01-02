@@ -75,8 +75,14 @@
   const nombreViejo = (n) => n.replace(/^iPhone /, "Apple ");
   const mismoNombre = (a, b) => nombreViejo(a) === nombreViejo(b);
 
-  // No son fotos del producto: etiqueta vacía de Universo y logo de Mecal.
-  const SIN_FOTO = /universo\.com\.py\/storage\/tags\/|\/logo\.svg/;
+  // No son fotos del producto: imágenes vacías de Universo, logo de Mecal y "sin imagen" de Hogar Feliz. Y tampoco la que una
+  // tienda repite en categorías distintas (la del aire Tokyo era la misma que la de un iPhone: tarjeta en blanco, 1/1/2027).
+  const SIN_FOTO = /universo\.com\.py\/storage\/(tags|images)\/|\/logo\.svg|\/sin-imagen\./;
+  function sacarRepetidas(grupos) {
+    const donde = new Map(), repetidas = new Set();
+    for (const g of grupos) for (const o of g.ofertas) if (o.imagen) { if ((donde.get(o.imagen) || g.categoria) !== g.categoria) repetidas.add(o.imagen); donde.set(o.imagen, g.categoria); }
+    if (repetidas.size) for (const g of grupos) for (const o of g.ofertas) if (repetidas.has(o.imagen)) o.imagen = "";
+  }
 
   // ---- el nombre que se ve ---- (1/1/2027) En las teles sin código de modelo, el nombre arrastra restos del título de la
   // tienda ("TV Win 32\" 1366 768 2 vga e isdb"). `nombre` NO cambia: con él se arman los enlaces y se agrupa. Esto es `visible`.
@@ -118,6 +124,7 @@
         sinStock: r.en_stock === "0", aviso: AVISOS[r.aviso] || "", sinContado: r.contado === "",
       });
     }
+    sacarRepetidas([...grupos.values()]);
     const prods = [];
     for (const g of grupos.values()) {
       if (cansado()) await respirar();
@@ -256,5 +263,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { version: "36449452", cargar, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { version: "65effd76", cargar, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();
