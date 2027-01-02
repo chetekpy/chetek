@@ -54,10 +54,11 @@ def test_donde_queda_la_pagina(navegador, tamano, registrada, desde, como):
         c.add_init_script("""localStorage.setItem('chetek_registro_v1', '{"t":1,"cel":""}')""")
     pg = c.new_page()
     pg.goto("/")
-    pg.wait_for_selector("#elige [data-como=cuotas]")
+    boton = "#elige [data-como=cuotas]" if registrada else "#ver"  # sin registro, un solo botón: "Mostrar precio y tienda"
+    pg.wait_for_selector(boton)
     if desde == "abajo":
         pg.evaluate("scrollTo(0, document.documentElement.scrollHeight)")
-    pg.evaluate("document.querySelector('#elige [data-como=cuotas]').click()")
+    pg.evaluate("s => document.querySelector(s).click()", boton)
     if not registrada:
         pg.fill("[name=nombre]", "Prueba Local")
         pg.fill("[name=celular]", "0981123456")

@@ -154,7 +154,7 @@ def _memoria(t: str) -> tuple[Optional[int], Optional[int]]:
     return (alm if alm >= 16 else None), ram
 
 
-TAMANOS_TV = {24, 32, 40, 42, 43, 48, 50, 55, 58, 60, 65, 70, 75, 77, 82, 83, 85, 86, 98, 100}
+TAMANOS_TV = {24, 32, 40, 42, 43, 48, 50, 55, 58, 60, 65, 70, 75, 77, 82, 83, 85, 86, 98, 100, 110, 115}
 
 
 def _pulgadas(t: str) -> Optional[int]:
@@ -162,7 +162,7 @@ def _pulgadas(t: str) -> Optional[int]:
         or re.search(r"\b(\d{2,3})\s*(?:hd|fhd|uhd|4k|full|qled|led|smart)\b", t)
     if m:
         n = int(m.group(1))
-        if 19 <= n <= 100:
+        if 19 <= n <= 115:
             return n
     # Sin la unidad ("TV SAMSUNG 55 QN55S85HAEXPR", "32´´", "43»"): un número suelto que solo puede ser el tamaño, y uno solo.
     # Los muebles "para TV hasta 65" no son de esa medida.
@@ -381,6 +381,9 @@ def detectar_categoria(titulo: str, categoria_tienda: Optional[str]) -> str:
         return "motos"
     if re.search(r"\b(celular|smartphone|iphone|galaxy [asz]\d+|redmi|celulares)\b", t):
         return "celulares"
+    # "Bancada Lis para TV de 65", "Movelmax Panel de TV Bento", "Home Denver p/ TV hasta 60": el mueble, no la tele
+    if re.match(r"(?!tv |televisor|smart )(\w+ )?(home|bancada|panel)\b(?! theat)", tt) and re.search(r"\btv\b", tt):
+        return "muebles"
     if re.search(r"\b(tv|televisor|televisores|smart tv)\b", tt):
         return "televisores"
     if es_mueble:

@@ -12,7 +12,9 @@ import fs from "fs";
 const { js, l, e, reg } = JSON.parse(fs.readFileSync(0, "utf8"));
 const F = await import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
 const r = F.aplicar(l, e, reg);
-console.log(JSON.stringify({ fichas: l.map((p) => F.ficha(p)), lista: r.lista.map((p) => p.nombre), opciones: r.opciones, alFinal: r.alFinal, html: F.barra(r, e, reg) }));
+// La barra y lo que trae cada lista al abrirla.
+const hacer = (r) => { const b = F.barra(r, e, reg); return b + [...b.matchAll(/data-lista="(\\w+)"/g)].map((m) => F.opcionesDe(m[1])).join(""); };
+console.log(JSON.stringify({ fichas: l.map((p) => F.ficha(p)), lista: r.lista.map((p) => p.nombre), opciones: r.opciones, alFinal: r.alFinal, html: hacer(r) }));
 """
 
 
@@ -98,3 +100,13 @@ def test_pulgadas_sin_la_unidad():
     casos = {"TV SAMSUNG 32´´ SMART HD (LH32) LH32BETBLGKXZP": 32, "TV SAMSUNG 55 QN55S85HAEXPR OLED 4K": 55, "TV LG 43» FHD SMART (43LM)": 43,
              "TELEVISOR HISENSE 32 32A4K": 32, "HOME DALLAS 1.6 FLEX P/ TV HASTA 65": None, 'TV Smart Hisense 110UX 4K Microled Google TV': None}
     assert {t: atributos(t, categoria_tienda="televisores").pulgadas for t in casos} == casos
+
+
+def test_las_listas_son_propias_y_marcan_lo_elegido():
+    """La lista del iPhone queda abierta al elegir (Stefan, 1/1/2027): cada filtro abre una nuestra."""
+    l = [prod('TV Samsung 55" A'), prod('TV LG 43" B'), prod('TV LG 55" C')]
+    h = correr(l, tam="55")["html"]
+    assert "<select" not in h and "<option" not in h
+    assert 'data-v="55" aria-selected="true"' in h and 'data-v="43" aria-selected="false"' in h
+    assert h.count('aria-selected="true"') == 4  # una por lista: marca, pulgadas, precio y orden
+    assert "<small>Pulgadas</small><span>55&quot;</span>" in h
