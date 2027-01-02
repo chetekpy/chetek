@@ -102,7 +102,7 @@ def test_el_aviso_y_el_formulario_piden_lo_mismo():
     assert 'aria-describedby="para"' in form and "Guardamos tus datos para darte acceso y avisarte de ofertas. Podés darte de baja en cualquier momento." in form and "grupo" not in form
     # Lo demás va solo en la política (Stefan, 2/1/2027).
     politica = (WEB / "privacidad.html").read_text(encoding="utf-8")
-    for dice in ("avisos de ofertas y bajas de precio", "ofrecerte sus servicios", "No los compartimos con las tiendas", "los productos que mirás", "pidas borrarlos", "BAJA"):
+    for dice in ("avisos de ofertas y bajas de precio", "correos promocionales", "ofrecerte sus servicios", "No los compartimos con las tiendas", "los productos que mirás", "pidas borrarlos", "BAJA"):
         assert dice in politica, dice
 
 
