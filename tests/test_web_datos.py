@@ -16,13 +16,13 @@ const window = {}, r = (t, tipo) => ({ ok: true, headers: { get: () => tipo }, t
 vm.runInNewContext(js, { window, performance, MessageChannel, fetch: async (u) => u.endsWith("comparacion.csv") ? r(csv, "text/plain") : r("", "application/json") });
 window.ChetekDatos.cargar().then(({ prods }) => console.log(JSON.stringify({
   ofertas: window.ChetekDatos.mejoresOfertas(prods).map((p) => p.nombre),
-  prods: Object.fromEntries(prods.map((p) => [p.nombre, { gana: p.mejorContado.tienda, donde: p.dondeContado, desde: p.desde,
+  prods: Object.fromEntries(prods.map((p) => [p.nombre, { gana: p.mejorContado.tienda, donde: p.dondeContado, visible: p.visible, desde: p.desde,
     ahorro: p.ahorro, cuotas: p.mejorCuotas && p.mejorCuotas.tienda, orden: p.ofertas.map((o) => o.tienda), conStock: p.conStock,
     gancho: p.cuotaGancho && [p.cuotaGancho.n, p.cuotaGancho.monto, p.cuotaGancho.total] }])) })));
 """
 
 
-def armar(*filas):
+def armar(*filas, categoria="celulares"):
     """filas: (producto, tienda, contado, en_stock) o con (n, monto) de la cuota al final. en_stock "outlet" o "ultimas"
     es en stock con ese aviso."""
     if not shutil.which("node"):
@@ -30,7 +30,7 @@ def armar(*filas):
     lineas = [",".join(COLUMNAS)]
     for producto, tienda, contado, stock, *plan in filas:
         n, monto = plan[0] if plan else (0, 0)
-        f = dict(grupo=producto, categoria="celulares", producto=producto, tienda=tienda, titulo_tienda=producto, contado=contado,
+        f = dict(grupo=producto, categoria=categoria, producto=producto, tienda=tienda, titulo_tienda=producto, contado=contado,
                  en_stock="1" if stock in ("outlet", "ultimas", "detalles") else stock,
                  aviso=stock if stock in ("outlet", "ultimas", "detalles") else "",
                  url="https://x/" + tienda)
@@ -91,3 +91,15 @@ def test_sin_contado_va_al_final_y_solo_compite_por_la_cuota():
     p = armar(("A", "tigo", "", "1", (24, 1)), ("A", "tupi", 100, "1", (18, 8)), ("A", "olier", 130, "1", (18, 9)))["prods"]["A"]
     assert (p["gana"], p["desde"], p["ahorro"], p["gancho"][1]) == ("tupi", 100, 30, 1)
     assert p["orden"][-1] == "tigo"
+
+
+def test_nombre_visible_de_televisores_no_cambia_el_nombre():
+    """El nombre limpio es solo para mostrar: los productos siguen separados y con el nombre con el que se arman los enlaces."""
+    feo, otro = 'TV Jet 32" je32 sop.', 'TV Win 32" 1366 768 2 vga e isdb'
+    filas = [('"' + n.replace('"', '""') + '"', "alex", 900_000, "1") for n in (feo, otro)]  # como va en un CSV
+    prods = armar(*filas, categoria="televisores")["prods"]
+    assert set(prods) == {feo, otro}
+    for nombre, p in prods.items():
+        assert p["visible"].startswith("TV ") and p["visible"] != nombre and "sop" not in p["visible"] and "vga" not in p["visible"]
+    cel = armar(("Samsung Galaxy A17 128GB", "alex", 900_000, "1"))["prods"]
+    assert cel["Samsung Galaxy A17 128GB"]["visible"] == "Samsung Galaxy A17 128GB"
