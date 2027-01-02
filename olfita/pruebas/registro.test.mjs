@@ -50,6 +50,7 @@ test("registro completo: se confirma por WhatsApp, se abre la página y el enlac
   assert.equal(planilla.length, 0); // sin confirmar, nada llega a la planilla
   const r = await escribir(msj(a.codigo));
   assert.match(r.interactive.body.text, /¡Listo, Ana!.*\n\n.*\*ana@ejemplo\.com\*/s);
+  assert.equal(r.interactive.action.parameters.display_text, "Volver a Chetek"); // Stefan, 2/1/2027
   const u = enlace(r);
   assert.equal(u.pathname, "/p/samsung-a17-128gb/"); assert.equal(u.searchParams.get("ref"), "instagram");
   const reg = planilla.find((p) => p.acepto);
