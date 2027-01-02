@@ -28,7 +28,7 @@ const hoja = () => { const f = []; return { f, getLastRow: () => f.length, appen
     setValues: (v) => v.forEach((x, k) => { f[i - 1 + k] = [...x]; }) } }; };
 const libro = { getSheetByName: (n) => hojas[n], insertSheet: (n) => (hojas[n] = hoja()), getNumSheets: () => 1 };
 const c = { SpreadsheetApp: { openById: () => libro, flush() {} }, LockService: { getScriptLock: () => ({ tryLock: () => true, waitLock() {}, releaseLock() {} }) },
-  Utilities: { formatDate: () => "2027-01-05", DigestAlgorithm: {}, computeDigest: (_, t) => [...new Int8Array(require("crypto").createHash("sha256").update(t).digest())] }, ContentService: { MimeType: {}, createTextOutput: (t) => ({ setMimeType: () => t }) } };
+  Utilities: { formatDate: () => "2027-01-05", DigestAlgorithm: {}, Charset: {}, computeDigest: (_, t) => [...new Int8Array(require("crypto").createHash("sha256").update(t).digest())] }, ContentService: { MimeType: {}, createTextOutput: (t) => ({ setMimeType: () => t }) } };
 vm.createContext(c); vm.runInContext(gs, c);
 const estados = pedidos.map((parameter) => JSON.parse(c.doPost({ parameter })).estado);
 console.log(JSON.stringify({ estados, hojas: Object.fromEntries(Object.entries(hojas).map(([k, h]) => [k, h.f])) }));
