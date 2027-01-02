@@ -1107,6 +1107,10 @@
 "fecha": "2027-01-02",
 "nombre": "Anafe Itatiaia Itamaster 5 hornallas"
 },
+"anafe-itatiaia-itamaster-triple-4-hornallas": {
+"fecha": "2027-01-02",
+"nombre": "Anafe Itatiaia Itamaster Triple 4 hornallas"
+},
 "anafe-itatiaia-lumi-4-hornallas": {
 "fecha": "2027-01-02",
 "nombre": "Anafe Itatiaia Lumi 4 hornallas"
@@ -1818,6 +1822,10 @@
 "aspiradora-mondial-turbo-ap15-1l": {
 "fecha": "2027-01-02",
 "nombre": "Aspiradora Mondial Turbo AP15 1L"
+},
+"aspiradora-mondial-turbo-ap41": {
+"fecha": "2027-01-02",
+"nombre": "Aspiradora Mondial Turbo AP41"
 },
 "aspiradora-mondial-turbo-ap41gi": {
 "fecha": "2027-01-01",
@@ -3414,6 +3422,10 @@
 "batidora-mondial-bp03w-4-5l": {
 "fecha": "2027-01-02",
 "nombre": "Batidora Mondial BP03W 4,5L"
+},
+"batidora-mondial-pratica-3-6l": {
+"fecha": "2027-01-02",
+"nombre": "Batidora Mondial Pratica 3,6L"
 },
 "batidora-mondial-pratica-b44b": {
 "fecha": "2027-01-02",
@@ -5543,6 +5555,10 @@
 "fecha": "2026-12-25",
 "nombre": "Exprimidor Krab KBEJ40 0,7L"
 },
+"exprimidor-molimix-max-citrus": {
+"fecha": "2027-01-02",
+"nombre": "Exprimidor Molimix Max Citrus"
+},
 "exprimidor-molimix-mei300": {
 "fecha": "2027-01-02",
 "nombre": "Exprimidor Molimix MEI300"
@@ -5746,6 +5762,10 @@
 "freidora-consumer-tanques-12l": {
 "fecha": "2027-01-02",
 "nombre": "Freidora Consumer Tanques 12L"
+},
+"freidora-electrobras-big-fry-3-5l": {
+"fecha": "2027-01-02",
+"nombre": "Freidora Electrobras Big Fry 3,5L"
 },
 "freidora-electrobras-big-fry-ebfr35-3-5l": {
 "fecha": "2027-01-02",
@@ -6718,6 +6738,10 @@
 "heladera-electrolux-re32g-240l": {
 "fecha": "2027-01-02",
 "nombre": "Heladera Electrolux RE32G 240L"
+},
+"heladera-enxuta-dispensador-345l": {
+"fecha": "2027-01-02",
+"nombre": "Heladera Enxuta DISPENSADOR 345L"
 },
 "heladera-fama-h300": {
 "fecha": "2027-01-02",
@@ -8055,6 +8079,18 @@
 "fecha": "2027-01-01",
 "nombre": "Horno Electrobras Airfryer EBHAF29 28L"
 },
+"horno-electrobras-airfryer-optimus-chef-ebhaf110-110l": {
+"fecha": "2027-01-02",
+"nombre": "Horno Electrobras Airfryer Optimus Chef EBHAF110 110L"
+},
+"horno-electrobras-airfryer-prime-12l": {
+"fecha": "2027-01-02",
+"nombre": "Horno Electrobras Airfryer Prime 12L"
+},
+"horno-electrobras-airfryer-pure-cheff-28l": {
+"fecha": "2027-01-02",
+"nombre": "Horno Electrobras Airfryer Pure Cheff 28L"
+},
 "horno-electrobras-airfryer-pure-cheff-ebhaf28-28l": {
 "fecha": "2027-01-02",
 "nombre": "Horno Electrobras Airfryer Pure Cheff EBHAF28 28L"
@@ -9114,6 +9150,18 @@
 "lavarropa-electrolux-ls17y-17kg": {
 "fecha": "2027-01-02",
 "nombre": "Lavarropa Electrolux LS17Y 17kg"
+},
+"lavarropa-enxuta-semi-12kg": {
+"fecha": "2027-01-02",
+"nombre": "Lavarropa Enxuta SEMI 12kg"
+},
+"lavarropa-enxuta-semi-7kg": {
+"fecha": "2027-01-02",
+"nombre": "Lavarropa Enxuta SEMI 7kg"
+},
+"lavarropa-enxuta-slim-6kg": {
+"fecha": "2027-01-02",
+"nombre": "Lavarropa Enxuta SLIM 6kg"
 },
 "lavarropa-fama-anahi-6kg": {
 "fecha": "2027-01-02",
@@ -10450,6 +10498,10 @@
 "licuadora-molimix-multiblend-mlpb600-1-5l": {
 "fecha": "2027-01-02",
 "nombre": "Licuadora Molimix Multiblend MLPB600 1,5L"
+},
+"licuadora-molimix-turbo-prime-1-8l": {
+"fecha": "2027-01-02",
+"nombre": "Licuadora Molimix Turbo Prime 1,8L"
 },
 "licuadora-molimix-turbo-prime-mlv1200": {
 "fecha": "2026-12-29",
@@ -12046,6 +12098,10 @@
 "motorola-razr-60-512gb": {
 "fecha": "2027-01-02",
 "nombre": "Motorola RAZR 60 512GB"
+},
+"movelmax-butaca-alta-cromada-fernanda": {
+"fecha": "2027-01-02",
+"nombre": "MOVELMAX BUTACA ALTA CROMADA FERNANDA"
 },
 "mueble-de-cocina-compacta-politorno-6-puertas-190358-new-avellana": {
 "fecha": "2026-12-29",
@@ -13739,6 +13795,10 @@
 "fecha": "2026-12-18",
 "nombre": "Plancha Electrobras Vapor EBPV20"
 },
+"plancha-electrobras-vapor-ebpv25": {
+"fecha": "2027-01-02",
+"nombre": "Plancha Electrobras Vapor EBPV25"
+},
 "plancha-electrobras-vapor-essencial": {
 "fecha": "2027-01-02",
 "nombre": "Plancha Electrobras Vapor Essencial"
@@ -13862,6 +13922,10 @@
 "plancha-mondial-vapor-vip-care": {
 "fecha": "2027-01-02",
 "nombre": "Plancha Mondial Vapor Vip Care"
+},
+"plancha-mondial-vp07": {
+"fecha": "2027-01-02",
+"nombre": "Plancha Mondial VP07"
 },
 "plancha-mox-modi15": {
 "fecha": "2026-12-29",
@@ -14235,6 +14299,10 @@
 "fecha": "2027-01-02",
 "nombre": "Procesadora Molimix Chef MMP750 1L"
 },
+"procesadora-molimix-chop-3l": {
+"fecha": "2027-01-02",
+"nombre": "Procesadora Molimix Chop 3L"
+},
 "procesadora-molimix-chop-mpa600-3l": {
 "fecha": "2027-01-01",
 "nombre": "Procesadora Molimix Chop MPA600 3L"
@@ -14586,6 +14654,14 @@
 "ropero-henn-labirinto-2pt-blanco": {
 "fecha": "2027-01-02",
 "nombre": "ROPERO HENN LABIRINTO 2PT BLANCO"
+},
+"ropero-movelmax-enzo-4-puertas-2-cajones-imbuia-champagne-02849": {
+"fecha": "2027-01-02",
+"nombre": "ROPERO MOVELMAX ENZO 4 PUERTAS/2 CAJONES IMBUIA/CHAMPAGNE 02849"
+},
+"ropero-movelmax-isaac-6-puertas-3-cajones-imbuia-champagne-02791": {
+"fecha": "2027-01-02",
+"nombre": "ROPERO MOVELMAX ISAAC 6 PUERTAS/3 CAJONES IMBUIA/CHAMPAGNE 02791"
 },
 "ropero-politorno-200070-anhembi-3-puertas-2-cajones-marron-oscuro": {
 "fecha": "2027-01-02",
