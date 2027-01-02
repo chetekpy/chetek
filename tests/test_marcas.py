@@ -9,11 +9,12 @@ import pytest
 WEB = Path(__file__).resolve().parent.parent / "web"
 CORRER = """
 import fs from "fs";
-const { js, l, e, reg } = JSON.parse(fs.readFileSync(0, "utf8"));
+const { js, l, e, reg, cat } = JSON.parse(fs.readFileSync(0, "utf8"));
 const M = await import("data:text/javascript;base64," + Buffer.from(js).toString("base64"));
-const ficha = (p) => ({ marca: p.marca }), ayudas = { cat: "televisores", tam: "32", ficha, gs: (n) => "Gs. " + n, enlace: (p) => "/p/" + p.id, dibujo: () => "/dibujo.svg", enTiendas: (p) => `en ${p.ofertas.length} tiendas` };
+const ficha = (p) => ({ marca: p.marca, tipo: p.tipo || "", medida: p.medida || { texto: '32"' } }), ayudas = { cat, ficha, gs: (n) => "Gs. " + n, enlace: (p) => "/p/" + p.id, dibujo: () => "/dibujo.svg", enTiendas: (p) => `en ${p.ofertas.length} tiendas` };
 console.log(JSON.stringify({ tabla: M.porMarca(l, reg, ficha).map((t) => ({ ...t, filas: t.filas.map((f) => [f.marca, f.monto]) })), html: M.panel(l, e, reg, ayudas),
-  sirve: [["televisores", { tam: "32" }], ["televisores", { tam: "sin" }], ["televisores", { tam: "32", marca: "lg" }], ["televisores", {}], ["heladeras", { tam: "250" }]].map(([c, f]) => M.sirve(c, f)) }));
+  clases: M.porClase(l, cat, ficha).clases.map(([c, v]) => [c, v.length]), sin: M.porClase(l, cat, ficha).sin,
+  sirve: [["televisores", { tam: "32" }], ["televisores", { tam: "sin" }], ["televisores", { tam: "32", marca: "lg" }], ["televisores", {}], ["muebles", { tam: "250" }]].map(([c, f]) => M.sirve(c, f)) }));
 """
 
 
@@ -22,14 +23,14 @@ def oferta(tienda, planes="", contado=900_000, stock=True, tarjeta=False, titulo
 
 
 def prod(marca, *ofertas):
-    return dict(id=marca.lower(), marca=marca, conStock=any(o["vale"] for o in ofertas), unica=len(ofertas) == 1, ofertas=ofertas,
+    return dict(id=marca.lower(), marca=marca, conStock=any(o["vale"] for o in ofertas), unica=len(ofertas) == 1, ofertas=ofertas, desde=min(o["contado"] for o in ofertas),
                 fotos=[o["imagen"] for o in ofertas], imagenReg=ofertas[0]["imagen"])
 
 
-def correr(l, reg=False, **e):
+def correr(l, reg=False, cat="televisores", **e):
     if not shutil.which("node"):
         pytest.skip("hace falta Node")
-    datos = json.dumps({"js": (WEB / "marcas.js").read_text(encoding="utf-8"), "l": l, "e": e, "reg": reg})
+    datos = json.dumps({"js": (WEB / "marcas.js").read_text(encoding="utf-8"), "l": l, "e": e, "reg": reg, "cat": cat})
     r = subprocess.run(["node", "--input-type=module", "-e", CORRER], input=datos, capture_output=True, text=True, encoding="utf-8", check=True)
     return json.loads(r.stdout)
 
@@ -80,9 +81,47 @@ def test_una_sola_marca_no_se_compara():
 def test_sin_stock_con_tarjeta_y_reacondicionadas_no_entran():
     l = LISTA + [prod("Sony", oferta("a", "18x1000", stock=False), oferta("b", "18x1000", stock=False)), prod("BAK", oferta("a", "18x2000", tarjeta=True), oferta("b", "18x99000")),
                  prod("Win", oferta("a", "18x3000", titulo="TV reacondicionada"), oferta("b", "18x3000", titulo="TV reacondicionada"))]
-    filas = correr(l, reg=True)["tabla"][0]["filas"]
-    assert ["BAK", 99000] in filas and not {"Sony", "Win"} & {m for m, _ in filas}
+    r = correr(l, reg=True, n=18, todas=True)
+    assert ["BAK", 99000] in r["tabla"][0]["filas"] and "<b>BAK</b>" in r["html"] and "<b>Sony</b>" not in r["html"] and "<b>Win</b>" not in r["html"]
 
 
-def test_solo_televisores_con_pulgadas_y_sin_marca_elegida():
+def test_solo_con_tamano_y_sin_marca_elegida():
     assert correr(LISTA)["sirve"] == [True, False, False, False, False]
+
+
+def clase(cat, titulo, tipo=""):
+    r = correr([dict(prod("X", oferta("a", titulo=titulo)), tipo=tipo)], cat=cat)
+    return r["clases"][0][0] if r["clases"] else "no se sabe" if r["sin"] else "afuera"
+
+
+def test_se_compara_lo_mismo_con_lo_mismo():
+    casos = [
+        ("heladeras", "HELADERA LG 317L F/S GT29WPY", "Frío seco"), ("heladeras", "HELADERA MIDAS 350 LTS - 2P F/H", "Frío húmedo"),
+        ("heladeras", "Heladera Beko Side by Side 541 Lts", "Side by side y 3 o 4 puertas"), ("heladeras", "GOODWEATHER HELADERA 2P 240L BCO", "no se sabe"),
+        ("congeladores", "JAMES CONGELADOR 1P 410L HORIZ BCO", "Horizontales"), ("congeladores", "CONGELADOR MIDEA 220L INVERTER", "no se sabe"),
+        ("lavarropas", "MUELLER LAVARROPA AUT. C/S 11K BCO", "Carga superior, automáticos"), ("lavarropas", "Lavarropas LG 9 kg Carga Frontal", "Carga frontal"),
+        ("lavarropas", "LAVARROPA CONSUMER DOBLE TANQUE 10 KILOS", "Semiautomáticos"), ("lavarropas", "HISENSE LAVASECARROPAS C/F 12/8KG INV.", "no se sabe"),
+        ("celulares", "Celular Samsung Galaxy A18 4/128GB", "4 GB de RAM"), ("celulares", "Celular Realme C71 128GB/6GB", "6 GB de RAM"),
+        ("celulares", "CELULAR MOTOROLA G06 4GB 256GB", "4 GB de RAM"), ("celulares", "Apple iPhone 16 128 GB Azul", "no se sabe"),
+        ("sommiers", "COLCHON DORMILON BORDO 140X190 CM", "Solo colchón"), ("sommiers", "BASE+COLCHON FA NEW COMFORT 160X200", "Sommier"),
+        ("sommiers", "COMBO DORMITORIO SOMMIER ENJOY + AIRE JAM", "afuera"), ("motos", "MOTOCARGA KENTON TRANSPORTER 210", "afuera"), ("motos", "Moto Star XVR 150", "Motos"),
+    ]
+    assert [(c, t, clase(c, t)) for c, t, _ in casos] == casos
+    assert clase("cocinas", "Cocina a Gas Jam Eva 5 Hornallas 86L", "Cocina") == "Con horno, a gas" and clase("cocinas", "Cocina a gas 4H de mesa", "Cocina") == "De mesa, a gas"
+    assert clase("cocinas", "Anafe Tokyo 2 Inducción + 2 Infrarrojos", "Anafe") == "no se sabe"
+
+
+def test_split_inverter_aparte():
+    def aire(marca, titulo, monto):
+        return dict(prod(marca, oferta("a", f"12x{monto}", titulo=titulo), oferta("b", f"12x{monto + 1}", titulo=titulo)), nombre="Aire " + marca, medida={"texto": "12.000 BTU"})
+    l = [aire("Midea", "Aire split inverter 12000", 250000), aire("LG", "Aire split inv 12000", 300000), aire("Jam", "Aire split 12000", 150000), aire("Gree", "Aire split 12000", 160000)]
+    r = correr(l, cat="aires", clase="Split inverter")["html"]
+    assert "Midea" in r and "Jam" not in r and "Aires acondicionados de 12.000 BTU: el más barato de cada marca" in r
+    assert "no dicen que sea inverter" in correr(l, cat="aires", clase="Split común")["html"]
+
+
+def test_sin_registro_la_cuota_no_delata_el_contado():
+    l = LISTA[:2] + [prod("Kenton", oferta("a", "18x50000", 900_000), oferta("b", "18x60000", 950_000))]   # 18 x 50.000 es justo el contado
+    r = correr(l, n=18)
+    assert "Kenton" in r["tabla"][0]["suma"] and "50000" not in r["html"]
+    assert ["Kenton", 50000] in correr(l, reg=True)["tabla"][0]["filas"]

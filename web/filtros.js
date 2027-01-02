@@ -92,10 +92,10 @@ function medidaDe(p) {
     if (u === "plaza") return { u, clave: `${m[1]}x${m[2]}`, orden: +m[1] * 1000 + +m[2], texto: `${m[1]} x ${m[2]}` };
     const cortes = u === "l" || u === "kg" || u === "cc" ? TRAMOS[p.categoria] : null, un = { l: " litros", kg: " kg", cc: " cc" }[u];
     if (cortes) {
-      const k = cortes.findIndex((c) => v <= c);
-      return k === 0 ? { u, clave: `a${cortes[0]}`, orden: 0, texto: `Hasta ${coma(cortes[0])}${un}` }
-        : k < 0 ? { u, clave: "mas", orden: 99, texto: `Más de ${coma(cortes[cortes.length - 1])}${un}` }
-        : { u, clave: `a${cortes[k]}`, orden: k, texto: `Más de ${coma(cortes[k - 1])} a ${coma(cortes[k])}${un}` };
+      const exacta = `${coma(v)}${un}`, k = cortes.findIndex((c) => v <= c);
+      return k === 0 ? { u, exacta, clave: `a${cortes[0]}`, orden: 0, texto: `Hasta ${coma(cortes[0])}${un}` }
+        : k < 0 ? { u, exacta, clave: "mas", orden: 99, texto: `Más de ${coma(cortes[cortes.length - 1])}${un}` }
+        : { u, exacta, clave: `a${cortes[k]}`, orden: k, texto: `Más de ${coma(cortes[k - 1])} a ${coma(cortes[k])}${un}` };
     }
     const texto = { pulg: `${v}"`, gb: v >= 1024 ? `${v / 1024} TB` : `${v} GB`, btu: `${String(v).replace(/(\d)(\d{3})$/, "$1.$2")} BTU`, hor: `${v} hornalla${v > 1 ? "s" : ""}`, cm: `${v} cm`, cub: `${v} cubiertos` }[u];
     return { u, clave: String(v), orden: v, texto };
