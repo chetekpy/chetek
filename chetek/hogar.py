@@ -42,7 +42,10 @@ NO_LIMPIEZA_RE = re.compile(
     r"electrica de cocina|cocinar|a gas|industrial gas|sublima\w*|estampar|estampado|remeras?|gorras?|transfer|termofijadora|termica|tazas|"
     r"compactadora|vibratoria|gomaespuma|telgopor|madera|acrilico|yeso|mdf|melamina|zinc|nasal|mocos?|de leche|uterino|quirurgico|facial|"
     r"de hojas|hojas|sopladora|piscina|pileta|acuario|polvo de una|unas|odontologic\w*|juguete|infantil|repuesto|encuadernar|"
+    r"ga\.?ma|airlisse|kera ?\w*|hierro curado|venancio|"
     r"insectos|mosquitos|hornillo|inhalador|nebulizador|aroma\w*|humidificador|soldar|soldadora|corte|para (aspiradora|planchar|plancha))\b")
+# "Plancha grill", "plancha churrasquera", la Ariete Party Time: son para cocinar, no para la ropa (2/1/2027)
+PLANCHA_DE_COCINA_RE = re.compile(r"\bplanchas?\b.*\b(grill|churrasquera|party time)\b|\b(grill|churrasquera|parrilla)\b.*\bplanchas?\b")
 # "Plancha ... + vaporizador de regalo" es un combo: el precio es de dos productos
 _COMBO = re.compile(r"\+ ?(1 )?(ventilador|aspirador|plancha|licuadora|hidrolavadora|parlante|aire|split|estufa|tabla|mesa|batidora|hervidor|cafetera|freidora)\w*")
 
@@ -57,6 +60,8 @@ def _tipo(t: str, tipos) -> Optional[str]:
 
 
 def tipo_hogar(t: str) -> Optional[str]:
+    if PLANCHA_DE_COCINA_RE.search(t):
+        return None
     return _tipo(t, TIPOS_VENTILADOR) or _tipo(t, TIPOS_LIMPIEZA)
 
 

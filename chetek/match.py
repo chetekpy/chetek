@@ -17,8 +17,9 @@ from dataclasses import dataclass, field
 from rapidfuzz import fuzz
 
 from .cocinas import atributos_cocina, nombre_cocina, unir_cocinas
+from .iphones import nombre as nombre_iphone
 from .models import Oferta
-from .normalize import Atributos, atributos, categoria_para_mostrar
+from .normalize import IPHONE, Atributos, atributos, categoria_para_mostrar
 from .hogar import TIPOS_HOGAR
 from .pequenos import atributos_pequeno, nombre_pequeno, unir_pequenos
 from .referencias import modelo_oficial, nombre as nombre_oficial
@@ -72,6 +73,8 @@ def _codigo_base(c: str | None) -> str | None:
 
 
 def _mismo_celular(a: Atributos, b: Atributos) -> bool:
+    if IPHONE in (a.codigo_modelo, b.codigo_modelo):
+        return a.codigo_modelo == b.codigo_modelo and a.modelo_tokens == b.modelo_tokens
     if a.variantes != b.variantes:
         return False
     ca = " ".join(t for t in a.modelo_tokens if t not in a.variantes)
@@ -242,6 +245,8 @@ def agrupar(ofertas: list[Oferta]) -> list[Grupo]:
             # Los celulares de Apple se buscan como "iPhone 16", no "Apple 16" (22/12). La marca interna sigue siendo apple.
             marca = "iPhone" if a.marca == "apple" else (a.marca or "").title()
             nombre = f"{marca} {' '.join(a.modelo_tokens).upper()} {a.almacenamiento_gb}GB".strip()
+            if a.codigo_modelo == IPHONE and a.almacenamiento_gb:
+                nombre = nombre_iphone(ofertas[idx[0]].titulo, a.almacenamiento_gb)
         elif a.categoria == "televisores":
             cod = _codigo_base(a.codigo_modelo)
             nombre = f"TV {(a.marca or '').title()} {a.pulgadas or ''}\" {cod or ' '.join(a.modelo_tokens)}".strip()

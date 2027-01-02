@@ -445,6 +445,9 @@ def _sin_codigo_samsung(t: str) -> str:
     return nuevo
 
 
+IPHONE = "IPHONE"  # el título dice qué iPhone es: se compara exacto (ver iphones.py)
+
+
 def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Optional[str] = None) -> Atributos:
     # "4+128" (RAM+almacenamiento) -> "4/128" antes de limpiar, que borra el "+"
     t = limpiar(re.sub(r"\b([1-9]|1[0-6])\s*\+\s*(32|64|128|256|512)\b", r"\1/\2", titulo))
@@ -525,6 +528,12 @@ def atributos(titulo: str, marca: Optional[str] = None, categoria_tienda: Option
         t = re.sub(r"\b([1-9]|1[0-9]|2[0-4])\s*(?:gb)?\s*/\s*(32|64|128|256|512)\b(?!\s*gb)", " ", t)
         if m == "samsung":
             t = _sin_codigo_samsung(t)
+        if m == "apple":
+            if not alm and (tb := re.search(r"\b([12])\s*t\b", t)):  # "17 PRO MAX 1T"
+                alm = int(tb.group(1)) * 1024
+            from .iphones import identificar
+            if equipo := identificar(titulo):
+                return Atributos(cat, m, alm, ram, None, tuple(" ".join(equipo).split()), IPHONE, None, None, None)
     t2 = re.sub(r"\b\d+\s*(gb|tb)\b|\b\d+\s*/\s*\d+\s*gb\b|\b\d{2,3}\s*pulg\b|/", " ", t)
     # medidas primero ("160 x 200cm", "1,40 x 1,90"), después las unidades sueltas
     t2 = re.sub(r"\b\d(?:[.,]\d{1,2})?\s*(?:cm|mts?|m)?\s*x\s*\d(?:[.,]\d{1,2})?(?:\s*(?:cm|mts?|m))?\b|"
