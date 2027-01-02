@@ -18,8 +18,8 @@ console.log(JSON.stringify({ fichas: l.map((p) => F.ficha(p)), lista: r.lista.ma
 """
 
 
-def prod(nombre, categoria="televisores", cuota=None, unica=False, tiendas=3, ahorro=0, pct=0.1, desde=None):
-    return dict(nombre=nombre, categoria=categoria, unica=unica, nConStock=1 if unica else tiendas, ahorro=ahorro, ahorroPct=pct, conStock=True, desde=desde,
+def prod(nombre, categoria="televisores", cuota=None, unica=False, tiendas=3, ahorro=0, pct=0.1, desde=None, titulos=()):
+    return dict(nombre=nombre, titulos=list(titulos), categoria=categoria, unica=unica, nConStock=1 if unica else tiendas, ahorro=ahorro, ahorroPct=pct, conStock=True, desde=desde,
                 cuotaGancho=cuota and dict(n=18, monto=cuota))
 
 
@@ -42,6 +42,29 @@ def test_marca_y_tamano_salen_del_nombre():
     ]
     fichas = correr([prod(n, c) for c, n, _, _ in casos])["fichas"]
     assert [(f["marca"], f["medida"] and f["medida"]["texto"]) for f in fichas] == [(m, t) for _, _, m, t in casos]
+
+
+def test_lo_que_no_dice_el_nombre_sale_de_los_titulos():
+    """Stefan, 1/1/2027: la Goodweather GW365 caía en "No lo dice el nombre" y tres tiendas decían 275 litros."""
+    casos = [  # categoría, nombre, títulos de las tiendas, tamaño, número que se puede escribir
+        ("heladeras", "Heladera Goodweather GW365", ["HELADERA GOODWEATHER GW-365W", "GW-365W 2 PUERTAS 275 litros", "GOODWEATHER 275L. GW-365W"], "Más de 250 a 350 litros", "275 litros"),
+        ("heladeras", "Heladera Tcl P286TMN", ["TCL 350L P286TMN", "TCL 350L P286TMC", "TCL 360L. P286TM"], "Más de 250 a 350 litros", "350 litros"),
+        ("heladeras", "Heladera Electrolux ERS44", ["SIDE BY 440/473 ERS44", "ELECTROLUX 472 L", "ELECTROLUX 440L"], None, None),  # no se ponen de acuerdo
+        ("heladeras", "Heladera Fama H300", ["HELADERA FAMA H-300 NEGRO", "HELADERA FAMA H-300"], None, None),  # un código no dice litros
+        ("congeladores", "Congelador Midea MOD. 300", ["Freezer Midea Mod. 300 Inverter"], "Más de 250 a 350 litros", None),
+        ("congeladores", "Congelador Midea MOD", ["FREEZER MIDEA MOD 120, 1 TAPA"], "Hasta 150 litros", None),
+        ("lavarropas", "Lavarropa X", ["LAVADORA 14KG12PROG"], "Más de 13 a 16 kg", None), ("lavarropas", "Lavarropa Y", ["Lavasecarropas LG 22/16 KL"], "Más de 16 kg", None),
+        ("celulares", "Xiaomi 12", ["Redmi Note 12 Pro+256/8GB Blue"], "256 GB", None), ("celulares", "Samsung A17", ["Galaxy A17 Negro / 4GB"], None, None),
+        ("celulares", "iPhone 17", ["IPHONE 17 PRO MAX 1T ORANGE"], "1 TB", None), ("aires", "Aire Jam", ["AIRE JAM SPLIT 12.0000BTU"], "12.000 BTU", None),
+        ("aires", "Ventilador Tokyo", ["Ventilador de Pie Tokyo 18 3 en 1"], '18"', None), ("aires", "Ventilador Mondial", ["VENTILADOR MESA 30CM SUPER POWER 30"], None, None),
+        ("sommiers", "Colchon Impacto", ["Colchon Impacto 100x190x15 cm"], "100 x 190", None), ("sommiers", "Colchon Lunasoft", ["LUNASOFT 0.80X1.90X0.20"], "80 x 190", None),
+        ("cocinas", "Anafe Midea", ["Anafe Midea a Gas 4 Hr. Inox"], "4 hornallas", None), ("pequenos", "Procesadora Tokyo", ["MULTIPROCESADOR 1.500 LITROS"], None, None),
+    ]
+    medidas = [f["medida"] or {} for f in correr([prod(n, c, titulos=t) for c, n, t, _, _ in casos])["fichas"]]
+    assert [(m.get("texto"), m.get("exacta")) for m in medidas] == [(x, e) for *_, x, e in casos]
+    # El nombre manda sobre los títulos; la marca también se busca en ellos.
+    f = correr([prod("Heladera Lg 300L", "heladeras", titulos=["LG 500L", "LG 500L"]), prod("Lavarropa 7kg", "lavarropas", titulos=["LAVARROPAS CANDY 7KG"])])["fichas"]
+    assert f[0]["medida"]["exacta"] == "300 litros" and f[1]["marca"] == "Candy"
 
 
 def test_filtra_y_cuenta():
@@ -110,3 +133,9 @@ def test_las_listas_son_propias_y_marcan_lo_elegido():
     assert 'data-v="55" aria-selected="true"' in h and 'data-v="43" aria-selected="false"' in h
     assert h.count('aria-selected="true"') == 4  # una por lista: marca, pulgadas, precio y orden
     assert "<small>Pulgadas</small><span>55&quot;</span>" in h
+
+
+def test_anda_en_iphone_viejos():
+    """La búsqueda hacia atrás en una expresión regular deja sin filtros a los iOS anteriores a 16.4."""
+    codigo = [x for x in FILTROS_JS.read_text(encoding="utf-8").splitlines() if not x.startswith("//")]
+    assert not any("(?<" in x for x in codigo)

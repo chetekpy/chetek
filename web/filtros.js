@@ -1,5 +1,6 @@
 // Filtros y orden de la lista de una categoría o de una búsqueda (pedido de Stefan, 1/1/2027). Lo trae app.js.
-// La marca, el tamaño y el tipo salen SOLO del nombre del producto. Nada de acá usa la tienda.
+// La marca y el tamaño salen del nombre del producto y, si no lo dice, de cómo lo titulan las tiendas (p.titulos). El tipo,
+// solo del nombre. Nunca se dice qué tienda lo dijo. De un código de modelo no se saca un tamaño: la Fama H-360 es de 275 litros.
 // El precio: sin registro, SOLO la cuota que ya se ve; el contado va con candado, y lo de una sola tienda (precio tapado)
 // queda al final al ordenar y afuera al filtrar, para no dar pistas. Con registro (reg) se usan también esos.
 const llano = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -24,18 +25,20 @@ const PEQUENOS = `nespresso, de longhi:De'Longhi, krups, nutribullet, magefesa, 
  lorensid, solaster, martau, qualitas, steamax, melitta, outin, luxor, krab, lexical, molimix, dlux, jadever, onida, atma, berlingerhaus, dannyhome, kuvings, walita, nardelli, kolke`;
 const MARCAS = {
   televisores: `vizzion, goline, luo, aio:AIO, asm:ASM, bak:BAK, hye:HYE, insignia, interbras, joog, konka, magnavox, onn:ONN, quick, tensei, ecogreen`,
+  aires: `joog, emtop, jadever, air boss:Airboss, luxor, vestax, kdk:KDK, vankool, hoffman, comfort zone`,
+  heladeras: `hoffman, ecosilkon, hoss`, congeladores: `frare, ecosilkon, atosa, lynch`, cocinas: `comfort zone, lynch, venezza, gastrobras, fagor`, pequenos: `quick, comfort zone, gastrobras, ceraflame, rainbow, kaufmann`,
   celulares: `iphone:Apple (iPhone), apple:Apple (iPhone), samsung, xiaomi, redmi:Xiaomi, poco:Xiaomi, motorola, moto:Motorola, honor, realme, infinix, tecno, oukitel, hotwav, zte:ZTE, nokia, huawei, oppo,
    vivo, tcl:TCL, blu:BLU, ulefone, doogee, umidigi, cubot, itel, google, blackview, fossibot, unnecto, oneplus, nothing, tokyo, consumer, jam, aiwa, philips, lg:LG, sony, alcatel, cat:CAT, rugking, env:ENV, mox:MOX, opppo:Oppo, ipro, kolke, smartfy, logic, upo:UPO`,
   motos: `kenton, yamaha, honda, suzuki, leopard, star, taiga, motomel, kawasaki, bajaj, tvs:TVS, zanella, mondial, keller, buler, kymco, royal enfield, benelli, cfmoto:CFMOTO, hero, vince, voge, morbidelli, smartfy, biemme, maruti, qjmotor, milano, ktm:KTM, bmw:BMW, winner`,
   sommiers: `koala, suenolar:Sueñolar, parana:Paraná, inducol, simmons, king koil, piero, gani, nogal, probel, ortobom, castor, cannon, dormilona, dreams, superspuma, super spuma:Superspuma, neoflex, impacto, go home, dormilar, beder,
-   sleepking, prince, nobile, trebol, inmapol, serrat, fabricante prestigio:Prestigio`,
+   sleepking, prince, nobile, trebol, inmapol, serrat, fabricante prestigio:Prestigio, gazin, theramart, foshan, ecoflex, belspring`,
   muebles: `guararapes, henn, politorno, bechara, kappesberg, madesa, artely, movelmax, movel max:Movelmax, movel:Movelmax, nobile, colibri, tecnomobili, poliman, notavel:Notável, lukaliam, mobilarte, deymar, level, consumer, moval, unanime:Unánime, abba, coufa, cbc:CBC, artany,
-   rudnick, imcal, macox, parana:Paraná, koala, superspuma, panther, tulip, fellicci, coimbra, farpar, andira, hb:HB, rivatti, ditalia, dorita, tokyo, suenolar:Sueñolar, xtreme, briz, peternella`,
+   rudnick, imcal, macox, parana:Paraná, koala, superspuma, panther, tulip, fellicci, coimbra, farpar, andira, hb:HB, rivatti, ditalia, dorita, tokyo, suenolar:Sueñolar, xtreme, briz, peternella, empoli, cimol, tramontina, patrimar, madecor`,
   audio: `jbl:JBL, bose, edifier, soundcore, anker:Soundcore, skullcandy, beats, sennheiser, hyperx:HyperX, logitech, redragon, havit, lenovo, marshall, harman kardon, klipsch, klip, pioneer, kolke, noga, xtech, sonos, cafini, kingston, dyson, shokz,
-   qcy:QCY, oraimo, airpods:Apple, apple, amazon, echo:Amazon, annecy, tronsmart, fuxi, atr:ATR, ecopower, honor, realme, motorola, huawei, poco:Xiaomi, oneplus, nothing, baseus, hoco, moxom, mb:MB, tys:TYS, britania`,
+   qcy:QCY, oraimo, airpods:Apple, apple, amazon, echo:Amazon, annecy, tronsmart, fuxi, atr:ATR, ecopower, honor, realme, motorola, huawei, poco:Xiaomi, oneplus, nothing, baseus, hoco, moxom, mb:MB, tys:TYS, britania, satellite, kodak, moonki, igloo, joog, fonestar, argom, devia, kooltunes, tribit, hifuture, nakamichi, boogielink, kef:KEF, soundpeats`,
 };
 // Palabras de la lista común que en ese rubro no son la marca.
-const NO_ES = { televisores: ["google", "mi"], muebles: [], aires: ["delta"], cocinas: ["win", "continental"], pequenos: ["continental", "mi", "google"], audio: ["google", "mi"] };
+const NO_ES = { televisores: ["google", "mi"], muebles: [], aires: ["delta"], cocinas: ["win"], pequenos: ["continental", "mi", "google"], audio: ["google", "mi"] };
 const PROPIAS = new Set(["celulares", "motos", "sommiers", "muebles"]); // no suman la lista común
 
 const armadas = {};
@@ -72,8 +75,8 @@ function tipoDe(p) {
 
 // ---- tamaño ----
 const MEDIDAS = {
-  pulg: [/(\d{2,3})(?:[.,]\d)?\s*(?:"|”|″|''|pulg)/, 10, 120], gb: [/(\d{1,4})\s*gb\b(?!.*\d\s*gb\b)/, 8, 2048], l: [/(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:l|lt|lts|ltrs?|litros?)\b/, 0.1, 1500],
-  kg: [/(\d{1,2}(?:[.,]\d)?)\s*(?:kgs?|kilos?)\b/, 1, 40], btu: [/(\d{1,2}[.]?\d{3})\s*btu/, 5000, 90000], cc: [/(\d{2,4})\s*cc\b/, 49, 2000],
+  pulg: [/(\d{2,3})(?:[.,]\d)?\s*(?:"|”|″|''|pulg)/, 10, 120], gb: [/(\d{1,4})\s*gb\b(?!.*\d\s*gb\b)/, 8, 2048], l: [/(?:^|[^\d.,]|[^\d][.,])(0[.,]\d{1,3}|\d{1,4}(?:[.,]\d{1,2})?)\s*(?:l|lt|lts|ltrs?|litros?)\b/, 0.1, 1500],
+  kg: [/(\d{1,2}(?:[.,]\d)?)(?:\s*\/\s*\d{1,2}(?:[.,]\d)?)?\s*(?:kgs?|kilos?)\b/, 1, 40], btu: [/(\d{1,2}[.]?\d{3})\s*btu/, 5000, 90000], cc: [/(\d{2,4})\s*cc\b/, 49, 2000],
   plaza: [/\b(\d{2,3})\s*x\s*(\d{3})\b/, 60, 220], hor: [/(\d)\s*(?:hornallas?|bocas?|quemadores)\b/, 1, 8], cm: [/(\d{2,3})\s*cm\b/, 30, 150], cub: [/(\d{1,2})\s*cubiertos\b/, 4, 18],
 };
 const UNIDADES = { televisores: ["pulg"], celulares: ["gb"], heladeras: ["l"], congeladores: ["l"], lavarropas: ["kg"], aires: ["btu", "pulg"], motos: ["cc"], sommiers: ["plaza"], cocinas: ["hor", "cm", "cub", "l"], pequenos: ["l"] };
@@ -82,32 +85,76 @@ const ROTULO = { pulg: "Pulgadas", gb: "Memoria", l: "Litros", kg: "Kilos", btu:
 // Donde hay demasiados valores distintos van por tramos: el número es el tope de cada uno.
 const TRAMOS = { heladeras: [150, 250, 350, 450, 550], congeladores: [150, 250, 350, 450], lavarropas: [7, 10, 13, 16], cocinas: [25, 45, 60], pequenos: [1, 2, 4, 6, 9], motos: [110, 125, 150, 200, 300] };
 const coma = (n) => String(n).replace(".", ",");
+// Sin "(?<!": los iPhone con iOS anterior a 16.4 no lo entienden y se quedarían sin filtros.
+// Como lo escriben algunas tiendas: "14KG12PROG", "12.0000 BTU", "4 Hr.", "100x190x15". Solo para los títulos de las tiendas,
+// y solo si ninguna lo dice bien. Devuelven el número (o [ancho, largo]), o nada.
+const num = (re, n) => { const m = re.exec(n); return m ? +m[1].replace(",", ".") : null; };
+const SUELTO = /(?:^|[^\w/.,-])(\d{2,3})(?![\w/"”-]|[.,]\d|\s*(?:v|hz|w|watts?|cm|p|pt|ptas?|puertas?|aspas?|vel\w*|botellas|en|x)\b)/g;
+const suelto = (n, min, max) => [...n.matchAll(SUELTO)].map((m) => +m[1]).find((v) => v >= min && v <= max);
+const A_MANO = {
+  l: (n, p) => num(/(\d{2,4})\s*(?:ltss|its|litr)\b/, n) || (p.categoria === "heladeras" || p.categoria === "congeladores" ? suelto(n, 90, 700) : null), // "Midea Mod. 300", "Tokyo 280"
+  kg: (n) => num(/(?:^|[^\w.,-])(\d{1,2}(?:[.,]\d)?)(?:\s*\/\s*\d{1,2})?\s*(?:kilogramos|kgs?|kl|gk|k)(?![a-z])/, n),
+  gb: (n) => { const v = [...n.matchAll(/(\d{2,4})\s*(?:gb?|gigabytes|rom)(?![a-z])|\b(\d)\s*tb?\b|(\d{3})\/\d{1,2}\s*gb?\b/g)].map((m) => +(m[1] || m[3] || m[2] * 1024)); return [32, 64, 128, 256, 512, 1024, 2048].filter((x) => v.includes(x)).pop(); },
+  btu: (n) => num(/(?:^|[^\w.,-])(\d{1,2})(?:[.,]?0{3,4})?\s*(?:btu?s?|k)\b/, n) * 1000,
+  pulg: (n, p) => (p.categoria === "aires" && /ventilador/.test(n) && !/\d ?cm\b|super power/.test(n) ? suelto(n, 10, 36) : null),
+  hor: (n, p) => (/^(Cocina|Anafe)$/.test(tipoDe(p)) ? num(/(?:^|[^a-z\d/-]|[^a-z\d][/-])0?([1-8])\s*(?:hs?|hrs?|q|bc|zonas)\b/, n) : null),
+  plaza: (n) => {
+    const m = /(?:^|[^\d.,])(\d{2,3}|\d[.,]\d{2})\s*x\s*(\d{2,3}|\d[.,]\d{2})(?!\d)/.exec(n);
+    const [a, b] = m ? [m[1], m[2]].map((x) => (/[.,]/.test(x) ? Math.round(+x.replace(",", ".") * 100) : +x)).sort((x, y) => x - y) : [];
+    return a >= 60 && b >= 180 && b <= 220 ? [a, b] : null;
+  },
+};
+// (La memoria va siempre por acá: en un título la RAM también dice GB.)
+// Lo que más se repite; "" si hay empate entre valores distintos: las tiendas no se ponen de acuerdo.
+function masDicho(l, clave = String) {
+  const n = new Map();
+  for (const x of l) n.set(clave(x), { x, n: ((n.get(clave(x)) || {}).n || 0) + 1 });
+  const [a, b] = [...n.values()].sort((p, q) => q.n - p.n);
+  return a && !(b && b.n === a.n) ? a.x : "";
+}
+function leer(n, u) {
+  const [re, min, max] = MEDIDAS[u], m = re.exec(n);
+  if (!m) return null;
+  const v = u === "btu" ? +m[1].replace(".", "") : +m[1].replace(",", ".");
+  return v >= min && v <= max ? (u === "plaza" ? [v, +m[2]] : v) : null;
+}
 function medidaDe(p) {
-  const n = llano(p.nombre);
-  for (const u of UNIDADES[p.categoria] || []) {
-    const [re, min, max] = MEDIDAS[u], m = re.exec(n);
-    if (!m) continue;
-    const v = u === "btu" ? +m[1].replace(".", "") : +m[1].replace(",", ".");
-    if (!(v >= min && v <= max)) continue;
-    if (u === "plaza") return { u, clave: `${m[1]}x${m[2]}`, orden: +m[1] * 1000 + +m[2], texto: `${m[1]} x ${m[2]}` };
-    const cortes = u === "l" || u === "kg" || u === "cc" ? TRAMOS[p.categoria] : null, un = { l: " litros", kg: " kg", cc: " cc" }[u];
-    if (cortes) {
-      const exacta = `${coma(v)}${un}`, k = cortes.findIndex((c) => v <= c);
-      return k === 0 ? { u, exacta, clave: `a${cortes[0]}`, orden: 0, texto: `Hasta ${coma(cortes[0])}${un}` }
-        : k < 0 ? { u, exacta, clave: "mas", orden: 99, texto: `Más de ${coma(cortes[cortes.length - 1])}${un}` }
-        : { u, exacta, clave: `a${cortes[k]}`, orden: k, texto: `Más de ${coma(cortes[k - 1])} a ${coma(cortes[k])}${un}` };
+  const us = UNIDADES[p.categoria] || [], nombre = llano(p.nombre), t = (p.titulos || []).map(llano);
+  for (const u of us) { const v = leer(nombre, u); if (v) return armar(p, u, v, true); }
+  for (const [como, seguro] of [[(n, u) => (u === "gb" ? null : leer(n, u)), true], [(n, u) => (A_MANO[u] ? A_MANO[u](n, p) : null), false]]) {
+    for (const u of us) {
+      const [, min, max] = MEDIDAS[u], l = t.map((n) => como(n, u)).filter((v) => v && (u === "plaza" || (v >= min && v <= max))).map((v) => armar(p, u, v, seguro));
+      if (!l.length) continue;
+      const exacto = masDicho(l, (m) => m.exacta || m.clave), tramo = new Set(l.map((m) => m.clave));
+      // Empate: si caen en el mismo tramo sirve igual, pero sin decir un número.
+      return exacto || (tramo.size === 1 ? { ...l[0], exacta: undefined } : null);
     }
-    const texto = { pulg: `${v}"`, gb: v >= 1024 ? `${v / 1024} TB` : `${v} GB`, btu: `${String(v).replace(/(\d)(\d{3})$/, "$1.$2")} BTU`, hor: `${v} hornalla${v > 1 ? "s" : ""}`, cm: `${v} cm`, cub: `${v} cubiertos` }[u];
-    return { u, clave: String(v), orden: v, texto };
   }
   return null;
+}
+// seguro: el número viene con su unidad. Si no, vale para el tramo, pero "300 litros" no se escribe.
+function armar(p, u, v, seguro) {
+  if (u === "plaza") return { u, clave: v.join("x"), orden: v[0] * 1000 + v[1], texto: v.join(" x ") };
+  const cortes = u === "l" || u === "kg" || u === "cc" ? TRAMOS[p.categoria] : null, un = { l: " litros", kg: " kg", cc: " cc" }[u];
+  if (cortes) {
+    const exacta = seguro ? `${coma(v)}${un}` : undefined, k = cortes.findIndex((c) => v <= c);
+    return k === 0 ? { u, exacta, clave: `a${cortes[0]}`, orden: 0, texto: `Hasta ${coma(cortes[0])}${un}` }
+      : k < 0 ? { u, exacta, clave: "mas", orden: 99, texto: `Más de ${coma(cortes[cortes.length - 1])}${un}` }
+      : { u, exacta, clave: `a${cortes[k]}`, orden: k, texto: `Más de ${coma(cortes[k - 1])} a ${coma(cortes[k])}${un}` };
+  }
+  const texto = { pulg: `${v}"`, gb: v >= 1024 ? `${v / 1024} TB` : `${v} GB`, btu: `${String(v).replace(/(\d)(\d{3})$/, "$1.$2")} BTU`, hor: `${v} hornalla${v > 1 ? "s" : ""}`, cm: `${v} cm`, cub: `${v} cubiertos` }[u];
+  return { u, clave: String(v), orden: v, texto };
+}
+function marcaDe(p) {
+  const b = buscadorMarca(p.categoria);
+  return b(p.visible || p.nombre) || masDicho((p.titulos || []).map(b).filter(Boolean));
 }
 
 // ---- lo de cada producto, una sola vez ----
 const FICHAS = new WeakMap();
 export function ficha(p) {
   let f = FICHAS.get(p);
-  if (!f) FICHAS.set(p, f = { marca: buscadorMarca(p.categoria)(p.visible || p.nombre), tipo: tipoDe(p), medida: medidaDe(p) });
+  if (!f) FICHAS.set(p, f = { marca: marcaDe(p), tipo: tipoDe(p), medida: medidaDe(p) });
   return f;
 }
 // Sin registro, la cuota de lo que está en una sola tienda y todos los contados son null.
@@ -173,7 +220,7 @@ export function aplicar(l, e, reg = false) {
   const opciones = {
     tipo: !mono ? [] : contar("tipo", (p) => porTexto(ficha(p).tipo), "Otros").sort((a, b) => (a.clave === NINGUNO) - (b.clave === NINGUNO) || b.n - a.n),
     marca: contar("marca", (p) => porTexto(ficha(p).marca), "Otra o sin marca").sort((a, b) => (a.clave === NINGUNO) - (b.clave === NINGUNO) || a.texto.localeCompare(b.texto, "es")),
-    tam: u ? contar("tam", (p) => { const m = ficha(p).medida; return m && m.u === u ? m : null; }, "No lo dice el nombre").sort((a, b) => a.orden - b.orden) : [],
+    tam: u ? contar("tam", (p) => { const m = ficha(p).medida; return m && m.u === u ? m : null; }, "Sin dato claro").sort((a, b) => a.orden - b.orden) : [],
     precio: [],
   };
   const gs = (t) => `Gs. ${String(t).replace(/\B(?=(\d{3})+$)/g, ".")}`, sinPrecio = con("precio");
