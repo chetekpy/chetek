@@ -314,11 +314,12 @@ a.olf[hidden]{display:none}
 .olfa{margin:8px 0 0;font-size:13px;line-height:1.4;text-align:center}
 @media(min-width:760px){a.olf{margin-left:0}.olfa{text-align:left}}
 
-/* ---- ¿Cuotas o contado? ---- Dos botones iguales: ninguno se recomienda. */
-.elige{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;margin-top:12px}
-.elige p{grid-column:1/-1;font-weight:900;font-size:19px;line-height:1.2;letter-spacing:-.01em}
-.elige .bt{min-height:54px;padding:0 8px;font-size:18px}
-.gratis,.elige .gratis{font-weight:400;font-size:16px;letter-spacing:0;line-height:1.3}
+/* ---- ¿Cuotas o contado? ---- Arriba de la lista de tiendas: cambia qué columna se compara. */
+.elige{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.elige p{width:100%;font-weight:700;font-size:15px}
+.elige .bt{min-height:44px;padding:5px 14px;border:2px solid var(--tinta);border-radius:22px;background:#fff;color:var(--tinta);font-weight:700;font-size:15px}
+.elige .bt[aria-pressed=true]{background:var(--sol);border-width:3px;padding:4px 13px}
+.gratis{font-weight:400;font-size:16px;letter-spacing:0;line-height:1.3}
 .gratis b{font-weight:900}
 .hoja .para{margin-top:6px;font-size:13px;line-height:1.35}
 /* La frase del celular ocupa tres o cuatro renglones: en pantallas bajas se ajusta el resto, para que el texto de lo que se acepta se siga viendo. */
@@ -326,8 +327,7 @@ a.olf[hidden]{display:none}
 @media(max-height:620px){.hoja>p{line-height:1.3}.hoja label{margin-top:6px}.hoja input{height:42px}.hoja .para{font-size:12.5px;line-height:1.25}.hoja .bt{min-height:48px;margin-top:9px}.hoja .acepta{margin-top:6px;line-height:1.3}}
 .caso>.gratis{margin-top:14px}.gratis+#ver{margin-top:10px}
 /* En el celular se ajustan los espacios para que, con el aviso, los botones se sigan viendo sin bajar (390 × 664). */
-@media(max-width:759px){#caso .cajas{margin-top:12px;gap:9px}#caso .cj{padding:8px 18px 9px}#caso .cj strong{font-size:32px;line-height:1.08}#caso .cj .en{margin-top:4px}#caso .cj .tj{margin-top:2px}#caso .elige{margin-top:9px;row-gap:5px}.llegada #caso{padding-top:9px}}
-@media(min-width:760px){.elige{max-width:470px;margin-top:22px}.elige p{font-size:22px}}
+@media(max-width:759px){#caso .cajas{margin-top:12px;gap:9px}#caso .cj{padding:8px 18px 9px}#caso .cj strong{font-size:32px;line-height:1.08}#caso .cj .en{margin-top:4px}#caso .cj .tj{margin-top:2px}.llegada #caso{padding-top:9px}}
 @media(max-width:759px){.cajas{margin-top:16px}.cj{padding:12px 18px}}
 
 /* ---- Computadora ---- Un solo ancho y los mismos bordes en toda la página. El celular no pasa por acá.
@@ -349,7 +349,6 @@ a.olf[hidden]{display:none}
  .caso>.cab img{width:100%;height:250px;object-position:left center}
  .caso>*{grid-column:2;min-width:0}
  .cajas{margin-top:0}.cj{padding:20px 24px 22px}.cj strong{font-size:clamp(31px,2.9vw,40px)}
- .elige{max-width:none;gap:10px 20px}.elige .bt{min-height:62px;font-size:20px}
  #ver,#wsp{justify-self:start}
  #cuando{grid-row:5}
  #todas{grid-area:6/1/7/3}

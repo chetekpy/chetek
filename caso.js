@@ -6,7 +6,7 @@
 export const PAREJO = { parte: 0.03, gs: 50000 };
 // Cierre de la imagen y del mensaje, en todos los casos (visión de Chetek, 23/12).
 export const CIERRE = "¿Y vos, ya chequeaste con Olfita?";
-const DURA = 2400, CORTA = 1500; // milisegundos que dura la revelación: la primera y las siguientes
+const DURA = 2400; // milisegundos que dura la revelación
 
 const gs = (n) => "Gs.\u00a0" + String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ".");
 const lista = (a) => (a.length > 1 ? a.slice(0, -1).join(", ") + " y " + a[a.length - 1] : a[0] || "");
@@ -48,7 +48,7 @@ export function leer(p, deAnuncio = false, como = "cuotas") {
       return { ...comun, precio: cuota.precio, detalle: difCuota ? `por mes, ${g.n} cuotas, en ${enCuota}` : cuota.detalle, antes: `En las ${k} tiendas`, quien: `La cuota es ${es}`, parejo: true,
         lam: { frase: `Chequeé ${k} tiendas|y la cuota es|${es}.`, medio: "" }, mensaje: `Chequeé ${k} tiendas y la cuota es ${es}: ${p.visible}.` };
     }
-    return { ...comun, ...cuota, antes: "La cuota más baja está en", quien: enCuota,
+    return { ...comun, ...cuota, antes: p.plazo ? `La más baja en ${g.n} cuotas está en` : "La cuota más baja está en", quien: enCuota,
       lam: { frase: "¡Encontré la|cuota más baja!", medio: `Chequeé ${n} tiendas${difCuota ? ` y hay|${gs(difCuota)} de diferencia|por mes, en ${g.n} cuotas.` : "."}` },
       mensaje: `¡Encontré la cuota más baja! ${p.visible}.` };
   }
@@ -148,9 +148,8 @@ const HTML = `<div class="luz"></div>
 let abierta = null;
 let repone = 0; // reloj que devuelve al navegador el manejo de la posición
 // p: producto. enlace: dirección completa con ?ref=caso. fecha: "22/12/2026". contar(paso). verTiendas(): al cerrar por ese botón.
-// corta: ya destapó otro producto antes, la revelación va más rápido.
 // directo: ya está registrada y tocó compartir en la página: va a la imagen, sin revelación. Devuelve false si no hay caso.
-export function abrir({ p, enlace, fecha, deAnuncio, como, contar, verTiendas, directo, corta }) {
+export function abrir({ p, enlace, fecha, deAnuncio, como, contar, verTiendas, directo }) {
   const d = leer(p, deAnuncio, como);
   if (!d || abierta) return false;
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -249,9 +248,7 @@ export function abrir({ p, enlace, fecha, deAnuncio, como, contar, verTiendas, d
   pantalla("rev");
   if (quieto) final();
   else { void r.offsetWidth; r.classList.add("anda");
-    const rapida = corta && r.getAnimations;
-    if (rapida) r.getAnimations({ subtree: true }).forEach((a) => { a.playbackRate = DURA / CORTA; });
-    reloj = setTimeout(final, rapida ? CORTA : DURA);
+    reloj = setTimeout(final, DURA);
   }
   return true;
 }
