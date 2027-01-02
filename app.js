@@ -8,7 +8,7 @@
       const doc = new DOMParser().parseFromString(await (await fetch("/index.html")).text(), "text/html"), de = (id) => doc.getElementById(id);
       if (!de("caso")) throw new Error("sin portada");
       const viejo = document.querySelector('link[href$="estilo.css"]');
-      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=4fc643f9" });
+      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=914bb058" });
       await new Promise((listo) => { css.onload = css.onerror = listo; document.head.append(css); });
       if (viejo) viejo.remove();
       const barra = document.createElement("div"), main = document.createElement("main"), hero = de("hero");
@@ -21,9 +21,9 @@
     } catch { return; } // queda la página vieja, con su precio y sus enlaces
   }
   // El navegador guarda los archivos 4 horas: en una página p/<slug>/ hecha antes puede venir un datos.js viejo.
-  const VERSION = "4fc643f9"; // la pone herramientas/version_web.py
+  const VERSION = "914bb058"; // la pone herramientas/version_web.py
   if (!window.ChetekDatos || ChetekDatos.version !== VERSION) await new Promise((listo) => {
-    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=4fc643f9", onload: listo, onerror: listo }));
+    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=914bb058", onload: listo, onerror: listo }));
   });
   const D = window.ChetekDatos, CFG = window.CHETEK || {};
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -81,6 +81,9 @@
   const ROBOT = navigator.webdriver || /facebookexternalhit|facebookcatalog|meta-external|googlebot|adsbot|google-inspectiontool|bingbot|yandexbot|applebot|ahrefsbot|semrushbot|bytespider|gptbot|claudebot|headlesschrome|lighthouse/i.test(navigator.userAgent);
   // Los pasos "revelacion" y "compartir" los cuenta también quien ya se registró (siempre). La planilla los ignora hasta que
   // se le sumen esas dos columnas (ver registro/apps-script.gs).
+  // 1/1/2027: "toco" (tocó, deslizó o escribió: los robots que abren los enlaces recién publicados esperan quietos más de 5
+  // segundos y suman en "visita"), "busco" (usó el buscador, una categoría o tocó un producto), "precio" (tuvo a la vista los precios del
+  // producto que eligió o al que llegó) y "olfita" (tocó el botón del WhatsApp). Se cuenta que lo hizo; qué producto va aparte (contarInteres).
   function contarPaso(paso, siempre = false) {
     if (!CFG.REGISTRO_URL || ROBOT || (registrado() && !siempre)) return;
     try {
@@ -90,6 +93,70 @@
       sessionStorage.setItem("chetek_paso_" + paso, "1");
     } catch { return; }
     fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams({ tipo: "paso", paso, origen }) }).catch(() => {});
+  }
+
+  // Personas (1/1/2027): una vez por día en cada navegador, también quien ya se registró. En el teléfono queda solo la fecha
+  // de la última visita, sin ningún código que identifique: con ella se sabe si es nueva, si vuelve y si es su primera vez
+  // en la semana o en el mes, y se manda solo eso. Aproximado: otro navegador, o borrar los datos, cuenta de nuevo.
+  // Solo cuando la persona toca, desliza o escribe: así no entran los robots que dejan la página abierta.
+  const CLAVE_ULTIMA = "chetek_ultima_visita";
+  function contarPersona() {
+    try {
+      if (!CFG.REGISTRO_URL || ROBOT || location.origin !== CFG.SITIO_URL || localStorage.getItem("chetek_equipo")) return;
+      const hoy = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10); // el día de Paraguay (siempre UTC-3)
+      const ultima = localStorage.getItem(CLAVE_ULTIMA) || "";
+      if (ultima >= hoy) return;
+      localStorage.setItem(CLAVE_ULTIMA, hoy);
+      const d = new Date(hoy), lunes = new Date(d - ((d.getUTCDay() + 6) % 7) * 864e5).toISOString().slice(0, 10), ya = registrado();
+      const sino = (x) => (x ? "si" : "no");
+      fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams({ tipo: "persona", origen,
+        registrada: sino(ya), nueva: sino(!ultima && !ya), semana: sino(ultima < lunes), mes: sino(ultima < hoy.slice(0, 7)) }) }).catch(() => {});
+    } catch {}
+  }
+
+  // Qué se busca y qué se mira (1/1/2027): solo totales por día. No lleva origen, celular ni nada de la visita, así no se puede
+  // unir a una persona. Una vez por cosa en cada página abierta, y solo después de un gesto de verdad (humano).
+  // clase: "busqueda", "sin-resultado", "producto", "categoria" o "filtro".
+  let humano = false;
+  const INTERES = new Set();
+  function contarInteres(clase, detalle, categoria = "") {
+    try {
+      if (!CFG.REGISTRO_URL || ROBOT || !humano || !detalle || location.origin !== CFG.SITIO_URL || localStorage.getItem("chetek_equipo")) return;
+      const clave = [clase, detalle, categoria].join("|");
+      if (INTERES.has(clave)) return;
+      INTERES.add(clave);
+      fetch(CFG.REGISTRO_URL, { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams({ tipo: "interes", clase, detalle: detalle.slice(0, 120), categoria }) }).catch(() => {});
+    } catch {}
+  }
+  const contarMirado = () => { if (CHEQUEADO && P) contarInteres("producto", P.nombre, P.categoria); };
+  // Lo que se escribe en el buscador puede ser cualquier cosa. Si parece un dato de alguien (correo, enlace, teléfono, cédula,
+  // dirección, nombre) no sale del teléfono. Un nombre que también es palabra de un producto ("Oliver") sí vale.
+  const NOMBRES = new Set(`juan jose maria carlos luis jorge miguel angel pedro pablo diego fernando ricardo roberto eduardo francisco antonio manuel marcos mario
+    martin javier gustavo hugo oscar ruben sergio raul victor daniel david rodrigo sebastian matias nicolas lucas mateo santiago gabriel alejandro alberto alfredo
+    andres ariel arnaldo arturo augusto cesar christian cristian claudio derlis edgar emilio enrique ernesto esteban fabian federico felix gerardo gilberto
+    guillermo ignacio isaac ismael ivan joaquin joel jonathan leonardo marcelo mauricio milciades nelson nestor osvaldo orlando osmar ramon rafael richard rolando
+    ronaldo samuel tomas walter wilson ana rosa carmen laura lucia sofia gloria graciela patricia claudia andrea adriana alicia beatriz blanca carolina cecilia
+    cynthia diana elena elizabeth elsa estela fatima gabriela gladys isabel jessica julia juana karen karina katherine leticia lidia liliana liz lorena lourdes
+    luz magdalena marcela mariana marlene marta mercedes miriam mirta monica nancy natalia nidia noelia norma olga paola raquel romina ruth sandra silvia sonia
+    susana teresa valeria vanessa veronica viviana ximena yolanda gonzalez benitez martinez lopez gimenez vera duarte ramirez villalba fernandez rojas acosta ayala
+    rodriguez ortiz caceres gomez romero ruiz baez sanchez galeano nunez perez cabrera cardozo bogado mendoza aquino chavez franco torres riveros garcia
+    aguilera medina sosa ortega britez insfran amarilla espinola ferreira alvarez barrios centurion colman davalos escobar estigarribia figueredo florentin
+    garay godoy jara ledesma leiva lezcano maldonado mareco meza morinigo ojeda olmedo ovelar paredes penayo portillo quintana recalde rolon samaniego silva
+    valdez valiente vargas vazquez velazquez zarate zarza calle avenida avda barrio cedula telefono ruc`.split(/\s+/));
+  function busquedaLimpia(texto) {
+    const t = D.sinAcentos(String(texto)).toLowerCase().replace(/\s+/g, " ").trim();
+    if (t.length < 3 || /@|https?:|www\.|\.com\b|\d(?:[\s.()/-]*\d){5,}/.test(t)) return "";
+    const pal = t.replace(/[^a-z0-9 .,"+/-]/g, " ").split(/\s+/).filter(Boolean);
+    if (!pal.length || pal.length > 8) return ""; // una frase larga no es una búsqueda
+    const raras = pal.filter((w) => NOMBRES.has(w.replace(/[^a-z]/g, "")));
+    if (raras.length && !todos().some((p) => raras.every((w) => p.texto.split(/[^a-z0-9]+/).includes(w)))) return "";
+    return pal.join(" ").slice(0, 40).trim();
+  }
+  // "Sin resultado" recién cuando llegó la segunda tanda de productos: antes puede estar todavía en camino.
+  async function contarBusqueda(texto) {
+    if (faltanUnicas && !encontrar(texto, "").length) { await unicasListas; await new Promise((r) => setTimeout(r)); if (faltanUnicas) return; }
+    const t = busquedaLimpia(texto);
+    if (t) contarInteres(encontrar(texto, "").length ? "busqueda" : "sin-resultado", t);
   }
 
   // Cuántas veces se tocó el enlace de cada tienda: solo tienda, categoría y si ahí estaba la cuota o el contado más bajo.
@@ -126,6 +193,16 @@
       document.removeEventListener("visibilitychange", medir);
       contarPaso("visita");
     };
+    const gesto = (e) => {
+      if (!e.isTrusted) return;
+      senales.forEach((s) => removeEventListener(s, gesto, true));
+      humano = true;
+      contarPaso("visita");
+      contarPaso("toco");
+      contarPersona();
+      contarMirado(); // quien llegó directo a un producto
+    };
+    senales.forEach((s) => addEventListener(s, gesto, { capture: true, passive: true }));
     const medir = () => {
       clearTimeout(reloj);
       if (document.visibilityState === "visible") reloj = setTimeout(listo, ESPERA_VISITA);
@@ -164,6 +241,22 @@
     if (!p || !CFG.REGISTRO_URL) return;
     if (Date.now() - p.t > DIAS_PEND * 864e5) return borrarPendiente();
     reenviar(p.d);
+  }
+
+  // "Vio los precios": las cajas del producto que eligió (o al que llegó) estuvieron a la vista un segundo, sin nada encima.
+  // El ejemplo que la portada muestra sola no cuenta. Va después de "toco": quien no tocó nada puede ser un robot.
+  function contarPrecio() {
+    let seguidas = 0;
+    const reloj = setInterval(() => {
+      const c = $("cajas");
+      if (!c || registrado()) return clearInterval(reloj);
+      const r = c.getBoundingClientRect(), alto = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
+      const seVen = CHEQUEADO && P && !olfateo && !document.hidden && !$("modal").classList.contains("on") && r.height > 0 && alto >= r.height / 2;
+      seguidas = seVen ? seguidas + 1 : 0;
+      try { if (seguidas < 3 || !sessionStorage.getItem("chetek_paso_toco")) return; } catch { return clearInterval(reloj); }
+      clearInterval(reloj);
+      contarPaso("precio");
+    }, 500);
   }
 
   const PRODUCTO = window.CHETEK_PRODUCTO || null; // lo pone la página p/<slug>/index.html
@@ -348,7 +441,7 @@
   // Ventas de Electroban: el enlace de esa tienda abre su WhatsApp con el producto escrito y, si eligió cuotas, el plazo.
   // Si la lista no llega, el producto no está o está agotado, queda el enlace de siempre. El orden de las tiendas no cambia.
   let VENTAS = null;
-  if (CFG.ELECTROBAN_WSP) import("/electroban.js?v=4fc643f9").then((m) => { VENTAS = m; dibujar(); }).catch(() => {});
+  if (CFG.ELECTROBAN_WSP) import("/electroban.js?v=914bb058").then((m) => { VENTAS = m; dibujar(); }).catch(() => {});
   function aDonde(p, o) {
     const v = VENTAS && !o.sinStock && VENTAS.deVentas(o.url);
     return v ? VENTAS.chat(CFG.ELECTROBAN_WSP, v, eligio(p) === "cuotas" && !o.conTarjeta && nCuotas(o)) : o.url;
@@ -369,7 +462,7 @@
   const eligio = (p) => ELEGIDO.get(p.id) || DESTAPADOS.get(p.nombre) || undefined;
   const deAnuncio = (p) => DESDE_ANUNCIO && p === FIJO && !p.unica && !!p.cuotaGancho;
   const sePregunta = (p) => p.conStock && !p.unica && !!p.cuotaGancho && !deAnuncio(p); // en una sola tienda no hay qué elegir
-  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=4fc643f9").then((m) => (CASO = m)).catch(() => (trayendo = null)));
+  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=914bb058").then((m) => (CASO = m)).catch(() => (trayendo = null)));
   function abrirCaso(p, directo, corta) {
     return !!CASO && CASO.abrir({
       p, directo, corta, fecha: fechaPrecios ? D.fechaLinda(fechaPrecios) : "", enlace: (CFG.SITIO_URL || location.origin) + enlace(p, "caso"),
@@ -540,6 +633,8 @@
   // Un producto que la persona eligió: queda en la dirección (se puede volver atrás, recargar y compartir).
   function elegir(p) {
     CHEQUEADO = true;
+    contarPaso("busco");
+    contarInteres("producto", p.nombre, p.categoria);
     q = cat = ""; $("q").value = ""; $("sug").hidden = true; limite = PASO;
     history.pushState(null, "", enlace(p));
     chips(); mostrar(p); irA("caso"); olfatear(p, true);
@@ -571,7 +666,7 @@
   // siempre. F: lo elegido; va en la dirección, para volver atrás y compartir.
   let FILTROS = null, trayendoFiltros = null, F = {}, barraHecha = "";
   const deLaDireccion = (d) => Object.fromEntries(["tipo", "marca", "tam", "precio", "varias", "orden"].map((k) => [k, d.get(k) || ""]).filter(([, v]) => v));
-  const traerFiltros = () => (trayendoFiltros = trayendoFiltros || import("/filtros.js?v=4fc643f9").then((m) => { FILTROS = m; grilla(); dibujarParecidos(); }).catch(() => (trayendoFiltros = null)));
+  const traerFiltros = () => (trayendoFiltros = trayendoFiltros || import("/filtros.js?v=914bb058").then((m) => { FILTROS = m; grilla(); dibujarParecidos(); }).catch(() => (trayendoFiltros = null)));
   let alRegistrarse = null; // el contado que se quiso usar sin registro: se aplica apenas se registra
   function cambiarFiltro(k, v) {
     if (v === FILTROS.CANDADO) {
@@ -587,6 +682,14 @@
     const foco = $("filtros").querySelector(k === "varias" ? "[data-varias]" : `[data-lista=${k || "orden"}]`);
     if (foco) foco.focus({ preventScroll: true });
   }
+  // "Marca: Samsung", "Precio: Cuota por mes, hasta Gs. 300.000". El nombre sale de la opción que se tocó.
+  // Lo que pone la página sola (lo elegido en un enlace, el contado después del registro) no cuenta.
+  function contarFiltro(k, v, o) {
+    const campo = { tipo: "Tipo", marca: "Marca", tam: "Tamaño", precio: "Precio", orden: "Orden" }[k];
+    if (!v || !campo) return;
+    const grupo = k === "precio" && o.parentNode.getAttribute("aria-label") ? o.parentNode.getAttribute("aria-label") + " " : "";
+    contarInteres("filtro", `${campo}: ${grupo}${o.querySelector("span").textContent.replace(/^🔒\s*/, "")}${v === FILTROS.CANDADO ? " (pide registro)" : ""}`, cat);
+  }
   function dibujarFiltros(r) {
     let b = $("filtros");
     if (!b) { // las páginas guardadas de antes no traen su lugar: se agrega
@@ -595,7 +698,8 @@
       b.addEventListener("click", (e) => {
         const x = e.target.closest("button");
         if (!x) return;
-        if (x.dataset.lista) return FILTROS.abrir(x, cambiarFiltro, () => setTimeout(grilla));
+        if (x.dataset.lista) return FILTROS.abrir(x, (k, v, o) => { contarFiltro(k, v, o); cambiarFiltro(k, v); }, () => setTimeout(grilla));
+        if ("varias" in x.dataset && !F.varias) contarInteres("filtro", "En 2 o más tiendas", cat);
         FILTROS.cerrar(); "borrar" in x.dataset ? cambiarFiltro("") : cambiarFiltro("varias", F.varias ? "" : "1");
       });
     }
@@ -608,7 +712,7 @@
   }
   // "La más barata de cada marca" (1/1/2027): marcas.js, arriba de la lista al elegir un tamaño.
   let MARCAS = null, trayendoMarcas = null, M = {}, marcasDe = "";
-  const traerMarcas = () => (trayendoMarcas = trayendoMarcas || import("/marcas.js?v=4fc643f9").then((m) => { MARCAS = m; grilla(); dibujarParecidos(); }).catch(() => (trayendoMarcas = null)));
+  const traerMarcas = () => (trayendoMarcas = trayendoMarcas || import("/marcas.js?v=914bb058").then((m) => { MARCAS = m; grilla(); dibujarParecidos(); }).catch(() => (trayendoMarcas = null)));
   function dibujarMarcas(l) {
     let b = $("marcas");
     if (l && F.tam && !MARCAS) traerMarcas();
@@ -621,6 +725,7 @@
         const x = e.target.closest("button"), a = tocada(e, "a");
         if (a) return elegir(todos().find((p) => p.id === a.dataset.id));
         if (!x) return;
+        if (!("todas" in x.dataset)) contarInteres("filtro", `Cada marca: ${x.textContent.replace(/🔒|, gratis con tu registro/g, "").replace(/\s+/g, " ").trim()}${"registro" in x.dataset ? " (pide registro)" : ""}`.replace(/\d+ marcas? más/, "más marcas"), cat);
         if ("registro" in x.dataset) { // al terminar el registro queda en lo que tocó
           const n = +x.dataset.registro;
           abrirRegistro(); alRegistrarse = () => { M = { ...M, n, todas: false }; grilla(); };
@@ -697,6 +802,8 @@
       + (l.length ? "" : `<p>${faltanUnicas ? "Lupi está buscando en más productos..." : "No encontramos ese producto todavía. Probá con otra palabra, por ejemplo solo la marca."}</p>`);
   }
   function filtrar(texto, categoria) {
+    if (texto || categoria) contarPaso("busco");
+    if (texto) contarBusqueda(texto); else contarInteres("categoria", categoria, categoria);
     if (VISTO) { location.href = "/?" + new URLSearchParams(texto ? { q: texto } : { cat: categoria }); return; }
     q = texto; cat = categoria; limite = PASO; F = {};
     $("sug").hidden = true; $("q").value = texto; $("q").blur();
@@ -713,13 +820,19 @@
     const a = tocada(e, "a");
     if (!a) return;
     if ("todos" in a.dataset) return filtrar($("q").value.trim(), "");
+    contarBusqueda($("q").value.trim()); // antes de elegir(), que vacía el buscador
     elegir(todos().find((p) => p.id === a.dataset.id));
   });
   $("grilla").addEventListener("click", (e) => { const a = tocada(e, ".tag"); if (a) elegir(todos().find((p) => p.id === a.dataset.id)); });
   $("cats").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) filtrar("", b.dataset.c === cat ? "" : b.dataset.c); });
   $("masb").addEventListener("click", () => { limite += PASO; grilla(); });
   let espera;
-  $("q").addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(sugerir, 150); });
+  // Quien escribe, ve que no hay nada y se va sin apretar Enter también cuenta: a los 2 segundos de dejar de escribir.
+  let pausa;
+  $("q").addEventListener("input", () => {
+    clearTimeout(espera); espera = setTimeout(sugerir, 150);
+    clearTimeout(pausa); pausa = setTimeout(() => { const t = $("q").value.trim(); if (t.length > 3 && PRODS.length && !encontrar(t, "").length) contarBusqueda(t); }, 2000);
+  });
   $("q").addEventListener("focus", sugerir);
   $("q").addEventListener("keydown", (e) => {
     if (e.key === "Escape") $("sug").hidden = true;
@@ -811,7 +924,7 @@
       id: idRegistro,
       nombre, celular: cel, alertas: "si", acepto: "si", gtoken: f.gtoken ? f.gtoken.value : "",
       producto: pendiente ? pendiente.nombre : "",
-      origen, politica: "v15-2026-12",
+      origen, politica: "v16-2027-01",
     });
     try {
       // Se espera hasta 4 segundos la confirmación y se muestran los precios igual; el envío sigue de fondo y, si no se
@@ -877,6 +990,7 @@
       const fila = $("lista").querySelector("tr.baja"); // la más baja en lo que eligió
       if (fila) alVerse(fila, () => fila.querySelectorAll("a, .cartel").forEach((x) => balancear(x, olfateo ? 2600 : 200)), 1); // uno por vez
     });
+    if ($("olf")) $("olf").addEventListener("click", () => contarPaso("olfita"));
     $("wsp").addEventListener("click", (e) => {
       if (P.conStock && abrirCaso(P, true)) return e.preventDefault();
       $("wsp").href = "https://wa.me/?text=" + encodeURIComponent(mensaje(P));
@@ -932,6 +1046,7 @@
   let unicasListas = Promise.resolve([]), ATRASADAS = {}; // ATRASADAS: {tienda: fecha} de las que tienen precios de una fecha anterior
   olfitaViva($("olfita"));
   contarVisita();
+  contarPrecio();
   reenviarPendiente();
   addEventListener("online", reenviarPendiente);
 
@@ -966,7 +1081,7 @@
     // La segunda lista (productos de una sola tienda) es la más pesada: se suma cuando llega, sin cerrar nada.
     if (faltanUnicas) unicas.then((u) => {
       UNICAS = u; faltanUnicas = false; chips();
-      if (q && !directo) { const p = porNombre(q); if (p) { q = ""; $("q").value = ""; CHEQUEADO = true; mostrar(p); olfatear(p); return; } }
+      if (q && !directo) { const p = porNombre(q); if (p) { q = ""; $("q").value = ""; CHEQUEADO = true; mostrar(p); contarMirado(); olfatear(p); return; } }
       if (q || cat) grilla();
       if (!$("sug").hidden) sugerir();
     });
