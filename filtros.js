@@ -118,18 +118,65 @@ function leer(n, u) {
   const v = u === "btu" ? +m[1].replace(".", "") : +m[1].replace(",", ".");
   return v >= min && v <= max ? (u === "plaza" ? [v, +m[2]] : v) : null;
 }
-function medidaDe(p) {
-  const us = UNIDADES[p.categoria] || [], nombre = llano(p.nombre), t = (p.titulos || []).map(llano);
-  for (const u of us) { const v = leer(nombre, u); if (v) return armar(p, u, v, true); }
-  for (const [como, seguro] of [[(n, u) => (u === "gb" ? null : leer(n, u)), true], [(n, u) => (A_MANO[u] ? A_MANO[u](n, p) : null), false]]) {
-    for (const u of us) {
-      const [, min, max] = MEDIDAS[u], l = t.map((n) => como(n, u)).filter((v) => v && (u === "plaza" || (v >= min && v <= max))).map((v) => armar(p, u, v, seguro));
-      if (!l.length) continue;
-      const exacto = masDicho(l, (m) => m.exacta || m.clave), tramo = new Set(l.map((m) => m.clave));
-      // Empate: si caen en el mismo tramo sirve igual, pero sin decir un número.
-      return exacto || (tramo.size === 1 ? { ...l[0], exacta: undefined } : null);
-    }
+// Los códigos de modelo de un producto: "GN1603140XBN", "H-340FSW" como H340FSW. Nunca "12000BTU" ni "220V".
+const MODELOS = new WeakMap();
+function modelos(p) {
+  let c = MODELOS.get(p);
+  if (!c) {
+    const w = [p.nombre, ...(p.titulos || [])].flatMap((t) => t.toUpperCase().replace(/([A-Z0-9])-(?=[A-Z0-9])/g, "$1").split(/[^A-Z0-9]+/));
+    MODELOS.set(p, c = new Set(w.filter((x) => x.length >= 3 && /\d/.test(x) && /[A-Z]/.test(x) && !/^\d+([A-Z]+|X\d+.*)$/.test(x))));
   }
+  return c;
+}
+// Litros que ningún título dice y sí la ficha de la tienda (leídas el 1/1/2027; la fuente de cada uno, en la carpeta del
+// proyecto). Netos cuando la ficha los separa. El número del modelo engaña: la Fama H-300 es de 212 litros.
+const DE_LA_FICHA = {
+  heladeras: { "Fama H300": 212, "Fama H340FSW": 243, "Fama H440FSI": 368, "Fama H450": 350, "Fama H90": 84, "Electrolux ERS44F6Y5AI": 440, "Electrolux IW45S": 409, "Electrolux IW43S": 389, "Goodweather GW450": 450,
+    "Beko RDSA280K40WN": 280, "Beko RDSA310K40WN": 306, "Beko GN163243XBN": 576, "Beko GNO46622XPN": 466, "Samsung 407LC": 407, "Samsung BYSIDERS58T5561B1": 585, "Whirlpool WRM57BK": 500, "Tokyo HD273": 340 },
+  congeladores: { "Haustec HACONGV262SCI": 262, "Beko B3RFNE314XB": 286, "Midas MDFV220": 204, "Consumer CRM250": 250 },
+};
+function deLaFicha(p) {
+  const t = DE_LA_FICHA[p.categoria];
+  if (!t) return null;
+  const marca = marcaDe(p), k = [...modelos(p), ...(/\b407LC\b/.test(p.nombre) ? ["407LC"] : [])].map((c) => `${marca} ${c}`).find((x) => t[x]);
+  return k ? armar(p, "l", t[k], true) : null;
+}
+// Lo que no dice ninguna tienda de esta ficha puede decirlo otra ficha de la lista con el mismo código, marca y categoría.
+// Ni celulares (un modelo viene en varias memorias) ni pequeños. Si las otras fichas no coinciden, no se completa.
+const SIN_COMPLETAR = new Set(["celulares", "pequenos"]);
+function completar(l) {
+  const faltan = l.filter((p) => UNIDADES[p.categoria] && !SIN_COMPLETAR.has(p.categoria) && !ficha(p).medida && ficha(p).marca);
+  if (!faltan.length) return;
+  const clave = (p, c) => `${p.categoria} ${ficha(p).marca} ${c}`, largos = (p) => [...modelos(p)].filter((c) => c.length >= 5);
+  const buscados = new Map(faltan.flatMap((p) => largos(p).map((c) => [clave(p, c), []])));
+  for (const p of l) if (ficha(p).medida && ficha(p).marca) for (const c of largos(p)) { const x = buscados.get(clave(p, c)); if (x) x.push(ficha(p).medida); }
+  for (const p of faltan) {
+    const m = largos(p).flatMap((c) => buscados.get(clave(p, c)));
+    if (m.length && m.every((x) => x.clave === m[0].clave)) ficha(p).medida = { ...m[0], exacta: m.every((x) => x.exacta === m[0].exacta) ? m[0].exacta : undefined };
+  }
+}
+// Lo que dicen los títulos en una unidad: nada, un tamaño, o "" si se contradicen.
+function enTitulos(p, t, u, como, seguro) {
+  const [, min, max] = MEDIDAS[u], l = t.map((n) => como(n)).filter((v) => v && (u === "plaza" || (v >= min && v <= max))).map((v) => armar(p, u, v, seguro));
+  if (!l.length) return null;
+  const exacto = masDicho(l, (m) => m.exacta || m.clave);
+  // Empate: si caen en el mismo tramo sirve igual, pero sin decir un número.
+  return exacto || (new Set(l.map((m) => m.clave)).size === 1 ? { ...l[0], exacta: undefined } : "");
+}
+// En litros, kilos y memoria mandan las tiendas: nuestro nombre puede traer el número de una sola, los kilos del secado
+// ("22/13 kg") o un pedazo del código ("SJE1.5L" quedó SJE15L). En el resto manda el nombre.
+const MANDAN_LAS_TIENDAS = new Set(["l", "kg", "gb"]);
+function medidaDe(p) {
+  const us = UNIDADES[p.categoria] || [], nombre = llano(p.nombre), frio = p.categoria === "heladeras" || p.categoria === "congeladores";
+  const t = (p.titulos || []).map(llano).map((n) => (frio ? n.replace(/(\d)\.(\d{3})(?=\s*l)/g, "$1$2") : n)); // "1.300L"
+  const claro = (u) => (u === "gb" ? null : enTitulos(p, t, u, (n) => leer(n, u), true)), flojo = (u) => (A_MANO[u] ? enTitulos(p, t, u, (n) => A_MANO[u](n, p), false) : null);
+  for (const u of us) {
+    const v = leer(nombre, u), dicen = MANDAN_LAS_TIENDAS.has(u) ? claro(u) || (u === "l" ? null : flojo(u)) : null;
+    if (v) return dicen || armar(p, u, v, true);
+  }
+  const f = deLaFicha(p);
+  if (f) return f;
+  for (const como of [claro, flojo]) for (const u of us) { const m = como(u); if (m != null) return m || null; }
   return null;
 }
 // seguro: el número viene con su unidad. Si no, vale para el tramo, pero "300 litros" no se escribe.
@@ -197,6 +244,7 @@ function unidad(l, e) {
 // Devuelve la lista filtrada y ordenada, y las opciones de cada filtro con cuántos quedarían.
 export function aplicar(l, e, reg = false) {
   e = limpio(e, reg);
+  completar(l);
   const mono = l.every((p) => p.categoria === l[0].categoria); // una búsqueda puede mezclar: ahí no hay tipo ni tamaño
   const u = unidad(e.tipo && mono ? l.filter((p) => PASA.tipo(p, e.tipo)) : l, e);
   const activos = ["tipo", "marca", "tam", "precio", "varias"].filter((k) => e[k] && (k !== "tam" || u) && (k !== "tipo" || mono));
