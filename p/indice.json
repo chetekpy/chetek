@@ -319,6 +319,10 @@
 "fecha": "2027-01-02",
 "nombre": "Aire Haustec Cassette 48000 BTU On/Off"
 },
+"aire-haustec-cassette-60000-btu-on-off": {
+"fecha": "2027-01-02",
+"nombre": "Aire Haustec Cassette 60000 BTU On/Off"
+},
 "aire-haustec-ducto-18000-btu-on-off": {
 "fecha": "2027-01-02",
 "nombre": "Aire Haustec Ducto 18000 BTU On/Off"
@@ -832,7 +836,7 @@
 "nombre": "Aire Tokyo Ventana 12000 BTU On/Off"
 },
 "aire-tokyo-ventana-9000-btu-on-off": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-02",
 "nombre": "Aire Tokyo Ventana 9000 BTU On/Off"
 },
 "aire-vcp-split-12000-btu-on-off": {
@@ -1012,7 +1016,7 @@
 "nombre": "Anafe Electrolux IE62H 4 hornallas"
 },
 "anafe-electrolux-ie6lp-4-hornallas": {
-"fecha": "2026-12-29",
+"fecha": "2027-01-02",
 "nombre": "Anafe Electrolux IE6LP 4 hornallas"
 },
 "anafe-electrolux-ke4gc-4-hornallas": {
@@ -1171,6 +1175,10 @@
 "fecha": "2027-01-02",
 "nombre": "Anafe Midas PV23M 1 hornalla"
 },
+"anafe-midas-pvi23m-1-hornalla": {
+"fecha": "2027-01-02",
+"nombre": "Anafe Midas PVI23M 1 hornalla"
+},
 "anafe-midea-05120060gj084-4-hornallas": {
 "fecha": "2027-01-02",
 "nombre": "Anafe Midea 05120060GJ084 4 hornallas"
@@ -1258,6 +1266,10 @@
 "anafe-nappo-nee376-4-hornallas": {
 "fecha": "2027-01-02",
 "nombre": "Anafe Nappo NEE376 4 hornallas"
+},
+"anafe-notavel-balcon-nt3050": {
+"fecha": "2027-01-02",
+"nombre": "Anafe Notavel Balcon NT3050"
 },
 "anafe-quanta-qtcei220-2-hornallas": {
 "fecha": "2027-01-02",
@@ -1383,6 +1395,10 @@
 "fecha": "2027-01-02",
 "nombre": "Anafe Whirlpool ACM807BA 4 hornallas"
 },
+"anafe-whirlpool-akt8090lx-4-hornallas": {
+"fecha": "2027-01-02",
+"nombre": "Anafe Whirlpool AKT8090LX 4 hornallas"
+},
 "anafe-whirlpool-wdf77dim": {
 "fecha": "2026-12-18",
 "nombre": "Anafe Whirlpool WDF77DIM"
@@ -1411,6 +1427,10 @@
 "fecha": "2026-12-29",
 "nombre": "APARADOR LOS ANGELES POLITORNO 180798 BLANCO / ROBLE CLARO"
 },
+"aparador-menphis-henn-nature-off-white": {
+"fecha": "2027-01-02",
+"nombre": "Aparador Menphis Henn Nature Off White"
+},
 "aparador-politorno-180798-los-angeles-blanco-roble-claro": {
 "fecha": "2027-01-02",
 "nombre": "Aparador Politorno 180798 los Angeles Blanco-Roble Claro"
@@ -1424,8 +1444,8 @@
 "nombre": "Aparador Politorno Cayman 170697 Legno Salinas"
 },
 "apple-13-128gb": {
-"fecha": "2026-12-18",
-"nombre": "Apple 13 128GB"
+"fecha": "2027-01-02",
+"nombre": "iPhone 13 128GB"
 },
 "apple-13-cpo-128gb": {
 "fecha": "2027-01-02",
@@ -3235,6 +3255,10 @@
 "fecha": "2027-01-02",
 "nombre": "Batidora Arno Bake Easy KM10 3,5L"
 },
+"batidora-arno-bsm02-5l": {
+"fecha": "2027-01-02",
+"nombre": "Batidora Arno BSM02 5L"
+},
 "batidora-arno-edabsm00": {
 "fecha": "2027-01-02",
 "nombre": "Batidora Arno EDABSM00"
@@ -3775,6 +3799,10 @@
 "fecha": "2027-01-02",
 "nombre": "Cafetera Krups Coffee Steam EA20"
 },
+"cafetera-krups-ea816570-1-7l": {
+"fecha": "2027-01-02",
+"nombre": "Cafetera Krups EA816570 1,7L"
+},
 "cafetera-krups-esp-evidence-titan-recip-xs6000-1-7l": {
 "fecha": "2027-01-01",
 "nombre": "Cafetera Krups Esp Evidence Titan Recip XS6000 1,7L"
@@ -4275,6 +4303,10 @@
 "fecha": "2027-01-02",
 "nombre": "Campana Electrolux EJWCP365TEKS 90 cm"
 },
+"campana-electrolux-ejwi24s5apks-60-cm": {
+"fecha": "2027-01-02",
+"nombre": "Campana Electrolux EJWI24S5APKS 60 cm"
+},
 "campana-electrolux-ejwj24s5-60-cm": {
 "fecha": "2027-01-02",
 "nombre": "Campana Electrolux EJWJ24S5 60 cm"
@@ -4702,6 +4734,10 @@
 "cocina-midas-suprema-4-hornallas": {
 "fecha": "2027-01-02",
 "nombre": "Cocina Midas Suprema 4 hornallas"
+},
+"cocina-mueller-decorato-5-hornallas": {
+"fecha": "2027-01-02",
+"nombre": "Cocina Mueller Decorato 5 hornallas"
 },
 "cocina-mueller-decorato-gourmet-5-hornallas": {
 "fecha": "2027-01-02",
@@ -5271,6 +5307,10 @@
 "fecha": "2027-01-02",
 "nombre": "Congelador Speed SC300LDTIB 300L"
 },
+"congelador-tcl-f150cfw-150l": {
+"fecha": "2027-01-02",
+"nombre": "Congelador Tcl F150CFW 150L"
+},
 "congelador-tokyo-cgtok157l-157l": {
 "fecha": "2027-01-02",
 "nombre": "Congelador Tokyo CGTOK157L 157L"
@@ -5331,6 +5371,10 @@
 "fecha": "2027-01-01",
 "nombre": "Congelador Tokyo TCON520DF 520L"
 },
+"congelador-tokyo-tok157l": {
+"fecha": "2027-01-02",
+"nombre": "Congelador Tokyo TOK157L"
+},
 "congelador-tokyo-vertical-5-cajones-157l": {
 "fecha": "2027-01-02",
 "nombre": "Congelador Tokyo VERTICAL 5 CAJONES 157L"
@@ -5386,6 +5430,10 @@
 "cuna-abba-mini-cama-bala-de-menta-i02-henn-rustico-blanco": {
 "fecha": "2027-01-02",
 "nombre": "Cuna Abba Mini-Cama Bala de Menta I02 Henn Rústico|Blanco"
+},
+"cuna-bala-de-menta-mini-cama-henn-blanco": {
+"fecha": "2027-01-02",
+"nombre": "Cuna Bala de Menta Mini-Cama Henn Blanco"
 },
 "cuna-henn-confete-blanco-jequitiba": {
 "fecha": "2027-01-02",
@@ -5583,6 +5631,10 @@
 "fecha": "2027-01-02",
 "nombre": "Exprimidor Tokyo Twist 0,6L"
 },
+"exprimidor-ufesa-ex4934": {
+"fecha": "2027-01-02",
+"nombre": "Exprimidor Ufesa EX4934"
+},
 "exprimidor-ufesa-ex4942-1l": {
 "fecha": "2027-01-02",
 "nombre": "Exprimidor Ufesa EX4942 1L"
@@ -5674,6 +5726,10 @@
 "freidora-arno-ezfv-3-2l": {
 "fecha": "2027-01-02",
 "nombre": "Freidora Arno Ezfv 3,2L"
+},
+"freidora-arno-mega-7-5l": {
+"fecha": "2027-01-02",
+"nombre": "Freidora Arno Mega 7,5L"
 },
 "freidora-arno-mega-fey855db-7-5l": {
 "fecha": "2027-01-02",
@@ -6695,6 +6751,10 @@
 "fecha": "2027-01-02",
 "nombre": "Heladera Electrolux IF43B 408L"
 },
+"heladera-electrolux-if55s": {
+"fecha": "2027-01-02",
+"nombre": "Heladera Electrolux IF55S"
+},
 "heladera-electrolux-iq8s-621l": {
 "fecha": "2026-12-29",
 "nombre": "Heladera Electrolux IQ8S 621L"
@@ -6710,6 +6770,10 @@
 "heladera-electrolux-it70s-580l": {
 "fecha": "2027-01-02",
 "nombre": "Heladera Electrolux IT70S 580L"
+},
+"heladera-electrolux-iw43s": {
+"fecha": "2027-01-02",
+"nombre": "Heladera Electrolux IW43S"
 },
 "heladera-electrolux-iw43s-408l": {
 "fecha": "2026-12-18",
@@ -6943,6 +7007,10 @@
 "fecha": "2027-01-02",
 "nombre": "Heladera Lg GM47MPZ 424L"
 },
+"heladera-lg-gm78sxt-660l": {
+"fecha": "2027-01-02",
+"nombre": "Heladera Lg GM78SXT 660L"
+},
 "heladera-lg-gm92wxv-638l": {
 "fecha": "2027-01-02",
 "nombre": "Heladera Lg GM92WXV 638L"
@@ -7058,6 +7126,14 @@
 "heladera-midas-2-300l": {
 "fecha": "2027-01-02",
 "nombre": "Heladera Midas . 2 300L"
+},
+"heladera-midas-mdfgb77hf-77l": {
+"fecha": "2027-01-02",
+"nombre": "Heladera Midas MDFGB77HF 77L"
+},
+"heladera-midas-mdfgb85-85l": {
+"fecha": "2027-01-02",
+"nombre": "Heladera Midas MDFGB85 85L"
 },
 "heladera-midas-mdhfs400-400l": {
 "fecha": "2027-01-02",
@@ -8323,6 +8399,10 @@
 "fecha": "2027-01-02",
 "nombre": "Horno Midas Airfryer Aircheff 20L"
 },
+"horno-midas-he32rc-32l": {
+"fecha": "2027-01-02",
+"nombre": "Horno Midas HE32RC 32L"
+},
 "horno-midas-he32sc-32l": {
 "fecha": "2027-01-02",
 "nombre": "Horno Midas HE32SC 32L"
@@ -8550,6 +8630,10 @@
 "horno-tokyo-basic-edtkrh4-46l": {
 "fecha": "2027-01-01",
 "nombre": "Horno Tokyo Basic EDTKRH4 46L"
+},
+"horno-tokyo-clara-45l": {
+"fecha": "2027-01-02",
+"nombre": "Horno Tokyo Clara 45L"
 },
 "horno-tokyo-elisa-60l": {
 "fecha": "2027-01-02",
@@ -9487,6 +9571,10 @@
 "fecha": "2026-12-18",
 "nombre": "Lavarropa Lg WT25PBVS6 25kg"
 },
+"lavarropa-lg-wt9mvtb-9kg": {
+"fecha": "2027-01-02",
+"nombre": "Lavarropa Lg WT9MVTB 9kg"
+},
 "lavarropa-mabe-lma5120wdgcl0-15kg": {
 "fecha": "2027-01-02",
 "nombre": "Lavarropa Mabe LMA5120WDGCL0 15kg"
@@ -9682,6 +9770,10 @@
 "lavarropa-samsung-wa19cg6441bwzs-19kg": {
 "fecha": "2027-01-02",
 "nombre": "Lavarropa Samsung WA19CG6441BWZS 19kg"
+},
+"lavarropa-samsung-wa19t6260bw-19kg": {
+"fecha": "2027-01-02",
+"nombre": "Lavarropa Samsung WA19T6260BW 19kg"
 },
 "lavarropa-samsung-wa24a8370gv-24kg": {
 "fecha": "2027-01-02",
@@ -10007,6 +10099,10 @@
 "fecha": "2027-01-02",
 "nombre": "Lavavajillas Mabe MLV14 14 cubiertos"
 },
+"lavavajillas-midas-lvs13c-12-cubiertos": {
+"fecha": "2027-01-02",
+"nombre": "Lavavajillas Midas LVS13C 12 cubiertos"
+},
 "lavavajillas-quanta-aquacube-dual-qtlpd01": {
 "fecha": "2027-01-02",
 "nombre": "Lavavajillas Quanta Aquacube Dual QTLPD01"
@@ -10186,6 +10282,10 @@
 "licuadora-black-decker-bl4000": {
 "fecha": "2027-01-02",
 "nombre": "Licuadora Black+Decker BL4000"
+},
+"licuadora-black-decker-blbd210gtcl-1-5l": {
+"fecha": "2027-01-02",
+"nombre": "Licuadora Black+Decker BLBD210GTCL 1,5L"
 },
 "licuadora-black-decker-blbd210pwcl-1-5l": {
 "fecha": "2027-01-02",
@@ -10791,6 +10891,10 @@
 "fecha": "2027-01-02",
 "nombre": "Licuadora Oster BLSTKAPWRD053 1,25L"
 },
+"licuadora-oster-blstkapwrd0532-1-5l": {
+"fecha": "2027-01-02",
+"nombre": "Licuadora Oster BLSTKAPWRD0532 1,5L"
+},
 "licuadora-oster-blstpeggpb053-1-5l": {
 "fecha": "2027-01-02",
 "nombre": "Licuadora Oster BLSTPEGGPB053 1,5L"
@@ -11392,7 +11496,7 @@
 "nombre": "Microondas Oster BOGKCW20040 20L"
 },
 "microondas-oster-bogkcw30040-30l": {
-"fecha": "2026-12-25",
+"fecha": "2027-01-02",
 "nombre": "Microondas Oster BOGKCW30040 30L"
 },
 "microondas-quanta-cookwave-qtmd20-20l": {
@@ -11471,6 +11575,10 @@
 "fecha": "2027-01-02",
 "nombre": "Microondas Tokyo Orbit TOK20LOG 20L"
 },
+"microondas-tokyo-tok20lon-20l": {
+"fecha": "2027-01-02",
+"nombre": "Microondas Tokyo TOK20LON 20L"
+},
 "microondas-tokyo-tok25bl-25l": {
 "fecha": "2027-01-02",
 "nombre": "Microondas Tokyo TOK25BL 25L"
@@ -11486,6 +11594,10 @@
 "microondas-whirlpool-grill-wmg25szim-25l": {
 "fecha": "2027-01-02",
 "nombre": "Microondas Whirlpool Grill WMG25SZIM 25L"
+},
+"microondas-whirlpool-wm1111adwc-30l": {
+"fecha": "2027-01-02",
+"nombre": "Microondas Whirlpool WM1111ADWC 30L"
 },
 "microondas-whirlpool-wm1114-38l": {
 "fecha": "2026-12-29",
@@ -11762,6 +11874,10 @@
 "mixer-nappo-nem023": {
 "fecha": "2026-12-22",
 "nombre": "Mixer Nappo NEM023"
+},
+"mixer-ninja-ci100eu": {
+"fecha": "2027-01-02",
+"nombre": "Mixer Ninja CI100EU"
 },
 "mixer-onida-mini-on2165": {
 "fecha": "2026-12-29",
@@ -12199,6 +12315,10 @@
 "fecha": "2027-01-02",
 "nombre": "Olla eléctrica Tokyo Multifuncion 6L"
 },
+"olla-electrica-tokyo-multifuncion-tokm6l-6l": {
+"fecha": "2027-01-02",
+"nombre": "Olla eléctrica Tokyo Multifuncion TOKM6L 6L"
+},
 "omeletera-britania-omeletera-duo-plus-bro2": {
 "fecha": "2027-01-02",
 "nombre": "Omeletera Britania Omeletera Duo Plus BRO2"
@@ -12402,6 +12522,10 @@
 "parlante-aiwa-awpoc15": {
 "fecha": "2027-01-02",
 "nombre": "Parlante Aiwa AWPOC15"
+},
+"parlante-aiwa-awpok400ld": {
+"fecha": "2027-01-02",
+"nombre": "Parlante Aiwa AWPOK400LD"
 },
 "parlante-aiwa-awpok68": {
 "fecha": "2027-01-02",
@@ -13299,6 +13423,10 @@
 "fecha": "2027-01-01",
 "nombre": "Parlante Midas Md Boomblock 8"
 },
+"parlante-midas-mdpow10": {
+"fecha": "2027-01-02",
+"nombre": "Parlante Midas MDPOW10"
+},
 "parlante-midas-mdps1311": {
 "fecha": "2027-01-02",
 "nombre": "Parlante Midas MDPS1311"
@@ -14098,6 +14226,10 @@
 "plancha-tokyo-facilita-tok507": {
 "fecha": "2027-01-02",
 "nombre": "Plancha Tokyo Facilita TOK507"
+},
+"plancha-tokyo-joy-vapor-tok513": {
+"fecha": "2027-01-02",
+"nombre": "Plancha Tokyo Joy Vapor TOK513"
 },
 "plancha-tokyo-vapor-joy": {
 "fecha": "2027-01-02",
@@ -15015,6 +15147,10 @@
 "fecha": "2027-01-02",
 "nombre": "Samsung Z FLIP8 5G 512GB"
 },
+"samsung-z-fold-8-256gb": {
+"fecha": "2027-01-02",
+"nombre": "Samsung Z FOLD 8 256GB"
+},
 "samsung-z-fold-8-ultra-512gb": {
 "fecha": "2027-01-02",
 "nombre": "Samsung Z FOLD 8 ULTRA 512GB"
@@ -15223,6 +15359,10 @@
 "fecha": "2027-01-02",
 "nombre": "Sandwichera Mega Star TX8862"
 },
+"sandwichera-midas-sw1805": {
+"fecha": "2027-01-02",
+"nombre": "Sandwichera Midas SW1805"
+},
 "sandwichera-midas-sw1902": {
 "fecha": "2027-01-02",
 "nombre": "Sandwichera Midas SW1902"
@@ -15306,6 +15446,10 @@
 "sandwichera-nappo-nes243": {
 "fecha": "2027-01-02",
 "nombre": "Sandwichera Nappo NES243"
+},
+"sandwichera-ninja-dg551eu": {
+"fecha": "2027-01-02",
+"nombre": "Sandwichera Ninja DG551EU"
 },
 "sandwichera-oster-compacta-platos-hondos-ckstsm4000532": {
 "fecha": "2027-01-02",
@@ -16619,6 +16763,10 @@
 "fecha": "2027-01-02",
 "nombre": "TV Hisense 55\" . so"
 },
+"tv-hisense-65-65a6nv": {
+"fecha": "2027-01-02",
+"nombre": "TV Hisense 65\" 65A6NV"
+},
 "tv-hisense-65-qled-65q6n": {
 "fecha": "2027-01-02",
 "nombre": "TV Hisense 65\" qled 65q6n"
@@ -16803,6 +16951,10 @@
 "fecha": "2027-01-02",
 "nombre": "TV Lg 43\" 43LM6370PSB"
 },
+"tv-lg-43-43lr600": {
+"fecha": "2027-01-02",
+"nombre": "TV Lg 43\" 43LR600"
+},
 "tv-lg-43-43nu800b": {
 "fecha": "2027-01-02",
 "nombre": "TV Lg 43\" 43NU800B"
@@ -16959,6 +17111,10 @@
 "fecha": "2027-01-02",
 "nombre": "TV Lg 75\" 75QNED80TSA"
 },
+"tv-lg-75-75ua8000psb": {
+"fecha": "2027-01-02",
+"nombre": "TV Lg 75\" 75UA8000PSB"
+},
 "tv-lg-77-oled77c6": {
 "fecha": "2026-12-18",
 "nombre": "TV Lg 77\" OLED77C6"
@@ -16987,6 +17143,10 @@
 "fecha": "2027-01-02",
 "nombre": "TV Midas 32\" MDSMTV32A"
 },
+"tv-midas-32-mdxp32gtv": {
+"fecha": "2027-01-02",
+"nombre": "TV Midas 32\" MDXP32GTV"
+},
 "tv-midas-42-mdsmtv42slk": {
 "fecha": "2027-01-02",
 "nombre": "TV Midas 42\" MDSMTV42SLK"
@@ -17010,6 +17170,10 @@
 "tv-midas-55-mdxp55gtv": {
 "fecha": "2027-01-02",
 "nombre": "TV Midas 55\" MDXP55GTV"
+},
+"tv-midas-65-mdxp65gtv": {
+"fecha": "2027-01-02",
+"nombre": "TV Midas 65\" MDXP65GTV"
 },
 "tv-midas-85-mdxp85gtv": {
 "fecha": "2027-01-02",
@@ -17212,7 +17376,7 @@
 "nombre": "TV Samsung 55\" U8000H"
 },
 "tv-samsung-55-un55cu7090": {
-"fecha": "2026-12-18",
+"fecha": "2027-01-02",
 "nombre": "TV Samsung 55\" UN55CU7090"
 },
 "tv-samsung-55-un55du7000pxpa": {
@@ -17356,7 +17520,7 @@
 "nombre": "TV Samsung 75\" UN75M70HAGX"
 },
 "tv-samsung-75-un75u8000f": {
-"fecha": "2026-12-18",
+"fecha": "2027-01-02",
 "nombre": "TV Samsung 75\" UN75U8000F"
 },
 "tv-samsung-75-un75u8000h": {
@@ -17523,6 +17687,10 @@
 "fecha": "2027-01-02",
 "nombre": "TV Tcl 65\" 65c6k qd miniled hdr"
 },
+"tv-tcl-65-65p6k": {
+"fecha": "2027-01-02",
+"nombre": "TV Tcl 65\" 65p6k"
+},
 "tv-tcl-65-65p6k-hdr": {
 "fecha": "2026-12-25",
 "nombre": "TV Tcl 65\" 65p6k hdr"
@@ -17606,6 +17774,10 @@
 "tv-win-32-32fs": {
 "fecha": "2027-01-02",
 "nombre": "TV Win 32\" 32fs"
+},
+"tv-win-43-43fs": {
+"fecha": "2027-01-02",
+"nombre": "TV Win 43\" 43fs"
 },
 "tv-xiaomi-32-l32mbaph": {
 "fecha": "2027-01-02",
@@ -17694,6 +17866,10 @@
 "vaporizador-de-ropa-arno-ropas-pure-pop-yellow": {
 "fecha": "2027-01-02",
 "nombre": "Vaporizador de ropa Arno Ropas Pure Pop Yellow"
+},
+"vaporizador-de-ropa-arno-ropas-steam-dt8140": {
+"fecha": "2027-01-02",
+"nombre": "Vaporizador de ropa Arno Ropas Steam DT8140"
 },
 "vaporizador-de-ropa-arno-steam-dt8140": {
 "fecha": "2027-01-02",
