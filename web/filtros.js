@@ -75,15 +75,15 @@ function tipoDe(p) {
 
 // ---- tamaño ----
 const MEDIDAS = {
-  pulg: [/(\d{2,3})(?:[.,]\d)?\s*(?:"|”|″|''|pulg)/, 10, 120], gb: [/(\d{1,4})\s*gb\b(?!.*\d\s*gb\b)/, 8, 2048], l: [/(?:^|[^\d.,]|[^\d][.,])(0[.,]\d{1,3}|\d{1,4}(?:[.,]\d{1,2})?)\s*(?:l|lt|lts|ltrs?|litros?)\b/, 0.1, 1500],
+  pulg: [/(\d{2,3})(?:[.,]\d)?\s*(?:"|”|″|''|pulg)/, 5, 120], gb: [/(\d{1,4})\s*gb\b(?!.*\d\s*gb\b)/, 8, 2048], l: [/(?:^|[^\d.,]|[^\d][.,])(0[.,]\d{1,3}|\d{1,4}(?:[.,]\d{1,2})?)\s*(?:l|lt|lts|ltrs?|litros?)\b/, 0.1, 1500],
   kg: [/(\d{1,2}(?:[.,]\d)?)(?:\s*\/\s*\d{1,2}(?:[.,]\d)?)?\s*(?:kgs?|kilos?)\b/, 1, 40], btu: [/(\d{1,2}[.]?\d{3})\s*btu/, 5000, 90000], cc: [/(\d{2,4})\s*cc\b/, 49, 2000],
   plaza: [/\b(\d{2,3})\s*x\s*(\d{3})\b/, 60, 220], hor: [/(\d)\s*(?:hornallas?|bocas?|quemadores)\b/, 1, 8], cm: [/(\d{2,3})\s*cm\b/, 30, 150], cub: [/(\d{1,2})\s*cubiertos\b/, 4, 18],
 };
-const UNIDADES = { televisores: ["pulg"], celulares: ["gb"], heladeras: ["l"], congeladores: ["l"], lavarropas: ["kg"], aires: ["btu", "pulg"], motos: ["cc"], sommiers: ["plaza"], cocinas: ["hor", "cm", "cub", "l"], pequenos: ["l"] };
+const UNIDADES = { televisores: ["pulg"], celulares: ["gb"], heladeras: ["l"], congeladores: ["l"], lavarropas: ["kg"], aires: ["btu", "pulg", "l"], motos: ["cc"], sommiers: ["plaza"], cocinas: ["hor", "cm", "cub", "l"], pequenos: ["l"] };
 const MIXTAS = new Set(["cocinas", "pequenos"]); // litros de una licuadora y de una freidora no se comparan: primero el tipo
 const ROTULO = { pulg: "Pulgadas", gb: "Memoria", l: "Litros", kg: "Kilos", btu: "BTU", cc: "Cilindrada", plaza: "Medida", hor: "Hornallas", cm: "Ancho", cub: "Cubiertos" };
 // Donde hay demasiados valores distintos van por tramos: el número es el tope de cada uno.
-const TRAMOS = { heladeras: [150, 250, 350, 450, 550], congeladores: [150, 250, 350, 450], lavarropas: [7, 10, 13, 16], cocinas: [25, 45, 60], pequenos: [1, 2, 4, 6, 9], motos: [110, 125, 150, 200, 300] };
+const TRAMOS = { heladeras: [150, 250, 350, 450, 550], congeladores: [150, 250, 350, 450], aires: [10, 40, 80], lavarropas: [7, 10, 13, 16], cocinas: [25, 45, 60], pequenos: [1, 2, 4, 6, 9], motos: [110, 125, 150, 200, 300] };
 const coma = (n) => String(n).replace(".", ",");
 // Sin "(?<!": los iPhone con iOS anterior a 16.4 no lo entienden y se quedarían sin filtros.
 // Como lo escriben algunas tiendas: "14KG12PROG", "12.0000 BTU", "4 Hr.", "100x190x15". Solo para los títulos de las tiendas,
@@ -91,12 +91,27 @@ const coma = (n) => String(n).replace(".", ",");
 const num = (re, n) => { const m = re.exec(n); return m ? +m[1].replace(",", ".") : null; };
 const SUELTO = /(?:^|[^\w/.,-])(\d{2,3})(?![\w/"”-]|[.,]\d|\s*(?:v|hz|w|watts?|cm|p|pt|ptas?|puertas?|aspas?|vel\w*|botellas|en|x)\b)/g;
 const suelto = (n, min, max) => [...n.matchAll(SUELTO)].map((m) => +m[1]).find((v) => v >= min && v <= max);
+// El ventilador se mide por su diámetro. Las tiendas lo dan en pulgadas o en centímetros (40 cm es 16"), y Mondial lo pone en
+// el nombre en centímetros ("Super Power 40"). De una torre, el número es la altura: no sirve.
+const SIN_DIAMETRO = /torre|\bmano\b|sin aspas|altura|\bmm\b/;
+function paleta(n) {
+  if (SIN_DIAMETRO.test(n)) return null;
+  const cm = num(/(?:^|[^\d.,])(\d{2,3}) ?cms?\b/, n) || (/mondial|black|white|mesa|columna/.test(n) ? num(/(?:super power|turbo) (30|40|50)\b/, n) : null);
+  if (cm) return Math.round(cm / 5.08) * 2;
+  const chico = num(/(?:^|[^\d.,])([5-9]) ?["”″]/, n);
+  if (chico) return chico;
+  for (const m of n.matchAll(/(?:^|[\s(]|(\w*[a-z]{3})\.?)(1[2468]|2[0246]|3[026]|42|48|5[26]|60)p?(?=$|[\s\\'¨"”″»-])(?! ?(?:w|v|hz|watts?|aspas?|cm|vel\w*)\b)/g)) {
+    const v = +m[2], techo = /techo/.test(n);
+    if (!/fan$/.test(m[1] || "") && (techo ? v >= 30 : v <= 36)) return v;
+  }
+  return null;
+}
 const A_MANO = {
   l: (n, p) => num(/(\d{2,4})\s*(?:ltss|its|litr)\b/, n) || (p.categoria === "heladeras" || p.categoria === "congeladores" ? suelto(n, 90, 700) : null), // "Midea Mod. 300", "Tokyo 280"
   kg: (n) => num(/(?:^|[^\w.,-])(\d{1,2}(?:[.,]\d)?)(?:\s*\/\s*\d{1,2})?\s*(?:kilogramos|kgs?|kl|gk|k)(?![a-z])/, n),
   gb: (n) => { const v = [...n.matchAll(/(\d{2,4})\s*(?:gb?|gigabytes|rom)(?![a-z])|\b(\d)\s*tb?\b|(\d{3})\/\d{1,2}\s*gb?\b/g)].map((m) => +(m[1] || m[3] || m[2] * 1024)); return [32, 64, 128, 256, 512, 1024, 2048].filter((x) => v.includes(x)).pop(); },
   btu: (n) => num(/(?:^|[^\w.,-])(\d{1,2})(?:[.,]?0{3,4})?\s*(?:btu?s?|k)\b/, n) * 1000,
-  pulg: (n, p) => (p.categoria === "aires" && /ventilador/.test(n) && !/\d ?cm\b|super power/.test(n) ? suelto(n, 10, 36) : null),
+  pulg: (n, p) => (p.categoria === "aires" && /ventilador/.test(n) ? paleta(n) : null),
   hor: (n, p) => (/^(Cocina|Anafe)$/.test(tipoDe(p)) ? num(/(?:^|[^a-z\d/-]|[^a-z\d][/-])0?([1-8])\s*(?:hs?|hrs?|q|bc|zonas)\b/, n) : null),
   plaza: (n) => {
     const m = /(?:^|[^\d.,])(\d{2,3}|\d[.,]\d{2})\s*x\s*(\d{2,3}|\d[.,]\d{2})(?!\d)/.exec(n);
@@ -123,7 +138,7 @@ const MODELOS = new WeakMap();
 function modelos(p) {
   let c = MODELOS.get(p);
   if (!c) {
-    const w = [p.nombre, ...(p.titulos || [])].flatMap((t) => t.toUpperCase().replace(/([A-Z0-9])-(?=[A-Z0-9])/g, "$1").split(/[^A-Z0-9]+/));
+    const w = [p.nombre, ...(p.titulos || [])].flatMap((t) => t.toUpperCase().replace(/\bMD-(?=[A-Z])/g, " ").replace(/([A-Z0-9])-(?=[A-Z0-9])/g, "$1").split(/[^A-Z0-9]+/));
     MODELOS.set(p, c = new Set(w.filter((x) => x.length >= 3 && /\d/.test(x) && /[A-Z]/.test(x) && !/^\d+([A-Z]+|X\d+.*)$/.test(x))));
   }
   return c;
@@ -166,8 +181,10 @@ function enTitulos(p, t, u, como, seguro) {
 // En litros, kilos y memoria mandan las tiendas: nuestro nombre puede traer el número de una sola, los kilos del secado
 // ("22/13 kg") o un pedazo del código ("SJE1.5L" quedó SJE15L). En el resto manda el nombre.
 const MANDAN_LAS_TIENDAS = new Set(["l", "kg", "gb"]);
+// Un climatizador se mide por los litros de su tanque; un aire, por BTU; un ventilador, por pulgadas.
+const unidadesDe = (p) => (p.categoria !== "aires" ? UNIDADES[p.categoria] || [] : tipoDe(p) === "Climatizador" ? ["l"] : ["btu", "pulg"]);
 function medidaDe(p) {
-  const us = UNIDADES[p.categoria] || [], nombre = llano(p.nombre), frio = p.categoria === "heladeras" || p.categoria === "congeladores";
+  const us = unidadesDe(p), nombre = llano(p.nombre), frio = p.categoria === "heladeras" || p.categoria === "congeladores";
   const t = (p.titulos || []).map(llano).map((n) => (frio ? n.replace(/(\d)\.(\d{3})(?=\s*l)/g, "$1$2") : n)); // "1.300L"
   const claro = (u) => (u === "gb" ? null : enTitulos(p, t, u, (n) => leer(n, u), true)), flojo = (u) => (A_MANO[u] ? enTitulos(p, t, u, (n) => A_MANO[u](n, p), false) : null);
   for (const u of us) {
