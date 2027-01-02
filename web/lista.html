@@ -53,7 +53,7 @@ main p.n{margin-top:12px;font-size:14px;text-align:center}
 <script>
 // El botón del formulario de Meta, ya enviado, trae ?final=lista: cuenta como registro y no se vuelven a pedir los datos
 // (igual que ?final=olfita en app.js). Se borra de la dirección para que quien reciba el enlace compartido se registre como
-// siempre. La tienda se destapa en la página de cada celular, con el botón de siempre.
+// siempre. La tienda se ve en la página de cada celular: con registro ya no hay nada tapado (2/1/2027).
 (function () {
   var p = new URLSearchParams(location.search), CLAVE = "chetek_registro_v1";
   if (p.get("final") !== "lista") return;

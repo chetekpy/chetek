@@ -136,11 +136,7 @@ def tocar(navegador, sitio="https://chetekcompara.com", consulta="", falla=False
     pag.fill("#q", "Samsung A17")
     pag.click("#sug a >> nth=0")
     pag.wait_for_selector(".rastreo", state="detached")
-    pag.click("#elige [data-como=cuotas]")
-    pag.wait_for_selector(".rev:not(.anda)")
-    pag.keyboard.press("Escape")
-    pag.wait_for_selector(".rev", state="detached")
-    pag.evaluate("document.getElementById('todas').open = true")
+    pag.wait_for_selector("#lista a")  # ya registrada: la lista está abierta
     abiertas = 0
     for _ in range(veces):
         for t in ("alex", "tupi"):

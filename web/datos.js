@@ -189,6 +189,18 @@
     return mas <= SEMAFORO.parejo && total <= SEMAFORO.gs ? "bueno" : mas >= SEMAFORO.caro && total > SEMAFORO.gs ? "caro" : "medio";
   }
   const enPlazo = (o, n) => { const m = new RegExp(`(?:^|\\D)${n}x(\\d+)`).exec(o.planes); return m ? +m[1] : null; };
+  // El mismo producto, con la cuota de un plazo en lugar de la más baja de todas. Si nadie publica ese plazo, o si ya es el de la
+  // más baja, devuelve el de siempre. `base`: el producto original; `plazo`: las cuotas.
+  function aPlazo(p, n) {
+    p = p.base || p;
+    if (!n || !p.cuotaGancho || p.cuotaGancho.n === n) return p;
+    const ofertas = p.ofertas.map((o) => { const m = o.conTarjeta ? null : enPlazo(o, n); return m ? { ...o, cuota: `${n} x ${gs(m)}`, total: n * m, montoPlazo: m } : o; });
+    const o = ofertas.filter((x) => x.valeCuota && x.montoPlazo).sort((a, b) => a.montoPlazo - b.montoPlazo)[0];
+    if (!o) return p;
+    // Sin registro, tampoco la foto de una tienda que da esta cuota: la delataría.
+    const delatan = new Set(ofertas.filter((x) => x.montoPlazo === o.montoPlazo).map((x) => x.imagen)), fotos = p.fotos.filter((f) => !delatan.has(f));
+    return { ...p, base: p, plazo: n, ofertas, fotos, imagen: fotos[0] || "", cuotaGancho: { n, monto: o.montoPlazo, total: o.total, oferta: o } };
+  }
   function semaforo(p, como) {
     const n = como === "contado" ? 1 : p.cuotaGancho ? p.cuotaGancho.n : 0;
     if (!n) return null;
@@ -264,5 +276,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { version: "914bb058", cargar, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { version: "4b7eb965", cargar, semaforo, aPlazo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();
