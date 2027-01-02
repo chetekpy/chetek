@@ -59,7 +59,7 @@ def test_la_planilla_cuenta_los_pasos_del_formulario_aparte():
     paso = lambda p: {"tipo": "paso", "paso": p, "origen": "casos"}  # noqa: E731
     d = planilla(paso("visita"), paso("caso-producto"), paso("caso-boton"), paso("caso-aviso-celular"), paso("caso-boton"), paso("caso-otro"))
     assert d["estados"] == ["ok"] * 5 + ["ignorado"]
-    assert d["hojas"]["Embudo"][1:] == [["2027-01-05", "casos", 1, 0, 0]]
+    assert d["hojas"]["Embudo"][1:] == [["2027-01-05", "casos", 1, 0, 0, 0, 0, 0, 0]]
     h = d["hojas"]["Formulario de casos"]
     assert len(h[0]) == 10 and h[1:] == [["2027-01-05", "casos", 1, 0, 0, 2, 0, 0, 1, 0]]
 

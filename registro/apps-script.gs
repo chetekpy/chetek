@@ -17,8 +17,13 @@ const COLUMNAS = ["Fecha", "Nombre", "Celular", "WhatsApp", "Quiere alertas", "A
 const COLUMNA_USUARIO = COLUMNAS.length + 1;
 // Cuántas personas llegan a cada paso, por día y por origen. Sin datos personales.
 const HOJA_PASOS = "Embudo";
-const COLUMNAS_PASOS = ["Fecha", "Llegó desde", "Entraron", "Abrieron el formulario", "Enviaron el formulario"];
-const PASOS = ["visita", "formulario", "envio"];
+const COLUMNAS_PASOS = ["Fecha", "Llegó desde", "Entraron", "Abrieron el formulario", "Enviaron el formulario",
+  "Tocaron la página", "Buscaron un producto", "Vieron los precios", "Tocaron Escribile a Olfita"]; // las nuevas, siempre al final: otros programas leen por posición
+const PASOS = ["visita", "formulario", "envio", "toco", "busco", "precio", "olfita"];
+// Personas distintas de cada día, aproximado: el navegador dice si es su primera vez (en total, en la semana o en el mes).
+// No manda ni guarda ningún código de la persona.
+const HOJA_PERSONAS = "Personas";
+const COLUMNAS_PERSONAS = ["Fecha", "Llegó desde", "Ya registrada", "Personas", "Nuevas", "Primera vez en la semana", "Primera vez en el mes"];
 // Hasta dónde llega cada persona en el formulario de /casos, por día y por origen. Se cuenta que escribió, nunca qué escribió.
 const HOJA_CASOS = "Formulario de casos";
 const COLUMNAS_CASOS = ["Fecha", "Llegó desde", "Escribieron el producto", "Escribieron el nombre", "Escribieron el celular", "Tocaron el botón",
@@ -33,9 +38,17 @@ const TIENDAS_SALIDAS = ["bristol", "gonzalito", "alex", "electroban", "gonzalez
   "centralshop", "hogarfeliz", "shoppingchina", "alemaniacell", "reimpex", "megaelectronicos",
   "electrostock", "tecnostore", "matalon", "xmarket", "artaza", "essenziale", "unicentro", "piramide",
   "sada", "lemirson", "acuotitas", "mercadodigital", "zulia", "sanrafael", "perezramirez", "grandshop", "tecnoboutique",
-  "personal", "claro", "tigo"];
+  "personal", "claro", "tigo",
+  "misionera", "comforthouse", "jk", "casadaniela", "sauce", "tioiphonero", "megared", "hometienda", "ibitec",
+  "rincon", "fullhogar", "electromuebles", "innovagame", "fazzil", "syopar", "americashop", "lahora", "computex"];
 const CATEGORIAS_SALIDAS = ["celulares", "televisores", "heladeras", "congeladores", "cocinas", "pequenos", "lavarropas", "aires", "motos",
   "sommiers", "muebles", "audio"];
+// Qué se busca y qué se mira, por día. Solo totales: sin celular, sin origen y sin nada que lo una a una visita.
+// La página ya descarta lo que parece un dato de alguien; acá se vuelve a controlar lo que se escribió en el buscador.
+const HOJA_INTERES = "Qué buscan";
+const COLUMNAS_INTERES = ["Fecha", "Qué", "Detalle", "Categoría", "Veces"];
+const CLASES_INTERES = { "busqueda": "Búsqueda", "sin-resultado": "Sin resultado", "producto": "Producto", "categoria": "Categoría", "filtro": "Filtro" };
+const TOPE_INTERES = 1500; // filas nuevas por día: si alguien manda basura, no llena la planilla
 // "Seguir con Google": mismo ID de cliente que GOOGLE_CLIENT_ID en web/config.js.
 const GOOGLE_CLIENT_ID = "232041332201-e4pk7iac2i81650v44f000lvv0vj0g8t.apps.googleusercontent.com";
 
@@ -45,6 +58,8 @@ function doPost(e) {
   if (p.tipo === "vista") return anotarVista(p, cel);
   if (p.tipo === "paso") return contarPaso(p);
   if (p.tipo === "salida") return contarSalida(p);
+  if (p.tipo === "persona") return contarPersona(p);
+  if (p.tipo === "interes") return contarInteres(p);
   if (p.web || !/^5959\d{8}$/.test(cel) || p.acepto !== "si") return respuesta("ignorado");
   const id = texto(p.id, 40);
   const correo = correoGoogle(p.gtoken);
@@ -110,6 +125,9 @@ function contarPaso(p) {
       hoja.appendRow(casos ? COLUMNAS_CASOS : COLUMNAS_PASOS);
       hoja.setFrozenRows(1);
     }
+    // Pasos sumados después: se les pone el título la primera vez.
+    const titulo = hoja.getRange(1, 3 + i);
+    if (!titulo.getValue()) titulo.setValue((casos ? COLUMNAS_CASOS : COLUMNAS_PASOS)[2 + i]);
     const n = hoja.getLastRow() - 1;
     const filas = n > 0 ? hoja.getRange(2, 1, n, 2).getValues() : [];
     const j = filas.findIndex((f) => String(f[0]) === fecha && String(f[1]) === origen);
@@ -118,6 +136,67 @@ function contarPaso(p) {
     } else {
       const celda = hoja.getRange(j + 2, 3 + i);
       celda.setValue(Number(celda.getValue()) + 1);
+    }
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+  return respuesta("ok");
+}
+
+// Suma una persona a la fila de hoy, de ese origen y según si ya estaba registrada.
+function contarPersona(p) {
+  const sino = { si: 1, no: 0 }, datos = [p.nueva, p.semana, p.mes];
+  if (!Object.hasOwn(sino, p.registrada) || datos.some((x) => !Object.hasOwn(sino, x))) return respuesta("ignorado");
+  const fila = [Utilities.formatDate(new Date(), "America/Asuncion", "yyyy-MM-dd"), texto(p.origen, 60) || "directo", sino[p.registrada] ? "Sí" : "No"];
+  const suma = [1, ...datos.map((x) => sino[x])];
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(15000)) return respuesta("ocupado");
+  try {
+    const libro = SpreadsheetApp.openById(PLANILLA_ID);
+    const hoja = libro.getSheetByName(HOJA_PERSONAS) || libro.insertSheet(HOJA_PERSONAS, libro.getNumSheets());
+    if (hoja.getLastRow() === 0) {
+      hoja.getRange("A:C").setNumberFormat("@"); // texto, para que la fecha no cambie de formato
+      hoja.appendRow(COLUMNAS_PERSONAS);
+      hoja.setFrozenRows(1);
+    }
+    const n = hoja.getLastRow() - 1;
+    const filas = n > 0 ? hoja.getRange(2, 1, n, 7).getValues() : [];
+    const j = filas.findIndex((f) => fila.every((v, k) => String(f[k]) === v));
+    const antes = j < 0 ? [0, 0, 0, 0] : filas[j].slice(3);
+    hoja.getRange(j < 0 ? n + 2 : j + 2, 1, 1, 7).setValues([[...fila, ...suma.map((x, k) => x + (Number(antes[k]) || 0))]]);
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+  return respuesta("ok");
+}
+
+// Suma 1 a la fila de hoy de esa búsqueda, producto, categoría o filtro.
+function contarInteres(p) {
+  const categoria = String(p.categoria || ""), escrito = p.clase === "busqueda" || p.clase === "sin-resultado";
+  const detalle = texto(p.detalle, escrito ? 40 : 120);
+  if (!Object.hasOwn(CLASES_INTERES, p.clase) || !detalle || (categoria && CATEGORIAS_SALIDAS.indexOf(categoria) < 0)) return respuesta("ignorado");
+  if (escrito && (categoria || !/^[a-z0-9 .,"+\/-]+$/.test(detalle) || /www\.|\.com|\d(?:[\s.\/-]*\d){5,}/.test(detalle))) return respuesta("ignorado");
+  const fila = [Utilities.formatDate(new Date(), "America/Asuncion", "yyyy-MM-dd"), CLASES_INTERES[p.clase], detalle, categoria];
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(15000)) return respuesta("ocupado");
+  try {
+    const libro = SpreadsheetApp.openById(PLANILLA_ID);
+    const hoja = libro.getSheetByName(HOJA_INTERES) || libro.insertSheet(HOJA_INTERES, libro.getNumSheets());
+    if (hoja.getLastRow() === 0) {
+      hoja.getRange("A:D").setNumberFormat("@"); // texto, para que la fecha no cambie de formato
+      hoja.appendRow(COLUMNAS_INTERES);
+      hoja.setFrozenRows(1);
+    }
+    const n = hoja.getLastRow() - 1;
+    const filas = n > 0 ? hoja.getRange(2, 1, n, 5).getValues() : [];
+    const j = filas.findIndex((f) => fila.every((v, k) => String(f[k]) === v));
+    if (j < 0) {
+      if (filas.filter((f) => String(f[0]) === fila[0]).length >= TOPE_INTERES) return respuesta("ignorado");
+      hoja.getRange(n + 2, 1, 1, 5).setValues([[...fila, 1]]);
+    } else {
+      hoja.getRange(j + 2, 5).setValue((Number(filas[j][4]) || 0) + 1);
     }
     SpreadsheetApp.flush();
   } finally {
