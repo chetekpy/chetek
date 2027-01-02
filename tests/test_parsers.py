@@ -1244,7 +1244,11 @@ def test_accesorios_que_nombran_otro_producto():
     for t in ("Lámina Spigen EZ Fit para iPhone 18 Pro Max", "Control HORI Split Pad Compact para Nintendo Switch", "Porta TV Caballito",
               "KIT DE APILAMIENTO TORRE DE LAVADO TOKYO", "Maleta Scooter Eléctrica Airwheel", "Colchon inflable Pillow Rest 2 plazas INTEX"):
         assert d(t, None) == "accesorios", t
+    for t in ("Celular Apple Magic Mouse USB-C", "Celular Xiaomi TV Stick 4K", "Baby call Motorola VM481", "Micrófono inalámbrico Hollyland para iPhone"):
+        assert d(t, None) == "accesorios", t
     assert d("Aire Acondicionado Split 12000 BTU c/ control", None) == "aires"
+    from chetek.collectors.fichas import titulo_ficha
+    assert titulo_ficha("Celular Samsung Galaxy S26 12GB/256GB 5G Violet", "americashop").endswith("12GB/256GB")
 
 
 def test_precio_imposible_no_entra():
