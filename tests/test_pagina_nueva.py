@@ -41,7 +41,7 @@ def test_registro_celular_trampa_y_aceptacion():
     assert partes_portada()["registro"].strip().startswith('<div class="modal" id="modal" role="dialog" aria-modal="true"></div>')
     for campo in ("nombre", "correo", "celular", "web"):
         assert f'name="{campo}"' in REG
-    assert "Al tocar el botón aceptás" in REG and "/privacidad.html" in REG and "checkbox" not in REG
+    assert "/privacidad.html" in REG and "checkbox" not in REG
 
 
 def test_lo_publicado_en_redes_esta_bien_escrito():
@@ -99,8 +99,11 @@ def test_el_aviso_y_el_formulario_piden_lo_mismo():
     form = REG[REG.index('id="form"'):REG.index('id="espera"')]
     assert re.findall(r"<label[^>]*>([^<]+)<", form) == ["Nombre y apellido", "Correo", "Número de WhatsApp"]
     assert re.findall(r"<label[^>]*>([^<]+)<", REG[REG.index('id="entrar"'):]) == ["Correo"]
-    assert 'aria-describedby="para"' in form and "ofrecerte servicios. No se lo pasamos a las tiendas sin tu permiso." in form
-    assert form.index('id="para"') < form.index('class="acepta"') and "que te ofrezcan servicios" in form and "grupo" not in form
+    assert 'aria-describedby="para"' in form and "Guardamos tus datos para darte acceso y avisarte de ofertas. Podés darte de baja en cualquier momento." in form and "grupo" not in form
+    # Lo demás va solo en la política (Stefan, 2/1/2027).
+    politica = (WEB / "privacidad.html").read_text(encoding="utf-8")
+    for dice in ("avisos de ofertas y bajas de precio", "ofrecerte sus servicios", "No los compartimos con las tiendas", "los productos que mirás", "pidas borrarlos", "BAJA"):
+        assert dice in politica, dice
 
 
 def test_la_diferencia_aclara_entre_cuales_tiendas():

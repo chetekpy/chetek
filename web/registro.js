@@ -17,23 +17,23 @@ const corregido = (c) => { const [a, b] = c.split("@"); return DEDO[b] ? a + "@"
 const PANTALLAS = `<form class="hoja" id="form" novalidate>
   <img src="/img/inspectora-olfatea.svg" width="738" height="1014" alt="">
   <h2 id="mtit">Registrate una sola vez</h2>
-  <p id="mtxt"><b>Es gratis.</b> Ves las tiendas y los precios de todos los productos.</p>
+  <p id="mtxt"><b>Gratis.</b> Ves todos los precios y tiendas.</p>
   <div id="google" hidden><div id="gboton"></div><p>o con tus datos</p></div>
   <p class="gok" id="gok" hidden></p>
   <label>Nombre y apellido<input type="text" name="nombre" autocomplete="name" required maxlength="80"></label>
   <label>Correo<input type="email" name="correo" placeholder="nombre@gmail.com" autocomplete="email" inputmode="email" autocapitalize="none" required maxlength="120"></label>
   <label>Número de WhatsApp<input type="tel" name="celular" placeholder="0981 123 456" autocomplete="tel" inputmode="tel" required maxlength="20" aria-describedby="para"></label>
-  <p class="para" id="para">Es para poder avisarte de ofertas y bajas de precio, y ofrecerte servicios. No se lo pasamos a las tiendas sin tu permiso. Pedinos que lo borremos cuando quieras.</p>
+  <p class="para" id="para">Guardamos tus datos para darte acceso y avisarte de ofertas. Podés darte de baja en cualquier momento.</p>
   <input class="oculto" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
   <p class="err" id="err" role="alert"></p>
   <button class="bt" type="submit" id="enviar">Registrarme con WhatsApp</button>
-  <p class="acepta">Al tocar el botón aceptás que Chetek guarde tus datos y los productos que mirás, y que te ofrezcan servicios, según la <a href="/privacidad.html" target="_blank">política de privacidad</a>.</p>
+  <p class="acepta"><a href="/privacidad.html" target="_blank">Política de privacidad</a></p>
   <div class="dos"><button class="no" type="button" data-ir="entrar">Ya me registré</button><button class="no" type="button" data-cerrar id="cerrar">Ahora no</button></div>
  </form>
  <div class="hoja" id="espera" hidden>
   <img src="/img/inspectora-olfatea.svg" width="738" height="1014" alt="">
   <h2 id="etit">Mandale el mensaje a Olfita</h2>
-  <p>Ya está escrito: en WhatsApp solo tocá <b>enviar</b>. Te contesta y se abren los precios.</p>
+  <p>Ya está escrito: solo tocá <b>enviar</b>.</p>
   <a class="bt" id="abrirwsp" target="_blank" rel="noopener">Abrir WhatsApp</a>
   <p class="gok" id="estado" role="status">Esperando tu mensaje...</p>
   <p class="para" id="otrotel"></p>
@@ -75,7 +75,7 @@ export function iniciar({ CFG, origen, contarPaso, viejo, cerrado, ruta, entro }
       const a = esperando();
       $("abrirwsp").href = enlaceWsp(a);
       $("estado").textContent = "Esperando tu mensaje...";
-      $("otrotel").innerHTML = `¿Tenés WhatsApp en otro teléfono? Desde el ${lindo(a.cel)} mandale <b>REGISTRO ${a.codigo}</b> al ${lindo(CFG.OLFITA_WSP)}.`;
+      $("otrotel").innerHTML = `¿WhatsApp en otro teléfono? Mandá <b>REGISTRO ${a.codigo}</b> al ${lindo(CFG.OLFITA_WSP)}.`;
     }
     // En celular no se enfoca nada: abre el teclado y tapa el resto.
     const foco = $(cual).querySelector("input:not([type=hidden])");
@@ -200,7 +200,7 @@ export function iniciar({ CFG, origen, contarPaso, viejo, cerrado, ruta, entro }
       if (viejo() && !f.celular.value) { // ya había dejado sus datos, sin confirmar
         f.celular.value = lindo(viejo());
         $("mtit").textContent = "Confirmá tu registro";
-        $("mtxt").innerHTML = "<b>Una sola vez y listo.</b> Ya nos habías dejado tus datos: falta tu correo y confirmar tu WhatsApp.";
+        $("mtxt").innerHTML = "Falta tu correo y confirmar tu WhatsApp. <b>Una sola vez.</b>";
       }
       ver(esperando() ? "espera" : "form");
       iniciarGoogle(); preguntar();
