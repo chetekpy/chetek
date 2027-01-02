@@ -16,7 +16,7 @@
     misionera: "Misionera", comforthouse: "Comfort House", jk: "JK", casadaniela: "Casa Daniela", sauce: "Sauce",
     tioiphonero: "Tío Iphonero", megared: "Megared", hometienda: "Home Tienda", ibitec: "Ibitec",
     rincon: "Rincón", fullhogar: "Full Hogar", electromuebles: "Electromuebles", innovagame: "Innovagame", fazzil: "Fazzil",
-    syopar: "Syopar", americashop: "America Shop", lahora: "La Hora de las Compras", computex: "Computex",
+    syopar: "Syopar", americashop: "America Shop", lahora: "La Hora de las Compras", computex: "Computex", creditop: "Creditop",
   };
   const CATEGORIAS = {
     celulares: "Celulares", televisores: "Televisores", heladeras: "Heladeras", congeladores: "Congeladores",
@@ -280,5 +280,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { version: "4bb89b50", cargar, semaforo, aPlazo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { version: "456d44bd", cargar, semaforo, aPlazo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();
