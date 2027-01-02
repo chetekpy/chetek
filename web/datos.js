@@ -78,6 +78,28 @@
   // No son fotos del producto: etiqueta vacía de Universo y logo de Mecal.
   const SIN_FOTO = /universo\.com\.py\/storage\/tags\/|\/logo\.svg/;
 
+  // ---- el nombre que se ve ---- (1/1/2027) En las teles sin código de modelo, el nombre arrastra restos del título de la
+  // tienda ("TV Win 32\" 1366 768 2 vga e isdb"). `nombre` NO cambia: con él se arman los enlaces y se agrupa. Esto es `visible`.
+  const MARCAS_TV = [["HD Play", /hd ?play/], ["TCL"], ["LG"], ["JVC"], ["FTX", /\bftx/], ["BAK"], ["ASM"], ["AIO"], ["HYE"], ["ONN"], ["Joog"], ["Interbras"], ["Audisat"], ["Ecogreen"], ["Mtek", /\bmtek\b|\bmkq?\d/], ["Insignia"], ["Magnavox"],
+    ["Ecopower"], ["Konka"], ["Quick"], ["Tensei"], ["Level"], ["Xion"], ["Win"], ["Haustec"]].map(([n, re]) => [n, re || new RegExp(`\\b${n.toLowerCase()}\\b`)]);
+  const LINEAS_TV = [["Neo QLED", /neo ?qled/], ["QD-Mini LED", /qd[ -]?mini ?-?led|qd[ -]mini/], ["Mini LED", /mini ?-?led/], ["Micro RGB", /micro ?rgb/], ["Microled", /micro ?led/], ["OLED", /\boled/], ["ULED", /\buled/], ["QLED", /\bqled/], ["NanoCell", /\bnano/], ["Crystal", /\bcrystal/]];
+  const DETALLES_TV = [["The Frame", /the frame/], ["Serif", /\bserif\b/], ["Albirroja", /albirroja/], ["Slim", /\bslim\b/], ["Edge", /\bedge(less)?\b/], ["Portátil", /portatil/], ["Reacondicionado", /reacondicionad/], ["con soundbar", /\bsound ?bar|barra de sonido/], ["120 Hz", /\b120 ?hz/], ["144 Hz", /\b144 ?hz/]];
+  const NO_MODELO_TV = /^(\d+|hdr\d*\+?|\d+k|\d+hz|\d+plg|\d+v|\d+(mp|w|gb|nits|bit|core|da|hdmi|usb|cm)|isdb\w*|hdmi\d*|usb\d*|full|uhd|fhd|hd|tv|led\d*|qled|oled|uled|wifi\d*|web ?os\d*|whaleos\d*|vidaa\d*|android\d*|bt\d*|\d+x\d+p?|\d+p)$/;
+  function visible(g) {
+    const m = g.categoria === "televisores" && /^TV (.*?) ?(\d{2,3})?" ?(.*)$/.exec(g.nombre);
+    if (!m) return g.nombre;
+    const titulos = g.ofertas.map((o) => sinAcentos(o.titulo)), hay = (re) => titulos.some((t) => re.test(t));
+    if (/\b(receptor|sofa|combo|bancada|panel|home|proyector)\b/.test(titulos[0]) && !/\bled\b/.test(titulos[0])) return g.nombre; // no es una tele
+    const suya = MARCAS_TV.find(([, re]) => re.test(sinAcentos(m[1])) || ((!m[1] || /^(google|roku)$/i.test(m[1])) && hay(re)));
+    const marca = suya ? suya[0] : m[1], cabeza = ["TV", marca, m[2] ? m[2] + '"' : ""].filter(Boolean).join(" ");
+    if (/ Google$|^4K$/.test(m[3])) return g.nombre; // los del catálogo ya están bien
+    if (/^[A-Z0-9]{6,}$/.test(m[3])) return `${cabeza} ${m[3]}`; // ya dice el código de modelo
+    const codigo = m[3].replace(/\.(?=\s|$)/g, "").split(" ").filter((w) => /\d/.test(w) && /[a-z]/i.test(w) && !NO_MODELO_TV.test(w.toLowerCase())).sort((a, b) => b.length - a.length)[0];
+    const calidad = hay(/\b8k\b/) ? "8K" : hay(/\b4k|\buhd\b|ultra ?hd/) ? "4K" : hay(/\bfhd\b|full ?hd/) ? "Full HD" : hay(/\bhd\b(?! ?play)/) ? "HD" : "";
+    const linea = (LINEAS_TV.find(([, re]) => hay(re)) || [""])[0], mas = DETALLES_TV.filter(([, re]) => re.test(sinAcentos(m[3]))).map(([n]) => n);
+    return [cabeza, linea, calidad, ...mas, codigo ? codigo.toUpperCase() : ""].filter(Boolean).join(" ");
+  }
+
   async function armarProductos(filas, unica = false) {
     const grupos = new Map();
     for (const r of filas) {
@@ -133,9 +155,12 @@
       const delatan = new Set(g.ofertas.filter((o) => o.contado <= g.desde || delataCuota(o)).map((o) => o.imagen));
       g.fotos = [...new Set(g.ofertas.filter((o) => o.contado > g.desde && o.imagen && !delatan.has(o.imagen)).map((o) => o.imagen))];
       g.imagen = g.fotos[0] || "";
+      // Con registro ya no hay nada que tapar: sirve la foto de cualquier tienda.
+      g.imagenReg = g.imagen || (g.ofertas.find((o) => o.imagen) || {}).imagen || "";
+      g.visible = visible(g);
       g.ahorro = g.peorContado.contado - g.mejorContado.contado;
       g.ahorroPct = g.peorContado.contado ? g.ahorro / g.peorContado.contado : 0;
-      g.texto = sinAcentos([g.nombre, nombreViejo(g.nombre), CATEGORIAS[g.categoria] || g.categoria, ...g.ofertas.map((o) => o.titulo + " " + o.tiendaNombre)].join(" "));
+      g.texto = sinAcentos([g.nombre, g.visible, nombreViejo(g.nombre), CATEGORIAS[g.categoria] || g.categoria, ...g.ofertas.map((o) => o.titulo + " " + o.tiendaNombre)].join(" "));
       prods.push(g);
     }
     return prods;
@@ -226,5 +251,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { version: "ded82a88", cargar, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { version: "10596339", cargar, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();

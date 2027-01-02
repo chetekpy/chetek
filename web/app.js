@@ -8,7 +8,7 @@
       const doc = new DOMParser().parseFromString(await (await fetch("/index.html")).text(), "text/html"), de = (id) => doc.getElementById(id);
       if (!de("caso")) throw new Error("sin portada");
       const viejo = document.querySelector('link[href$="estilo.css"]');
-      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=ded82a88" });
+      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=10596339" });
       await new Promise((listo) => { css.onload = css.onerror = listo; document.head.append(css); });
       if (viejo) viejo.remove();
       const barra = document.createElement("div"), main = document.createElement("main"), hero = de("hero");
@@ -21,9 +21,9 @@
     } catch { return; } // queda la página vieja, con su precio y sus enlaces
   }
   // El navegador guarda los archivos 4 horas: en una página p/<slug>/ hecha antes puede venir un datos.js viejo.
-  const VERSION = "ded82a88"; // la pone herramientas/version_web.py
+  const VERSION = "10596339"; // la pone herramientas/version_web.py
   if (!window.ChetekDatos || ChetekDatos.version !== VERSION) await new Promise((listo) => {
-    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=ded82a88", onload: listo, onerror: listo }));
+    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=10596339", onload: listo, onerror: listo }));
   });
   const D = window.ChetekDatos, CFG = window.CHETEK || {};
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -225,22 +225,27 @@
     return n === 1 ? "Olfita lo encontró en una sola tienda. Esta es la prueba."
       : `Ya chequeaste ${n} tiendas. ${p.conStock ? "" : "Por ahora ninguna lo tiene en stock. "}Estas son las pruebas.`;
   }
+  // Sin registro, la foto de la tienda más barata la delataría (datos.js): si no hay otra, va el dibujo de la categoría.
+  // Con registro sirve cualquiera (1/1/2027: antes, lo de una sola tienda salía siempre sin foto).
+  const foto = (p) => (registrado() ? p.imagenReg : p.imagen);
+  const dibujo = (p) => `/img/cat/${p.categoria}.svg`;
   function cabeza(p) {
     const cerrado = seVe(p) && (p.conStock || CHEQUEADO);
-    $("nombre").innerHTML = `<span class="sobre">${esc(p.nombre)}, ${cerrado && fechaPrecios ? `precios del ${D.fechaLinda(fechaPrecios)}` : enTiendas(p)}</span> ` + (
+    $("nombre").innerHTML = `<span class="sobre">${esc(p.visible)}, ${cerrado && fechaPrecios ? `precios del ${D.fechaLinda(fechaPrecios)}` : enTiendas(p)}</span> ` + (
       cerrado ? cierre(p)
       : p.unica ? "Por ahora lo encontramos en una sola tienda"
       : !p.conStock ? "Por ahora no hay stock en ninguna tienda"
       : p.ahorro > 0 ? `${mismo(p)}, <span class="nb">${D.gs(p.ahorro)}</span> de diferencia al contado`
       : `${mismo(p)}, el mismo precio al contado`);
     const f = $("foto");
-    f.hidden = !p.imagen; f.alt = p.imagen ? p.nombre : "";
-    if (f.getAttribute("src") === (p.imagen || null)) return;
+    const src = foto(p);
+    f.hidden = !src; f.alt = src ? p.visible : "";
+    if (f.getAttribute("src") === (src || null)) return;
     // La foto anterior sigue a la vista hasta que llega la nueva: se esconde (dejando su lugar) para que no quede con otro nombre.
     f.style.visibility = "hidden";
     f.onload = () => { f.style.visibility = ""; };
     f.onerror = () => { f.hidden = true; };
-    if (p.imagen) f.src = p.imagen; else f.removeAttribute("src");
+    if (src) f.src = src; else f.removeAttribute("src");
   }
 
   // Sin registro no se ve la tienda ni el contado. Dos excepciones de siempre: quien llega de un anuncio ve la tienda de
@@ -328,7 +333,7 @@
   // Ventas de Electroban: el enlace de esa tienda abre su WhatsApp con el producto escrito y, si eligió cuotas, el plazo.
   // Si la lista no llega, el producto no está o está agotado, queda el enlace de siempre. El orden de las tiendas no cambia.
   let VENTAS = null;
-  if (CFG.ELECTROBAN_WSP) import("/electroban.js?v=ded82a88").then((m) => { VENTAS = m; dibujar(); }).catch(() => {});
+  if (CFG.ELECTROBAN_WSP) import("/electroban.js?v=10596339").then((m) => { VENTAS = m; dibujar(); }).catch(() => {});
   function aDonde(p, o) {
     const v = VENTAS && !o.sinStock && VENTAS.deVentas(o.url);
     return v ? VENTAS.chat(CFG.ELECTROBAN_WSP, v, eligio(p) === "cuotas" && !o.conTarjeta && nCuotas(o)) : o.url;
@@ -349,7 +354,7 @@
   const eligio = (p) => ELEGIDO.get(p.id) || DESTAPADOS.get(p.nombre) || undefined;
   const deAnuncio = (p) => DESDE_ANUNCIO && p === FIJO && !!p.cuotaGancho;
   const sePregunta = (p) => p.conStock && !!p.cuotaGancho && !deAnuncio(p);
-  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=ded82a88").then((m) => (CASO = m)).catch(() => (trayendo = null)));
+  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=10596339").then((m) => (CASO = m)).catch(() => (trayendo = null)));
   function abrirCaso(p, directo, corta) {
     return !!CASO && CASO.abrir({
       p, directo, corta, fecha: fechaPrecios ? D.fechaLinda(fechaPrecios) : "", enlace: (CFG.SITIO_URL || location.origin) + enlace(p, "caso"),
@@ -461,7 +466,7 @@
   // Compartir por WhatsApp: la cuota a la vista pero no la tienda, y ?ref=whatsapp para contar cuántas personas trae.
   function mensaje(p) {
     const precio = !p.unica && p.cuotaGancho ? `: ${p.cuotaGancho.n} cuotas de ${D.gs(p.cuotaGancho.monto)}` : "";
-    return `Mirá lo que encontré en Chetek 👀 ${p.nombre}${precio}. Compara las tiendas y te dice en cuál está más barato, gratis: ${location.origin}${enlace(p, "whatsapp")}`;
+    return `Mirá lo que encontré en Chetek 👀 ${p.visible}${precio}. Compara las tiendas y te dice en cuál está más barato, gratis: ${location.origin}${enlace(p, "whatsapp")}`;
   }
 
   // El texto fijo de p/<slug>/ lo escribe herramientas/paginas_producto.py (texto_fijo): si cambia uno, cambiar el otro.
@@ -469,7 +474,7 @@
     const n = p.ofertas.length, k = p.nConStock, entre = k < n ? ` entre ${k} de ellas` : "";
     const donde = n === 1 ? "por ahora lo encontramos en una sola tienda de Paraguay." : `comparamos su precio en ${n} tiendas de Paraguay.`;
     const dif = n === 1 ? "" : !k ? " Por ahora ninguna lo tiene en stock." : k === 1 ? "" : p.ahorro > 0 ? ` Al contado hay ${D.gs(p.ahorro)} de diferencia${entre}.` : ` Al contado cuesta lo mismo${entre}.`;
-    return `${p.nombre}: ${donde}${dif}${fechaPrecios ? ` Precios del ${D.fechaLinda(fechaPrecios)}, confirmá siempre en la tienda.` : ""}`;
+    return `${p.visible}: ${donde}${dif}${fechaPrecios ? ` Precios del ${D.fechaLinda(fechaPrecios)}, confirmá siempre en la tienda.` : ""}`;
   }
 
   function dibujar() {
@@ -541,13 +546,13 @@
       : modo === "cuota" && g && (VISTO || FILTROS.cuota(p, registrado()) != null) ? `Cuota más baja<em>${D.gs(g.monto)}</em>${g.n} cuotas, ${enTiendas(p)}`
       : p.unica ? "En una sola tienda" : p.ahorro > 0 ? `${entreCuales(p)} hay<em>${D.gs(p.ahorro)}</em>de diferencia al contado`
       : g ? `Cuota más baja<em>${D.gs(g.monto)}</em>${enTiendas(p)}` : enTiendas(p);
-    return `<a class="tag" href="${esc(enlace(p, VISTO ? origen : ""))}" data-id="${esc(p.id)}">${p.imagen ? `<img src="${esc(p.imagen)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<b>${esc(p.nombre)}</b><span>${txt}</span></a>`;
+    return `<a class="tag" href="${esc(enlace(p, VISTO ? origen : ""))}" data-id="${esc(p.id)}"><img src="${esc(foto(p) || dibujo(p))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${dibujo(p)}'"><b>${esc(p.visible)}</b><span>${txt}</span></a>`;
   }
   // Filtros y orden (1/1/2027): filtros.js, que se trae al abrir una categoría o una búsqueda. Si no llega, la lista sale como
   // siempre. F: lo elegido; va en la dirección, para volver atrás y compartir.
   let FILTROS = null, trayendoFiltros = null, F = {}, barraHecha = "";
   const deLaDireccion = (d) => Object.fromEntries(["tipo", "marca", "tam", "precio", "varias", "orden"].map((k) => [k, d.get(k) || ""]).filter(([, v]) => v));
-  const traerFiltros = () => (trayendoFiltros = trayendoFiltros || import("/filtros.js?v=ded82a88").then((m) => { FILTROS = m; grilla(); }).catch(() => (trayendoFiltros = null)));
+  const traerFiltros = () => (trayendoFiltros = trayendoFiltros || import("/filtros.js?v=10596339").then((m) => { FILTROS = m; grilla(); }).catch(() => (trayendoFiltros = null)));
   let alRegistrarse = null; // el contado que se quiso usar sin registro: se aplica apenas se registra
   function cambiarFiltro(k, v) {
     if (v === FILTROS.CANDADO) {
@@ -616,7 +621,7 @@
     s.hidden = !texto || !PRODS.length;
     if (s.hidden) return;
     const l = encontrar(texto, "");
-    s.innerHTML = l.slice(0, SUGERENCIAS).map((p) => `<a href="${esc(enlace(p))}" data-id="${esc(p.id)}">${esc(p.nombre)}<small>${enTiendas(p)}</small></a>`).join("")
+    s.innerHTML = l.slice(0, SUGERENCIAS).map((p) => `<a href="${esc(enlace(p))}" data-id="${esc(p.id)}">${esc(p.visible)}<small>${enTiendas(p)}</small></a>`).join("")
       + (l.length > SUGERENCIAS ? `<a class="todos" href="/?q=${encodeURIComponent(texto)}" data-todos>Ver los ${l.length} resultados</a>` : "")
       + (l.length ? "" : `<p>${faltanUnicas ? "Lupi está buscando en más productos..." : "No encontramos ese producto todavía. Probá con otra palabra, por ejemplo solo la marca."}</p>`);
   }
