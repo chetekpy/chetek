@@ -213,7 +213,7 @@ def test_tupi_recorre_paginas():
 
     c = Falso()
     os_ = list(tupi.recolectar(c, "tupi", "https://www.tupi.com.py", ["celulares"]))
-    assert len(c.pedidos) == 2 and len(os_) == 2
+    assert len([p for p in c.pedidos if "categorias=443" in p and "page" not in p]) == 1 and len(os_) == 2
 
 
 def test_tupi_no_corta_en_100_paginas(monkeypatch, capsys):
@@ -230,11 +230,11 @@ def test_tupi_no_corta_en_100_paginas(monkeypatch, capsys):
                     "next_data_url": f"https://www.tupi.com.py/buscar_paginacion_v4.php?page={self.n + 1}"}
 
     c = Falso(150)
-    list(tupi.recolectar_sitio(c, "tupi", "https://www.tupi.com.py", ["celulares"]))
+    list(tupi.recolectar_sitio(c, "tupi", "https://www.tupi.com.py", ["sommiers"]))
     assert c.n == 150 and "AVISO" not in capsys.readouterr().out
     monkeypatch.setattr(tupi, "MAX_PAGINAS", 5)
     c = Falso(150)
-    list(tupi.recolectar_sitio(c, "tupi", "https://www.tupi.com.py", ["celulares"]))
+    list(tupi.recolectar_sitio(c, "tupi", "https://www.tupi.com.py", ["sommiers"]))
     assert c.n == 5 and "quedaron productos sin leer" in capsys.readouterr().out
 
 
@@ -1281,3 +1281,21 @@ def test_ollas_y_cubiertos_no_son_muebles():
     assert detectar_categoria("JGO. ASADO TRAMONTINA 12 PZAS. 21199/703", None) != "muebles"
     assert detectar_categoria("JGO OLLAS TRAMONTINA PARIS 5PZ T285991", None) != "muebles"
     assert detectar_categoria("JGO. COMEDOR HENN 6 SILLAS", None) == "muebles"
+
+
+def test_tupi_suma_con_el_buscador_lo_que_no_esta_en_la_seccion():
+    from chetek.collectors import tupi
+    html = (FX / "tupi_listado.html").read_text(encoding="utf-8")
+    heladera = html.replace("232041", "148682").replace("CELULAR APPLE IPHONE 13 PRO 128GB 5G GRAFITO CPO REACONDICIONADO LL/A2483", "HELADERA FRIGOBAR JAM 76L DF1-09N")
+    pedidas = []
+
+    class Falso:
+        def get_json(self, url):
+            pedidas.append(url)
+            if "tipo=categoria" in url:
+                return {"hay_mas": False, "response": ""}
+            return {"hay_mas": True, "response": heladera if "page=2" not in url else html,  # en la 2 ya no hay heladeras: corta
+                    "next_data_url": url.split("&page")[0] + f"&page={2 if 'page' not in url else 3}"}
+    os_ = list(tupi.recolectar_sitio(Falso(), "tupi", "https://www.tupi.com.py", ["heladeras"]))
+    assert [(o.sku_tienda, o.categoria_tienda) for o in os_] == [("148682", "heladeras")]
+    assert len(pedidas) == 3 and "tipo=busqueda&query=heladera" in pedidas[1]
