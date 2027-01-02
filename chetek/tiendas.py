@@ -72,7 +72,6 @@ TIENDAS = {
     "tioiphonero": {"nombre": "Tío Iphonero", "base": "https://tioiphonero.com.py", "recolector": woocommerce.recolectar},
     "megared": {"nombre": "Megared", "base": "https://www.megared.com.py", "recolector": porta.recolectar_api},
     "hometienda": {"nombre": "Home Tienda", "base": "https://www.hometienda.com.py", "recolector": fichas.recolectar},
-    "aumento": {"nombre": "Aumento", "base": "https://www.aumentosa.com", "recolector": fichas.recolectar},
     "ibitec": {"nombre": "Ibitec", "base": "https://ibitec.com.py", "recolector": woocommerce.recolectar},
     "rincon": {"nombre": "Rincón", "base": "https://rincon.com.py", "recolector": woocommerce.recolectar},
     "fullhogar": {"nombre": "Full Hogar", "base": "https://fullhogar.com.py", "recolector": woocommerce.recolectar},

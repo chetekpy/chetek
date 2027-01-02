@@ -10,8 +10,8 @@ const TIENDAS = new Set(["f.fcdn.app", "www.hogarfeliz.com.py", "www.electrojet.
   "grandshop.com.py", "personalpy.vteximg.com.br", "tienda2.claro.com.py",
   "media.orbiom.com", "jkeas.com.py", "sauce.com.py", "tioiphonero.com.py", "www.megared.com.py", "www.hometienda.com.py", "ibitec.com.py",
   "rincon.com.py", "fullhogar.com.py", "electromuebles.com.py", "www.innovagame.com.py", "fazzil.com.py", "americashop.com.py", "computex.com.py"]);
-// Depósitos de fotos que usan miles de sitios: solo la carpeta de la tienda (Aumento y La Hora de las Compras)
-const CARPETAS = { "static.wixstatic.com": "/media/e7a1c8_", "f000.backblazeb2.com": "/file/lhc-bucket/" };
+// Depósito de fotos que usan miles de sitios: solo la carpeta de la tienda (La Hora de las Compras)
+const CARPETAS = { "f000.backblazeb2.com": "/file/lhc-bucket/" };
 const enSuCarpeta = (u) => Object.hasOwn(CARPETAS, u.hostname) && u.pathname.startsWith(CARPETAS[u.hostname]);
 const MAXIMO = 4e6; // bytes
 

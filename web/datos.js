@@ -14,7 +14,7 @@
     sanrafael: "Comercial San Rafael", perezramirez: "Pérez Ramírez", grandshop: "GrandShop",
     personal: "Personal", claro: "Claro", tigo: "Tigo",
     misionera: "Misionera", comforthouse: "Comfort House", jk: "JK", casadaniela: "Casa Daniela", sauce: "Sauce",
-    tioiphonero: "Tío Iphonero", megared: "Megared", hometienda: "Home Tienda", aumento: "Aumento", ibitec: "Ibitec",
+    tioiphonero: "Tío Iphonero", megared: "Megared", hometienda: "Home Tienda", ibitec: "Ibitec",
     rincon: "Rincón", fullhogar: "Full Hogar", electromuebles: "Electromuebles", innovagame: "Innovagame", fazzil: "Fazzil",
     syopar: "Syopar", americashop: "America Shop", lahora: "La Hora de las Compras", computex: "Computex",
   };
@@ -268,5 +268,5 @@
     return b.length > 1 ? b.slice(0, -1).join(", ") + " o " + b[b.length - 1] : b[0] || "";
   }
 
-  window.ChetekDatos = { version: "c4c7bdcc", cargar, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
+  window.ChetekDatos = { version: "41ffd3a3", cargar, semaforo, mejoresOfertas, portada, gs, listaO, sinAcentos, fechaLinda, mismoNombre, TIENDAS, CATEGORIAS };
 })();

@@ -34,8 +34,7 @@ const TIENDAS_SALIDAS = ["bristol", "gonzalito", "alex", "electroban", "gonzalez
   "electrostock", "tecnostore", "matalon", "xmarket", "artaza", "essenziale", "unicentro", "piramide",
   "sada", "lemirson", "acuotitas", "mercadodigital", "zulia", "sanrafael", "perezramirez", "grandshop", "tecnoboutique",
   "personal", "claro", "tigo",
-  "misionera", "comforthouse", "jk", "casadaniela", "sauce", "tioiphonero", "megared", "hometienda", "aumento",
-  "ibitec", "rincon", "fullhogar", "electromuebles", "innovagame", "fazzil", "syopar", "americashop", "lahora",
+  "misionera", "comforthouse", "jk", "casadaniela", "sauce", "tioiphonero", "megared", "hometienda", "ibitec", "rincon", "fullhogar", "electromuebles", "innovagame", "fazzil", "syopar", "americashop", "lahora",
   "computex"];
 const CATEGORIAS_SALIDAS = ["celulares", "televisores", "heladeras", "congeladores", "cocinas", "pequenos", "lavarropas", "aires", "motos",
   "sommiers", "muebles", "audio"];

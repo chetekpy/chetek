@@ -1168,7 +1168,7 @@ def test_el_mueble_para_la_tele_no_es_una_tele():
 
 def test_tiendas_de_enero_leen_las_cuotas_de_la_ficha():
     from chetek.collectors.fichas import planes_de_ficha
-    esperado = {"misionera": (1, 12, 122_667), "hometienda": (7, 12, 265_000), "jk": (4, 12, 478_000), "aumento": (2, 12, 20_000),
+    esperado = {"misionera": (1, 12, 122_667), "hometienda": (7, 12, 265_000), "jk": (4, 12, 478_000),
                 "ibitec": (4, 12, 122_000), "rincon": (1, 8, 775_000), "fullhogar": (11, 12, 100_583), "sauce": (9, 12, 481_000),
                 "casadaniela": (2, 12, 175_000), "tioiphonero": (3, 12, 721_000)}
     for t, (cantidad, n, monto) in esperado.items():
@@ -1176,7 +1176,7 @@ def test_tiendas_de_enero_leen_las_cuotas_de_la_ficha():
         assert len(planes) == cantidad and {p.tipo for p in planes} == {"propia"}, t
         assert next(p.monto_cuota for p in planes if p.n_cuotas == n) == monto, t
     # un total menor que el contado es un error de la tienda: no se muestra
-    assert planes_de_ficha((FX / "ficha_aumento.html").read_text(encoding="utf-8"), "aumento", 1_000_000) == []
+    assert planes_de_ficha((FX / "ficha_casadaniela.html").read_text(encoding="utf-8"), "casadaniela", 10_000_000) == []
 
 
 def test_ficha_con_datos_para_buscadores():
@@ -1193,18 +1193,18 @@ def test_ficha_con_datos_para_buscadores():
 
 def test_fichas_lee_solo_productos_de_lo_que_comparamos():
     from chetek.collectors import fichas
-    h = (FX / "ficha_aumento.html").read_text(encoding="utf-8")
-    base, pedidas = "https://www.aumentosa.com", []
+    h = (FX / "ficha_hometienda.html").read_text(encoding="utf-8")
+    base, pedidas = "https://www.hometienda.com.py", []
 
     class Falso:
         def get(self, url):
             pedidas.append(url)
             if url.endswith(".xml"):
-                return "".join(f"<loc>{base}/pagina-del-producto/{s}</loc>" for s in ("batidora-línea-roja", "termo-stanley")) + f"<loc>{base}/blog/batidora</loc>"
+                return "".join(f"<loc>{base}/producto/{s}</loc>" for s in ("heladera-línea-roja", "termo-stanley")) + f"<loc>{base}/blog/batidora</loc>"
             return h
-    o, = fichas.recolectar(Falso(), "aumento", base, ["pequenos"])
-    assert pedidas[1:] == [f"{base}/pagina-del-producto/batidora-l%C3%ADnea-roja"]  # la tilde, codificada
-    assert o.sku_tienda == "batidora-línea-roja" and o.categoria_tienda == "pequenos" and len(o.planes) == 2
+    o, = fichas.recolectar(Falso(), "hometienda", base, ["heladeras"])
+    assert pedidas[1:] == [f"{base}/producto/heladera-l%C3%ADnea-roja"]  # la tilde, codificada
+    assert o.sku_tienda == "heladera-línea-roja" and o.categoria_tienda == "heladeras" and len(o.planes) == 7
 
 
 def test_sauce_e_innovagame_leen_el_listado():
@@ -1236,7 +1236,7 @@ def test_base_para_colchon_no_es_el_sommier_completo():
 
 def test_fotos_de_depositos_compartidos_solo_de_la_tienda():
     js = (FX.parent.parent / "web" / "functions" / "foto.js").read_text(encoding="utf-8")
-    assert '"static.wixstatic.com": "/media/e7a1c8_"' in js and "u.pathname.startsWith(CARPETAS[u.hostname])" in js
+    assert '"f000.backblazeb2.com": "/file/lhc-bucket/"' in js and "u.pathname.startsWith(CARPETAS[u.hostname])" in js
 
 
 def test_accesorios_que_nombran_otro_producto():
@@ -1252,4 +1252,5 @@ def test_precio_imposible_no_entra():
     from chetek.models import Oferta
     assert not precio_creible(Oferta("x", "1", "LAVARROPAS JAM 6KG GRACE F-056B", "u", 15_342))
     assert not precio_creible(Oferta("x", "1", "Antena digital para TV", "u", 55_000, categoria_tienda="televisores"))
+    assert not precio_creible(Oferta("x", "1", "Auricular Shokz OpenDots 2 Bluetooth", "u", 1_461_506_000))
     assert precio_creible(Oferta("x", "1", "LAVARROPAS WANKE SUPER LIS 6 KG", "u", 548_000))

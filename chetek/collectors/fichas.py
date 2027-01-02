@@ -6,7 +6,6 @@ foto salen del JSON-LD; las cuotas, del texto de la ficha (planes_de_ficha, que 
 - Misionera (misionera.com.py): unas 1.040 fichas. Publica una sola cuota (la de 12).
 - Home Tienda (www.hometienda.com.py): robots.txt cierra filtros y paginación, pide 10 segundos entre páginas y ofrece el sitemap.
 - JK (jkeas.com.py): cuotas propias de 2 a 12.
-- Aumento (www.aumentosa.com, Wix): cuotas escritas como texto ("6 cuotas de 720.000gs").
 - La Hora de las Compras (lahoradelascompras.com): solo contado (sus cuotas son con tarjeta y sin monto).
 - America Shop (americashop.com.py, Encarnación): solo contado. Los reacondicionados (SWAP, CPO) y de caja abierta no van.
 - Computex (computex.com.py, Caacupé): solo contado. Su "12 cuotas de" es el contado dividido 12, para todo producto.
@@ -30,7 +29,6 @@ SITEMAPS = {
     "misionera": ("/sitemap.xml", "/productos/"),
     "hometienda": ("/sitemap_products_1.xml", "/producto/"),
     "jk": ("/sitemap.xml", "/producto/"),
-    "aumento": ("/store-products-sitemap.xml", "/pagina-del-producto/"),
     "lahora": ("/sitemap.xml", "/producto/"),
     "americashop": ("/sitemap.xml", "/catalogo/p/"),
     "computex": ("/sitemap.xml", "/productos/"),
@@ -55,7 +53,6 @@ _N_X_MONTO = r"(\d{1,2})\s*x\s*(?:Gs\.?\s*)?(\d{1,3}(?:\.\d{3})+)"
 CUOTAS = {
     "misionera": ("Pagá en cuotas", "Elegí las cuotas", r"(\d{1,2})\s*cuotas de\s*Gs\.\s*([\d.]+)"),
     "hometienda": ('<select name="fees"', "</select>", _N_X_MONTO),
-    "aumento": ("Precio en cuotas", "</ul>", r"(\d{1,2})\s*cuotas\s*de\s*([\d.]+)"),
     "ibitec": ('<select name="cuotas"', "</select>", _N_X_MONTO),
     "fullhogar": ('class="cwc-select"', "</select>", _N_X_MONTO),
     "rincon": ('class="costo-cuotas"', "</div>", _N_X_MONTO),
@@ -142,7 +139,7 @@ def titulo_ficha(titulo: str, tienda: str) -> str:
 def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
     from ..normalize import detectar_categoria
     sitemap, parte = SITEMAPS[tienda]
-    # Wix pone eñes y tildes en la dirección: van codificadas
+    # si la dirección trae eñes o tildes, van codificadas
     urls = [quote(u, safe=":/?=&%") for u in locs(cliente.get(base + sitemap)) if parte in u]
     n, vistos = 0, set()
     for u in filtrar_por_categoria(dict.fromkeys(urls), categorias, lambda u: unquote(u.split(parte, 1)[1]).strip("/")):

@@ -23,9 +23,11 @@ from .tiendas import EXTRA, PROTOTIPO, TIENDAS
 # o un accesorio ("control para TV"). El más barato de verdad ese día: celular 360.000, tele 591.000, lavarropas 548.000.
 PRECIO_MINIMO = {"heladeras": 150_000, "congeladores": 150_000, "lavarropas": 150_000, "televisores": 150_000, "celulares": 60_000}
 
+PRECIO_MAXIMO = 300_000_000  # Nissei publicaba auriculares a 1.461.506.000 (1/1/2027); lo más caro de verdad, un horno industrial, 164 millones
+
 
 def precio_creible(o) -> bool:
-    return o.precio_contado >= PRECIO_MINIMO.get(detectar_categoria(o.titulo, o.categoria_tienda), 0)
+    return o.precio_contado <= PRECIO_MAXIMO and o.precio_contado >= PRECIO_MINIMO.get(detectar_categoria(o.titulo, o.categoria_tienda), 0)
 
 
 def recolectar(args) -> None:
