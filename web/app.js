@@ -8,7 +8,7 @@
       const doc = new DOMParser().parseFromString(await (await fetch("/index.html")).text(), "text/html"), de = (id) => doc.getElementById(id);
       if (!de("caso")) throw new Error("sin portada");
       const viejo = document.querySelector('link[href$="estilo.css"]');
-      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=67d18ba5" });
+      const css = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "/chetek.css?v=4bb89b50" });
       await new Promise((listo) => { css.onload = css.onerror = listo; document.head.append(css); });
       if (viejo) viejo.remove();
       const barra = document.createElement("div"), main = document.createElement("main"), hero = de("hero");
@@ -21,9 +21,9 @@
     } catch { return; } // queda la página vieja, con su precio y sus enlaces
   }
   // El navegador guarda los archivos 4 horas: en una página p/<slug>/ hecha antes puede venir un datos.js viejo.
-  const VERSION = "67d18ba5"; // la pone herramientas/version_web.py
+  const VERSION = "4bb89b50"; // la pone herramientas/version_web.py
   if (!window.ChetekDatos || ChetekDatos.version !== VERSION) await new Promise((listo) => {
-    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=67d18ba5", onload: listo, onerror: listo }));
+    document.head.append(Object.assign(document.createElement("script"), { src: "/datos.js?v=4bb89b50", onload: listo, onerror: listo }));
   });
   const D = window.ChetekDatos, CFG = window.CHETEK || {};
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -438,7 +438,7 @@
   // Ventas de Electroban: el enlace de esa tienda abre su WhatsApp con el producto escrito y, si eligió cuotas, el plazo.
   // Si la lista no llega, el producto no está o está agotado, queda el enlace de siempre. El orden de las tiendas no cambia.
   let VENTAS = null;
-  if (CFG.ELECTROBAN_WSP) import("/electroban.js?v=67d18ba5").then((m) => { VENTAS = m; dibujar(); }).catch(() => {});
+  if (CFG.ELECTROBAN_WSP) import("/electroban.js?v=4bb89b50").then((m) => { VENTAS = m; dibujar(); }).catch(() => {});
   function aDonde(p, o) {
     const v = VENTAS && !o.sinStock && VENTAS.deVentas(o.url);
     return v ? VENTAS.chat(CFG.ELECTROBAN_WSP, v, eligio(p) === "cuotas" && !o.conTarjeta && nCuotas(o)) : o.url;
@@ -453,7 +453,7 @@
   const ELEGIDO = new Map();
   const eligio = (p) => ELEGIDO.get(p.id);
   const deAnuncio = (p) => DESDE_ANUNCIO && !!FIJO && p.id === FIJO.id && p.plazo === FIJO.plazo && !p.unica && !!p.cuotaGancho;
-  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=67d18ba5").then((m) => (CASO = m)).catch(() => (trayendo = null)));
+  const traerCaso = () => (trayendo = trayendo || import("/caso.js?v=4bb89b50").then((m) => (CASO = m)).catch(() => (trayendo = null)));
   function abrirCaso(p, directo) {
     return !!CASO && CASO.abrir({
       p, directo, fecha: fechaPrecios ? D.fechaLinda(fechaPrecios) : "", enlace: (CFG.SITIO_URL || location.origin) + enlace(p, "caso"),
@@ -653,7 +653,7 @@
   // siempre. F: lo elegido; va en la dirección, para volver atrás y compartir.
   let FILTROS = null, trayendoFiltros = null, F = {}, barraHecha = "";
   const deLaDireccion = (d) => Object.fromEntries(["tipo", "marca", "tam", "precio", "varias", "orden"].map((k) => [k, d.get(k) || ""]).filter(([, v]) => v));
-  const traerFiltros = () => (trayendoFiltros = trayendoFiltros || import("/filtros.js?v=67d18ba5").then((m) => { FILTROS = m; grilla(); dibujarParecidos(); }).catch(() => (trayendoFiltros = null)));
+  const traerFiltros = () => (trayendoFiltros = trayendoFiltros || import("/filtros.js?v=4bb89b50").then((m) => { FILTROS = m; grilla(); dibujarParecidos(); }).catch(() => (trayendoFiltros = null)));
   // alRegistrarse: el contado que se quiso usar sin registro: se aplica apenas se registra
   function cambiarFiltro(k, v) {
     if (v === FILTROS.CANDADO) {
@@ -699,7 +699,7 @@
   }
   // "La más barata de cada marca" (1/1/2027): marcas.js, arriba de la lista al elegir un tamaño.
   let MARCAS = null, trayendoMarcas = null, M = {}, marcasDe = "";
-  const traerMarcas = () => (trayendoMarcas = trayendoMarcas || import("/marcas.js?v=67d18ba5").then((m) => { MARCAS = m; grilla(); dibujarParecidos(); }).catch(() => (trayendoMarcas = null)));
+  const traerMarcas = () => (trayendoMarcas = trayendoMarcas || import("/marcas.js?v=4bb89b50").then((m) => { MARCAS = m; grilla(); dibujarParecidos(); }).catch(() => (trayendoMarcas = null)));
   function dibujarMarcas(l) {
     let b = $("marcas");
     if (l && F.tam && !MARCAS) traerMarcas();
@@ -847,7 +847,7 @@
 
   // ---- registro ---- (registro.js: el formulario, WhatsApp y entrar con el correo). Se trae de antemano, con la página ya quieta.
   let REG = null, trayendoReg = null, alRegistrarse = null;
-  const traerReg = () => (trayendoReg = trayendoReg || import("/registro.js?v=67d18ba5").then((m) => (REG = m.iniciar({
+  const traerReg = () => (trayendoReg = trayendoReg || import("/registro.js?v=4bb89b50").then((m) => (REG = m.iniciar({
     CFG, origen, contarPaso, viejo: () => guardado().cel || "", cerrado: () => { pendiente = null; alRegistrarse = null; },
     ruta: () => (pendiente ? enlace(pendiente) : location.pathname + location.search),
     entro: (s, nombre) => entrar(s, nombre),
