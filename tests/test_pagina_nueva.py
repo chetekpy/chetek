@@ -86,7 +86,7 @@ def test_la_espera_es_solo_para_quien_pide_y_dice_la_verdad():
 def test_la_pregunta_no_recomienda_no_da_pistas_y_no_se_guarda():
     html = (WEB / "index.html").read_text(encoding="utf-8")
     assert re.findall(r'<button class="bt" type="button" data-como="(\w+)">', html) == ["cuotas", "contado"]
-    assert "const sePregunta = (p) => p.conStock && !!p.cuotaGancho && !deAnuncio(p);" in APP  # no mira si gana la misma tienda
+    assert "const sePregunta = (p) => p.conStock && !p.unica && !!p.cuotaGancho && !deAnuncio(p);" in APP  # no mira si gana la misma tienda
     enviado = APP[APP.index("const datos = new URLSearchParams"):APP.index("try {", APP.index("const datos = new URLSearchParams"))]
     assert "ELEGIDO" not in enviado and "ELEGIDO" not in _funcion("anotarVista") and "ELEGIDO" not in _funcion("contarPaso")
 

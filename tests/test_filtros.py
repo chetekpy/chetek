@@ -77,13 +77,14 @@ def test_filtra_y_cuenta():
     assert correr(l, varias="1")["lista"] == [p["nombre"] for p in l[:3]]
 
 
-def test_lo_de_una_sola_tienda_no_da_pistas_de_su_precio():
+def test_lo_de_una_sola_tienda_entra_con_su_cuota():
+    # Stefan, 2/1/2027: se tapa la tienda, no la cuota.
     l = [prod("TV A", cuota=300000), prod("TV B", cuota=90000, unica=True), prod("TV C", cuota=100000), prod("TV D", cuota=10, unica=True)]
-    assert correr(l, orden="barato")["lista"] == ["TV C", "TV A", "TV B", "TV D"]
+    assert correr(l, orden="barato")["lista"] == ["TV D", "TV B", "TV C", "TV A"]
     assert correr(l, orden="caro")["lista"] == ["TV A", "TV C", "TV B", "TV D"]
     r = correr(l, precio="c100000")
-    assert r["lista"] == ["TV C"]
-    assert {o["clave"]: o["n"] for o in r["opciones"]["precio"]} == {"c100000": 1, "c300000": 2}
+    assert r["lista"] == ["TV B", "TV C", "TV D"]
+    assert {o["clave"]: o["n"] for o in r["opciones"]["precio"]} == {"c50000": 1, "c100000": 3, "c300000": 4}
 
 
 def test_no_usa_la_tienda():
