@@ -60,6 +60,7 @@ def test_donde_queda_la_pagina(navegador, tamano, desde, como):
     if desde == "abajo":
         pg.evaluate("scrollTo(0, document.documentElement.scrollHeight)")
     pg.evaluate("s => document.querySelector(s).click()", boton)
+    pg.click("#alta")
     pg.fill("[name=nombre]", "Prueba Local")
     pg.fill("#form [name=correo]", "prueba@ejemplo.com")
     pg.fill("[name=celular]", "0981123456")
@@ -102,6 +103,7 @@ def test_con_registro_no_hay_nada_tapado(navegador):
     ir("Samsung A17")
     assert tapado() and "1.000.000" not in pg.inner_html("#caso")
     pg.click("#ver")
+    pg.click("#alta")
     pg.fill("[name=nombre]", "Prueba Local")
     pg.fill("#form [name=correo]", "prueba@ejemplo.com")
     pg.fill("[name=celular]", "0981123456")
