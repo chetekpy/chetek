@@ -387,7 +387,7 @@ a.olf[hidden]{display:none}
 .tabla .aparte td{padding:22px 0 8px;border-bottom:3px solid var(--tinta)}.tabla .aparte b{font-weight:900;font-size:17px}.tabla .aparte td small{max-width:none}
 @media(max-width:374px){#caso .cj.b strong{font-size:28px}.luces{padding:12px}.luces li{grid-template-columns:104px 1fr;gap:4px}.luces .cartel{font-size:18px;padding:3px 7px}.luces .cartel.bueno{font-size:22px}}
 @media(min-width:760px){.luces{max-width:470px}}
-/* La más barata de cada marca (muestra, 1/1/2027) */
+/* La más barata de cada marca (1/1/2027) */
 .marcas{margin-top:20px;padding:18px 16px 16px;border:3px solid var(--tinta);border-radius:18px;background:#fff}
 .marcas[hidden]{display:none}
 .marcas h3{margin:0;font-size:21px;font-weight:900;line-height:1.15}
