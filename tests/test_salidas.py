@@ -1,4 +1,5 @@
 """Toques al enlace de cada tienda (23/12/2026): qué manda la página, qué acepta la planilla y el resumen."""
+import hashlib
 import json
 import re
 import shutil
@@ -16,6 +17,7 @@ from chetek.report import CATEGORIAS  # noqa: E402
 from chetek.tiendas import TIENDAS  # noqa: E402
 
 GS = (RAIZ / "registro" / "apps-script.gs").read_text(encoding="utf-8")
+GS = re.sub(r'HUELLA_CLAVE = "\w+"', f'HUELLA_CLAVE = "{hashlib.sha256(b"clave-prueba").hexdigest()}"', GS)  # la clave de las pruebas
 PLANILLA = """
 const vm = require("vm"), fs = require("fs"), { gs, pedidos } = JSON.parse(fs.readFileSync(0, "utf8"));
 const hojas = {};
@@ -26,8 +28,7 @@ const hoja = () => { const f = []; return { f, getLastRow: () => f.length, appen
     setValues: (v) => v.forEach((x, k) => { f[i - 1 + k] = [...x]; }) } }; };
 const libro = { getSheetByName: (n) => hojas[n], insertSheet: (n) => (hojas[n] = hoja()), getNumSheets: () => 1 };
 const c = { SpreadsheetApp: { openById: () => libro, flush() {} }, LockService: { getScriptLock: () => ({ tryLock: () => true, waitLock() {}, releaseLock() {} }) },
-  PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => (k === "CLAVE_REGISTRO" ? "clave-prueba" : null) }) },
-  Utilities: { formatDate: () => "2027-01-05" }, ContentService: { MimeType: {}, createTextOutput: (t) => ({ setMimeType: () => t }) } };
+  Utilities: { formatDate: () => "2027-01-05", DigestAlgorithm: {}, computeDigest: (_, t) => [...new Int8Array(require("crypto").createHash("sha256").update(t).digest())] }, ContentService: { MimeType: {}, createTextOutput: (t) => ({ setMimeType: () => t }) } };
 vm.createContext(c); vm.runInContext(gs, c);
 const estados = pedidos.map((parameter) => JSON.parse(c.doPost({ parameter })).estado);
 console.log(JSON.stringify({ estados, hojas: Object.fromEntries(Object.entries(hojas).map(([k, h]) => [k, h.f])) }));

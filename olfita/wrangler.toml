@@ -1,5 +1,5 @@
 # "Escribile a Olfita" en Cloudflare, plan GRATIS (no pasar al pago: decisión del 21/12/2026).
-# Claves (nunca acá, el repositorio es público): META_TOKEN, META_APP_SECRET, META_VERIFICACION y CLAVE_REGISTRO (la misma que en la planilla), con `wrangler secret put`.
+# Claves (nunca acá, el repositorio es público): META_TOKEN, META_APP_SECRET, META_VERIFICACION y CLAVE_REGISTRO (la planilla tiene solo su huella), con `wrangler secret put`.
 name = "olfita"
 main = "src/index.js"
 compatibility_date = "2026-12-01"

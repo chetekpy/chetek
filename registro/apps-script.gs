@@ -16,7 +16,10 @@ const COLUMNAS = ["Fecha", "Nombre", "Celular", "WhatsApp", "Quiere alertas", "A
 // columna, después del ID (el ID tiene que seguir en COLUMNAS.length): así no entra en el resumen que lee el agente de redes.
 const COLUMNA_USUARIO = COLUMNAS.length + 1;
 // "Sí" cuando la persona mandó a Olfita el mensaje del registro desde ese mismo número (2/1/2027). Lo dice solo el programa de
-// Olfita, que trae la clave guardada en las propiedades de este script (CLAVE_REGISTRO). Las demás filas quedan vacías.
+// Olfita, que trae una clave al azar (secreto CLAVE_REGISTRO en Cloudflare). Acá va solo su huella SHA-256: sirve para reconocerla
+// y no para averiguarla, así que no hay ningún secreto en este archivo. Las demás filas quedan vacías.
+const HUELLA_CLAVE = "FALTA";
+const huella = (t) => Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, t).map((b) => ((b + 256) % 256).toString(16).padStart(2, "0")).join("");
 const COLUMNA_CONFIRMADO = COLUMNAS.length + 2;
 // Cuántas personas llegan a cada paso, por día y por origen. Sin datos personales.
 const HOJA_PASOS = "Embudo";
@@ -66,7 +69,7 @@ function doPost(e) {
   if (p.tipo === "interes") return contarInteres(p);
   if (p.web || !/^5959\d{8}$/.test(cel) || p.acepto !== "si") return respuesta("ignorado");
   const id = texto(p.id, 40);
-  const confirmado = !!p.clave && p.clave === PropertiesService.getScriptProperties().getProperty("CLAVE_REGISTRO");
+  const confirmado = !!p.clave && huella(String(p.clave)) === HUELLA_CLAVE;
   const correo = confirmado ? texto(p.correo, 120) : correoGoogle(p.gtoken);
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);

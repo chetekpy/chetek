@@ -45,4 +45,4 @@ La lista (código, nombre y qué productos nuestros son) está en `web/electroba
 Con `SOLO_REGISTRO = "si"`, Olfita no da precios: contesta con el enlace al producto o a la página, y lo mismo no se repite en una hora. BAJA y "borrar mis datos" siguen andando.
 Para verlo entero sin internet: `node olfita/pruebas/local.mjs` (WhatsApp y planilla de mentira). Pruebas: `pruebas/registro.test.mjs`.
 
-Para publicarlo, en este orden: 1) en la planilla, propiedad del script `CLAVE_REGISTRO` y versión nueva; 2) tablas nuevas de `esquema.sql` y la misma clave con `wrangler secret put`; 3) fecha en `web/privacidad.html` (dice `FECHA_DE_PUBLICACION`); 4) desplegar con `POLITICA` v17 y `SOLO_REGISTRO = "si"`, y publicar la página en el mismo rato.
+Para publicarlo, en este orden: 1) versión nueva del script de la planilla, con la huella SHA-256 de la clave en `HUELLA_CLAVE`; 2) tablas nuevas de `esquema.sql` y la clave `CLAVE_REGISTRO` con `wrangler secret put`; 3) fecha en `web/privacidad.html` (dice `FECHA_DE_PUBLICACION`); 4) desplegar con `POLITICA` v17 y `SOLO_REGISTRO = "si"`, y publicar la página en el mismo rato.
