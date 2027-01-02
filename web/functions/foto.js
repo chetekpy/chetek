@@ -7,14 +7,19 @@ const TIENDAS = new Set(["f.fcdn.app", "www.hogarfeliz.com.py", "www.electrojet.
   "bigcenter.com.py", "electromax.com.py", "www.koala.com.py", "resource.megaeletronicos.com",
   "electrostock.com.py", "tecnostore.com.py", "www.matalon.com.py", "www.essenziale.com.py", "ngosaeca.com.py", "api.ngosaeca.com.py", "rga.com.py", "pyunicentroprod.vteximg.com.br", "piramide.com.py",
   "sada.com.py", "www.lemirson.com", "www.acuotitas.com.py", "cdn.mercadodigital.com.py", "zuliasa.com.py", "imagenes.comercialsanrafael.com.py",
-  "grandshop.com.py", "personalpy.vteximg.com.br", "tienda2.claro.com.py"]);
+  "grandshop.com.py", "personalpy.vteximg.com.br", "tienda2.claro.com.py",
+  "media.orbiom.com", "jkeas.com.py", "sauce.com.py", "tioiphonero.com.py", "www.megared.com.py", "www.hometienda.com.py", "ibitec.com.py",
+  "rincon.com.py", "fullhogar.com.py", "electromuebles.com.py", "www.innovagame.com.py", "fazzil.com.py", "americashop.com.py", "computex.com.py"]);
+// Depósito de fotos que usan miles de sitios: solo la carpeta de la tienda (La Hora de las Compras)
+const CARPETAS = { "f000.backblazeb2.com": "/file/lhc-bucket/" };
+const enSuCarpeta = (u) => Object.hasOwn(CARPETAS, u.hostname) && u.pathname.startsWith(CARPETAS[u.hostname]);
 const MAXIMO = 4e6; // bytes
 
 export async function onRequestGet({ request }) {
   const no = (estado) => new Response("", { status: estado });
   let u;
   try { u = new URL(new URL(request.url).searchParams.get("u")); } catch { return no(400); }
-  if (u.protocol !== "https:" || u.port || u.username || !TIENDAS.has(u.hostname)) return no(403);
+  if (u.protocol !== "https:" || u.port || u.username || (!TIENDAS.has(u.hostname) && !enSuCarpeta(u))) return no(403);
   let r;
   try { r = await fetch(u, { headers: { Accept: "image/*" }, redirect: "manual", cf: { cacheEverything: true, cacheTtl: 86400 } }); } catch { return no(502); }
   const tipo = (r.headers.get("content-type") || "").split(";")[0];

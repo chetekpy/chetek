@@ -22,6 +22,7 @@ from typing import Iterator
 
 from ..models import Oferta, PlanCuotas
 from .base import a_entero
+from .fichas import con_cuotas
 
 COLECCIONES = {"celulares": ["smartphones-1"], "televisores": ["televisores"], "heladeras": ["heladeras"],
                "congeladores": ["congeladores", "freezer"],  # 16/12/2026
@@ -71,7 +72,8 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
         yield from recolectar_por_nombre(cliente, tienda, base, categorias, limite)
         return
     if tienda in CATALOGO_COMPLETO:
-        yield from recolectar_catalogo(cliente, tienda, base, categorias, limite)
+        ofertas = recolectar_catalogo(cliente, tienda, base, categorias, limite)
+        yield from con_cuotas(cliente, ofertas) if tienda == "casadaniela" else ofertas
         return
     n = 0
     for cat in categorias:
@@ -107,7 +109,8 @@ def recolectar(cliente, tienda: str, base: str, categorias, limite: int | None =
 
 
 # Tiendas chicas con catálogo entero en /products.json: {tienda: marca propia}
-CATALOGO_COMPLETO = {"gohome": "Go Home"}
+# Casa Daniela y Syopar (2/1/2027) venden muchas marcas y ponen el nombre de la tienda como marca: queda vacía y sale del nombre.
+CATALOGO_COMPLETO = {"gohome": "Go Home", "casadaniela": None, "syopar": None}
 
 
 def recolectar_catalogo(cliente, tienda: str, base: str, categorias, limite: int | None = None) -> Iterator[Oferta]:
@@ -121,8 +124,8 @@ def recolectar_catalogo(cliente, tienda: str, base: str, categorias, limite: int
             if p.get("id") in vistos:
                 continue
             vistos.add(p.get("id"))
-            cat = detectar_categoria(p.get("title", ""), p.get("product_type"))
-            if cat not in categorias:
+            cat = detectar_categoria(p.get("title", ""), p.get("product_type") if tienda == "gohome" else None)
+            if cat not in categorias or NO_NUEVO_RE.search(p.get("title", "")):
                 continue
             o = producto_a_oferta(p, tienda, base, cat)
             if not o:

@@ -1164,3 +1164,97 @@ def test_el_mueble_para_la_tele_no_es_una_tele():
         assert detectar_categoria(t, None) == "muebles", t
     for t, n in (('TV TCL 115" SMART QD MINI LED 4K UHD GOOGLE TV 115C7K', 115), ("TV HISENSE 110 110UX", 110), ("TV Smart Panel LED 43 pulgadas", 43)):
         assert detectar_categoria(t, None) == "televisores" and _pulgadas(limpiar(t)) == n, t
+
+
+def test_tiendas_de_enero_leen_las_cuotas_de_la_ficha():
+    from chetek.collectors.fichas import planes_de_ficha
+    esperado = {"misionera": (1, 12, 122_667), "hometienda": (7, 12, 265_000), "jk": (4, 12, 478_000),
+                "ibitec": (4, 12, 122_000), "rincon": (1, 8, 775_000), "fullhogar": (11, 12, 100_583), "sauce": (9, 12, 481_000),
+                "casadaniela": (2, 12, 175_000), "tioiphonero": (3, 12, 721_000)}
+    for t, (cantidad, n, monto) in esperado.items():
+        planes = planes_de_ficha((FX / f"ficha_{t}.html").read_text(encoding="utf-8"), t, 100_000)
+        assert len(planes) == cantidad and {p.tipo for p in planes} == {"propia"}, t
+        assert next(p.monto_cuota for p in planes if p.n_cuotas == n) == monto, t
+    # un total menor que el contado es un error de la tienda: no se muestra
+    assert planes_de_ficha((FX / "ficha_casadaniela.html").read_text(encoding="utf-8"), "casadaniela", 10_000_000) == []
+
+
+def test_ficha_con_datos_para_buscadores():
+    from chetek.collectors.fichas import ficha
+    h = (FX / "ficha_hometienda.html").read_text(encoding="utf-8")
+    o = ficha(h, "hometienda", "https://www.hometienda.com.py/producto/heladera-mabe")
+    assert (o.sku_tienda, o.titulo, o.marca, o.precio_contado, o.en_stock) == (
+        "heladera-mabe", "HELADERA MABE 300 LTS RMC215 FRIO/HUMEDO 2 PUERTAS", "MABE", 2_235_000, True)
+    assert o.imagen.startswith("https://")
+    assert ficha(h.replace('"PYG"', '"USD"'), "hometienda", "https://x/a") is None  # solo guaraníes
+    assert ficha(h.replace("HELADERA MABE", "iPhone 15 SWAP"), "hometienda", "https://x/a") is None  # usado
+    assert ficha(h.replace("InStock", "OutOfStock"), "hometienda", "https://x/a").en_stock is False
+
+
+def test_fichas_lee_solo_productos_de_lo_que_comparamos():
+    from chetek.collectors import fichas
+    h = (FX / "ficha_hometienda.html").read_text(encoding="utf-8")
+    base, pedidas = "https://www.hometienda.com.py", []
+
+    class Falso:
+        def get(self, url):
+            pedidas.append(url)
+            if url.endswith(".xml"):
+                return "".join(f"<loc>{base}/producto/{s}</loc>" for s in ("heladera-línea-roja", "termo-stanley")) + f"<loc>{base}/blog/batidora</loc>"
+            return h
+    o, = fichas.recolectar(Falso(), "hometienda", base, ["heladeras"])
+    assert pedidas[1:] == [f"{base}/producto/heladera-l%C3%ADnea-roja"]  # la tilde, codificada
+    assert o.sku_tienda == "heladera-línea-roja" and o.categoria_tienda == "heladeras" and len(o.planes) == 7
+
+
+def test_sauce_e_innovagame_leen_el_listado():
+    from chetek.collectors import prestashop as p
+    leer = lambda t: [p.tarjeta_a_oferta(a, t) for a in p.articulos((FX / f"{t}.html").read_text(encoding="utf-8"))]
+    s, i = leer("sauce"), leer("innovagame")
+    assert (s[0].sku_tienda, s[0].precio_contado, s[0].precio_lista, s[0].en_stock) == ("6933", 6_068_592, 7_585_740, True)
+    assert (i[0].titulo, i[0].precio_contado) == ("AIRE ACONDICIONADO SPLIT 12000BTU VIVION", 1_720_000)
+    assert all(o.url.startswith("https://") and o.imagen.startswith("https://") for o in s + i)
+
+
+def test_tio_iphonero_no_trae_usados_ni_electromuebles_combos():
+    from chetek.collectors import woocommerce as w
+    p = lambda n: {"id": n, "name": n, "permalink": "https://x/" + n, "is_in_stock": True, "images": [], "prices": {"price": "6390000", "regular_price": "6390000", "currency_code": "PYG", "currency_minor_unit": 0}}
+
+    class Falso:
+        def get_json(self, url, **_):
+            return [p(n) for n in ("iPhone 17 256GB – Nuevo", "iPhone 16 Pro 512GB – Seminuevo", "iPhone 15 128GB – Outlet Grado A")] if url.endswith("&page=1") else []
+    assert [o.titulo for o in w.recolectar_catalogo(Falso(), "tioiphonero", "https://x", ["celulares"])] == ["Celular iPhone 17 256GB"]
+    assert w.titulo_catalogo({"name": "COMBO TV 50 + RACK"}, "electromuebles") is None
+
+
+def test_base_para_colchon_no_es_el_sommier_completo():
+    from chetek.normalize import atributos
+    m = lambda t: atributos(t, None, "sommiers").medida
+    assert m("BASE PARA COLCHON 140X190 CM CONVENCIONAL NEGRO PARANA") == "140x190-solo-base"
+    assert m("Base más colchón Parana 140x190") == "140x190"
+
+
+def test_fotos_de_depositos_compartidos_solo_de_la_tienda():
+    js = (FX.parent.parent / "web" / "functions" / "foto.js").read_text(encoding="utf-8")
+    assert '"f000.backblazeb2.com": "/file/lhc-bucket/"' in js and "u.pathname.startsWith(CARPETAS[u.hostname])" in js
+
+
+def test_accesorios_que_nombran_otro_producto():
+    from chetek.normalize import detectar_categoria as d
+    for t in ("Lámina Spigen EZ Fit para iPhone 18 Pro Max", "Control HORI Split Pad Compact para Nintendo Switch", "Porta TV Caballito",
+              "KIT DE APILAMIENTO TORRE DE LAVADO TOKYO", "Maleta Scooter Eléctrica Airwheel", "Colchon inflable Pillow Rest 2 plazas INTEX"):
+        assert d(t, None) == "accesorios", t
+    for t in ("Celular Apple Magic Mouse USB-C", "Celular Xiaomi TV Stick 4K", "Baby call Motorola VM481", "Micrófono inalámbrico Hollyland para iPhone"):
+        assert d(t, None) == "accesorios", t
+    assert d("Aire Acondicionado Split 12000 BTU c/ control", None) == "aires"
+    from chetek.collectors.fichas import titulo_ficha
+    assert titulo_ficha("Celular Samsung Galaxy S26 12GB/256GB 5G Violet", "americashop").endswith("12GB/256GB")
+
+
+def test_precio_imposible_no_entra():
+    from chetek.__main__ import precio_creible
+    from chetek.models import Oferta
+    assert not precio_creible(Oferta("x", "1", "LAVARROPAS JAM 6KG GRACE F-056B", "u", 15_342))
+    assert not precio_creible(Oferta("x", "1", "Antena digital para TV", "u", 55_000, categoria_tienda="televisores"))
+    assert not precio_creible(Oferta("x", "1", "Auricular Shokz OpenDots 2 Bluetooth", "u", 1_461_506_000))
+    assert precio_creible(Oferta("x", "1", "LAVARROPAS WANKE SUPER LIS 6 KG", "u", 548_000))

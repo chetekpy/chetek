@@ -14,8 +14,20 @@ from . import db
 from .http import BloqueadoError, Cliente, TopePedidosError
 from .juegos import armar_juegos
 from .match import agrupar
+from .normalize import detectar_categoria
 from .report import comparables, escribir_csv, escribir_html, escribir_no_reconocidos, exclusivas
 from .tiendas import EXTRA, PROTOTIPO, TIENDAS
+
+
+# Por debajo de esto no es el producto: es un error de la tienda (Electromuebles publicaba un lavarropas a 15.342, 2/1/2027)
+# o un accesorio ("control para TV"). El más barato de verdad ese día: celular 360.000, tele 591.000, lavarropas 548.000.
+PRECIO_MINIMO = {"heladeras": 150_000, "congeladores": 150_000, "lavarropas": 150_000, "televisores": 150_000, "celulares": 60_000}
+
+PRECIO_MAXIMO = 300_000_000  # Nissei publicaba auriculares a 1.461.506.000 (1/1/2027); lo más caro de verdad, un horno industrial, 164 millones
+
+
+def precio_creible(o) -> bool:
+    return o.precio_contado <= PRECIO_MAXIMO and o.precio_contado >= PRECIO_MINIMO.get(detectar_categoria(o.titulo, o.categoria_tienda), 0)
 
 
 def recolectar(args) -> None:
@@ -29,6 +41,9 @@ def recolectar(args) -> None:
         inicio, lote, n = time.time(), [], 0
         try:
             for o in t["recolector"](cliente, clave, t["base"], cats, args.limite):
+                if not precio_creible(o):
+                    print(f"  precio imposible, no se guarda: {o.titulo} {o.precio_contado} {o.url}")
+                    continue
                 lote.append(o)
                 n += 1
                 if len(lote) >= 25:
