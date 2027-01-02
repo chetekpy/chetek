@@ -311,7 +311,7 @@ html.con-caso,.con-caso body{background:var(--menta-cl)}
 /* ---- Escribile a Olfita: chico, debajo del botón que muestra el precio ---- */
 a.olf{display:block;min-height:0;background:none;width:max-content;max-width:100%;margin:12px auto 0;padding:10px 0;color:var(--tinta);font-size:16px;font-weight:700;text-decoration:underline}
 a.olf[hidden]{display:none}
-.olfa{margin:0;font-size:13px;line-height:1.4;text-align:center}
+.olfa{margin:8px 0 0;font-size:13px;line-height:1.4;text-align:center}
 @media(min-width:760px){a.olf{margin-left:0}.olfa{text-align:left}}
 
 /* ---- ¿Cuotas o contado? ---- Dos botones iguales: ninguno se recomienda. */
@@ -356,6 +356,7 @@ a.olf[hidden]{display:none}
  .tabla{max-width:none;font-size:17px}.tabla th{width:28%}.tabla th:first-child{width:44%}
  #ya{grid-area:7/1/8/3}
  #fijo{grid-area:9/1/10/3}
+ #caso>#olf{grid-area:10/1/11/3}
  .grilla{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px}
  .fin .ancho{columns:2;column-gap:72px;padding-top:52px}
  .fin h2{font-size:52px}.fin .pie{max-width:none;margin-top:0;padding-bottom:22px;break-inside:avoid}
