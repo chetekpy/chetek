@@ -1,0 +1,45 @@
+# TEMPORAL, solo en esta rama: lee las tiendas nuevas desde GitHub y deja el resultado en otra rama. No publica nada.
+name: Prueba de tiendas nuevas
+on:
+  push:
+    branches: [prueba-tiendas-enero]
+permissions:
+  contents: write
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        tienda: [misionera, comforthouse, jk, casadaniela, sauce, tioiphonero, megared, hometienda, aumento, ibitec, rincon, fullhogar, electromuebles, innovagame, fazzil, syopar, americashop, lahora, computex]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: mkdir -p data && python -u -m chetek --db data/${{ matrix.tienda }}.db recolectar --tiendas ${{ matrix.tienda }} 2>&1 | tee data/${{ matrix.tienda }}.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prueba-${{ matrix.tienda }}
+          path: data/
+          retention-days: 7
+  guardar:
+    needs: leer
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: prueba-*
+          path: bajado
+          merge-multiple: true
+      - run: |
+          git config user.name "chetek-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan prueba-tiendas-enero-datos
+          git add bajado && git commit -qm "Prueba de tiendas nuevas" && git push -f origin prueba-tiendas-enero-datos
